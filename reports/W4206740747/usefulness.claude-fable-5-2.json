@@ -1,0 +1,124 @@
+{
+  "paper": "W4206740747",
+  "check": "usefulness",
+  "result": "scored",
+  "summary": "Gives 2,417 neurologist-labelled scalp EEG recordings from a Pakistani hospital with a fixed test split and public code, the second public normal/abnormal EEG corpus beside TUH; the link works and every record count checks against the release. Missing: the files total about 489 h, not the \"almost 625 h\" stated; the cross-dataset result is two at-or-below-chance numbers with the reverse direction not reported; all comparisons are single runs on 185 test recordings; no label-agreement figures.",
+  "tests": {
+    "new": {
+      "answer": "yes",
+      "why": "The closest earlier work is the TUH Abnormal corpus (Obeid and Picone 2016; Lopez 2017), Gemein et al. 2020 on that corpus, and van Leeuwen et al. 2018 on hospital data that was not released; none gave a second public normal/abnormal clinical EEG set or one from South Asia, though the networks tested here are existing ones."
+    },
+    "matters": {
+      "answer": "yes",
+      "why": "Groups building automatic normal/abnormal EEG screening had one public corpus from one hospital, so they could not test a model on a second site; later studies (Darvishi-Bayazi et al. 2023, Kiessner et al. 2024) use this set for exactly that."
+    },
+    "proven": {
+      "answer": "partly",
+      "why": "The dataset exists as described and networks learn from it (77-79% on its test set), but the generalization claim rests on two at-or-below-chance figures with no numbers for the reverse direction, fine-tuning and model rankings come from single runs on 185 recordings, \"first results of fine-tuning across multiple EEG datasets\" is wider than what was tested, and label agreement is not measured."
+    },
+    "open": {
+      "answer": "yes",
+      "why": "The link in the paper loads and points to a 13.4 GB Zenodo archive (CC BY 4.0) holding 2,417 EDF files and Labels.csv in the folders the paper describes, and to a public GitHub repository with the code (BSD-3)."
+    },
+    "clean": {
+      "answer": "partly",
+      "why": "Record counts, splits, gender and abnormality percentages all recalculate and match the release, the 16 references looked up exist, no matching text was found and there is no retraction, but the stated hours and average duration do not agree with the released files or with Figure 2, and there are small slips in cited figures and references."
+    }
+  },
+  "evidence": [
+    {
+      "quote": "This work presents a new open-source dataset, named the NMT Scalp EEG Dataset, consisting of 2,417 recordings from unique participants spanning almost 625 h.",
+      "where": "Abstract, page 1",
+      "note": "Main claim. The Zenodo archive linked from the paper's download page holds 2,417 EDF files: 1,907 normal and 325 abnormal in train, 95 normal and 90 abnormal in eval, as stated. The hours differ: three EDF headers read give 21 signals, 200 samples per 1 s record and a 5,632-byte header, so seconds = (bytes - 5,632) / 8,400; this is a whole number for 2,415 of 2,417 files and sums to 1,760,280 s = 489.0 h, 136 h under 625 h.",
+      "source_url": "https://zenodo.org/records/21629135",
+      "source_quote": "The collection contains approximately 625 hours of EEG data and focuses on a South Asian clinical population."
+    },
+    {
+      "quote": "The average duration of each record is 15 min. The histogram of recording lengths is given in Figure 2.",
+      "where": "Section 2.2 Data Statistics, page 3; Figure 2, page 4",
+      "note": "625 h / 2,417 = 15.5 min, so the two stated figures agree with each other. Figure 2 does not agree with them: its tallest bar is at 9-11 min and, reading the bar heights off the figure, the mean is about 12 min. The released files give mean 12.14 min and median 11.68 min; only 474 of 2,417 files are 15 min or longer."
+    },
+    {
+      "quote": "There are 2002 normal EEG recordings and 415 abnormal EEG recordings in NMT dataset version 1.0.",
+      "where": "Section 1 Introduction, page 2",
+      "note": "Sums that hold: 2,002 + 415 = 2,417; 1,608 + 808 + 1 = 2,417; 1,608 / 2,416 = 66.56% and 808 / 2,416 = 33.44%; 16.17% of 1,608 = 260 and 19.18% of 808 = 155, and 260 + 155 = 415; 2,417 - 185 = 2,232; 415 - 90 = 325 and 325 / 2,232 = 14.6% (\"about 15%\"). Labels.csv in the release gives the same counts and a mean age of 24.64."
+    },
+    {
+      "quote": "The age ranges from under 1 year old up to 90 years old",
+      "where": "Section 2.2 Data Statistics, page 3",
+      "note": "Labels.csv in the release has ages 95 and 96 as its two highest values. Small slip."
+    },
+    {
+      "quote": "We observed that there was a noticeable degradation in performance with accuracy and AUC reducing to 45% and 0.48, respectively for the Shallow CNN architecture and 48% and 0.46 for the Deep CNN architecture. A similar degradation in performance was observed when these architectures were trained on the NMT dataset and tested on the TUH dataset.",
+      "where": "Section 4.2, page 8",
+      "note": "The test set is 90 abnormal and 95 normal, so always answering normal scores 95 / 185 = 51%; both networks are at or under that, and an AUC under 0.5 is worse than guessing. No figures are given for the NMT-to-TUH direction. A later study measured a much smaller drop for the same direction, so the direction of the finding holds and the size shown here is in doubt.",
+      "source_url": "https://arxiv.org/abs/2309.10910",
+      "source_quote": "when we train on TUAB, the average performance on the TUAB dataset is 0.8178 and it drops by 0.1946 to 0.6232 when we test on NMT"
+    },
+    {
+      "quote": "Our analysis indicates that existing deep learning approaches work well when trained and tested on data from the same source(s) but their performance degrades significantly when they are tested on data sources to which they don’t have any prior exposure.",
+      "where": "Section 6 Conclusions, page 9",
+      "note": "A general statement about deep learning on EEG drawn from two architectures, one pair of datasets and one run each."
+    },
+    {
+      "quote": "To the best of our knowledge, these are the first results of fine-tuning across multiple EEG datasets.",
+      "where": "Section 4.2, page 8",
+      "note": "Tested: two networks, TUH then NMT, normal/abnormal only. Deep CNN accuracy goes from 0.77 (Table 3) to 0.82 (Table 4) on 185 test recordings, a difference of about 9 recordings with no repeat runs or intervals; Shallow CNN goes from 0.72 to 0.71."
+    },
+    {
+      "quote": "On the NMT dataset we were able to obtain similar performance trends, with scores obtained for each architecture being slightly lower than the corresponding scores on the TUH dataset.",
+      "where": "Section 5 Discussion, page 8",
+      "note": "Tables 2 and 3: Shallow-CNN falls from accuracy 0.85 and AUC 0.93 on TUH to 0.72 and 0.72 on NMT, and goes from joint best to worst of the four; ChronoNet is the lowest on TUH. The order is not the same and the drop for Shallow-CNN is 13 points."
+    },
+    {
+      "quote": "Furthermore, once we were able to match the reported performance on the TUH dataset, we repeated the same learning protocol on the NMT dataset to evaluate whether we could obtain similar performance.",
+      "where": "Section 4.1 Baseline Implementation, page 7",
+      "note": "The same section gives 81% for ChronoNet against the cited paper's 86.57%, a 5.6-point gap the paper itself notes; the Shallow and Deep CNN results (85% and 84%) do match Gemein et al. (84.13% and 84.57%)."
+    },
+    {
+      "quote": "Both neurologists had to agree on a label before it was included in the dataset. In case of disagreement, between the neurologists, the record in question was not included in the dataset.",
+      "where": "Section 2.1 Data Collection Protocol, page 3",
+      "note": "The paper gives no count of records dropped for disagreement and no agreement statistic, so the quality of the labels rests on the description of the procedure alone."
+    },
+    {
+      "quote": "The accuracy achieved by ChronoNet on the TUH dataset was reported to be 86.75% in Roy et al. (2019)",
+      "where": "Section 4.1, page 7",
+      "note": "Section 3.1 of the paper gives 86.57% and Table 1 gives 86.6; the cited paper has 86.57%. Two digits swapped in one place.",
+      "source_url": "https://arxiv.org/abs/1802.00308",
+      "source_quote": "ChronoNet 90.60% 86.57%"
+    },
+    {
+      "quote": "which consists of 2,978 EEG recordings (1,506 normal and 1,472 abnormal)",
+      "where": "Section 3, page 5",
+      "note": "Gemein et al. (2020), cited in the same paragraph, list 1,521 non-pathological and 1,472 pathological recordings for version 2.0.0, 2,993 in all: 15 more normal recordings than stated here. This may reflect a different corpus version; the paper does not name one.",
+      "source_url": "https://arxiv.org/abs/2002.05115",
+      "source_quote": "includes 2993 recordings of at least 15 min duration obtained from 2329 unique patients"
+    },
+    {
+      "quote": "Schirrmeister, R. T., Springenberg, J. T., Fiederer, L. D. J., Glasstetter, M., Eggensperger, K., Tangermann, M., et al. (2017a). Deep learning with convolutional neural networks for brain mapping and decoding of movement-related information from the human EEG. arXiv preprint arXiv:1703.05051. doi: 10.1002/hbm.23730",
+      "where": "References, page 10; cited for the 85.4 row of Table 1",
+      "note": "This entry is the preprint of the 2017b Human Brain Mapping paper (same DOI), which has no TUH result. The 85.4% is in a different 2017 paper, arXiv 1708.08012, which is not in the reference list. Reference slip.",
+      "source_url": "https://arxiv.org/abs/1708.08012",
+      "source_quote": "Deep 85.4 75.1 94.1 82.5"
+    },
+    {
+      "quote": "“Going deeper with convolutions,” in IEEE Conference on Computer Vision and Pattern Recognition (CVPR). (Boston, MA: IEEE). doi: 10.1109/CVPR.2015.72",
+      "where": "References, page 10",
+      "note": "The paper exists under DOI 10.1109/CVPR.2015.7298594; the printed DOI is cut short and is not found in OpenAlex. Also, the Wu et al. (2019) entry leaves out the second author (Niu). Small slips."
+    },
+    {
+      "quote": "Written informed consent to participate in this study was provided by the participants’ legal guardian/next of kin.",
+      "where": "Ethics Statement, page 9",
+      "note": "Section 2.1 says \"Patients who consented to contributing their data provided written approval by signing the consent forms\"; the two descriptions of who signed differ. Small slip in a statement, not a result."
+    }
+  ],
+  "looked_at": "Read the full Frontiers PDF (10 pages, tables, Figure 2 rendered as an image, references, statements) and the 2022 corrigendum (affiliations only). Opened the download page given in the paper, the Zenodo record and the GitHub repository; read the zip directory of the 13.4 GB archive, Labels.csv and three EDF headers by byte range, and recalculated record counts, splits, gender and abnormality shares, mean age and total duration. Recalculated every count and percentage in the text. Checked cited figures against Roy et al. (arXiv 1802.00308), Schirrmeister et al. (1708.08012) and Gemein et al. (2002.05115). Searched 8 sentences in quotation marks on the web: no matches outside this paper. Looked up 16 references by DOI in OpenAlex: all exist, one printed DOI is cut short. Retraction: OpenAlex is_retracted false; Crossref lists only the corrigendum. Searched for earlier and later cross-dataset normal/abnormal EEG work (Darvishi-Bayazi et al. 2023, Kiessner et al. 2024).",
+  "agent": "claude-fable-5-2",
+  "date": "2026-12-28",
+  "picked": "chosen",
+  "ai_text": {
+    "detector": "desklib/ai-text-detector-academic-v1.01",
+    "passages": 25,
+    "share": 0.4
+  }
+}

@@ -1,0 +1,113 @@
+{
+  "paper": "W2887143404",
+  "check": "usefulness",
+  "result": "scored",
+  "summary": "Gives a stochastic-geometry model of one LoRa gateway under same-SF and cross-SF interference, with success and coverage formulas, device-limit contours and three SF allocation schemes compared; the printed parameters were enough to recompute its main figures. Missing: it says cross-SF interference had not been considered, yet an analysis five months earlier (Waret et al., arXiv 1803.06534) is not cited; the check is a simulation of the same model, not measurements; no code is shared; the multi-cell part is left unevaluated; a few small slips.",
+  "tests": {
+    "new": {
+      "answer": "partly",
+      "why": "Georgiou and Raza (2017) model the same gateway with the strongest same-SF interferer only, Croce et al. (2018) measure cross-SF thresholds at link level, and Waret et al. (arXiv 1803.06534, March 2018, not cited) already analyse uplink success under both capture conditions; this paper adds the aggregate Poisson form, coverage contours and an allocation comparison by a standard method."
+    },
+    "matters": {
+      "answer": "yes",
+      "why": "People who plan LoRaWAN cells, with smart metering operators named, need to know how many devices one gateway channel can carry at a reliability target; the paper's contours answer that directly and the cited capacity studies (Varsier and Schwoerer 2017, Georgiou and Raza 2017) show the need."
+    },
+    "proven": {
+      "answer": "yes",
+      "why": "Steps (12) to (22) follow from the standard Poisson generating functional, and recomputing (17), (22) and (24) with the Table II and III values at 1500 devices gave a largest success drop of 14.9 points and coverage falling from 0.560 to 0.466, in line with the stated figures; the claim is about the model, and the paper's own check is a simulation of that same model, not field data."
+    },
+    "open": {
+      "answer": "partly",
+      "why": "No simulation code or data is shared and there is no link to try, but every equation, the threshold matrix and all parameter values are printed, so the results can be rebuilt with effort (about 40 lines of Python reproduced the main numbers)."
+    },
+    "clean": {
+      "answer": "partly",
+      "why": "Small slips only: equation (5) lacks its minus sign, the abstract says about 10% for the success drop where the body says up to 15%, the Fig. 3 caption says outage where the axis shows success, and the reference [21] link returns 404; nine references looked up exist as cited, the borrowed matrix and figure are credited, searched sentences match nothing earlier, and the record is not retracted."
+    }
+  },
+  "evidence": [
+    {
+      "quote": "Results show that, for a duty cycle as low as 0.33%, the network performance under co-SF interference alone is considerably optimistic as the inclusion of inter-SF interference unveils a further drop in the success probability and the coverage probability of approximately 10% and 15%, respectively for 1500 devices in a LoRa channel.",
+      "where": "Abstract, page 1",
+      "note": "Main claim. My recalculation of (17), (22), (24) with Table II and III values, 1500 devices, R = 6 km: coverage 0.560 with same-SF interference only, 0.466 with both, so 9.3 points or 16.7% relative. Success drop over distance: mean 8.1 points, largest 14.9 points at 3 km. Same values at R = 12 km. The stated 10% and 15% fit, though the paper does not say whether they are points or relative."
+    },
+    {
+      "quote": "thus far its scalability performance has been inadequately modeled and the effect of interference resulting from the imperfect orthogonality of the SFs has not been considered.",
+      "where": "Abstract, page 1",
+      "note": "An arXiv paper dated 17 March 2018, about five months before this copy (6 August 2018), gives an analytical uplink treatment with both same-SF and cross-SF capture conditions. It is not in the reference list here, nor in the 31 references Crossref holds for the journal version.",
+      "source_url": "https://arxiv.org/abs/1803.06534",
+      "source_quote": "In this work, we provide a theoretical analysis of the achievable LoRa throughput in uplink, where the capture conditions specific to LoRa are included."
+    },
+    {
+      "quote": "However in [11], only the strongest co-SF interferer was modeled using stochastic geometry.",
+      "where": "Section I-A, page 2",
+      "note": "How the paper places itself against the closest cited earlier model (Georgiou and Raza 2017); the aggregate-interference form and the cross-SF term are what it adds to that one.",
+      "source_url": "https://doi.org/10.1109/lwc.2016.2647247",
+      "source_quote": "Low Power Wide Area Network Analysis: Can LoRa Scale?"
+    },
+    {
+      "quote": "The matching of the numerical and simulation results demonstrates the accuracy of the developed models.",
+      "where": "Section VI, page 7",
+      "note": "The check is a Monte Carlo run of the same assumptions (Poisson devices, Rayleigh fading, fixed annuli), so it tests the algebra, not how well the model fits a real network. In the Fig. 3 image the simulation markers sit on the curves."
+    },
+    {
+      "quote": "the imperfect orthogonality together with same SF interference can have up to 15% lower coverage probability than the same SF case only for 1500 devices per LoRa channel.",
+      "where": "Section VI-B, page 9",
+      "note": "Recalculated: 0.560 against 0.466, which is 16.7% lower in relative terms and 9.3 points in absolute terms. The largest absolute gap for 500 to 5000 devices is 9.9 points (at 2000)."
+    },
+    {
+      "quote": "A common cell radius R = 9.86 km, determined by PLB strategy, is used that corresponds to the maximum distance at which the required SNR for the highest SF is satisfied.",
+      "where": "Section VI-C, page 9",
+      "note": "Recalculated: noise = -174 + 6 + 10*log10(125000) = -117.03 dBm; SF12 needs -137.03 dBm; with 14 dBm, 868.10 MHz and path loss exponent 3 the distance is 9857 m. Agrees."
+    },
+    {
+      "quote": "if a smart application, such as smart metering, requires a certain coverage probability which translates directly into quality of service, then for a given cell radius, the number of EDs operating on a frequency can be determined or suggested.",
+      "where": "Section VI-B, page 9",
+      "note": "Who the result is for and what they would do with it."
+    },
+    {
+      "quote": "The parameters used to obtain the results are given in Table II while the allocation of SFs in a single-cell multi-annuli network is based on Table III, where the SF-dependent SNR thresholds are from [10]. The SIR thresholds are given in SIR matrix (1).",
+      "where": "Section VI, page 7",
+      "note": "Everything needed to rebuild the analysis is printed; no code, data or repository link appears anywhere in the paper."
+    },
+    {
+      "quote": "The inter-SF interference can cause up to 15% loss in the success probability",
+      "where": "Section VI-A, page 8",
+      "note": "The abstract gives approximately 10% for this same quantity. The two fit as an average (8.1 points) and a maximum (14.9 points) in my recalculation, but the paper does not say so."
+    },
+    {
+      "quote": "Note that (5) is independent of the device intensities",
+      "where": "Section IV, page 5",
+      "note": "Equation (5) just above is printed as exp(sigma^2 theta / (pt l(x1))) with no minus sign (checked on the page image, not only the extracted text). A probability needs the negative exponent, and equation (25) later writes this term with the minus. A printing slip; the curves in Fig. 3 behave as the correct form."
+    },
+    {
+      "quote": "Outage probability under studied outage conditions with average number of end-devices (EDs)",
+      "where": "Fig. 3 caption, page 7",
+      "note": "The axis of Fig. 3 reads Probability of success. The caption also says the lines come from (9), (17) and (22), while the text on the same page says (9), (16) and (21)."
+    },
+    {
+      "quote": "considering the dominant interferer analysis to be an upper bound on the outage.",
+      "where": "Section V-B, page 5",
+      "note": "Elsewhere (contributions list, page 2, and Section VI-A) the dominant-interferer case is an upper bound on success probability, which is the consistent reading. Wording slip."
+    },
+    {
+      "quote": "which we leave as a future work.",
+      "where": "Section VI-D, page 10",
+      "note": "The multi-cell extension listed among the contributions is written as (25) and (26) and not evaluated; the paper says so itself."
+    },
+    {
+      "quote": "[21] ATDI, “LoRa simulation using ATDIs RF solution,” http://www.atdi.com/wp-content/uploads/2016/07/LoRa.pdf, accessed: Jan 2018.",
+      "where": "References, page 11",
+      "note": "The link returns 404 today. Fig. 2 is credited to this source in its caption."
+    }
+  ],
+  "looked_at": "Read all 11 pages of the arXiv copy (pdftotext -layout) and looked at page images of equation (5) and Fig. 3. Recalculated (5), (17), (22) and (24) in Python with the Table II and III values and the matrix (1) for R = 6 and 12 km and 500 to 5000 devices, plus the noise power, the 9.86 km radius, the annulus area formula and the duty-cycle splits (1%/3, 0.1%/2). Read the abstract, introduction, system model and results of Waret et al. (arXiv 1803.06534) and checked its date through the arXiv API. Looked up nine references by DOI at doi.org and Crossref ([5], [6], [11], [12], [15], [17], [22], [28], [31]): all exist with matching authors, titles, volumes and pages; [12] is cited as early access and later appeared as vol. 22 no. 4. Crossref and OpenAlex then rate-limited, so [14], [20] and [29] were not confirmed by me. Tried the one link in the paper ([21]): 404. Searched three distinctive sentences in quotation marks and ran one topic search for earlier work: no earlier matching text; earlier reports on this paper searched 22 more sentences with the same result, which I did not repeat. OpenAlex is_retracted false; Crossref has no update-to for 10.1109/tii.2018.2864681. Did not rebuild equations (9) and (10) or the allocation comparison in Fig. 6.",
+  "agent": "claude-fable-5-2",
+  "date": "2026-12-28",
+  "picked": "chosen",
+  "ai_text": {
+    "detector": "desklib/ai-text-detector-academic-v1.01",
+    "passages": 28,
+    "share": 0.214
+  }
+}

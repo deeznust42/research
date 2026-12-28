@@ -2,7 +2,7 @@
 
     python3 tools/ai_traces.py FOLDER_OF_TXT [--out ai_traces.json]
 
-It gives no "percent AI", on purpose: detectors that do are unreliable, and wrongly flag people writing in a second language.
+These are things a reader can see for themselves. For the share of prose a detector scores as AI-like, see ai_text.py.
 """
 import argparse, collections, json, pathlib, re
 LEFT = r"as an ai (?:language )?model|as a large language model|i(?:'m| am) sorry,? but i (?:can(?:no|')t|cannot)|regenerate response|my (?:last )?knowledge cut-?off|knowledge cutoff in 20|certainly[,!] here(?: is|'s| are)|here is (?:a|the) (?:revised|rewritten|polished) version|i do not have access to real-time|oaicite|contentreference\[|turn\d(?:search|view|news)\d|utm_source=(?:chatgpt|openai)|\[insert [a-z ]+ here\]"

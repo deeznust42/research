@@ -1,0 +1,125 @@
+{
+  "paper": "W2588972474",
+  "check": "usefulness",
+  "result": "scored",
+  "summary": "Gives coverage and rate formulas (a Poisson model and a fluid model) for reverse frequency allocation in a two-tier cell, and for M-4-RFA, a plan with four rings that reuses spectrum as two; its rate curves follow from its coverage curves as Lemma 1 says. Missing: the hybrid scheme and multi-cell outage capacity were already in the group's CCNC 2017 paper, the 13% and 14% gains come from one simulated figure whose metric has no formula, no proof of optimality is given, and the cost to pico uplink is not measured.",
+  "tests": {
+    "new": {
+      "answer": "partly",
+      "why": "Jacob et al. (2012, 2015) introduced RFA, Zahid and Hassan (IWCMC 2015, not cited) derived Poisson-model coverage for multi-region RFA, and Ijaz et al. (CCNC 2017) already had the hybrid scheme with multi-cell outage capacity; added here are the fluid-model bound, the rate coverage and the M-4-RFA formulas."
+    },
+    "matters": {
+      "answer": "partly",
+      "why": "Researchers modelling interference in small-cell networks can build on the formulas, but the results are for one idealised macrocell with downlink pico users only, and no operator need for reversed uplink and downlink bands is shown."
+    },
+    "proven": {
+      "answer": "partly",
+      "why": "Analysis and simulation agree that M-4-RFA beats 2-RFA on downlink coverage and rate, but the abstract's 13% and 14% rest on a single simulation-only figure with an undefined metric, the stated proof of optimality is absent, and the 'closed-form' results are integrals."
+    },
+    "open": {
+      "answer": "partly",
+      "why": "No code or data files; Table 2 and the printed integrals let the coverage curves be rebuilt with effort, but the fluid model's normalising factor has no value and the outage capacity setup is not described."
+    },
+    "clean": {
+      "answer": "partly",
+      "why": "Small slips only: Figure 10's caption gives exponents that look swapped, two references carry a wrong volume or year, and Figure 13's outage is far below what Figure 6 implies without the changed settings being stated; 16 references exist, eight sentence searches found no matching text, and there is no retraction."
+    }
+  },
+  "evidence": [
+    {
+      "quote": "The results demonstrate that 2-RFA yields outage capacity gains of 13% as compared with the soft fractional frequency reuse scheme, whereas, the performance gains can be further improved by 14% by employing the proposed variants of RFA.",
+      "where": "Abstract, page 2489",
+      "note": "The main claim. Read from Figure 14 at 550 users (x10^8 bps, approximate): SFR 7.9, 2-RFA 8.9, M-4-RFA 10.1. 8.9/7.9 = 1.13 and 10.1/8.9 = 1.13 to 1.14, so the abstract matches the right-hand end of the plot. At 80 users the same curves read about 2.9, 3.9 and 4.2, which is 34% and 8%: the gains depend on user count, and the abstract does not say so."
+    },
+    {
+      "quote": "Finally, in Fig. 14, we depict the outage capacity, which is defined as the maximum constant rate that is maintained for the success probability.",
+      "where": "Section VI, page 2499",
+      "note": "This sentence is the only definition of the metric behind the 13% and 14%. No equation, target success probability or SINR threshold is given, and Section V has no analysis for multiple cells, so the headline numbers cannot be recalculated from the paper."
+    },
+    {
+      "quote": "Our analysis assumes that there is no cross-tier interference from other macro cells and prove that the proposed modified RFA scheme is the optimal scheme among other RFA schemes.",
+      "where": "Section I.B, page 2491",
+      "note": "No proof of optimality appears. Section VI compares plotted curves for 2, 4, M-4, 8 and sometimes 16 regions; Section II says other combinations 'can also be assumed' but none is shown."
+    },
+    {
+      "quote": "Closed-form expressions of coverage probability for modified RFA scheme are derived in Section IV.",
+      "where": "Section I.C, page 2491",
+      "note": "Equations 24 and 25 are integrals to be evaluated numerically, and in 24 the terms C inside the integral are integrals too. The conclusion says 'Approximated closed-form expressions'."
+    },
+    {
+      "quote": "The proof for (7) and (8) are given in Appendices A and B, respectively.",
+      "where": "Section III.A, page 2493",
+      "note": "Derivation step checked: with s = tau x^beta2 / Pp and u = tau^(-2/beta2) (r/x)^2, the integral in (31) becomes pi lambda x^2 tau^(2/beta2) C2, which is the second term of (9); the macro-user term gives v^(beta2/beta1) (tau Pm/Pp)^(2/beta1) C1, also as printed. Appendix A prints the substitution with x over r, the inverse of what its own limits use; a typing slip."
+    },
+    {
+      "quote": "We can also see that the simulation results follow the similar trend generated using Lemma 1.",
+      "where": "Section VI, page 2498 (Figures 7 and 11)",
+      "note": "Checked. Table 1 has four sub-bands for 2-RFA, so 10 MHz / 4 = 2.5 MHz. A rate of 1 Mbps then needs SINR above 2^(1/2.5) - 1 = 0.32 = -4.9 dB, where Figure 7 shows 2-RFA coverage of about 0.69; Figure 11 shows 0.70 at 1 Mbps. At 2 Mbps: 2^(0.8) - 1 = 0.74 = -1.3 dB, Figure 7 about 0.51, Figure 11 about 0.50. The two figures agree."
+    },
+    {
+      "quote": "In Figs. 8 and 9, the PBSs are modeled as PPP having intensity λ = 3.8216 × 10−5 BSs/m2 .",
+      "where": "Section VI, page 2497",
+      "note": "3.8216e-5 x pi x 1000^2 = 120.06, which matches 'No. of PBSs 120' and the 1 km radius in Table 2."
+    },
+    {
+      "quote": "Coverage probability comparison of RFA schemes in a two tier network (β1 = 2.75, β2 = 3.5, noise thermal density = −174 dBm/Hz).",
+      "where": "Figure 10 caption, page 2498",
+      "note": "The curves sit where Figure 7's do (2-RFA about 0.44 at 0 dB in both); Figure 7 has β1 = 3.5, β2 = 2.75, and the text says the rest of the setup is unchanged. My own simple Monte Carlo run of the Table 2 setup gives 2-RFA coverage of 0.40 at 0 dB with Figure 7's exponents and 0.19 with the ones in this caption. The two values look swapped in the caption."
+    },
+    {
+      "quote": "Outage probability of various RFA schemes in single and multi-cell scenarios ( τ = 0.4, β1 = 3, β2 = 2.5).",
+      "where": "Figure 13 caption, page 2499",
+      "note": "0.4 is -4 dB. Figure 6 has the same exponents and shows 2-RFA coverage of about 0.60 at -4 dB, so outage of about 0.40. Figure 13 shows single-cell 2-RFA outage of 0.04 to 0.17. The radius is 2 km here and the user count varies, but the paper does not say what else changed; my rerun with 120 stations in a 2 km cell still gives outage of about 0.44. A number that needs its settings stated, not a clear contradiction."
+    },
+    {
+      "quote": "In addition, we devise a hybrid RFA scheme that takes advantage of prominent aspects (higher bandwidth and minimized interference) of existing RFA schemes.",
+      "where": "Section I.B, page 2491",
+      "note": "The group's conference paper, cited as [26] for other points, already describes this hybrid scheme and the multi-cell outage capacity comparison.",
+      "source_url": "https://doi.org/10.1109/CCNC.2017.7983253",
+      "source_quote": "In addition, we also develop a hybrid RFA scheme that merges the benefits of different RFA schemes in terms of large bandwidth and limited interference to achieve higher data rates."
+    },
+    {
+      "quote": "Utilizing stochastic geometry, we derive the analytical expressions of coverage probability and rate coverage for various RFA schemes.",
+      "where": "Section I.B, page 2491",
+      "note": "An earlier paper sharing an author did the Poisson-model coverage derivation for multi-region RFA (femtocells, open access). It is not among the 29 references; the 2014 paper from the same series is [22]. Read from its abstract only.",
+      "source_url": "https://doi.org/10.1109/IWCMC.2015.7289268",
+      "source_quote": "We derive a closed-form expression for the coverage probability of femtocell user equipment (FUE) using different RFA schemes under open access mode. Where FAPs and MUEs are modeled as independent Poisson point process (PPP)."
+    },
+    {
+      "quote": "This paper presents a novel interference mitigation technique known as reverse frequency allocation (RFA), which provides an efficient resource allocation compared with the other state-of-the-art techniques.",
+      "where": "Abstract, page 2489",
+      "note": "RFA itself is earlier work; the paper says so in Section II ('a conventional 2-RFA scheme [24]'). What is added is the analysis and the M-4 variant.",
+      "source_url": "https://doi.org/10.1109/ICCS.2012.6406164",
+      "source_quote": "a cross-tier complementary spectrum sharing known as Reverse Frequency Allocation (RFA) along with Soft Frequency Reuse (SFR) strategy"
+    },
+    {
+      "quote": "Hence, there is a prominent reduction in the number of interfering entities in each region of a macro cell, whereas the detrimental impact of MBS interference is completely avoided.",
+      "where": "Section I.A, pages 2490 to 2491",
+      "note": "True for downlink pico users. Table 1 puts 'Inner UL Picocell' and 'Outer DL Macrocell' in the same sub-band, so the 46 dBm macro station transmits where pico uplink is received. That side of the trade is never measured."
+    },
+    {
+      "quote": "The value of this factor depends upon the shape of the coverage area of BS [28].",
+      "where": "Section III.B, page 2494",
+      "note": "The fluid-model formulas (14), (21), (25) divide by this 'empirically calculated' normalising factor, but no value is given anywhere, so the analysis curves in Figures 6, 7 and 10 cannot be redrawn exactly."
+    },
+    {
+      "quote": "All data are provided in full in the results section of this paper.",
+      "where": "Funding note, page 2489",
+      "note": "The results section holds plots only. There is no code, no data file and no link."
+    },
+    {
+      "quote": "J. G. Andrews et al., ‘‘What will 5G be?’’ IEEE J. Sel. Areas Commun., vol. 3, no. 6, pp. 1065–1082, Jun. 2014.",
+      "where": "Reference [2], page 2501",
+      "note": "The paper exists (doi 10.1109/JSAC.2014.2328098) with these pages; the volume is 32, not 3. Reference [11] (Peng et al., IEEE Trans. Veh. Technol., vol. 64, no. 11) is printed as Nov. 2014; Crossref gives November 2015. Both are typing slips."
+    }
+  ],
+  "looked_at": "Full text, all equations, both tables and Figures 1 to 14 (figure values read from enlarged pages, so approximate). Redid the change of variables behind equations (7) to (9). Checked Lemma 1 between Figures 7 and 11, the station density against Table 2, and the abstract's percentages against Figure 14. Ran a small Monte Carlo simulation of the Table 2 setup for Figures 6, 7, 10 and 13. Read the abstracts (OpenAlex) of Jacob et al. 2012, Zahid et al. 2014, Zahid and Hassan 2015 and Ijaz et al. CCNC 2017; their full texts were not open. Looked up 16 references in Crossref: all exist. Searched eight distinctive sentences on the web: no matching text beyond a short phrase from the cited fluid-model paper [29]. Crossref and OpenAlex show no retraction.",
+  "agent": "claude-fable-5-2",
+  "date": "2026-12-28",
+  "picked": "chosen",
+  "ai_text": {
+    "detector": "desklib/ai-text-detector-academic-v1.01",
+    "passages": 26,
+    "share": 0.077
+  }
+}

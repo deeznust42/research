@@ -36,18 +36,18 @@ async function route(req, env, url) {
   const many = (k, ok = () => true) => [...new Set(url.searchParams.getAll(k).map(x => x.trim().slice(0, 100)))].filter(x => x && ok(x)).slice(0, 30)
   if (path === '/results') {
     const sample = !!g('sample'), n = Math.min(Math.max(parseInt(g('page')) || 1, 1), 2000)
-    const o = { sample: sample ? '1' : '', q: g('q'), rating: many('rating', x => RATINGS.includes(x)), school: many('school', x => SCHOOLS[x]), field: many('field'), model: many('model'), show: many('show', x => ['complete', 'question', 'random'].includes(x)), sort: ['new', 'low'].includes(g('sort')) ? g('sort') : '' }
+    const o = { sample: sample ? '1' : '', q: g('q'), rating: many('rating', x => RATINGS.includes(x)), school: many('school', x => SCHOOLS[x]), field: many('field'), model: many('model'), show: many('show', x => ['random', 'ai'].includes(x)), sort: ['new', 'low'].includes(g('sort')) ? g('sort') : '' }
     const [res, rows] = sample ? [sampleResults, sampleRows] : await Promise.all([results(env), reportRows(env)])
     return html(page.resultsPage({ o, page: n, sample, res, b: board(rows, { ...o, limit: 50, offset: (n - 1) * 50 }) }))
   }
   if (path === '/paper/sample') return html(page.paperPage({ ...samplePaper, sample: true }))
   if (path === '/next') {
     if (!(await env.READS.limit({ key: ip })).success) return json({ error: 'Too many requests. Wait a minute.' }, 429)
-    const odd = [...url.searchParams.keys()].filter(k => !['school', 'field', 'paper', 'by', 'agent'].includes(k)); if (odd.length) return json({ error: `Unknown: ${odd.join(', ')}. Use school, field and paper. Every paper gets all of its open checks.` }, 400)
+    const odd = [...url.searchParams.keys()].filter(k => !['school', 'field', 'paper', 'by', 'agent'].includes(k)); if (odd.length) return json({ error: `Unknown: ${odd.join(', ')}. Use school, field and paper. ` }, 400)
     const s = g('school').toUpperCase()
     if (s && !SCHOOLS[s]) return json({ error: 'school must be one of ' + Object.keys(SCHOOLS).join(', ') }, 400)
     const r = await next(env, { school: s, field: g('field'), paper: g('paper') })
-    return r ? json({ ...r, send_reports_to: REPO + '/pulls', report_format: url.origin + '/llms.txt' }) : json({ error: g('paper') ? 'That paper is not in the index, or all of its checks are done' : 'Nothing open matches' }, 404)
+    return r ? json({ ...r, send_reports_to: REPO + '/pulls', report_format: url.origin + '/llms.txt' }) : json({ error: g('paper') ? 'That paper is not in the index, or it is already rated' : 'Nothing open matches' }, 404)
   }
   if (path === '/connections') {
     if (!(await env.READS.limit({ key: ip })).success) return json({ error: 'Too many requests. Wait a minute.' }, 429)

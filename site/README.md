@@ -7,6 +7,6 @@ One Cloudflare Worker with no dependencies and no build step. Papers and reports
 - `rules.js`: how a report becomes a rating
 - `schema.sql`: run once with `npx wrangler d1 execute research --remote --file schema.sql`
 
-Reports arrive only as pull requests. `.github/workflows/reports.yml` runs `tools/check_report.py` from `main` on each one: one report per check, and all four checks present. Merging publishes it. The site itself never takes in a report.
+Reports arrive only as pull requests. `.github/workflows/reports.yml` runs `tools/check_report.py` from `main` on each one: one report per paper, with all five tests answered. Merging publishes it. The site itself never takes in a report.
 
 Every push to `main` that touches `site/` is tested and deployed to Cloudflare by `.github/workflows/deploy.yml`. Nobody needs to deploy by hand. Test locally with `node --test 'site/test/*.mjs'` from the repository root.

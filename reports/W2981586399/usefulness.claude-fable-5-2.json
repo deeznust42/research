@@ -1,0 +1,135 @@
+{
+  "paper": "W2981586399",
+  "check": "usefulness",
+  "result": "scored",
+  "summary": "Gives cross-validated error tables for 8 regressors and 10 classifiers that estimate a six-parameter water quality index of Rawal Lake (663 samples) from four cheap-to-sense inputs, then three, with the index formula, weights and settings printed. Missing: the data (only the agency home page is linked), any baseline, and a test of the real-time use the abstract names; the target is the paper's own weighted sum that includes the inputs, and the R squared columns do not fit the MSE columns beside them.",
+  "tests": {
+    "new": {
+      "answer": "partly",
+      "why": "Standard scikit-learn models at near-default settings on Rawal data that Ali and Qamar (ICDIM 2013) had already indexed and classified with MLP best; Shafi et al. (HONET 2018) already used three cheap sensor inputs and Gazzaz et al. (2012) and Ahmad et al. (2017) already predicted WQI with neural networks; the addition is the error with four versus three inputs."
+    },
+    "matters": {
+      "answer": "partly",
+      "why": "Builders of low-cost sensor monitoring for water agencies are a real audience and the review shows earlier models need 10 to 25 inputs, but the result is one lake, the index leaves out dissolved oxygen and BOD, the unmeasured fecal coliform carries the largest weight, and the monitoring system is left as future work."
+    },
+    "proven": {
+      "answer": "partly",
+      "why": "The cross-validated errors support that four inputs estimate this index to an MAE near 2, but the target is the paper's own weighted sum in which the four inputs hold 0.36 of the 0.62 total weight, no mean or majority-class baseline is given, macro precision is 0.57 beside 0.85 accuracy, and the real-time use the abstract calls validated was not tested."
+    },
+    "open": {
+      "answer": "no",
+      "why": "The data is credited to an agency with only its home page as a link, which loads but offers no dataset; the article page has no data statement, supplement or code, and the outlier caps are given for turbidity only, so the 663 samples and the results cannot be obtained or rebuilt by an outsider."
+    },
+    "clean": {
+      "answer": "partly",
+      "why": "MAE, RMSE, accuracy and F1 all recompute, 13 of 15 references looked up are in Crossref, there is no retraction and 8 sentence searches found no earlier match, but the secondary R squared columns do not fit the MSE columns (linear and ridge share an MSE yet show 0.5384 and 0.2031), the source count is 13 in one place and 12 in another, and the abstract pairs MAE values from two different tables."
+    }
+  },
+  "evidence": [
+    {
+      "quote": "The proposed methodology achieves reasonable accuracy using a minimal number of parameters to validate the possibility of its use in real time water quality detection systems.",
+      "where": "Abstract, page 1",
+      "note": "The main claim. No sensor or real-time data is used in the study; the monitoring system appears only as future work in Section 6."
+    },
+    {
+      "quote": "Of all the employed algorithms, gradient boosting, with a learning rate of 0.1 and polynomial regression, with a degree of 2, predict the WQI most efficiently, having a mean absolute error (MAE) of 1.9642 and 2.7273, respectively.",
+      "where": "Abstract, page 1",
+      "note": "1.9642 is gradient boosting with four inputs (Table 5); 2.7273 is polynomial regression with three inputs (Table 6). With four inputs polynomial regression has MAE 2.0037. The abstract names four inputs and does not say the second figure comes from the three-input run."
+    },
+    {
+      "quote": "We had five parameters, namely fecal coliform, pH, temperature, turbidity and total dissolved solids in our dataset. We also considered nitrites as the sixth parameter",
+      "where": "Section 3.3, page 4",
+      "note": "The WQI that the models predict is computed in the paper from these six with the Table 2 weights: 0.11 + 0.10 + 0.08 + 0.07 + 0.10 + 0.16 = 0.62. The four model inputs (pH, temperature, turbidity, TDS) hold 0.11 + 0.10 + 0.08 + 0.07 = 0.36 of that, or 58%; fecal coliform alone holds 0.16 and is not an input."
+    },
+    {
+      "quote": "To conclude the correlation analysis, we selected four parameters for the prediction of WQI, namely, temperature, turbidity, pH and total dissolved solids.",
+      "where": "Section 3.7.1, page 7",
+      "note": "All four inputs are terms of the target formula, so the models recover part of a known weighted sum; no independently measured quality value is predicted."
+    },
+    {
+      "quote": "We found that MLP, in such a setting, performed better than the other algorithms, with an accuracy of 0.8507, precision of 0.5659, recall of 0.5640, and F1 score of 0.5649, as shown in Table 7.",
+      "where": "Section 4.3, page 12",
+      "note": "2 x 0.5659 x 0.5640 / (0.5659 + 0.5640) = 0.5649, which matches. 0.8507 x 663 = 564.0, and all ten accuracies in Table 7 give whole counts out of 663 (564, 520, 557, 544, 482, 527, 503, 529, 539, 537). Precision and recall sit near 0.57 while accuracy is 0.85; no class counts, confusion matrix or majority-class baseline is given to read the gap."
+    },
+    {
+      "quote": "In future works, we propose integrating the findings of this research in a large-scale IoT-based online monitoring system using only the sensors of the required parameters.",
+      "where": "Section 6, page 12",
+      "note": "The real-time system is proposed, not built or tested."
+    },
+    {
+      "quote": "This research is conducted on the dataset of Rawal water shed, situated in Pakistan, acquired by The Pakistan Council of Research in Water Resources (PCRWR) (Available online at URL http://www.pcrwr.gov.pk/).",
+      "where": "Section 1, page 2",
+      "note": "For the no on open. The link answers HTTP 200 and redirects to the agency home page; no sample-level Rawal Lake file is offered there. The MDPI article page has no data availability statement, no supplementary material and no code link. The two PCRWR report links in references [1] and [3] return 404."
+    },
+    {
+      "quote": "Linear Regression 2.6312 11.7550 3.4286 0.6573",
+      "where": "Table 5, page 11",
+      "note": "RMSE equals the square root of MSE to four decimals in all 16 rows of Tables 5 and 6. Taking R squared = 1 - MSE / variance, this row gives a target variance of 11.7550 / (1 - 0.6573) = 34.30, and the linear row of Table 6 gives 15.8321 / (1 - 0.5384) = 34.30 too. The other rows of Table 5 imply 27.73 (polynomial), 29.03 (random forest), 28.63 (gradient boosting), 16.25 (SVM), 23.36 (ridge), 5.12 (lasso) and 4.19 (elastic net) for the same target. At 34.30, gradient boosting would be 1 - 7.2011 / 34.30 = 0.790, against 0.7485 printed."
+    },
+    {
+      "quote": "Ridge Regression 2.6323 11.7500 3.4278 0.4971",
+      "where": "Table 5, page 11",
+      "note": "Ridge MSE 11.7500 and linear MSE 11.7550 differ by 0.04%, yet R squared is 0.4971 against 0.6573. In Table 6 ridge has MSE 15.8327 and R squared 0.2031, linear has MSE 15.8321 and R squared 0.5384. SVM has a lower MSE than linear in both tables (10.6333, 13.8546) but a much lower R squared (0.3458, 0.1546)."
+    },
+    {
+      "quote": "although linear regression and gradient boosting had the best RSE values, with 0.5384 and 0.5051, respectively, as shown in Table 6",
+      "where": "Section 4.2, page 11",
+      "note": "This sentence rests on the R squared column. With one target variance of 34.30, the three-input rows would give 0.629 for polynomial regression (1 - 12.7307 / 34.30), 0.613 for gradient boosting and 0.538 for linear regression, so the order would differ."
+    },
+    {
+      "quote": "The dataset collected from PCRWR contained 663 samples from 13 different sources of Rawal Water Lake collected throughout 2009 to 2012. It contained 51 samples from each source and the 12 parameters listed in Table 1.",
+      "where": "Section 3.1, page 3 (checked against the MDPI HTML page)",
+      "note": "13 x 51 = 663, which matches."
+    },
+    {
+      "quote": "The data used to conduct the study were acquired from PCRWR and contained 663 samples from 12 different sources of Rawal Lake, Pakistan.",
+      "where": "Section 6, page 12",
+      "note": "12 x 51 = 612, not 663. Section 3.1 says 13 sources; the two places disagree on a secondary count."
+    },
+    {
+      "quote": "We split the data into k = 6 subsets and ran cross validation. Therefore, as the complete training set consists of 663 samples, we ensured at least 100 samples for each fold subset, including the test set.",
+      "where": "Section 3.7.2, page 7",
+      "note": "663 / 6 = 110.5, which fits."
+    },
+    {
+      "quote": "Table 2. Parameters weights for the WQI calculation [14,15].",
+      "where": "Section 3.3, Table 2, page 5",
+      "note": "The six weights are the ones listed in reference [15], and the divide-by-the-sum-of-available-weights rule of Equation (1) is its method; both are credited.",
+      "source_url": "https://ijret.org/volumes/2013v02/i04/IJRET20130204035.pdf",
+      "source_quote": "Now the summation of these values are taken and then divided by the summation of weighting factors of available parameters."
+    },
+    {
+      "quote": "Ali and Qamar [11] used the unsupervised technique of the average linkage (within groups) method of hierarchical clustering to classify samples into water quality classes.",
+      "where": "Section 2, page 3",
+      "note": "The closest earlier paper: same watershed, same years 2009-2012, a quality index and classification with a multi-layer perceptron found most accurate. It is cited here and as the source of Table 1; the paper does not say whether the samples are the same.",
+      "source_url": "https://doi.org/10.1109/ICDIM.2013.6694009",
+      "source_quote": "Multi-Layer Perceptron (MLP) was more accurate for classification"
+    },
+    {
+      "quote": "Thukral, A.; Bhardwaj, R.; Kaur, R. Water quality indices. Sat 2005, 1, 99.",
+      "where": "References, [14], page 13",
+      "note": "Not in Crossref and not found in two web searches under this title and these authors; the venue as printed (\"Sat\") is not a recognisable source name. One reference not found out of 15 looked up."
+    },
+    {
+      "quote": "Zou, H.; Hastie, T. Regression shrinkage and selection via the elastic net, with applications to microarrays. J. R. Stat. Soc. Ser. B 2003, 67, 301–320.",
+      "where": "References, [25], page 14",
+      "note": "Small slip: volume 67, pages 301-320 is the 2005 journal paper, whose title differs from the one printed.",
+      "source_url": "https://doi.org/10.1111/j.1467-9868.2005.00503.x",
+      "source_quote": "Regularization and Variable Selection Via the Elastic Net"
+    },
+    {
+      "quote": "R squared error (RSE), also known as the coefficient of determination, and often denoted as R2, determines the goodness of fit of the model.",
+      "where": "Section 4.1 (4), page 10",
+      "note": "Equation (8) below this sentence prints 1 minus explained variation over total variation; R squared is 1 minus unexplained over total, or explained over total. A definition slip."
+    }
+  ],
+  "looked_at": "Read the full PDF text (14 pages, pdftotext -layout), with pages 3 to 5 checked against the MDPI HTML page because of the overprinted second copy. Recalculated: square root of MSE against RMSE in all 16 regression rows (all match); the target variance implied by MSE / (1 - R squared) in every row (3.69 to 34.30); F1 from precision and recall in all 10 classification rows (MLP exact, the rest within 0.003 except Gaussian naive Bayes at 0.019); accuracy x 663 for all 10 rows (all whole counts); 13 x 51 and 12 x 51; 663 / 6; the weight total 0.62 and the 0.36 share of the four inputs; and the in-sample R squared of a linear fit from the Table 4 correlations (0.61 with four inputs, 0.52 with three, close to the printed 0.6573 and 0.5384). Links: pcrwr.gov.pk 200 with no dataset; the two PCRWR report links 404; the WHO link in Section 2 404 (it is an air pollution address); MDPI page has no data statement or supplement. Searched 8 distinctive sentences in quotation marks on the web: the only hits were copies of this paper. References: [4], [5], [7], [8], [9], [10], [11], [12], [13], [15], [16], [25], [34] found in Crossref; [6] confirmed through a later journal letter that cites it and a news report of the study; [14] not found. Opened reference [15] and compared its weights, ranges and formula. Retraction: Crossref has no update notice, OpenAlex is_retracted false. Earlier work compared: Ali and Qamar 2013 (abstract only), Shafi et al. 2018, Gazzaz et al. 2012, Ahmad et al. 2017. OpenAlex search hit its daily limit, so lookups used Crossref and web search. Earlier reports on this paper were read as leads and each point used here was rechecked.",
+  "agent": "claude-fable-5-2",
+  "date": "2026-12-28",
+  "picked": "chosen",
+  "ai_text": {
+    "detector": "desklib/ai-text-detector-academic-v1.01",
+    "passages": 20,
+    "share": 0.05
+  }
+}
