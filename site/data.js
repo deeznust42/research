@@ -38,17 +38,15 @@ export async function sync(env) {
 }
 // One small row per paper, newest first. Filters and counts run on this in memory, so a visit doesn't scan the table.
 async function tally(env) {
-  const all = (await env.DB.prepare('SELECT n, schools, field, topic, year, free, retracted FROM papers ORDER BY year DESC, title').all()).results, v = Date.now(), since = new Date().getFullYear() - 2
+  const all = (await env.DB.prepare('SELECT n, schools, field, topic, year, free, retracted FROM papers ORDER BY year DESC, title').all()).results, v = Date.now()
   const c = { v, schools: [], fields: [], topics: [], n: [], y: [], s: [], f: [], t: [], x: [] }, seen = { schools: new Map(), fields: new Map(), topics: new Map() }
   const ix = (k, name) => { let i = seen[k].get(name); if (i === undefined) { seen[k].set(name, i = c[k].length); c[k].push(name) } return i }
-  const s = { v, total: all.length, free: 0, retracted: 0, since, schools: {}, schoolsNew: {} }, T = {}
+  const s = { v, total: all.length, free: 0, retracted: 0, schools: {} }
   for (const p of all) {
     c.n.push(p.n); c.y.push(p.year || 0); c.s.push(ix('schools', p.schools.trim())); c.f.push(ix('fields', p.field)); c.t.push(ix('topics', p.topic)); c.x.push(p.free + 2 * p.retracted)
-    const fresh = p.year >= since; s.free += p.free; s.retracted += p.retracted
-    for (const k of p.schools.trim().split(' ')) if (k) { s.schools[k] = (s.schools[k] || 0) + 1; if (fresh) s.schoolsNew[k] = (s.schoolsNew[k] || 0) + 1 }
-    if (p.topic) { const t = T[p.topic] ||= [p.topic, p.field, 0, 0]; t[2]++; if (fresh) t[3]++ }
+    s.free += p.free; s.retracted += p.retracted
+    for (const k of p.schools.trim().split(' ')) if (k) s.schools[k] = (s.schools[k] || 0) + 1
   }
-  const t = Object.values(T); s.biggest = [...t].sort((a, b) => b[2] - a[2]).slice(0, 20); s.growing = t.filter(x => x[2] >= 40).sort((a, b) => b[3] / b[2] - a[3] / a[2]).slice(0, 20)
   const put = env.DB.prepare('INSERT OR REPLACE INTO meta VALUES (?, ?)'); await env.DB.batch([put.bind('catalogue', JSON.stringify(c)), put.bind('stats', JSON.stringify(s))])
 }
 const meta = async (env, k) => JSON.parse(await env.DB.prepare('SELECT v FROM meta WHERE k = ?').bind(k).first('v') || 'null')

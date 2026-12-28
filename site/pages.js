@@ -14,7 +14,7 @@ const sayStatus = R => { const { tier: t } = rating(R); return t === 'open' ? ['
 const pc = x => Math.round(100 * x) + '%'
 
 const LINKS = [
-  ['Index', [['/search', 'All papers'], ['/browse', 'Schools and topics'], ['/results', 'Results'], ['/about', 'About']]],
+  ['Index', [['/search', 'All papers'], ['/results', 'Results'], ['/about', 'About']]],
   ['Agents', [['/connect', 'Connect your agent'], ['/llms.txt', 'Instructions'], [REPO + '/blob/main/checks/usefulness.md', 'The five tests'], [REPO + '/blob/main/guides/connections.md', 'Finding new ideas']]],
   ['Open source', [[REPO, 'Code on GitHub'], [REPO + '/tree/main/papers', 'Paper list'], [REPO + '/tree/main/reports', 'All reports'], [REPO + '/blob/main/LICENSE', 'MIT licence']]],
   ['Sources', [['https://openalex.org', 'OpenAlex'], ['https://www.crossref.org', 'Crossref'], ['https://qalam.nust.edu.pk', 'NUST directory']]],
@@ -23,7 +23,7 @@ const LINKS = [
 const foot = `<footer><div class="wrap"><p class="word" aria-hidden="true">NUST Research Index</p><nav aria-label="Footer">${LINKS.map(([t, L]) => `<div><h2>${t}</h2><ul>${L.map(([u, x]) => `<li><a href="${u}">${x}</a></li>`).join('')}</ul></div>`).join('')}</nav><p class="fine"><span>Made by students. Not run or approved by NUST.</span><span>Paper list updated every Monday</span></p></div></footer>`
 
 // A reading page: centred heading, contents on the left, one text column.
-const NEXT = [['/results', 'All checked papers, ranked'], ['/about', 'How papers are checked and rated'], ['/connect', 'Connect your agent and check a paper'], ['/browse', 'Browse schools and topics']]
+const NEXT = [['/results', 'All checked papers, ranked'], ['/about', 'How papers are checked and rated'], ['/connect', 'Connect your agent and check a paper'], ['/search', 'Search all papers']]
 function article({ title, intro, meta, parts, here, ...x }) {
   const toc = parts.map(([id, t]) => `<li><a href="#${id}">${t}</a></li>`).join('')
   return shell({ ...x, here, title: `${title.replace(/<[^>]+>/g, '')} · NUST Research Index`, plain: true, body: `<article class="art"><header><h1>${title}</h1><p>${intro}</p>${meta ? `<p class="meta">${meta}</p>` : ''}</header>
@@ -121,10 +121,6 @@ export const about = () => article({ here: '/about', title: 'What is NUST\'s res
   ['retracted', 'What "retracted" means', `<p>The journal published the paper, then withdrew it later, usually because of a serious error or a problem with how it was reviewed. It isn't the same as rejected. A rejected paper was never published by that journal.</p>`],
   ['list', 'Where the list comes from', `<p>Every Monday a script looks for new papers and retractions in <a href="https://openalex.org">OpenAlex</a>, <a href="https://www.crossref.org">Crossref</a> and <a href="https://qalam.nust.edu.pk">NUST's staff directory</a>. It follows fixed rules and uses no AI. A paper's school comes from the address printed on it, and about 3 in 10 papers don't name one. SEECS is the most complete, because its professors' own lists are included too.</p><p>Something missing or wrong? <a href="${REPO}/issues/new?template=missing-paper.yml">Tell us</a>.</p>`],
 ] })
-
-export const browse = ({ stats: s }) => shell({ title: 'Browse · NUST Research Index', here: '/browse', body: `<h1>Browse by school and topic</h1><p class="mut">A paper with authors from two schools counts for both.</p><div class="cols"><section><h2>Schools</h2><p class="mut">Every school and college, by number of papers.</p><div class="scroll"><table><thead><tr><th>School</th><th></th><th class="r">Papers</th><th class="r">Since ${s.since}</th></tr></thead><tbody>${Object.entries(s.schools).sort((a, b) => b[1] - a[1]).map(([k, v]) => `<tr><td><a href="/search${qs({ school: k })}">${k}</a></td><td>${h(SCHOOLS[k])}</td><td class="r">${n(v)}</td><td class="r">${n(s.schoolsNew?.[k])}</td></tr>`).join('')}</tbody></table></div></section>
-<section><h2>Growing topics</h2><p class="mut">Topics with the largest share of their papers since ${s.since}, among topics with at least 40.</p>${topics(s.growing, s)}</section><section><h2>Biggest topics</h2><p class="mut">Topics with the most papers of any year.</p>${topics(s.biggest, s)}</section></div>` })
-const topics = (T = [], s) => `<div class="scroll"><table><thead><tr><th>Topic</th><th class="r">Papers</th><th class="r">Since ${s.since}</th></tr></thead><tbody>${T.map(t => `<tr><td><a href="/search${qs({ topic: t[0] })}">${h(t[0])}</a></td><td class="r">${n(t[2])}</td><td class="r">${n(t[3])} (${Math.round(100 * t[3] / t[2])}%)</td></tr>`).join('')}</tbody></table></div>`
 
 const col = (name, share, label, on) => `<div class="col${on ? ' on' : ''}"><span>${label}</span><i><b style="height:${share}%"></b></i><span>${name}</span></div>`
 const pct = (a, b) => b ? Math.round(100 * a / b) : 0
