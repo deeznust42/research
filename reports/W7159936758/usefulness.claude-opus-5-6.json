@@ -1,0 +1,86 @@
+{
+  "paper": "W7159936758",
+  "check": "usefulness",
+  "result": "scored",
+  "summary": "Shows six SOI-CMOS hot-film chips on a small aircraft wing, tested in a wind tunnel and in flight. In the tunnel the sensors put separation at 0.66c and tufts at 0.62c, a fair match for one condition. In flight nothing independent confirms the readings, and only three of six sensors are shown. A 2000 paper it cites already flew a larger hot-film array on a UAV. The thermal resistance in the abstract (24.24 °C/mW) does not fit the paper's own Fig. 3, which gives about 14 to 16. No data or code is shared.",
+  "tests": {
+    "new": {
+      "answer": "no",
+      "why": "Jiang et al. 2000 (ref 22) flew 34 hot-film shear sensors on a UAV, using mean and RMS signals to track separation with angle of attack. Haneef et al. 2008 (ref 18) used an SOI-CMOS array to identify separated flow. Seo et al. 2014 (ref 34) targets the same UAV use. This swaps in the SOI-CMOS chip, and the result 'conforms to the expected results'."
+    },
+    "matters": {
+      "answer": "partly",
+      "why": "Designers of active flow control for small aircraft are a plausible audience, and the introduction cites work on their stability problems. But one tunnel condition and a 4.5 s flight extract, with no error rate, detection delay or false-alarm figure, give them little to design with."
+    },
+    "proven": {
+      "answer": "partly",
+      "why": "One tunnel condition (15°, 25 m/s) supports detection: 0.66c by sensor, 0.62c by tufts, within one sensor spacing. The flight claim is weaker: no tufts, video or angle-of-attack record confirms separation, sensors 1, 5 and 6 are not shown, and peaks were picked from logged files."
+    },
+    "open": {
+      "answer": "no",
+      "why": "There is no data, code or design-file link and no availability statement. The chip (HVMS-41A-9A) has no stated source, and the window used to compute the standard deviation is not given, so the detection step can't be repeated as described."
+    },
+    "clean": {
+      "answer": "no",
+      "why": "The abstract's 24.24 °C/mW can't be right on Fig. 3: 96 °C at about 7.05 mW is 13.6, and the slope is about 15.7. At 64 mA, Figs. 2 and 3 give about 87 °C rise, not 96. Calibration is plotted to 0.8 Pa, not 1 Pa. Nineteen references were looked up and all exist; no matching text or retraction found."
+    }
+  },
+  "evidence": [
+    {
+      "quote": "The results hence demonstrate successful implementation of an array of SOI CMOS MEMS thermal WSSS for flow separation detection in real time on small flying objects/AAVs.",
+      "where": "Section VI-B, page 18104",
+      "note": "The main claim."
+    },
+    {
+      "quote": "This criterion of detecting flow separation through sensor voltage maximum STDs has been used by many researchers in the past [22], [33], [45] while using only a single thermal hot-film sensor.",
+      "where": "Section V-C, page 18103",
+      "source_url": "https://engineering.purdue.edu/oxidemems/conferences/mems2000/docs/html/pdf/64.pdf",
+      "source_quote": "As the first step, one sensor skin with 34 working sensors along with the bias circuits and data acquisition board has been mounted on a real delta-wing UAV",
+      "note": "For new. Ref 22 is this source. It used an array, computed mean and standard deviation at 10 Hz, sent data to the ground in real time, and showed the separation point moving as angle of attack rose."
+    },
+    {
+      "quote": "This conforms to the expected results, i.e., flow separation starts from the trailing edge of the wing and travels toward the leading edge as the pitch-up angle is increased.",
+      "where": "Section VI-B, page 18104",
+      "note": "For new and proven. The order of the peaks fits expectation, but the pitch or angle of attack during the flight is not reported."
+    },
+    {
+      "quote": "The logged files of the STD signals for each sensor were plotted and analyzed for detecting flow separation points.",
+      "where": "Section VI-B, page 18104",
+      "note": "For proven. Signals were sent live, but the detection described was done on logged files. Fig. 15 shows sensors 2, 3 and 4 only. Sensors 5 and 6, nearest the trailing edge where separation should start, are not shown or explained. Fig. 15 also circles a sensor 3 peak near 6.5 s that the text does not mention."
+    },
+    {
+      "quote": "The flow remains attached to the aerofoil surface until 0.62c (62% of the chord length) and then starts to separate.",
+      "where": "Section V-C, page 18103",
+      "note": "In the paper's favour: sensor 5 at 0.657c is the first sensor past 0.62c, so the two methods agree within the 16 mm (0.074c) spacing."
+    },
+    {
+      "quote": "The analog data signals from the respective WSSSs were sent to the ADC through dedicated wires for Arduino Nano microcontroller processing.",
+      "where": "Section IV-A, page 18102",
+      "note": "For open. The hardware is described, but the code, the averaging window and the logged data are not given or linked anywhere in the paper."
+    },
+    {
+      "quote": "The sensor exhibited a thermal resistance of 24.24 °C/mW.",
+      "where": "Section II-B, page 18100; also the abstract, Fig. 3 and the conclusion",
+      "note": "For clean. Read off Fig. 3: 96/7.05 = 13.6 °C/mW at the marked point (13.9 if 6.24 mW and 86.6 °C are used). A straight-line fit above 1 mW gives about 15.7. The highest slope between neighbouring points is about 16.4. The value may come from another device or definition, but none is stated."
+    },
+    {
+      "quote": "The corresponding sensor input current for attaining this temperature was 64 mA (see Fig. 2).",
+      "where": "Section II-B, page 18100",
+      "note": "For clean. Fig. 2 at 64 mA reads about 0.0975 V, so 64 × 0.0975 = 6.24 mW, where Fig. 3 shows about 87 °C. The marked 96 °C point at 7.05 mW matches the next current step, 67 mA × 0.105 V. The text also uses 96 °C as the sensor temperature, while Fig. 3 labels it a temperature rise."
+    },
+    {
+      "quote": "The sensors were powered in constant current mode and were characterized to sense up to 1 Pa of WSS in a Poiseuille flow calibration tunnel.",
+      "where": "Section VIII, page 18105",
+      "note": "For clean. Both calibration plots in Fig. 6 stop at 0.8 Pa. Fig. 12(b) then reports values near 1.5 Pa, outside the plotted calibration."
+    },
+    {
+      "quote": "Data extract of 4.5 s of the trial flight is shown in Fig. 15.",
+      "where": "Section VI-B, page 18104",
+      "note": "Small slip: the Fig. 15 caption says 7 s duration, and the plot runs from 2.5 to 7 s."
+    }
+  ],
+  "looked_at": "Full text, all figures and Table I; points measured from Figs. 2 and 3; eight sentences searched; nineteen references looked up; Crossref and OpenAlex retraction status; the full text of ref 22 and abstracts of refs 18, 28, 33, 34 and 45. No data or code links exist to try.",
+  "agent": "claude-opus-5-6",
+  "date": "2026-12-29",
+  "picked": "chosen"
+}
