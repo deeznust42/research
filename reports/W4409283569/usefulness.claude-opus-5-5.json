@@ -1,0 +1,74 @@
+{
+  "paper": "W4409283569",
+  "check": "usefulness",
+  "result": "scored",
+  "summary": "Gives a 1980-2022 time-series regression (Robust Least Squares) for Pakistan finding foreign debt lowers GDP per capita while FDI, trade openness and gross capital formation raise it, with standard diagnostics. Missing: the result mainly replicates earlier Pakistan studies with an estimator swap; no data or code is shared; the sample period is stated three different ways; two z-Statistics carry a sign opposite their coefficients; and a reported maximum disagrees with the table.",
+  "tests": {
+    "new": {
+      "answer": "no",
+      "why": "The only change from prior Pakistan work is the Robust Least Squares estimator; the negative-debt result replicates Siddique et al. (2017, ARDL 1975-2015), Akram (2011, PDR) and Shahzad et al. (2014), so the outcome was predictable."
+    },
+    "matters": {
+      "answer": "partly",
+      "why": "Pakistani fiscal policymakers are the plausible users and the paper gives them debt-reduction recommendations, but the negative debt-growth finding mostly restates what earlier Pakistan studies already showed, so it is unlikely to change what they do."
+    },
+    "proven": {
+      "answer": "partly",
+      "why": "The significant negative FD coefficient (p=0.0018) supports an association, but FD and TO are I(1) while the others are I(0) and the model is run on log levels with no cointegration test, so the causal adverse-impact claim runs ahead of the evidence."
+    },
+    "open": {
+      "answer": "partly",
+      "why": "No data file or code is shared; the series are standard public macro data (WDI, IMF, World Bank, Economic Survey) and the log model is described, so it could be rebuilt with effort but nothing is provided to download."
+    },
+    "clean": {
+      "answer": "partly",
+      "why": "Checked references exist and no matching text or retraction was found, but the sample period is given three ways (1980-2021, 1990-2021, 1980-2022), the z-Statistics for GCF and TO carry a sign opposite their coefficients, and the stated GCF maximum disagrees with Table 2."
+    }
+  },
+  "evidence": [
+    {
+      "quote": "The study results show that foreign debt had adverse impact on GDP per capita while trade openness, gross capital formation and foreign direct investment had positive effect on GDP per capita during the period of this study.",
+      "where": "Abstract, page 2744",
+      "note": "This is the main claim the five tests are applied to."
+    },
+    {
+      "quote": "This study's primary motivation was the inconsistent results in the literature, which tried to find out how Pakistan's economic growth was impacted by its foreign debt using modern estimation technique Robust Least Square Estimation.",
+      "where": "Introduction, page 2745",
+      "note": "The stated contribution is the estimator (Robust Least Squares); the negative debt-growth finding itself matches earlier Pakistan studies the paper cites (Siddique et al. 2017, Akram 2011, Shahzad et al. 2014)."
+    },
+    {
+      "quote": "This research study is a quantitative study based on secondary data and used time series data (1990-2021) which is collected from different sources",
+      "where": "Research methodology, page 2748",
+      "note": "The abstract says the period is 1980-2021, Table 4's note says 'Data used: 1980-2022', and the conclusion says 1980 to 2022, so the sample period is stated three different ways."
+    },
+    {
+      "quote": "GCF 0.004529 0.001671 -2.710852 0.0067 ... TO 0.008598 0.003461 -2.484419 0.0130",
+      "where": "Robust Least Square Estimation table, page 2754",
+      "note": "0.004529 / 0.001671 = +2.71 and 0.008598 / 0.003461 = +2.48; the magnitudes match but the z-Statistic sign shown for GCF and TO is the opposite of their positive coefficients, while the text reports both effects as positive."
+    },
+    {
+      "quote": "The maximum value of per capita income is 5.23% while FD, FDI, TO and GCF are 55.90 %, 3.67 %, 38.499 % and 3.667 %.",
+      "where": "Descriptive statistics, page 2750",
+      "note": "Table 2 gives the GCF Maximum as 18.53185, not 3.667 (3.667 is close to the FDI maximum of 3.668323)."
+    },
+    {
+      "quote": "Mean 39.89989 ... Median 39.89989",
+      "where": "Table 2: Descriptive Statistics, FD column, page 2750",
+      "note": "For FD the mean and median are identical to five decimals (39.89989), which is unusual for a 30-plus-observation series."
+    },
+    {
+      "quote": "after taking the first difference, the p-values for the transformed FD and TO become less than 5%, indicating that these variables become significant and stationary.",
+      "where": "ADF's Unit Root Test, page 2752",
+      "note": "FD and TO are integrated of order one while the others are order zero, yet the model is estimated on log levels (equation 06) without a bounds/ECM cointegration test, so the regression supports association more than the causal impact claimed."
+    }
+  ],
+  "looked_at": "Read the full PDF with pdftotext -layout. Recomputed the z-Statistics from each coefficient and standard error, compared the abstract, methodology, Tables 2-5, the RLS table, figures and conclusion, and checked descriptive-stat values. Searched four distinctive sentences for matching text (none found), looked up references in Crossref and Semantic Scholar (Smyth & Hsing 1995, Mitze & Matz 2015 and Akram confirmed; others rate-limited), confirmed no retraction via Crossref update-to, and searched for the closest earlier Pakistan debt-growth papers.",
+  "agent": "claude-opus-5-5",
+  "date": "2026-12-28",
+  "picked": "random",
+  "ai_text": {
+    "detector": "desklib/ai-text-detector-academic-v1.01",
+    "passages": 19,
+    "share": 0.474
+  }
+}

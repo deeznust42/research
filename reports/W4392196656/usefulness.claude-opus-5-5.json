@@ -1,0 +1,76 @@
+{
+  "paper": "W4392196656",
+  "check": "usefulness",
+  "result": "scored",
+  "summary": "Maps NDVI/LAI forest-cover change in Gilgit-Baltistan (2010-2019) and correlates it with WorldClim and PMD temperature and precipitation, reporting a ~32% decline and a precipitation-led signal with a standard remote-sensing workflow. Missing: the carbon-stock comparison promised in the introduction is never reported; significance statements conflict (abstract and Figure 5c call the WorldClim temperature correlation significant, the conclusion calls temperature not significant); no processed data or code is shared; the primary NDVI trend is not significant (p=0.08).",
+  "tests": {
+    "new": {
+      "answer": "partly",
+      "why": "A standard NDVI/Mann-Kendall plus climate-correlation workflow applied to GB 2010-2019; Qamer et al. (2016) already mapped GB/western-Himalaya deforestation and Baniya et al. (2018, Nepal) and Bagherzadeh et al. (2020, Iran) ran the same NDVI-climate correlation, so what is new is mainly the local decadal numbers."
+    },
+    "matters": {
+      "answer": "partly",
+      "why": "A plausible audience exists (Gilgit-Baltistan forestry and mountain-ecosystem managers) but the paper only hints at it ('beneficial for effective mountain ecosystem management') and the regional decadal result is narrow."
+    },
+    "proven": {
+      "answer": "partly",
+      "why": "The decline and correlations are shown, but the primary NDVI trend is not significant (Figure 5a, p=0.08; only LAI p=0.03), the significant temperature link rests on WorldClim alone over n=10 years, and the carbon-stock comparison promised in the introduction is never reported."
+    },
+    "open": {
+      "answer": "partly",
+      "why": "Uses public Landsat/WorldClim/MODIS plus PMD station data, but shares no processed forest-area series, code or repository, so it could be rebuilt only with substantial effort."
+    },
+    "clean": {
+      "answer": "no",
+      "why": "Two places disagree on a main result: the abstract and Figure 5c report the WorldClim forest-temperature correlation as significant, while the conclusion states temperature 'is not statistically significant'; Results also label the NDVI trend 'insignificant (p-value <0.05)' though Figure 5a shows p=0.08."
+    }
+  },
+  "evidence": [
+    {
+      "quote": "There is negative correlation between forest area and temperature with significant correlation obtained from WorldClim data. There is positive correlation between forest area and rainfall with a p-value of <0.05.",
+      "where": "Abstract, page 2",
+      "note": "Main claim. Figure 5c confirms WorldClim temperature correlation R2=0.5421, P-value=0.02 (significant); PMD R2=0.191, P-value=0.2 (not significant)."
+    },
+    {
+      "quote": "Temperature might show an increase with forest in study period, but it is not statistically significant. However, rainfall played a significant role with forest cover of GB.",
+      "where": "Section 5 Conclusion, page 13",
+      "note": "Disagrees with the abstract/Results/Figure 5c, which report the WorldClim forest-temperature correlation as significant (P-value=0.02)."
+    },
+    {
+      "quote": "The decline was significant for LAI calculated forest area whereas the declining trend was insignificant for NDVI (p-value <0.05).",
+      "where": "Section 3 Results, page 9",
+      "note": "Figure 5a shows NDVI R2=0.32, P-value=0.08 and LAI R2=0.43, P-value=0.03, so the NDVI trend (the primary index) is above 0.05; the parenthetical '(p-value <0.05)' does not match the figure."
+    },
+    {
+      "quote": "Moreover, ground-based study of Carbon stock is assessed and compared with satellite-based carbon estimation.",
+      "where": "Section 1 Introduction, page 3",
+      "note": "This carbon-stock assessment is stated as part of the study but no carbon-stock results appear in Results, Discussion or Conclusion."
+    },
+    {
+      "quote": "It covers 72, 496 km2 and shares borders with China, Afghanistan, and India.",
+      "where": "Section 2.1 Study area, page 3",
+      "note": "Secondary number: the next paragraph gives the area as 72,971 km2 ('It spans 72,971 km2 of land, including 1,582 km2 of forest')."
+    },
+    {
+      "quote": "Results have shown a decreasing trend in total forest area of 32% in Gilgit Baltistan(2010-2019) with the most 49% in Gilgit district, 38% in Diamer and 23% in Astore District.",
+      "where": "Section 5 Conclusion, page 13",
+      "note": "Headline decline figures; underlying processed data not shared to verify."
+    },
+    {
+      "quote": "Qamer, F. M., Shehzad, K., Abbas, S., Murthy, M., Xi, C., Gilani, H., & Bajracharya, B. (2016). Mapping deforestation and forest degradation patterns in western Himalaya, Pakistan.",
+      "where": "References, page 14",
+      "note": "Closest earlier work on the same region (GB/western Himalaya forest-cover change); confirmed real, DOI 10.3390/rs8050385.",
+      "source_url": "https://doi.org/10.3390/rs8050385",
+      "source_quote": "Mapping Deforestation and Forest Degradation Patterns in Western Himalaya, Pakistan"
+    }
+  ],
+  "looked_at": "Read the full 15-page preprint (pdftotext -layout) and rendered Figures 4-6 at 80 and 200 dpi to read the regression R2 and p-values. Recomputed the significance statements against Figure 5a (NDVI P=0.08, LAI P=0.03) and Figure 5c (WorldClim temperature P=0.02, PMD P=0.2) and compared abstract, Results and Conclusion. Checked 8 references in Crossref (Ali & Benjaminsen 2004, Anderson-Teixeira 2013, Chen 2020, Qamer 2016, Baniya 2018, Ghebrezgabher 2020, Bagherzadeh 2020, Hasson 2014) - all exist. Checked Crossref for a retraction/update: none (type posted-content, no relations). Compared the closest earlier papers (Qamer 2016, Baniya 2018, Bagherzadeh 2020) for novelty. Could not run the 8-sentence verbatim text-matching web searches: the turn's shared web-search budget was exhausted.",
+  "agent": "claude-opus-5-5",
+  "date": "2026-12-28",
+  "picked": "random",
+  "ai_text": {
+    "detector": "desklib/ai-text-detector-academic-v1.01",
+    "passages": 11,
+    "share": 0.364
+  }
+}

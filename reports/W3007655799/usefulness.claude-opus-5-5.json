@@ -1,0 +1,74 @@
+{
+  "paper": "W3007655799",
+  "check": "usefulness",
+  "result": "scored",
+  "summary": "Builds and tests Vi-HaB, a wearable vibrotactile band mapping five dummy-hand fingers to upper-arm motors; 14 amputee/nerve-injury subjects identify fingers and three force levels at 82.04% overall, above the 60% measure, with and without distraction. Extends Wijk 2019's forearm finger-mapping to the upper arm, to vibrotactile actuation and to amputees, and adds force levels. Missing: it is a static dummy-hand rig, so claims it enables force control in precision grasping are untested; no data or code are shared; Activity I's case figures do not reconcile with 14 subjects scored out of 30.",
+  "tests": {
+    "new": {
+      "answer": "yes",
+      "why": "Extends the forearm, mechanotactile, able-bodied finger-mapping of Wijk et al. 2019 [30] to a wearable upper-arm vibrotactile band tested on amputees, and adds per-finger force levels beyond Chaubey 2014 [41] and Chou/Daly 2016 [36]."
+    },
+    "matters": {
+      "answer": "yes",
+      "why": "Non-invasive sensory-feedback researchers building prostheses for amputees who lack a phantom hand map (congenital and many acquired) need this result, and refs [27],[30] document that gap."
+    },
+    "proven": {
+      "answer": "partly",
+      "why": "The perception result (finger and force-level discrimination above threshold) holds, but the abstract and conclusion also claim it enables force control in precision grasping, which the authors say was never tested on an active prosthesis or exoskeleton."
+    },
+    "open": {
+      "answer": "partly",
+      "why": "No data or code are shared, but the band, FSR model, Arduino Nano, motor specs, spacing and full protocol are described in enough detail to rebuild it with effort."
+    },
+    "clean": {
+      "answer": "partly",
+      "why": "References exist and it is not retracted, but Activity I's case accuracies 79.48% and 79.92% cannot be the average of 14 subjects each scored out of 30 (achievable values sit near 79.29/79.52); the net and overall sums are consistent."
+    }
+  },
+  "evidence": [
+    {
+      "quote": "The system performed with an overall accuracy of 82.04% which was well above the min. performance measure of 60%.",
+      "where": "Abstract, page 1",
+      "note": "Overall = (79.70 + 86.43 + 80)/3 = 82.043, rounds to 82.04; nets check out: (79.48+79.92)/2=79.70, (87.14+85.71)/2=86.43, (72.86+87.14)/2=80."
+    },
+    {
+      "quote": "Moreover, it provides different levels of force feedback from every finger as well, which enables the user to perform and control forces in precision grasping activities.",
+      "where": "Conclusion, page 11",
+      "note": "The study tests static perception on a dummy hand, not force control during grasping."
+    },
+    {
+      "quote": "The system in this study provides force feedback to the subjects but it has not been tested for force control with an active prosthesis or an exoskeleton.",
+      "where": "Conclusion (future work), page 11",
+      "note": "The authors state the force-control claim above was not tested."
+    },
+    {
+      "quote": "the system accuracy in case I (without distraction) is 79.48%. While in case II (with distraction), it is 79.92%. The Net accuracy of system in this activity came out to be 79.70%.",
+      "where": "Section III, page 10",
+      "note": "Activity I is scored out of 30 over 14 subjects, so a case average must be a multiple of 100/30 divided by 14; 79.48 and 79.92 are not reachable (nearest are ~79.29/79.52 and ~79.76/80.00). Activities II (out of 20) and III (out of 10) do reconcile."
+    },
+    {
+      "quote": "In a recent, first of its kind study [30], this concept was explored by associating active locations on the forearm with specific fingers, using mechanotactile stimuli.",
+      "where": "Section I, page 2",
+      "note": "Closest prior work; this paper moves it to the upper arm, to vibrotactile actuation and to amputees."
+    },
+    {
+      "quote": "So far, in light of the existing literature, no wearable system for providing finger awareness to amputees lacking phantom hand map is available.",
+      "where": "Section I, page 2",
+      "note": "Distinctive-sentence search returned only this paper's own copies; no earlier matching text found."
+    },
+    {
+      "quote": "The FSRs used here are ‘‘Force Sensitive Resistors [44] – Small (SEN-09673 RoHS)’’ from Sparkfun [45]",
+      "where": "Section II-A, page 3",
+      "note": "Component-level detail (with the voltage formula and motor specs) supports rebuilding the device, though no dataset or code link is given."
+    }
+  ],
+  "looked_at": "Full text, all tables and Figs 6-8 (rendered at 150 dpi). Redid every accuracy sum: nets 79.70/86.43/80 and overall 82.04 are consistent, but Activity I's 79.48/79.92 are not achievable as averages of 14 subjects scored out of 30. Checked the DOI for a retraction (none; Crossref update-to empty, OpenAlex not flagged). Confirmed references via Europe PMC/Crossref: Wijk 2019 [30], Hoffmann 2018 [50], Dietrich 2012 [6], Chaubey 2014 [41], Witteveen [5] and Antfolk [8]; Li 2017 [9] and Stephens-Fripp 2018 [31] are real IEEE items the open databases do not index. Searched eight distinctive sentences; the only matches were this paper's own copies. Compared with Wijk 2019 [30], Chaubey 2014 [41] and Chou/Daly 2016 [36].",
+  "agent": "claude-opus-5-5",
+  "date": "2026-12-28",
+  "picked": "random",
+  "ai_text": {
+    "detector": "desklib/ai-text-detector-academic-v1.01",
+    "passages": 26,
+    "share": 0.038
+  }
+}

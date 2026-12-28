@@ -1,0 +1,79 @@
+{
+  "paper": "W7133307688",
+  "check": "usefulness",
+  "result": "scored",
+  "summary": "Gives a multi-task neural network that jointly predicts K-Means engagement clusters (Low/Medium/High) and final grade from 14,003 merged Kaggle records, with SHAP feature attributions; the dataset downloads from Zenodo. The reported ~99%/98% accuracy largely reflects predicting the model's own clustering labels and using ExamScore to predict FinalGrade, and the claim that joint multi-task modeling beats single-task models is tested against no single-task baseline on the same data.",
+  "tests": {
+    "new": {
+      "answer": "partly",
+      "why": "Combines known pieces, K-Means engagement labels plus a shared multi-task network and SHAP, already used separately by Pecuchova & Drlik [22] (engagement clustering for dropout) and Alnasyan et al. [16] (SHAP); joining engagement and grade prediction adds a little."
+    },
+    "matters": {
+      "answer": "partly",
+      "why": "It names adaptive-learning and at-risk-detection users, but a result built on merged Kaggle data with inputs that largely contain the targets would not change what practitioners do."
+    },
+    "proven": {
+      "answer": "no",
+      "why": "The ~99%/98% accuracy predicts the model's own K-Means labels and uses ExamScore to predict FinalGrade, and the claimed advantage over single-task models rests on no single-task baseline."
+    },
+    "open": {
+      "answer": "yes",
+      "why": "The 14,003-record dataset downloads today from the Zenodo link in the Data Availability Statement; model code is not shared but the data is obtainable."
+    },
+    "clean": {
+      "answer": "partly",
+      "why": "Table 3 matches the abstract and all twelve checked references exist; only small slips, reference [11] is never cited in the text and two different SHAP panels are both labelled 6(a)."
+    }
+  },
+  "evidence": [
+    {
+      "quote": "the predictive performance is strong with an engagement classification accuracy of about 99 % and the final grade prediction of about 98 % with weighted precision, recall and F1-scores of over 0.97",
+      "where": "Abstract, page 47",
+      "note": "Main claim; matches Table 3 (engagement test 98.9, grade test 98.4), so numbers are internally consistent."
+    },
+    {
+      "quote": "According to the results of the clustering, the level of engagement was divided into the Low, Medium, and High, which constituted the target variable of the engagement classification in the multi-task learning model.",
+      "where": "Methodology, Data-Driven Engagement Label Construction, page 51",
+      "note": "The engagement target is the K-Means output of the behavioral features that are also the model inputs, so the ~99% engagement accuracy reflects predicting self-generated labels."
+    },
+    {
+      "quote": "Six behavioral variables that included Study Hours, Attendance, Discussions, Assignment Completion, Online Courses and EduTech usage were used to indicate active learning involvement and interaction with technology.",
+      "where": "Methodology, page 50",
+      "note": "These are the features clustered into the engagement labels, and the same feature set feeds the shared network that predicts those labels."
+    },
+    {
+      "quote": "Data-driven engagement profiles are made using behavioral features, whereas FinalGrade is the main target on performance prediction.",
+      "where": "Methodology, Dataset Overview, page 50",
+      "note": "Only FinalGrade is removed as target, so ExamScore stays an input used to predict the grade."
+    },
+    {
+      "quote": "ExamScore turns out to become the most significant predictor, then there are EduTech usage, AssignmentCompletion, and Attendance",
+      "where": "Results, Figure 6 analysis, page 54",
+      "note": "FinalGrade (Table 1: Final academic grade) is predicted chiefly from ExamScore, which it is largely a function of, so the ~98% grade accuracy is close to built in."
+    },
+    {
+      "quote": "modeling engagement and academic performance using a common multi-task learning environment contributes much more predictive robustness and interpretability than when the two are modeled using individual-task models",
+      "where": "Discussion, page 54",
+      "note": "The superiority claim over single-task models; no single-task baseline on the same data is reported, and Table 4 only summarizes other studies on different datasets."
+    },
+    {
+      "quote": "Subfigure 6(a) gives a local SHAP waterfall plot of an individual student",
+      "where": "Results, Figure 6 analysis, page 54",
+      "note": "Small slip: the preceding global summary panel is also labelled 'Subfigure 6(a)'."
+    },
+    {
+      "quote": "[11] J. J. Sosa-Alonso, D. Lopez-Aguilar, P. R. Alvarez-Perez, and O. Gonzalez-Morales",
+      "where": "References, page 55",
+      "note": "Reference [11] exists (doi 10.1080/03075079.2025.2462675, verified) but is never cited in the body text; small slip only."
+    }
+  ],
+  "looked_at": "Full text, tables and references; redid the metric-to-abstract comparison; opened the Zenodo dataset (merged from two Kaggle sets, 14,003 records) and checked the paper DOI in Crossref (no retraction); verified twelve reference DOIs in Crossref (all exist); searched several distinctive sentences in quotes for matching text (none found); compared with KANFormer [16], Pecuchova & Drlik [22], Chicon et al. [24] and other multi-task education-prediction models.",
+  "agent": "claude-opus-5-5",
+  "date": "2026-12-28",
+  "picked": "random",
+  "ai_text": {
+    "detector": "desklib/ai-text-detector-academic-v1.01",
+    "passages": 14,
+    "share": 0.5
+  }
+}

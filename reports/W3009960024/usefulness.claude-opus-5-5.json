@@ -1,0 +1,96 @@
+{
+  "paper": "W3009960024",
+  "check": "usefulness",
+  "result": "scored",
+  "summary": "Extends the three-dimensional porous-slider flow (strip and circular) by adding velocity slip and a transverse magnetic field, solved with an integral-transform (VIM-II/ADM) scheme; the no-slip, no-field case reproduces the results cited as [10]. However, the magnetic term M^2 is in the governing equations (7)-(9),(35)-(36) but absent from every solution and iteration formula (27)-(33),(42)-(46) used to produce the M^2-dependent Tables 1-2, and the only validation is the trivial no-field limit. No data or code is shared.",
+  "tests": {
+    "new": {
+      "answer": "partly",
+      "why": "Combines the slip problem of Wang (2012, 'A porous slider with velocity slip') with the no-slip integral-transform scheme of Faraz, Khan, Lu & Goodarzi (2019, Symmetry) and adds a transverse magnetic term, a new parameter mix whose Lorentz-drag outcome the paper itself calls expected."
+    },
+    "matters": {
+      "answer": "partly",
+      "why": "Researchers on analytical porous-slider and MHD-lubrication solutions in the Skalak-Wang line could build on it, but the stated use is only 'various technological problems related to porous sliders' and the added magnetic parameter narrows who would act on it."
+    },
+    "proven": {
+      "answer": "partly",
+      "why": "The no-slip, no-field case matches the paper cited as [10] (lift 62.334 vs 62.33), but the new slip-plus-field regime has no independent check and no convergence or error analysis, so the validation is weak."
+    },
+    "open": {
+      "answer": "na",
+      "why": "The work is an analytical derivation computed in MATHEMATICA with no dataset, notebook or code provided, so there is nothing to download, only the equations."
+    },
+    "clean": {
+      "answer": "no",
+      "why": "The magnetic term M^2 appears in governing Eqs (7)-(9)/(35)-(36) yet is absent from the solution and iteration formulas (27)-(33)/(42)-(46), while Tables 1-2 report results for M^2 up to 50, so two parts disagree on how the main magnetic result is formed; all 11 references checked exist and it is not retracted."
+    }
+  },
+  "evidence": [
+    {
+      "quote": "We found that surface slip and Reynolds number has a substantial influence on the lift and drag of long and circular sliders, whereas the magnetic effect is also noticeable.",
+      "where": "Abstract, page 1099",
+      "note": "Main claim: slip, Reynolds number and the magnetic field all affect lift and drag."
+    },
+    {
+      "quote": "ψ 1/ / = R (ψ 1ψ 3/ −ψ 3ψ 1/ ) + M 2ψ 1",
+      "where": "Eq. (8), page 1103",
+      "note": "Governing ODE for the strip slider carries the magnetic term (M^2 times psi 1); Eqs (7) and (9) carry M^2 likewise."
+    },
+    {
+      "quote": "ψ 4iv − 2 Rψ 4ψ 4/ / / − M 2ψ 4/ 0",
+      "where": "Eq. (35), page 1107",
+      "note": "Circular-slider governing ODE also carries the magnetic term (M^2); Eq. (36) does too."
+    },
+    {
+      "quote": "After applying the aforesaid method, Eqs. (35), (36) and (39) can be expressed as follows:",
+      "where": "Section 6, page 1108",
+      "note": "The solution/iteration formulas that follow (Eqs 42-46), and those for the strip slider (Eqs 27-33), contain only the R nonlinear terms; the M^2 term from the governing equations does not appear in any of them."
+    },
+    {
+      "quote": "0, 0      0       0.2    62.334    0.8962   0.9322      0.2   62.33    0.896       0.932",
+      "where": "Table 1, page 1110",
+      "note": "No-slip, no-field row (M^2 = 0): the 'Present' values match the comparison column [10] (62.334 vs 62.33, 0.8962 vs 0.896), validating only this trivial limit."
+    },
+    {
+      "quote": "0.1, 0.1    2       0.2    39.27     0.743    0.780        /      /        /           /",
+      "where": "Table 1, page 1110",
+      "note": "Rows report results for M^2 = 2, 4, 6, 10, 20, 50, yet M^2 is absent from the solution formulas (27)-(33) used to compute them; same for the circular slider in Table 2."
+    },
+    {
+      "quote": "One can use any software to solve Eqs. (40) and (41) by using ITM. In our study, we have used MATHEMATICA.",
+      "where": "Section 6, page 1109",
+      "note": "Computation is in MATHEMATICA; no notebook, code or dataset is provided."
+    },
+    {
+      "quote": "Wang [Wang (2012)] discussed the slip effects but didn’t consider the effects of the transverse magnetic field",
+      "where": "Section 1, page 1100",
+      "note": "Positions the paper as Wang's slip problem plus a magnetic field."
+    },
+    {
+      "quote": "Literature survey clearly indicates that no solutions have been given for the three-dimensional flows of this type with slip and a uniform magnetic field.",
+      "where": "Section 1, page 1101",
+      "note": "Stated gap the paper fills."
+    },
+    {
+      "quote": "These results qualitatively agree with expectation since the application of a transverse magnetic field normal to the lateral flow directions has a tendency to create a drag-like Lorentz force.",
+      "where": "Section 7, page 1115",
+      "note": "The magnetic-field effect is reported as the expected one."
+    },
+    {
+      "quote": "that the results of the present study would be useful for the understanding of various technological problems related to porous sliders, where magnetic and velocity slip are the main physical parameters.",
+      "where": "Section 8, page 1116",
+      "note": "Audience is left general.",
+      "source_url": "https://api.crossref.org/works/10.32604/cmes.2020.08389",
+      "source_quote": "update-to: None; updated-by: None (not retracted)"
+    }
+  ],
+  "looked_at": "Full text, all equations (checked against the rendered PDF pages for Eqs 7-9, 27-33, 35-36, 42-46), and Tables 1-2. Compared the no-slip, no-field rows with the cited comparison column [10]. Searched distinctive sentences from the introduction (magnetic-field/convection passage) on the web; no indexed source matched. Looked up 11 references in Crossref (all found) and checked the paper's Crossref update-to/updated-by for a retraction (none). Tried the techscience open copy; no data or code is attached.",
+  "agent": "claude-opus-5-5",
+  "date": "2026-12-28",
+  "picked": "random",
+  "ai_text": {
+    "detector": "desklib/ai-text-detector-academic-v1.01",
+    "passages": 10,
+    "share": 0.2
+  }
+}

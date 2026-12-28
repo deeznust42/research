@@ -1,0 +1,94 @@
+{
+  "paper": "W3011869416",
+  "check": "usefulness",
+  "result": "scored",
+  "summary": "Gives a MATLAB/Simulink study of a 6x6 array (poly-Si and CIGS, SP/BL/TCT) under one shading pattern plus bypass-diode, bridge and combined faults, with a number-placement relocation taken from the competence-square method of [22], and MPPT-tracked power for a grid-tied model. Missing: the summary Table 8 gives different peak powers from Tables 3-7 for most cases, only one shading pattern, no hardware check, no shared model, and the CIGS advantage is asserted more than modelled.",
+  "tests": {
+    "new": {
+      "answer": "partly",
+      "why": "The relocation is the number-placement pattern of Dhanalakshmi & Rajasekar's competence square (Energy Convers. Manage. 2018) and close to SuDoKu/optimal SuDoKu (Rani et al. 2013; Krishna & Moger 2019); the added parts are applying it to bypass-diode, bridge and combined faults and to a CIGS module model, which tells a little beyond shading-only studies."
+    },
+    "matters": {
+      "answer": "partly",
+      "why": "PV array designers choosing interconnections and layouts are a real audience, but a single 6x6 shading pattern in simulation, with small gains in most fault cases (e.g. 3.6 to 3.71 kW in Table 4), is too narrow to change what they do, and the grid section only reports MPPT-tracked power."
+    },
+    "proven": {
+      "answer": "partly",
+      "why": "Taken as given, the simulations show the relocated array giving the highest peak in F1, F2, F3 and F5 for the one pattern tested, but the conclusion that the method 'significantly improves the performance of PV system under all fault scenarios' is contradicted by the paper's own F4 result, and the CIGS advantage rests on two module parameter sets plus an untested physical explanation."
+    },
+    "open": {
+      "answer": "partly",
+      "why": "No data, model files or code are linked; module parameters (Table 2), the shading map (Figure 6) and the placement rule are given, so the Simulink study could be rebuilt with effort, but fault locations and the grid model details are thin."
+    },
+    "clean": {
+      "answer": "no",
+      "why": "Two places disagree on a main result: the summary Table 8 lists peak powers for the relocated (RM) and other arrays that differ from Tables 4, 5 and 7 for F2, F3 and F5 (e.g. polycrystalline F2 RM 3.71 kW in Table 4 vs 4.1 kW in Table 8), and the text gives yet other values; the 43 references checked all resolve and no retraction was found."
+    }
+  },
+  "evidence": [
+    {
+      "quote": "It becomes evident from the presented results that optimal reconfiguration of PV arrays can increase the power extraction from PV system with reduced number of P-V peaks.",
+      "where": "Abstract, page 1",
+      "note": "Main claim."
+    },
+    {
+      "quote": "TABLE 4. Computation of PV model for bypass diode failure under shading (F2).",
+      "where": "Table 4, page 11 (47629)",
+      "note": "Table 4 polycrystalline rows read TCT 3.6, BL 3.42, SP 3.6, RM 3.71 kW (125 V x 29.6 A = 3.70 kW, consistent). Table 8 F2 polycrystalline row reads SP 3.55, BL 3.45, TCT 3.5, RM 4.1 kW. RM gain over TCT is 3% in Table 4 but 17% in Table 8; Figure 10 shows the RM peak near 3.6 kW."
+    },
+    {
+      "quote": "TABLE 8. Comparison of the studied interconnections in PV array.",
+      "where": "Table 8, page 19 (47637)",
+      "note": "F5 polycrystalline in Table 8: SP 3.32, BL 3.41, TCT 3.53, RM 3.72 kW; Table 7 gives TCT 3.33, BL 3.23, SP 3.1, RM 3.45 kW. All four disagree. F5 CIGS: Table 8 RM 4.02 vs Table 7 RM 3.73. F3 polycrystalline SP: Table 8 2.9, Table 5 3.21, text 3.1 kW."
+    },
+    {
+      "quote": "Figure 12 and Figure 13 show that the maximum peak power (MPP) increases from 3.1 kW in SP, 3.4 kW in TCT and 3.39 kW in BL with polycrystalline PV. The multiple peaks disappeared after applying RM with increase in power to 4.05 kW.",
+      "where": "Section IV-C, pages 9-10",
+      "note": "Text values for F3 differ from both Table 5 (SP 3.21, TCT 3.44, HC 3.3, RM 4.1) and Table 8 (SP 2.9, BL 3.32, TCT 3.65, RM 4)."
+    },
+    {
+      "quote": "It is evident that CIGS performs better than polycrystalline and improves power peak with 4.9 kW in TCT, 4.25 kW in BL and 4.2 kW in SP interconnection. The adopted RM procedure improves the performance with increase in power peak to 5.2 kW.",
+      "where": "Section IV-A, page 9",
+      "note": "Table 3 CIGS gives BL 4.72 and SP 4.68 kW (300 V x 15.7 A = 4.71, 300 x 15.6 = 4.68); Table 8 gives BL 4.3, SP 4.2, RM 5.12; Figure 9 peaks look near 4.5 and 4.4 kW."
+    },
+    {
+      "quote": "The CIGS PV produces 5.8 kW in TCT, 6.15 kW in BL and 6.3 kW in SP, whereas RM produces approximately the same power peak as SP interconnection i.e. 3.6 kW.",
+      "where": "Section IV-D, page 10",
+      "note": "Table 6 gives CIGS RM 6.36 kW (225 V x 28.26 A = 6.36), not 3.6 kW."
+    },
+    {
+      "quote": "It is also clearly shown that application of the presented reconfiguration method significantly improves the performance of PV system under all fault scenarios.",
+      "where": "Section V, page 19",
+      "note": "Overclaim: the paper itself says 'It is found that the RM procedure cannot minimize power losses of PV array during bridge fault' (Section IV-D); Table 6 polycrystalline F4 RM 5.77 vs SP 5.75 kW."
+    },
+    {
+      "quote": "It is pertinent to mention that ocuurance of fault on one PV cell in CIGS PV module does not affect the generated power of the remaining cells of the module.",
+      "where": "Section IV-F, page 19",
+      "note": "Stated without a source or a model of cell-level faults; Table 2 gives both modules as five-parameter single-diode sets (n, Io, Rs, Rsh), while Section II says heterojunction cells 'may not be accurately described from the five parameter model'."
+    },
+    {
+      "quote": "The estimated value of current of all rows before reconfiguration is computed using Eq. (8) to Eq. (13).",
+      "where": "Section III and Eqs. (8)-(19), pages 6-8",
+      "note": "Before-reconfiguration sums check: 3.7, 3.6, 4.7, 5, 3.3, 3.3 (total 23.6). After: 4, 4, 4, 3.8, 3.8, 3.8 (total 23.4). Difference 0.2 comes from module 23, coloured 700 W/m2 in Figure 6(a) but 500 W/m2 in Figure 6(b); with 700 W/m2, IR2 after would be 4.2. Secondary slip."
+    },
+    {
+      "quote": "It is found that the power reduced from 8 kW to 3.1 kW in SP, 3.23 kW in HC and 3.33 kW in TCT as shown in Figure 16 and Figure 17.",
+      "where": "Section IV-E, page 11",
+      "note": "'HC' (honeycomb) is not one of the studied topologies (SP, BL, TCT); Table 5 also labels a row HC. Section IV-E also compares CIGS with 'monocrystalline' though polycrystalline was studied. Minor labelling slips."
+    },
+    {
+      "quote": "Total peak power generated in fault free operation is 8.1 kW as shown in Figure 7.",
+      "where": "Section IV, page 8",
+      "note": "36 x 225 W = 8.1 kW, consistent. Table 2: 29.2 V x 7.7 A = 224.8 W and 45 V x 5 A = 225 W, consistent."
+    }
+  ],
+  "looked_at": "Read the full PDF text and rendered pages 2, 7-21 to read Tables 1-8 and Figures 6-17. Recomputed all twelve row-current equations against the Figure 6 shading map, P = V x I for every row of Tables 3-7, and Table 2 module power; compared text, Tables 3-7, Table 8 and figures for each fault. Crossref: record shows no update-to or retraction notice; all 43 reference entries carry metadata, and 13 DOIs (refs 1, 2, 5, 7, 20, 21, 22, 27, 31, 32, 33, 39, 41) resolved with matching titles (ref 33 pages 7-8 vs Crossref 802-810). Searched 8 distinctive sentences in quotation marks on the web: no matching text found. Crossref searches for closest earlier work (competence square, SuDoKu, optimal SuDoKu, SD-PAR, TCT fault studies); Semantic Scholar returned rate limit errors; OpenAlex not used (daily limit). No data or code links exist in the paper.",
+  "agent": "claude-opus-5-5",
+  "date": "2026-12-28",
+  "picked": "random",
+  "ai_text": {
+    "detector": "desklib/ai-text-detector-academic-v1.01",
+    "passages": 20,
+    "share": 0.0
+  }
+}

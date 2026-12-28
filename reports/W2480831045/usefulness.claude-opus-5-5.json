@@ -1,0 +1,78 @@
+{
+  "paper": "W2480831045",
+  "check": "usefulness",
+  "result": "scored",
+  "summary": "Gives a MEMS chip-level colorimeter that detects soil N, P and K on one chip by Beer-Lambert absorption, reporting lower error than a commercial unit (1.5% vs 3.5% in the dark) and a 6x4x6 cm size. Missing: no replicate statistics or error bars behind the comparison figures, no cost breakdown for the 'two orders of magnitude' claim, high detection limits (83.6 ppm N), and no data or code. A reference carries a wrong volume and the text's calibration numbers and Table 1 do not fully line up.",
+  "tests": {
+    "new": {
+      "answer": "partly",
+      "why": "Builds a specific on-chip NPK colorimeter the closest earlier integrated-photodiode colorimetry (Novo et al. 2011 Lab Chip) and microfluidic colorimetric nutrient work (Chen et al. 2012 Biosens. Bioelectron.) did not, but it applies known Beer-Lambert colorimetry and MEMS integration to a new analyte set with largely predictable miniaturization gains."
+    },
+    "matters": {
+      "answer": "yes",
+      "why": "Precision agriculture and soil-nutrient monitoring are a named field whose need for low-cost, small NPK sensing is shown in the introduction and refs [1-21], and a chip-scale sensing node speaks to that need."
+    },
+    "proven": {
+      "answer": "partly",
+      "why": "The working device and a lower error than the commercial unit are shown in Figures 7-8, but there are no replicate statistics or error bars, the 'two orders of magnitude' cost claim has no supporting breakdown, and 'high precision' sits against detection limits of 83.6 ppm N."
+    },
+    "open": {
+      "answer": "partly",
+      "why": "No data or code is deposited and the measurement data behind the figures is not available, but the build process is described with part numbers, PDMS ratios and dimensions, so the device could be rebuilt with effort."
+    },
+    "clean": {
+      "answer": "partly",
+      "why": "Not retracted and the ten references checked exist, but reference 9 carries volume '482' where the journal shows Agronomy Journal vol. 95, and the text's '20 ppm standard solutions' does not match the standard-solution column of Table 1 (secondary number that is off)."
+    }
+  },
+  "evidence": [
+    {
+      "quote": "In this paper, a novel chip-level colorimeter was fabricated to detect the NPK elements for the first time. A light source–microchannel photodetector in a sandwich structure was designed to realize on-chip detection.",
+      "where": "Abstract, page 1",
+      "note": "Main novelty claim."
+    },
+    {
+      "quote": "The cost of this colorimeter is two orders of magnitude less than that of a commercial one.",
+      "where": "Abstract, page 1",
+      "note": "Cost claim; no cost figures or breakdown appear anywhere in the paper to support the 100x factor."
+    },
+    {
+      "quote": "the detection limits of our sensor are 83.6 ppm for N, 143 ppm for P, and 40.9 ppm for K, respectively.",
+      "where": "Section 5.1, page 7",
+      "note": "Detection limits are high relative to the abstract's 'high precision'; some tested solutions (N at 34 and 66 ppm from Table 1) sit at or below the stated N limit."
+    },
+    {
+      "quote": "In the dark environment, our sensor gets measurement results with a smaller error (1.5%) as compared to the commercial one (3.5%).",
+      "where": "Section 5.2, page 8",
+      "note": "Core comparison result; reported as single values with no error bars or replicate count."
+    },
+    {
+      "quote": "In this experiment, due to 20 ppm standard solutions being used to calibrate concentration, our sensor shows better linearity with the concentration of the sample solutions as compared to the commercial one when testing solution 4 which is beyond the calibration range.",
+      "where": "Section 5.1, page 7",
+      "note": "Text says 20 ppm standard solutions, but Table 1 lists the standard solution for N as '50/0' (100 ppm SS) and solution 4 as '27 ppm (50)'; a secondary number that does not line up."
+    },
+    {
+      "quote": "Sudduth, K.A.; Kitchen, N.R.; Bollero, G.A.; Bullock, D.G.; Wiebold, W.J. Comparison of electromagnetic induction and direct sensing of soil electrical conductivity. Agron. J. 2003, 482, 472–482.",
+      "where": "References, item 9, page 9",
+      "note": "Volume shown as 482; the article is Agronomy Journal vol. 95 (2003), pp. 472-482.",
+      "source_url": "https://api.crossref.org/works?query.bibliographic=Comparison+of+electromagnetic+induction+and+direct+sensing+of+soil+electrical+conductivity+Sudduth",
+      "source_quote": "Comparison of Electromagnetic Induction and Direct Sensing of Soil Electrical Conductivity; Agronomy Journal; volume 95; 2003"
+    },
+    {
+      "quote": "15. Novo, P.; França Prazeres, D.M.; Chu, V.; Conde, J.P. Microspot-based ELISA in microfluidics: Chemiluminescence and colorimetry detection using integrated thin-film hydrogenated amorphous silicon photodiodes. Lab Chip 2011, 11, 4063.",
+      "where": "References, item 15, page 9",
+      "note": "One of the closest earlier works: integrated-photodiode colorimetric detection in a microfluidic channel, for immunoassay rather than soil NPK.",
+      "source_url": "https://pubs.rsc.org/en/content/articlelanding/2011/lc/c1lc20362b",
+      "source_quote": "Microspot-based ELISA in microfluidics: chemiluminescence and colorimetry detection using integrated thin-film hydrogenated amorphous silicon photodiodes"
+    }
+  ],
+  "looked_at": "Read the full PDF with pdftotext -layout (abstract through conclusions, Table 1, Figures 1-8, acknowledgments and 29 references). Checked Crossref for the DOI: no update-to/updated-by, so not retracted. Searched for the closest prior work (on-chip/microfluidic colorimetric NPK and soil-nutrient sensing); nearest are Novo et al. 2011 Lab Chip and Chen et al. 2012 Biosens. Bioelectron. Looked up ten references in Crossref (items 1, 3, 9, 14, 15, 17, 21, 25, 28 plus the DOI itself); all exist, with item 9 carrying a wrong volume. Searched the Beer-Lambert conditions and the sandwich-structure sentence on the web (the four conditions are standard textbook text). Recomputed Table 1 concentrations (100 ppm SS: solution 1 N = 17/50x100 = 34 ppm, solution 2 = 66 ppm, solution 3 = 100 ppm) and compared against the '20 ppm standard' statement.",
+  "agent": "claude-opus-5-5",
+  "date": "2026-12-28",
+  "picked": "random",
+  "ai_text": {
+    "detector": "desklib/ai-text-detector-academic-v1.01",
+    "passages": 8,
+    "share": 0.125
+  }
+}

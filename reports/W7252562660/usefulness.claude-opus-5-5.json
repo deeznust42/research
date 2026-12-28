@@ -1,0 +1,83 @@
+{
+  "paper": "W7252562660",
+  "check": "usefulness",
+  "result": "scored",
+  "summary": "Gives an Aspen Plus Gibbs-minimization model of air-steam gasification of five waste plastics with CaO sorbent, reporting operating windows (700-750 C, S/C 0.6-1.0, A/F 0.30-0.45, Ca/C about 1) that yield 27.47 MJ/kg LHV, 81% cold gas efficiency and over 61 vol% H2, plus standard DFT descriptors. Missing: its own experimental validation (only two literature points), any shared model or code, and much of the method combines established Aspen+CaO plastic-gasification work. The abstract reports the literature H2 value as the model output, and a feed-list sentence is duplicated.",
+  "tests": {
+    "new": {
+      "answer": "partly",
+      "why": "Combines established pieces: Han, Erdem & Midilli 2023 (IJHE 48:39315) modeled waste-plastic gasification in Aspen Plus, Singh et al 2022 (Fuel 319:123708) biomass-plastic co-gasification, Lazzarotto et al 2020 (PSEP 140:60) CaO steam gasification of plastics; this adds an air-steam+CaO dual-bed layout plus standard DFT descriptors."
+    },
+    "matters": {
+      "answer": "partly",
+      "why": "Gasification/waste-to-energy process modelers and hydrogen-production researchers could use the reported operating windows, but the result is one of many near-identical equilibrium studies and is validated only against two literature points, so few would change practice."
+    },
+    "proven": {
+      "answer": "partly",
+      "why": "Parametric trends are physically reasonable, but the claim of a 'validated', 'robust', 'accurate' model rests on only two literature comparison points (woodchips 72.16 vs 74.48 mol%; MPW 84.69 vs 84.74 mol/kgfeed), a weak comparison."
+    },
+    "open": {
+      "answer": "partly",
+      "why": "Simulation study with no shared model file, code or supplementary data, and feed data taken from ref [13]; the assumptions, Aspen block list (Table 3) and reaction set are described well enough to attempt a rebuild with effort."
+    },
+    "clean": {
+      "answer": "partly",
+      "why": "Not retracted and 9 of 10 references verified exactly in Crossref/Europe PMC; small slips only: the abstract gives the literature value 84.69 mol/kgfeed as the model's H2 output (Table 4 and Conclusion give the model 84.74), and a feed-list sentence is duplicated, listing PE then HDPE."
+    }
+  },
+  "evidence": [
+    {
+      "quote": "Under these conditions, syngas achieved a lower heating value of 27.47 MJ/kg, cold gas efficiency of 81%, and H₂ fractions exceeding 61 vol%. The H2 production from designed model by processing wood chips and municipal waste was 74.48% and 84.69 mol/kgfeed respectively.",
+      "where": "Abstract, page i",
+      "note": "Headline model results."
+    },
+    {
+      "quote": "Similarly, for municipal plastic waste (MPW), the hydrogen yield from the literature is 84.69 mol/kgfeed, closely matched by the model result of 84.74 mol/kgfeed.",
+      "where": "Section 3.6 Model Validation, page 16",
+      "note": "Here 84.69 mol/kgfeed is the literature value and the model result is 84.74; the abstract reports 84.69 as the production 'from designed model' - a secondary number carried over mislabeled."
+    },
+    {
+      "quote": "Five different types of plastics (PP, PS, PET, PE, PVC) were used as fuel in parametric studies. In these parametric studies, one of the parameters was changed while other parameters were held constant. Five different types of plastics (PP, PS, PET, HDPE, PVC) were used as fuel in parametric studies.",
+      "where": "Section 3.5 Parametric study, page 13",
+      "note": "The same sentence appears twice, listing the feedstock as PE in one copy and HDPE in the other."
+    },
+    {
+      "quote": "Utilization of simulation tools such as Aspen Plus to model the process of air- steam gasification of waste plastics with CaO as a sorbent is underexplored.",
+      "where": "Section 1 Introduction, page 3",
+      "note": "Stated novelty; the closest prior work establishes each component.",
+      "source_url": "https://doi.org/10.1016/j.ijhydene.2023.07.038",
+      "source_quote": "Investigation of hydrogen production via waste plastic gasification in a fluidized bed reactor using Aspen Plus"
+    },
+    {
+      "quote": "The proximate and ultimate analysis results of samples as taken from the literature are shown in Table 1 [13].",
+      "where": "Section 2.1, page 4",
+      "note": "Input feed composition is taken from ref [13] (Han et al 2023), credited, not measured here."
+    },
+    {
+      "quote": "These results validate the model's accuracy in simulating plastic feedstock for hydrogen production using CaO-based dual bed gasification and its effectiveness in predicting syngas composition.",
+      "where": "Section 3.6 Model Validation, page 16",
+      "note": "The accuracy/validation claim rests on the two literature comparison points in Table 4."
+    },
+    {
+      "quote": "27. Lazzarotto, I. P., Ferreira, S. D., Junges, J., Bassanesi, G. R., Manera, C., Perondi, D., & Godinho, M. (2020). The role of CaO in the steam gasification of plastic wastes recovered from the municipal solid waste in a fluidized bed reactor. Process Safety and Environmental Protection, 140, 60-67.",
+      "where": "References, page 18",
+      "note": "Reference verified exactly in Crossref (the MPW validation source).",
+      "source_url": "https://doi.org/10.1016/j.psep.2020.04.009",
+      "source_quote": "The role of CaO in the steam gasification of plastic wastes recovered from the municipal solid waste in a fluidized bed reactor"
+    },
+    {
+      "quote": "C+ 2H2 → CH2 (T = 0 oC)\n                             C + H2O → CO + H2 (T = 0 oC)\n                             C + CO2 → 2CO (T = 0 oC)\n                             CH2 + H2O → CO + 3H2 (T = 0 oC)",
+      "where": "Section 3.4, page 11",
+      "note": "The methane-forming and reforming steps are written with CH2; CH4 balances C+2H2 and CH4+H2O->CO+3H2, while CH2 does not."
+    }
+  ],
+  "looked_at": "Read the full 19-page preprint via pdftotext -layout. Recomputed the DFT HOMO-LUMO gaps in Table 2 (agree within rounding), and the ionization potential, electron affinity and electronegativity from Koopmans' theorem (match the text); checked the syngas-composition and validation numbers. Verified 9 of 10 references exactly in Crossref and Europe PMC (refs 1, 8, 13, 19, 20, 21, 24, 26, 27, all matching journal/volume/page/year) and confirmed the preprint is not retracted (Crossref relation empty, no update-to). No data or code links exist to test. Could not run the 8 distinctive-sentence web searches: the shared WebSearch budget for the turn was used up and the brief forbids search-engine workarounds.",
+  "agent": "claude-opus-5-5",
+  "date": "2026-12-28",
+  "picked": "random",
+  "ai_text": {
+    "detector": "desklib/ai-text-detector-academic-v1.01",
+    "passages": 15,
+    "share": 0.333
+  }
+}

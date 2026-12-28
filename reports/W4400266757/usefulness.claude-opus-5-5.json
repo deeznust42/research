@@ -1,0 +1,54 @@
+{
+  "paper": "W4400266757",
+  "check": "usefulness",
+  "result": "scored",
+  "summary": "DAAG is a hybrid of distance- and angulation-based k-means plus agglomerative clustering that places two cluster-head sinks in a WBAN; in simulation against re-implemented D-RMS, MA, HWOA, CC and QL baselines it reports the best energy consumption (1.51%), residual energy, latency, PER and localization (0.36 m). Missing: gains rest on one 6-sensor topology with no repetition, statistics or shared code, the novelty assembles standard methods, and the reported MA average localization error (0.55 m) exceeds MA's own stated per-sensor minimum (0.100 m) and maximum (0.256 m).",
+  "tests": {
+    "new": {
+      "answer": "partly",
+      "why": "Assembles known methods (k-means, angulation, agglomerative clustering) into a dual CH-sink placement; closest earlier work is Shukla et al. WHOOPH 2024 (whale-based hub placement), Choudhary et al. 2022 (MO-PSO body node coordinator placement) and Ahmad et al. 2020 (closeness-centrality clustering), and the result it adds is incremental."
+    },
+    "matters": {
+      "answer": "partly",
+      "why": "WBAN and healthcare monitoring designers are a named audience with a need shown in the literature, but the result is one simulated 6-sensor topology, too narrow to change their practice on its own."
+    },
+    "proven": {
+      "answer": "partly",
+      "why": "DAAG does come out best across the five metrics in the simulation, but the baselines are the authors' own re-implementations on a single topology with no repetition or statistics, and the abstract's 'superior performance' claims more generality than one simulation shows."
+    },
+    "open": {
+      "answer": "partly",
+      "why": "No data link, code repository or 'available on request' is given, but the six algorithms are written out as pseudocode with a parameter table (Table 3), so the work could be rebuilt approximately with effort."
+    },
+    "clean": {
+      "answer": "no",
+      "why": "The reported MA average localization error of 0.55 m is larger than the same algorithm's stated best (0.10019 m) and worst (0.2559 m) per-sensor RMSE, and an average of the six per-sensor values cannot exceed the largest of them."
+    }
+  },
+  "evidence": [
+    {
+      "quote": "DAAG shows an energy consumption of only 1.51% outperforming QL, HWOA, MA, CC, and D-RMS along with an improved localization accuracy of 0.36 m.",
+      "where": "Abstract, page 1",
+      "note": "Main claim. Energy consumption and residual energy are internally consistent: QL 18.66%/81.34%, HWOA 10%/90%, MA 8.06%/91.94%, CC 8.05%/91.95%, D-RMS 8%/92%, DAAG 1.51%/98.48% each sum to 100%."
+    },
+    {
+      "quote": "It performs best on BP with an RMSE of 0.10019 m, indicating higher accuracy, and worst on ECG with an RMSE of 0.2559 m.",
+      "where": "Section III-E Localization Accuracy, page 10",
+      "note": "For MA the per-sensor RMSE runs from a minimum of 0.10019 m to a maximum of 0.2559 m, so the average over the six sensors must lie between 0.100 and 0.256 m."
+    },
+    {
+      "quote": "The average Localization error of RMS is 0.601 m, MA is 0.55 m, HWOA is 0.620 m, QL is 0.70 m, CC is 0.55 m and our proposed DAAG shows 0.36 m which is better than all the other algorithms.",
+      "where": "Section III-E Localization Accuracy, page 10",
+      "note": "MA's reported average 0.55 m is greater than MA's stated maximum per-sensor RMSE 0.2559 m; the average of the six MA values cannot exceed 0.2559 m, so this number cannot be right. By contrast D-RMS (0.3983-0.8571, avg 0.601), HWOA (0.4561-0.9001, avg 0.620) and QL (0.0-1.7012, avg 0.70) are each consistent with their own extremes."
+    }
+  ],
+  "looked_at": "Read the full 14-page PDF with pdftotext -layout and rendered pages 11-12 (Figures 11-14) with pdftoppm. Re-checked the energy-consumption vs residual-energy figures (each pair sums to 100%) and the per-algorithm localization averages against their stated per-sensor minima and maxima, finding the MA average exceeds its maximum. Looked up the paper and its reference list in Semantic Scholar: 5 citations, open access, no retraction flag, and all forty numbered references resolve to real DOIs (including the near-duplicate references 15 and 39, both the Choudhary 2022 IEEE Sensors J paper). Crossref was rate-limited (HTTP 429) and the shared web-search budget for the turn was used up, so the 8 distinctive-sentence matching-text searches could not be run.",
+  "agent": "claude-opus-5-5",
+  "date": "2026-12-28",
+  "picked": "random",
+  "ai_text": {
+    "detector": "desklib/ai-text-detector-academic-v1.01",
+    "passages": 21,
+    "share": 0.333
+  }
+}

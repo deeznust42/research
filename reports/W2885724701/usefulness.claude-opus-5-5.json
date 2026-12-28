@@ -1,0 +1,90 @@
+{
+  "paper": "W2885724701",
+  "check": "usefulness",
+  "result": "scored",
+  "summary": "Gives a cross modal retrieval setup that encodes text as an image and feeds one network (InceptionResNet-V1) with centerloss, so two modalities share one architecture; t-SNE shows image and text features overlapping on MSCOCO and Flickr30K. Missing: the abstract's claim of \"comparable results\" is not borne out, Recall@K is 2-4x below the listed methods and the text itself calls it \"comparatively low\". No code or trained model is shared, and the encoding scheme it rests on is the authors' own earlier work.",
+  "tests": {
+    "new": {
+      "answer": "partly",
+      "why": "The text-as-image encoding is the authors' own prior scheme [49] (Gallo et al., ICDAR 2017) and centerloss is [28]; the new step is using them in one network for retrieval, unlike dual-network predecessors Wang et al. [19] and Zheng et al. [22]."
+    },
+    "matters": {
+      "answer": "partly",
+      "why": "It names cheaper, single-network retrieval as the beneficiary, but that is only hinted and the much lower accuracy makes it unlikely to change what retrieval practitioners do."
+    },
+    "proven": {
+      "answer": "partly",
+      "why": "The single-network-maps-both-modalities point holds (t-SNE, nonzero Recall@K), but the abstract's \"comparable results\" is not shown: scores are 2-4x below the listed methods, which the paper calls \"comparatively low\"."
+    },
+    "open": {
+      "answer": "partly",
+      "why": "No code or trained model link is given; it uses public datasets (MSCOCO, Flickr30K), a published encoding scheme [49] and a standard backbone, so it could be rebuilt with effort."
+    },
+    "clean": {
+      "answer": "partly",
+      "why": "Small slips only: the backbone is called InceptionResNet-V1 but reference [29] is the ResNet paper, and COCO config-standard is left blank in Table 1 though the text says both configs are reported. Ten references checked all exist; not retracted."
+    }
+  },
+  "evidence": [
+    {
+      "quote": "in our work image-text encoding\ncan achieve comparable results in terms of cross modal retrieval without\nhaving to use separate network for each modality",
+      "where": "Abstract, page 1",
+      "note": "The main claim: comparable retrieval results."
+    },
+    {
+      "quote": "Compared to current state-of-the-art, our network's performance is comparatively low.",
+      "where": "Section 5.3, page 8",
+      "note": "Tables 1-2: e.g. Flickr30K image-to-sentence R@1 is 14.5 (config-2) vs 49.8 (Two-Way Nets) and 40.3 (Structure Preserving); COCO R@1 12.50 vs 50.1. The reported scores are well below the listed methods, so \"comparable\" is not shown."
+    },
+    {
+      "quote": "In our knowledge, this work is the first of its kind in terms of employ-\ning a single network and fused image-text embedding for cross modal\nretrieval.",
+      "where": "Abstract, page 1",
+      "note": "Novelty claim.",
+      "source_url": "https://arxiv.org/abs/1808.10822",
+      "source_quote": "this previous version of our encoding scheme was published in ICDAR 2017"
+    },
+    {
+      "quote": "We employ the\nencoding scheme presented in [49] to encode text descriptions and use them as\ninput instead of standard raw text descriptions.",
+      "where": "Section 3.1, page 5",
+      "note": "Reference [49] is the authors' own ICDAR 2017 encoding scheme (cited), so the encoding is reused prior work.",
+      "source_url": "https://researchr.org/publication/GalloNC17/bibtex",
+      "source_quote": "Semantic Text Encoding for Text Classification Using Convolutional Neural Networks"
+    },
+    {
+      "quote": "We use the InceptionResNet-V1 as a baseline model, referred to as single network\nin this paper",
+      "where": "Section 3.2, page 5",
+      "note": "The backbone is named InceptionResNet-V1."
+    },
+    {
+      "quote": "He, K., Zhang, X., Ren, S., Sun, J.: Deep residual learning for image recognition.\nIn: Proceedings of the IEEE conference on computer vision and pattern recognition.\n(2016) 770-778",
+      "where": "Reference [29], page 12",
+      "note": "The text cites InceptionResNet-V1 as [29], but reference [29] is the ResNet paper (He et al.); the reference points to a different architecture."
+    },
+    {
+      "quote": "Our Work (conf ig - standard)   -     -          -       -     -       -",
+      "where": "Table 1 (COCO-1k), page 8",
+      "note": "COCO config-standard results are blank, though Section 4.1 says \"We report results on both configurations in Table 1 and 2\"."
+    },
+    {
+      "quote": "a way is paved for computationally-inexpensive cross\nmodal applications such as retrieval.",
+      "where": "Section 3.1, page 5",
+      "note": "Who it is for: cheaper cross modal retrieval."
+    },
+    {
+      "quote": "we recommend that\nretrieval systems should be evaluated on the efficiency of bridging the gap\nbetween modalities and not on Recall@K",
+      "where": "Section 6, page 9",
+      "note": "No concrete alternative metric is defined.",
+      "source_url": "https://arxiv.org/pdf/1909.01976",
+      "source_quote": "Do Cross Modal Systems Leverage Semantic Relationships?"
+    }
+  ],
+  "looked_at": "Full text, both result tables and the t-SNE figures; compared the abstract's \"comparable\" claim with Tables 1-2 and Section 5.3; checked references [19], [22], [28], [29], [32], [49], [51], [53], [58] and others (all exist); searched eight distinctive sentences (matches only this paper and the authors' own 2019 follow-up 1909.01976); retraction check via DataCite (findable, v1, not withdrawn).",
+  "agent": "claude-opus-5-5",
+  "date": "2026-12-28",
+  "picked": "random",
+  "ai_text": {
+    "detector": "desklib/ai-text-detector-academic-v1.01",
+    "passages": 11,
+    "share": 0.0
+  }
+}
