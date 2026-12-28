@@ -1,0 +1,132 @@
+{
+  "paper": "W7250355322",
+  "check": "usefulness",
+  "result": "scored",
+  "summary": "A CFD case study of one dual-seat combat-aircraft cockpit at Mach 0.825, sea level, ISA+30 C, checked against six flight-test probe readings (about 5% off), showing the ECS misses the MIL-E-18927E limits and that 13 C supply air would fix it. Missing: Fig. 6 plots the front pilot's head temperature with the rear pilot's values from Table 2 and the text; Table 1 averages do not follow from its rows; ten probes are described but six shown; geometry comes from a non-public manual; the abstract says more than the text on comfort and relocation.",
+  "tests": {
+    "new": {
+      "answer": "partly",
+      "why": "Applies the same CFD-plus-MIL-standard approach as Ayaz and Masud (2014, fighter cockpit ECS CFD) and Gupta and Rajput (2015, cockpit CFD validated by flight tests) to another aircraft and adds inlet-temperature and inlet-direction cases; the outcome is useful for this aircraft but expected."
+    },
+    "matters": {
+      "answer": "partly",
+      "why": "Operators and engineers of this one unnamed aircraft type flying in hot climates have a shown need (flight tests found poor low-altitude cooling), but the aircraft is not named and the result is too specific to change practice elsewhere."
+    },
+    "proven": {
+      "answer": "partly",
+      "why": "CFD supports that cooling falls short at the hot-day case and that colder supply air helps, but validation is six points at other flight conditions with a 1.5-2 C bias as large as the margins judged, and the abstract claims comfort-zone results and inlet relocation that the text does not show."
+    },
+    "open": {
+      "answer": "no",
+      "why": "The cockpit geometry and mass flows come from a non-public aircraft technical manual, per-inlet flow split, positions and directions are not given, and no model, mesh or full probe data are shared, so outsiders cannot repeat the simulations."
+    },
+    "clean": {
+      "answer": "no",
+      "why": "Fig. 6 labels as the front pilot's head temperature values (about 35 C at 20 C inlet, 31.8 C at 15 C) that Table 2 and the text give for the rear pilot, whose front values are 32.68 C and 29.5 C, so two places disagree on a main result; other slips are small, all checked references exist, no retraction."
+    }
+  },
+  "evidence": [
+    {
+      "quote": "At Mach 0.825, sea level and ISA + 30 °C, the predicted mean cockpit temperature was 36.3 °C. Mean temperatures around the front and rear pilots were 31.2 °C and 32.6 °C, indicating unsatisfactory performance according to MIL-E-18927E (AS).",
+      "where": "Abstract, page 204",
+      "note": "Main claim."
+    },
+    {
+      "quote": "Avg Temp near pilot head                          32.68oC               35.05oC",
+      "where": "Table 2, page 212",
+      "note": "Front pilot head 32.68 C, rear pilot head 35.05 C at 20 C inlet."
+    },
+    {
+      "quote": "Fig. 6. Change of front pilots’ average temperature and temperature in vicinity of head with de-",
+      "where": "Fig. 6 caption, page 212",
+      "note": "Figure legend reads 'Temp near front pilots head'; that curve reads about 35.05 C at 20 C inlet, 33.0 at 17, 31.8 at 15 and 29.7 at 13. At 20 C this equals Table 2's rear-pilot head value (35.05), not the front (32.68); at 15 C it equals the text's rear-pilot head value (31.8), not the front (29.5). The blue average curve (31.2, 29.5, 28.8, 27.6) does match the front-pilot averages in the text."
+    },
+    {
+      "quote": "In addition, the tem- perature close to the front pilot's head is 29.5oC, while that of the rear pilot is 31.8",
+      "where": "Section 6.1, page 213",
+      "note": "Text gives front 29.5 C and rear 31.8 C at 15 C inlet; Fig. 6 shows 31.8 C for the 'front' head curve."
+    },
+    {
+      "quote": "Ten physical temperature probes were installed inside the aircraft cockpit, with five probes located in the front cockpit and five in the rear cockpit.",
+      "where": "Section 3, page 208",
+      "note": "Table 1 lists only six locations (three front, three rear)."
+    },
+    {
+      "quote": "Average            28.7           27.25              35.49            33.7",
+      "where": "Table 1, page 208",
+      "note": "Mean of the six listed rows: Case A CFD 170.65/6 = 28.44, experiment 161.5/6 = 26.92; Case B CFD 217.14/6 = 36.19, experiment 205/6 = 34.17. The printed averages do not follow from the rows. The stated 5.05% and 5.04% equal (28.7-27.25)/28.7 and (35.49-33.7)/35.49, i.e. relative to CFD; from the rows they would be 5.4% and 5.6%. Errors are on the Celsius scale (in kelvin about 0.5%)."
+    },
+    {
+      "quote": "On average CFD based results have approximately 5% more temperature than the actual results from the flight testing.",
+      "where": "Section 3, page 208",
+      "note": "A 5% bias is about 1.5-2 C, similar to the margins judged against the 32 C head limit (32.68 C front)."
+    },
+    {
+      "quote": "Total mass flow rate coming into the cockpit at maximum throttle setting for the present scenario is 680 kg/h (0.289 kg/s) [16].",
+      "where": "Section 4.1, page 209",
+      "note": "680/3600 = 0.189 kg/s; 590/3600 = 0.164 kg/s is right. Secondary slip."
+    },
+    {
+      "quote": "Ts=T∞ (Ɣ-1)/(2*r*M∞2)",
+      "where": "Equation (1), page 209",
+      "note": "Printed form is not the recovery-temperature relation Ts = T(1 + r(g-1)/2 M^2). With T = 318.15 K, r = 0.89, M = 0.825 the correct form gives 356.8 K = 83.6 C, matching the stated 84 C, so only the printed equation is off."
+    },
+    {
+      "quote": "reducing the inlet temperature to 13 °C lowered the pilots’ mean temperatures 27.6 °C and 28.2 °C, falling in the comfort zone.",
+      "where": "Abstract, page 204",
+      "note": "Text says 'falls roughly within the comfort zone' and the conclusion says 'approached the comfort zone'."
+    },
+    {
+      "quote": "Solution cases have been simulated, including relocating and redirecting the inlets which lowered the temperature of front pilot to 30.21 °C.",
+      "where": "Abstract, page 204",
+      "note": "Section 6.2 only changes inlet flow direction; no relocation case is described."
+    },
+    {
+      "quote": "Refining the mesh from 4.7 million to 5.5 million elements changed these quantities by 1.07%.",
+      "where": "Section 2.2, page 206",
+      "note": "Results for the 3.9 million mesh are not given. Inflation check: 0.1 mm x (1.2^20 - 1)/0.2 = 18.67 mm, matches."
+    },
+    {
+      "quote": "The three-dimensional geometry of the dual-seat cockpit was developed in CATIA V5 using dimensions obtained from the aircraft technical manual [16].",
+      "where": "Section 2.1, page 206",
+      "note": "Reference 16 is 'Technical Manual of Environmental Control System of Aircraft', not public; no model or data link given."
+    },
+    {
+      "quote": "Zhao, H.; Hou, Y.; Chen, L. Experimental study on the performance of an aircraft environmental control system. Appl. Therm. Eng. 2009, 16th ed.",
+      "where": "Reference 2, page 215",
+      "note": "Found: Zhao, Hou, Zhu, Appl. Therm. Eng. 29(16), 2009. Third author differs.",
+      "source_url": "https://doi.org/10.1016/j.applthermaleng.2009.05.002",
+      "source_quote": "Experimental study on the performance of an aircraft environmental control system"
+    },
+    {
+      "quote": "Chowdhury, S.H.; Ali, F.; Jennions, I.K. A review of aircraft environmental control system simulation and diagnostics. J. Aerosp. Eng. 2023, 11th ed.",
+      "where": "Reference 10, page 215",
+      "note": "Found in Proc. IMechE Part G 237(11), 2023, not J. Aerosp. Eng. Small citation slip.",
+      "source_url": "https://doi.org/10.1177/09544100231154441",
+      "source_quote": "A review of aircraft environmental control system simulation and diagnostics"
+    },
+    {
+      "quote": "Gupta, P.; Rajput, S.P.S. Computational fluid dynamics and thermal analysis to estimate the skin temperature of cockpit surface in various flight profiles. J. Aerosp. Eng. 2013, 1st ed.",
+      "where": "Reference 4, page 215",
+      "note": "Found in J. Aerosp. Eng. 28(1), 2015; year differs.",
+      "source_url": "https://doi.org/10.1061/(ASCE)AS.1943-5525.0000345",
+      "source_quote": "Computational Fluid Dynamics and Thermal Analysis to Estimate the Skin Temperature of Cockpit Surface in Various Flight Profiles"
+    },
+    {
+      "quote": "Despite these studies, limited work has combined actual flight-test temperature measurements with a three-dimensional CFD model of a combat-aircraft cockpit under hot-day, low-altitude, transonic conditions.",
+      "where": "Section 1, page 205",
+      "note": "Gupta and Rajput (2015) already validated fighter-cockpit CFD with flight tests at critical flight conditions; not cited.",
+      "source_url": "https://doi.org/10.14429/dsj.65.7200",
+      "source_quote": "Results are validated by flight tests under critical flight conditions using thermal crayons."
+    }
+  ],
+  "looked_at": "Read all 13 pages (pdftotext) and the page 9 figure at full resolution (extracted Fig. 6 image, read curve values against the axis). Recalculated Table 1 averages and percent errors, mass-flow conversions, the 13% reduction, inflation thickness, and the recovery temperature from Eq. 1. Looked up all references except the MIL standard and technical manual in Crossref (2,4,5,6,7,9,10,11,12,13,14,15,17 found) and web (3 found as Acta Mech. Autom. vol 3 no 1 with different year; 8 found as a Swedish thesis listing). Crossref showed no update-to or retraction for this DOI. Searched 8 distinctive sentences in quotes on the web: no matches. Closest earlier work: Ayaz and Masud 2014 (AIAA and AMM), Gupta and Rajput 2015 (JAE and DSJ abstract via Semantic Scholar), Li et al. 2024. Open copy link at atlantis-press returns the PDF. OpenAlex not used (daily limit); full text of Ayaz and Masud could not be read.",
+  "agent": "claude-opus-5-5",
+  "date": "2026-12-28",
+  "picked": "random",
+  "ai_text": {
+    "detector": "desklib/ai-text-detector-academic-v1.01",
+    "passages": 11,
+    "share": 0.273
+  }
+}

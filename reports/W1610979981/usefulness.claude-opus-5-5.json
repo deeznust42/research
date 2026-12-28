@@ -1,0 +1,99 @@
+{
+  "paper": "W1610979981",
+  "check": "usefulness",
+  "result": "scored",
+  "summary": "Extends the authors' geometric 'conditional linearizability' idea from third to fourth order: differentiate a Lie-linearizable second-order ODE twice, substitute back, and list five forms with coefficient identifications and constraints, plus 12 examples. The identifications (22) check out, but three of the four printed constraints (23) do not match the differentiation, the paper's own Example 11 fails the printed P3, Examples 1-5 do not follow from their stated root equation, and Example 10 repeats Example 8.",
+  "tests": {
+    "new": {
+      "answer": "partly",
+      "why": "The fourth-order class is a direct one-step extension of the same authors' third-order paper (arXiv 0711.1214 / JNMP 2008) using the same differentiate-and-substitute recipe; it adds a count of five classes, but point-transformation work for fourth order (Ibragimov, Meleshko and Suksern, arXiv 0710.4784) appeared weeks earlier and is not cited."
+    },
+    "matters": {
+      "answer": "partly",
+      "why": "Researchers on linearization of ODEs by Lie and geometric methods can build on it (later conditional-linearizability work by the same group does), but the paper names no use case and the class only yields a two-constant family of solutions of a fourth-order equation."
+    },
+    "proven": {
+      "answer": "partly",
+      "why": "The underlying construction is sound (I rederived (14)-(16), P7, P6 and the identifications (22) symbolically), but the abstract's claim that the procedure is shown to extend to higher order rests on an unshown count ('turns out to be six'), and the theorems are stated as linearizability while only two of four integration constants are guaranteed."
+    },
+    "open": {
+      "answer": "na",
+      "why": "A theory paper with derivations and worked examples; no data or code to share, and all steps are in the text."
+    },
+    "clean": {
+      "answer": "no",
+      "why": "The main constraint formulas (23) for P3, P2 and P1 do not equal what differentiating (8) gives, and Example 11's own equation (51) violates the printed P3; Examples 1-5 do not follow from root (44) and use c=0 though Theorem 1 needs c not 0; equation (50) is identical to (48) yet is called form (21); reference 1 is a placeholder."
+    }
+  },
+  "evidence": [
+    {
+      "quote": "This yields criteria for linearizability of a class of fourth order semi-linear ordinary differential equations, which have not been discussed in the literature previously.",
+      "where": "Abstract, page 1",
+      "note": "Main claim."
+    },
+    {
+      "quote": "P3 = 28cdg + 13ch2 + 12g 2h − 3(h + d)cx + 4dcy − (2g + 3h)gx + (3h + 2d)gy −(c + 3g)hx + 2(g + h)hy − 3cdx + (c + 2g)dy + gxx − 2hxy + dyy ,",
+      "where": "Section 3, equation (23), page 6",
+      "note": "Differentiating y''=-cp^3+gp^2-hp+d twice in sympy gives P3 = 28cdg+13ch^2+12g^2h-7hc_x+7dc_y-6gg_x+6hg_y-5ch_x+5gh_y+4cd_y+c_xx-2g_xy+h_yy. The printed form differs in about 20 terms (e.g. it ends g_xx-2h_xy+d_yy instead of c_xx-2g_xy+h_yy). The same derivation reproduces the printed (22) and P0 exactly, so the sign convention is right."
+    },
+    {
+      "quote": "P1 = 6cd − 8ghd + h − 4dgx − 3hhx + 3dhy − 2gdx + 2hdy + hxx − 2dxy ,",
+      "where": "Section 3, equation (23), page 6",
+      "note": "Derived P1 has +8dgh, not -8ghd. Derived P2 also has 5dg_y+3gd_y where the printed P2 has 4dg_y+2gd_y."
+    },
+    {
+      "quote": "Its coefficients are given by (22) and come out to be c = −x/y 2 , g = 1/y, h = 2/x, d = 0. They satisfy the constraints (23) and linearizability criteria (9).",
+      "where": "Section 4, Example 11, pages 11-12",
+      "note": "With c=-x/y^2, g=1/y, h=2/x, d=0 the printed P3 in (23) evaluates to 6(y-5x)/(x^2 y^2), while equation (51) itself has P3 = -36/(x y^2). So the printed constraint fails on this example. The root equation, (52) and the solution Axy+Bx/y=1 do check out."
+    },
+    {
+      "quote": "y ′′′′ − 15x3 y ′7 /y 6 − 15xy ′6 /y 5 + 39y ′5 /y 4 + 39y ′4/xy 3 − 36y ′3 /xy 2 − 36y ′2 /x2 y + 24y ′/x3 = 0,",
+      "where": "Section 4, equation (51), page 11",
+      "note": "Differentiating (52) and substituting the root gives -15x^2y'^6/y^5, +39xy'^5/y^4 and +39y'^4/y^3; three printed powers of x are off (rendered page checked, not a text-extraction issue)."
+    },
+    {
+      "quote": "c = 0, g = 2, h = k/2, d = −l.",
+      "where": "Section 4, equation (45), page 10",
+      "note": "Root (44) y''-2y'^2/y+ky'/2+ly=0 gives g=2/y and d=-ly in the convention of (8). With c=0, the identifications (19) and (22) divide by zero, and Theorem 1 states c not 0, so Examples 1 and 2 cannot be of forms (18) and (21) as identified."
+    },
+    {
+      "quote": "y ′′′ − 6y ′3/y 2 + 8ky ′2/y − (k 2 − 5l)y ′ + kly = 0,",
+      "where": "Section 4, equation (42), page 10",
+      "note": "Differentiating (44) and substituting gives y'''-6y'^3/y^2+3ky'^2/y-(k^2/4-5l)y'-kly/2=0. Trying h=k, d=+ly (which makes (43) and (39) match) still leaves (42), (37), (38) and (41) unmatched."
+    },
+    {
+      "quote": "y ′′′′ + (3xy ′2 + 2/x)y ′′′ + 6x3 y ′7 + 18y ′5 + 16y ′3 /x + 12y ′/x3 = 0,",
+      "where": "Section 4, Example 10, equation (50), page 11",
+      "note": "Identical to (48), yet labelled 'of the form of (21)', which has no y''' term. The correct form (21) from root c=x, h=2/x is y''''+15x^3y'^7+45xy'^5+48y'^3/x+24y'/x^3=0. (48) itself needs 18xy'^5, not 18y'^5; (47) lacks -3xy'^5+4y'^3/x and has 4y'/x^3 for 8y'/x^3. (46) and (49) check out."
+    },
+    {
+      "quote": "Theorem 1: Equation (21) is linearizable with the identifications (22) if the constraints (23) and the linearizability criteria (9) are satisfied, where (c 6= 0)",
+      "where": "Section 3, page 8",
+      "note": "Theorem relies on the constraints (23) shown above."
+    },
+    {
+      "quote": "The number can be obtained by counting the different forms that one could obtain and turns out to be six.",
+      "where": "Section 5, page 13",
+      "note": "The higher-order extension promised in the abstract is given as a count without the counting."
+    },
+    {
+      "quote": "1. Some text book that gives this fact.",
+      "where": "References, page 13",
+      "note": "Reference 1 is a placeholder. Ten other references were found in Crossref (Grebot 1997, Mahomed and Leach 1990, Neut and Petitot 2002, Ibragimov and Meleshko 2005, Meleshko 2006, Wafo Soh and Mahomed 2000, Feroze et al. 2006, Mahomed and Qadir 2007, Tresse 1894, Lie 1880)."
+    },
+    {
+      "quote": "These are guaranteed four arbitrary constants while our solutions are only guaranteed two.",
+      "where": "Section 5, page 12",
+      "note": "Limits what 'linearizable' delivers for the fourth-order equation."
+    }
+  ],
+  "looked_at": "Read the full arXiv v2 text (15 pages) and rendered pages 6 and 11 to confirm the equations. Rederived in sympy: (14)-(16) (match), the general form (21) coefficients P7..P0 against (22) and (23), the five forms for the polar root (c=x, h=2/x) against Examples 6-10, root (44) and variants against Examples 1-5, (42), (43), and Example 11/(52) plus its solution and the Lie criteria (9) for all roots. Searched 8 distinctive sentences: matches only to this paper and the same authors' cited third-order preprint 0711.1214 (52-word run, cited as ref 18) and Qadir 0711.0814 (equations and reference lines). Looked up 10 references in Crossref. Checked DataCite/OpenAlex: not retracted; published version is JNMP 16 (2009), doi 10.1142/s140292510900039x, not compared. OpenAlex search hit its daily limit; used Crossref and web search for closest work.",
+  "agent": "claude-opus-5-5",
+  "date": "2026-12-28",
+  "picked": "random",
+  "ai_text": {
+    "detector": "desklib/ai-text-detector-academic-v1.01",
+    "passages": 14,
+    "share": 0.143
+  }
+}

@@ -1,0 +1,95 @@
+{
+  "paper": "W2996564573",
+  "check": "usefulness",
+  "result": "scored",
+  "summary": "Shows that Hadamard-type fractional calculus is tempered fractional calculus taken with respect to log x, then defines one operator family covering Riemann-Liouville, Caputo, Hadamard, Hadamard-type and tempered operators with respect to a function, with semigroup rules, power-function formulas, weighted-Lp boundedness, an AC-type space and integration by parts. Most results follow by conjugation with known operators, so the new step is short; Theorem 4.4 rests on a hypothesis that does not give the bound it uses, and there are notation slips.",
+  "tests": {
+    "new": {
+      "answer": "partly",
+      "why": "The Hadamard-type = tempered-wrt-log identity and the merged family were not in Butzer-Kilbas-Trujillo 2002, Meerschaert-Sabzikar-Chen 2015 or Fahad-Rehman 2020 (power functions only), but the identity is a one-line substitution and the rest transfers known Riemann-Liouville results by conjugation; Jarad-Alqudah-Abdeljawad (Nov 2019, after this preprint) defined the same kernel independently."
+    },
+    "matters": {
+      "answer": "yes",
+      "why": "Analysts working on Hadamard-type and tempered fractional equations (a named, active subfield) can now carry results between the two models, which the paper argues against re-deriving proofs per model, and later work on tempered calculus with respect to functions builds directly on this identification."
+    },
+    "proven": {
+      "answer": "yes",
+      "why": "Theorem 3.1, Remark 3.3, Proposition 3.13 and the Theorem 4.2 constants check out when redone; the main claims are short derivations that carry what the abstract says, with only the secondary compactness result (Theorem 4.4) resting on an incomplete hypothesis."
+    },
+    "open": {
+      "answer": "na",
+      "why": "A theory paper with proofs; the only figures plot closed-form formulas given in the text, and the full text is free on arXiv."
+    },
+    "clean": {
+      "answer": "partly",
+      "why": "No matching text in 8 searches, 15 of 15 references checked exist, no retraction; small slips only: a T for H in the Hadamard-type Caputo definition, a stray symbol and wrong subscript in Proposition 3.11(b), a wrong year on ref [19], and Theorem 4.4 assumes only Psi(b) <= e where its bound also needs Psi(a) >= 1."
+    }
+  },
+  "evidence": [
+    {
+      "quote": "Theorem 3.1. Hadamard-type fractional calculus with respect to x is precisely tempered fractional calculus with respect to log(x).",
+      "where": "Section 3.1, page 6",
+      "note": "Redone: tempered kernel (g(x)-g(t))^(mu-1) e^(-s(g(x)-g(t))) g'(t) with g = log gives (log(x/t))^(mu-1) (t/x)^s / t, the Hadamard-type kernel of Definition 2.4. Correct, and a one-line substitution."
+    },
+    {
+      "quote": "In this paper, we establish an important connection between tempered and Hadamard-type fractional calculus, which, to the best of our knowledge, has not yet been noticed until the present day.",
+      "where": "Section 1, page 2",
+      "note": "No earlier statement of the identity found; a later paper attributes it to this one.",
+      "source_url": "https://arxiv.org/pdf/2108.06361",
+      "source_quote": "the theory of tempered fractional calculus with respect to functions is exactly the same as the theory of Hadamard-type fractional calculus with respect to functions"
+    },
+    {
+      "quote": "Finally, we note that the operators we have defined here are a generalisation of the so-called “generalised substantial fractional operators” introduced recently in [11].",
+      "where": "Remark 3.8, page 9",
+      "note": "Closest earlier work by two of the same authors covers tempered operators with respect to power functions only."
+    },
+    {
+      "quote": "Then, the Hadamard-type fractional integral of f with respect to Ψ, or the tempered fractional integral of f with respect to log ◦Ψ, with order µ and parameter s, is defined as",
+      "where": "Definition 3.7, page 8",
+      "note": "Same kernel as the proportional fractional integral with respect to g (rho-parameter e^((rho-1)/rho (g(t)-g(tau)))) in Jarad-Alqudah-Abdeljawad, arXiv 1911.08899 (Nov 2019), which came after this preprint (arXiv v1 July 2019) and is not cited in the 2021 version.",
+      "source_url": "https://arxiv.org/pdf/1911.08899",
+      "source_quote": "Based on (3.4), we can present the following general proportional fractional integral."
+    },
+    {
+      "quote": "Proof. This follows directly from Corollary 3.10 together with Proposition 2.7 for Riemann–Liouville fractional calculus with respect to functions.",
+      "where": "Proposition 3.13, page 11",
+      "note": "Redone: H I^(mu,s)_Psi [Psi^-s (log Psi/Psi(a))^(nu-1)] = Psi^-s I^mu_(log Psi)[(log Psi - log Psi(a))^(nu-1)] = Psi^-s Gamma(nu)/Gamma(nu+mu) (log Psi/Psi(a))^(nu+mu-1). Correct."
+    },
+    {
+      "quote": "In Figure 1 and Figure 2, we plot some example fractional integrals and derivatives, respectively, of the function from Proposition 3.13, in the case ν = 2, a = 1, s = 1",
+      "where": "Section 3.2, page 13",
+      "note": "Checked heights against the formula: Psi = x, x = 3, mu = 0.1 gives (1/3)(1.0986^1.1)/Gamma(2.1) = 0.353 (plot near 0.35); derivative near Psi = 1.1, mu = 0.9 gives about 0.75 (plot axis to 0.8). Consistent."
+    },
+    {
+      "quote": "When s = c, then we have",
+      "where": "Theorem 4.2 proof, page 15",
+      "note": "Redone: integral from 1 to B of (log v)^(mu-1) dv/v = (log B)^mu/mu, giving K = (log(Psi(b)/Psi(a)))^mu / Gamma(mu+1); for s > c the substitution t = (s-c) log v gives (s-c)^-mu gamma(mu, (s-c) log B)/Gamma(mu). Both match (4.4)."
+    },
+    {
+      "quote": "Let Ψ ∈ C 1 [a, b] be a positive increasing function such that Ψ(b) ≤ e.",
+      "where": "Theorem 4.4, page 16",
+      "note": "The proof then uses 0 < log(Psi(x)/Psi(t)) < 1 for t <= x; with only Psi(b) <= e this fails, e.g. Psi(a) = 0.1, Psi(b) = e gives log(27.2) = 3.3. Needs Psi(a) >= 1 as well. Secondary result."
+    },
+    {
+      "quote": "The Hadamard-type fractional derivatives of Riemann–Liouville and Caputo type, with order µ > 0",
+      "where": "Definition 2.4, page 5",
+      "note": "In the Caputo formula that follows, the integral carries the tempered symbol T where the Hadamard-type H is meant. Notation slip."
+    },
+    {
+      "quote": "[19] Jarad F, Abdeljawad T, Alzabut J. Generalized fractional derivatives generated by a class of local proportional derivatives. Eur. Phys. J. Special Topics 2018;226:3457–3471.",
+      "where": "References, page 24",
+      "note": "Crossref dates volume 226, pages 3457-3471 to December 2017.",
+      "source_url": "https://api.crossref.org/works/10.1140/epjst/e2018-00021-7",
+      "source_quote": "Generalized fractional derivatives generated by a class of local proportional derivatives"
+    }
+  ],
+  "looked_at": "Read the full arXiv v3 text (25 pages) and the figure page as an image. Redid Theorem 3.1, Remark 3.3, Proposition 3.13, Theorem 4.2 constants for s = c and s > c, Theorem 3.15 special case, and checked figure heights against the closed form. Searched Crossref, arXiv and the web for earlier tempered/proportional operators with respect to functions and Hadamard-type links; read Jarad-Alqudah-Abdeljawad arXiv 1911.08899. Looked up 15 references in Crossref (all found; Kilbas 2001 JKMS by known record). Searched 8 distinctive sentences in quotes: only this paper's copies. Crossref shows no update-to; OpenAlex is_retracted false. OpenAlex search ran out of quota midway, Crossref used instead.",
+  "agent": "claude-opus-5-5",
+  "date": "2026-12-28",
+  "picked": "random",
+  "ai_text": {
+    "detector": "desklib/ai-text-detector-academic-v1.01",
+    "passages": 20,
+    "share": 0.25
+  }
+}

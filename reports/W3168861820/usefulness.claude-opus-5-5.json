@@ -1,0 +1,120 @@
+{
+  "paper": "W3168861820",
+  "check": "usefulness",
+  "result": "scored",
+  "summary": "Probit models on PDHS 2012-13 (N=7193) linking antenatal visits, a four-test prenatal care index and postnatal check-ups to education, wealth, parity, distance, residence and past pregnancy loss, with average marginal effects. Missing: a clear case for novelty (the same set-up on PDHS 2006-07 by Dar and Afzal 2015 is not cited), survey weights or selection handling, and internally consistent tables: a headline marginal effect for husband's education cannot follow from its probit coefficient, and several significance stars do not match their standard errors.",
+  "tests": {
+    "new": {
+      "answer": "no",
+      "why": "Same recipe as Dar and Afzal (2015, PDHS 2006-07, probit, previous fetal loss and distance controls), Mahmood and Bashir (2012) and Celik and Hotchkiss (2000), with the survey wave swapped; the expected wealth and education gradients come out, and the claimed new variables were already used in that earlier work."
+    },
+    "matters": {
+      "answer": "partly",
+      "why": "Maternal health programme planners in Pakistan are a real audience and the paper cites the MDG 5 gap, but the results repeat known gradients and the policy advice (educate women, subsidise care) is too general to change what anyone does."
+    },
+    "proven": {
+      "answer": "partly",
+      "why": "The associations with wealth, education, parity and distance are carried by a large national sample, but the text speaks of impact from cross-sectional probits, the MHB model is run only on women who had a visit without any selection handling, survey weights are not mentioned, and how four tests become one binary index is not stated."
+    },
+    "open": {
+      "answer": "partly",
+      "why": "PDHS 2012-13 is downloadable from the DHS Program after free registration (dataset page answers HTTP 200), but no code is shared and the index and variable coding are described too thinly to rebuild exactly."
+    },
+    "clean": {
+      "answer": "no",
+      "why": "The marginal effect the text uses for husband's education (0.047 on the MHB index) cannot come from a probit coefficient of 0.021 (the ceiling is 0.399 x 0.021 = 0.008), women's education on postnatal care has the same problem, and several stars disagree with their standard errors."
+    }
+  },
+  "evidence": [
+    {
+      "quote": "The estimates of this analysis depict that mother’s predisposing factors such as educational level, previous fetal loss experience; spousal educational attainment and economic status are important determinants of maternal health behaviour (MHB) in Pakistan.",
+      "where": "Abstract, page 47",
+      "note": "Main claim."
+    },
+    {
+      "quote": "The average marginal effect shows that the probability of significant MHB increases by about 4.7 percent with a unit rise in spousal education.",
+      "where": "Section 5, page 63; Table 4 row 5 (MHB Index: 0.047***, SE 0.015) against Table 3 row 5 (MHB Index: 0.021***, SE 0.005)",
+      "note": "For a probit, an average marginal effect is the coefficient times a mean normal density, which is at most 0.399. 0.399 x 0.021 = 0.0084, so 0.047 cannot follow from Table 3. Every other MHB-index row has a ratio near 0.2-0.37 (e.g. women's education 0.023/0.062 = 0.37). This number also makes husband's education look twice as strong as the woman's own education (0.023)."
+    },
+    {
+      "quote": "2. Women Education                          0.029***           0.023***    0.021***",
+      "where": "Table 4, page 62 (spacing as extracted)",
+      "note": "Postnatal column 0.021 against the Table 3 probit coefficient 0.033: ratio 0.64, above the 0.399 ceiling. Its SE 0.011 also gives z = 1.9, which is p < 0.10, not ***."
+    },
+    {
+      "quote": "1. Age                                                       -0.004             -0.006            -0.022*",
+      "where": "Table 3, page 60 (SEs 0.003, 0.004, 0.006)",
+      "note": "Postnatal age: -0.022/0.006 gives z = 3.7, p < 0.001, yet only one star. Table 4 gives its marginal effect as -0.002, a ratio of 0.09 while the other postnatal rows sit near 0.33 (e.g. 0.023/0.067), so one of the two age numbers does not fit."
+    },
+    {
+      "quote": "Constant                                                      0.0411***          0.334**           -0.519***",
+      "where": "Table 3, page 60 (SE for the first constant 0.107)",
+      "note": "0.0411/0.107 gives z = 0.38, not significant, but marked ***. Similarly husband's education in the postnatal column, 0.006* with SE 0.007, gives z = 0.86; women's education in the MHB column, 0.062** with SE 0.006, gives z = 10."
+    },
+    {
+      "quote": "Husband’s educational level shows statistically significant coefficients for all the dependent variables.",
+      "where": "Section 5, page 63",
+      "note": "The postnatal coefficient is 0.006 with SE 0.007 (Table 3), z = 0.86, so this sentence does not follow from the table's own standard error."
+    },
+    {
+      "quote": "The statistics show that average age of women who availed pre and postnatal care is 32 years",
+      "where": "Section 3, page 56",
+      "note": "Table 2 gives mean age 29.58 (SD 8.569)."
+    },
+    {
+      "quote": "ii. Second                                        0.191              0.329",
+      "where": "Table 2, page 57",
+      "note": "For a 0/1 dummy, SD = sqrt(0.191 x 0.809) = 0.393, not 0.329 (the other quintile rows match this formula, e.g. Highest 0.238 gives 0.426). Lowest quintile is left blank; 1 - (0.191+0.192+0.184+0.238) = 0.195, so the text's 38 percent poor and 19 percent middle do add up. 0.741 x 7193 = 5330, matching the 5329 women with visits."
+    },
+    {
+      "quote": "the present study distinguishes itself from earlier studies and contributes in literature principally in two ways: (1) The inclusion of explanatory variable which is not used literature in Pakistan, for instance, medical history (previous pregnancy losses) and distance to medical facility",
+      "where": "Section 2, page 53",
+      "note": "The paper itself cites Midhet et al. (1998) and Mahmood and Bashir (2012) for previous fetal loss in Pakistan (pages 51 and 62), and Dar and Afzal (2015), not cited, use both previous fetal loss and distance on PDHS 2006-07.",
+      "source_url": "https://lahoreschoolofeconomics.edu.pk/assets/uploads/lje/Volume20/01_Dar_and_Afzal_ED_AAC.pdf",
+      "source_quote": "Most recognize the direct effect of some socioeconomic determinants on maternal health-seeking behavior (age, birth order, or previous fetal loss)."
+    },
+    {
+      "quote": "MHB has been generated combining four binary variables including;",
+      "where": "Section 3, page 55",
+      "note": "The rule that turns four tests into one binary outcome is not given; the 18 percent with no test (page 54) and 19 percent (page 56) and Table 2 mean 0.819 suggest 'any test', but this is not stated."
+    },
+    {
+      "quote": "The pillars for safe motherhood are improved Absolute Neutrophil Count (ANC), guideline towards family planning, and delivery by skilled/professional and obstetric care.",
+      "where": "Section 1, page 48",
+      "note": "ANC elsewhere in the paper means antenatal care (page 52); this expansion is an error. The preceding sentence is a close reworded form of a common safe-motherhood definition, with no source given.",
+      "source_url": "https://fr.slideshare.net/AASHMADAHAL/safe-motherhood-88619905",
+      "source_quote": "Safe motherhood encompasses a series of initiatives, practices, protocols and service delivery guidelines designed to ensure that women receive high-quality gynecological, family planning, prenatal, delivery and"
+    },
+    {
+      "quote": "Haq and Arshad (2007) study the impact of poverty status in hindering the MHC services in regions and provinces in Pakistan.",
+      "where": "Section 2, page 52",
+      "note": "Reference list gives Haq and Arshad (2012), MPRA 38946; also Celik and Hotchkiss cited as 1994 on page 63 but listed as 2000; Lawn et al. (2005), Christiana et al. (2008), Planning Commission (2010) and Dar (2012) are cited in the text but absent from the reference list."
+    },
+    {
+      "quote": "Agha, S. and T. Carton (2011) Determinants of Institutional Delivery in Rural Jhang, Pakistan. International Journal For Health Equity, 10:1, 10-31.",
+      "where": "References, page 66",
+      "note": "Crossref: International Journal for Equity in Health 10:31, doi 10.1186/1475-9276-10-31. Small slip. Carolan and Frankowska is Midwifery 27(6) 793-801 (2011), listed as 'Elsevier' 2010 and misspelled; the others checked exist as listed.",
+      "source_url": "https://doi.org/10.1186/1475-9276-10-31",
+      "source_quote": "Determinants of institutional delivery in rural Jhang, Pakistan"
+    },
+    {
+      "quote": "Some studies, which exploit Pakistan Demographics Health Survey (PDHS) 2013-14 in exploring this issue",
+      "where": "Section 2, page 53",
+      "note": "The survey used is PDHS 2012-13 (Section 3); the abstract calls it the 'Pakistan Demographic and Household Survey'. Small slips."
+    },
+    {
+      "quote": "This thesis has investigated the impact of socioeconomic indicators on MHB of women",
+      "where": "Section 6, page 64",
+      "note": "Causal wording ('impact') for cross-sectional probit associations."
+    }
+  ],
+  "looked_at": "Read all 24 pages of the PDF text. Recomputed Table 2 dummy SDs, wealth shares, 0.741 x 7193; checked every Table 4 marginal effect against Table 3 coefficients using the probit ceiling 0.399, and z = coefficient/SE against the stars. Compared text against Dar and Afzal 2015, Amin 2010, Agha and Carton 2011 (Europe PMC full text) and Haq and Arshad MPRA paper with an 8-word overlap script: only reference strings and a 19-word paraphrase matched. Searched 9 sentences in quotes on the web; abstracts of Siddiqi 2004 and Afzal and Yusuf 2013 checked (short, cited overlaps). Looked up 27 references in Crossref (19 found; Bhatia and Cleland 1995, Elo 1992, Kenkel 1990, Paringer 1983 are known JSTOR items not matched by the query). Crossref shows no update-to or retraction; Semantic Scholar lists it. DHS dataset page checked. OpenAlex not used (daily limit).",
+  "agent": "claude-opus-5-5",
+  "date": "2026-12-28",
+  "picked": "random",
+  "ai_text": {
+    "detector": "desklib/ai-text-detector-academic-v1.01",
+    "passages": 21,
+    "share": 0.048
+  }
+}

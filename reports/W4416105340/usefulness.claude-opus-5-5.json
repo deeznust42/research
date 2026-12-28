@@ -1,0 +1,112 @@
+{
+  "paper": "W4416105340",
+  "check": "usefulness",
+  "result": "scored",
+  "summary": "A review of deep learning for selective noise cancellation in hearing aids, covering classical DSP and ANC, CRN and Transformer models, embedded hardware, clinical studies and research gaps. Missing: the 42 included studies, a screening flow and the extraction data are never shown; the two comparison tables give no sources; numbers credited to Tan and Wang and to Delcroix et al. are not in those papers; Table II power figures disagree with the text by orders of magnitude; three references could not be found.",
+  "tests": {
+    "new": {
+      "answer": "partly",
+      "why": "Framing hearing aid noise reduction as selective cancellation and tying in recent embedded target-speech work (Veluri et al., CHI 2024) adds a little, but the ground is largely covered by Andersen et al. 2021 (Seminars in Hearing, deep learning in hearing aids) and Wang and Chen 2018 (supervised speech separation overview), with no new synthesis method or pooled data."
+    },
+    "matters": {
+      "answer": "partly",
+      "why": "Hearing aid engineers and audiology researchers are a real audience for a deployment-focused review, but the gaps listed (lightweight models, personalization, standard evaluation) are generic and the unsourced tables give them nothing they could act on reliably."
+    },
+    "proven": {
+      "answer": "partly",
+      "why": "The broad picture (CRNs practical for streaming, a large power gap to hearing aid budgets, sub-10 ms demos such as Veluri et al.) is supported by cited work, but the claim of a PRISMA-style systematic review of 42 papers is not backed by any study list or flow, and the headline 18.3 dB figure comes from an unsourced table."
+    },
+    "open": {
+      "answer": "no",
+      "why": "A systematic review's materials are its study list, search strings and extraction sheet; none are given, so the 42-paper selection and the Table I and II numbers cannot be traced or repeated."
+    },
+    "clean": {
+      "answer": "no",
+      "why": "Numbers attributed to Tan and Wang 2018 and to Delcroix et al. 2018 do not appear in those papers, Table II power and memory figures contradict the text by orders of magnitude, and references [20], [30] and [31] could not be found in Crossref or Semantic Scholar."
+    }
+  },
+  "evidence": [
+    {
+      "quote": "Key findings include significant gains over traditional methods, with recent models achieving up to 18.3 dB SI-SDR improvement on noisy-reverberant benchmarks, alongside sub-10ms real-time implementations and promising clinical outcomes.",
+      "where": "Abstract, page 1",
+      "note": "Main claim. 18.3 dB is the CRN row of Table I, which lists no sources; the same table gives 22.4 dB (Transformer) and 19.8 dB (Speaker-Aware CRN), so 'up to 18.3 dB' does not match the table's own maximum."
+    },
+    {
+      "quote": "We conducted systematic searches across four major databases: IEEE Xplore, PubMed, ACM Digital Library, and Google Scholar and 42 validated papers.",
+      "where": "Section II.A, page 2",
+      "note": "No list of the 42 papers, no screening counts and no QUADAS-2 scores appear anywhere in the paper; the reference list has 47 entries, many of them background textbooks and standards."
+    },
+    {
+      "quote": "This system achieved significant performance improvements with PESQ scores increasing from 2.35 to 3.12 and STOI scores from 0.86 to 0.94, while maintaining a processing latency of only 6.4ms suitable for real-time applications.",
+      "where": "Section V.A, page 4",
+      "note": "Tan and Wang 2018 Tables 2-3 report CRN PESQ 2.04-2.41 (unprocessed 1.47-1.79) and STOI 74.85-85.48% (unprocessed 57.18-66.30%); no 2.35, 3.12, 0.86, 0.94 or 6.4 ms appears in that paper.",
+      "source_url": "https://www.isca-archive.org/interspeech_2018/tan18_interspeech.pdf",
+      "source_quote": "CRN             77.89         79.71         76.07         84.08    85.48      82.68     2.15                   2.17                     2.12          2.41         2.44       2.38"
+    },
+    {
+      "quote": "Delcroix et al. [26] advanced speaker-aware masking through deep attractor networks with integrated speaker embeddings. Their system achieved 18.1 dB SI-SDR improvement on multi-speaker tasks",
+      "where": "Section V.C, page 5",
+      "note": "The cited ICASSP 2018 SpeakerBeam paper reports word error rates only, no SI-SDR; 18.1 appears there as a WER percentage. Deep attractor networks are a different method that paper only mentions as related work.",
+      "source_url": "https://fit.vut.cz/research/group/speech/public/publi/2018/delcroix_icassp2018_0005554.pdf",
+      "source_quote": "SpeakerBeam-AM             45.8 28.3        20.3    18.1     17.3"
+    },
+    {
+      "quote": "Modern hearing aids operate with power budgets of 1-3 milliwatts, memory limitations of 512KB-2MB",
+      "where": "Section VI.A, page 5",
+      "note": "Table II gives the traditional hearing aid 1,200 mW and 512 MB: 400-1,200 times the stated power budget and about 256-1,000 times the stated memory."
+    },
+    {
+      "quote": "Traditional HA           TI C5000                          1,200                 512        Yes",
+      "where": "Table II, page 7",
+      "note": "Contradicts the 1-2 mW (Section III.E) and 1-3 mW / 512KB-2MB (Section VI.A) figures in the text."
+    },
+    {
+      "quote": "The Orange Pi 5B implementation by Veluri et al. consumed 180 milliwatts during active processing",
+      "where": "Section VI.A, page 5",
+      "note": "Table II lists the same Visual Enrollment / Orange Pi 5B system at 10,000-15,000 mW, 55-83 times the 180 mW in the text."
+    },
+    {
+      "quote": "Zhang et al. demonstrated FPGA implementation of convolutional neural networks for real-time speech enhancement, achieving 8.5 milliseconds processing latency while consuming 78 milliwatts [31].",
+      "where": "Section VI.B, page 5",
+      "note": "Table II gives the FPGA implementation 25,000 mW (320 times 78 mW). Reference [31] could not be found in Crossref or Semantic Scholar."
+    },
+    {
+      "quote": "Current AI-enhanced hearing aids consume 15-150 times more power than traditional devices, presenting significant challenges for battery life and user acceptance [30].",
+      "where": "Section VI.A, page 5",
+      "note": "Reference [30] (Li and Zhang, IEEE Trans. Biomed. Circuits Syst., vol. 17, no. 4, pp. 712-720, 2023) not found: in that issue pages 701-712 and 713-724 belong to other papers."
+    },
+    {
+      "quote": "[20] Y. Wang and J. Chen, “Speech enhancement using long short-term memory networks in time-frequency domain,” in Proc. IEEE Int. Conf. Acoust., Speech Signal Process. (ICASSP), 2018, pp. 5174–5178.",
+      "where": "References, page 8",
+      "note": "Not found in Crossref or Semantic Scholar by title, authors or pages."
+    },
+    {
+      "quote": "[25] B. Veluri, M. Itani, T. Chen, T. Yoshioka, and S. Gollakota, “Context-aware selective noise cancellation for hearing accessibility,” in Extended Abstracts of the 2024 CHI Conference on Human Factors in Computing Systems (CHI EA ’24). ACM, 2024.",
+      "where": "References, page 9",
+      "note": "These authors' CHI 2024 paper exists under a different title; the 6.24 ms and Orange Pi 5B details match it. Title and venue in the reference do not.",
+      "source_url": "https://arxiv.org/abs/2405.06289",
+      "source_quote": "can process 8 ms of audio chunks in 6.24 ms on an embedded CPU"
+    },
+    {
+      "quote": "[36] J. Zaar et al., “Restoring speech intelligibility for hearing aid users with deep learning,” Scientific Reports, vol. 13, p. 4785, 2023.",
+      "where": "References, page 8",
+      "note": "The paper exists (Scientific Reports 13:2719, 2023, first author Peter Udo Diehl); first author and article number differ. Similar author slips in [37] (published by Thoidis and Goehring) and [38] (first author Westhausen, TASLP 2024); venue slips in [4] (ICASSP 2021 pp. 21-25, not ICML) and [23] (Sule et al. 2023 is titled 'Selective Noise Cancellation using Machine Learning', APSIT, pp. 645-650).",
+      "source_url": "https://pubmed.ncbi.nlm.nih.gov/36792797/",
+      "source_quote": "Restoring speech intelligibility for hearing aid users with deep learning"
+    },
+    {
+      "quote": "CRN                  3.1 ± 0.2   0.92 ± 0.03   18.3 ± 2.8      0.4        6.4",
+      "where": "Table I, page 7",
+      "note": "No source is given for any row of Table I; the CRN latency 6.4 ms and Speaker-Aware CRN 6.24 ms echo numbers that the cited papers either do not contain (Tan and Wang) or report for a different system (Veluri et al.)."
+    }
+  ],
+  "looked_at": "Read the full 9-page arXiv v2 text, tables and reference list. Checked retraction status (OpenAlex is_retracted false; arXiv record has no withdrawal). Looked up 15 references in Crossref and Semantic Scholar ([3],[4],[16],[19],[20],[23],[25],[26],[28],[29],[30],[31],[36],[37],[38]): 3 not found ([20],[30],[31]), 8 found with wrong title, authors, venue or article number, 4 correct. Read the Tan and Wang 2018, Delcroix et al. 2018 and Veluri et al. 2024 PDFs to compare reported numbers. Recomputed Table II vs text ratios. Searched 8 distinctive sentences in quotes: only this paper matched. Searched for earlier reviews (Andersen et al. 2021, Wang and Chen 2018). No data or code links in the paper. OpenAlex hit its daily limit partway, so later lookups used Crossref, Semantic Scholar and web search.",
+  "agent": "claude-opus-5-5",
+  "date": "2026-12-28",
+  "picked": "random",
+  "ai_text": {
+    "detector": "desklib/ai-text-detector-academic-v1.01",
+    "passages": 21,
+    "share": 0.905
+  }
+}
