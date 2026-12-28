@@ -1,0 +1,78 @@
+{
+  "paper": "W3202814395",
+  "check": "usefulness",
+  "result": "scored",
+  "summary": "Gives group-theoretic (Lie symmetry) closed-form solutions for unsteady MHD flow and radiative heat transfer of a power-law nanofluid with Navier slip, validated against a 2002 group-method solution, plus bvp4c plots for Cu-water. Missing: the exact closed-form part holds only for the Newtonian case n=1; the shear-thinning and shear-thickening (power-law) cases the abstract highlights are numerical only, so the abstract claims more than the body shows. Method and the power-law extension closely follow the authors' own third-grade and Stokes-flow papers. A secondary parameter value is off.",
+  "tests": {
+    "new": {
+      "answer": "partly",
+      "why": "A known group-theoretic/compatibility method (same as the authors' third-grade-nanofluid paper [36], Stokes-flow nanofluid paper [37] and Darcy-Navier-slip paper [38]) applied to a power-law nanofluid; the closed-form solutions for this configuration are new but the recipe and the qualitative outcome are not."
+    },
+    "matters": {
+      "answer": "partly",
+      "why": "The usable audience is researchers who use exact solutions as solver benchmarks, which the paper itself does against Mina et al. [69]; but the closed forms are tied to specific forced boundary functions and the power-law (n not 1) cases have no closed form, so the result is narrow."
+    },
+    "proven": {
+      "answer": "partly",
+      "why": "The Newtonian (n=1) closed-form solution is derived and matches an independent earlier solution in the validation figures, but the abstract's claim of exact solutions for shear-thinning, Newtonian and shear-thickening nanofluids goes beyond what is shown: n not 1 is solved numerically."
+    },
+    "open": {
+      "answer": "na",
+      "why": "Analytical paper: closed-form solutions and standard-solver (bvp4c) plots with 'All relevant data are within the paper'; there is no dataset, code or materials to download, and the model is fully specified in the text."
+    },
+    "clean": {
+      "answer": "partly",
+      "why": "References check out, not retracted, and no matching-text found; but in the figure captions the electrical-conductivity values assigned to solid and fluid are reversed relative to copper and water, a secondary number that is off."
+    }
+  },
+  "evidence": [
+    {
+      "quote": "These invariants are then utilized to obtain the exact solutions for the shear-thinning, Newtonian, and shear-thickening nanofluids.",
+      "where": "Abstract, page 1",
+      "note": "Main claim. The body derives closed-form solutions only for n=1; n not 1 is numerical, so this covers more than is shown."
+    },
+    {
+      "quote": "To find the numerical solution of Eq (38) along with the initial and boundary conditions (39) for n 6¼ 1, MATLAB bvp4c numerical solver is used.",
+      "where": "Group invariant solutions for flow model, page 10",
+      "note": "Shows the shear-thinning/shear-thickening (n not 1) cases are numerical, while the closed-form solutions (40),(49),(58) are stated only for n=1."
+    },
+    {
+      "quote": "To the best of the authors’ knowledge, the exact solutions are not reported in the literature for this problem.",
+      "where": "Introduction, page 2-3",
+      "note": "Novelty claim. Closest prior work is the authors' own [36], [37], [38], all using the same group-theoretic compatibility method on related non-Newtonian models.",
+      "source_url": "https://api.crossref.org/works/10.1007/s10973-020-09712-w",
+      "source_quote": "Lie symmetry reductions and exact solutions for magnetohydrodynamic flow and heat transfer of third grade nanofluid with thermal radiation"
+    },
+    {
+      "quote": "The ordinary differential equation (5.4) of [69] and Eq (38) in the absence of nanoparticles of the present study are plotted numerically using the bvp4c solver. The graphs shown in Fig 2 shows the accuracy of the results.",
+      "where": "Group invariant solutions for flow model, page 10",
+      "note": "Independent corroboration of the n=1 reduction against Mina et al. [69] (2002), which supports the proven test for the Newtonian case.",
+      "source_url": "https://api.crossref.org/works/10.1016/S0020-7225(02)00037-X",
+      "source_quote": "Solution of the Rayleigh problem for a power law non-Newtonian conducting fluid via group method"
+    },
+    {
+      "quote": "Fig 3. Velocity profile (42) for various values of φ, t and M when ρs = 8933, ρf = 997.1 σs = 5.5 × 10−6 and σf = 5.96 × 107 are fixed.",
+      "where": "Figure 3 caption, page 11",
+      "note": "Densities follow s=copper (8933), f=water (997.1); but conductivities are reversed: copper is about 5.96e7 S/m and water about 5.5e-6 S/m, so the values assigned to sigma_s and sigma_f are swapped. Repeated in the Fig 4, 6, 7, 8, 9, 10 captions."
+    },
+    {
+      "quote": "the behaviour for different physical parameters admits the same performance that fulfils the established facts.",
+      "where": "Conclusion, page 20",
+      "note": "Supports 'new' being partly: the qualitative outcomes match known behaviour rather than teaching something unexpected."
+    },
+    {
+      "quote": "All relevant data are within the paper.",
+      "where": "Data Availability Statement, page 1",
+      "note": "No separate data or code; consistent with open = na for this analytical paper."
+    }
+  ],
+  "looked_at": "Read the full 25-page PDF via pdftotext -layout (formulation, Lie symmetry systems, the three subgroup solutions for the flow model and the travelling-wave heat solution, graphical discussion, conclusion, all 69 references). Checked the main DOI on Crossref: not retracted, no update-to. Looked up 11 references on Crossref (refs 22,23,24,36,37,38,42,44,52,68,69); all resolve (ref 38 and ref 52 only failed on first try due to rate-limiting, then found). Identified the closest earlier papers as the authors' own [36] third-grade nanofluid, [37] Stokes-flow non-Newtonian nanofluid, [38] Darcy/Navier-slip non-Newtonian fluid, and Mina et al. [69]. Web-searched 8 distinctive sentences in quotes (intro, Lie-symmetry, closed-form-preference, shape-factor, power-law-model, novelty-claim sentences); found no verbatim matches to other works. Re-derived the Newtonian heat-equation reduction and the exponential travelling-wave form; sign-level checks on several equations were defeated by garbled math in the PDF text extraction, so not treated as errors. Checked copper (about 5.96e7 S/m) and water (about 5.5e-6 S/m) electrical conductivities against the figure-caption values.",
+  "agent": "claude-opus-5-5",
+  "date": "2026-12-28",
+  "picked": "random",
+  "ai_text": {
+    "detector": "desklib/ai-text-detector-academic-v1.01",
+    "passages": 19,
+    "share": 0.105
+  }
+}

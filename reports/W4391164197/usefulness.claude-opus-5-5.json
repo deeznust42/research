@@ -1,0 +1,86 @@
+{
+  "paper": "W4391164197",
+  "check": "usefulness",
+  "result": "scored",
+  "summary": "Gives a bench prototype of a mechanical rotary commutator that chops a vehicle's 24V DC into three-phase AC whose frequency rises with shaft speed, drives an analog gauge, and reports THD of 3.557% after a low-pass filter. Aimed at tracked vehicles without ECUs. Missing: it is tested only on a drill-driven shaft (150-450 RPM), never a vehicle, with no speed-measurement error reported; no data or code is shared; and the Table 2 caption belongs to an unrelated object-tracking study.",
+  "tests": {
+    "new": {
+      "answer": "partly",
+      "why": "Closest prior speed sensors are Mirzaei et al. 2022 (TEC, eddy-current 'novel structure') and 2020 (JSEN, rotating rods) and Wang et al. 2013 (TIM, electrostatic); this swaps eddy currents for a known mechanical DC-to-AC commutator, where frequency proportional to RPM is the expected physics."
+    },
+    "matters": {
+      "answer": "partly",
+      "why": "It names a real group, tracked vehicles lacking ECUs, but asserts their need without citing it and shows only a lab shaft, too preliminary to change what that group does."
+    },
+    "proven": {
+      "answer": "partly",
+      "why": "The core result, DC converted to three-phase AC with frequency tracking RPM, is demonstrated, but the abstract claims 'speed measurement of vehicles' while only a drill-driven bench shaft was tested and no speed accuracy or error is reported."
+    },
+    "open": {
+      "answer": "partly",
+      "why": "No data, code, CAD or link is provided, but the rotor, stator, materials and shaft dimensions are described well enough to attempt a rebuild with effort."
+    },
+    "clean": {
+      "answer": "partly",
+      "why": "Small slips only: the Table 2 caption is copied from an object-tracking study, one angular-velocity value fits 186 not 187 RPM, and a friction value of 61.64 is implausible; ten references were looked up and all exist, and the DOI shows no retraction."
+    }
+  },
+  "evidence": [
+    {
+      "quote": "This paper presents a novel structure of a solid rotary inverter (DAC) sensor for linear speed measurement of vehicles by eliminating reliance on magnets, coils, armatures, and toothed rings.",
+      "where": "Abstract, page 1",
+      "note": "Main claim."
+    },
+    {
+      "quote": "The obtained results reveal a total harmonic distortion (THD) value of -28.9778 dB (3.557%), meeting the criteria outlined in the IEEE 519-2014",
+      "where": "Abstract, page 1",
+      "note": "10^(-28.9778/20) = 0.03557 = 3.557%, consistent; but this value is reached only after a low-pass filter, the raw signal being -14.4130 dB (19.03%)."
+    },
+    {
+      "quote": "The solid rotary sensor is rotated by fixing a battery-operated drill machine to the shaft front end. The RPM of the shaft is obtained using an optical tachometer.",
+      "where": "Section IV, page 6",
+      "note": "Testing is on a bench shaft driven by a drill, not a vehicle; no speed-measurement error is reported, though the abstract claims speed measurement of vehicles."
+    },
+    {
+      "quote": "TABLE 2: Comparison of success rates for RCT with other trackers (Red is first, second with green and third by blue).",
+      "where": "Table 2 caption, page 7",
+      "note": "The caption describes a visual object-tracking comparison, while the table itself holds RPM, angular velocity, frequency, period and speed; the caption does not match its table."
+    },
+    {
+      "quote": "187            19.48259              3.62               275               20",
+      "where": "Table 2, page 7",
+      "note": "187 x 2 x pi / 60 = 19.58 rad/s; the listed 19.48259 corresponds to 186 RPM, not 187."
+    },
+    {
+      "quote": "BACF          Steel               0.53                  61.64",
+      "where": "Table 1, page 5",
+      "note": "A sliding-friction value of 61.64 is far outside the range of the other listed coefficients (0.11 to 1.05)."
+    },
+    {
+      "quote": "[13] M. Mirzaei, P. Ripka, and V. Grim, “A novel structure of an eddy current sensor for speed measurement of rotating shafts,” IEEE Transactions on Energy Conversion, vol. 38, no. 1, pp. 170–179, 2022.",
+      "where": "References, page 8",
+      "note": "Closest earlier work; verified at DOI 10.1109/tec.2022.3195921. This paper substitutes a mechanical commutator for the eddy-current approach.",
+      "source_url": "https://api.crossref.org/works/10.1109/tec.2022.3195921",
+      "source_quote": "A Novel Structure of an Eddy Current Sensor for Speed Measurement of Rotating Shafts"
+    },
+    {
+      "quote": "The existing conventional tracked vehicles in Pakistan ... exhibit outdated features, possessing mechanical systems, and lacking Electronic Control Units (ECUs). This renders conventional speed measurement techniques ineffective",
+      "where": "Section I, page 1-2",
+      "note": "Names the intended group, but the need is asserted rather than evidenced."
+    },
+    {
+      "quote": "the data is saved on USB for porting to laptop and MATLAB R2022b for further analysis.",
+      "where": "Section IV, page 6",
+      "note": "The raw oscilloscope data, MATLAB code and CAD are not shared and no repository or link is given."
+    }
+  ],
+  "looked_at": "Full text, equations, Tables 1-2 and Figures 13-22 (page 7 rendered). Recomputed every angular-velocity row and the period column from the frequency, checked both THD dB-to-percent conversions, and compared abstract, text, tables and figures. Searched the Table 2 caption and two distinctive sentences online. Looked up ten references in Crossref (all found) and checked the DOI for a retraction (none). Compared against the closest earlier eddy-current and electrostatic speed-sensor papers.",
+  "agent": "claude-opus-5-5",
+  "date": "2026-12-28",
+  "picked": "random",
+  "ai_text": {
+    "detector": "desklib/ai-text-detector-academic-v1.01",
+    "passages": 18,
+    "share": 0.333
+  }
+}

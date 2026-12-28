@@ -1,0 +1,76 @@
+{
+  "paper": "W3196362139",
+  "check": "usefulness",
+  "result": "scored",
+  "summary": "Gives a 9-class dates-image study comparing classical ML (Bayesian, SVM, Random Forest, MLP) over four feature sets and fusion against an AlexNet CNN; reports MLP PHOG+FCTH fusion F-measure 0.938 and a CNN marginally better at 0.942. It extends the first author's earlier nine-class fusion work by adding PHOG, FCTH and a CNN. Missing: no dataset, code or link anywhere; the abstract's '2% more accurate than the MLP' is 0.5 points in the body (0.942 vs 0.937); one section gives the MLP fusion as 'almost 0.91' while abstract, figures and conclusion give 0.938.",
+  "tests": {
+    "new": {
+      "answer": "partly",
+      "why": "It extends the first author's own Alresheedi [7] nine-class, four-classifier fusion study by adding PHOG and FCTH features plus an AlexNet CNN comparison; closest others are Muhammad [27] (texture+shape dates) and Haidar [6] (image-based dates)."
+    },
+    "matters": {
+      "answer": "partly",
+      "why": "Automated dates sorting/packing is a plausible named audience, but the result is narrow (one small proprietary 9-class set, marginal CNN-vs-classical gap) and the dataset is not shared, so it is hard to see anyone acting differently."
+    },
+    "proven": {
+      "answer": "partly",
+      "why": "The fusion-beats-single-features and CNN-marginally-best claims are supported by the figures, but the abstract claims '2% more accurate' over the MLP where the body shows 0.5 points, and the state-of-the-art comparison is a self-reimplementation of [27] on the authors' own data."
+    },
+    "open": {
+      "answer": "no",
+      "why": "The paper builds its own nine-class dates dataset but gives no download link, no code and no availability statement anywhere, so the reported numbers cannot be reproduced."
+    },
+    "clean": {
+      "answer": "partly",
+      "why": "Main F-measure 0.938 is corroborated across abstract, figures and conclusion and the references check out, but one line states the MLP fusion as 'almost 0.91' and the abstract's '2%' CNN-over-MLP gap is 0.5 points in the body."
+    }
+  },
+  "evidence": [
+    {
+      "quote": "The MLP achieves the highest detection performance with an F-measure of 0.938. Moreover, deep learning shows better accuracy than the classical machine learning algorithms. In fact, deep learning got 2% more accurate results as compared to the MLP and the Random forest.",
+      "where": "Abstract, page 1",
+      "note": "Main claim. Body gives CNN 0.942 vs MLP 0.937, a 0.005 (0.5 point) gap, not 2%; abstract overstates the MLP margin."
+    },
+    {
+      "quote": "Deep learning gets an accuracy of 0.942. The MLP with the PHOG+FCTH gets an accuracy of 0.937. On the other hand, the random forest with the PHOG+FCTH achieves an accuracy of 0.925.",
+      "where": "Section 4.7.2, page 164",
+      "note": "0.942 - 0.937 = 0.005 (0.5 point) vs MLP and 0.942 - 0.925 = 0.017 (1.7 points) vs RF; the conclusion itself says '1% better than the MLP', so the abstract's '2% as compared to the MLP' says more than the body shows."
+    },
+    {
+      "quote": "The HOG-based feature set combined with the fuzzy color histogram optimally models the dates and achieves an F-measure of almost 0.91.",
+      "where": "Section 4.3.3, page 161",
+      "note": "This is the MLP PHOG+FCTH result, stated elsewhere as 0.938 (abstract, Fig. 10 text, conclusion) and 'almost 0.94' (Section 4.7.1); the two places disagree on this secondary number."
+    },
+    {
+      "quote": "This paper thus performs image-based dates fruit classification and recognition by creating a nine-class dataset. The classes are Sukkari, Ajwa, Barhy, Hasheshy, Khalas, Majdool, Munefee, Rothanah, and Sugee.",
+      "where": "Section 1, page 152",
+      "note": "Quote for the open 'no': a dataset exists but no link, code, or availability statement appears anywhere; the Funding/Conflicts section at the end carries no data-availability note."
+    },
+    {
+      "quote": "Alresheedi [7] used nine classes of dates with four classifiers. The four classifiers include Random forest, Bayesian network, Multi-layer Perceptron (MLP), and the Support Vector Machine (SVM). Gabor features and Color Layout features are used as dates’ features. These features are then fused to increase classification performance. The proposed approach achieve an acceptable performance of over 88% correct detections.",
+      "where": "Section 2, page 154",
+      "note": "Closest earlier paper (same first author, same nine classes and four classifiers); this work adds PHOG, FCTH and a CNN.",
+      "source_url": "https://doi.org/10.5120/ijca2018917415",
+      "source_quote": "Fusion Approach for Dates Fruit Classification"
+    },
+    {
+      "quote": "The fusion of PHOG and the FCTH shows an increased classification performance for all four classifiers, the highest F-measure being in the case of the MLP.",
+      "where": "Section 4.3.3, page 161",
+      "note": "Fig. 7 bars read MLP fusion ~0.938, PHOG ~0.81, FCTH ~0.74; 0.938-0.81 = 0.128 and 0.938-0.74 = 0.198 match the text's '12.8%' and '19.8%', so the fusion gains are internally consistent."
+    },
+    {
+      "quote": "Our Fusion approach achieves an F-measure of 0.925 in the Random forest case, while the texture + shape features approach of [27] achieves an F-measure of 0.86.",
+      "where": "Section 4.5, page 161",
+      "note": "The state-of-the-art comparison re-implements [27] on the authors' own dataset ('we implemented the approach of Muhammed. The same dataset was used'), so it is a weak external comparison."
+    }
+  ],
+  "looked_at": "Read the full text and rendered all result figures (Figs. 4-13) at 80-90 dpi to read bar values. Recomputed the CNN-vs-classical gap (0.942-0.937=0.005; 0.942-0.925=0.017) and the PHOG+FCTH fusion percentage-point gains against the figures. Looked up 12 references in Crossref: Pourdarbani[1], Lee[2], Lee[3], Pandey[4], Ohali[5], Haidar[6], Alresheedi[7], Zawbaa[8], Satpathy[12], Chatzichristofis[18] and Muhammad[27] all found; Arivazhagan[9] not indexed in Crossref (a lightly-indexed journal). Checked Crossref update-to/relation for a retraction (none). The 8-sentence web text-match search could not run: the shared web-search budget for this turn was exhausted.",
+  "agent": "claude-opus-5-5",
+  "date": "2026-12-28",
+  "picked": "random",
+  "ai_text": {
+    "detector": "desklib/ai-text-detector-academic-v1.01",
+    "passages": 22,
+    "share": 0.318
+  }
+}

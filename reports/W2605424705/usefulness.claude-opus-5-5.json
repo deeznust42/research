@@ -1,0 +1,76 @@
+{
+  "paper": "W2605424705",
+  "check": "usefulness",
+  "result": "scored",
+  "summary": "Proposes Error Minimized Control: a trust-region optimization picking pulse width and phase of a fixed-amplitude PWM input for an under-actuated spinning drill machine, with RPA/MIP to escape local minima and a sliding adjustment for causality; simulations show tracking of fixed and moving references and stability to 25% parametric variation. Missing: an incremental swap over the authors' own earlier amplitude-modulation and PEA controllers for the same plant; superiority shown only by visual figures, no quantitative metrics; no real-time test; no shared code or data.",
+  "tests": {
+    "new": {
+      "answer": "partly",
+      "why": "Swaps the authors' PEA approximation (ref [15], Ali & Malik, MUET RJ 2017) and amplitude-modulation controller (ref [13], Malik, Malik & Munawar, IJRA 2012) for a trust-region error-minimization optimization on the same drill machine; it adds local-minima and causality handling, but the better-tracking outcome of directly optimizing the error is largely predictable."
+    },
+    "matters": {
+      "answer": "partly",
+      "why": "Fixed-amplitude on-off actuation is a real constraint for a named group (spin-stabilized bodies, satellite gas-jet thruster control), but the result is narrow: one plant, simulation only, within the authors' own program."
+    },
+    "proven": {
+      "answer": "partly",
+      "why": "The simulation figures support that EMC tracks fixed and varying references where PEA does not, but the claimed superiority over earlier techniques rests on visual figure comparison with no quantitative settling-time or error metrics."
+    },
+    "open": {
+      "answer": "partly",
+      "why": "No code, data or model files are provided and the open copy link returns HTTP 403 to automated access, but the method (Appendix A derivation, cost function, RPA/MIP equations, pole-placement observer gain, MATLAB trust-region solver, all parameters) is described in enough detail to rebuild with effort."
+    },
+    "clean": {
+      "answer": "partly",
+      "why": "References check out and it is not retracted; one secondary parameter is inconsistent (stated spin rate versus stated revolution time), which is a slip short of the listed reasons for a no."
+    }
+  },
+  "evidence": [
+    {
+      "quote": "A pulse width modulation (PWM) approach based on the discrete equivalent model of an under actuated spinning body is proposed. The presented work is a sequel to the earlier work done by the authors for the orientation control of the drill machine.",
+      "where": "Abstract, page 51",
+      "note": "Main claim and the self-identified relation to the authors' earlier drill-machine work."
+    },
+    {
+      "quote": "This paper is presented as a sequel of [13]& [15] with the focus on improving controller design.",
+      "where": "Section 1, page 51",
+      "note": "Closest earlier papers: [13] Malik, Malik & Munawar 2012 (amplitude modulation) and [15] Ali & Malik 2017 (PEA); this paper swaps the controller to an optimization.",
+      "source_url": "https://publications.muet.edu.pk/index.php/muetrj/article/view/251",
+      "source_quote": "Pulse Equivalent Area Based Orientation of a Class of Under-Actuated System under Constraints"
+    },
+    {
+      "quote": "The superior performance of EMC as compared to other techniques can be seen in Fig.11 & Fig.12. MIP & RPA overcome local minima issues where as phase adjustment technique overcomes the causality problem. EMC achieves better settling time for constant reference and is able to track a moving reference effectively.",
+      "where": "Section 3.5, page 57",
+      "note": "The comparative superiority claim is supported only by visual figure inspection; no quantitative settling-time or error table is given."
+    },
+    {
+      "quote": "Based on the results of over 1200 monte-carlo simulations, both RPA-EMC (Fig. 13) and MIP-EMC (Fig. 14) remained stable with minor variations in settling time and the tracking target was achieved.",
+      "where": "Section 3.6, page 59",
+      "note": "Robustness claim; the figures show bounded ensemble averages under parametric perturbation."
+    },
+    {
+      "quote": "So far real time implementation of presented algorithms has not been carried out and is out of scope of this paper.",
+      "where": "Section 3.7, page 59",
+      "note": "The evidence is entirely simulation; the paper states this scope limit itself."
+    },
+    {
+      "quote": "The time interval to complete one revolution is 0.05 sec. The values of parameters are same as in [13], so that fair comparison between thetechniques can be made.",
+      "where": "Section 3.5, page 57",
+      "note": "The same section lists the spin rate as 400 rad/sec; one revolution is 2*pi/400 = 0.0157 sec (and 2*pi/(400*pi) = 0.005 sec if the value is 400*pi), neither of which equals the stated 0.05 sec. A secondary parameter inconsistency."
+    },
+    {
+      "quote": "Simulations were carried out in MATAB and SIMULINK. The parameters used are.",
+      "where": "Section 3.5, page 57",
+      "note": "Simulation tooling is named but no code or model files are shared."
+    }
+  ],
+  "looked_at": "Read the full extracted text and rendered pages 7-9 to inspect Figs 6-14 (EMC, PEA and Monte Carlo plots) and the simulation-parameter block. Confirmed no retraction via Crossref (update-to: none) and the record's retracted flag. Verified references via Crossref: [1] Criens 2012, [2] Farivar IEEE TCST, [3] Dong 2014, [4] He & Geng IEEE/ASME, [8] Sakamoto & Hori 2002, [11] Jeon & Jung 2009, [13] Malik et al 2012 IJRA, [20] Coleman & Li 1996 SIAM; located [15] Ali & Malik, Pulse Equivalent Area, MUET Research Journal 2017. Web-searched distinctive sentences on global minimization and on servo-versus-on-off actuators; no matching source text found. Recalculated revolution time from the stated spin rate. Tested the open-copy download link (HTTP 403 to automated access).",
+  "agent": "claude-opus-5-5",
+  "date": "2026-12-28",
+  "picked": "random",
+  "ai_text": {
+    "detector": "desklib/ai-text-detector-academic-v1.01",
+    "passages": 12,
+    "share": 0.167
+  }
+}

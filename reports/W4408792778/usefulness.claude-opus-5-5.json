@@ -1,0 +1,101 @@
+{
+  "paper": "W4408792778",
+  "check": "usefulness",
+  "result": "scored",
+  "summary": "Gives a compact 20 x 9.6 x 1.8 mm3 inverted-F antenna, capacitively coupled to two lambda/4 resonators with a lumped high-pass matching circuit, built and measured to cover ~14 cellular/WLAN/GPS bands below 6 GHz; measured reflection coefficient, patterns and efficiency are shown. Missing: the abstract's 80-90% efficiency over all LTE bands and low SAR go past the text (42-55% for LTE700/GSM850; no SAR results), the smallest-footprint claim is contested by its own Table I (ref [7] is smaller), and two reference pairs are duplicated.",
+  "tests": {
+    "new": {
+      "answer": "partly",
+      "why": "A new compact geometry but within a crowded class of multiband tablet monopole/IFA antennas; closest are Bartwal et al. 2016 (ref [7], 15x12x0.8 meander-line), Wong & Liao 2015 (ref [1]), and Ahmad, Tahir & Cheema 2016 (ref [4])."
+    },
+    "matters": {
+      "answer": "yes",
+      "why": "Designers of ultra-slim multiband tablets and phones are a named audience whose need the 18 cited works show, and a reproducible 14-band design below 6 GHz is a usable candidate for them."
+    },
+    "proven": {
+      "answer": "partly",
+      "why": "A built prototype and measurement (Fig. 5/8/9) support the multiband design, but the abstract's 80-90% efficiency over all LTE bands and low SAR exceed the text (42-55% for LTE700/GSM850; no SAR result is shown)."
+    },
+    "open": {
+      "answer": "partly",
+      "why": "Full optimized dimensions and lumped-element values are in Fig. 2 and the substrate is fully specified, so it is rebuildable in a solver with effort, but no CAD model or measurement-data files are shared."
+    },
+    "clean": {
+      "answer": "partly",
+      "why": "Bandwidth sums check out, every reference exists and no matching text was found; slips only: abstract efficiency differs from the text, 3600 appears once for 3500, and reference pairs [2]/[8] and [3]/[16] are duplicated."
+    }
+  },
+  "evidence": [
+    {
+      "quote": "The antenna covers LTE 700/2300/2500/3500, GPS",
+      "where": "Abstract, page 1",
+      "note": "Main claim: compact 20 x 9.6 x 1.8 mm3 antenna covering ~14 bands below 6 GHz."
+    },
+    {
+      "quote": "an Agilent VNA and agreed with the simulation results.",
+      "where": "Section III, page 3",
+      "note": "The multiband design is backed by a built prototype and measurement."
+    },
+    {
+      "quote": "(698 MHz ~ 894 MHz) is 196 MHz, supporting LTE700 and",
+      "where": "Section III, page 3",
+      "note": "894 - 698 = 196 MHz; checks out."
+    },
+    {
+      "quote": "of 1230 MHz and supports LTE bands 2300/2500, GSM",
+      "where": "Section III, page 3",
+      "note": "Middle band 1560-2790 MHz: 2790 - 1560 = 1230 MHz; checks out."
+    },
+    {
+      "quote": "efficiency from 80-90% over all LTE and WLAN bands.",
+      "where": "Abstract, page 1",
+      "note": "Abstract efficiency claim for all LTE bands."
+    },
+    {
+      "quote": "efficiency is about 42-55% in lower bands of LTE700 and",
+      "where": "Section III, page 4",
+      "note": "Text gives 42-55% for lower LTE700/GSM850, below the abstract's 80-90% over all LTE bands."
+    },
+    {
+      "quote": "low specific absorption rate (SAR) and high radiation",
+      "where": "Abstract, page 1",
+      "note": "SAR is claimed in the abstract and index terms, but no SAR simulation or measurement is presented; the body mentions it only as: it is still along -z axis to insure lower SAR."
+    },
+    {
+      "quote": "occupies the smallest footprint of 20 x 9.6 x 1.8 mm3 among",
+      "where": "Section IV Conclusion, page 4",
+      "note": "Table I lists ref [7] at 15 x 12 x 0.8 mm3: footprint area 180 mm2 and volume 144 mm3, both below the proposed 192 mm2 and 345.6 mm3."
+    },
+    {
+      "quote": "reduction in size as compared to recently presented tablet",
+      "where": "Section III, page 4",
+      "note": "The 50% size-reduction comparison; ref [7] in Table I is already smaller in area and volume."
+    },
+    {
+      "quote": "LTE2300/2500/3600, DCS/PCS/UMTS2100, 2.4/5.2/5.8",
+      "where": "Section III, page 3",
+      "note": "3600 appears here once where the abstract, conclusion and Fig. 5 give 3500."
+    },
+    {
+      "quote": "N. Amani and A. Jafargholi, \"Internal Uniplanar Antenna for",
+      "where": "References [2] and [8], pages 4-5",
+      "note": "References [2] and [8] are the same work; [3] and [16] are likewise identical (K. L. Wong and C. Y. Tsai, IFA-Based Metal-Frame Antenna). All cited works were located in Crossref.",
+      "source_url": "https://api.crossref.org/works?query.bibliographic=Internal+Uniplanar+Antenna+LTE+WWAN+GPS+GLONASS+Tablet+Amani",
+      "source_quote": "Internal Uniplanar Antenna for LTE/WWAN/GPS/GLONASS Applications in Tablet/Laptop Computers"
+    },
+    {
+      "quote": "The wideband operation is achieved by a novel inverted-F type structure which is",
+      "where": "Abstract, page 1",
+      "note": "Eight distinctive sentences searched in quotes on the web; no verbatim matches to earlier work were found."
+    }
+  ],
+  "looked_at": "Read the full 5-page paper via pdftotext -layout and rendered pages 1-3 to inspect Fig. 1-9 and Table I. Recomputed the lower band (894-698=196 MHz) and middle band (2790-1560=1230 MHz) bandwidths, the proposed footprint/volume (192 mm2 / 345.6 mm3) versus Table I ref [7] (15x12x0.8 = 180 mm2 / 144 mm3) and ref [1] (1050 mm3), and the 0.145 lambda strip length at 2640 MHz. Compared abstract, text, table and figures (efficiency, SAR, 3500 vs 3600). Searched 8 distinctive sentences in quotes (no verbatim matches). Verified 11 references in Crossref (refs 1, 2/8, 3/16, 4, 5, 6, 7, 9, 10, 12, 14) and checked Crossref update-to for a retraction (none). Confirmed the open_copy manuscript at eprints.gla.ac.uk resolves; the paper shares no data or code repository.",
+  "agent": "claude-opus-5-5",
+  "date": "2026-12-28",
+  "picked": "random",
+  "ai_text": {
+    "detector": "desklib/ai-text-detector-academic-v1.01",
+    "passages": 6,
+    "share": 0.167
+  }
+}
