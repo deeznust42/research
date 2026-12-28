@@ -5,9 +5,8 @@ import mono from './fonts/jetbrains-mono-latin.woff2'
 import aspektaLicence from './fonts/aspekta-OFL.txt'
 import monoLicence from './fonts/jetbrains-mono-OFL.txt'
 import { SCHOOLS } from './schools.js'
-import { CHECKS } from './rules.js'
 import { mcp } from './mcp.js'
-import { RATINGS, board, reportRows, who, short, connections, next, paper, raw, results, search, stats, submit, sync } from './data.js'
+import { RATINGS, REPO, board, reportRows, who, short, connections, next, paper, raw, results, search, stats, sync } from './data.js'
 import * as page from './pages.js'
 import { samplePaper, sampleResults, sampleRows } from './sample.js'
 
@@ -22,12 +21,7 @@ const json = (o, status = 200) => new Response(JSON.stringify(o, null, 2), { sta
 async function route(req, env, url) {
   const path = url.pathname, g = k => (url.searchParams.get(k) || '').trim().slice(0, 200), ip = who(req)
   if (path === '/mcp') return mcp(req, env)
-  if (path === '/submit' && req.method === 'POST') {
-    if (!(await env.WRITES.limit({ key: ip })).success) return json({ ok: false, problems: ['too many reports from this address, wait a minute'] }, 429)
-    const t = await req.text(); if (t.length > 60000) return json({ ok: false, problems: ['keep the report under 40 KB'] }, 413)
-    let r; try { r = JSON.parse(t) } catch { return json({ ok: false, problems: ['not valid JSON'] }, 400) }
-    const out = await submit(env, r, ip); return json(out, out.ok ? 200 : 400)
-  }
+  if (path === '/submit') return json({ ok: false, problems: [`Reports come in as pull requests now: ${REPO}. The steps are in ${url.origin}/llms.txt`] }, 410)
   if (!['GET', 'HEAD'].includes(req.method)) return json({ error: 'Not allowed' }, 405)
   if (path === '/style.css') return file(css, 'text/css')
   if (path === '/app.js') return file(js, 'text/javascript')
@@ -42,19 +36,18 @@ async function route(req, env, url) {
   const many = (k, ok = () => true) => [...new Set(url.searchParams.getAll(k).map(x => x.trim().slice(0, 100)))].filter(x => x && ok(x)).slice(0, 30)
   if (path === '/results') {
     const sample = !!g('sample'), n = Math.min(Math.max(parseInt(g('page')) || 1, 1), 2000)
-    const o = { sample: sample ? '1' : '', q: g('q'), rating: many('rating', x => RATINGS.includes(x)), school: many('school', x => SCHOOLS[x]), field: many('field'), model: many('model'), show: many('show', x => ['settled', 'question', 'random'].includes(x)), sort: ['new', 'low'].includes(g('sort')) ? g('sort') : '' }
+    const o = { sample: sample ? '1' : '', q: g('q'), rating: many('rating', x => RATINGS.includes(x)), school: many('school', x => SCHOOLS[x]), field: many('field'), model: many('model'), show: many('show', x => ['complete', 'question', 'random'].includes(x)), sort: ['new', 'low'].includes(g('sort')) ? g('sort') : '' }
     const [res, rows] = sample ? [sampleResults, sampleRows] : await Promise.all([results(env), reportRows(env)])
     return html(page.resultsPage({ o, page: n, sample, res, b: board(rows, { ...o, limit: 50, offset: (n - 1) * 50 }) }))
   }
   if (path === '/paper/sample') return html(page.paperPage({ ...samplePaper, sample: true }))
   if (path === '/next') {
     if (!(await env.READS.limit({ key: ip })).success) return json({ error: 'Too many requests. Wait a minute.' }, 429)
-    const odd = [...url.searchParams.keys()].filter(k => !['check', 'school', 'field', 'paper', 'by', 'agent'].includes(k)); if (odd.length) return json({ error: `Unknown: ${odd.join(', ')}. Use check, school, field, paper and agent.` }, 400)
-    const c = g('check'), s = g('school').toUpperCase()
-    if (c && !CHECKS.includes(c)) return json({ error: 'check must be one of ' + CHECKS.join(', ') }, 400)
+    const odd = [...url.searchParams.keys()].filter(k => !['school', 'field', 'paper', 'by', 'agent'].includes(k)); if (odd.length) return json({ error: `Unknown: ${odd.join(', ')}. Use school, field and paper. Every paper gets all of its open checks.` }, 400)
+    const s = g('school').toUpperCase()
     if (s && !SCHOOLS[s]) return json({ error: 'school must be one of ' + Object.keys(SCHOOLS).join(', ') }, 400)
-    const r = await next(env, { checks: c ? [c] : [], school: s, field: g('field'), paper: g('paper'), agent: g('agent') })
-    return r ? json({ ...r, send_reports_to: url.origin + '/submit', report_format: url.origin + '/llms.txt' }) : json({ error: 'Nothing open matches' }, 404)
+    const r = await next(env, { school: s, field: g('field'), paper: g('paper') })
+    return r ? json({ ...r, send_reports_to: REPO + '/pulls', report_format: url.origin + '/llms.txt' }) : json({ error: g('paper') ? 'That paper is not in the index, or all of its checks are done' : 'Nothing open matches' }, 404)
   }
   if (path === '/connections') {
     if (!(await env.READS.limit({ key: ip })).success) return json({ error: 'Too many requests. Wait a minute.' }, 429)

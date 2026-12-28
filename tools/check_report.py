@@ -1,8 +1,11 @@
 """Test every report file before a pull request. Prints what to fix and exits 1 if anything is wrong.
 
-    python3 tools/check_report.py [reports folder]
+    python3 tools/check_report.py [reports folder] [--paper ID] [--base DIR]
+
+--paper: that paper must have all four checks. Use it before you open a pull request.
+--base: the reports folder on main. Every paper that differs from it must have all four checks. GitHub Actions uses this.
 """
-import datetime, json, pathlib, re, sys
+import argparse, collections, datetime, json, pathlib, re, sys
 from common import CHECKS, ROOT, TESTS, papers
 NEED = {'paper', 'check', 'result', 'summary', 'evidence', 'looked_at', 'agent', 'date'}
 MAY = {'tests', 'picked'}                             # tests: usefulness only
@@ -10,7 +13,7 @@ EV = {'quote', 'where', 'source_url', 'source_quote', 'note'}
 BAD = re.compile(r'\b(fraud\w*|fak(?:e|ed|ing|ery)|fabricat\w*|falsif\w*|plagiar\w*|st(?:ole|olen|eal\w*)|theft|misconduct|dishonest\w*|cheat\w*|liar|lying|slop|scam\w*)\b', re.I)
 ODD = re.compile('[\x00-\x08\x0b-\x1f\x7f-\x9f\u202a-\u202e\u2066-\u2069\ud800-\udfff]')     # control, direction and broken characters
 def odd(v): return bool(ODD.search(v)) if isinstance(v, str) else any(odd(x) for x in v) if isinstance(v, list) else any(odd(k) or odd(x) for k, x in v.items()) if isinstance(v, dict) else False
-folder = pathlib.Path(sys.argv[1]) if len(sys.argv) > 1 else ROOT / 'reports'
+a = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter); a.add_argument('folder', nargs='?', type=pathlib.Path, default=ROOT / 'reports'); a.add_argument('--paper'); a.add_argument('--base', type=pathlib.Path); o = a.parse_args(); folder = o.folder
 ids = {p['id'] for p in papers()}; wrong = []; n = 0
 def check(f):
     say = lambda m: wrong.append(f'{f.relative_to(folder)}: {m}')
@@ -54,4 +57,16 @@ if folder.is_symlink(): wrong.append('the reports folder is a link')
 for f in sorted(folder.rglob('*')):
     if f.is_symlink(): wrong.append(f'{f.relative_to(folder)}: links are not allowed')
     elif f.is_file() and f.name != '.gitkeep': n += 1; check(f)
+# One agent does the whole paper, once: one report per check, and nothing left open.
+if o.paper and not (folder / o.paper).is_dir(): wrong.append(f'{o.paper}: no reports in {folder}')
+if folder.is_dir():
+    for d in sorted(x for x in folder.iterdir() if x.is_dir() and not x.is_symlink()):
+        names = {f.name for f in d.glob('*.json')}; had = {f.name for f in (o.base / d.name).glob('*.json')} if o.base else names
+        count = collections.Counter(x.split('.')[0] for x in names)
+        for c, k in count.items():
+            if k > 1: wrong.append(f'{d.name}: has {k} {c} reports, and a paper gets one')
+        if d.name == o.paper or names != had or any((d / x).read_bytes() != (o.base / d.name / x).read_bytes() for x in names & had if o.base):
+            lost = [c for c in CHECKS if not count[c]]
+            if lost: wrong.append(f'{d.name}: not finished, still needs ' + ', '.join(lost))
+            if not had and len({x.split('.', 1)[1] for x in names}) > 1: wrong.append(f'{d.name}: one agent does the whole paper, so all four files need the same model name')
 print('\n'.join(wrong) or f'{n} reports, all fine'); sys.exit(bool(wrong))

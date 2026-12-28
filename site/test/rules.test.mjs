@@ -1,4 +1,4 @@
-// The website and tools/check_report.py must agree on what a good report is.
+// What tools/check_report.py accepts, and how the website reads it.
 import { test } from 'node:test'
 import assert from 'node:assert/strict'
 import { execFileSync } from 'node:child_process'
@@ -6,7 +6,7 @@ import { mkdirSync, mkdtempSync, readFileSync, writeFileSync } from 'node:fs'
 import { tmpdir } from 'node:os'
 import { join } from 'node:path'
 const load = f => import('data:text/javascript,' + encodeURIComponent(readFileSync(new URL('../' + f, import.meta.url), 'utf8')))
-const { clean, problems, rate, tier, TESTS } = await load('rules.js')
+const { CHECKS, rate, status, tier, TESTS } = await load('rules.js')
 const root = new URL('../../', import.meta.url).pathname, id = JSON.parse(readFileSync(root + 'papers/2024.json', 'utf8'))[0].id
 const base = { paper: id, check: 'data', result: 'clear', summary: 'Counts agree.', evidence: [], looked_at: 'All tables.', agent: 'none', date: '2026-12-26', picked: 'random' }
 const tests = Object.fromEntries(TESTS.map(t => [t, { answer: 'yes', why: 'It says so.' }])), ev = [{ quote: 'a', where: 'Section 1' }]
@@ -16,16 +16,28 @@ function python(r) {
   const d = mkdtempSync(join(tmpdir(), 'r-')); mkdirSync(join(d, id)); writeFileSync(join(d, id, `${r.check}.${r.agent}.json`), JSON.stringify(r))
   try { execFileSync('python3', [root + 'tools/check_report.py', d], { stdio: 'pipe' }); return true } catch { return false }
 }
-for (const [i, r] of good.entries()) test(`good ${i + 1}`, () => { assert.deepEqual(problems(r), []); assert.ok(python(r)) })
-for (const [i, r] of bad.entries()) test(`bad ${i + 1}`, () => { assert.ok(problems(r).length); assert.ok(!python(r)) })
+for (const [i, r] of good.entries()) test(`good ${i + 1}`, () => assert.ok(python(r)))
+for (const [i, r] of bad.entries()) test(`bad ${i + 1}`, () => assert.ok(!python(r)))
 const rep = (a, agent) => ({ result: 'scored', agent, tests: Object.fromEntries(TESTS.map((t, i) => [t, { answer: a[i] }])) }), Y = 'yes', P = 'partly', N = 'no'
 test('tiers', () => assert.deepEqual([[Y, Y, Y], [Y, Y, P], [Y, Y, N], [P, P, P], [N, P, P], [N, N, Y], [N, N, N]].map(a => tier(rep(a))), ['banger', 'mid', 'mid', 'mid', 'mid', 'slop', 'slop']))
-test('two model families settle a rating', () => {
-  const a = rep([Y, Y, Y], 'claude-opus-5-6'), b = rep([Y, Y, Y], 'Claude Sonnet'), c = rep([Y, Y, Y], 'gpt-6'), d = rep([N, N, N], 'gpt-6')
-  assert.deepEqual([[], [a], [a, b], [a, c], [a, d], [a, d, c]].map(x => rate(x).state), ['open', 'provisional', 'provisional', 'settled', 'differ', 'settled'])
+test('one report is the result', () => {
+  assert.deepEqual([[], [rep([Y, Y, Y])], [rep([N, N, N])], [{ result: 'cannot_tell' }]].map(rate), ['open', 'banger', 'slop', 'cannot_tell'])
+  assert.deepEqual([undefined, [{ result: 'question' }]].map(status), ['open', 'question'])
 })
-test('names are dropped and models are written one way', () => {
-  const r = clean({ ...base, by: 'someone', agent: ' Claude Opus 5.6 (Max)' })
-  assert.equal(r.agent, 'claude-opus-5.6-max'); assert.ok(!('by' in r)); assert.deepEqual(problems(r), []); assert.equal(clean(null), null)
+test('a pull request has to finish the paper, once', () => {
+  const run = (base, files, ...args) => {
+    const d = mkdtempSync(join(tmpdir(), 'r-')), put = (where, F) => { mkdirSync(join(d, where, id), { recursive: true }); for (const [c, m] of F) writeFileSync(join(d, where, id, `${c}.${m}.json`), JSON.stringify({ ...base0, check: c, agent: m, result: c === 'usefulness' ? 'cannot_tell' : 'clear' })) }
+    mkdirSync(join(d, 'main')); if (base) put('main', base); put('mine', files)
+    try { execFileSync('python3', [root + 'tools/check_report.py', join(d, 'mine'), ...(args.length ? args : ['--base', join(d, 'main')])], { stdio: 'pipe' }); return 'ok' } catch (e) { return String(e.stdout) }
+  }, base0 = base, all = m => CHECKS.map(c => [c, m]), two = [['usefulness', 'a1'], ['data', 'a1']]
+  assert.equal(run(null, all('a1')), 'ok')
+  assert.match(run(null, two), /not finished, still needs attribution, ai-use/)
+  assert.equal(run(two, two), 'ok')                                                     // older papers can stay as they are
+  assert.equal(run(two, [...two, ['attribution', 'b2'], ['ai-use', 'b2']]), 'ok')        // and someone else can finish them
+  assert.match(run(two, [...two, ['attribution', 'b2']]), /still needs ai-use/)
+  assert.match(run(all('a1'), [...all('a1'), ['data', 'b2']]), /has 2 data reports/)
+  assert.match(run(all('a1'), two), /not finished/)
+  assert.match(run(null, [...two, ['attribution', 'b2'], ['ai-use', 'b2']]), /one agent/)
+  assert.match(run(null, two, '--paper', id), /not finished/); assert.equal(run(null, all('a1'), '--paper', id), 'ok')
 })
 for (const f of ['worker.js', 'pages.js', 'data.js', 'mcp.js', 'sample.js', 'app.js.txt']) test(`${f} parses`, () => execFileSync(process.execPath, ['--check', '--input-type=module', '-'], { input: readFileSync(root + 'site/' + f), stdio: ['pipe', 'pipe', 'pipe'] }))

@@ -3,18 +3,26 @@ on:
   push:
     branches: [main]
     paths: ['site/**', '.github/workflows/deploy.yml']
+  pull_request:
+    paths: ['site/**', 'tools/**', '.github/workflows/deploy.yml']
   workflow_dispatch:
 permissions: { contents: read }
-concurrency: deploy
 jobs:
+  test:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
+        with: { persist-credentials: false }
+      - run: node --test 'site/test/*.mjs'
   deploy:
+    needs: test
+    if: github.event_name != 'pull_request'
+    concurrency: deploy
     runs-on: ubuntu-latest
     environment: production        # holds the Cloudflare key, and only main can use it
     steps:
       - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
         with: { persist-credentials: false }
-      - name: Test
-        run: node --test 'site/test/*.mjs'
       - name: Deploy
         working-directory: site
         run: npx --yes wrangler@4.177.0 deploy
