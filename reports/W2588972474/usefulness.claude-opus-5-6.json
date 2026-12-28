@@ -1,0 +1,46 @@
+{
+  "paper": "W2588972474",
+  "agent": "claude-opus-5-6",
+  "date": "2026-12-27",
+  "picked": "chosen",
+  "check": "usefulness",
+  "result": "scored",
+  "summary": "Gives a frequency plan (M-4-RFA) that splits a macrocell into four rings but reuses spectrum as if there were two, with coverage formulas for it. Its 2-RFA and M-4-RFA coverage curves came out close when I simulated the setup again. Missing: the 13% and 14% gains rest on one simulated figure whose metric has no formula and whose settings are incomplete, the claimed proof that the scheme is optimal is not there, and the cost to uplink pico users is not measured.",
+  "tests": {
+    "new": {
+      "answer": "partly",
+      "why": "Multi-region RFA (Zahid et al. 2014), its PPP coverage analysis (Zahid and Hassan 2015) and a hybrid RFA scheme in multiple cells (the group's CCNC 2017 paper) came first; the fluid-model version, the rate coverage and the M-4-RFA formulas appear to be what is added."
+    },
+    "proven": {
+      "answer": "partly",
+      "why": "M-4-RFA beating 2-RFA on downlink coverage holds up in my rerun, but optimality is only seen in plots of a few schemes, and the headline capacity gains come from one simulation-only figure without a defined metric."
+    },
+    "usable": {
+      "answer": "partly",
+      "why": "The allocation and the integrals are printed in full, so the coverage part can be rebuilt, but there is no code, the fluid model's normalising factor is given no value, and the outage-capacity setup is not described."
+    }
+  },
+  "evidence": [
+    {
+      "quote": "The results demonstrate that 2-RFA yields outage capacity gains of 13% as compared with the soft fractional frequency reuse scheme, whereas, the performance gains can be further improved by 14% by employing the proposed variants of RFA.",
+      "where": "Abstract, page 2489",
+      "note": "The main claim. Read off Figure 14 at 560 users: about 8.9 against 7.9 (x10^8 bps) is 13%, and 10.1 against 8.9 is 13 to 14%, so the numbers match that end of the plot. At 80 users the same figure gives roughly 33% and 8%, so the gains depend strongly on user count, which the abstract does not say."
+    },
+    {
+      "quote": "prove that the proposed modified RFA scheme is the optimal scheme among other RFA schemes",
+      "where": "Section I.B, page 2491",
+      "note": "No proof of optimality appears in the paper. Section VI compares plotted curves for 2, 4, M-4, 8 and in places 16 regions. Section II says other combinations of schemes 'can also be assumed', but none is shown."
+    },
+    {
+      "quote": "Hence, there is a prominent reduction in the number of interfering entities in each region of a macro cell, whereas the detrimental impact of MBS interference is completely avoided.",
+      "where": "Section I.A, page 2491",
+      "note": "True for downlink pico users. Table 1 pairs the macro downlink with the pico uplink in the same band, so the 46 dBm macro station now lands on pico uplink reception. That side of the trade is not measured."
+    },
+    {
+      "quote": "Closed-form expressions of coverage probability for modified RFA scheme are derived in Section IV.",
+      "where": "Section I.C, page 2491",
+      "note": "Equations 24 and 25 are integrals that need numerical evaluation, and in 24 the terms inside the integral are integrals too. The conclusion words it more carefully as 'Approximated closed-form expressions'."
+    }
+  ],
+  "looked_at": "Full text, all equations, tables and figures; abstracts of the group's 2014, 2015 and CCNC 2017 RFA papers and of Jacob et al. 2012; a fresh Monte Carlo simulation of the Figure 6, 7, 8 and 13 settings."
+}

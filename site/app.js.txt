@@ -1,0 +1,41 @@
+document.addEventListener('click', async e => {
+  const b = e.target.closest('[data-copy]'); if (!b) return
+  const was = b.textContent
+  try { await navigator.clipboard.writeText(document.querySelector(b.dataset.copy).textContent); b.textContent = 'Copied' } catch { b.textContent = 'Copy failed' }
+  setTimeout(() => { b.textContent = was }, 1600)
+})
+// The phone menu is a <details>, so it opens without this script. This closes it.
+const menu = document.getElementById('menu')
+addEventListener('click', e => { if (!menu.contains(e.target)) menu.open = false })
+addEventListener('keydown', e => { if (e.key === 'Escape' && menu.open) { menu.open = false; menu.firstElementChild.focus() } })
+// Filters update the list in place. Without this script the same links and form load a full page.
+let turn = 0
+async function show(url, { push = true, top = false } = {}) {
+  const mine = ++turn, old = document.getElementById('list'), focus = document.activeElement?.id; old.setAttribute('aria-busy', 'true')
+  try {
+    const r = await fetch(url); if (!r.ok) throw 0
+    const d = new DOMParser().parseFromString(await r.text(), 'text/html'); if (mine !== turn) return
+    for (const x of old.querySelectorAll('details[id]')) { const y = d.getElementById(x.id); if (y) y.open = x.open }
+    const list = d.getElementById('list'); d.getElementById('ff').checked = document.getElementById('ff').checked
+    old.replaceWith(list); document.title = d.title; document.querySelector('.find input').value = d.querySelector('.find input').value
+    if (push) history.pushState(null, '', url)
+    if (focus) document.getElementById(focus)?.focus({ preventScroll: true })
+    if (top) list.scrollIntoView()
+  } catch { location.assign(url) }
+}
+const address = f => { const p = new URLSearchParams([...new FormData(f)].filter(([, v]) => v)); return new URL(f.action).pathname + (p.size ? '?' + p : '') }
+if (document.getElementById('filters')) {
+  addEventListener('submit', e => { if (e.target.id === 'filters') { e.preventDefault(); show(address(e.target)) } })
+  addEventListener('change', e => { const f = e.target.form; if (f?.id === 'filters' && e.target.id !== 'ff' && e.target.name !== 'q' && f.reportValidity()) show(address(f)) })
+  addEventListener('click', e => { const a = e.target.closest?.('a[data-go]'); if (a && !e.metaKey && !e.ctrlKey && !e.shiftKey) { e.preventDefault(); show(a.href, { top: 'top' in a.dataset }) } })
+  addEventListener('popstate', () => show(location.href, { push: false }))
+}
+// "/" jumps to the search box.
+const box = () => document.getElementById('q')
+addEventListener('keydown', e => { if (e.key === '/' && !e.metaKey && !e.ctrlKey && !e.altKey && box() && !e.target.closest?.('input, select, textarea')) { e.preventDefault(); box().focus(); box().select() } })
+// Reading pages: mark the part you are in.
+const toc = [...document.querySelectorAll('.toc a')]
+if (toc.length) {
+  const mark = () => { const at = toc.map(a => document.getElementById(a.hash.slice(1))), end = innerHeight + scrollY >= document.body.scrollHeight - 4; let i = 0; at.forEach((x, k) => { if (x.getBoundingClientRect().top < 160) i = k }); if (end && scrollY > 0) i = Math.max(i, at.findLastIndex(x => x.getBoundingClientRect().top < innerHeight)); toc.forEach((a, k) => k === i ? a.setAttribute('aria-current', 'true') : a.removeAttribute('aria-current')) }
+  addEventListener('scroll', mark, { passive: true }); mark()
+}

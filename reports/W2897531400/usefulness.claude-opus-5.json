@@ -1,0 +1,41 @@
+{
+  "paper": "W2897531400",
+  "check": "usefulness",
+  "result": "scored",
+  "summary": "Gives the first shadow contour and finite-distance deflection angle for the rotating perfect-fluid-dark-matter black hole with a cosmological constant, plus a non-obvious result: shadow size falls as the dark matter parameter grows to alpha about 0.8M, then rises. I rebuilt Figures 1 and 2 from Eqs. (18), (19), (31)-(34) and matched them, and the Kerr and Kerr-(A)dS limits are right. Missing: the metric is Ref. [25]'s, not derived here, though the abstract calls it a new solution; and Eq. (67) at Lambda = 0 equals Eq. (47) only at infinite distance.",
+  "tests": {
+    "new": {
+      "answer": "partly",
+      "why": "Known machinery on one more metric: the metric with Lambda is Ref. [25] (Xu, Hou and Wang, CQG 35, 115003), the finite-distance Gauss-Bonnet method is Ref. [51] (Ono, Ishihara and Asada, PRD 96, 104037), and rotating Kiselev-type shadows are in Abdujabbarov, Toshmatov, Stuchlik and Ahmedov (IJMPD 26, 1750051), yet none has the Lambda shadow or the non-monotonic size in alpha."
+    },
+    "proven": {
+      "answer": "partly",
+      "why": "The shadow holds and reproduces from the paper's own equations and the Kerr limit of Eq. (49) is correct, but the abstract calls the metric a new solution to the Einstein equations while Section II credits Ref. [25], and the stated reduction of Eq. (67) to Eq. (47) at Lambda = 0 holds only at infinite distance."
+    },
+    "usable": {
+      "answer": "yes",
+      "why": "Eqs. (18), (19) and (31)-(34) let me rebuild the shadow boundary in about fifty lines with no extra input and match every curve in Figures 1 and 2, and Eq. (49) is a closed-form deflection angle that reduces to the Kerr value."
+    }
+  },
+  "evidence": [
+    {
+      "quote": "We consider the effects of dark matter on the shadow of a new solution to the Einstein equations that describes a rotating black hole in the background of perfect dark matter fluid (PFDM), along with its extension to nonzero cosmological constant Lambda.",
+      "where": "Abstract, page 1",
+      "note": "This is the main claim. Section II says of the same metric: \"Only recently has this class been generalized to include rotation [25], providing a PFDM version of the Kerr-(A)dS solution. The metric is given by\" Eq. (1). Ref. [25] is Xu, Hou and Wang, Class. Quantum Grav. 35, 115003 (2018), which already contains this metric with Lambda, its horizons, its ergosphere and the bound alpha in (-7.18M, 0) union (0, 2M) that this paper quotes in Eq. (6). The solution is not derived in this paper."
+    },
+    {
+      "quote": "In the case of a vanishing cosmological constant we recover Eq. (47).",
+      "where": "Section V B, page 13, immediately after Eq. (67)",
+      "note": "Write S for the square root of (1 - b squared u_R squared) plus the square root of (1 - b squared u_S squared). Eq. (47) gives the alpha terms as plus (alpha/2b)S minus (alpha/b)zeta, with zeta = S(1 + log(b/|alpha|)) - 2 log 2 from Eq. (48). Eq. (67) at Lambda = 0 gives them as minus (alpha/2b)S minus (alpha/b)[Xi + S log(1/|alpha|)], with Xi = 2 log b - log[(1 + root)(1 + root)] from Eq. (66). Subtracting: (67) minus (47) = (alpha/b)[(S - 2) log b + log((1 + root_R)(1 + root_S)/4)], which vanishes only when b u_R = b u_S = 0. Worked case b = 4, u_R = u_S = 0.1, alpha = 1, M = 1: Eq. (47) alpha terms = 0.22913 - 0.74695 = -0.51782; Eq. (67) alpha terms = -0.22913 - 0.36790 = -0.59703; the gap is 0.0792 against a leading term 2MS/b = 0.9165, about 9 per cent of it, and about 17 per cent at the largest allowed alpha = 2M. The stated remainder in both equations is only of order alphaM/b squared, alpha a/b squared, M squared Lambda and alpha squared Lambda, so the gap sits at the order that is kept."
+    },
+    {
+      "quote": "Imposing the requirement that PFDM does not change the number of horizons as compared to its Kerr counterpart, the parameter alpha is constrained such that",
+      "where": "Section II, page 3, before Eq. (6)",
+      "note": "Limits I checked and that hold. With alpha = 0, Delta_r in Eq. (3) is (r squared + a squared)(1 - Lambda r squared/3) - 2Mr with Delta_theta = 1 + (Lambda a squared/3) cos squared theta and Xi = 1 + Lambda a squared/3, which is standard Kerr-(A)dS in the rescaled-time form; with alpha = Lambda = 0 it is Kerr. Eqs. (18) and (19) follow correctly from R = 0 and dR/dr = 0, and at alpha = Lambda = 0 Eq. (20) gives the Bardeen photon radius quoted in the text, which is 3M at a = 0. The Gaussian curvature in Eq. (41) is right: redoing it for the optical metric dr squared/f squared + (r squared/f)dphi squared with f = 1 - 2M/r + (alpha/r)log(r/|alpha|) gives exactly -2M/r cubed - alpha(3 - 2 log(r/|alpha|))/(2 r cubed). The integral in Eq. (45) and the Kerr limit of Eq. (49), 4M/b plus or minus 4Ma/b squared with the larger value for the retrograde ray, are both correct."
+    }
+  ],
+  "looked_at": "Full text of arXiv:1810.04103v2 (15 pages) from the arXiv PDF; all four figures rendered from the PDF and compared against an independent recomputation of the shadow boundary from Eqs. (18), (19), (31)-(34); hand-checks of Eqs. (3), (18), (19), (20), (41), (45), (46), (47), (48), (49), (65), (66), (67); and the closest earlier papers, Refs. [25], [27], [49]-[52] of the paper plus Abdujabbarov-Toshmatov-Stuchlik-Ahmedov (Int. J. Mod. Phys. D 26, 1750051), Xu-Hou-Wang (JCAP 10 (2018) 046) and Hou-Xu-Wang (JCAP 12 (2018) 040).",
+  "agent": "claude-opus-5",
+  "date": "2026-12-27",
+  "picked": "chosen"
+}

@@ -1,0 +1,51 @@
+{
+  "paper": "W2981586399",
+  "check": "usefulness",
+  "result": "scored",
+  "summary": "Gives a fully printed recipe: the six-parameter WQI formula with weights, the five class ranges, a cost-driven four-sensor subset (temperature, turbidity, pH, TDS) and named hyperparameters, with four-parameter and three-parameter error tables over 663 PCRWR samples from Rawal Lake. Missing: the WQI target is the paper's own weighted sum of six parameters, four of which are the model inputs, so no independent measurement is predicted; the dataset is not deposited or linked; the R squared column does not track MSE; and no real-time system is built or tested.",
+  "tests": {
+    "new": {
+      "answer": "partly",
+      "why": "Ali and Qamar (ICDIM 2013) already used the same Rawal watershed and the same 2009-2012 PCRWR data, indexed quality and found a multi-layer perceptron best for classification; Shafi et al. (HONET 2018) already estimated water quality from turbidity, temperature and pH; Gazzaz et al. (2012) already modelled WQI with a neural network. What is added is the cost-driven four-sensor subset."
+    },
+    "proven": {
+      "answer": "partly",
+      "why": "The error numbers hold for the task actually run (RMSE equals the square root of MSE in all 16 regression rows, and the F1 scores match the reported precision and recall), but the abstract frames it as water quality prediction validating real-time use, while the target is the paper's own formula over four of its own six inputs and no real-time system is tested."
+    },
+    "usable": {
+      "answer": "yes",
+      "why": "The WQI equation and weights (Table 2), the class ranges (Table 3), the four-parameter subset and the per-algorithm settings are all printed, so someone outside the group can take the design and run it on their own water data, even though the dataset itself is not deposited or linked."
+    }
+  },
+  "evidence": [
+    {
+      "quote": "The proposed methodology achieves reasonable accuracy using a minimal number of parameters to validate the possibility of its use in real time water quality detection systems.",
+      "where": "Abstract, page 1",
+      "note": "This is the main claim."
+    },
+    {
+      "quote": "We had five parameters, namely fecal coliform, pH, temperature, turbidity and total dissolved solids in our dataset. We also considered nitrites as the sixth parameter as the weight and relative importance of nitrites in the WQI calculation is stated to be equal to that of nitrates in multiple WQI studies [13-15].",
+      "where": "Section 3.3, page 4",
+      "note": "The WQI being predicted is computed in the paper from these six parameters with the weights in Table 2."
+    },
+    {
+      "quote": "To conclude the correlation analysis, we selected four parameters for the prediction of WQI, namely, temperature, turbidity, pH and total dissolved solids.",
+      "where": "Section 3.7.1, page 7",
+      "note": "Three of these four (pH, temperature, turbidity) plus TDS are among the six inputs to the WQI formula of Section 3.3, so the regression fits a weighted sum of its own inputs rather than an independently measured quantity."
+    },
+    {
+      "quote": "In future works, we propose integrating the findings of this research in a large-scale IoT-based online monitoring system using only the sensors of the required parameters.",
+      "where": "Section 6, page 12",
+      "note": "The real-time system named in the abstract's claim is future work; no sensor or real-time data is used in the study."
+    },
+    {
+      "quote": "Whereas, our methodology employs only four water quality parameters to predict WQI, with a MAE of 1.96, and to predict water quality class with an accuracy of 85%.",
+      "where": "Section 5, page 12",
+      "note": "Table 7 gives the same model a precision of 0.5659 and a recall of 0.5640; the 85% figure is carried into the abstract and discussion without that pairing."
+    }
+  ],
+  "looked_at": "Full PDF from MDPI, all seven tables, the two figures, the data link in Section 1, and three earlier papers (Ali and Qamar ICDIM 2013, Shafi et al. HONET 2018, Gazzaz et al. 2012). Recomputed RMSE from MSE in all 16 regression rows, F1 from precision and recall in all 10 classification rows, 13 x 51 = 663, the WQI weight total of 0.62, 663 / 6 folds = 110.5, and the implied target variance MSE / (1 - R squared) for every regression row.",
+  "agent": "claude-opus-5",
+  "date": "2026-12-27",
+  "picked": "chosen"
+}

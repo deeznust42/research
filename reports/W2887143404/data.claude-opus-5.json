@@ -1,0 +1,39 @@
+{
+  "paper": "W2887143404",
+  "check": "data",
+  "result": "clear",
+  "summary": "Every input is traceable and the numbers I could recompute agree. There is no measured dataset: the paper is analytical with Monte Carlo validation, and says so. SNR thresholds are sourced to Semtech AN1200.22, the duty cycle to ERC 70-03, and the inter-SF SIR matrix matches Table II of the cited link-level paper entry for entry. Noise figure, PLB cell radius and the co-SF against joint coverage gap all reproduce from the paper's own equations. Only wording is loose: the 10% and 15% drops are never stated as absolute or relative.",
+  "evidence": [
+    {
+      "quote": "The parameters used to obtain the results are given in Table II while the allocation of SFs in a single-cell multi-annuli network is based on Table III, where the SF-dependent SNR thresholds are from [10]. The SIR thresholds are given in SIR matrix (1).",
+      "where": "Section VI, page 7",
+      "note": "Origin of every input is named. Recomputed the noise power from Table II: -174 dBm/Hz + 6 dB + 10*log10(125000) = -117.03 dBm, matching the definition given below eq. (2). The 0.33% duty cycle is consistent with the paper's own footnote: the 1% limit on the EU 868.0-868.6 MHz h1.4 band split over three 125 kHz channels gives 1/3 of 1%."
+    },
+    {
+      "quote": "SF7 1",
+      "where": "SIR matrix, eq. (1), Section II-B, page 3",
+      "note": "All 36 entries of the paper's matrix (1) match Table II of the cited source exactly, including the diagonal of 1 dB: SF7 row -8, -9, -9, -9, -9; SF8 -11, -11, -12, -13, -13; SF9 -15, -13, -13, -14, -15; SF10 -19, -18, -17, -17, -18; SF11 -22, -22, -21, -20, -20; SF12 -25, -25, -25, -24, -23. The PDF renders the matrix across several lines, so I checked it against the original rather than the extracted text.",
+      "source_url": "https://zenodo.org/records/2571611/files/08267219.pdf",
+      "source_quote": "SIR THRESHOLDS WITH SX1272 TRANSCEIVER ."
+    },
+    {
+      "quote": "we find the success probability at each distance as expected frequency over 105 independent realizations",
+      "where": "Section VI, page 7",
+      "note": "The simulated nature of the validation data is stated (the PDF renders 10 to the power 5 as 105), along with the distribution used, a homogeneous PPP of intensity lambda = N-bar/A in a disk of radius R."
+    },
+    {
+      "quote": "imperfect orthogonality together with same SF interference can have up to 15% lower coverage probability than the same SF case only for 1500 devices per LoRa channel.",
+      "where": "Section VI-B, page 9",
+      "note": "Recomputed eq. (17), (22) and (24) with Table II parameters at N-bar = 1500, R = 6 km, eta = 3: coverage 0.5591 under cumulative co-SF only against 0.4661 under co-SF plus inter-SF, a 9.3 point absolute and 16.6% relative drop, so the 15% figure reproduces when read as relative. Sweeping N-bar from 100 to 5000, the absolute gap never exceeds 9.8 points while the relative gap passes 15% near 1500 devices, which is the reading that also reconciles the abstract's approximately 10% success-probability drop (my maximum over distance is 12.2 points absolute) with Section VI-A's up to 15%. Both figures are reproducible; what is absent is a statement of which basis each uses."
+    },
+    {
+      "quote": "the SIR-based coverage probabilities Pc [PY ] remain invariant to the change in the cell size because the relative sum interference remains the same for a given N",
+      "where": "Section VI-B, page 9",
+      "note": "Checked: my evaluation of eq. (24) returns identical values at R = 6 km and R = 12 km (0.5591 co-SF, 0.4661 joint) for N-bar = 1500, so Fig. 4(a) and Fig. 4(b) agree with the text and with each other on this point."
+    }
+  ],
+  "looked_at": "Full text, eq. (1) to (26), Table II and Table III, Figs. 3 to 6 as described in the text, the cited source for the SIR matrix, and my own Python reimplementation of eq. (17), (22) and (24) swept over device density and cell radius.",
+  "agent": "claude-opus-5",
+  "date": "2026-12-27",
+  "picked": "chosen"
+}

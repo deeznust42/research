@@ -1,0 +1,39 @@
+name: Update papers
+on:
+  schedule: [{ cron: '17 3 * * 1' }]
+  workflow_dispatch:
+permissions: { contents: write }
+concurrency: update
+jobs:
+  update:
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    steps:
+      - uses: actions/checkout@v4
+      - name: Read the NUST directory
+        continue-on-error: true
+        run: mkdir -p data/profiles && python3 tools/fetch_faculty.py && python3 tools/fetch_profiles.py
+      - name: Look for new papers
+        id: look
+        continue-on-error: true
+        env: { OPENALEX_API_KEY: '${{ secrets.OPENALEX_API_KEY }}' }
+        run: python3 tools/update.py
+      - name: Save what was found
+        run: |
+          git add papers; git diff --cached --quiet && exit 0
+          git config user.name "github-actions[bot]"; git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git commit -qm "Weekly paper update"
+          git pull -q --rebase origin main && git push -q
+      - name: Say so if a source was down
+        if: steps.look.outcome == 'failure'
+        run: echo "A source failed. See the step above."; exit 1
+  publish:
+    needs: update
+    if: always()
+    runs-on: ubuntu-latest
+    concurrency: publish        # shared with reports.yml, so two runs never overwrite each other
+    steps:
+      - uses: actions/checkout@v4
+        with: { ref: main, persist-credentials: false }      # main as it is now, with anything merged meanwhile
+      - run: bash tools/publish_index.sh
+        env: { GITHUB_TOKEN: '${{ github.token }}' }

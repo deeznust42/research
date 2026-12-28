@@ -1,0 +1,32 @@
+{
+  "paper": "W2588972474",
+  "agent": "claude-opus-5-6",
+  "date": "2026-12-27",
+  "picked": "chosen",
+  "check": "data",
+  "result": "question",
+  "summary": "All data are simulated and the paper says so. Most coverage settings are listed, and my rerun lands close to the 2-RFA and M-4-RFA curves in Figures 6 and 7. Three things to ask: outage in Figure 13 is about a third of what Figure 6 implies for the same threshold and exponents; the outage capacity behind the headline gains has no formula or target; and Figure 10's caption gives path loss exponents that do not produce its curves.",
+  "evidence": [
+    {
+      "quote": "Outage probability of various RFA schemes in single and multi-cell scenarios ( τ = 0.4, β1 = 3, β2 = 2.5).",
+      "where": "Figure 13 caption, page 2499",
+      "note": "0.4 is -4 dB. Figure 6 has the same exponents and shows 2-RFA coverage of about 0.59 at -4 dB, so outage of about 0.41, with 520 users in Table 2. Figure 13 shows about 0.135 for single-cell 2-RFA at 512 users. Reading 0.4 as dB makes the gap larger. The radius is 2 km here against 1 km, but my own simulation of the stated setup (120 PBSs and 120 MUEs uniform in a 1 km cell, equal 23 dBm powers, Rayleigh fading, nearest-PBS service, no noise, 6,000 drops) gives 0.39 to 0.42 at 2 km for 64 to 320 MUEs. Having only some stations transmit at once could explain it, but Section III assumes all of them do. What was different here?"
+    },
+    {
+      "quote": "Finally, in Fig. 14, we depict the outage capacity, which is defined as the maximum constant rate that is maintained for the success probability.",
+      "where": "Section VI, page 2499",
+      "note": "No equation, success probability or threshold is given for the metric behind the abstract's 13% and 14%. If the threshold were the 0.4 of Figure 13, M-4-RFA and 2-RFA, which have the same bandwidth, would differ only by their success rates: (1 - 0.127)/(1 - 0.144) = 1.02 at 512 users, a 2% gain and not 14%. So a different setting must have been used. Which one?"
+    },
+    {
+      "quote": "Coverage probability comparison of RFA schemes in a two tier network (β1 = 2.75, β2 = 3.5, noise thermal density = −174 dBm/Hz).",
+      "where": "Figure 10 caption, page 2498",
+      "note": "The curves look the same as Figure 7, which has β1 = 3.5 and β2 = 2.75 (2-RFA about 0.44 at 0 dB in both). My own simulation of the stated setup (120 PBSs and 120 MUEs uniform in a 1 km cell, equal 23 dBm powers, Rayleigh fading, nearest-PBS service, no noise, 6,000 drops) gives 0.44 with Figure 7's values and 0.19 with the values in this caption. The two exponents look swapped in the caption, which would be a small slip."
+    },
+    {
+      "quote": "The rest of the parameters are shown in Table II.",
+      "where": "Section VI, page 2497",
+      "note": "What does agree: my simulation gives 2-RFA coverage of 0.87, 0.44 and 0.10 at -10, 0 and 10 dB for Figure 7, against about 0.87, 0.44 and 0.10 in the plot, and M-4-RFA of 0.89, 0.51 and 0.13 against about 0.92, 0.50 and 0.12. The PPP intensity of 3.8216 x 10^-5 per square metre over a 1 km disc is 120 stations, matching Table 2."
+    }
+  ],
+  "looked_at": "Full text, Tables 1 and 2, and Figures 6 to 14 read from enlarged pages (values are approximate); sums between figures; my own Monte Carlo simulation of the stated settings."
+}
