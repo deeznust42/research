@@ -5,8 +5,9 @@
 
 Prints the "ai_text" part of a report: the detector, how many passages it read, and the share that scored 0.9 or more.
 The body (references dropped) is split into passages of about 250 words. Tables, equations and headers are left out.
-This is something to show next to a paper, never a verdict. It can't tell polishing from writing, and papers from
-before chatbots existed score up to about 0.4, so the site only says anything about a paper far above that.
+This is something to show next to a paper, never a verdict. It can't tell polishing from writing. Of 51 NUST papers
+from before chatbots existed, the highest scored 0.5, so the site only calls out a paper at 0.65 or more.
+English only: text in other scripts is left out, because the detector scores it as AI whatever it says.
 """
 import json, re, subprocess, sys
 M = 'desklib/ai-text-detector-academic-v1.01'
@@ -14,7 +15,7 @@ def passages(t, n=250):
     t = re.sub(r'-\n(?=[a-z])', '', t)
     cut = [m.start() for m in re.finditer(r'\n\s*(references|bibliography|works cited)\s*\n', t, re.I)]
     if cut and cut[-1] > len(t) * .5: t = t[:cut[-1]]
-    L = [l.strip() for l in t.split('\n')]; L = [l for l in L if len(l) > 40 and sum(c.isalpha() or c == ' ' for c in l) / len(l) > .85]
+    L = [l.strip() for l in t.split('\n')]; L = [l for l in L if len(l) > 40 and sum((c.isascii() and c.isalpha()) or c == ' ' for c in l) / len(l) > .85]      # English prose only
     w = ' '.join(L).split(); return [' '.join(w[i:i + n]) for i in range(0, len(w) - n // 2, n)]
 def main():
     if len(sys.argv) < 2: raise SystemExit(__doc__)
