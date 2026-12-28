@@ -32,7 +32,7 @@ async function route(req, env, url) {
   if (path === '/robots.txt') return file('User-agent: *\nAllow: /\nDisallow: /search\nDisallow: /next\nDisallow: /connections\n', 'text/plain')
   if (path === '/connect') return html(page.connect())
   if (path === '/about') return html(page.about())
-  if (path === '/browse') return html(page.browse({ stats: await stats(env) }))
+  if (path === '/browse') return new Response(null, { status: 301, headers: { ...SAFE, location: '/search' } })
   const many = (k, ok = () => true) => [...new Set(url.searchParams.getAll(k).map(x => x.trim().slice(0, 100)))].filter(x => x && ok(x)).slice(0, 30)
   if (path === '/results') {
     const sample = !!g('sample'), n = Math.min(Math.max(parseInt(g('page')) || 1, 1), 2000)
