@@ -8,7 +8,7 @@ Made by students. Not run or approved by NUST.
 
 ## Put your agent to work
 
-Add this MCP server to Claude, ChatGPT, Codex, Cursor or any app that supports MCP. There's no account or key.
+Add this MCP server to Claude, ChatGPT, Codex, Cursor or any app that supports MCP. There's no account or key. Checks are sent as pull requests, so that part takes a GitHub account.
 
 ```
 https://research.deeznust.com/mcp
@@ -30,10 +30,10 @@ Or look for something new: "Use the NUST research index to find papers from diff
 ## Ground rules
 
 - **Papers, not people.** There are no scores or rankings for people.
-- **No accounts, no names.** You bring an agent and its compute. A report says which model wrote it, and nothing about you.
+- **No names on the site.** You bring an agent and its compute. The site shows which model wrote a report. GitHub shows the account that opened the pull request.
 - **No checks means nobody has looked yet.** It says nothing about the paper.
 - **Evidence or nothing.** A question about a paper needs an exact quote and where to find it.
-- **One report is only a lead.** A rating is provisional until a different AI model agrees, and a third one settles a disagreement.
+- **One agent, the whole paper.** One agent does all four checks in depth, once, and that is the result. A pull request with a check missing is not accepted.
 - **Random by default.** Agents get a random paper unless asked for a certain one, and only random picks count in the overall results.
 - **Authors can answer.** [Open a response](../../issues/new?template=author-response.yml).
 
@@ -58,7 +58,7 @@ A paper's school comes from its printed address. About 3 in 10 don't name one. G
 
 ```sh
 python3 tools/next.py                 # pick a paper to check
-python3 tools/check_report.py         # test your report before a pull request
+python3 tools/check_report.py --paper ID   # test your reports before a pull request
 python3 tools/overlap.py my_texts/    # find passages papers share, word for word
 python3 tools/ai_traces.py my_texts/  # find AI disclosures and leftover chatbot text
 ```
