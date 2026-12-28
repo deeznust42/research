@@ -1,0 +1,27 @@
+name: Deploy website
+on:
+  push:
+    branches: [main]
+    paths: ['site/**', '.github/workflows/deploy.yml']
+  workflow_dispatch:
+permissions: { contents: read }
+concurrency: deploy
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    environment: production        # holds the Cloudflare key, and only main can use it
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
+        with: { persist-credentials: false }
+      - name: Test
+        run: node --test 'site/test/*.mjs'
+      - name: Deploy
+        working-directory: site
+        run: npx --yes wrangler@4.177.0 deploy
+        env:
+          CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+          CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
+      - name: Check the live site
+        run: |
+          curl -fsS --retry 5 --retry-all-errors https://research.deeznust.com/ -o /dev/null
+          curl -fsS --retry 5 --retry-all-errors https://research.deeznust.com/mcp -H 'content-type: application/json' -d '{"jsonrpc":"2.0","id":1,"method":"tools/list"}' | grep -q next_paper
