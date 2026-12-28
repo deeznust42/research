@@ -1,4 +1,4 @@
-import { CHECKS, TESTS, TIERS, rate, status, tier } from './rules.js'
+import { CHECKS, TESTS, TIERS, aiHigh, rate, tier } from './rules.js'
 export const SITE = 'https://research.deeznust.com'
 export const REPO = 'https://github.com/deeznust42/research'
 const RAW = 'https://raw.githubusercontent.com/deeznust42/research/'
@@ -17,7 +17,7 @@ const PUT = `INSERT INTO papers (id, title, authors, year, venue, schools, field
   FROM json_each(?1) j WHERE true
   ON CONFLICT (id) DO UPDATE SET title = excluded.title, authors = excluded.authors, year = excluded.year, venue = excluded.venue, schools = excluded.schools, field = excluded.field, topic = excluded.topic, free = excluded.free, retracted = excluded.retracted, raw = excluded.raw WHERE excluded.raw <> papers.raw`
 const PUT_REPORTS = `INSERT OR REPLACE INTO reports (part, paper, kind, model, result, score, random, date, raw)
-  SELECT ?2, ${X('paper')}, ${X('check')}, ${X('agent')}, ${X('result')}, CASE WHEN ${X('result')} = 'scored' THEN (SELECT CASE WHEN sum(json_extract(t.value, '$.answer') = 'yes') = count(*) THEN 3 WHEN sum(json_extract(t.value, '$.answer') = 'no') > 1 THEN 1 ELSE 2 END FROM json_each(j.value, '$.tests') t) END, coalesce(${X('picked')}, 'chosen') = 'random', ${X('date')}, j.value FROM json_each(?1) j`
+  SELECT ?2, ${X('paper')}, ${X('check')}, ${X('agent')}, ${X('result')}, CASE WHEN ${X('result')} = 'scored' THEN (SELECT CASE WHEN sum(json_extract(t.value, '$.answer') = 'no') = 0 AND ${X('tests.new.answer')} = 'yes' AND ${X('tests.matters.answer')} = 'yes' AND ${X('tests.proven.answer')} = 'yes' THEN 3 WHEN sum(json_extract(t.value, '$.answer') = 'no') > 1 OR ${X('tests.proven.answer')} = 'no' OR ${X('tests.clean.answer')} = 'no' THEN 1 ELSE 2 END FROM json_each(j.value, '$.tests') t) END, coalesce(${X('picked')}, 'chosen') = 'random', ${X('date')}, j.value FROM json_each(?1) j`
 
 export async function sync(env) {
   const now = JSON.parse(await raw('index/files.json', 30)), had = Object.fromEntries((await env.DB.prepare('SELECT path, sha FROM files').all()).results.map(r => [r.path, r.sha]))
@@ -104,11 +104,8 @@ export async function paper(env, id) {
   const r = await env.DB.prepare('SELECT raw FROM papers WHERE id = ?').bind(String(id)).first('raw')
   return r && { paper: JSON.parse(r), reports: (await reportsFor(env, [id]))[id] || {} }
 }
-// The rating of a paper. An open question about credit or numbers keeps it from being a banger.
-export function rating(R = {}) {
-  const tier = rate(R.usefulness), held = tier === 'banger' && ['attribution', 'data'].some(c => status(R[c]) === 'question')
-  return { tier: held ? 'mid' : tier, held }
-}
+// The rating of a paper: what its one report says.
+export const rating = (R = {}) => ({ tier: rate(R.usefulness) })
 
 // ---- Handing out work. Finished reports come back as pull requests, never through the site ----
 export async function next(env, o = {}) {
@@ -131,7 +128,7 @@ export async function next(env, o = {}) {
   if (!row) return null
   const p = JSON.parse(row.raw), checks = JSON.parse(row.checks), instructions = {}
   await Promise.all(checks.map(async c => { instructions[c] = await raw(`main/checks/${c}.md`) }))
-  return { paper: p, picked, checks, instructions, then: `Read the whole paper at open_copy. If you can't get the full text, ask for another paper and send nothing. Do every check in "checks" (${checks.join(', ')}) in depth. Yours is the only pass this paper gets, so try to prove yourself wrong before you write anything down. A check that finds nothing is still reported, as clear, and one you can't settle as cannot_tell. Then open one pull request on ${REPO} with one file per check, with picked set to "${picked}". The steps and the file format are in ${SITE}/llms.txt. A paper with a check missing is not accepted.` }
+  return { paper: p, picked, checks, instructions, then: `Read the whole paper at open_copy. If you can't get the full text, ask for another paper and send nothing. Answer all five tests in the instructions, in depth. Yours is the only pass this paper gets, so try to prove yourself wrong before you write anything down. Then open one pull request on ${REPO} with one report file for the paper, with picked set to "${picked}". The steps and the file format are in ${SITE}/llms.txt.` }
 }
 export async function results(env) {
   const [a, b, c, d] = await env.DB.batch([
@@ -152,25 +149,25 @@ export async function results(env) {
 
 // ---- The results table: every paper with a published report, ranked ----
 export const RATINGS = ['banger', 'mid', 'slop', 'cannot_tell', 'open']
-const POINTS = { yes: 2, partly: 1, no: 0 }
+const POINTS = { yes: 2, partly: 1, na: 1, no: 0 }
 export async function reportRows(env) {
   const answer = t => `json_extract(r.raw, '$.tests.${t}.answer')`
-  const got = (await env.DB.prepare(`SELECT r.paper, r.kind, r.model agent, r.result, r.random, r.date, json_extract(r.raw, '$.summary') summary, ${TESTS.map(t => `${answer(t)} t_${t}`).join(', ')}, p.title, p.year, p.schools, p.field FROM reports r JOIN papers p ON p.id = r.paper ORDER BY r.date, r.rowid`).all()).results
+  const got = (await env.DB.prepare(`SELECT r.paper, r.kind, r.model agent, r.result, r.random, r.date, json_extract(r.raw, '$.summary') summary, json_extract(r.raw, '$.ai_text.share') ai, ${TESTS.map(t => `${answer(t)} t_${t}`).join(', ')}, p.title, p.year, p.schools, p.field FROM reports r JOIN papers p ON p.id = r.paper ORDER BY r.date, r.rowid`).all()).results
   return got.map(({ schools, ...r }) => ({ ...r, schools: schools.trim().split(' ').filter(Boolean), ...(r.result === 'scored' && { tests: Object.fromEntries(TESTS.map(t => [t, { answer: r['t_' + t] }])) }) }))
 }
-// Order: rating first, then how many of the three answers were yes or partly. Papers that tie share a rank.
+// Order: rating first, then how many of the five answers were yes or partly. Papers that tie share a rank.
 export function board(rows, o = {}) {
   const at = new Map()
-  rows.forEach((r, i) => { let p = at.get(r.paper); if (!p) at.set(r.paper, p = { id: r.paper, title: r.title, year: r.year, schools: r.schools, field: r.field, R: {}, models: new Set(), random: false }); (p.R[r.kind] ||= []).push(r); p.models.delete(r.agent); p.models.add(r.agent); if (r.random) p.random = true; if (!p.date || r.date >= p.date) { p.date = r.date; p.last = i } })
+  rows.forEach((r, i) => { let p = at.get(r.paper); if (!p) at.set(r.paper, p = { id: r.paper, title: r.title, year: r.year, schools: r.schools, field: r.field, R: {}, models: new Set(), random: false }); (p.R[r.kind] ||= []).push(r); p.models.delete(r.agent); p.models.add(r.agent); if (r.random) p.random = true; if (aiHigh(r.ai)) p.ai = r.ai; if (!p.date || r.date >= p.date) { p.date = r.date; p.last = i } })
   const all = [...at.values()].map(p => {
     const key = rating(p.R).tier, r = (p.R.usefulness || []).filter(r => r.tests).at(-1)
-    const answers = r ? Object.fromEntries(TESTS.map(t => [t, r.tests[t].answer])) : null, points = r ? TESTS.reduce((s, t) => s + POINTS[answers[t]], 0) : 0
-    return { ...p, models: [...p.models].reverse(), key, answers, score: TIERS.includes(key) ? 100 * (TIERS.indexOf(key) + 1) + points : 0, summary: (p.R.usefulness || Object.values(p.R)[0]).at(-1).summary, question: CHECKS.some(c => status(p.R[c]) === 'question') }
+    const answers = r ? Object.fromEntries(TESTS.map(t => [t, r.tests[t]?.answer])) : null, points = r ? TESTS.reduce((s, t) => s + (POINTS[answers[t]] || 0), 0) : 0
+    return { ...p, models: [...p.models].reverse(), key, answers, score: TIERS.includes(key) ? 100 * (TIERS.indexOf(key) + 1) + points : 0, summary: (p.R.usefulness || Object.values(p.R)[0]).at(-1).summary }
   })
   const newest = (a, b) => b.last - a.last, best = (a, b) => b.score - a.score || RATINGS.indexOf(a.key) - RATINGS.indexOf(b.key) || newest(a, b)
   all.sort(best).forEach((p, i) => { p.rank = !p.score ? null : i && all[i - 1].score === p.score ? all[i - 1].rank : i + 1 })
   const ws = String(o.q || '').toLowerCase().split(/\s+/).filter(Boolean), has = (k, L) => !o[k]?.length || L.some(x => o[k].includes(x))
-  const G = { rating: p => [p.key], school: p => p.schools, field: p => [p.field].filter(Boolean), model: p => p.models, show: p => [CHECKS.every(c => p.R[c]) && 'complete', p.question && 'question', p.random && 'random'].filter(Boolean) }
+  const G = { rating: p => [p.key], school: p => p.schools, field: p => [p.field].filter(Boolean), model: p => p.models, show: p => [p.random && 'random', p.ai && 'ai'].filter(Boolean) }
   const ok = (p, k) => k === 'show' ? (o.show || []).every(x => G.show(p).includes(x)) : has(k, G[k](p))
   const found = all.filter(p => ws.every(w => p.title.toLowerCase().includes(w))), facets = {}
   // As on the papers page, each group is counted with the other groups applied. "Show only" boxes narrow each other.
@@ -197,6 +194,6 @@ export async function connections(env, o) {
   return { ...(seed && { start: say(seed) }), ...(o.about && { about: o.about }), home_topic: home || '', same_topic: hits.filter(h => h.topic === home).slice(0, 6).map(say), other_topics: far.slice(0, 30).sort((a, b) => b.free - a.free).slice(0, 15).map(say), instructions: await raw('main/guides/connections.md') }
 }
 
-export const short = (p, r = {}) => ({ id: p.id, title: p.title, url: `${SITE}/paper/${p.id}`, authors: p.authors, year: p.year, venue: p.venue, schools: p.schools, field: p.field, topic: p.topic, open_copy: p.open_copy, retracted: p.retracted, rating: rating(r).tier === 'open' ? 'not rated' : rating(r).tier, checks: Object.fromEntries(CHECKS.filter(c => c !== 'usefulness').map(c => [c, status(r[c])])) })
+export const short = (p, r = {}) => ({ id: p.id, title: p.title, url: `${SITE}/paper/${p.id}`, authors: p.authors, year: p.year, venue: p.venue, schools: p.schools, field: p.field, topic: p.topic, open_copy: p.open_copy, retracted: p.retracted, rating: rating(r).tier === 'open' ? 'not rated' : rating(r).tier, ...(r.usefulness?.at(-1)?.tests && { tests: Object.fromEntries(TESTS.map(t => [t, r.usefulness.at(-1).tests[t]?.answer])) }) })
 // One home connection holds a whole IPv6 /64, so count that as one visitor.
 export const who = req => { const ip = req.headers.get('cf-connecting-ip') || 'none'; if (!ip.includes(':')) return ip; const [a, b = ''] = ip.split('::'), L = a.split(':'), R = b.split(':').filter(Boolean); return [...L, ...Array(Math.max(0, 8 - L.length - R.length)).fill('0'), ...R].slice(0, 4).join(':') }

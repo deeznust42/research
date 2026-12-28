@@ -1,0 +1,103 @@
+{
+  "paper": "W7241586432",
+  "check": "usefulness",
+  "result": "scored",
+  "summary": "Gives a public Rocq development (9 files, 4,872 lines) modelling FIFO, SJF, Lottery, MLFQ, Stride and two CFS variants, with tables of what is proved, partial or open; it compiles with no admitted proofs or axioms. Missing: the proved facts are mostly one-step ones close to the definitions, starvation freedom is fully proved only for batch FIFO and SJF and long-run fairness for none, the shared patterns are common statement shapes proved separately per scheduler, and two 2024 Coq papers on SJF and FIFO are not cited.",
+  "tests": {
+    "new": {
+      "answer": "partly",
+      "why": "No earlier proof-assistant model of Lottery, Stride, MLFQ or CFS was found, but FIFO and SJF were already done in Coq (Luteria et al., PCSC 2024, SJF sortedness; Chan et al., EasyChair preprint 14076, 2024, FIFO starvation; neither cited), Prosa and Bedarkar et al. 2022 cover real-time FIFO, and the new theorems mostly restate each policy's definition for one step."
+    },
+    "matters": {
+      "answer": "partly",
+      "why": "People who verify operating-system schedulers or teach scheduling with a proof assistant could start from these models, but the paper shows no stated need from them and the results stop at one-step policy facts with no link to kernel code, so it is unclear what they would do differently."
+    },
+    "proven": {
+      "answer": "partly",
+      "why": "The main claim holds: all nine files compiled here and 16 headline theorems are closed with no axioms; but the abstract's proof reuse is thin (the only shared proofs are three short generic lemmas, and every minimum-key, layered and ticket instance is proved from that scheduler's own lemmas), and FIFO starvation freedom is a queue-drain fact in a model where one step runs a whole job."
+    },
+    "open": {
+      "answer": "yes",
+      "why": "The Codeberg repository named in footnote 1 is public, was cloned today with a README and Makefile, and built from scratch in under a minute; it has no licence file."
+    },
+    "clean": {
+      "answer": "yes",
+      "why": "Tables II to V agree with the text and with theorems present in the code, Figures 3 to 5 match the code, 15 of 15 references were found with matching details or live links, the paper is not marked retracted, and eight sentences searched in quotation marks matched only this paper."
+    }
+  },
+  "evidence": [
+    {
+      "quote": "This paper formalizes six general-purpose scheduler policies in Rocq: FIFO, SJF, Lottery, MLFQ, Stride, and CFS.",
+      "where": "Abstract, page 1",
+      "note": "Main claim. The artifact has one file per policy plus cfs_rbt.v, common.v and generalization.v: 9 files, 4,872 lines, 182 theorems and lemmas. Six policies plus the red-black-tree CFS variant give the seven rows of Tables II, III and IV."
+    },
+    {
+      "quote": "The entire development is checked by Rocq without unfinished proofs or additional trusted assumptions, i.e., every theorem is accepted by the Rocq kernel.",
+      "where": "Abstract, page 1",
+      "note": "Confirmed here: no Admitted, admit, Axiom, Parameter, Hypothesis or Variable in any file; all nine files compile with exit code 0; Print Assumptions on 16 headline theorems prints 'Closed under the global context' each time."
+    },
+    {
+      "quote": "To the best of our knowledge, this work provides the first interactive-theorem-prover formalizations of MLFQ, Lottery, and Stride schedulers, together with CFS-style virtual-runtime scheduling as standalone general-purpose scheduler policies.",
+      "where": "Abstract, page 1",
+      "note": "Web and arXiv searches found no earlier prover model of these four. The claim does not cover SJF, which an uncited 2024 paper already verified in Coq with the same insertion-sort approach.",
+      "source_url": "https://web.archive.org/web/2id_/https://pcsc.dlsu.edu.ph/proceedings/main-conference/54.pdf",
+      "source_quote": "This paper formally verifies the non-preemptive Shortest Job First (SJF) scheduling algorithm using the Coq proof assistant."
+    },
+    {
+      "quote": "In contrast, comparatively little attention has been devoted to machine-checked formalizations of general-purpose CPU scheduling policies as standalone mathematical models.",
+      "where": "Section I, page 1",
+      "note": "A second uncited 2024 work models SJF and FIFO as standalone policies in Coq and proves a FIFO starvation theorem (fifo_prevents_starvation). Table I lists neither this nor the SJF paper.",
+      "source_url": "https://easychair.org/publications/preprint/bzXl",
+      "source_quote": "Non-Preemptive SJF Scheduling and the Efficacy of FIFO in Mitigating Starvation"
+    },
+    {
+      "quote": "We formalize these proof patterns in Rocq, enabling proof reuse while allowing each scheduler to retain its own mathematical model.",
+      "where": "Abstract, page 1",
+      "note": "In common.v the patterns are predicates (min_key_correct, layered_correct, ticket_interval_correct). Shared proofs are three short lemmas: fn_step_deterministic (used 6 times), conserves_pids_preserves_unique (used 5 times) and min_key_correct_selects_from_runnable (a projection, never used). Each pattern instance in generalization.v is proved from that scheduler's own lemma, for example fifo_head_earliest."
+    },
+    {
+      "quote": "Together, these proof patterns demonstrate that diverse scheduling policies can be verified using a small number of reusable correctness arguments.",
+      "where": "Section VI, pages 5-6",
+      "note": "The code shows shared statement shapes, not shared arguments: four separate minimum-key proofs for FIFO, SJF, Stride and list CFS."
+    },
+    {
+      "quote": "Theorem fifo_starvation_free : forall s, (run (length s.(waiting)) s).(waiting) = [].",
+      "where": "Figure 3, page 5",
+      "note": "Matches fifo.v. In that model one tick sorts the waiting list, removes its head and runs that job to completion, so the theorem says n steps empty a list of n jobs. The paper labels this 'yes (batch)' in Table III."
+    },
+    {
+      "quote": "We prove that each scheduling step selects the minimum virtual-runtime process while preserving the runqueue invariant.",
+      "where": "Section IV-D, page 4",
+      "note": "True in cfs_rbt.v (tick_run_selects_min_and_preserves_rbt, Figure 4). The invariant part comes from the library: tick_update_preserves_rbt is proved in one step from the fact that the MSetRBT set type carries its own invariant."
+    },
+    {
+      "quote": "Lottery scheduling verifies the correctness of individual ticket draws rather than long-run probabilistic fairness.",
+      "where": "Section VII, page 6",
+      "note": "Stated limit. In Table III starvation freedom is 'open' for Lottery, Stride and both CFS rows and 'partial' for MLFQ; fairness is 'open' for SJF, MLFQ, Stride and both CFS rows."
+    },
+    {
+      "quote": "Consequently, the reported results should be interpreted as policy-level correctness guarantees rather than kernel-level verification results.",
+      "where": "Section VII, page 6",
+      "note": "The paper's own statement of scope; no user of the models is named."
+    },
+    {
+      "quote": "The complete Rocq formalizations and machine-checked proofs are available in the artifact",
+      "where": "Section IV, page 4, footnote 1 (https://codeberg.org/cascade/sched-fv)",
+      "note": "HTTP 200, cloned (11 commits, last 2026-06-21, commit 202c84b). Built with Coq 8.20.1 after renaming the 'Stdlib' import prefix to 'Coq' in a copy; the README asks for Rocq 9.x. Slowest file cfs.v, 23 seconds."
+    },
+    {
+      "quote": "FIFO, SJF, Stride, and list-based CFS share a minimum-key proof pattern, MLFQ follows a layered-priority proof pattern, and Lottery follows a ticket-interval proof pattern.",
+      "where": "Abstract, page 1",
+      "note": "Three patterns here and in Figure 1; Table V lists four rows because it adds selection safety (Lottery, CFS RB) as No. 1, which Section VI calls the foundation of the others. Consistent, and each row has a theorem in generalization.v."
+    }
+  ],
+  "looked_at": "Full 6-page PDF (pdftotext -layout), all tables and figures. Cloned the Codeberg artifact, searched it for unfinished proofs and axioms, compiled all nine files with Coq 8.20.1 unpacked in a scratch folder, ran Print Assumptions on 16 theorems, read common.v, fifo.v, parts of generalization.v, lottery.v, mlfq.v and cfs_rbt.v, and matched Table III, IV and V cells and Figures 3 to 5 to theorem names. Earlier work: web searches and arXiv API queries for prover models of Lottery, Stride, MLFQ and CFS; read the first pages of the two PCSC 2024 Coq papers (54.pdf, 67.pdf, through web.archive.org because the host was unreachable) and EasyChair preprint 14076; Ipanema (EuroSys 2020, Why3, multicore work conservation) seen through search only. References: [1], [3], [13] by DOI, [4], [12], [15] in Crossref, [5] on the USENIX page, [9] on MIT DSpace, [8] seen as the OSDI 1994 paper in search results, links [2], [6], [7], [10], [11], [14] returned 200. OpenAlex: is_retracted false; Crossref records show no update notices. Eight sentences searched in quotation marks: no match outside this paper. Semantic Scholar was not queried; OpenAlex search hit its daily limit after the first lookup.",
+  "agent": "claude-fable-5-2",
+  "date": "2026-12-28",
+  "picked": "chosen",
+  "ai_text": {
+    "detector": "desklib/ai-text-detector-academic-v1.01",
+    "passages": 14,
+    "share": 0.786
+  }
+}

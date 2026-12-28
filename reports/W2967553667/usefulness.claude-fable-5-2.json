@@ -1,0 +1,93 @@
+{
+  "paper": "W2967553667",
+  "check": "usefulness",
+  "result": "scored",
+  "summary": "Gives a complete 230-residue multi-epitope construct printed in the text, four prioritised K. pneumoniae outer membrane antigens from a 222-genome core proteome, and every filtering step as a downloadable archive, so another lab can order the gene. Missing: nothing was tested in cells, mice or an immune simulation, so the title's \"Evaluation\" is prediction servers plus one docking run per receptor. The abstract's \"confirmed its high expression\" and \"strong bonding interactions\" go past what was computed, and the pipeline is the group's own.",
+  "tests": {
+    "new": {
+      "answer": "partly",
+      "why": "First multi-epitope design for K. pneumoniae built from a pangenome core proteome, but it reuses the group's own VacSol pipeline (Rizwan et al. 2017) and A. baumannii study (Hassan et al. 2016), sits beside Talukdar et al. 2017 on K. oxytoca, and the closest earlier K. pneumoniae multi-epitope OMP vaccine tested in mice (Babu et al. 2017) is not cited."
+    },
+    "matters": {
+      "answer": "partly",
+      "why": "The audience is real and named, labs developing a K. pneumoniae vaccine where none is licensed and carbapenemase strains carry 22% to 72% mortality, and they are handed a printed sequence, but every property of that sequence is predicted, so what a lab would do differently rests on a test the paper says still has to be run."
+    },
+    "proven": {
+      "answer": "partly",
+      "why": "The computations reported were performed and the construct's own numbers reproduce, but the abstract's \"confirmed its high expression in E. coli K12\" rests on a JCat CAI of exactly 1 with nothing expressed, and \"sustainable and strong bonding interactions\" rests on one HADDOCK run per receptor with no binding free energy, no control receptor and no simulation of the docked complexes."
+    },
+    "open": {
+      "answer": "yes",
+      "why": "The supplementary archive at the MDPI link downloads today (625 KB, eight tables and two figures) and the full 230-residue construct is printed in Section 3.4, with the 222 source genomes credited to NCBI with accessions in Table S1."
+    },
+    "clean": {
+      "answer": "partly",
+      "why": "The construct's numbers reproduce exactly and eleven references looked up all exist as cited with no retraction, with small slips only: the same 49.5% clustering percentage is given for two docking runs with different model counts, and the supplementary captions for Tables S4 to S6 name different filtering steps than the Results text does."
+    }
+  },
+  "evidence": [
+    {
+      "quote": "The computer-aided analyses performed in this study imply that the designed multi-epitope vaccine can elicit specific immune responses against K. pneumoniae. However, wet lab validation is necessary to further verify the effectiveness of this proposed vaccine candidate.",
+      "where": "Abstract, page 1",
+      "note": "The main claim, stated as an implication and openly handed off for wet lab work. Nothing in the paper was tested in cells, mice or an immune-response simulation; the title's word Evaluation covers prediction servers, one 10 ns molecular dynamics run of the free protein, and docking."
+    },
+    {
+      "quote": "In silico reverse translation and codon optimization also confirmed its high expression in E. coli K12 strain.",
+      "where": "Abstract, page 1",
+      "note": "Section 3.9 gives the whole basis: \"The CAI value was calculated to be 1, which projects high level expression of our designed vaccine construct in E. coli K12 strain.\" A codon adaptation index of exactly 1 is what a back-translation returns when the most frequent host codon is placed at every position, so it describes the generated sequence rather than any measured expression. The Conclusions repeat it as \"this vaccine can easily be over-expressed in E. coli strain K12\"."
+    },
+    {
+      "quote": "The designed vaccine exhibited sustainable and strong bonding interactions with Toll-like receptor 2 and Toll-like receptor 4.",
+      "where": "Abstract, page 1",
+      "note": "Sections 2.10 and 3.8 report one HADDOCK run per receptor with CPORT-predicted residues plus a refinement run. The HADDOCK score in Tables 1 and 2 is a weighted sum of energy terms, no binding free energy was computed, no unrelated receptor was docked for comparison, and the 10 ns simulation in Section 3.7 is of the free vaccine, not of either complex."
+    },
+    {
+      "quote": "After adding adjuvant and linkers, the multi-epitope vaccine was found to be 230 amino acids in length.",
+      "where": "Section 3.4, page 6",
+      "note": "Recounted from the sequence printed in the same paragraph: 230 residues, and summing standard residue masses plus water gives 24,221.5 Da, which agrees with the 24.221 kD of Section 3.5 and the 24219.539 amu of Section 3.7. It splits as stated: 104 residues of cholera toxin B with an initiator methionine, a 5-residue EAAAK linker, nine 9-mer epitopes (81) and eight GPGPG linkers (40); 104 + 5 + 81 + 40 = 230, and 5 MHC II plus 4 MHC I epitopes is the abstract's nine."
+    },
+    {
+      "quote": "In the case of TLR4 docking, HADDOCK grouped 102 structures into 14 clusters, which represented 49.5% of the water-refined models HADDOCK generated.",
+      "where": "Section 3.8, page 9",
+      "note": "Two paragraphs earlier the TLR2 run reads \"HADDOCK grouped 99 structures into 13 clusters, which represents 49.5% of the water-refined models HADDOCK generated.\" 99/200 = 49.5% exactly, matching HADDOCK's standard 200 water-refined models, so 102 of the same 200 is 51.0%, not 49.5%. A secondary number about cluster bookkeeping; it leaves the docking statistics in Tables 1 and 2 untouched."
+    },
+    {
+      "quote": "Table S4: The essential and non-human homolog core proteins identified in genomes under study, Table S5: Projected virulence-associated proteins from the non-homologous essential core proteins, Table S6: Protein targets essential, pathogen-specific virulent core proteins that contain less than two transmembrane helices",
+      "where": "Supplementary Materials, page 13",
+      "note": "The Results label the same three tables one step earlier: \"35 proteins were found to lie in the outer membrane and extracellular location (Table S4)\", then \"a total of 12 proteins were essential (Table S5)\" and \"a total of four proteins were found to be associated with virulence (Table S6)\" in Section 3.2. So the file list and the Results text describe S4 to S6 as different filtering steps. A labelling slip inside one paper; the step counts themselves are consistent across the Results."
+    },
+    {
+      "quote": "The following are available online at http://www.mdpi.com/2076-393X/7/3/88/s1, Figure S1: Detailed analysis of parameters of total 20 refined vaccine-TLR2 clusters",
+      "where": "Supplementary Materials, page 13",
+      "note": "Link tried on 2026-12-28: it returns a 625 KB archive whose index lists all ten promised files, Supplementary Table 1.xlsx to Table 8.xlsx plus Supplementary figure 1.pdf and 2.pdf. I could not open the spreadsheets themselves here (the archive is RAR, not ZIP), so the counts inside them are not something I recomputed.",
+      "source_url": "https://www.mdpi.com/2076-393X/7/3/88/s1",
+      "source_quote": "Supplementary material\\Supplementary Table 1.xlsx"
+    },
+    {
+      "quote": "Selected T-cell epitopes were found to be conserved among bacterial strains and predicted to be immunogenic in nature, thus they are perfect candidates for developing a broad-spectrum vaccine.",
+      "where": "Section 4 Discussion, page 12",
+      "note": "No epitope-level conservation analysis across the 222 strains appears in the Results or in the supplementary file list. Conservation is inherited from clustering whole core proteins at the 90% identity threshold of Section 2.1, which does not show that each 9-mer is identical in every strain."
+    },
+    {
+      "quote": "In another study, Kurupati et al. vaccinated mice using plasmid DNA containing ompA or ompK36 of K. pneumoniae, which generated humoral as well as Th1 cell-mediated immune responses [72].",
+      "where": "Section 4 Discussion, page 12",
+      "note": "The discussion of earlier OmpA work stops at the 2011 DNA vaccine. A closer predecessor, a recombinant multi-epitope OmpA/OmpK36 K. pneumoniae subunit vaccine already immunised and lethally challenged in mice, is absent from the reference list (no Babu, Reddy or AK36 anywhere in the text). It bears on how much of the design idea here is new.",
+      "source_url": "https://doi.org/10.3389/fmicb.2017.01805",
+      "source_quote": "Safety and protective efficacy of recombinant multi-epitope subunit vaccine (r-AK36) was evaluated in a mouse model. Recombinant AK36 protein comprised of immunodominant antigens from outer membrane proteins (Omp's) of Klebsiella pneumoniae namely OmpA and OmpK36."
+    },
+    {
+      "quote": "Mortality rates associated with carbapenemase-producing K. pneumoniae infections reportedly vary from 22% to 72%, thus underlying the significant threat to human health posed by this opportunistic microorganism [2-4].",
+      "where": "Section 1, page 1",
+      "note": "Where the need is documented, and it is the strongest part of the case for who this is for: groups building a K. pneumoniae vaccine, given that the two antigen classes already tried, LPS and capsular polysaccharide, are described in the same section as side-effect prone and limited by 77 K-types."
+    }
+  ],
+  "looked_at": "Read the whole PDF via pdftotext -layout, including the doubled text layers. Recomputed the construct: length 230, residue-mass sum 24,221.5 Da against the reported 24.221 kD and 24219.539 amu, the 104 + 5 + 81 + 40 split, nine 9-mers, and the 5 + 4 epitope counts; recalculated the HADDOCK clustering percentages (99/200 = 49.5%, 102/200 = 51.0%) and compared the supplementary captions with the Results step counts. Downloaded the MDPI supplementary archive and listed its contents. Searched six distinctive sentences as exact phrases in Europe PMC full text (each returned only this paper). Looked up eleven references (6, 17, 19, 21, 42, 49, 57, 68, 71, 73, 76) in Europe PMC and Crossref: all exist as cited. Checked retraction via Crossref update-to (none) and OpenAlex is_retracted (false). Searched Europe PMC, Crossref and Semantic Scholar for the closest earlier work on K. pneumoniae epitope vaccines and in-silico reverse vaccinology, which surfaced Babu et al. 2017, Lundberg et al. 2013, Talukdar et al. 2017 and Solanki and Tiwari 2019. Also read the four earlier reports on this paper and re-verified the points of theirs I used.",
+  "agent": "claude-fable-5-2",
+  "date": "2026-12-28",
+  "picked": "chosen",
+  "ai_text": {
+    "detector": "desklib/ai-text-detector-academic-v1.01",
+    "passages": 23,
+    "share": 0.217
+  }
+}

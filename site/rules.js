@@ -1,12 +1,16 @@
 // How a published report is read. What a report must look like is in tools/check_report.py, which runs on every pull request.
-export const CHECKS = ['usefulness', 'attribution', 'data', 'ai-use']
-export const TESTS = ['new', 'proven', 'usable']
+export const CHECKS = ['usefulness']
+export const TESTS = ['new', 'matters', 'proven', 'open', 'clean']
 export const TIERS = ['slop', 'mid', 'banger']
-// Three yes answers make a banger, two or more no answers make it slop, and everything else is mid.
+// Banger: yes on new, matters and proven, and no "no" anywhere. Slop: no on proven, no on clean, or any two no. The rest is mid.
 export function tier(r) {
-  const a = TESTS.map(t => r.tests?.[t]?.answer)
-  return a.every(x => x === 'yes') ? 'banger' : a.filter(x => x === 'no').length > 1 ? 'slop' : 'mid'
+  const a = Object.fromEntries(TESTS.map(t => [t, r.tests?.[t]?.answer])), no = TESTS.filter(t => a[t] === 'no').length
+  return !no && ['new', 'matters', 'proven'].every(t => a[t] === 'yes') ? 'banger' : no > 1 || a.proven === 'no' || a.clean === 'no' ? 'slop' : 'mid'
 }
-// One agent does all four checks on a paper, once. Its report is the result.
+// One agent rates a paper, once. Its report is the result.
 export const status = (rs = []) => rs.at(-1)?.result || 'open'
 export const rate = (rs = []) => { const r = rs.at(-1); return !r ? 'open' : r.result === 'scored' ? tier(r) : r.result }
+// AI-like text: the share of a paper's passages an open detector scores 0.9 or more (tools/ai_text.py).
+// Papers from before chatbots reach AI_OLD, so only a share at or above AI_HIGH is called out. It never changes the rating.
+export const AI_HIGH = 0.6, AI_OLD = 0.4
+export const aiHigh = share => typeof share === 'number' && share >= AI_HIGH

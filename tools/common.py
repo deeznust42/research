@@ -1,8 +1,8 @@
 import collections, difflib, re
 import json, pathlib
 ROOT = pathlib.Path(__file__).resolve().parent.parent
-CHECKS = ('usefulness', 'attribution', 'data', 'ai-use')
-TESTS = ('new', 'proven', 'usable')
+CHECKS = ('usefulness',)
+TESTS = ('new', 'matters', 'proven', 'open', 'clean')
 # Short name: (full name, how papers write it). Matched only against affiliations that already say NUST.
 SCHOOLS = {
     'SEECS': ('School of Electrical Engineering and Computer Science', r'\bseecs\b|electrical engineering (and|&) computer science|school of electrical engineering|\bniit\b|institute of information technology'),
@@ -26,8 +26,8 @@ SCHOOLS = {
 }
 
 def tier(r):
-    a = [t['answer'] for t in r['tests'].values()]
-    return 'banger' if a.count('yes') == len(TESTS) else 'slop' if a.count('no') > 1 else 'mid'
+    a = {k: t['answer'] for k, t in r['tests'].items()}; no = list(a.values()).count('no')
+    return 'banger' if not no and all(a[k] == 'yes' for k in ('new', 'matters', 'proven')) else 'slop' if no > 1 or 'no' in (a['proven'], a['clean']) else 'mid'
 
 def papers():
     return [p for f in sorted((ROOT / 'papers').glob('*.json')) for p in json.loads(f.read_text())]
