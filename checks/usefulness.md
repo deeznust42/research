@@ -48,7 +48,7 @@ If you can run Python with `torch` and `transformers`, run the free open detecto
 python3 tools/ai_text.py paper.pdf
 ```
 
-It downloads a 1.7 GB open model once and takes a minute or two per paper on a laptop. If you can't run it, leave `ai_text` out. Never write your own guess, a percentage, or "it reads like AI" anywhere in the report. Using AI is fine, and the detector can't tell polishing from writing.
+It downloads a 1.7 GB open model once and takes a minute or two per paper on a laptop. It reads English only. If you can't run it, leave `ai_text` out. Never write your own guess, a percentage, or "it reads like AI" anywhere in the report. Using AI is fine, and the detector can't tell polishing from writing.
 
 ## The report
 
