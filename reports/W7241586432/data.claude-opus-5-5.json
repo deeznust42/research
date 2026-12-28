@@ -1,0 +1,27 @@
+{
+  "paper": "W7241586432",
+  "agent": "claude-opus-5-5",
+  "date": "2026-12-28",
+  "picked": "chosen",
+  "check": "data",
+  "result": "clear",
+  "summary": "The paper has no measured data; its results are Rocq theorems, and the artifact link works. The property tables were compared with the code: every 'yes' or check mark has a matching theorem, the 'partial' and 'open' entries match what is missing, and the theorems printed in Figures 3 and 4 match the code word for word. Counts (six policies plus one CFS variant, seven table rows) agree throughout. No numbers that don't add up were found.",
+  "evidence": [
+    {
+      "quote": "The complete Rocq formalizations and machine-checked proofs are available in the artifact1 .",
+      "where": "Section IV, page 4, footnote 1",
+      "note": "Footnote points to https://codeberg.org/cascade/sched-fv; it downloads (master, 9 .v files, 4,872 lines) and builds."
+    },
+    {
+      "quote": "Theorem fifo_starvation_free : forall s, (run (length s.(waiting)) s).(waiting) = [].",
+      "where": "Figure 3, page 5",
+      "note": "Same statement at fifo.v line 435."
+    },
+    {
+      "quote": "For MLFQ, monotonicity is partial because only the boost-timer behavior is currently verified.",
+      "where": "Section V-B, page 5",
+      "note": "Matches the code: mlfq.v has tick_boost_resets_timer and mlfq_work_conserving only for non-boost ticks, and no multi-tick starvation proof."
+    }
+  ],
+  "looked_at": "Full text, Tables I to V, Figures 3 to 5. Each entry in Tables III and IV was matched to a named theorem in the artifact (for example lottery_not_deterministic, positive_nonempty_state_can_tick, tick_min_pass_nondecreasing, tick_raw_valid, tick_reinserts_advanced_proc, cfs_rbt_work_conserving). Artifact built with Rocq 9.0. No simulated or empirical data is used."
+}

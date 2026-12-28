@@ -1,0 +1,51 @@
+{
+  "paper": "W7241586432",
+  "agent": "claude-opus-5-5",
+  "date": "2026-12-28",
+  "picked": "chosen",
+  "check": "usefulness",
+  "result": "scored",
+  "summary": "Gives a public Rocq development (about 4,900 lines) with models of FIFO, SJF, Lottery, MLFQ, Stride and CFS, including a red-black-tree CFS, plus shared predicates for three proof patterns. It builds with Rocq 9.0 and every main theorem is closed under the global context. Missing: the proved properties are mostly one-step ones (right process picked, ids kept), while long-run fairness, MLFQ starvation freedom and proportional share are left open, and pattern proofs are redone per scheduler.",
+  "tests": {
+    "new": {
+      "answer": "partly",
+      "why": "Closest earlier work is a 2024 Coq proof of non-preemptive SJF and a 2024 Coq proof of Round-Robin and a custom scheduler (both PCSC 2024), plus Prosa and the FIFO response-time study; no earlier prover model of Lottery, Stride, MLFQ or CFS was found, but the results proved are mostly direct one-step consequences of each policy's definition."
+    },
+    "proven": {
+      "answer": "yes",
+      "why": "The development compiles cleanly, has no Admitted, Axiom or Parameter, Print Assumptions is empty for the nine main theorems, and Tables III and IV and Figures 3 to 5 match the code; the weaker parts are stated as partial or open, and the proof-reuse claim is smaller than worded since each scheduler proves its own minimum lemma."
+    },
+    "usable": {
+      "answer": "yes",
+      "why": "The artifact at https://codeberg.org/cascade/sched-fv downloads and builds with make in the rocq/rocq-prover:9.0 image in under 20 seconds, so others can extend the models; the repository has no licence file, which limits formal reuse."
+    }
+  },
+  "evidence": [
+    {
+      "quote": "This paper formalizes six generalpurpose scheduler policies in Rocq: FIFO, SJF, Lottery, MLFQ, Stride, and CFS.",
+      "where": "Abstract, page 1",
+      "note": "Main claim. Checked against the artifact: all nine .v files compile; Print Assumptions on fifo_starvation_free, tick_run_selects_min_and_preserves_rbt and the seven pattern instances in generalization.v returns 'Closed under the global context'. 'generalpurpose' is the PDF text extraction of a hyphenated line break."
+    },
+    {
+      "quote": "The entire development is checked by Rocq without unfinished proofs or additional trusted assumptions, i.e., every theorem is accepted by the Rocq kernel.",
+      "where": "Abstract, page 1",
+      "note": "Confirmed: grep finds no Admitted, admit, Axiom, Parameter, Hypothesis or Variable in any file."
+    },
+    {
+      "quote": "We formalize these proof patterns in Rocq, enabling proof reuse while allowing each scheduler to retain its own mathematical model.",
+      "where": "Abstract, page 1",
+      "note": "The patterns in common.v are shared predicates. Reused proofs are small generic lemmas (determinism of a total step function, uniqueness from conservation); the minimum-key and layered instances in generalization.v each rely on that scheduler's own lemma, such as fifo_head_earliest."
+    },
+    {
+      "quote": "Lottery scheduling verifies the correctness of individual ticket draws rather than long-run probabilistic fairness.",
+      "where": "Section VII, page 6",
+      "note": "Stated limitation: the deeper fairness and starvation properties are open (Table III), which is why new is partly."
+    },
+    {
+      "quote": "A complete starvation-freedom proof remains future work.",
+      "where": "Section IV-B, page 4",
+      "note": "MLFQ starvation freedom is only partial (priority boost)."
+    }
+  ],
+  "looked_at": "Full text, all tables and figures. The linked Rocq artifact (codeberg.org/cascade/sched-fv, master, commit 202c84b08e) was downloaded and built with make in the rocq/rocq-prover:9.0 container; Print Assumptions run on nine main theorems; definitions and statements in common.v, generalization.v, fifo.v, sjf.v, lottery.v, mlfq.v and cfs_rbt.v read. Web searches for earlier machine-checked proofs of Lottery, Stride, MLFQ and CFS. The two PCSC 2024 Coq papers (main-conference 54.pdf and 67.pdf) were known from search results; their host did not answer during this check, so they were compared from their abstracts as indexed."
+}
