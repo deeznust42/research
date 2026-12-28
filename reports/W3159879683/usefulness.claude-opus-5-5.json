@@ -1,0 +1,110 @@
+{
+  "paper": "W3159879683",
+  "check": "usefulness",
+  "result": "scored",
+  "summary": "Trains five standard detectors on thermal images restyled with RGB style by an off-the-shelf MSGNet, and shows steady mAP gains over thermal-only training on FLIR ADAS and KAIST, plus an RGB-trained detector run on thermal-styled RGB images. Missing: no code, single runs with no spread, gains of 1-7 points, a benchmark table that uses weaker variants of prior work and mixed test conditions, a KAIST number that differs between two tables, and a KAIST train/test setup described two ways.",
+  "tests": {
+    "new": {
+      "answer": "partly",
+      "why": "Image-level RGB-to-thermal translation for thermal detection was already done by Devaguptapu et al. 2019 (MMTOD) and Guo, Huynh and Solh 2019 (not cited), and style-consistency adaptation by Rodriguez and Mikolajczyk 2019; swapping in MSGNet and SSD detectors is a known method whose result still tells you something."
+    },
+    "matters": {
+      "answer": "partly",
+      "why": "Night and glare perception for driving is a real need that the FLIR ADAS dataset itself was built for, but the gains are small (SSD512 FLIR 0.6825 to 0.6962) and the paper does not show any driving system or practitioner changing what it does."
+    },
+    "proven": {
+      "answer": "partly",
+      "why": "Tables 2 and 3 show styled-image training beats the thermal-only baseline for every detector, but the 'outperformed existing benchmarks' claim uses MMTOD's weaker Pascal-VOC variants (its MS-COCO one reports 0.6154 on FLIR) and an Intel row tested on RGB images, and CDMT is tested on restyled RGB images, not thermal ones."
+    },
+    "open": {
+      "answer": "partly",
+      "why": "FLIR ADAS and KAIST are public and hyperparameters are listed, so the work could be rebuilt with effort, but no code or trained models are linked and the authors' own i3 thermal dataset used for the 67.36% figure is not shared."
+    },
+    "clean": {
+      "answer": "partly",
+      "why": "All 13 checked references exist, no matching text turned up and nothing is retracted, but KAIST Faster-RCNN ODSC is 0.5745 in Table 2 and 0.5345 in Table 6, one average is off (0.3284 vs 0.3293), KAIST is called test-only yet split 76000/19000, and some citations point at the wrong work."
+    }
+  },
+  "evidence": [
+    {
+      "quote": "Improved object detection in the infrared spectrum (thermal images) by exploring the low-level features through style consistency. The proposed object detection framework outperformed existing benchmarks in terms of mean average precision.",
+      "where": "Section 1, contributions, page 4",
+      "note": "Main claim."
+    },
+    {
+      "quote": "Faster-RCNN            ResNet-101     0.7190   0.4394     0.6201     0.5928                0.5745",
+      "where": "Table 2, page 12",
+      "note": "KAIST person mAP for ODSC Faster-RCNN is 0.5745 here."
+    },
+    {
+      "quote": "Faster-RCNN+ResNet101        0.7190       0.4394   0.6201   0.5928          0.5345",
+      "where": "Table 6, Ours (ODSC), page 19",
+      "note": "Same configuration, same FLIR values, but KAIST is 0.5345, 0.04 lower than Table 2; 0.5345 is close to the 0.5354 CDMT-without-style value in Table 5. A secondary number that does not agree between two tables."
+    },
+    {
+      "quote": "SSD-300                MobileNet-v2    0.4774   0.1943     0.3163     0.3284                0.5998",
+      "where": "Table 3, page 13",
+      "note": "(0.4774+0.1943+0.3163)/3 = 0.3293, not 0.3284. All other 14 averages in Tables 2-4 recompute exactly."
+    },
+    {
+      "quote": "The FLIR-ADAS dataset is partitioned into training and testing using a standard split, while the KAIST Multi-Spectral dataset is only used in testing the object detection networks.",
+      "where": "Section 4.2, page 11",
+      "note": "Conflicts with Table 1 and Section 4.1, which give KAIST 76000 train / 19000 test images; the reader cannot tell how the KAIST models were trained."
+    },
+    {
+      "quote": "KAIST Multi-Spectral      95000               76000            19000",
+      "where": "Table 1, page 11",
+      "note": "76000+19000 = 95000 and FLIR 8862+1366 = 10228 add up."
+    },
+    {
+      "quote": "MMTOD-UNIT [7]               0.7042       0.4581   0.5945   0.5856             -",
+      "where": "Table 6, page 19",
+      "note": "This is MMTOD's Pascal-VOC-initialised row; the same source table reports an MS-COCO-initialised MMTOD-UNIT at 61.54 mAP, above the ODSC Faster-RCNN 0.5928 (same detector family). Only the SSD rows stay ahead, and those use different detectors.",
+      "source_url": "https://arxiv.org/abs/1905.08789",
+      "source_quote": "MSCOCO 49.43 64.47 70.72 61.54 MMTOD-UNIT Pascal VOC 45.81 59.45 70.42 58.56"
+    },
+    {
+      "quote": "Intel [1]                    0.571        0.1312   0.245    0.3157             -",
+      "where": "Table 6, page 19",
+      "note": "In the source this row is a detector trained on FLIR thermal and tested on RGB-translated night images (mAP 0.237 with dog); (0.571+0.1312+0.245)/3 = 0.3157. A different test condition, so a weak comparison.",
+      "source_url": "https://arxiv.org/abs/1909.13551",
+      "source_quote": "FLR THM           FLIR RGB         0.1312     0.571    0       0.245    0.237"
+    },
+    {
+      "quote": "PiCA-Net [10]                   -           -        -        -             0.658*",
+      "where": "Table 6, page 19",
+      "note": "Recomputed from the source: (0.640+0.676)/2 = 0.658 and R3-Net (0.685+0.732)/2 = 0.7085, both match.",
+      "source_url": "https://arxiv.org/abs/1904.06859",
+      "source_quote": "mAP          0.616       0.590         0.645          0.571        0.640            0.576          0.685"
+    },
+    {
+      "quote": "The MSGNet is trained with RGB images as the content image, and the style is borrowed from the thermal images. The style transferred images are then passed to the same detection networks that are trained earlier on the visible spectrum (RGB) images",
+      "where": "Section 4.3, page 14",
+      "note": "The CDMT 'with style transfer' scores come from RGB-content images, not thermal images, so they do not test detection on thermal input."
+    },
+    {
+      "quote": "SSD-300                MobileNet-v2                0.2512                        0.7012",
+      "where": "Table 5, page 18",
+      "note": "Gains in Table 5 are 0.1900, 0.1500, 0.4500, 0.3500, 0.1500: four of five are exact multiples of 0.05 to four decimals. Noted as a pattern only; it is not shown to be wrong."
+    },
+    {
+      "quote": "The overall accuracy on the whole unlabeled dataset is 67.36%.",
+      "where": "Section 5, page 21",
+      "note": "No size, label source or definition of accuracy is given for this own dataset, and it is not shared."
+    },
+    {
+      "quote": "Chu, C., Zhmoginov, A., & Sandler, M. (2017). Cyclegan, a master of steganogra- phy. arXiv preprint arXiv:1712.02950.",
+      "where": "Reference [5], page 22",
+      "note": "Exists (arXiv 1712.02950), but it is cited in the text as the CycleGAN method; similarly [31] (ImageNet challenge) is cited for PASCAL-VOC and [3] (COCO captions) for MS-COCO. Citation slips, not missing works."
+    }
+  ],
+  "looked_at": "Read all 26 pages of arXiv v2 (the published Elsevier text was not reachable, 403). Recomputed all 15 FLIR averages in Tables 2-4, Table 5 gains, dataset splits. Crossref record: no update-to, no retraction notices. Checked 13 references via Crossref and arXiv (Chen 2020, Devaguptapu 2019, Ghose 2019, Krišto 2020, Manda 2020, Baek 2017, Tang 2021, Xiao 2020, Zhang 2020, Zhang & Dana, Agrawal, Chu, Rodriguez): all found. Searched 8 distinctive sentences in quotes: no matching text. Read MMTOD, Ghose and Agrawal source tables to check Table 6. Searched for closest work (Guo et al. 2019, Kieu et al. 2020) and for code on GitHub: none found. ACF+T+THOG 0.7139 not traced to its source. FLIR dataset form link works.",
+  "agent": "claude-opus-5-5",
+  "date": "2026-12-28",
+  "picked": "random",
+  "ai_text": {
+    "detector": "desklib/ai-text-detector-academic-v1.01",
+    "passages": 23,
+    "share": 0.0
+  }
+}

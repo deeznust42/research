@@ -1,0 +1,92 @@
+{
+  "paper": "W2337302857",
+  "check": "usefulness",
+  "result": "scored",
+  "summary": "Gives HAM series solutions for MHD three-dimensional upper-convected Maxwell flow over a bidirectional stretching sheet with Cattaneo-Christov heat flux, with parameter trends and a table of wall temperature gradients; every tabulated value reproduces to about five digits with an independent numerical solver. Missing: any benchmark against known limiting cases inside the paper, a clear advance over earlier MHD 3D Maxwell and Cattaneo-Christov studies, and shared code; two references carry wrong details.",
+  "tests": {
+    "new": {
+      "answer": "no",
+      "why": "It combines the MHD 3D UCM stretching-sheet problem of Hayat, Awais and Obaidat (2012, J. Heat Transfer, not cited) with the Cattaneo-Christov energy equation of Han et al. (2014) and Mustafa (2015, rotating UCM, 3D velocity field), and the trends found (thinner thermal layer with larger gamma, slower flow with larger M) match those earlier papers."
+    },
+    "matters": {
+      "answer": "partly",
+      "why": "Modellers of non-Fourier heat transfer in viscoelastic boundary layers can reuse the equations and wall-gradient values, but the paper only lists generic applications (electronics cooling, MHD generators, metallurgy) and shows no group whose work depends on this case."
+    },
+    "proven": {
+      "answer": "yes",
+      "why": "The claimed trends follow from the computed solutions, and an independent collocation solution of Eqs (9)-(12) reproduces Table 1 and all eleven Table 2 values to within 1e-5, so the 'accurate analytic solutions' claim holds even though the paper itself gives no benchmark."
+    },
+    "open": {
+      "answer": "partly",
+      "why": "No code or Mathematica files are shared and the data statement says only that data are within the paper, but the full equations, boundary conditions and parameter values are given, so the results could be rebuilt (done here in about 30 lines)."
+    },
+    "clean": {
+      "answer": "partly",
+      "why": "Numbers agree across Tables 1 and 2 and with an independent solution, all checked references exist, no long matching text was found and the paper is not retracted, but ref 12 carries the DOI of ref 13, ref 26 names the wrong journal, ref 11 has no year, and one printed series term is garbled."
+    }
+  },
+  "evidence": [
+    {
+      "quote": "To our knowledge, the Cattaneo-Christov heat flux model law for three-dimensional viscoelastic flow problem is just introduced here.",
+      "where": "Abstract, page 1",
+      "note": "Novelty claim. Mustafa (2015, ref 8) already treated rotating UCM flow, whose velocity field is three-dimensional, with Cattaneo-Christov heat flux; Hayat et al. (AIP Advances, Feb 2016) treated 3D rotating Jeffrey fluid with the same model before this paper appeared.",
+      "source_url": "https://doi.org/10.1063/1.4942091",
+      "source_quote": "Three-dimensional rotating flow of Jeffrey fluid for Cattaneo-Christov heat flux model"
+    },
+    {
+      "quote": "It is noticed that velocity decreases and temperature rises when stronger magnetic field strength is accounted. Penetration depth of temperature is a decreasing function of thermal relaxation time.",
+      "where": "Abstract, page 1",
+      "note": "Main claims; both trends appear in the computed profiles and in Table 2 and are confirmed by the independent solution (theta'(0): -0.7420, -0.7149, -0.6486 for M = 0, 0.5, 1)."
+    },
+    {
+      "quote": "Here λ = b/a is the ratio of the stretching rate along the y− direction to the stretching rate along the x− direction, β = λ1 a is the non-dimensional fluid relaxation time, γ = λ2 a is the non-dimensional relaxation time for heat flux and Pr is the Prandtl number.",
+      "where": "Problem formulation, page 4",
+      "note": "Same similarity reduction as the Fourier-law MHD 3D UCM problem of Hayat, Awais and Obaidat (2012), which the paper does not cite; only the energy equation changes.",
+      "source_url": "https://doi.org/10.1115/1.4005211",
+      "source_quote": "Mixed Convection Three-Dimensional Flow of an Upper-Convected Maxwell Fluid Under Magnetic Field, Thermal-Diffusion and Diffusion-Thermo Effects"
+    },
+    {
+      "quote": "40                              -1.31296                 -0.57435                 -0.71491",
+      "where": "Table 1, page 9",
+      "note": "Independent scipy solve_bvp solution of Eqs (9)-(12) at beta=gamma=0.25, Pr=1, M=lambda=0.5 gives f''(0)=-1.312956, g''(0)=-0.574347, theta'(0)=-0.714913: matches to all printed digits. Crane check (all parameters 0) gives f''(0)=-1.000000, confirming the solver."
+    },
+    {
+      "quote": "0.6                                                                                               -0.66313",
+      "where": "Table 2, page 14 (beta row)",
+      "note": "Independent solution, continued in beta: theta'(0) = -0.75689 (beta 0), -0.72298 (0.2), -0.69172 (0.4), -0.66314 (0.6); gamma rows: -0.67657, -0.70680, -0.74072, -0.77878. All eleven entries agree within 1e-5."
+    },
+    {
+      "quote": "We observe that tenth-order approximations are sufficient for convergent solutions at ℏ = −0.8.",
+      "where": "Convergence of homotopy series solutions, page 8",
+      "note": "Table 1 shows theta'(0) at order 10 is -0.71497 versus -0.71491 at order 40, so 'convergent' at order 10 holds only to four digits; a rounding-level point."
+    },
+    {
+      "quote": "Gul T, Islam S, Shah RA, Khan I, Shafie S (2014). Thin film flow in MHD third grade fluid on a vertical belt with temperature dependent viscosity. PloS ONE 9: e0097552. doi: 10.1371/journal.pone. 0103843",
+      "where": "References, ref 12, page 15",
+      "note": "Crossref: this paper is 10.1371/journal.pone.0097552; 10.1371/journal.pone.0103843 is ref 13 (Heat transfer analysis of MHD thin film flow of an unsteady second grade fluid).",
+      "source_url": "https://api.crossref.org/works/10.1371/journal.pone.0097552",
+      "source_quote": "Thin Film Flow in MHD Third Grade Fluid on a Vertical Belt with Temperature Dependent Viscosity"
+    },
+    {
+      "quote": "Hayat T, Mustafa M, Shehzad SA, Obaidat S (2012). Melting heat transfer in the stagnation-point flow of an upper-convected Maxwell (UCM) fluid past a stretching sheet. International Journal of Numerical Methods for Heat and Fluid Flow 68: 233–243. doi: 10.1002/fld.2503",
+      "where": "References, ref 26, page 16",
+      "note": "Crossref lists this DOI in International Journal for Numerical Methods in Fluids 68, 233-243; the journal name in the reference is a different journal.",
+      "source_url": "https://api.crossref.org/works/10.1002/fld.2503",
+      "source_quote": "International Journal for Numerical Methods in Fluids"
+    },
+    {
+      "quote": "The velocity gradients f00 (0) and g00 (0) are found to increase upon increasing the fluid relaxation time λ1.",
+      "where": "Conclusions, page 13",
+      "note": "No table or figure of f''(0) or g''(0) against beta is shown; the independent solution gives f''(0) = -1.1997, -1.2909, -1.3776 for beta 0, 0.2, 0.4, so the magnitude does increase, but the paper does not show it."
+    }
+  ],
+  "looked_at": "Read the full PDF text (pdftotext -layout). Solved Eqs (9)-(12) independently with scipy solve_bvp (Crane limit check, then Table 1 and all Table 2 rows by continuation). Crossref searches for earlier Cattaneo-Christov 3D papers (Han 2014, Mustafa 2015, Hayat AIP Adv 2016 Jeffrey, Shehzad EPJ Plus 2016 Oldroyd-B) and 3D UCM Fourier papers (Hayat and Awais 2011, Hayat, Awais and Obaidat 2012). Looked up 15 references by DOI in Crossref: all exist; two have wrong details. Retraction check in Crossref (no update-to, no updates) and Semantic Scholar. Compared full text against Khan et al. 2015 (PMC4556650): longest shared run is reference titles only. Only one of eight quoted-sentence web searches ran (no match) before the search budget ran out.",
+  "agent": "claude-opus-5-5",
+  "date": "2026-12-28",
+  "picked": "random",
+  "ai_text": {
+    "detector": "desklib/ai-text-detector-academic-v1.01",
+    "passages": 9,
+    "share": 0.0
+  }
+}

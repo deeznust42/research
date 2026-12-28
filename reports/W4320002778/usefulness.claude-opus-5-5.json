@@ -1,0 +1,116 @@
+{
+  "paper": "W4320002778",
+  "check": "usefulness",
+  "result": "scored",
+  "summary": "Simulation study of LoRaWAN parameter allocation: a random-forest classifier picks transmit power per SF/CR and distance, and a per-device EXP4 bandit with two experts (a fixed time-on-air prior and EXP3s) picks SF and CR; compared in a modified LoRaSim against EXP3s, ADR, EARN and FADR. Missing: no code or data, simulation only, and the paper's own headline numbers disagree (convergence 'ten times' vs 'a hundred times' faster; 'up to 370%' energy reduction vs 294% in results; six vs three classifiers, 11 vs 19 estimators).",
+  "tests": {
+    "new": {
+      "answer": "partly",
+      "why": "Splitting power (supervised classifier) from SF selection (bandit) is a fresh combination, but bandit SF allocation is already in LoRa-MAB (Ta et al. 2019) and Kerkouche et al. 2018, and expert advice added to EXP3 for SF choice is already in Almarzoqi et al. 2022 (Sensors), which the paper cites only for parameter switching."
+    },
+    "matters": {
+      "answer": "partly",
+      "why": "LoRaWAN network-server and ADR designers are a real audience and ADR's weakness in dense networks is documented (Li et al. 2018), but the scheme needs an ACK for every uplink during training and known node distances, and is shown only in a single-gateway simulator, so practitioners have little to act on yet."
+    },
+    "proven": {
+      "answer": "partly",
+      "why": "Figures show higher goodput than ADR/EARN/FADR and lower EPP than EXP3s in simulation, but the abstract claims a significant improvement in energy consumption over state-of-the-art algorithms while Fig. 6b shows EARN with the lowest EPP from 5.71 km on, there are no confidence intervals or repeated runs, and the EXP3s baseline has no reason to save power."
+    },
+    "open": {
+      "answer": "partly",
+      "why": "No code, data or simulator modifications are linked; LoRaSim is public and most parameters are in Tables 2-3 and Eqs. 1-23, so the setup could be rebuilt with effort, though some values (EXP3s learning rate, alpha) are not given."
+    },
+    "clean": {
+      "answer": "no",
+      "why": "Two places disagree on a main result (convergence 'approximately ten times faster than EXP3s' in Sec. V vs 'around a hundred times faster than previously proposed MAB approaches' in the conclusion), the headline 'up to 370%' energy reduction appears nowhere in the results (Fig. 4 gives 294%), plus many slips; references checked exist and the paper is not retracted."
+    }
+  },
+  "evidence": [
+    {
+      "quote": "We compare our approach with existing state-of-the-art algorithms, showing a significant improvement in both network level goodput and energy consumption, especially for large and highly congested networks.",
+      "where": "Abstract, page 10092",
+      "note": "Main claim. Fig. 6b and Sec. V-D-1 say EARN has the lowest EPP from 5.71 km, so the energy part holds only against some baselines and at high load."
+    },
+    {
+      "quote": "However, from 5.71 km, EARN consumes the least EPP out of all the considered algorithms.",
+      "where": "Section V-D-1, page 10102",
+      "note": "The paper's own result limiting the abstract's energy claim."
+    },
+    {
+      "quote": "From these results, we can conclude that the EXP4-based algorithm converges much faster than previously considered RL algorithms (approximately ten times faster than EXP3s).",
+      "where": "Section V-C-1, page 10101",
+      "note": "Same comparison (against the EXP3s of LoRa-MAB) as the conclusion, different factor."
+    },
+    {
+      "quote": "As a result, the algorithm is able to converge around a hundred times faster than previously proposed MAB approaches",
+      "where": "Section VI (Conclusion), page 10104",
+      "note": "Disagrees with 'approximately ten times' in Sec. V-C-1."
+    },
+    {
+      "quote": "Our approach reduces the average energy consumption of a device by up to 370%",
+      "where": "Section II-C (contributions), page 10095",
+      "note": "A reduction above 100% cannot be; no result in the paper gives 370%. Fig. 4 text gives 294% (EXP3s vs proposed); Fig. 11 at t=50 h reads about 0.185/0.045 = 4.1x, i.e. about 311% more."
+    },
+    {
+      "quote": "From Fig. 4, it can be observed that EXP3s consumes 294% more EPP than the proposed algorithm, which reduces slightly to 282% after nine days of learning.",
+      "where": "Section V-C-2, page 10101",
+      "note": "Matches the right axis of Fig. 4 (294 to 282); the left axis reads about 190 mJ vs 48 mJ at start, 190/48 = 3.96x, consistent. Does not match 370%."
+    },
+    {
+      "quote": "It can be observed from these results that RF has the best accuracy of 92.96% compared to other solutions. For RF, the best result is obtained using 11 estimators with a random grid search.",
+      "where": "Section V-B, page 10100",
+      "note": "Table 4 lists six classifiers with RF test accuracy 92.96%."
+    },
+    {
+      "quote": "compare the appropriate transmit power level prediction performance of three classification algo- rithms: random forest (RF), logistic regression, and Bayesian regression, with RF (nineteen estimators) providing more than 91% accuracy.",
+      "where": "Section VI (Conclusion), page 10104",
+      "note": "Disagrees with Sec. V-B / Table 4: six algorithms (Gaussian naive Bayes, not Bayesian regression), 11 estimators, 92.96%."
+    },
+    {
+      "quote": "This is because it already has contextual information about the environment through Expert 2 even before the start of network simulation.",
+      "where": "Section V-C-1, page 10101",
+      "note": "Sec. IV-B defines Expert-1 as the fixed time-on-air prior and Expert-2 as the uniform EXP3s expert starting at 1/6 per SF, so the prior information comes from Expert 1."
+    },
+    {
+      "quote": "At 12.02 km, the second-best performing algorithm EARM-am has 26 times higher EPP than the suggested algo- rithm.",
+      "where": "Section V-D-2, page 10102",
+      "note": "This paragraph discusses Fig. 7, whose caption fixes cell radius R = 4.5 km. Reading Fig. 7b at the highest load: EARN-am about 850 vs proposed about 30-35, roughly 25-28x, so the factor is plausible but the radius stated is not that of the figure."
+    },
+    {
+      "quote": "FIGURE 9. Energy per packet (EPP) for different proposed algorithm variations, for N = 500 EDs.",
+      "where": "Figure 9 caption and axis, page 10103",
+      "note": "Axis 'Energy per packet(mJ)' reads 0.05-0.11. From Tables 2-3, the cheapest packet (SF7, 51.46 ms, 5 dBm, 16.3 mA x 3.3 V) is 0.0538 W x 0.05146 s = 2.77 mJ, so these values cannot be mJ (Fig. 4 shows about 48 mJ). Text says N = 1000 for these variations while the caption says N = 500. Figs. 6b and 7b label EPP axes 'Goodput (Bps)'."
+    },
+    {
+      "quote": "For our results, we considered an IoT network with N = 1000 nodes with a traffic load of λ = 1.67 and different cell radii.",
+      "where": "Section V-E, page 10102",
+      "note": "Conflicts with N = 500 in the Fig. 8 and Fig. 9 captions."
+    },
+    {
+      "quote": "and gives about 57% improvement on EARN- am [4] at 12.02 km.",
+      "where": "Section V-D-1, page 10102",
+      "note": "Checked against Fig. 6a at 12 km: proposed about 8.8 Bps vs EARN-am about 5.6 Bps, 8.8/5.6 = 1.57. Consistent."
+    },
+    {
+      "quote": "TABLE 3. LoRaWAN uplink characteristics for a packet size of 19 Bytes (13-Byte header, 6-Byte payload) [38].",
+      "where": "Table 3, page 10100",
+      "note": "Recomputed ToA with the Semtech formula (BW 125 kHz, CR 4/5, 8-symbol preamble, CRC on): SF7 = (12.25+38) x 1.024 ms = 51.46 ms; SF12 (DE on) = (12.25+28) x 32.768 ms = 1318.9 ms; bitrate SF7 = 7 x 0.8 x 125000/128 = 5.47 kbps. All match. Table 2 lists PHY payload 50 bytes, a minor mismatch."
+    },
+    {
+      "quote": "SF is allocated to the devices using RL for contextual bandit problem, while transmission power is assigned centrally by treating it as a supervised ML problem.",
+      "where": "Abstract, page 10092",
+      "note": "Closest prior on expert-advised bandits for SF: Almarzoqi et al. 2022, cited as [31].",
+      "source_url": "https://www.mdpi.com/1424-8220/22/4/1603",
+      "source_quote": "The contribution of this paper is to study the effect of the re-learning EXP3 Multi-Armed Bandit (MAB) algorithm with previous experts' advice on the LoRaWAN network performance."
+    }
+  ],
+  "looked_at": "Read all 15 pages (pdftotext plus rendered pages 2, 9-13 for Tables 1-4 and Figs. 2-11). Recomputed Table 3 time-on-air and bitrates, minimum packet energy from Tables 2-3, Fig. 4 ratio, Fig. 6a 57% and Fig. 7b 26x, lambda = N/send-time consistency. Crossref: no update-to/retraction, 44 references. Resolved 14 references via Crossref, Semantic Scholar, doi.org handles and arXiv ([2],[4],[5],[7],[8],[9],[12],[17],[19],[25],[28],[31],[33],[39],[40],[43]); all exist. Web-searched 8 distinctive sentences in quotes: no matches. Searched for EXP4/expert-advice bandit LoRa prior work (found Almarzoqi 2022) and for any code repository (none). OpenAlex not used (daily limit).",
+  "agent": "claude-opus-5-5",
+  "date": "2026-12-28",
+  "picked": "random",
+  "ai_text": {
+    "detector": "desklib/ai-text-detector-academic-v1.01",
+    "passages": 34,
+    "share": 0.294
+  }
+}

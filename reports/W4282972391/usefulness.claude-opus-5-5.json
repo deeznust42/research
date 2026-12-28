@@ -1,0 +1,118 @@
+{
+  "paper": "W4282972391",
+  "check": "usefulness",
+  "result": "scored",
+  "summary": "Gives a green supplier selection model for a textile dyestuff buyer: QFD weights three green factors, experts weighted by experience set objective weights, and interactive fuzzy weighted programming picks among 5 suppliers. HOQ, expert-weight, cost and time sums check out. Missing: the green objective is treated as best at 6 in one place and best at 1 in another, the reported Fgreen for the same solution differs between tables, quality and epsilon-method values cannot be rebuilt from the given data, no code, one hypothetical-scale example.",
+  "tests": {
+    "new": {
+      "answer": "partly",
+      "why": "Joins known parts: QFD criteria weights for green supplier selection (Yazdani et al. 2017; Liu, Gao and Ma 2019), fuzzy MCDM plus multi-objective programming (Kannan et al. 2013), and expert-weighted fuzzy programming (Kaviani et al. 2020); the textile dyestuff case and the 1-4 green scale (after Yeh and Chuang 2011) add a little."
+    },
+    "matters": {
+      "answer": "partly",
+      "why": "Procurement managers in textile SMEs are a plausible audience, but the paper shows no buyer using it, and a five-supplier, one-product example whose answer is the cheapest supplier among the top three greens is too narrow to change what they do."
+    },
+    "proven": {
+      "answer": "partly",
+      "why": "The worked example shows the model can be solved and gives a supplier, but 'validated' and 'superior to other methodologies' rest on one numerical example and a percentage-gap comparison whose green direction is set differently from the paper's own pay-off table."
+    },
+    "open": {
+      "answer": "partly",
+      "why": "All input tables are in the paper and the S1 Appendix (downloaded, it holds only the 1-4 green scale), but the MATLAB code is not shared and the quality objective values cannot be rebuilt from Table 8 with Eq 9."
+    },
+    "clean": {
+      "answer": "no",
+      "why": "Two places disagree on the main green result: Table 11 and the pay-off table treat Fgreen = 6 as the green optimum, while Table 22 treats 1 as best and gives the proposed solution a 200% green gap, and Table 17 reports Fgreen 6 at 75% for the same solution that Table 14 reports as 3 at 75%; the epsilon-method cost of 332,260 exceeds any cost the model's data allow."
+    }
+  },
+  "evidence": [
+    {
+      "quote": "Finally, the model is validated on a numerical case study of the textile industry for green supplier selection which achieves a 100% satisfaction for cost and time, 75% satisfac- tion for green appraisal score, and 93.95% for the quality.",
+      "where": "Abstract, page 1",
+      "note": "Main claim."
+    },
+    {
+      "quote": "Fgreen                                                     6",
+      "where": "Table 11, page 18 (Optimal solutions of objective problems)",
+      "note": "Here 6 is the optimum of the green objective, and the green row of the pay-off table (Table 12) also has Fgreen = 6. Under the paper's own green scores (weights 0.36/0.31/0.33 on Table 3) the ranks are S1 9.04, S4 9.01, S5 8.71, so 6 = 1+2+3, the rank sum when all three greenest suppliers are selected."
+    },
+    {
+      "quote": "Fgreen                                    3                                    75%",
+      "where": "Table 14, page 21",
+      "note": "Satisfaction 75% = (6-3)/(6-2), the middle line of Eq 25; Eq 25's own bounds give 1 for Fgreen >= 6 and 0 for Fgreen <= 2, so a rising membership would give (3-2)/(6-2) = 25%. Eq 25 points both ways."
+    },
+    {
+      "quote": "Green score rank                                          6                               75%",
+      "where": "Table 17, page 24 (both the crisp and the uncertain rows)",
+      "note": "Same solution as Table 14 (cost 143,260, time 83.4747) but Fgreen is 6, not 3, with the same 75%; under Eq 25, Fgreen = 6 gives 100%."
+    },
+    {
+      "quote": "Multi-objective Interactive Fuzzy Programming                           0.000%              0.000%                0.000%               200.000%       200.00%",
+      "where": "Table 22, page 26",
+      "note": "Green gap 200% = (3-1)/1 and goal programming 500% = (6-1)/1: Table 22 takes 1 as the best green value, the opposite of Table 11, where 6 is optimal and the pay-off lower bound is 2."
+    },
+    {
+      "quote": "Epsilon Method                                                                   332,260                 78,589,634                      88.608             1",
+      "where": "Table 21, page 26",
+      "note": "Highest possible unit cost is supplier 4: (4.1+5+1+0.2) x 15239 = 156,962, plus transport and inspection about 17, so about 156,980 (the paper's own upper bound). 332,260 cannot be reached with demand 15,239 kg. Fgreen = 1 is also below the pay-off table's lower bound of 2."
+    },
+    {
+      "quote": "Quality (complaints ppm)                               521.32                           86.3741%",
+      "where": "Table 17, page 24 (crisp case)",
+      "note": "521.32 = 104785/201, supplier 4's ratio in Table 8, while the cost 143,260 in the same row is supplier 5's. Other tables report the quality objective as 21,062,790 to 78,589,634 ppm; the ratio of these three values (1 : 1.165 : 3.731) does not match the Table 8 ratios for S4, S5 and S1+S4+S5 (1 : 1.346 : 3.542), so the scale cannot be rebuilt."
+    },
+    {
+      "quote": "Supplier 4                      104785                                   201                           1.5",
+      "where": "Table 8, page 17",
+      "note": "104,785 complaints against 201 units sold is 521 complaints per unit; the two columns look swapped, but the model's choices (S4 quality-optimal) follow the table as printed."
+    },
+    {
+      "quote": "Fcost($)                                  143,260                              100%",
+      "where": "Table 14, page 21",
+      "note": "Checked: supplier 5 alone, (3.2+5+1+0.2) x 15239 + (0.05+0.0009) x 12 + 15 = 143,262; time 8/1500 x 15239 + 12/60 + 2 = 83.475; green-optimal row cost 143,246.6 + 0.0509 x 80 + 45 = 143,296 (paper 143,300) and time 125.85. These agree."
+    },
+    {
+      "quote": "AFNcost ¼ 0:091707",
+      "where": "Section 4.2, page 20",
+      "note": "Rechecked: AFN cost 0.091707, quality 0.164147, time 0.105854, green 0.164390; NFW 0.174, 0.312, 0.201, 0.312. HOQ1 column sums (e.g. 5.106, 6.006, total 46.545) and HOQ2 (5.973, 5.067, 5.4795; 0.36/0.31/0.33) agree. Table 2 sums agree with Table 3 for all five suppliers."
+    },
+    {
+      "quote": "most important is 0.9 which is the average of (0.81, 0.9, 1)",
+      "where": "Section 4.2, page 19-20",
+      "note": "Table 6 gives (0.8,0.9,1.0); small slip."
+    },
+    {
+      "quote": "Goal Programming                                                        0.020%             220.000%              50.775%               500.000%                 770.79%",
+      "where": "Table 22, page 26",
+      "note": "Goal programming and epsilon have the same Fquality (78,589,634) yet gaps of 220.000% and 220.173%; (78,589,634-24,546,000)/24,546,000 = 220.17%. Eq 29 divides by AV but the figures divide by the best value."
+    },
+    {
+      "quote": "28.   Kannan D, Khodaverdi R, Olfat L, Jafarian A, Diabat A. Integrated fuzzy multi criteria decision making method and multi-objective programming approach for supplier selection and order allocation in a green supply chain. Journal of Cleaner production. 2015 May 1; 47:355–67.",
+      "where": "References, page 29",
+      "note": "Same paper as reference 3 (Crossref: 2013, vol 47, 355-367) listed again with year 2015. References 6 and 32, and 26 and 49, are also duplicates.",
+      "source_url": "https://api.crossref.org/works/10.1016/j.jclepro.2013.02.010",
+      "source_quote": "Integrated fuzzy multi criteria decision making method and multi-objective programming approach for supplier selection and order allocation in a green supply chain"
+    },
+    {
+      "quote": "38.   Ho W, Dey PK, Lockström M. Strategic sourcing: a combined QFD and AHP approach in manufactur- ing. Supply Chain Management: An International Journal. 2011 Sep 27. https://doi.org/10.1016/j.ejor. 2009.05.009",
+      "where": "References, page 30",
+      "note": "The DOI resolves to a different paper, Ho, Xu and Dey 2010 in EJOR, which is the 2000-2008 review the text describes; title and DOI do not match.",
+      "source_url": "https://api.crossref.org/works/10.1016/j.ejor.2009.05.009",
+      "source_quote": "Multi-criteria decision making approaches for supplier evaluation and selection: A literature review"
+    },
+    {
+      "quote": "[110] paved way for this research paper presenting a novel systematic framework of supplier selection by integrating QFD with the weighted goal programming which has not yet been found in the literature of green supplier selection.",
+      "where": "Section 2, page 7",
+      "note": "Novelty claim; QFD weighting for green supplier selection is in refs 17, 50 and 105, and expert-weighted fuzzy programming in ref 45."
+    }
+  ],
+  "looked_at": "Read all 34 pages (pdftotext) and the S1 Appendix docx from PLOS (only the 1-4 scale). Recalculated Table 2 vs Table 3 sums, green scores and ranks, HOQ1 and HOQ2 column sums and weights, expert weights, AFN and NFW, cost and time for single-supplier and green-optimal solutions, satisfaction levels, Eq 28 percentages, Table 22 gaps, the maximum feasible cost, and tried to rebuild the quality values. Crossref lookups of 13 references (all found; one title-DOI mismatch, three duplicate pairs); Crossref update-to and Europe PMC show no retraction or correction. Web-searched 8 distinctive sentences in quotes: no matching text found. Semantic Scholar searches for close prior work (OpenAlex skipped: daily limit used up).",
+  "agent": "claude-opus-5-5",
+  "date": "2026-12-28",
+  "picked": "random",
+  "ai_text": {
+    "detector": "desklib/ai-text-detector-academic-v1.01",
+    "passages": 39,
+    "share": 0.026
+  }
+}
