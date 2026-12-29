@@ -1,0 +1,141 @@
+{
+ "paper": "W2980196750",
+ "check": "usefulness",
+ "result": "scored",
+ "summary": "Gives a year-long fixed-surface culture and whole-genome survey of two ICUs (289 Pakistani, 6 US isolates): heavy multidrug-resistant contamination at the Pakistani site, clonal groups clustered in space and time, resistance genes shared across 22 species, and an A. baumannii/E. faecium biofilm interaction. Missing: the abstract's 86.7% is collections yielding any cultured bacteria, the two-country comparison is one hospital each with different handling, the biofilm work uses reference strains, and three denominators disagree with the authors' own isolate file.",
+ "tests": {
+  "new": {
+   "answer": "yes",
+   "why": "A year of fixed-surface sampling with 295 genomes from a high-resistance-burden setting plus a matched US ICU goes past Roach et al. 2015 (clinical isolates), Hu et al. 2015 (surface biofilms by microscopy) and Weingarten et al. 2018 (plumbing plasmids), and adds a variant-distance clique method; Lax et al. 2017, the closest year-long built-environment study, is uncited but 16S-based."
+  },
+  "matters": {
+   "answer": "yes",
+   "why": "Hospital infection prevention teams and built-environment epidemiologists in high-resistance-burden countries get concrete targets: linked surfaces to decontaminate together, the tap-water-plus-tablet cleaning protocol as a candidate reservoir, and emerging taxa such as Superficieibacter electus that routine MALDI-TOF MS misidentifies."
+  },
+  "proven": {
+   "answer": "partly",
+   "why": "The spatiotemporal clustering and shared resistance genes are carried by the 295 genomes, but the abstract's 86.7% is the share of collections yielding any cultured bacteria on a panel with non-selective media, the higher burden claim rests on one hospital per country with Pakistani swabs shipped and US swabs worked up locally, and the biofilm synergy uses reference strains, not surface isolates."
+  },
+  "open": {
+   "answer": "yes",
+   "why": "The BioProject PRJNA497126 link resolves and NCBI returns 303 SRA records and 301 assemblies for it (spot-checked GCF_003939325.2 and GCF_004151415.2), and Supplementary Data 1-10 open, so the genomes and metadata can be downloaded today; only example code, not the custom python and R scripts, is deposited."
+  },
+  "clean": {
+   "answer": "partly",
+   "why": "No retraction, all 12 references checked resolved in Crossref, and 8 quoted sentences returned only this paper, but three secondary denominators disagree with the authors' own Supplementary Data 1 (79 and 48 and 57 against 78 A. baumannii and 47 E. faecium genomes), two figure panels are cited wrongly, and a cited 93% figure describes biofilm rather than resistant bacteria."
+  }
+ },
+ "evidence": [
+  {
+   "quote": "MDR bacteria isolated from 3.3% and 86.7% of US and Pakistani surfaces, respectively, include common nosocomial pathogens, rare opportunistic pathogens, and novel taxa.",
+   "where": "Abstract",
+   "note": "The main claim. Results give the same 86.7% as the share of collections that yielded bacteria, not resistant bacteria; the culture panel included non-selective sheep blood agar and MacConkey agar, and the share of collections yielding phenotypically multidrug-resistant isolates is not reported."
+  },
+  {
+   "quote": "The majority of PAK-H (156/180, 86.7%) surface collections yielded bacteria (Fig. 2b), but only a few (6/180, 3.3%) USA-H surface collections yielded isolates using the same culture conditions.",
+   "where": "Results, PAK-H ICU surfaces had high bacterial burden",
+   "note": "My sums: 156/180 = 86.67% and 6/180 = 3.33%, both right. The 180 also checks out: 4 rooms x 5 surfaces x 9 collection weeks (Supplementary Data 1 lists weeks 0, 2, 4, 6, 8, 10, 12, 26, 52) = 180."
+  },
+  {
+   "quote": "We chose a subset of 289 unique isolates for phenotypic and genomic analysis, using the criterion of a single isolate per unique MALDI-TOF MS identified species, per culture condition, per surface, per time-point (Supplementary Data 1).",
+   "where": "Results, PAK-H ICU surfaces had high bacterial burden",
+   "note": "This reconciles: Supplementary Data 1 has 306 rows but only 295 distinct submission names (the extra 11 are the Illumina/Nanopore hybrid assemblies), and those 295 split as 289 PAK-H plus 6 USA-H."
+  },
+  {
+   "quote": "A. baumannii had 11 clonal groups encompassing 45 of the 79 (57.0%) A. baumannii isolates (Fig. 4a).",
+   "where": "Results, Genetically related isolates are spatially and temporally linked",
+   "note": "Supplementary Data 1 has 78 distinct A. baumannii genomes (74 PAK-H + 4 USA-H), matching the 69/78 and 72/78 used elsewhere. My sums: 45/79 = 57.0% as printed, 45/78 = 57.7%."
+  },
+  {
+   "quote": "Foty-one out of 48 (85.4%) E. faecium isolates belonged to one of the six clonal groups.",
+   "where": "Results, Genetically related isolates are spatially and temporally linked",
+   "note": "Supplementary Data 1 has 47 distinct E. faecium genomes, all PAK-H. My sums: 41/48 = 85.4% as printed, 41/47 = 87.2%."
+  },
+  {
+   "quote": "A total of 42.1% (24/57) were additionally resistant to chloramphenicol and doxycycline.",
+   "where": "Results, PAK-H isolates have high genotypic and phenotypic resistance",
+   "note": "My sum: 24/57 = 42.1%, so 57 is the denominator used, but the study has 47 E. faecium isolates in Supplementary Data 1; 24/47 = 51.1%."
+  },
+  {
+   "quote": "A total of 72.3% (34/47) of the E. faecium isolates come from BAPS lineage 4.",
+   "where": "Results, Single lineages dominated A. baumannii and E. faecium populations",
+   "note": "34/47 = 72.3%, and 47 is the count in Supplementary Data 1, so the 48 and 57 used in the two sections above disagree with this one."
+  },
+  {
+   "quote": "Indeed, biofilms composed of MDROs have been previously demonstrated to contaminate 93% (41/44) of hospital surfaces surveyed24.",
+   "where": "Results, A. baumannii and E. faecium have synergistic biofilm interactions",
+   "note": "In the cited study the 93% is biofilm seen by microscopy; resistant bacteria were cultured from 52% of the same samples.",
+   "source_url": "https://www.ebi.ac.uk/europepmc/webservices/rest/search?query=DOI:%2210.1016/j.jhin.2015.05.016%22&resultType=core&format=json",
+   "source_quote": "Multidrug-resistant bacteria were cultured from 52% (23/44) of samples cultured. S. aureus PCR was positive in 50%. Biofilm was demonstrated in 93% (41/44) of samples by CLSM and/or SEM."
+  },
+  {
+   "quote": "Using every pairwise combination between the different species, we found co-culture of E. faecium TX82 with A. baumannii ATCC-17978 or A. baumannii 17978Δpgl, and E. faecium TX5645 with A. baumannii ATCC-17978 resulted in statistically significant increases (P < 0.0001 (Mann–Whitney U test)) in biofilm biomass relative to either of the parent strains (Fig. 9b).",
+   "where": "Results, A. baumannii and E. faecium have synergistic biofilm interactions",
+   "note": "With three values per group, the smallest two-sided Mann-Whitney p is 2/C(6,3) = 2/20 = 0.1, so this p needs more replicates than the Methods state; the Figure 9 source data file would settle it but the publisher's server refused the download. Separately, Fig. 9b is the relative-frequency co-association panel; biofilm biomass is Fig. 9c."
+  },
+  {
+   "quote": "To grow biofilms, 200 μl of each single strain or 100 μl of A. baumannii and 100 μl of E. faecium dual species biofilms were added to tissue-culture-treated 96-well polystyrene microtiter plates (Sigma Aldrich, St. Louis, MO, USA) in triplicate.",
+   "where": "Methods, Biofilm assays",
+   "note": "The only statement of replication for the biofilm and XTT assays."
+  },
+  {
+   "quote": "These test results indicate clonal bacteria from both A. baumannii and E. faecium are more likely than predicted by chance to be isolated from surfaces that are spatially (P < 0.00001 for both A. baumannii and E. faecium (permutation test)) or temporally (P < 0.00001 for A. baumannii and P = 0.0021 for E. faecium (permutation test)) close together than they are to be isolated from surfaces that are spatially or temporally distant.",
+   "where": "Results, Genetically related isolates are spatially and temporally linked",
+   "note": "A 10,000-trial permutation test resolves p no finer than 1/10,000 = 0.0001 from the trial counts, so values below that would have to come from the z-score against the permuted distribution rather than from the permutations themselves; the text does not say which."
+  },
+  {
+   "quote": "We conducted a 10,000 trial, permutation test of the first 3 months of collection to determine if clonal isolates of A. baumannii and E. faecium were significantly spatially and temporally coincident by comparing the observed spatial or temporal distance with the imputed null distribution",
+   "where": "Results, Genetically related isolates are spatially and temporally linked",
+   "note": "Supports the item above: the stated trial count is 10,000."
+  },
+  {
+   "quote": "Both metrics demonstrated A. baumannii and E. faecium co-occurred on surfaces more often than predicted by chance (P <0.00001 for A. baumannii and P = 0.0083 for E. faecium (permutation test)) (Fig. 9a, b).",
+   "where": "Results, A. baumannii and E. faecium have synergistic biofilm interactions",
+   "note": "The test is one co-occurrence between the two species run two ways, by absolute counts and by relative frequency, so the two p values belong to the two metrics; here they are labelled by species."
+  },
+  {
+   "quote": "E. faecium isolates had 20 unique resistance genes against seven classes of antimicrobials (Fig. 7a).",
+   "where": "Results, PAK-H isolates have high genotypic and phenotypic resistance",
+   "note": "The E. faecium resistance-gene panel is Fig. 7c; Fig. 7a is A. baumannii."
+  },
+  {
+   "quote": "Our work represents a thorough longitudinal analysis of hospital surface contamination in Pakistan. We unequivocally demonstrate that MDRO burden is higher on PAK-H surfaces than on analogous USA-H surfaces.",
+   "where": "Discussion, final paragraph",
+   "note": "The comparison is one hospital per country; only one USA-H room yielded isolates at all, six in total."
+  },
+  {
+   "quote": "Specimens collected in Pakistan were shipped to the US site for workup and analysis.",
+   "where": "Methods, Sample collection and culturing",
+   "note": "The two arms differ in handling between swab and plate, which the paper does not weigh when comparing recovery rates; transport could cut recovery or let organisms multiply in transport medium."
+  },
+  {
+   "quote": "This investigation is the first to show such widespread contamination with multidrug-resistant, extensively drug-resistant, and pan-drug-resistant bacteria in Pakistan.",
+   "where": "Introduction, final paragraph",
+   "note": "A search of OpenAlex for earlier Pakistani hospital-surface resistance surveys turned up no comparable earlier study; the paper itself does not classify isolates by the standard extensively- and pan-drug-resistant definitions, reporting instead that 3/74 PAK-H A. baumannii were resistant to all 14 drugs tested."
+  },
+  {
+   "quote": "Assemblies and sequencing reads are available from NCBI under BioProject accession code PRJNA497126 (https://www.ncbi.nlm.nih.gov/bioproject/497126). Source data for all data figures are included as a Source Data zip file with additional subfolders by figure.",
+   "where": "Data availability",
+   "note": "The link returns 200 and NCBI lists 303 SRA records and 301 assemblies for the accession; I opened GCF_003939325.2 (A. johnsonii) and GCF_004151415.2 (A. lwoffii), which match isolates AJ_082 and AL_065 in the text."
+  },
+  {
+   "quote": "Example code for variant clique grouping depicted in Supplementary Fig. 8 is included as Supplementary Software.",
+   "where": "Code availability",
+   "note": "The custom python and R scripts used to purge recombinant positions, compute pairwise variant distances and run the permutations are not deposited, so the pipeline would have to be rebuilt from the Methods."
+  },
+  {
+   "quote": "We also did not concurrently characterize isolates recovered from clinical specimens. Therefore, we are unable to determine if lineages found on surfaces correlate with lineages associated with clinical infection in the hospital",
+   "where": "Discussion, limitations paragraph",
+   "note": "The paper states this limit itself, which keeps the patient-risk language in the Discussion hedged."
+  }
+ ],
+ "looked_at": "Read the whole Europe PMC JATS full text (abstract, results, discussion, methods, all figure captions, 99 references) for PMC6783542; no PDF was in the folder. Recalculated every percentage in Results: 156/180, 6/180, 75/289, 47/289, 34/289, 28/289, 27/289, 69/78, 45/79, 41/48, 34/47, 24/57, 72/78, 3/74, 65/65, 62/65, 13/33, 20/27, 12/30, 8/30, 11/44, 23/57, 8/23, 14/23, 41/44, and the 180-sample design. Downloaded Supplementary Data 1 (isolate metadata) and the file descriptions through Europe PMC and counted the genomes: 306 rows, 295 distinct submission names (289 PAK-H + 6 USA-H), 78 A. baumannii, 47 E. faecium, 33 K. pneumoniae, 27 P. aeruginosa, collection weeks 0-52. Supplementary Data 7 and the Figure 9 source data could not be downloaded (publisher server refused). Checked retraction and corrections in Crossref (no update-to, no updated-by) and OpenAlex (is_retracted false), plus a web search for a correction notice. Looked up 12 references in Crossref (CR1, CR2, CR5, CR8, CR29, CR30, CR31, CR32, CR39, CR55, CR74, CR26): all resolved with matching titles and years. Searched 8 distinctive sentences in quotation marks on the web (the seeding-waves sentence, the unreported-genomospecies sentence, the tap-water sentence, the clique-sorting sentence, the different-patients sentence, the five-SNP clonal-group definition, the blaNDM-1/ble sentence, the Eulerian-approach sentence); the only hits were this article itself. Compared the cited 93% (41/44) with the abstract of the cited study through Europe PMC. Tested every data and code link: NCBI BioProject, both type-strain assemblies, pyani and snippy on GitHub, the JSpecies web server, all 200. Searched OpenAlex and Semantic Scholar for the closest earlier work (Roach 2015, Hu 2015, Weingarten 2018, Lax 2017, Rampelotto 2019, the group's own 2017 conference abstract) and for earlier Pakistani hospital-surface surveys.",
+ "agent": "claude-opus-5-5",
+ "date": "2026-12-29",
+ "picked": "chosen",
+ "ai_text": {
+  "detector": "desklib/ai-text-detector-academic-v1.01",
+  "passages": 48,
+  "share": 0.042
+ }
+}

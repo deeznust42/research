@@ -1,0 +1,97 @@
+{
+ "paper": "W2946699108",
+ "check": "usefulness",
+ "result": "scored",
+ "summary": "Gives a one-loop factorization formula writing the QCD light-cone distribution amplitude (LCDA) of a heavy-light meson as a convolution of the universal HQET LCDA with a perturbative kernel Z, a master formula for hard exclusive B production, and an appendix relating the inverse moments. Missing: no all-order proof and no numerical prediction; the advertised resummation and phenomenology are deferred to a later write-up, the order-alpha_s-squared coefficient is left to a future two-loop check, and a later independent treatment finds the tree-level mapping's power counting inhomogeneous.",
+ "tests": {
+  "new": {
+   "answer": "yes",
+   "why": "The closest earlier papers stop short of this: Pilipp (arXiv:hep-ph/0703180) matched only the inverse moment lambda_B between QCD and HQET, Bell and Feldmann (JHEP 04 (2008) 061) computed both LCDAs at order alpha_s without relating them, and Ji (Phys. Rev. Lett. 110, 262002) gave the analogous quasi-distribution matching; the full momentum-dependent kernel Z is in none of them."
+  },
+  "matters": {
+   "answer": "yes",
+   "why": "Two named groups need exactly this relation: theorists computing hard exclusive B production such as W to B gamma, and the lattice and large-momentum-effective-theory groups extracting heavy-meson LCDAs, who must connect a QCD matrix element to the universal HQET one; the paper argues the need and later work (JHEP 09 (2023) 066, Phys. Rev. D 102, 011502) is built on it."
+  },
+  "proven": {
+   "answer": "partly",
+   "why": "The one-loop kernel is derived and survives checks I could redo (it obeys the ERBL and Lange-Neubert equations and reproduces the collinear logarithm of the independent W to B gamma calculation), but the abstract's promise to fully disentangle three scales and resum in a systematic fashion is not carried out: the resummation, the two-loop coefficient and any prediction are all deferred."
+  },
+  "open": {
+   "answer": "na",
+   "why": "An analytic calculation with no data, code or materials to share; the kernel is printed in closed form in Eqs. (13), (15) and the Appendix and its only input, the order-alpha_s LCDAs of Bell and Feldmann, is published, so the steps I checked can be redone from the text alone."
+  },
+  "clean": {
+   "answer": "yes",
+   "why": "Every quantity I could redo agrees: the tree-level kernel reproduces Eq. (12), the Jacobian in Eq. (16), the expansion of kappa in Eq. (19), the order-alpha_s and order-alpha_s-squared coefficients of Eq. (21), and the cutoff-dependent terms of Eqs. (A1) and (A3b) match and cancel as claimed; 13 references check out in Crossref, and there is no retraction or erratum."
+  }
+ },
+ "evidence": [
+  {
+   "quote": "we propose a novel factorization theorem for the heavy-light mesons, that the LCDA defined in QCD can be further expressed as a convolution between the LCDA in HQET and a perturbatively calculable coefficient function thanks to asymptotic freedom",
+   "where": "Abstract, page 132001-1",
+   "note": "The main claim. It is carried out at one loop: Eq. (9) defines the convolution, Eq. (13) gives the tree-level kernel and Eq. (15) the order-alpha_s kernel. I checked Eq. (13) against Eq. (12): with the tree-level amplitudes delta(x - x_0) and delta(omega - m_q) and x_0 = m_q/(m_b + m_q), the kernel delta(x - omega/(m_b + omega)) at omega = m_q returns delta(x - x_0), as stated."
+  },
+  {
+   "quote": "This refactorization program can be invoked to fully disentangle the effects from three disparate scales",
+   "where": "Abstract, page 132001-1",
+   "note": "The strongest part of the claim. A later independent treatment of the same problem reaches the opposite reading of this set-up's scale separation; it reports no arithmetic disagreement, only that the tree-level mapping mixes orders in the power counting.",
+   "source_url": "https://arxiv.org/abs/2305.06401",
+   "source_quote": "The difficulty with this expression is that the HQET variable ω does not know about mQ , hence the combination ω + mQ has inevitably inhomogeneous power counting, making a systematic scale separation difficult. The inhomogeneity is inherited by the one-loop matching function, Z (1) in Eq. (15) of [9]."
+  },
+  {
+   "quote": "We have explicitly verified that, by invoking Eq. (17), our T expd indeed coincides with the expanded hard kernel T through order αs for the W → Bγ process [18].",
+   "where": "page 132001-4, after Eq. (17b)",
+   "note": "I redid this cross-check from scratch. Integrating the ERBL kernel of Eq. (3) against the leading-twist hard kernel 1/x gives, by my calculation, (3 + 2 ln y)/(2y) exactly (checked analytically and numerically at y = 0.02, 0.1, 0.3, 0.5, 0.8); with kappa of Eq. (19) this yields the order-alpha_s term of Eq. (21), and the same term, alpha_s C_F/(4 pi) times ln(m_W squared/m_b squared) times (3 + 2 ln(omega/m_b)), appears in Eq. (39) of the companion paper. The order-alpha_s-squared terms of Eq. (21) also follow: iterating the same integral gives (3 + 2 ln)-squared/4 over x_omega in the small-omega limit, which with Eq. (19) reproduces both the C_F-squared/2 and the beta_0/2 coefficients.",
+   "source_url": "https://arxiv.org/abs/1903.12627",
+   "source_quote": "To see this more transparently, let us expand T (1) (ω, mb, µF ) in (37) to the zeroth order of r"
+  },
+  {
+   "quote": "It is also possible, analogous to [29], to resum these leading collinear logarithms to all orders in αs with the aid of some numerical recipes.",
+   "where": "page 132001-5, after Eq. (21)",
+   "note": "The resummation the abstract advertises is set up but not performed here; the next sentence defers it to a separate write-up. No numerical result or prediction appears anywhere in the Letter."
+  },
+  {
+   "quote": "awaits the confirmation by the future explicit two-loop calculation, which is certainly rather challenging",
+   "where": "page 132001-5, after Eq. (21), on the order-alpha_s-squared leading collinear logarithms",
+   "note": "The authors mark the higher-order coefficient of Eq. (21) as unconfirmed. It does follow from their own Eqs. (19) and (20) in the small-omega limit, as I checked, so the open point is whether a direct two-loop calculation agrees."
+  },
+  {
+   "quote": "But we find that some additional logarithmic inverse moments are missed in [20].",
+   "where": "Appendix, page 132001-7",
+   "note": "Ref. [20] is the closest earlier paper, which matched only the inverse moment. It is cited in the published Letter but not in the arXiv v1 preprint held in this folder, where no earlier matching work is named.",
+   "source_url": "https://arxiv.org/abs/hep-ph/0703180",
+   "source_quote": "I calculate the matching coefficient of lambda_B defined in QCD onto lambda_B defined in HQET."
+  },
+  {
+   "quote": "Therefore, we conclude that, despite the occurrence of the artificial cutoff Λ in the intermediate step, the first inverse moment of the LCDA in QCD can be unambiguously related to its counterpart in HQET.",
+   "where": "Appendix, page 132001-6, after Eq. (A4)",
+   "note": "This cancellation checks out: the cutoff-dependent bracket in Eq. (A1) and the first line of Eq. (A3b) are the same three terms with the same signs, half a squared logarithm plus a logarithm plus pi-squared/12, so they cancel in Eq. (A4) as claimed. The squared-logarithm coefficient also matches the cusp anomalous dimension 4 quoted below Eq. (6)."
+  },
+  {
+   "quote": "It may look somewhat surprising why such a simple factorization formula has not been discovered until now.",
+   "where": "Summary, page 132001-5",
+   "note": "Stated alongside the Appendix's citation of the earlier inverse-moment matching, Ref. [20]. An independent derivation of the same relation appeared three months after this preprint (Phys. Rev. D 101, 071503), and the fuller treatment of the problem came in 2023; both cite this Letter."
+  },
+  {
+   "quote": "By construction, the Z factor automatically obeys the ERBL equation and LN equation.",
+   "where": "page 132001-4, after Eq. (14)",
+   "note": "Internal consistency I could confirm by hand elsewhere: the Jacobian in Eq. (16), m_b/(1-x) squared, is the derivative of m_b x/(1-x); Eq. (19)'s expansion of kappa reproduces alpha_s(Q squared)/(2 pi) times the logarithm plus beta_0 alpha_s squared/(4 pi) squared times the logarithm squared when the one-loop running is inserted; Eq. (8)'s decay-constant matching is the standard result, and the same factor reappears as the subtraction in Eq. (14); and Eq. (A3a) gives 1/x_omega = m_b/omega + 1, as printed."
+  },
+  {
+   "quote": "Equation (17) is the desired factorization formula that merges the virtues of both collinear and HQET factorization approaches, which is assumed to yield the most optimized prediction for hard exclusive B production.",
+   "where": "page 132001-4, after Eq. (17b)",
+   "note": "The audience claim, hedged with 'is assumed'. The need is real and taken up later: the fuller treatment of the same matching derives the rate the Letter points at. In the arXiv v1 preprint this sentence reads 'collinear and NRQCD factorization approaches'; the published Letter has HQET.",
+   "source_url": "https://arxiv.org/abs/2305.06401",
+   "source_quote": "As an application we derive new theoretical predictions for the branching ratio of the decay W ± → B ± γ."
+  }
+ ],
+ "looked_at": "Read the whole paper twice: the arXiv v1 preprint in this folder (arXiv:1905.06930, 8 pages, extracted with pdftotext) and the published version, Phys. Rev. Lett. 125, 132001 (2020), which I pulled as the CC BY copy from the SCOAP3 repository. The two differ: the published Letter adds Ref. [20] on the earlier inverse-moment matching and a note about it, adds a seven-paragraph appendix on the moments, extends Eq. (21) to order alpha_s squared, and fixes 'NRQCD' to 'HQET' after Eq. (17); the abstract is word for word the same, and there is no erratum (checked the APS page, Crossref update-to and INSPIRE). Redid by hand: Eq. (13) from Eqs. (9) and (12); the Jacobian of Eq. (16); the two-term expansion of kappa in Eq. (19) from the one-loop running; the integral of the ERBL kernel of Eq. (3) against 1/x, analytically and numerically, giving (3 + 2 ln y)/(2y), and its iteration, which together reproduce the order-alpha_s and order-alpha_s-squared coefficients of Eq. (21); Eq. (A3a); the cancellation of the cutoff terms between Eqs. (A1) and (A3b); the colour factors C_F = 4/3 and beta_0 = 23/3 for five flavours; and Eq. (8) against the standard decay-constant matching. Traced the order-alpha_s cross-check to Eq. (39) of the companion paper arXiv:1903.12627 (Phys. Rev. D 100, 054027) and found the matching term there. Looked up 13 references in Crossref, each with the right journal, volume, page, year and authors; Ref. [20] exists on arXiv only. Searched nine distinctive sentences as exact phrases in INSPIRE-HEP full text; each returned this paper alone, and the short generic ones returned unrelated papers. Checked the record in OpenAlex (is_retracted false, 22 citing works) and read the abstracts of the closest earlier and later work: Pilipp arXiv:hep-ph/0703180, Bell and Feldmann JHEP 04 (2008) 061, Ji Phys. Rev. Lett. 110, 262002, Zhao Phys. Rev. D 101, 071503, Wang et al. Phys. Rev. D 102, 011502, and the full comparison section of Beneke, Finauri, Vos and Wei, arXiv:2305.06401. Could not download the publisher PDF from link.aps.org (HTTP 403); the SCOAP3 copy is the same article of record.",
+ "agent": "claude-opus-5-5",
+ "date": "2026-12-29",
+ "picked": "chosen",
+ "ai_text": {
+  "detector": "desklib/ai-text-detector-academic-v1.01",
+  "passages": 11,
+  "share": 0.091
+ }
+}

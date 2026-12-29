@@ -1,0 +1,100 @@
+{
+ "paper": "W4417257971",
+ "check": "usefulness",
+ "result": "scored",
+ "summary": "Gives the first magnetotropic-susceptibility map of UTe2 in pulsed fields to 60 T across two field-angle planes, showing a transverse magnetic susceptibility more than 30x the longitudinal one over a broad region that the three superconducting phases surround, with the k(B) data deposited and every main-text figure reproducible from it. Missing: the longitudinal part is subtracted at one field direction only and assumed small elsewhere, the measurements sit at 4 K while the superconducting boundaries are overlaid from 300 mK work, and the pairing link stays a suggestion.",
+ "tests": {
+  "new": {
+   "answer": "yes",
+   "why": "No earlier work measures the transverse susceptibility of UTe2: Wu et al. (Phys. Rev. X 15, 021019) map the metamagnetic quantum critical line without it, Tokunaga et al. (Phys. Rev. Lett. 131, 226503) see only longitudinal fluctuations by NMR for B along b, and Hattori and Tsunetsugu (Phys. Rev. B 87, 064501) predict transverse-fluctuation pairing but measure nothing."
+  },
+  "matters": {
+   "answer": "yes",
+   "why": "People working on field-reinforced superconductivity in uranium compounds had this exact gap, which the paper quotes from the literature, and pulsed-field experimentalists gain a rotation-compatible probe of a susceptibility component magnetization cannot reach."
+  },
+  "proven": {
+   "answer": "yes",
+   "why": "The headline quantity survives recalculation: from the deposited k(B) I get a dimensionless transverse susceptibility of 0.044 at 40 T for B along c, matching Figure 3, and the step to pairing is kept as a suggestion in the published abstract."
+  },
+  "open": {
+   "answer": "yes",
+   "why": "The repository at 10.15479/AT-ISTA-21174 downloads without any request and holds k(B) for all 23 field angles of Figure 2c and 2d, from which Figures 1c, 3 and 4 follow; no analysis code and no data for the extra samples in the Supplementary Information."
+  },
+  "clean": {
+   "answer": "partly",
+   "why": "Every number I recomputed agrees and all 17 references I looked up exist, but reference 16 is printed with no authors and most of its title gone, it is cited for a sentence about UCoGe and URhGe though it is a UTe2 paper, and the Figure 3 caption puts mu0 outside the bracket so it also multiplies the already dimensionless chi_cc."
+  }
+ },
+ "evidence": [
+  {
+   "quote": "We observe a very large decrease in the magnetotropic susceptibility over a broad range of field orientations, indicating a large increase in the transverse magnetic susceptibility.",
+   "where": "Abstract, page 1",
+   "note": "The main claim. It holds in the deposited data: for the bc-plane file at 6 degrees from c, k falls from -0.02 kJ/mol/rad2 at 10 T to -3.04 at 40 T and -4.29 at 60 T."
+  },
+  {
+   "quote": "By 40 tesla, the transverse magnetic susceptibility is more than 30 × larger than the longitudinal susceptibility; quantitatively, the magnetotropic susceptibility is almost entirely dominated by the transverse susceptibility.",
+   "where": "Discussion, page 3",
+   "note": "My sum from the deposited file data_bcplane_06deg_B_parallel_c.dat: chi = mu0*k/(B^2*Vm) with Vm = 5.36e-5 m3 per mole U gives 0.0445 at 40 T, the peak height of Figure 3. chi_cc from the cited magnetization is about 0.0012, so the ratio is about 37.",
+   "source_url": "https://research-explorer.ista.ac.at/download/21174/21333/processed_data_bc_plane_Fig2d.zip",
+   "source_quote": "The first column represents the magnetic field  B in units of tesla (T), and the second column corresponds to the magnetotropic susceptibility k in units of kilojoules per mole per radians squared"
+  },
+  {
+   "quote": "As magnetic field is rotated away from the b-axis, the metamagnetic transition moves to higher field and the magnitude of the jump in k increases before abruptly disappearing around 56∘.",
+   "where": "Results, page 3",
+   "note": "Confirmed from the deposited bc-plane files: the step in k grows 0.039 (90 deg, 38.1 T), 0.091 (73 deg, 40.3 T), 0.127 (66 deg, 43.0 T), 0.181 (61 deg, 46.1 T), 0.201 (59 deg, 47.9 T), and there is no step at 56 deg or below."
+  },
+  {
+   "quote": "The datasets generated during the current study are available at the ISTA Research Explorer repository (10.15479/AT-ISTA-21174).",
+   "where": "Data availability, page 6",
+   "note": "The DOI resolves and all three files download with no request: README.txt, 427 KB of ac-plane data and 535 KB of bc-plane data, 23 angle files in all.",
+   "source_url": "https://research-explorer.ista.ac.at/record/21174",
+   "source_quote": "processed_data_bc_plane_Fig2d.zip 534.85 KB"
+  },
+  {
+   "quote": "While we do not have longitudinal magnetization measurements at all angles, and thus cannot subtract out the longitudinal component at all angles, Fig. 3 demonstrates that the transverse component is overwhelmingly larger than the longitudinal component in our measurement and that the transverse susceptibility is essentially equal to −μ0k/B2.",
+   "where": "Discussion, page 3",
+   "note": "The limitation is stated openly: the subtraction is done only for B along c, where the longitudinal part is about 3 percent of the total, and assumed small at every other angle in Figure 4."
+  },
+  {
+   "quote": "χbb(B∣∣c) = μo(χcc(B∣∣c) − ka(B∣∣c)/B2)",
+   "where": "Figure 3 caption, page 5",
+   "note": "mu0 sits outside the bracket, so as written it also multiplies chi_cc, which is already dimensionless, and k/B^2 is in J per mole per T^2 rather than per volume. The text and the dashed curve label both use the intended form, -mu0*k/B^2."
+  },
+  {
+   "quote": "superconductor UTe2. J. Phys. Soc. Jpn. 88, 63706 (2019).",
+   "where": "Reference 16, page 6",
+   "note": "The entry carries no authors and only the tail of the title. The DOI deposited with it, 10.7566/JPSJ.88.063706, resolves to Miyake et al., Metamagnetic Transition in Heavy Fermion Superconductor UTe2, so the work is findable.",
+   "source_url": "https://api.crossref.org/works/10.7566/JPSJ.88.063706",
+   "source_quote": "Metamagnetic Transition in Heavy Fermion Superconductor UTe<sub>2</sub>"
+  },
+  {
+   "quote": "This pairing mechanism was suggested to explain the high-field superconductivity in UCoGe and URhGe6,16, which, as noted above, are easy-axis ferromagnets that exhibit field-reentrant superconductivity when a magnetic field is applied transverse to the ordered moment.",
+   "where": "Discussion, page 5",
+   "note": "Reference 16 is the Miyake 2019 study of the metamagnetic transition in UTe2, not a UCoGe or URhGe study; reference 6, the Aoki review, does cover those two compounds."
+  },
+  {
+   "quote": "The metamagnetic transition is clearly visible near 35 tesla for B∣∣b in both the magnetization and the magnetotropic susceptibility measurements.",
+   "where": "Results, page 3",
+   "note": "In their own deposited B along b file the step in k sits at 38.1 T, not 35 T; the Figure 4 caption accounts for this, saying the crystal misalignment increases the metamagnetic transition field."
+  },
+  {
+   "quote": "Therefore, the conversion factor applied to the magnetotropic measurements for Sample #1 is 1 Hz → 0.77 J/mol/rad2.",
+   "where": "Supplementary Information Section V, page 4 of the preprint",
+   "note": "My sum: the quoted calibration takes 0.47 Hz/T^2 to 0.36 J/T^2/mol, and 0.36/0.47 = 0.766, matching both this factor and the 0.77 listed for sample 1 in Supplementary Table I. The second conversion, 1 Hz/T to 0.14 muB/U, also follows: 0.77 divided by 5.585 J/T per mole of muB = 0.138."
+  },
+  {
+   "quote": "Sample Bulk Type Volume [µm3 ] mol of U k for 1 Hz [J/mol]\n1 A FIB’ed 72,914 1.36×10−9 0.77",
+   "where": "Supplementary Table I, page 1 of the preprint",
+   "note": "My sum: the UTe2 cell is about 356 cubic angstrom with 4 uranium atoms, so 72,914 cubic micrometres gives 1.36e-9 moles of uranium. The same arithmetic reproduces 8.53e-9 for sample 2 and 1.06e-8 for sample 3."
+  }
+ ],
+ "looked_at": "The full published Nature Communications article (the supplied PDF is the arXiv preprint 2506.08984v1, read in full with its Supplementary Information, and compared line by line with the published version from Europe PMC and the open copy in the ISTA repository: the abstract was rewritten to cite neutron scattering, a 6 degree offset from the c-axis was disclosed, the duplicated pair of references to the same preprint was resolved, and new references added). Downloaded all three deposited data files and recomputed the transverse susceptibility, the molar amounts, the calibration factors and every metamagnetic step; rendered Figures 1 to 5. Looked up 17 references in Crossref, arXiv and Physical Review X, all found. Searched 8 distinctive sentences in quotation marks, no matching text outside the paper's own preprint and repository copies. Checked Crossref update-to and OpenAlex is_retracted: no correction, no retraction. Compared with Wu et al. Phys. Rev. X 15 021019, Tokunaga et al. Phys. Rev. Lett. 131 226503, Tokiwa et al. Phys. Rev. B 109 L140502, Hattori and Tsunetsugu Phys. Rev. B 87 064501 and Ran et al. Nat. Phys. 15 1250, and searched OpenAlex for any earlier magnetotropic or transverse-susceptibility measurement on UTe2 (none). Could not retrieve the published Supplementary Information PDF: the Springer static-content server answered 503 on repeated tries, so the Supplementary numbers above are quoted from the preprint.",
+ "agent": "claude-opus-5-5",
+ "date": "2026-12-29",
+ "picked": "chosen",
+ "ai_text": {
+  "detector": "desklib/ai-text-detector-academic-v1.01",
+  "passages": 18,
+  "share": 0.278
+ }
+}

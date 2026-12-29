@@ -1,0 +1,110 @@
+{
+ "paper": "W7163703452",
+ "check": "usefulness",
+ "result": "scored",
+ "summary": "Gives a screen of 19 MeJA-induced Taxus transcription factors against 10 paclitaxel pathway promoters, and a two-MYB module (TcMYB3, TcMYB4) whose induced co-expression in stable Taxus baccata CMC lines is reported to raise paclitaxel 121-fold (98 ug/g) and baccatin III 364-fold (877 ug/g). Missing: Fig. 4 and fig. S11B give different yields for the same lines under the same inducers; 867 + 749 is not the 1646 DEGs quoted; the deposited accession holds a 2012 454 EST study, not this time course; no code or source data. An expression of concern was issued.",
+ "tests": {
+  "new": {
+   "answer": "yes",
+   "why": "The closest earlier papers each characterise one factor or one pair - TmMYB3 (Yu, Plant J 2020), TcMYB29a (Front Plant Sci 2022) and TmMYB39-TmbHLH13 (Hortic Res 2022); none screens 19 MeJA-induced TFs across all 10 pathway promoters or co-expresses two complementary MYBs in stable inducible Taxus CMC lines."
+  },
+  "matters": {
+   "answer": "yes",
+   "why": "Taxus plant-cell-culture producers are named, Phyton Biotech among them, along with the supply gap for a WHO essential medicine, and what is offered is a transferable genetic tool (TcMYB3/4) for any production line rather than a one-off yield."
+  },
+  "proven": {
+   "answer": "partly",
+   "why": "Two induced lines, n = 3, with immunoblots, qPCR and HPLC-MS do support a large rise over the uninduced control, but the title's 'sufficient to drive paclitaxel biosynthesis' goes past what was tested, and the comparison with other cell cultures sets ug/g fresh weight against mg/liter values."
+  },
+  "open": {
+   "answer": "no",
+   "why": "The one deposited accession, ERP000352, is a 2012 454 EST submission with a single sample and seven runs, not this study's 0.5, 2 and 12 hour DESeq2 time course; no DEG tables, code or sequence accessions are given, and the paper states it generated no new materials."
+  },
+  "clean": {
+   "answer": "no",
+   "why": "Fig. 4C/D and fig. S11B report different yields for the same lines under the same inducers over the same 7 days (about 98 against 62 ug/g paclitaxel, 877 against 345 ug/g baccatin III), and 867 + 749 = 1616, not the 1646 DEGs quoted."
+  }
+ },
+ "evidence": [
+  {
+   "quote": "resulting in a 121-fold increase in paclitaxel and a 364-fold increase in its valuable precursor baccatin III",
+   "where": "Abstract",
+   "note": "The main claim. 98/121 = 0.81 ug/g and 877/364 = 2.41 ug/g for the control, which matches the mock bars in fig. S1A."
+  },
+  {
+   "quote": "coexpression of both TcMYB3 and TcMYB4 in T. baccata CMCs resulted in a notable accumulation of the commercially relevant precursor, baccatin III (Fig. 4C) and paclitaxel, FW (98 μg/g), (Fig. 4D), resulting in a 121-fold increase in paclitaxel production and a 364-fold increase in baccatin III production, FW (877 μg/g)",
+   "where": "Results, 'Production of stable transgenic Taxus CMCs with identified MYB TFs'",
+   "note": "I read Fig. 4C/D: line T1 with Dex and beta-estradiol reaches about 98 ug/g paclitaxel and about 870 ug/g baccatin III. In fig. S11B the same line under the same two inducers over the same 7 days reads about 62 ug/g paclitaxel and about 345 ug/g baccatin III, and even with MeJA added only about 83 and about 480."
+  },
+  {
+   "quote": "(B) Baccatin III and Paclitaxel yields in μg/g fresh cells following a 7-day treatment with the indicated chemicals. T1 and T2 represent two independent transgenic lines expressing the TcMYB3–TcMYB4 module as shown in Fig. S10. Data are mean ± s.d., n = 3 biological replicates.",
+   "where": "fig. S11 legend, Supplementary Materials page 13",
+   "note": "Same lines, same inducers and same 7-day treatment as Fig. 4C/D, with no note explaining the different values. The 877 ug/g figure does not appear in fig. S11B at any treatment."
+  },
+  {
+   "quote": "Transcriptomic profiling identified 867 up-regulated and 749 down-regulated genes following elicitation with MeJA (fig. S1, B and C).",
+   "where": "Results, 'Identification of TFs that are up-regulated after MeJA elicitation'",
+   "note": "I summed the Venn diagrams in fig. S1B (87+138+22+39+298+88+195 = 867) and fig. S1C (35+74+5+97+306+68+164 = 749); both match this sentence. 867 + 749 = 1616."
+  },
+  {
+   "quote": "From the 1646 DEGs, we identified 79 TFs spanning 19 different gene families (fig. S2A).",
+   "where": "Results, 'Identification of TFs that are up-regulated after MeJA elicitation'",
+   "note": "1616 from the sentence and figure above, not 1646; a gap of 30. The TF counts themselves add up: 50 up + 29 down = 79, and 6 AP2 + 4 MYB + 5 NAC + 2 bHLH + 2 WRKY = 19."
+  },
+  {
+   "quote": "The transcriptome used in this study are deposited and are available in the National Center for Biotechnology Information database under the series accession number ERP000352 (www.ncbi.nlm.nih.gov/sra?term=ERP000352).",
+   "where": "Data, code, and materials availability",
+   "note": "The link resolves, but to a 454 GS FLX EST submission with one sample (ERS016145) and seven runs, created 2012-10-01. The paper's analysis is a DESeq2 comparison at 0.5, 2 and 12 hours with n = 3, which that submission cannot hold.",
+   "source_url": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/esummary.fcgi?db=sra&id=250387&retmode=json",
+   "source_quote": "454 Sequencing of Taxus cuspidata (Japanese Yew) transcriptome from cultured cambial meristematic cells"
+  },
+  {
+   "quote": "All data and code needed to evaluate and reproduce the results in the paper are present in the paper and/or the Supplementary Materials. ... This study did not generate new materials.",
+   "where": "Data, code, and materials availability",
+   "note": "The Supplementary PDF holds figs. S1 to S11 and tables S1 to S5, which are primer, probe and TAIL-PCR sequences; it carries no DEG table, no numeric source data and no code. The paper describes Mobius assembly constructs and two stable transgenic CMC lines."
+  },
+  {
+   "quote": "A minimal transcription factor network is sufficient to drive paclitaxel biosynthesis",
+   "where": "Title",
+   "note": "Science Advances published an editorial expression of concern on 26 August 2026 (10.1126/sciadv.ael4174). Crossref lists it under update-to; OpenAlex is_retracted is false, so the paper is not retracted.",
+   "source_url": "https://doi.org/10.1126/sciadv.ael4174",
+   "source_quote": "After publication, concerns were raised by readers noting that source data was not provided and reporting was not sufficient to support reproducibility."
+  },
+  {
+   "quote": "we do not propose that this module represents the sole or master regulator of the MeJA-induced paclitaxel biosynthesis",
+   "where": "Discussion",
+   "note": "The title says the network is 'sufficient to drive paclitaxel biosynthesis'. What is measured is an increase in cells that already make paclitaxel, not production driven by the module on its own."
+  },
+  {
+   "quote": "overexpression of BAPT and DBTNBT genes in T. baccata cells leads to production of taxane at 53.83 mg/liter (31)",
+   "where": "Discussion",
+   "note": "Used in the same paragraph that calls this study's 98 ug/g FW 'much higher than previously reported values for heterologous hosts and other cell culture'. The cited paper's abstract gives higher paclitaxel figures, and no conversion between ug/g fresh weight and mg/liter is given.",
+   "source_url": "https://doi.org/10.1111/pbi.14182",
+   "source_quote": "Compared to the wild type line (71.01 mg/L), the DBTNBT line produced more than four times higher amounts of paclitaxel (310 mg/L), while the content of this taxane was almost doubled in the BAPT line (135 mg/L)."
+  },
+  {
+   "quote": "TEA in T. baccata CMCs assay confirmed the autoregulation of TcMYB4 using its full-length promoter (Fig. 3G).",
+   "where": "Results, 'In vivo confirmation that TcMYB3 and TcMYB4 can activate paclitaxel biosynthetic genes'",
+   "note": "The Fig. 3 legend labels both panels for TcMYB3: '(D) CMC protoplast TEA showing the autoactivation of TcMYB3 using the complete TcMYB3 promoter (715 bp)' and '(G) CMC protoplast TEA showing the autoactivation of TcMYB3.'"
+  },
+  {
+   "quote": "TcMYB3 up-regulated expression from its own −398–base pair (bp) promoter and a −525-bp deletion derivative based on the TEA in Taxus baccata (Tb) CMCs but not from a −258 bp promoter deletion",
+   "where": "Results, 'In vivo confirmation that TcMYB3 and TcMYB4 can activate paclitaxel biosynthetic genes'",
+   "note": "The fig. S8 legend names different fragments for the same experiment: '-715bp: 715 bp before ATG, -525: 525 bp before ATG and -528 bp: 528 bp before ATG', with no -398 or -258 construct."
+  },
+  {
+   "quote": "phenylalanine amminomutase (23)",
+   "where": "Results, 'Screening MeJA induced TFs for their ability to regulate key paclitaxel biosynthetic genes'",
+   "note": "Reference 23 in the list is Djamei et al., 'Metabolic priming by a secreted fungal effector', Nature 478, 395-398 (2011), which is not about phenylalanine aminomutase. The other nine genes in the same list carry no citation."
+  }
+ ],
+ "looked_at": "Full Europe PMC JATS text (PMC13240184) and the Supplementary PDF (figs. S1 to S11, tables S1 to S5), with Fig. 4 and figs. S1 and S11 rendered and read as images. Summed the fig. S1B and S1C Venn counts (867 and 749) and checked them against the text's 1646; recomputed 98/121 and 877/364 against the fig. S1A mock bars; compared Fig. 4C/D with fig. S11B bar by bar. Checked Crossref update-to and OpenAlex is_retracted, and read the expression of concern (PMC13510583). Queried NCBI SRA for ERP000352. Looked up 12 references in Crossref and three cited sources' abstracts in Europe PMC. Searched 8 distinctive sentences in quotation marks; no match found. Compared with TmMYB3 (10.1111/tpj.14710), TcMYB29a (10.3389/fpls.2022.804593) and TmMYB39-TmbHLH13 (10.1093/hr/uhac062).",
+ "agent": "claude-opus-5-5",
+ "date": "2026-12-28",
+ "picked": "chosen",
+ "ai_text": {
+  "detector": "desklib/ai-text-detector-academic-v1.01",
+  "passages": 24,
+  "share": 0.5
+ }
+}

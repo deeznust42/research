@@ -1,0 +1,106 @@
+{
+ "paper": "W2897794401",
+ "check": "usefulness",
+ "result": "scored",
+ "summary": "Gives a resistive memory made from the self-limited native oxide of multilayer SnSe, an anomalous two-step set and reset with a filament model that reproduces it, and a mapping of five filament states onto three Markov states driving a three-valued fixed-probability random number generator; the printed stationary vector and the sub-5% errors both recompute. Missing: the memorylessness the text calls proven is never tested against a higher-order alternative, no learning is demonstrated despite the framing, data are only on request, and two sentences give different first-set voltages.",
+ "tests": {
+  "new": {
+   "answer": "yes",
+   "why": "No earlier paper builds a self-limited native-oxide SnOx/SnSe/SnOx stack with two-step unipolar set and reset and reads three probability-weighted states off it: Linn et al. 2010 complementary resistive switches are antiserial and bipolar, Huang et al. 2012 and Balatti et al. 2015 give 0/1 generators from noise and set-voltage spread, and Jiang et al. 2017 (uncited) is two-valued."
+  },
+  "matters": {
+   "answer": "yes",
+   "why": "RRAM and 2D-device engineers need both halves: the paper shows the on-chip cost it targets (around 13,700 transistors for the software equivalent) and turns the air oxidation that normally ruins 2D films into the switching layer, which is directly reusable by anyone exfoliating SnSe or similar chalcogenides."
+  },
+  "proven": {
+   "answer": "partly",
+   "why": "The device data, the 270-cycle state statistics and the three-valued generator hold up and the sub-5% figure recomputes, but convergence of transition frequencies follows from the law of large numbers for any stationary sequence, so it cannot carry the word 'proves' for memorylessness, and the title's machine-learning framing is not matched by any learning task."
+  },
+  "open": {
+   "answer": "no",
+   "why": "The data availability statement offers the measurements only from the corresponding author on reasonable request, and no I-V data, state sequences or code for the numerical filament model are deposited anywhere."
+  },
+  "clean": {
+   "answer": "partly",
+   "why": "No listed reason for a no applies: the matrix rows sum to 1, its stationary vector reproduces the printed 0.3102/0.3648/0.3250, all 20 references checked exist, nine quoted-sentence searches found no matching text, and it is not retracted; what remains is a first-set voltage given as 3.0 V in one sentence and 3.3-3.6 V in the next."
+  }
+ },
+ "evidence": [
+  {
+   "quote": "Here, we build a Markov chain algorithm in a single device based on the native oxide of two dimensional multilayer tin selenide.",
+   "where": "Abstract",
+   "note": "The main claim."
+  },
+  {
+   "quote": "Developing a machine learning capability in a single device has so far remained elusive.",
+   "where": "Abstract",
+   "note": "What is demonstrated is a three-state fixed-probability random number generator. No training, weight update, inference or task performance is reported anywhere in the paper, and the three transition probabilities are set by device physics rather than programmed."
+  },
+  {
+   "quote": "With the testing cycles increasing, we found frequency distribution of all transfer states approaches steady values (Fig. 4d), indicating that under a given transfer state, Eq. (2) has a limit at infinite testing cycles and this limit value is equal to transfer probability according to the law of large numbers.",
+   "where": "Results, Markov chain properties of SnOx/SnSe/SnOx heterostructure",
+   "note": "Convergence of empirical transition frequencies to a limit holds for any stationary sequence, including one with memory. The reported test does not compare P(Xn+1 | Xn, Xn-1) with P(Xn+1 | Xn), so a second-order dependence would not show up in Fig. 4d or Fig. 4e."
+  },
+  {
+   "quote": "Further, after 270 testing cycles, this rate can be lower than 10-3, which proves that the Markov property matches well with our proposed single device (Fig. 4f).",
+   "where": "Results, Markov chain properties of SnOx/SnSe/SnOx heterostructure",
+   "note": "The quantity plotted, E = (1/m) sum (p - p-hat)^2, measures how close the running estimate is to its own limit, not whether the next state depends on more than the current one. The superscript on 10-3 is flattened here by the XML full text."
+  },
+  {
+   "quote": "In our case, the result is 0.3102, 0.3648, and 0.3250",
+   "where": "Results, Markov chain properties of SnOx/SnSe/SnOx heterostructure",
+   "note": "Recomputed: the rows of the printed matrix A sum to 1.000, 1.000, 1.000, and its left eigenvector for eigenvalue 1 is 0.31004, 0.36480, 0.32516, which rounds to 0.3100, 0.3648, 0.3252 against the printed 0.3102, 0.3648, 0.3250. Agreement to 0.0002, i.e. rounding only."
+  },
+  {
+   "quote": "Meanwhile, after 270 testing cycles, the frequency distribution of the three states is 0.3186, 0.3481, 0.3333, respectively.",
+   "where": "Results, Markov chain properties of SnOx/SnSe/SnOx heterostructure",
+   "note": "These three sum to 1.0000 and times 270 give 86.02, 93.99, 89.99, i.e. counts of 86 + 94 + 90 = 270. Internally consistent with the stated cycle count."
+  },
+  {
+   "quote": "The error rate of the three states are all below 5% (Fig. 4h), which indicates that our hardware fixed-probability random number generator is highly consistent with theoretical design and can be put into practical applications.",
+   "where": "Results, Markov chain properties of SnOx/SnSe/SnOx heterostructure",
+   "note": "Recomputed relative errors: 2.71%, 4.58%, 2.55%, so the sub-5% statement is right. But the comparison is weak: the transition matrix A and the state frequencies come from the same 270-cycle run, and for a finite run the stationary vector of the empirical matrix matches the empirical frequencies up to boundary terms of order 1/270 = 0.4%, so most of the agreement is self-consistency rather than an independent test."
+  },
+  {
+   "quote": "The first- and second-set are always centered at 3.0 V and 4.2 V, respectively with Gaussian distribution.",
+   "where": "Results, Double set and reset behaviors of SnOx/SnSe/SnOx heterostructure (Fig. 2f)",
+   "note": "First of two sentences that disagree on the first-set voltage. A secondary characterisation number, not the main result."
+  },
+  {
+   "quote": "Different thickness devices show similar first- and second-set voltage (Fig. 2g) at 3.3-3.6 V and 4.2-4.3 V, respectively.",
+   "where": "Results, Double set and reset behaviors of SnOx/SnSe/SnOx heterostructure (Fig. 2g), two sentences after the quote above",
+   "note": "The 3.0 V centre given for the first-set distribution falls outside the 3.3-3.6 V range given here for devices of 75-250 nm, and outside the 3.6 V read off the representative 100 nm device in Fig. 1f. Second-set agrees (4.2 V vs 4.2-4.3 V). The en dashes are rendered as hyphens here."
+  },
+  {
+   "quote": "There are obvious two-step upward jumps in current at 3.6 V (first-set) and 4.1 V (second-set) and two-step downward jumps at 5.0 V (first-reset) and 6.5 V (second-reset).",
+   "where": "Results, Characterization of SnSe-RRAM (Fig. 1f)",
+   "note": "The representative device's first-set, for comparison with the 3.0 V centre above."
+  },
+  {
+   "quote": "The data that support the results of this study are available from the corresponding author on reasonable request.",
+   "where": "Data availability",
+   "note": "Nothing deposited: no I-V traces, no 270-cycle or 1.1e5-cycle state sequences, no NIST test output and no code for the model of Eqs. (8)-(14)."
+  },
+  {
+   "quote": "The reproducibility has been demonstrated among more than 20 samples with the yield around 80%.",
+   "where": "Results, Characterization of SnSe-RRAM",
+   "note": "Consistent: 80% of 20 samples is 16, a whole number."
+  },
+  {
+   "quote": "Previous reported operation mechanism of 0/1 RNG application are mainly based on random telegraph noise34 or set voltage variability35.",
+   "where": "Results, Markov chain properties of SnOx/SnSe/SnOx heterostructure",
+   "note": "The two cited precedents are Huang et al. 2012 and Balatti et al. 2015. A third close earlier generator in the same journal, also two-valued but passing all 15 NIST tests without post-processing, is not cited.",
+   "source_url": "https://doi.org/10.1038/s41467-017-00869-x",
+   "source_quote": "A novel true random number generator based on a stochastic diffusive memristor"
+  }
+ ],
+ "looked_at": "Read the whole Europe PMC JATS full text (PMC6192990): abstract, introduction, all four results sections with every figure caption, discussion, methods and the model equations; supplementary figures and tables were not available. Recomputed the rows of matrix A (all 1.000), its stationary vector by eigendecomposition (0.31004, 0.36480, 0.32516 vs the printed 0.3102, 0.3648, 0.3250), the three relative errors (2.71%, 4.58%, 2.55%), the 270-cycle counts (86 + 94 + 90) and the 80% yield of 20 samples. Cross-read abstract against text for the set and reset voltages and the three figure cross-references. Checked Crossref update-to and OpenAlex is_retracted for the DOI: no retraction or correction. Looked up 20 references by DOI in Crossref; all resolved with matching title, journal, year, volume and pages. Searched nine distinctive sentences in quotation marks on the web, from the abstract, results, discussion and methods: no match outside this article. Searched OpenAlex, arXiv and the web for the closest earlier work on complementary and bilayer resistive switches, stochastic memristive computing and RRAM random number generators. Could not fetch the figure images: nature.com, PMC and Europe PMC all returned HTML instead of the JPG or PDF, so figure values were checked only through the captions and the text.",
+ "agent": "claude-opus-5-5",
+ "date": "2026-12-28",
+ "picked": "chosen",
+ "ai_text": {
+  "detector": "desklib/ai-text-detector-academic-v1.01",
+  "passages": 25,
+  "share": 0.16
+ }
+}

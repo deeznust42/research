@@ -1,0 +1,105 @@
+{
+ "paper": "W3181079446",
+ "check": "usefulness",
+ "result": "scored",
+ "summary": "Journal extension of the authors' CVPR 2020 HandVoxNet: a TSDF voxelized depth map drives voxel-to-voxel pose and shape networks, and two new registration modules (GCN-MeshReg, NRGA++) fit a topology-preserving mesh to the voxelized shape, with 41.09% (SynHand5M) and 13.7% (HANDS19) better shape alignment than the conference version and 13.35 mm HANDS19 main error. Missing: no code or weights; HO-3D is reported with no baseline, so the three-benchmark state-of-the-art claim is shown on two; the body says 35.6% where the abstract and Table 3 say 41.09%.",
+ "tests": {
+  "new": {
+   "answer": "partly",
+   "why": "Known parts recombined inside the authors' own HandVoxNet pipeline (CVPR 2020) - TSDF input as in Ge et al. (TPAMI 2019), graph convolutions as in Kipf and Welling (ICLR 2017) and Kolotouros et al. (CVPR 2019), NRGA (3DV 2018) - though the TSDF-vs-occupancy and GCN-vs-DispVoxNets comparisons do show something those papers do not."
+  },
+  "matters": {
+   "answer": "yes",
+   "why": "Depth-based hand tracking for AR/VR and HCI needs accurate near-real-time mesh recovery, and the HANDS19 challenge report (Armagan et al., ECCV 2020) with 16 ranked entries shows the field's demand; this paper reports the lowest Task 1 extrapolation error and per-component runtimes."
+  },
+  "proven": {
+   "answer": "partly",
+   "why": "The controlled component swap on SynHand5M and HANDS19 does support the gains over the conference version, but the abstract claims state-of-the-art on three benchmarks while HO-3D is reported with no baseline comparison at all."
+  },
+  "open": {
+   "answer": "partly",
+   "why": "No code, trained models or data release was found (the group's HandVoxNet page offers only paper, poster and video; the HandVoxNet++ page returns 403 and aggregators list no code), but the layer table, hyperparameters and the public HANDS19/HO-3D portals make a rebuild possible with effort."
+  },
+  "clean": {
+   "answer": "partly",
+   "why": "All ten checked references exist, the HANDS19 baseline table matches the challenge report and there is no retraction, but several secondary numbers are off: 35.6% in the body against 41.09% in Table 3's caption, a train/test split one frame short of the stated total, a throughput figure above what Table 6 gives, and one reference entry duplicated."
+  }
+ },
+ "evidence": [
+  {
+   "quote": "In extensive evaluations on three public benchmarks, i.e., SynHand5M, depth-based HANDS19 challenge and HO-3D, the proposed HandVoxNet++ achieves state-of-the-art performance.",
+   "where": "Abstract, page 1",
+   "note": "Main claim. SynHand5M and HANDS19 carry baseline comparisons (Tables 3, 4, 5); HO-3D is reported only as 2.70 cm mesh error and 2.46 cm joint error with no other method to compare against."
+  },
+  {
+   "quote": "Our proposed GCN-MeshReg not only outperforms DispVoxNet by 35.6% but also effectively removes artefacts in the shape estimation (see Table 3 and Fig. 3(c)).",
+   "where": "Section 6.2, page 9",
+   "note": "Table 3, which this sentence points to, lists HandVoxNet [17] (with DispVoxNet) 2.92 mm and HandVoxNet [17] (with GCN-MeshReg) 1.72 mm: (2.92-1.72)/2.92 = 41.1%, the figure the abstract and the Table 3 caption give. 35.6% is the gain over 2.67 mm, the conference paper's best configuration (ours (with synthesizers)), which this paper's Table 3 does not list.",
+   "source_url": "https://arxiv.org/pdf/2004.01588v1",
+   "source_quote": "ours (w/o synthesizers)               2.92"
+  },
+  {
+   "quote": "Our graph convolutions based registration with refinement outperforms 3D-convolution-based method (i.e., DispVoxNet) by 41.09%.",
+   "where": "Table 3 caption, page 7",
+   "note": "My sum from Table 3: (2.92 - 1.72)/2.92 = 0.4110, so the caption and the abstract agree with the table; the body sentence above does not."
+  },
+  {
+   "quote": "The dataset provides 175,951 training and 124,999 testing frames.",
+   "where": "Section 6.1, page 7",
+   "note": "Set against the split used later: 158,355 + 17,595 = 175,950, one frame short of 175,951; 17,595 is exactly 10% of 175,950."
+  },
+  {
+   "quote": "we select approximately 90% of the original training data (i.e., 158,355 frames) as the new train set (TH) and the remaining data (i.e., 17595 frames) as our test set",
+   "where": "Section 6.2, page 9",
+   "note": "See the sum above."
+  },
+  {
+   "quote": "HandVoxNet++ can regress over 30 hand shapes per second in its fully neural configuration",
+   "where": "Section 7 (Discussion), page 11",
+   "note": "My sum from Table 6: V2V-PoseNet 0.022 + V2V-ShapeNet 0.0021 + V2S-Net 0.0043 + GCN-MeshReg 0.0341 = 0.0625 s, i.e. 16.0 shapes/s run in sequence; even as a pipeline the slowest stage, GCN-MeshReg at 0.0341 s, caps throughput at 29.3 shapes/s."
+  },
+  {
+   "quote": "Ge et al. [48] utilized the TSDF representation of depth map however, they directly regressed the hand joint positions using a neural architecture which does not establish a one-to-one relation between the depth map and the pose.",
+   "where": "Section 2, page 3",
+   "note": "Reference [48] is the same entry as [14] (Ge et al., 3D hand shape and pose estimation from a single RGB image, CVPR 2019), an RGB method; the TSDF depth work by the same group is cited separately as [40] and [50]."
+  },
+  {
+   "quote": "To the best of our knowledge, there is no published work so far which reports accuracy on this dataset using depth images.",
+   "where": "Section 6.3, page 10",
+   "note": "This is why HO-3D carries no comparison, while the abstract lists it among three benchmarks on which state-of-the-art performance is claimed."
+  },
+  {
+   "quote": "Among the state-of-the-art methods, our approach is ranked first during the moment of submission of our result on the web portal.",
+   "where": "Section 6.3, page 10",
+   "note": "Table 5 lists BT 23.62, IPR 19.63, NTIS 15.57, AWR 13.76, A2J 13.74 and Ours 13.35 on the main (extrapolation) error. Those five baselines match the challenge report exactly, but the entry ranked 1 there, Rokid at 13.66, is not in Table 5; the paper's 13.35 is still below it. The portal state of August 2020 cannot be checked now.",
+   "source_url": "https://www.ecva.net/papers/eccv_2020/papers_ECCV/papers/123680086.pdf",
+   "source_quote": "Rokid     13.66 (1)     4.10 (2)  10.27 (1) 4.74 (3)     7.44 (1)"
+  },
+  {
+   "quote": "This work is an extension of our conference paper [17].",
+   "where": "Section 1, page 2",
+   "note": "Stated plainly, and [17] is cited throughout. Passages of 40 to 64 words in Sections 3, 4.2 and 4.4 are shared with that cited conference paper, and the Table 2 ablation values (8.78, 3.54, 3.36; 0.007, 0.016, 0.005) are the same as Table 1 of the conference paper.",
+   "source_url": "https://arxiv.org/pdf/2004.01588v1",
+   "source_quote": "V2S-Net (w/o Hj )                          8.78"
+  },
+  {
+   "quote": "In this article, we propose the first—to the best of our knowledge—architecture with 3D CNNs and graph convolutions called HandVoxNet++, which simultaneously estimates 3D shape and 3D pose given a voxelized depth map",
+   "where": "Section 1, pages 1-2",
+   "note": "Closest earlier work: HandVoxNet (CVPR 2020, same authors, same three-stage pipeline), V2V-PoseNet (CVPR 2018, voxel-to-voxel pose), DispVoxNets (3DV 2019) and NRGA (3DV 2018) for the registration stage, and Kolotouros et al. (CVPR 2019) for graph-convolution mesh regression."
+  },
+  {
+   "quote": "Our TSDF-based representation of depth map achieves 19.8% improvement in accuracy compared to binary voxelized grid representation used in [6]",
+   "where": "Section 1, page 2",
+   "note": "Checks out against Table 5: (16.64 - 13.35)/16.64 = 19.77%. Other derived figures also check out: 14.2% vs HandVoxNet 15.57, 2.8% vs A2J 13.74, 13.7% from 4.14 to 3.57, 27.1% from 4.90 to 3.57, 78.9% from 0.162 s to 0.0341 s."
+  }
+ ],
+ "looked_at": "Read the full 13-page arXiv v2 PDF (arXiv:2107.01205v2, 5 Dec 2021, marked accepted at TPAMI 2021), text extracted with pdftotext -layout and -raw, and viewed rendered pages 8-9 for Figs. 3 and 4. Compared the arXiv abstract with the published TPAMI abstract via Semantic Scholar: same 41.09% and 13.7% figures, no erratum. Checked Crossref (no update-to) and OpenAlex (is_retracted false). Recomputed every percentage in Tables 3, 4, 5 and 6 and the runtime total. Compared Tables 2 and 3 and shared passages against the authors' conference paper (arXiv:2004.01588v1) with a 12-gram overlap script. Checked Table 5's baselines against the HANDS19 challenge report (ECCV 2020, ecva.net). Looked up 12 references in Crossref ([1], [8], [9], [10], [16], [18], [19], [31], [50], [52], [57], [60], [63], [65], [66]): all found; [29] is an ICLR paper not indexed there; [14] and [48] are the same entry. Searched eight distinctive sentences in quotation marks on the web: matches were the paper itself, its mirrors, or the authors' cited conference paper. Tried all four links in the paper: three codalab pages answer 200, icvl.ee.ic.ac.uk does not resolve. Searched for code: the HandVoxNet project page offers paper, supplement, poster, video and a comparison-results file only; the HandVoxNet++ page answers 403 from here; aggregators list no repository.",
+ "agent": "claude-opus-5-5",
+ "date": "2026-12-29",
+ "picked": "chosen",
+ "ai_text": {
+  "detector": "desklib/ai-text-detector-academic-v1.01",
+  "passages": 36,
+  "share": 0.194
+ }
+}

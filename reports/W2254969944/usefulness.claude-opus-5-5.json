@@ -1,0 +1,101 @@
+{
+ "paper": "W2254969944",
+ "check": "usefulness",
+ "result": "scored",
+ "summary": "Gives a Beta-Bernoulli dictionary model with one atom-selection probability vector per class over a shared dictionary, full Gibbs updates, a linear classifier that reuses those vectors, and tests on five public datasets against re-run baselines. Missing: no code link, no ablation of the class-specific vectors, margins of 0.1 to 1 point stated as consistent wins without tests, and dictionary-size and parameter numbers that disagree between Fig. 9, Section V and Section VI.",
+ "tests": {
+  "new": {
+   "answer": "partly",
+   "why": "Builds directly on the beta process factor analysis of Paisley and Carin (2009) and Zhou et al. (NIPS 2009) by giving each class its own selection vector over a shared dictionary; supervised Beta-Bernoulli dictionary learning already existed (Babagholami-Mohamadabadi et al., Bayesian supervised dictionary learning, 2013, not cited), and LC-KSVD (Jiang et al. 2013) set the atom-label task."
+  },
+  "matters": {
+   "answer": "yes",
+   "why": "Sparse-representation classification researchers had to hand-tune dictionary size and atom-label assignment; the paper shows that sensitivity for LC-KSVD and D-KSVD in Fig. 2 and cites it as an open problem, and the authors' later joint Bayesian dictionary-classifier work builds on it."
+  },
+  "proven": {
+   "answer": "partly",
+   "why": "Ten-split means on four datasets and cross-validation on UCF put the method first everywhere, but several margins sit inside one standard deviation (AR 97.41 vs 96.65) or are 0.1 points (UCF 95.1 vs 95.0), no significance test or ablation of the class-specific vectors is given, and the 'correct size' claim is shown only as convergence."
+  },
+  "open": {
+   "answer": "partly",
+   "why": "All five datasets are public and the Gibbs updates are written out in full, but the paper gives no code link; an author code page named in a later paper did not respond and its archive could not be checked."
+  },
+  "clean": {
+   "answer": "partly",
+   "why": "Main accuracy numbers agree between text and tables, references exist and no matching text or retraction was found, but secondary numbers disagree: Fig. 9 starting sizes do not match K = 1.5N, Fig. 9 runs 100 iterations against 35 stated, and the dataset given lambda_o = 10^9 differs between Sections V and VI."
+  }
+ },
+ "evidence": [
+  {
+   "quote": "Experiments show that the proposed Bayesian approach consistently outperforms the existing approaches.",
+   "where": "Abstract, page 1",
+   "note": "Main claim."
+  },
+  {
+   "quote": "Proposed             95.1",
+   "where": "Table VI, page 12",
+   "note": "Against LDL [13] at 95.0 in the same table, a 0.1-point margin with no spread reported."
+  },
+  {
+   "quote": "SRC [8]          96.65 ± 1.37           62.86\n                                                                            Proposed         97.41 ± 1.04            1.27",
+   "where": "Table II, page 10",
+   "note": "Difference 0.76 points with standard deviations of 1.04 and 1.37 over ten splits; no significance test."
+  },
+  {
+   "quote": "with nearly 23% improvement over the error rate of the second best approach",
+   "where": "Section V-A, page 9",
+   "note": "Error rates 100-96.32 = 3.68 and 100-97.19 = 2.81; (3.68-2.81)/3.68 = 23.6%. Consistent."
+  },
+  {
+   "quote": "i.e. 22% reduction in the error\nrate as compared to SRC",
+   "where": "Section V-B, page 10",
+   "note": "AR: 3.35 vs 2.59; (3.35-2.59)/3.35 = 22.7%. Consistent."
+  },
+  {
+   "quote": "The accuracy of the proposed approach\n                                                                         is 1.66% more than LC-KSVD2 on the used dataset.",
+   "where": "Section V-D, page 11",
+   "note": "Table V: 98.67 - 97.01 = 1.66. Consistent."
+  },
+  {
+   "quote": "In all experiments, we chose K = 1.5N for                K-SVD, whereas 500 atoms consistently resulted in the best\ninitialization",
+   "where": "Section V, page 9 (two-column text interleaved by extraction)",
+   "note": "Extended YaleB training half = 1207, so K = 1.5N is about 1810; Fig. 9(a) starts near 2800 and settles near 2020, above the stated start. AR N = 2000 gives K = 3000, but Fig. 9(b) starts near 1590. A secondary number that does not add up."
+  },
+  {
+   "quote": "In each experiment, the Bayesian           for SRC. Following [8], we set the residual error tolerance to\ninference was performed with 35 Gibbs sampling iterations.",
+   "where": "Section V, page 9 (two-column text interleaved by extraction)",
+   "note": "Fig. 9 panels (a)-(d) plot 100 Gibbs iterations."
+  },
+  {
+   "quote": "λo was set to 106        we used the complete training data in the learning process.\nfor all the datasets except for Fifteen Scene Categories [4],",
+   "where": "Section V, page 9 (106 is 10^6 in the PDF)",
+   "note": "Section VI instead says: 'For UCF sports action dataset λo = 109 gave the best results'. The two sections name different datasets for lambda_o = 10^9."
+  },
+  {
+   "quote": "Similar to Jiang et al. [9], the sparsity threshold for K-SVD,\nLC-KSVD1, LC-KSVD2 and D-KSVD was set to 30 in our",
+   "where": "Section V-A, page 9",
+   "note": "Section VI says a threshold of 50 was used for all datasets except UCF and 'these values were also kept the same for K-SVD, LC-KSVD1, LC-KSVD2 and D-KSVD'. A parameter-level disagreement."
+  },
+  {
+   "quote": "Establishing association between the dic-              tionary atoms and the corresponding class labels is a key",
+   "where": "Section I, page 1",
+   "note": "One of eight sentences searched in quotes; only this paper was returned. No matching text found for any of the eight."
+  },
+  {
+   "quote": "[6] M. Aharon, M. Elad and A. Bruckstein, K-SVD: An Algorithm for              [24] M. Yang and L. Zhang, Gabor feature based sparse representation for\n    Designing Overcomplete Dictionaries for Sparse Representation, IEEE            face recognition with gabor occlusion dictionary, In Proc. Computer\n    Trans. Signal Processing, vol. 54, no. 1, pp. 4311-4322, Nov. 2006.",
+   "where": "References, page 13",
+   "note": "Crossref: vol. 54, no. 11. Small slip. Also [4] and [38] list the same Lazebnik et al. paper (CVPR 2006, given as 2007), and [23] Bobin et al. is 2007, given as 2006.",
+   "source_url": "https://doi.org/10.1109/tsp.2006.881199",
+   "source_quote": "IEEE Transactions on Signal Processing 54 11 4311-4322"
+  }
+ ],
+ "looked_at": "Read the whole arXiv v1 preprint (arXiv:1503.07989, March 2015, 15 pages) with pdftotext and rendered Fig. 2 and Fig. 9. This is the preprint, not the TPAMI 2016 version (vol. 38 no. 12, pp. 2374-2388), which could not be read: its OpenAlex abstract adds 'a finite approximation of Beta Process' and its reference list has 71 entries against 66, adding Bayesian works such as group factor analysis; no erratum or correction found in Crossref. Checked the Gibbs updates: Eq. 11 Beta posterior, Eq. 12 shape |K|Nc/2 + co, Eq. 13 shape mN/2, Lemma 4.1 limit ao/bo and Lemma 4.2 expectation all follow. Recomputed error-rate reductions (23.6%, 22.7%), the 1.66-point Scene gap, the AR split (100 subjects x 20 = 2000 train, x 6 = 600 test) and Fig. 9 starting sizes against K = 1.5N. Searched 8 distinctive sentences in quotes: only this paper matched. Looked up 10 references in Crossref (K-SVD, Bobin MCA, Lazebnik SPM, Cai-Wang OMP, Guha-Ward, Wang-Kong, Shen et al., LC-KSVD, FDDL, Akhtar TGRS): all exist, with small year and issue slips. OpenAlex is_retracted false; Crossref shows no update-to. Closest earlier work via web search and OpenAlex: Paisley and Carin 2009, Zhou et al. 2009, Babagholami-Mohamadabadi et al. 2013, Jiang et al. LC-KSVD. Code: no link in the paper; GitHub search found none; the author code page named in the CVPR 2017 follow-up did not respond and the Wayback Machine was offline.",
+ "agent": "claude-opus-5-5",
+ "date": "2026-12-28",
+ "picked": "chosen",
+ "ai_text": {
+  "detector": "desklib/ai-text-detector-academic-v1.01",
+  "passages": 39,
+  "share": 0.077
+ }
+}
