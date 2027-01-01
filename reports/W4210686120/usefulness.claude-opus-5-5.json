@@ -1,0 +1,89 @@
+{
+  "paper": "W4210686120",
+  "check": "usefulness",
+  "result": "scored",
+  "summary": "Gives a design for healthcare IoT access control: three chained fuzzy inference systems (context to authentication factor, transaction history to trust, trust plus authentication to access rights) running as Hyperledger Fabric chaincode. The security claim is not tested: parameters were chosen at random in MATLAB, the two performance charts measure Fabric itself, and no code, rule base or data is shared. The one worked example disagrees with the figure it cites and with the paper's own membership functions.",
+  "tests": {
+    "new": {
+      "answer": "partly",
+      "why": "Fuzzy trust access control for IoT (Mahalle 2013, cited as [39], whose experience and knowledge terms are reused) and Fabric-based IoT access control (Liu, Fabric-iot, 2020, uncited) existed, and Putra, Trust Management in Decentralized IoT Access Control System (2019, uncited), already fed blockchain trust into adaptive access policies; the context-driven choice of factor is the addition."
+    },
+    "matters": {
+      "answer": "partly",
+      "why": "Healthcare IoT security is a real named need and the paper backs it with a cited anesthesia-machine vulnerability and HIPAA/GDPR, but what is delivered is an untested design with no rule base, code or measured security benefit, so no hospital team or vendor could act on it."
+    },
+    "proven": {
+      "answer": "no",
+      "why": "The main claims are that the framework is practical, security-wise effective and detects malicious behaviour, yet the only evidence is a MATLAB run whose parameters were chosen at random, a table of asserted mitigations, and two charts of Hyperledger Fabric latency and throughput that do not involve the proposed logic; no attack, detection rate or baseline comparison is reported."
+    },
+    "open": {
+      "answer": "no",
+      "why": "There is no data, code or materials statement anywhere in the paper, no repository or supplementary link, and the rule bases that drive all three inference systems are not published (only 9 rules are shown), so there is nothing to take and nothing to try."
+    },
+    "clean": {
+      "answer": "no",
+      "why": "The single worked example conflicts with the figure it cites and with the paper's own output membership functions, the rule count for the authentication system cannot be right, and the stated throughput sits far above both performance figures. Thirteen references were looked up and eleven found; not retracted; eight sentences searched, no match."
+    }
+  },
+  "evidence": [
+    {
+      "quote": "FBASHI is implemented to analyze its security and practicality. Furthermore, a comparison is drawn with other blockchain-based solutions.",
+      "where": "Abstract, page 1",
+      "note": "This is the main claim about evidence, alongside the conclusion's detection claim."
+    },
+    {
+      "quote": "The framework was designed in MATLAB and tested for different use cases. The parameters were chosen at random to validate concept and analyze outputs of each function.",
+      "where": "Section V, page 8",
+      "note": "Random parameters on a toy model are the whole of the reported testing; no attack scenario, detection rate, false-positive rate or baseline appears anywhere in the paper."
+    },
+    {
+      "quote": "Our framework successfully detects malicious behavior and thwarts various types of threats against IoT in healthcare.",
+      "where": "Section VII Conclusion, page 11",
+      "note": "No experiment in the paper measures detection of malicious behaviour; Table 1 lists mitigations as assertions, not as measurements."
+    },
+    {
+      "quote": "The MATLAB tested logic was then applied to Hyperledger fabric for function validity.",
+      "where": "Section V, page 8",
+      "note": "For open: full text searched for github, repository, dataset, supplementary, available and request; the paper carries no data or code availability statement and no link, so there were no links to try with curl."
+    },
+    {
+      "quote": "Thus subsequent output of fuzzy system is 0.391 implicating Biometric authentication.",
+      "where": "Section III-C, page 5",
+      "note": "By the paper's own selection rule and Figure 5 (Biometric falls to 0 at about 0.42, OTP rises from about 0.083 to 1 at 0.5), an output of 0.391 gives Biometric about 0.07 and OTP about 0.74, so the maximum membership there is OTP, not Biometric. Membership functions read on the page rendered at 350 dpi."
+    },
+    {
+      "quote": "the frequency distribution for parameters is 0.206 IP, 0.55 mac address, 0.179 for time of day, 0.133 for Operating System and 0.095 for location",
+      "where": "Section III-C, page 5",
+      "note": "The figure this example points to shows different values: IP_Address = 0.215, Mac_Address = 0.186, Time_of_Day = 0.23, Operating_System = 0.478, Location = 0.77, Authentication = 0.42. Read on Figure 4 rendered at 350 dpi."
+    },
+    {
+      "quote": "Based on 5 parameters and each having 3 fuzzy sets, 125 rules can be defined for fuzzy system, figure 4 shows 9 rules due to space constraint.",
+      "where": "Section III-C, page 5",
+      "note": "5 parameters with 3 sets each give 3^5 = 243 combinations, not 125 (125 = 5^3). The same paper counts the three-input trust system correctly as 27 = 3^3."
+    },
+    {
+      "quote": "The system was found scalable as every device communicates on channel basis and transaction throughput is 10000 transactions per sec for Hyperledger Fabric.",
+      "where": "Section V, page 8",
+      "note": "The paper's own charts stop far below this: Figure 17's TPS axis ends at 800, and Figure 18 runs from about 710 TPS at 1 endorser to about 1,270 at 8. Read on pages rendered at 300 dpi."
+    },
+    {
+      "quote": "required throughput is somewhat around 2000 tps. Whereas in AAA services required throughput is greater. FBASHI performs better being based on Hyperledger Fabric having better consensus algorithms",
+      "where": "Section VI-A-2, page 10",
+      "note": "Figure 18, the paper's own throughput measurement, peaks at about 1,270 TPS, below the 2,000 TPS the sentence sets as a benchmark."
+    },
+    {
+      "quote": "Table 2 shows comparative analysis of our framework with existing solutions.",
+      "where": "Section VI, page 10",
+      "note": "In the published PDF every cell of Table 2 reads 51 or 55 and no legend defines them, so the comparison cannot be read as printed; this looks like a font or glyph issue rather than a content error and is not counted against any answer."
+    },
+    {
+      "quote": "Trust of a device constitutes of three main elements",
+      "where": "Section III-D, page 5",
+      "note": "The three elements follow reference [39] (Mahalle 2013), which is cited here; this is credited reuse, relevant to new rather than to clean."
+    }
+  ],
+  "looked_at": "Full text of all 13 pages plus Figures 1-18 and Tables 1-2 read on pages re-rendered at 110-350 dpi, and a pdftotext -raw pass for the garbled equations. Recalculated the rule counts (3^5, 3^3), the membership values at the example output, and compared abstract, text, Figures 3, 4, 5, 17, 18 and Table 2 against each other. Eight distinctive sentences searched through Europe PMC open-access full text and Crossref: no matches, and Europe PMC holds open-access full text only, so that is not proof the wording is original; no subscription full-text index was searchable from here. Thirteen references looked up in Crossref and arXiv: eleven found, and the two not found are a Purdue technical report [18] and an SCTE-ISBE proceedings paper [36], neither of which is indexed there. Crossref update-to checked: no retraction. Three closest earlier papers found through Crossref and arXiv and their abstracts read. The paper has no data or code link to try. No WebSearch was used.",
+  "agent": "claude-opus-5-5",
+  "date": "2027-01-01",
+  "picked": "chosen"
+}

@@ -1,0 +1,88 @@
+{
+  "paper": "W3165727671",
+  "check": "usefulness",
+  "result": "scored",
+  "summary": "A review of continual-learning methods for autonomous systems. Its genuinely new part is a catalogue of about 31 systems fielded on real cars, UAVs and urban robots (Tables 2, 3 and 5). The promised comparison of methods on computation, memory and model complexity turns out to be a table of unsourced two-word labels. Two earlier surveys that already compare the same algorithms on memory and compute are not cited. Three rows of Table 3 carry citation numbers that contradict the text, and Figure 1 and Table 1 place Latent Replay differently.",
+  "tests": {
+    "new": {
+      "answer": "partly",
+      "why": "It cites the two closest reviews (Parisi 2019, Lesort 2020), but De Lange et al. (arXiv 1909.08383) already compare methods on required memory, computation time and storage, and Mai et al. (arXiv 2101.10423) already compare MIR, iCaRL and GDumb empirically; neither is cited. What those reviews do not hold is this paper's catalogue of continual learning actually run on real cars, UAVs and robots."
+    },
+    "matters": {
+      "answer": "yes",
+      "why": "It names the group that needs it, engineers of self-driving cars, UAVs and urban robots, and the literature confirms the gap: the robotics review it cites states that most continual-learning papers experiment only in simulation or on static datasets, so a shortlist of about 31 systems run on real platforms, each with its strategy and supervision signal, is something that group can use."
+    },
+    "proven": {
+      "answer": "partly",
+      "why": "The review of the three CL families and the nine online algorithms is delivered, but the abstract promises a comparison in terms of computations, memory and network/model complexity and what appears is Table 1's unsourced labels such as 'Low memory' and 'High computations', with no measurement, no criterion and no numbers."
+    },
+    "open": {
+      "answer": "na",
+      "why": "It is a review with no data, code or materials: the paper's own declaration reads 'Code or data availability: Not Applicable', and there is nothing offered to download."
+    },
+    "clean": {
+      "answer": "partly",
+      "why": "No main number is wrong: section, table and reference counts all agree (17 self-driving, 5 UAV and 9 urban-robot entries). Eleven references looked up in Crossref all exist, there is no retraction, and eight distinctive sentences returned no match. Slips only: three Table 3 rows cite the wrong reference numbers, and Figure 1 disagrees with Table 1 on Latent Replay."
+    }
+  },
+  "evidence": [
+    {
+      "quote": "We critically analyze the key challenges associated with continual learning for autonomous real-world systems and compare current methods in terms of computations, memory, and network/model complexity.",
+      "where": "Abstract, page 1",
+      "note": "This is the main claim. The comparison it promises is Table 1 on page 7."
+    },
+    {
+      "quote": "Latent Replay[16] Rehearsal MobileNetV1 • Low memory Low accuracy",
+      "where": "Table 1, page 7",
+      "note": "A whole row of the promised comparison: the memory and computation columns are two-word labels with no measured value, no threshold and no citation to a number, and the 'Network/ML Model' column holds only the backbone's name."
+    },
+    {
+      "quote": "OML[23] Naive Encoder (a deep CNN) • Less computations –",
+      "where": "Table 1, page 7",
+      "note": "Three of the nine rows (MAS, CURL, GDSS, OML) list no limitation at all, shown as a dash, so the table does not separate the methods on the axes the abstract names."
+    },
+    {
+      "quote": "To the best of our knowledge, the previous CL reviews [11][55], do not compare the state-of-the-art algorithms and experimental frameworks. In addition, they do not describe training methods, network complexity, and computing resources required to perform CL in a real environment.",
+      "where": "Section 1, page 3",
+      "note": "An earlier survey that is not in the reference list does compare methods on memory and computation time.",
+      "source_url": "https://arxiv.org/abs/1909.08383",
+      "source_quote": "qualitatively compare methods in terms of required memory, computation time, and storage."
+    },
+    {
+      "quote": "In this survey, we highlighted some of the OCL [15–23] methods that address the online data stream learning over gradually varying data distribution with sparse supervision.",
+      "where": "Section 1, page 3",
+      "note": "An empirical survey of the same online algorithms, posted January 2021 and so available before this version, is also not in the reference list.",
+      "source_url": "https://arxiv.org/abs/2101.10423",
+      "source_quote": "this survey aims to (1) compare state-of-the-art methods such as MIR, iCARL, and GDumb and determine which works best at different experimental settings"
+    },
+    {
+      "quote": "tracking[43] performed to adapt the changed appearance of the tracked target.",
+      "where": "Table 3, page 34",
+      "note": "Read on the rendered page as well. The row reads 'Object tracking[43]', but [43] is Ferdaus et al., 'Online identification of a rotary wing Unmanned Aerial Vehicle from data streams'. Two rows below it are shifted the same way: 'System Identification[44]' where [44] is the UAV navigation paper, and 'Search and Rescue[45]' where [45] is the object-tracking paper. Section 5.2 cites all three correctly."
+    },
+    {
+      "quote": "To adapt changing appearances, an online CNN-based tracking method [45]",
+      "where": "Section 5.2.5, page 36",
+      "note": "The text cites [45] for object tracking while the Table 3 row for the same work cites [43]; the reference list confirms the text, since [45] is Sun et al., 'Online Model Adaptation for UAV Tracking with Convolutional Neural Network'."
+    },
+    {
+      "quote": "Ven diagram of Online Continual Learning Algorithms.",
+      "where": "Figure 1, page 6",
+      "note": "Read on the page rendered at 400 dpi: the marker for Latent Replay sits inside the overlap of the Rehearsal and Architecture circles, while Table 1 on page 7 lists Latent Replay as 'Rehearsal' alone and Section 3.2 describes it only as an altered rehearsal strategy. The figure also leaves out the ninth algorithm, OML."
+    },
+    {
+      "quote": "Figure 16 Free energy minimization [31]: The adaptive incremental learning process to detect and learn the abnormality.",
+      "where": "Figure 16, page 24",
+      "note": "The subsection this figure belongs to describes 'Free energy minimization [30]', so the caption cites the neighbouring Gaussian-process work instead."
+    },
+    {
+      "quote": "Code or data availability Not Applicable",
+      "where": "Declarations, page 51",
+      "note": "The basis for answering na on open: the paper offers no data, code or materials, and has no link to try."
+    }
+  ],
+  "looked_at": "All 58 pages of the arXiv v2 full text, every table and every figure caption, with pages 6 and 34 rendered as images to read Figure 1 and Table 3 directly. Eight distinctive sentences searched against Europe PMC open-access full text and Crossref: no match. Eleven references looked up in Crossref: all found. Retraction checked through Crossref update-to: none. Four searches for the closest earlier work, then the abstracts of Lesort 2020, De Lange 2021 and Mai 2022 read on arXiv, plus the abstract of reference [43] to confirm its description. Section, table and reference counts recomputed by hand. No data or code link to try, because the paper states it has none. No WebSearch used. Limits: Europe PMC holds open-access full text only, so the eight empty searches are not proof that the wording is original, and the paywalled sources behind Tables 2, 3 and 5 were not read, so only the three rows whose reference numbers contradict the text were checked against their sources.",
+  "agent": "claude-opus-5-5",
+  "date": "2027-01-01",
+  "picked": "chosen"
+}

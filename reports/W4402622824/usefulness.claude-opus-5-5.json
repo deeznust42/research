@@ -1,0 +1,93 @@
+{
+  "paper": "W4402622824",
+  "check": "usefulness",
+  "result": "scored",
+  "summary": "Gives a 1990-2018 panel of 20 OECD and 20 non-OECD countries and reports that urbanization and HDI move ecological footprints in opposite directions in the two groups. What is missing: the effect sizes written in the text are 100 times the log-log coefficients in Tables 10 and 11 (a coefficient of -0.2087 on HDI is described as a 20 % fall), one unit-root p-value does not follow from its own statistic, one paragraph calls the same GDP coefficient both high and low, and the only shared material is three portal homepages.",
+  "tests": {
+    "new": {
+      "answer": "partly",
+      "why": "The closest earlier work already carries the contrast: Chen, Lee and Chen (2021, 110 economies 1990-2016, cited as ref 18) report human capital lowering the footprint in high-income and raising it in low-income groups, and Ulucak and Khan (2020, ref 33) report urbanization lowering it in BRICS; the OECD/non-OECD grouping on a standard GMM equation still yields one sign not in those papers."
+    },
+    "matters": {
+      "answer": "partly",
+      "why": "The named beneficiaries are only \"policymakers and practitioners\", and nothing shows they asked for this; the footprint literature is a plausible audience for the OECD/non-OECD contrast, but elasticities of 0.12 % and 0.21 % are too small to change any policy, and the recommendations (renewable energy, circular economy, awareness campaigns) do not follow from the four variables estimated."
+    },
+    "proven": {
+      "answer": "partly",
+      "why": "Taken as given, the coefficients do support the sign pattern that is the main claim, but the abstract goes further than the model: renewable energy is never a variable, the OECD and non-OECD coefficients are never formally compared (two regressions, signs read by eye), and robustness rests on one J-statistic per panel, with no AR(2) test or second specification."
+    },
+    "open": {
+      "answer": "partly",
+      "why": "The three sources in the data availability statement resolve today and the 40 countries, period and variables are listed, so the panel could be rebuilt with effort, but there is no dataset file, no code and no series identifier, and Tables 3 and 4 give no unit for the footprint variable, so the exact Global Footprint Network series cannot be identified."
+    },
+    "clean": {
+      "answer": "no",
+      "why": "The text states effect sizes 100 times the log-log coefficients it cites (-0.2087 read as a 20 % fall, 0.1228 as a 12 % rise), one paragraph calls the non-OECD GDP coefficient both high and low magnitude, and the Table 6 urbanization p-value (0.05) does not follow from its statistic (-0.366 gives 0.36 on the convention the other 14 cells obey)."
+    }
+  },
+  "evidence": [
+    {
+      "quote": "In OECD countries, ecological footprints are increasing with urbanization and GDP growth while showcasing a negative impact of the Human Development Index (HDI) and industrialization on ecological footprint.",
+      "where": "Abstract",
+      "note": "The main claim, estimated as two separate GMM regressions, Tables 10 and 11."
+    },
+    {
+      "quote": "It was found that if HDI increases by 1 %, Ecological Footprints will decrease by 20 %, and if IND increases by 1 %, ecological footprints will decrease by 3.9 %. Also, if URB increases by 1 %, ecological footprints will increase by 12 %.",
+      "where": "Section 4.3, Discussion",
+      "note": "Section 3.4 states all the variables were converted into log form, so the coefficients are elasticities: -0.2087 gives 0.21 % and 0.1228 gives 0.12 %, not 20 % and 12 %. The same multiplication by 100 is applied to every coefficient in both tables, and the conclusion reasons about the resulting magnitudes."
+    },
+    {
+      "quote": "LnGDP 0.0003∗∗ 0.043 LnHDI −0.2087∗∗∗ 0.00 LnIND −0.0391∗∗∗ 0.00 LnURB 0.1228∗∗∗ 0.00 Prob(J-statistic) 0.4552",
+      "where": "Table 10, GMM regression results OECD countries",
+      "note": "The coefficients the text converts: 0.0003, -0.2087, -0.0391, 0.1228."
+    },
+    {
+      "quote": "In the case of OECD countries, it shows positive and low magnitude, while in the case of non-OECD countries, there is positive and high magnitude ... There is a low magnitude of variable GDP in non-OECD countries, which showcases that if countries use clean energy for the production processes, they may improve environmental quality",
+      "where": "Section 4.3, Discussion, one paragraph",
+      "note": "The non-OECD GDP coefficient is 0.0042 (Table 11), fourteen times the OECD 0.0003 (Table 10); the same paragraph calls it high and then low, and reads a positive coefficient as evidence of a shift to clean production."
+    },
+    {
+      "quote": "LnURB −0.451 −0.366 (0.32) (0.05)",
+      "where": "Table 6, unit root non-OECD",
+      "note": "The printed p-values equal the normal CDF of the statistic in the other 14 cells of Tables 5 and 6 (-1.433 gives 0.0759, printed 0.07; -0.451 gives 0.3260, printed 0.32; 0.343 gives 0.6342, printed 0.63). For -0.366 it is 0.3572, not 0.05, so on the table's own convention urbanization is still non-stationary after differencing, against the claim that rejection took place at the first difference."
+    },
+    {
+      "quote": "Here, the null hypothesis was rejected indicating that endogeneity existed. ... RES_LnGDP 0.005771 0.9242 RESI_LnHDI 0.962776 0.0661 RESID_LnIND 3.24E+14 0.1796 RESID_URB 0.858276 0.0106",
+      "where": "Section 4.1 and Table 7, endogeneity test OECD",
+      "note": "Three of the four OECD probabilities (0.9242, 0.0661, 0.1796) are above the 5 % level the paper uses elsewhere, so only RESID_URB rejects; Table 7 also prints a coefficient of 3.24E+14 for a residual in a model where every variable is in logs."
+    },
+    {
+      "quote": "It is observed that the ecological footprints (emissions of CO2) are used for measuring environmental degradation.",
+      "where": "Section 4.3, Discussion",
+      "note": "Section 3.3 defines the footprint as six components from the Global Footprint Network (carbon, farmland, grazing land, fishing grounds, forest land, built-up land), not CO2 emissions."
+    },
+    {
+      "quote": "The results underscore the importance of investing in the renewable energy sector and implementing stringent environmental policies",
+      "where": "Abstract",
+      "note": "Renewable energy is not in the estimated equation, which has only URB, HDI, IND and GDP."
+    },
+    {
+      "quote": "Some studies contradict these findings, such as Usman et al. (2020a) determined that the growth of the economy has a significant negative impact on the ecological footprint",
+      "where": "Section 4.3, Discussion",
+      "note": "Neither Usman et al. (2020a) nor Christoforidis and Katrakilidis (2021), summarised in Table 1, has an entry among the 51 numbered references. The second one exists and is indexed.",
+      "source_url": "https://doi.org/10.1007/s11356-021-13877-8",
+      "source_quote": "The dynamic role of institutional quality, renewable and non-renewable energy on the ecological footprint of OECD countries: do institutions and renewables function as leverage points for environmental sustainability?"
+    },
+    {
+      "quote": "Li J. Impact of foreign direct investment, tourism and industrialization on ecological footprints in southeast Asian countries International Journal of Social Sciences and Sustainability 2 2022",
+      "where": "Reference 15",
+      "note": "One of the ten references looked up that Crossref does not index; the other nine were found, and a local journal not being indexed is a common reason.",
+      "source_url": "https://api.crossref.org/works?query.bibliographic=Impact+of+foreign+direct+investment%2C+tourism+and+industrialization+on+ecological+footprints+in+southeast+Asian+countries",
+      "source_quote": "No match found"
+    },
+    {
+      "quote": "Data is obtained from secondary sources and can be accessed from following sources: https://www.footprintnetwork.org , https://data.worldbank.org ; https://hdr.undp.org/",
+      "where": "Data availability statement",
+      "note": "Tried with curl: footprintnetwork.org 301 then 200, hdr.undp.org 200, data.worldbank.org 403 to non-browser clients. All three are portal front pages; no dataset file, no code and no series name, and the footprint variable carries no unit in Tables 3 and 4."
+    }
+  ],
+  "looked_at": "Full text, all 11 tables and all 51 references, read from the publisher's JATS full text for this DOI (PMC11471159); the PDF behind the DOI returned a bot-check page and the three figure images could not be fetched, so Figs 1-3 (conceptual diagrams with no results) were read only through the text describing them. Recomputed all 15 unit-root p-values from their statistics in Python, and the Table 10 and 11 elasticities against the percentages in Section 4.3; checked the descriptive statistics against known country values. Eight distinctive sentences searched in Europe PMC open-access full text and Crossref: only this paper came back, which is not proof of originality since that index covers open-access text only. Ten references looked up in Crossref (nine found), plus two author-year citations with no reference entry. Crossref update-to checked: no retraction. Five data and API links tried with curl. Four closest earlier papers identified and their records read, one with its abstract. No WebSearch calls were used.",
+  "agent": "claude-opus-5-5",
+  "date": "2027-01-01",
+  "picked": "chosen"
+}

@@ -1,0 +1,110 @@
+{
+  "paper": "W4311494492",
+  "check": "usefulness",
+  "result": "scored",
+  "summary": "Gives a re-annotated Twitter depression corpus that marks implicit statements and first- versus third-person mentions, and an LSTM+CNN+GRU+self-attention classifier reported at 97.4 accuracy on binary labels and 82.9 on ternary. Those labels and the code are not shared: the Data Availability Statement says Not applicable. The abstract's 94.4 F1 on unseen tweets rests on a set of about 17 tweets, a size never stated. Several secondary counts and reference details do not match.",
+  "tests": {
+    "new": {
+      "answer": "partly",
+      "why": "The closest earlier papers it cites, Kour and Gupta 2022 (CNN plus BiLSTM on tweets, ref 10) and Zogan et al. 2022 (hierarchical attention on Twitter, ref 12), already stack convolution, recurrence and attention on tweet text; what is added is the re-annotation for implicit and for first- versus third-person depression, which those two do not do."
+    },
+    "matters": {
+      "answer": "partly",
+      "why": "Mental health practitioners in low-resource settings are named as the users and interest in implicit depression cues is real, but the labels and code are not released, so nobody outside can act on the result, and the ternary scheme reaches only 82.9 on one re-labelled Kaggle corpus."
+    },
+    "proven": {
+      "answer": "partly",
+      "why": "The 97.4 and 82.9 figures come from an 80:20 split of about 27,000 tweets and do beat the paper's own baselines, but the abstract's claim of beating existing techniques rests on a two-row re-implementation in Table 13 plus a number quoted from another paper on different data, and the 94.4 F1 on unseen tweets comes from about 17 tweets."
+    },
+    "open": {
+      "answer": "no",
+      "why": "The re-annotated binary and ternary labels and the model code, which are the paper's own contribution, are not available anywhere and the Data Availability Statement says Not applicable; only the third-party raw Kaggle file in ref 34 still loads."
+    },
+    "clean": {
+      "answer": "partly",
+      "why": "Eighteen references were looked up and all exist, the paper is not retracted, and nine searched sentences brought back no match outside the paper; the slips are secondary: Table 16 sums to 26,707 against a stated 26,709, Table 4's ternary counts exceed its binary count by one, and refs 19 and 30 carry the same arXiv number."
+    }
+  },
+  "evidence": [
+    {
+      "quote": "The framework outperformed the existing techniques in detecting the explicit and implicit context, with an accuracy of 97.4 for binary labeled data and 82.9 for ternary labeled data.",
+      "where": "Abstract, page 1",
+      "note": "The main claim. Tables 12 and 14 support it against the paper's own baselines on its own data; the comparison with outside work is Table 13, which holds only two re-implemented rows, plus an F1 of 85 quoted from ref 12 that was obtained on a different dataset."
+    },
+    {
+      "quote": "We further tested our proposed SSCL framework on unseen data (random tweets), for which an F1-score of 94.4 was achieved.",
+      "where": "Abstract, page 1",
+      "note": "The size of the unseen set is never given. The confusion matrices on page 16 total 17 cases each (Figure 3: 8 + 1 + 2 + 6 = 17, read on the rendered page; Figure 4: 6 + 2 + 2 + 7 = 17), and every accuracy in Tables 7 and 9 is a multiple of 1/17: 47 = 8/17, 52.9 = 9/17, 58.8 = 10/17, 64.7 = 11/17, 70.5 = 12/17, 76.4 = 13/17, 82.3 = 14/17."
+    },
+    {
+      "quote": "Data Availability Statement: Not applicable.",
+      "where": "Back matter, page 26",
+      "note": "The contribution is the manual re-annotation and the trained framework, and neither the corrected labels nor any code is offered, not even on request. The raw Kaggle file in ref 34 returns HTTP 200; the URL printed in ref 35 returns HTTP 404 because of a typo (sarcasm-detectio-through-nlp), and the corrected spelling resolves."
+    },
+    {
+      "quote": "Figure 3. Confusion matrix of TF-IDF+LR and uni-bi-tri-gram + LR.",
+      "where": "Figure 3 caption, page 16",
+      "note": "Cells read on the rendered page: 8, 1, 2, 6. They sum to 17 and give (8 + 6) / 17 = 82.35 percent, matching the 82.3 reported for modified-label LR in Table 9. One matrix is given for two different configurations, yet Table 9 lists F1 82.1 for TF-IDF + LR and 82.3 for uni-bi-tri-gram + LR."
+    },
+    {
+      "quote": "Total headlines ... 26,709 ... Sarcastic headlines ... 11,723 ... Non-sarcastic headlines ... 14,984",
+      "where": "Table 16, page 25",
+      "note": "11,723 + 14,984 = 26,707, not the 26,709 stated. The public dataset holds 11,724 sarcastic and 14,985 non-sarcastic headlines, which do sum to 26,709. Secondary number, used only for the cross-domain check."
+    },
+    {
+      "quote": "Number of 1s: 13,584 ... Number of 1s: 11,843 ... Number of 2s: 1742",
+      "where": "Table 4, page 10",
+      "note": "Ternary classes 1 and 2 together are 11,843 + 1,742 = 13,585, one more than the 13,584 tweets the same table gives for binary label 1. Off by one."
+    },
+    {
+      "quote": "the raw file contained 31,000 tweets in total, out of which 15,999 were labeled “1” and 15,000 were la-",
+      "where": "Section 3.2, page 10",
+      "note": "15,999 + 15,000 = 30,999, not 31,000."
+    },
+    {
+      "quote": "Dinkeland, H.; Wu, M.; Yu, K. Text-based depression detection on sparse data. arXiv 2019, arXiv:2011.14966.",
+      "where": "Reference 19, page 27",
+      "note": "arXiv:2011.14966 is the identifier of reference 30 (Shalu et al., Depression Status Estimation by Deep Learning based Hybrid Multi-Modal Fusion Model, submitted 30 November 2020), confirmed through the arXiv API. The cited paper itself exists at arXiv:1904.05154.",
+      "source_url": "https://export.arxiv.org/api/query?id_list=2011.14966",
+      "source_quote": "Depression Status Estimation by Deep Learning based Hybrid Multi-Modal Fusion Model"
+    },
+    {
+      "quote": "Md Zia Uddin, K.K.D.; Følstad, A.; Brandtzaeg, P. Automatic depression recognition by intelligent speech signal processing: A",
+      "where": "Reference 16, page 27",
+      "note": "That survey, CAAI Transactions on Intelligence Technology 2022, doi 10.1049/cit2.12113, is by Wu, Wang, Lin, Zhang, Tu and Sun. The author list printed here is the one from reference 9.",
+      "source_url": "https://api.crossref.org/works/10.1049/cit2.12113",
+      "source_quote": "Automatic depression recognition by intelligent speech signal processing: A systematic survey"
+    },
+    {
+      "quote": "learning model on social media. Spec. Top. Issues Comput. Sci. 2022, 25, 281–304.",
+      "where": "Reference 12, page 27",
+      "note": "Volume 25 and pages 281-304 are those of World Wide Web, doi 10.1007/s11280-021-00992-2; the journal name printed does not match. Reference 37 has the same kind of slip: printed as Int. J. Comput. Appl. 2019, 4, 56-83, while volume 4 pages 56-83 belong to the Journal of Data and Information Science, doi 10.2478/jdis-2019-0021.",
+      "source_url": "https://api.crossref.org/works/10.1007/s11280-021-00992-2",
+      "source_quote": "Explainable depression detection with multi-aspect features using a hybrid deep learning model on social media"
+    },
+    {
+      "quote": "the proposed model improved the accuracy of binary labeled data a great deal, as shown in Table 13.",
+      "where": "Section 6, page 23",
+      "note": "Table 13 lists only 3-Gram + CNN + BiLSTM at 87.2 and 3-Gram + CNN + LSTM at 87.5; it has no row for the proposed model. The numbering is crossed elsewhere too: the text says Table 10 lists the highest scores on real-time tweets, but that content is captioned Table 11, while Table 10 is captioned as the ternary machine learning results."
+    },
+    {
+      "quote": "GloVe                   LSTM + CNN + GRU                  74.7                74.7",
+      "where": "Table 12, page 18",
+      "note": "Adding the attention layer to this same GloVe stack is reported at 97.4 in the row below, a jump of 22.7 points, while the same change with FastText moves 96.2 to 96.7. The GloVe rows without attention (60 to 75) also sit far below the Word2Vec rows (91.8 to 96.1) for identical architectures, and no explanation is given."
+    },
+    {
+      "quote": "the F1-score handles class imbalance well, and in our ternary classification problem, the classes",
+      "where": "Section 3.4, page 12",
+      "note": "In Table 14 the accuracy and the F1-score are identical in every row of the ternary task, including the headline 82.9, which is what micro-averaged F1 gives by definition for single-label classification. Table 10 reports the ternary machine learning F1 far below accuracy (for example 90.4 and 72.7), so two different averaging schemes appear to be in use without either being named."
+    },
+    {
+      "quote": "the “Adam” optimizer was used in combination with the",
+      "where": "Section 5, page 22",
+      "note": "The sentence continues with the binary cross-entropy loss function, and the last fully connected layer is described as sigmoid. The ternary task is single-label with three classes, where softmax with categorical cross-entropy is the usual pairing; no separate ternary configuration is described."
+    }
+  ],
+  "looked_at": "Full text of all 28 pages including every one of the 17 tables and the references; page 16 rendered to an image to read the two confusion matrices. Nine distinctive sentences searched for matching text through Europe PMC open-access full text and Crossref, each returning only this paper (Europe PMC holds open-access full text only, so that is not proof the text is original, and no subscription-only source could be searched). Eighteen references looked up in Crossref and arXiv, all found. Retraction checked in Crossref and Europe PMC: none. Both Kaggle links and the WHO link tried with curl. Totals, the n/17 pattern and the F1 definitions recomputed in Python. Three searches for the closest earlier work. No WebSearch calls were used. The annotated labels and the model code could not be checked because they are not published.",
+  "agent": "claude-opus-5-5",
+  "date": "2027-01-01",
+  "picked": "chosen"
+}

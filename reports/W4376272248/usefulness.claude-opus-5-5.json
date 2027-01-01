@@ -1,0 +1,106 @@
+{
+  "paper": "W4376272248",
+  "check": "usefulness",
+  "result": "scored",
+  "summary": "Maps 230+ person re-identification papers (2015-21) onto nine vision challenges, with a result table and a top-three list for each. The counts behind it do not hold: Table 3's venue rows sum to 474/250/224 against its stated total of 484/254/230, the text's 500 minus 254 gives 246 rather than 230, and one method's MSMT-17 rank-1 is 30.34 in Table 10 and 90.34 in Table 12. No data, code or the promised extraction spreadsheet is linked anywhere in the paper.",
+  "tests": {
+    "new": {
+      "answer": "partly",
+      "why": "It adds a challenge-wise index and 2015-21 per-challenge result tables, where the reviews it compares itself to (Zheng 2016 [4], Wu 2019 [6], Ye 2020 [7], Leng [8]) are organised by method or by open/closed-world setting; but an earlier survey organised partly by challenge (Almasawa et al., IEEE Access 2019) is neither cited nor distinguished."
+    },
+    "matters": {
+      "answer": "partly",
+      "why": "Person re-id researchers are a real audience and a challenge-indexed map of 2015-21 results is something they would use. But the part they would act on, which method leads on each challenge, rests on tables that put supervised and cross-domain transfer numbers on one scale, and Section 6.1's law-enforcement framing names no result anyone would act on."
+    },
+    "proven": {
+      "answer": "partly",
+      "why": "The challenge-wise review is delivered across Sections 5.1 to 5.8 and Tables 5 to 13, but the abstract claims more: being the first survey of this type is not tested against earlier challenge-organised reviews, and the progress figures and top-three rankings compare numbers measured under different protocols (supervised, cross-domain transfer, image and video benchmarks)."
+    },
+    "open": {
+      "answer": "partly",
+      "why": "No data, code or material link appears anywhere in the paper, and the extraction sheet it says will be made public is not provided. The search terms, venues, inclusion criteria and the extracted results in Tables 5 to 13 are given, so the review could be rebuilt with effort."
+    },
+    "clean": {
+      "answer": "no",
+      "why": "Table 3's rows sum to 474/250/224 while its own total row reads 484/254/230; the text's 500 minus 254 gives 246, not the 230 reviewed; the same method's MSMT-17 rank-1 is 30.34 in Table 10 and 90.34 in Table 12; and the DukeMTMC-ReID counts in Section 3.2.2 disagree with Table 4."
+    }
+  },
+  "evidence": [
+    {
+      "quote": "we have presented a systematic challenge-specific literature survey of 230+ papers between the years of 2015-21. For the first time a survey of this type have been presented where the person re-Id approaches are reviewed in such solution-oriented perspective.",
+      "where": "Abstract, page 1",
+      "note": "The main claim: a challenge-wise review of 230+ papers, said to be the first of its type.",
+      "source_url": "https://doi.org/10.1109/ACCESS.2019.2957336",
+      "source_quote": "A Survey on Deep Learning-Based Person Re-Identification Systems"
+    },
+    {
+      "quote": "Total                                   484            254            230",
+      "where": "Table 3, page 8",
+      "note": "The ten venue rows above this line give Found 131+50+45+6+91+8+42+8+42+51 = 474, Filtered 72+18+22+0+46+3+27+4+27+31 = 250 and Reviewed 59+32+23+6+45+5+15+4+15+20 = 224, not 484, 254 and 230. Read on the rendered page as well as in the text layer."
+    },
+    {
+      "quote": "There were 516 articles collected using the selection criteria. After removing irrelevant articles database contain 500 articles. According to our inclusion and exclusion criteria more 254 articles were excluded and therefore we ... selected 230 articles (116 Journal & 114 Conference articles) for review.",
+      "where": "Section 2.4, page 6",
+      "note": "500 - 254 = 246, not 230. The journal rows of Table 3 give 6+45+5+15+4+15+20 = 110 reviewed journal articles, not 116; the conference rows give 59+32+23 = 114, which matches. The PRISMA chart in Fig. 3 (read on the rendered page 4) screens 484, excludes 254, assesses 230 full texts, then lists full-text exclusions of 142 journal plus 112 conference articles (254) while still including 230."
+    },
+    {
+      "quote": "MSMT-17                  30.34/11.13 ... MSMT-17                  90.34/11.13",
+      "where": "Table 10 row 20 (page 41) and Table 12 row 63 (page 54)",
+      "note": "Both rows are DECAMEL, 2020, [202] with identical Market-1501, CUHK-01 and CUHK-03 values; the MSMT-17 rank-1 differs, 30.34 against 90.34. The same two rows also differ on code availability, Yes in Table 10 and No in Table 12. Both read on the rendered pages."
+    },
+    {
+      "quote": "It correspond to images of 1,852 people existing across all the 8 cameras. It covers 1,413 unique identities with 22,515 bounding boxes that appear in more than one cameras.",
+      "where": "Section 3.2.2, page 9",
+      "note": "Table 4 (page 10) lists DukeMTMC-ReID as 1,404 identities with 36,411 bounding boxes. 1,413 against 1,404 and 22,515 against 36,411."
+    },
+    {
+      "quote": "this dataset contains 32,668 annotated bounding boxes of 1,501 identities",
+      "where": "Section 3.2.1, page 9",
+      "note": "Table 4 lists Market-1501 with 32,688 bounding boxes, a transposition of the 32,668 given in the text."
+    },
+    {
+      "quote": "A technique for hard-identity mining is proposed to learn global features in an efficient way by Ristani et al in [31], where a weighted triplet loss function is introduced",
+      "where": "Section 4.1.1, page 12",
+      "note": "Reference [31] in the list is Yu, Wu and Zheng, Cross-view asymmetric metric learning for unsupervised person re-identification, ICCV 2017, which is also listed again as [202] and described in Section 5.6.1; it is not a Ristani et al. paper."
+    },
+    {
+      "quote": "In [32] a restraint and relaxation iteration (RRI) training scheme is used to propose SVDNet for person re-id where an Eigenlayer is introduced",
+      "where": "Section 4.1.1, page 12",
+      "note": "Reference [32] in the list is Gray and Tao, Viewpoint invariant pedestrian recognition with an ensemble of localized features, ECCV 2008, not the SVDNet paper."
+    },
+    {
+      "quote": "In addition to learning global visual descriptors for person representation, the re-id research deals with the local vli2014deepreidisual cues as well.",
+      "where": "Section 4.1.2, page 12",
+      "note": "A citation key is left inside the word 'visual'. Checked on the rendered page, so it is not a text-extraction artifact."
+    },
+    {
+      "quote": "Fig. ?? shows the state of the art results on respective datasets achieved so far on illumination challenge.",
+      "where": "Section 5.7, page 42",
+      "note": "An unresolved cross-reference. Table 12 row 7 likewise reads 'DPM, 2015, [? ]' with an unresolved citation."
+    },
+    {
+      "quote": "Yang Shen et al. [140] presented a novel framework that handles the spatial misalignment caused due to multiple factors like camera-view and pose variations.",
+      "where": "Section 5.4.1, page 29",
+      "note": "This sentence and the four sentences after it appear twice in a row in the same paragraph. Table 6 likewise repeats PGR, 2019, [84] as rows 20 and 21 and WSMTAL, 2017, [92] as rows 24 and 25 with identical values."
+    },
+    {
+      "quote": "The results will ... be stored in a spreadsheet which will be made public for interested researchers intended to extract more information or analyse a different perspective.",
+      "where": "Section 2.3, page 5",
+      "note": "This is the only mention of shared material. A search of the full text returns no URL, DOI link or repository address anywhere in the paper, so there was nothing to try."
+    },
+    {
+      "quote": "The self attention computation (SA) is given in the equation 3.",
+      "where": "Section 4.3, page 13",
+      "note": "Equation 3, read on the rendered page 13, places the 1/sqrt(d_k) factor outside the softmax, as softmax(QK^T) * (1/sqrt(d_k)) V, rather than inside it as in the standard scaled dot-product attention of [39]."
+    },
+    {
+      "quote": "Luo et al. first time use the transformer based network for person re-id. [52] integrates the deep convolutions based re-id module with the pair-wise spatial transformer networks (STN) module",
+      "where": "Section 4.3, page 13",
+      "note": "Reference [52] is STNReID, which uses spatial transformer networks, a different mechanism from the self-attention transformer the section is describing."
+    }
+  ],
+  "looked_at": "Read the whole 67-page open copy on arXiv (2202.13121v1, the only version there; the Elsevier page is paywalled and was not read), including all 13 tables and the reference list, and re-read pages 4, 8, 9, 10, 12, 13, 40, 41, 53 and 54 as rendered images because the figures and tables matter. Recalculated Table 3's three columns, the PRISMA flow, the Section 2.4 counts, the journal/conference split and the Fig. 5 yearly counts (those sum to 230), and cross-checked Table 13's ten SOTA entries against Tables 5 to 12 (all ten agree). Searched 8 distinctive sentences: no match found, but Europe PMC holds open-access full text only, so that is not proof of originality. Looked up 10 references (Crossref by title and by DOI); all 10 exist, two only after a DOI lookup. Checked the published DOI for a retraction notice: none. Tried no data or code link because the full text contains none. Four related-work searches plus one web search on the closest uncited survey; that search returned only a secondhand description of Almasawa et al. 2019, which I could not open (IEEE Xplore refused the request), so the comparison with it rests on that description.",
+  "agent": "claude-opus-5-5",
+  "date": "2027-01-01",
+  "picked": "chosen"
+}

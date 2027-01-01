@@ -1,0 +1,101 @@
+{
+  "paper": "W2555397021",
+  "check": "usefulness",
+  "result": "scored",
+  "summary": "Maps how reliability block diagrams, fault trees and Markov chains have been used, through analytical, simulation and formal methods, to study the reliability of communication networks, and tabulates which technique has been applied to which kind of network. The framework and much of the background repeat the same team's earlier dependability survey; the claim of being the first such review rests on no stated search method, and the summary figure and the summary table disagree on the counts the paper draws conclusions from.",
+  "tests": {
+    "new": {
+      "answer": "partly",
+      "why": "The closest earlier papers are the same team's own arXiv:1606.06877 (June 2016), which already sets out the RBD, FT and MC models and the formal analysis routes and shares about 2,000 words with this text, and Qadir and Hasan 2015 on formal methods in networking; what is added is the map of analytical and simulation studies of communication networks in Tables 3 to 9."
+    },
+    "matters": {
+      "answer": "partly",
+      "why": "Network design engineers picking a reliability technique are named as the audience and outage costs are cited, but the need is asserted rather than shown, and the pros-and-cons tables stay too coarse to settle a concrete design choice; the sharpest actionable point is aimed at the authors' own subfield."
+    },
+    "proven": {
+      "answer": "partly",
+      "why": "The classification is backed by reading roughly 200 works and the background is correct in substance, but no databases, date range, search terms or inclusion criteria are given for the claim of being the first in-depth review, the tables are captioned representative, and the histogram the trend conclusions lean on disagrees with the table in the same section."
+    },
+    "open": {
+      "answer": "na",
+      "why": "A review with no data, code or materials of its own to share; the links it carries are to third-party tool vendors, and the full text is free on arXiv, which opened for me."
+    },
+    "clean": {
+      "answer": "partly",
+      "why": "Eleven references were looked up, all but one grey-literature note exist, and there is no retraction; the slips are secondary, with the worked failure-rate example printing 0.004 per hour where 2/(10x500) = 0.0004, a wrong binomial index and exponent in the k-out-of-n formula, and Table 11 ticking accuracy for paper-and-pencil proof while the text calls it questionable."
+    }
+  },
+  "evidence": [
+    {
+      "quote": "To the best of our knowledge, this is the first in-depth review of the application of reliability modeling and analysis techniques in communication networks.",
+      "where": "Abstract, page 1",
+      "note": "The main claim. No search method, databases, date range or inclusion criteria are stated anywhere in the paper, so the coverage behind it cannot be checked."
+    },
+    {
+      "quote": "Suppose 10 routers are tested for 500 hours and 2 failures occur during this time.",
+      "where": "Section 1, page 5",
+      "note": "The paper's own formula gives 2 / (10 * 500) = 0.0004 failure/hour, and the 1/lambda = 2500 hours/failure printed alongside also needs 0.0004, since 1/0.004 = 250."
+    },
+    {
+      "quote": "0.004 f ailure/hour",
+      "where": "Section 1, page 5",
+      "note": "The printed value. Read the same way on the rendered page 5, so it is not a text-extraction artefact. It is an illustrative example, not a result of the survey."
+    },
+    {
+      "quote": "Rk|n (t) = P r(∪ni=k {exactly i components functioning})",
+      "where": "Equation 5, page 14",
+      "note": "Read on the rendered page 14, the second line is the sum from i=k to n of (n choose k) R^i (1-R)^(n-1). The standard form is (n choose i) R^i (1-R)^(n-i); with n=3, k=2, R=0.9 the printed version gives 0.0462 and the correct one 0.972."
+    },
+    {
+      "quote": "The accuracy of the paper-and-pencil based proofs is questionable because they are prone to human errors.",
+      "where": "Section 7.3.3, page 57",
+      "note": "Table 11 on page 58, read on the rendered page, nonetheless puts a tick in the Accuracy row under Paper-and-pencil Proof."
+    },
+    {
+      "quote": "only model checking, Petri Nets and theorem proving can fulfill these requirements",
+      "where": "Section 7.3.3, page 58",
+      "note": "Table 11, which this sentence reads off, also ticks Accuracy for Paper-and-pencil Proof, so the table does not show what the sentence says it shows."
+    },
+    {
+      "quote": "we can notice from Table 9 that few researchers utilized MC in the area of network topologies and network protocols",
+      "where": "Section 7, page 49",
+      "note": "Table 9's Network Topologies row has no entry at all in the MC column, while Figure 10 on page 52, read on the rendered page, shows a Markov chain bar of about 5 papers for Network Topologies."
+    },
+    {
+      "quote": "The impact of failure of these AHS components on the overall system failure has been modeled by using FT gates and analyzed analytically [136].",
+      "where": "Section 5.1, page 34",
+      "note": "Table 9 on page 51 lists [136], [137] and [138] in the Simulation column. Table 9 has no Analytical column, so works the text calls analytical land under Simulation."
+    },
+    {
+      "quote": "The preceding nodes of the fault tree are represented by gates, which are used to link two or more cause events causing one fault in a prescribed manner.",
+      "where": "Section 2.2, page 10",
+      "note": "Matching text with the authors' own earlier survey, which this paper cites as [122]. A word-run comparison found about 2,000 words shared with it, the longest run 103 words, all in the background sections.",
+      "source_url": "https://arxiv.org/abs/1606.06877",
+      "source_quote": "The preceding nodes of the fault tree are represented by gates, which are used to link two or more cause events causing one fault in a prescribed manner."
+    },
+    {
+      "quote": "volume=7, number=1, pages=4",
+      "where": "Reference [212], page 79",
+      "note": "Raw BibTeX fields left in the printed reference; reference [220] on page 80 has the same. The works themselves exist and the printed details match Crossref."
+    },
+    {
+      "quote": "Markov Chain has been the most commonly utilized reliability modeling technique for communication networks",
+      "where": "Section 7.1.4, page 54",
+      "note": "Counted from Table 9 the columns are close: MC 15 entries, RBD 14, FT 8. The tables are captioned representative summaries, so they cannot settle which technique the field uses most."
+    },
+    {
+      "quote": "the usage of FT and RBD models for the formal reliability analysis of communication networks is almost unexplored",
+      "where": "Section 7.1.4, page 55",
+      "note": "The paper's clearest actionable finding, and consistent with Table 4, where every formal-methods entry for RBD is Petri-net based and none uses theorem proving on a communication network."
+    },
+    {
+      "quote": "the network design engineers articulate their computational resources and choose the reliability analysis technique accordingly",
+      "where": "Section 1, page 5",
+      "note": "The named audience. No evidence from practice is given that these engineers lack or want this guidance."
+    }
+  ],
+  "looked_at": "Full text of all 57 pages plus all 11 tables and both figures with numbers, with pages 5, 14, 17, 50, 51, 52, 57 and 58 rendered as images and read where equations or tables were garbled. Recalculated the failure-rate example and the k-out-of-n expression in Python, and counted the Table 9 entries per column. Ran 10 distinctive sentences through Europe PMC open-access full text and Crossref: no matches; Europe PMC holds open-access full text only, so that is not proof of originality. Found the closest earlier paper, the authors' own arXiv:1606.06877, downloaded and read it, and ran a word-run comparison against it. Also looked at Qadir and Hasan 2015, Boesch 2009 and Gosheva-Popstojanova and Trivedi 2000 through Crossref records only, not full text. Looked up 11 references in Crossref: 10 found, reference [35], a Reliability Analysis Center note, is not indexed. Checked Crossref update-to for the DOI: no retraction. Tried all 8 URLs in the paper with curl: 5 resolve, reliasoft.com and weibull.com answer 403 to a plain client, and reliabilitysafety-software.com no longer resolves. WebSearch was not used. OpenAlex was not used.",
+  "agent": "claude-opus-5-5",
+  "date": "2027-01-01",
+  "picked": "chosen"
+}
