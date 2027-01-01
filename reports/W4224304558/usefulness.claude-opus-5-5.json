@@ -1,0 +1,119 @@
+{
+  "paper": "W4224304558",
+  "check": "usefulness",
+  "result": "scored",
+  "summary": "Compares eleven web application vulnerability scanners against OWASP Top 10 categories: six open-source tools run on DVWA, the five proprietary ones taken from earlier studies. It also measures that seeding ZAP, W3af, Wapiti and Nikto with Arachni's crawled URLs lifts WIVET coverage to about 93%. The accuracy promised in the abstract is never reported, two precision values do not follow the paper's own formula, and the text, the tables and Figure 1 disagree on the tool count, on Nessus's provenance and on which scanner ranked second.",
+  "tests": {
+    "new": {
+      "answer": "partly",
+      "why": "The comparison repeats the recipe of its own reference [28], Amankwah et al. 2020 (eight open and commercial scanners on DVWA and WebGoat, precision and recall), and of [14] and [33], with the same headline outcome; what those papers do not have is Table 7, where seeding other scanners with Arachni's crawled URLs raises WIVET coverage from 22-68% to about 93%."
+    },
+    "matters": {
+      "answer": "yes",
+      "why": "Penetration testers and web security teams picking a scanner are named throughout, and the paper's own review of about twenty comparison studies shows the field keeps asking the question; the crawler-seeding step in Table 7 is something a tester can apply directly."
+    },
+    "proven": {
+      "answer": "partly",
+      "why": "Precision is measured and reported, but the accuracy promised in the abstract is only defined in Section 4.5.2 and never given for any scanner, and the proprietary half of the ranking is taken from unnamed earlier studies on unknown test beds while the open-source half was run on DVWA, so the head-to-head comparison is weak."
+    },
+    "open": {
+      "answer": "partly",
+      "why": "DVWA, WIVET v4 and every scanner are named and publicly downloadable, so the open-source runs could be rebuilt with effort, but no scanner versions, scan settings or raw results are given, the toolkit described in Section 5 has no link, and the paper carries no data availability statement."
+    },
+    "clean": {
+      "answer": "no",
+      "why": "Two precision values in Table 5 do not follow the paper's own formula applied to its own counts, the text says NetSparker ranked second on high-severity findings while Figure 1 puts it fourth, and the tool count, Nessus's provenance and ZAP's injection count differ between sections. Fourteen references all exist, no retraction, eight sentences searched with no matching text found."
+    }
+  },
+  "evidence": [
+    {
+      "quote": "In this research, we have evaluated the performance of web ... application vulnerability scanners by testing intentionally defined vulnerable applications and the ... level of their respective precision and accuracy.",
+      "where": "Abstract, page 1",
+      "note": "The main claim. Precision is reported in Table 5; accuracy is never reported for any scanner."
+    },
+    {
+      "quote": "Accuracy is the percentage of the sum of correctly detected true positives and true negatives to the summation of all classified instances, i.e., True Positives (TP), False Positives (FP), False negatives (FN), and True negatives (TN).",
+      "where": "Section 4.5.2, page 16",
+      "note": "Accuracy is defined and a formula given, but no accuracy value appears for any scanner anywhere in the paper."
+    },
+    {
+      "quote": "IBM APPSCAN                  6                5          49              0                84%",
+      "where": "Table 5, page 13",
+      "note": "The paper's formula is Precision = TP/(TP+FP). TP = 6 + 49 = 55, FP = 5 + 0 = 5, so 55/60 = 91.67%, not 84%. Averaging the two columns instead gives (54.55 + 100)/2 = 77.27%. Neither is 84%."
+    },
+    {
+      "quote": "Arachni                      136               5          60              0               81.32%",
+      "where": "Table 5, page 13",
+      "note": "TP = 136 + 60 = 196, FP = 5 + 0 = 5, so 196/201 = 97.51%, not 81.32%. Averaging the columns gives (96.45 + 100)/2 = 98.23%. Nine of the eleven rows reproduce exactly from TP/(TP+FP); Nessus is 0.55 points out (243/269 = 90.33% against the stated 90.88%)."
+    },
+    {
+      "quote": "As presented in Figure 1, Acunetix is ranked first, and NetSparker stood second in detecting high severity vulnerabilities. NetSparker stands second in detecting high severity vulnerabilities.",
+      "where": "Section 4.5, page 15",
+      "note": "Figure 1's high-severity bars, read on the rendered page, are labelled Acunetix 255, APPSCAN 220, Nessus 105, HP WebInspect 190, NetSparker 120, so NetSparker is fourth of five, behind APPSCAN and HP WebInspect."
+    },
+    {
+      "quote": "Twelve tools are compared according to their capabilities.",
+      "where": "Section 1, page 3",
+      "note": "Section 2 says eleven and so does the conclusion; Tables 3 and 4 list 5 proprietary + 6 open-source = 11, and Table 5 lists 11 rows."
+    },
+    {
+      "quote": "in this survey, 11 proprietary and open-source web application scanners have been compared with the detection capability of OWASP top 10 defined vulnerabilities.",
+      "where": "Section 2, page 6",
+      "note": "Disagrees with the twelve stated in Section 1. The conclusion agrees with eleven: \"In this paper, eleven web application assessment tools are surveyed and evaluated\"."
+    },
+    {
+      "quote": "The Nessus vulnerability scanner was not evaluated in any of the previous works mentioned.",
+      "where": "Section 3.1, page 8",
+      "note": "The same paragraph says a cloud-based Nessus \"was evaluated\" for this work, but Section 1 says the five proprietary tools' statistics \"were collected from the literature\" and Section 4 repeats it, so how Nessus's numbers were obtained is stated two ways."
+    },
+    {
+      "quote": "Results from proprietary tools such as Acunetix, APPSCAN, Nessus, NetSparker, and HP WebInspect were collected from different research studies.",
+      "where": "Section 4, page 12",
+      "note": "No study is named for any individual number in Tables 3 or 5, so the proprietary columns cannot be traced to a source or a test bed."
+    },
+    {
+      "quote": "Injection                                          11            18               31         42              15               90",
+      "where": "Table 4, page 13",
+      "note": "Table 4 gives ZAP 11 injection findings and Arachni 15 on DVWA, while Table 5 gives ZAP 63 true-positive SQL injections and Arachni 60 on the same tools. SQL injection sits inside the Injection category, so 63 cannot fit inside 11."
+    },
+    {
+      "quote": "OWASP-ZAP                   136               0          63              0                100%",
+      "where": "Table 5, page 13",
+      "note": "The 63 SQL injection true positives here against the 11 injection findings for ZAP in Table 4; Table 3 likewise gives Nessus 29 injection findings against 43 true positives plus 5 false positives for SQL injection alone in Table 5."
+    },
+    {
+      "quote": "Cryptographic Failures: The Acunetix scanner only detected this vulnerability; in other scanners, we're unable to detect broken authentication vulnerability.",
+      "where": "Section 4.4, page 13",
+      "note": "Tables 3 and 4 carry the OWASP Top 10 2021 names while the prose under them describes the 2017 names: \"HP WebInspect detected 67 CSS vulnerabilities\" under Broken Access Control, \"AppScan detected 88 data exposure vulnerabilities\" under Injection, and \"AppScan could not find any malicious file inclusion vulnerability\" under Insecure Design."
+    },
+    {
+      "quote": "Table 6. Recall rate of evaluated scanners.",
+      "where": "Table 6, page 16",
+      "note": "The table's last column is headed Precision and Section 4.5.1 introduces it as \"the precisions of these open-source scanners\", yet its columns are TP and FN and Section 4.5.3 points to it for recall. It also lists 11 scanners, not the \"six evaluated scanners\" the sentence announces."
+    },
+    {
+      "quote": "Nikto                    9             1             11           0             99.5%",
+      "where": "Table 6, page 16",
+      "note": "Recall = TP/(TP+FN) = 20/21 = 95.24%, and averaging the two columns gives (90 + 100)/2 = 95%; neither is 99.5%. Wapiti's 90% is also out: 15/17 = 88.24%, column average 92.31%."
+    },
+    {
+      "quote": "This table shows that raw crawling coverage of Arachni is already good, while ZAP, Wapiti, and W3af find half of all resources.",
+      "where": "Section 5, page 18",
+      "note": "Table 7 on the same page gives ZAP 68%, Wapiti 49% and W3af 22%, so only Wapiti is near half."
+    },
+    {
+      "quote": "the scanners were evaluated against different vulnerable web applications to increase the granularity and variation of the detected vulnerabilities.",
+      "where": "Section 3, page 8",
+      "note": "Only one vulnerable application is used: Section 4.5 says \"We assessed these six tools in the DVWA environment\", and no second test bed appears anywhere."
+    },
+    {
+      "quote": "different open-source tools and technologies were used to develop a toolkit that can scan a given URL as a commercial scanner does",
+      "where": "Section 5, page 17",
+      "note": "No download link, repository or name is given for this toolkit, and the paper has no data availability statement; the only working artefact links are to third-party tools."
+    }
+  ],
+  "looked_at": "Full text of the 23-page PDF including all eight tables and the reference list, plus pages 15 and 18 rendered as images to read Figures 1, 2 and 3. Recalculated every row of Table 5 and Table 6 in Python from the paper's own TP, FP and FN counts, and summed Tables 3 and 4 per scanner. Searched 8 distinctive sentences in Europe PMC open-access full text and Crossref: no matching text found, and Europe PMC covers open-access full text only, so that is not proof of originality. Looked up 14 references in Crossref and arXiv and all 14 exist; reference [9] is in a journal Crossref does not index and was not checked further. Crossref shows no retraction notice (update-to: none). Tried 8 links with curl: all resolved except dvwa.co.uk, which answered 403 to a command-line request while the project's GitHub page works, and wivet.org, which no longer resolves. Searched related work with the local Crossref/Europe PMC/arXiv tool and read the abstracts of Amankwah et al. 2020 and of two arXiv items; Crossref holds no abstract for Araujo et al. 2021, so that one was judged from its title and the paper's own description. No web search was used.",
+  "agent": "claude-opus-5-5",
+  "date": "2027-01-01",
+  "picked": "chosen"
+}
