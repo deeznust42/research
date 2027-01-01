@@ -1,0 +1,99 @@
+{
+  "paper": "W2950415799",
+  "check": "usefulness",
+  "result": "scored",
+  "summary": "Gives explicit closed-form f(R,T) actions for dust/LCDM, de Sitter, an Einstein static universe, a phantom/non-phantom mixture, Chaplygin gas and a scalar field; the de Sitter, Einstein-static and phantom-exponent solutions reproduce exactly on re-derivation. The abstract's claim of agreement with BAO data is not tested: neither figure shows a data point, and re-integrating the paper's own Eq. (42) gives H = 663 at z = 2. Several central equations disagree with each other, and Fig. 2's initial acceleration is 74.2 times the value its own definition gives.",
+  "tests": {
+    "new": {
+      "answer": "partly",
+      "why": "The reconstruction technique is taken from Nojiri, Odintsov and Saez-Gomez (Phys. Lett. B 681, 74) and Houndjo (arXiv:1107.3887, posted eight days earlier) had already reconstructed f(R,T) = f1(R) + f2(T); what is added are closed forms for de Sitter, Einstein static, Chaplygin gas and a scalar field, which the same method delivers straightforwardly."
+    },
+    "matters": {
+      "answer": "yes",
+      "why": "f(R,T) gravity had been proposed three months earlier by Harko, Lobo, Nojiri and Odintsov and several groups were reconstructing it in the same months, so modified-gravity cosmologists are a real, active audience who can build directly on closed-form f(R,T) solutions."
+    },
+    "proven": {
+      "answer": "no",
+      "why": "The claim of agreement with BAO data, made in the abstract and repeated in the conclusion, is never tested: no observational point, table or statistic appears anywhere, and re-integrating the paper's own Eq. (42) with the figure's own starting values gives H = 663 km/s/Mpc at z = 2 against 210 for a flat LCDM with the same H0 = 74.2."
+    },
+    "open": {
+      "answer": "partly",
+      "why": "There are no data or code links, but every equation, constant and initial condition is printed, and both figures could be rebuilt from them in a few lines of Python."
+    },
+    "clean": {
+      "answer": "no",
+      "why": "Eq. (9) and Eq. (10), Eq. (12) and Eq. (13), and Eqs. (42) and (43) each disagree with one another, and Fig. 2's starting value 2.73 x 10^5 is 74.2 times the value the paper's own definition of it gives."
+    }
+  },
+  "evidence": [
+    {
+      "quote": "Our numerical simulation for Hubble parameter shows good agreement with the BAO observational data for low redshifts z < 2.",
+      "where": "Abstract, page 1",
+      "note": "This is the paper's only observational claim. Figure 1 plots H(z) alone; no data point, error bar, table or goodness-of-fit number appears anywhere in the paper."
+    },
+    {
+      "quote": "Note that our model is compatible with the BAO data [36] for the Hubble parameter.",
+      "where": "Section IV B, page 9",
+      "note": "The whole support offered for the claim. Re-integrating Eq. (42) in Python with the Fig. 1 caption's own values (c1 = 6, H(0) = 74.2, dH/dz(0) = 22.26) reproduces the plotted curve and gives H = 165.7 at z = 0.5, 294.6 at z = 1 and 662.8 at z = 2; flat LCDM with the same H0 = 74.2 and Om = 0.27 gives 95.1, 126.1 and 210.1."
+    },
+    {
+      "quote": "We choose c1 = 6, a(0) = 1, ȧ(0) = 74.2, ä(0) = 2.73 × 105",
+      "where": "Figure 2 caption, page 9",
+      "note": "The text defines this starting value as minus H0 squared times q0, which with H0 = 74.2 and q0 = -0.67 is 0.67 x 74.2^2 = 3.69 x 10^3; 2.73 x 10^5 is 0.67 x 74.2^3 = 273707, i.e. larger by a factor H0 = 74.2. Integrating Eq. (43) with the caption's four values reproduces Fig. 2 exactly (log a = 195.1 at t = 0.5) and gives a constant a-dot/a = 390.8, not the H0 = 74.2 written in the same caption."
+    },
+    {
+      "quote": "Specifically a(0) = 1, H0 = 74.2, ȧ(0) = H0a0 = 74.2, q0 = −0.67, j0 = −0.98",
+      "where": "Section IV B, page 9",
+      "note": "Read with the next line, which sets the second derivative to minus H0 squared times q0 and the third to minus j0 H0 cubed = 4 x 10^5. The third value checks out (0.98 x 74.2^3 = 4.00 x 10^5); the second does not match the Fig. 2 caption."
+    },
+    {
+      "quote": "The two equations (42) and (43) are numerically solved and the result is shown in figures 1 and 2.",
+      "where": "Section IV B, page 9",
+      "note": "They are not the same equation. Reducing Eq. (43) by hand gives R-double-dot + 3H R-dot = c1, while Eq. (42) reads dR/dz + 3HR = c1/6. Eq. (42) also adds 18H dH/dz, which has the dimensions of H^2, to 3H(12H^2), which has the dimensions of H^3. Fig. 2's solution has a constant a-dot/a = 390.8 while Fig. 1 starts at H = 74.2."
+    },
+    {
+      "quote": "18H dH dz − 6(1 + z) dH dz 2 − 6(1 + z)H d2H dz2 + 3H 12H2 − 6H(1 + z) dH dz",
+      "where": "Equation (42), page 9; read on the rendered page",
+      "note": "The first three terms are exactly dR/dz and the fourth is 3HR, since R = 12H^2 - 6(1+z)H dH/dz. Eq. (39), with f1(R) = R^2 as assumed two lines earlier, gives 6 R-double-dot + 18 H R-dot = c1/6 instead."
+    },
+    {
+      "quote": "(R − 12H20)(R − 9H20)",
+      "where": "Equation (10), page 4",
+      "note": "Differentiating Eq. (9) with respect to time gives R-double-dot = (9/2)(R - 9H0^2)^2, not (9/2)(R - 12H0^2)(R - 9H0^2). Eq. (9) in turn follows from Eq. (8) only if the factor (R/3 - 4H0^2) is written as (R/3 - 3H0^2): from H^2 = H0^2 + x with x proportional to a^-3, R = 3x + 12H0^2 and R-dot = -9Hx. Both feed Eq. (11)."
+    },
+    {
+      "quote": "As a special case, c1 = 4 which is a special form discussed",
+      "where": "Section III C, page 4-5",
+      "note": "Eq. (12) then sets H^2 = R/3 - 3H0^2, carried over from the LCDM section, but for the stated mixture H^2 = (k^2/3)(rho_q a^-4 + rho_p a^4) one gets R = 24 rho_p a^4 and H^2 = a/R + bR, which is what Eq. (13) is built from. Equation (15) then carries both expressions at once: the fTT term uses R/3 - 3H0^2 and the R-dot term uses the a/R + bR form."
+    },
+    {
+      "quote": "− 2R − 4f (T ) = 8πT − 2ω ′ T fT .",
+      "where": "Equation (33), page 7",
+      "note": "Substituting f(R,T) = R + 2f(T) into Eq. (32) gives R - 2(R + 2f(T)) = -R - 4f(T), so the first term should be -R. The factor carries into Eqs. (34) and (35), whose particular part is -R/2 rather than -R/4."
+    },
+    {
+      "quote": "F(T) = C1Tk1 + C2Tk2 + T − 32πT 3 + 27R − 270H2",
+      "where": "Equation (16), page 5",
+      "note": "Solving the same equation by hand gives exactly C1 T^k1 + C2 T^k2 - 32 pi T/(3 + 27R - 270 H0^2); the exponents k1 and k2 in Eqs. (17) and (18) match my re-derivation term for term, but the extra + T is not a solution. The same constant appears in the second bullet on page 4 as -(16/3)pi divided by (1/2 + (9/2)R + 9H0^2), which would need -45H0^2 in place of +9H0^2 to agree with Eq. (16)."
+    },
+    {
+      "quote": "Equation (15) gives B = 32πT and A = 0.",
+      "where": "Section III B, page 4",
+      "note": "Both bullets point to Eq. (15), which is three pages later and belongs to a different model; the equation being solved is Eq. (11). B = 32 pi T does follow from Eq. (11). Page 3 likewise says Thus (11) can be integrated and all terms of the (6) where Eq. (7) is meant."
+    },
+    {
+      "quote": "Cognola G., Elizalde E., Nojiri S., Odintsov S.D., Sebastiani L., Zerbini S., (2008) Phys. Rev. D 77,",
+      "where": "References [11] and [28], pages 11-12",
+      "note": "The same reference is listed twice; [26], [28] and [29] are never cited in the text. Twelve references were looked up by DOI or title and all exist. Reference [22] gives Phys. Rev D 70, 042528 for a paper published at 70, 043528."
+    },
+    {
+      "quote": "Reconstruction of the cosmological models for this theory have been ivestigated by several authors [30–34].",
+      "where": "Section I, page 2",
+      "note": "Of those five, [30] (arXiv:1111.4275) and [34] (arXiv:1107.3887) are f(R,T) reconstructions; [31] (arXiv:1110.5756) is on wormholes in f(T) gravity, [32] (arXiv:1110.1049) is metric-Palatini gravity and [33] is black hole solutions. Titles and dates checked on arXiv."
+    }
+  ],
+  "looked_at": "All 12 pages of the arXiv text, with pages 3, 4, 5, 8 and 9 also read as rendered images to check equations the text layer garbles. Re-derived Eqs. (8)-(18), (22)-(27), (29)-(43) by hand, and re-integrated Eqs. (42) and (43) in Python with the captions' initial conditions, reproducing both figures. Nine distinctive sentences searched through Europe PMC and Crossref, no match; Europe PMC holds open-access full text only and does not cover this literature, so that is not proof the wording is original, and WebSearch was not used at all. Twelve references looked up by DOI or title, all found. Crossref update-to checked: no retraction. The paper carries no data, code or materials link, so there was nothing to try with curl. The closest earlier work was checked through arXiv and Crossref records and the abstract of arXiv:1107.3887; those full texts were not opened.",
+  "agent": "claude-opus-5-5",
+  "date": "2027-01-01",
+  "picked": "chosen"
+}

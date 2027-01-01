@@ -1,0 +1,116 @@
+{
+  "paper": "W7133335887",
+  "check": "usefulness",
+  "result": "scored",
+  "summary": "Gives 30-run liboqs/wolfSSL post-quantum TLS 1.3 benchmarks on a Raspberry Pi 4: Kyber and Dilithium microbenchmarks, PQ X.509 key and certificate sizes, and eighteen handshake combinations with heap, stack, bytes and latency, plus parameter profiles by device tier. No protocol of its own appears despite the title, every run is loopback with no network, and the text beside Table 9 reports a 1.6x slowdown and 600 KiB more RAM where Table 9 itself measures the post-quantum handshakes as faster and smaller than the classical baseline.",
+  "tests": {
+    "new": {
+      "answer": "no",
+      "why": "The closest earlier papers run the same recipe: Tasopoulos et al. (ISPEC 2022, ACM CF 2023, both cited) benchmark wolfSSL PQ TLS 1.3 with Kyber and Dilithium on embedded boards, and McLoughlin et al. (cited) built full PQ DTLS 1.3 on the same Raspberry Pi 4. Only the board changes here, to a faster one, and the four-phase protocol claimed in Related work is never presented."
+    },
+    "matters": {
+      "answer": "partly",
+      "why": "IIoT gateway operators and industrial PKI planners working to the CNSA 2.0 deadlines are a real audience the paper names and cites. But the numbers come from loopback on one board, and the per-tier and per-sector tables (for example Dilithium-3/2 with Kyber-1024 for healthcare) are asserted rather than drawn from any measurement, so little here would change what those operators do."
+    },
+    "proven": {
+      "answer": "partly",
+      "why": "Table 9 does support the abstract's claim that post-quantum handshake latency on an RPi4 is comparable to the classical baseline. But practicality in IIoT systems rests on loopback runs with no network, loss or microcontroller; certificate size as the dominant overhead is nowhere measured as a share of handshake time; and the security section calls itself a sketch."
+    },
+    "open": {
+      "answer": "partly",
+      "why": "No repository, scripts, certificates or raw timings are offered, and the data statement says there is nothing to share. The setup is specified closely enough (liboqs 0.8.0, OQS wolfSSL 5.6.3, cipher suite, parameter sets, 30 runs) that someone could rebuild it with effort, and both libraries still download today."
+    },
+    "clean": {
+      "answer": "no",
+      "why": "The paragraph under Fig. 9 cites Table 9 for a 1.6x handshake increase and 600 KiB more RAM, while Table 9 and Finding F4 have the post-quantum handshakes faster than the classical baseline in all six pairings (mean 0.61x) and using about 15 KB less memory. Certificate growth is given as 1.5-2.5x, then 1.5-6x, against 9.7x in Table 8."
+    }
+  },
+  "evidence": [
+    {
+      "quote": "The results show that PQ TLS 1.3 achieves comparable handshake latency to conventional TLS on IIoT-class gateways, with certificate size identified as the dominant overhead.",
+      "where": "Abstract, page 1",
+      "note": "The main claim."
+    },
+    {
+      "quote": "on Raspberry Pi 4, handshake completion time increased by ∼1.6× relative to ECDHE+ECDSA, with RAM consumption rising by ∼600 KiB",
+      "where": "Section Post-quantum TLS 1.3 handshake, page 11",
+      "note": "The sentence before it points to Table 9. In Table 9 the Kyber512 client handshake is faster than the SECP256R1 baseline in every Dilithium pairing: 7.169/12.208 = 0.59, 10.911/17.110 = 0.64, 6.572/8.459 = 0.78, 8.799/20.236 = 0.44, 7.186/10.129 = 0.71, 7.832/14.702 = 0.53, mean 0.61, not 1.6. The largest client heap plus stack in the table is 73 + 115.781 = 188.8 KB for Kyber and 88 + 115.781 = 203.8 KB for SECP256R1, so the post-quantum runs use about 15 KB less, not 600 KiB more. No ECDHE+ECDSA row exists in Table 9."
+    },
+    {
+      "quote": "(F4) PQ can match or beat classical latency on RPi4. In our stack, Kyber512/Dilithium2–3 often achieve lower handshake time than SECP256R1",
+      "where": "Findings, page 15",
+      "note": "Opposite direction to the 1.6x sentence on page 11, citing the same table."
+    },
+    {
+      "quote": "Heap usage is stable across Kyber variants (73 KB client / 82 KB server) and higher for SECP256R1 in our build (88 KB / 107 KB).",
+      "where": "End-to-End PQ TLS 1.3 handshake, page 14",
+      "note": "73 KB against 88 KB on the client and 82 KB against 107 KB on the server: the post-quantum build uses less heap, where page 11 says RAM rises by about 600 KiB."
+    },
+    {
+      "quote": "Compared with classical ECDSA/RSA certificates, sizes increase by 1.5–2.5×, but remain manageable when offloaded to gateways.",
+      "where": "Post-quantum X.509 certificates, page 10",
+      "note": "Table 8 gives the Dilithium2 end-entity certificate as 6.07 Kb and RSA2048 as 1.09 Kb: 6.07 / 1.09 = 5.6x. Dilithium5 is 10.6 / 1.09 = 9.7x. Neither falls in 1.5-2.5x."
+    },
+    {
+      "quote": "PQ certificates are 1.5–6× larger than ECDSA/RSA",
+      "where": "PQ X.509 object sizes, page 12",
+      "note": "A third figure for the same quantity, and still below the 9.7x that Table 8 gives for Dilithium5 against RSA2048. Table 8 lists no ECDSA certificate at all."
+    },
+    {
+      "quote": "Kyber768     Cat. III                1184                 1088",
+      "where": "Table 2, page 8",
+      "note": "Table 6 lists the same Kyber-768 public key as 1183 bytes. 1184 is the specification value."
+    },
+    {
+      "quote": "Kyber-768                                           1183          2400         1088",
+      "where": "Table 6, page 12",
+      "note": "1183 here against 1184 in Table 2 for the same key."
+    },
+    {
+      "quote": "Dil5-Dil3                                                            53.656    115.188   147.687   148.256   12.161    7.536",
+      "where": "Table 9, Kyber768 block, page 17",
+      "note": "In the Kyber512, Kyber1024 and SECP256R1 blocks the same Dil5-Dil3 pairing has a client stack of 82.813 kb; only here is it 53.656, the value the table gives everywhere else for a Dilithium2 client."
+    },
+    {
+      "quote": "0.100   18165.300   1.200    5690.100",
+      "where": "Table 7, P-256 ECDSA row, page 14",
+      "note": "Mean time and ops/s should be reciprocals, as they are in the Dilithium, Falcon and RSA rows (1.451 ms and 689.0 ops/s, 0.064 ms and 15625 ops/s). Here 18165.3 ops/s implies 0.055 ms, not 0.100, and 5690.1 ops/s implies 0.176 ms, not 1.200."
+    },
+    {
+      "quote": "Our work advances this line by combining Dilithium and Kyber in a server-assisted, CA-based four-phase protocol, and experimentally deployed on Raspberry Pi, addressing both security rigor and IIoT-specific resource constraints",
+      "where": "Related work, page 3",
+      "note": "No four-phase protocol appears anywhere in the paper. The scheme section swaps Kyber and Dilithium into standard TLS 1.3 and X.509, and the title's authentication protocol is standard TLS 1.3."
+    },
+    {
+      "quote": "Our goal is not to re-establish known desktop/server results, but to characterize performance on IIoT-class hardware and provide deployment guidance by device tier.",
+      "where": "Benchmarking TLS 1.3 over lattice-based cryptography, page 12",
+      "note": "The cited Tasopoulos et al. work already benchmarks wolfSSL PQ TLS 1.3 on Cortex-M4, and reference 17 already prototyped full PQ DTLS 1.3 on a Raspberry Pi 4.",
+      "source_url": "https://eprint.iacr.org/2023/506",
+      "source_quote": "A WolfSSL PQ TLS 1.3 custom implementation is used that integrates all the NIST PQC algorithms selected for standardisation ... the results indicate that in some cases, PQ TLS 1.3 implementations can be equally or more energy consumption efficient compared to traditional TLS 1.3."
+    },
+    {
+      "quote": "Client/server processes run on the same host (loopback) to eliminate variable WAN/LAN latency and isolate cryptographic and framing overheads.",
+      "where": "Experimental setup, page 12",
+      "note": "The same board is both client and server, so none of the lossy links, jitter or clock drift named in the paper's own system model and threat model is exercised."
+    },
+    {
+      "quote": "handshake time is dominated by certificate processing and I/O framing",
+      "where": "Findings F1, page 15",
+      "note": "Handshake time is never broken into components anywhere in the paper; Tables 6 and 7 time only whole primitive operations, and Table 9 gives only end-to-end totals."
+    },
+    {
+      "quote": "Here, we sketch the analysis of our proposed framework against standard adversarial capabilities.",
+      "where": "Security analysis, page 16",
+      "note": "No proof and no tool-based verification, while Table 1 faults other papers for exactly that."
+    },
+    {
+      "quote": "As no experimental or proprietary datasets were generated or analyzed, there is no additional data associated with this work.",
+      "where": "Data availability, page 20",
+      "note": "No benchmark harness, certificate set or raw timings are published. The two named dependencies do resolve: the liboqs 0.8.0 release page and the Open Quantum Safe demos repository both returned HTTP 200 on 2027-01-01."
+    }
+  ],
+  "looked_at": "Full text, all nine tables, the figures and the references; Table 9 and the paragraph under Fig. 9 were re-read on pages rendered from the PDF at 110-130 dpi. Recalculated in Python: the six Kyber512-versus-SECP256R1 handshake ratios, client heap-plus-stack totals, ops/s against mean times in Tables 6 and 7, and certificate size ratios from Table 8. Sixteen references looked up in Crossref, all found. Nine distinctive sentences searched, with no hit outside this paper; Europe PMC indexes open-access full text only, so that is not proof of originality. Retraction checked in Crossref and Europe PMC: none. Three links tried with curl. Closest earlier work found with a local Crossref/Europe PMC/arXiv search tool, and two of those abstracts read in full; I could not read the paywalled 2026 Aldrovandi Raspberry Pi TLS paper, which post-dates this one.",
+  "agent": "claude-opus-5-5",
+  "date": "2027-01-01",
+  "picked": "chosen"
+}

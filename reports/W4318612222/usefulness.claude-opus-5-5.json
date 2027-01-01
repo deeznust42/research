@@ -1,0 +1,106 @@
+{
+  "paper": "W4318612222",
+  "check": "usefulness",
+  "result": "scored",
+  "summary": "Gives a matched 1990-2021 Landsat land-cover series for Islamabad and tehsil Rawalpindi, with per-year accuracy figures, transition areas and correlations against census population. Several Islamabad series already exist and the method is off-the-shelf. The \"nexus\" rests on correlating a monotone built-up curve with a population series interpolated from three censuses. Derived numbers in the conclusion and Fig. 13 disagree with the paper's own tables. No classified maps, training samples or code are shared.",
+  "tests": {
+    "new": {
+      "answer": "partly",
+      "why": "Hassan et al. 2016 (SpringerPlus, 1992-2012), Shah et al. 2021 (Env. Sustain. Indic., 1979-2019) and Liu & Jiang 2021 (GeoJournal) already map Islamabad over the same decades with the same supervised classification, as does the uncited Land 2020 ICT study. Added here: a matching Rawalpindi tehsil series, genuinely absent from the literature, and a correlation whose direction was predictable."
+    },
+    "matters": {
+      "answer": "partly",
+      "why": "Real bodies are named with concrete numbers, the RDA's 200-plus unapproved housing societies and the CDA's NOC figures, and dozens of localities where built-up grew are listed, which a planning office could use. But the stated payoff is that results \"may be helpful in policymaking\", no threshold or decision is attached, and nothing shown would change what a planner does."
+    },
+    "proven": {
+      "answer": "partly",
+      "why": "The land-cover quantification is backed by per-year accuracy and kappa. The title's \"nexus\" is not: r comes from 7-8 land-cover years against a population series with only two censuses inside the window, the rest interpolated and forecast, so two smooth monotone curves are correlated and co-trending alone gives r near 0.98. The Rawalpindi vegetation doubling is one unexplained step."
+    },
+    "open": {
+      "answer": "partly",
+      "why": "Inputs are fully identified and free: satellite, sensor, path/row 150/37 and an exact date per year, with earthexplorer.usgs.gov and pbs.gov.pk both returning HTTP 200 when tried. None of the authors' own outputs are available: no classified rasters, no training polygons, no code, and the \"Annex A\" the text cites to defend a disputed result is absent from the open-access record."
+    },
+    "clean": {
+      "answer": "partly",
+      "why": "Core tables hold: all 15 year-columns in Tables 4 and 5 sum exactly to 906 and 1616 km2, every abstract percentage reproduces, and all 20 p-values in Tables 6 and 7 reproduce from r. The slips are derived restatements: the conclusion's 248% Rawalpindi built-up rise is 280% from its own Table 5, Fig. 13 puts 2650 persons/km2 at 2019 where the text says 2017, three text kappas differ from Table 3."
+    }
+  },
+  "evidence": [
+    {
+      "quote": "The main objective of this study was a comparative assessment and quantification of LULC changes in relation to population growth and urbanization from 1990 to 2021 with the help of satellite imagery and population data in planned and unplanned cities.",
+      "where": "Abstract, page 1",
+      "note": "The main claim. The quantification half is evidenced; the \"in relation to population growth\" half rests only on a Pearson correlation described below."
+    },
+    {
+      "quote": "The observed increase in built up area for Islamabad was 348% and 248% for Rawalpindi.",
+      "where": "Section 5 Conclusions, page 13",
+      "note": "Table 5 gives Rawalpindi built-up as 60 km2 in 1990 and 228 km2 in 2021: (228-60)/60 = 2.80 = 280%, not 248%. From the percentages the same sum gives (14.1-3.7)/3.7 = 281%. Islamabad checks out: (233-52)/52 = 348%. No base in the paper yields 248% (that would need a 1990 built-up of 65.5 km2; 65.5 is the 1990 bare-land percentage for Rawalpindi)."
+    },
+    {
+      "quote": "but due high rate of urbanization Islamabad crossed the Rawalpindi and reached to 2650 person per square kilometer in 2017",
+      "where": "Section 4.5, page 13",
+      "note": "Read on the rendered page 14 (Fig. 13): the 2650 label sits on the 2019 tick, not 2017. The paper's own Islamabad 2017 census count of 2,001,579 over its stated 906 km2 gives 2,209 persons per km2. The 2027 figures do reconcile: 3313 x 906 = 3,001,578, inside the stated 2.8-3.1 million, and 2588 x 1616 = 4,182,208, matching Fig. 12's 4,181,689 forecast."
+    },
+    {
+      "quote": "Overall accuracy results were 95.2%, 90.4%, 96.7%, 96.9%, 85.1%, 90.8%, 98% with Kappa Coefficient results 0.91, 0.86, 0.94, 0.95, 0.80, 0.87 and 0.97 respectively.",
+      "where": "Section 4.1.2, page 6",
+      "note": "Table 3's Rawalpindi row reads 0.91, 0.87, 0.95, -, 0.96, 0.8, 0.87, 0.97. Dropping the dash, three of the seven disagree with the text: 0.86 vs 0.87, 0.94 vs 0.95, 0.95 vs 0.96. Islamabad has one such case too, 0.82 in Section 4.1.1 against 0.83 in Table 3 for 2010."
+    },
+    {
+      "quote": "Bare land was changed to vegetation class by 534.4 km2 and about 124.3 km2 area has been changed from bare land to built-up class. Vegetation to bare land transformation was recorded 70.4 km2 and vegetation to built-up conversion was noted 46.5 km2.",
+      "where": "Section 4.3.2, page 10",
+      "note": "Read on the rendered page 11, Fig. 9 gives all twelve transitions. Bare land loses 124.3 + 10.7 + 534.4 = 669.4 and gains 70.4 + 6.3 + 1.1 = 77.8, a net -591.6 km2; Table 5 has bare land going 1058 to 518, a net -540. Water: Fig. 9 gives -4.8, Table 5 gives -23. Built-up does reconcile (+169.7 against +168). Each set balances to zero on its own, so the two are internally consistent but not with each other. Fig. 9 also reads 46.6 where the text says 46.5."
+    },
+    {
+      "quote": "Vegetation showed an increment of 4.7% for Islamabad and 24.5% for Rawalpindi.",
+      "where": "Abstract, page 1",
+      "note": "These are percentage points (50.2 to 54.9, and 27 to 51.5) and both are right. The conclusion states the same Islamabad quantity as \"the overall increase was recorded at 9%\", which is the relative change (497/455 = 1.092). Neither statement says which basis it uses."
+    },
+    {
+      "quote": "Accuracy assessment was carried out by collecting ground truth samples for 1990, 1995, 2000, 2008, 2010, 2015, 2019, and 2021 imageries",
+      "where": "Section 3.3, page 5",
+      "note": "Rawalpindi has no 2008 entry in Table 3 (a dash) and no 2008 column in Table 5, and 2008 is missing from the Rawalpindi map list in Section 4.2.2. Section 6 explains only the 2005 gap, not this one. The same sentence sources ground truth for 1990 and 1995 from \"Google Earth's archived imageries\", whose archive does not reach those years for this area."
+    },
+    {
+      "quote": "Population data from 2017 till 2021 was projected/forecasted with the help of Microsoft Excel's Exponential Smoothing Forecast tool.",
+      "where": "Section 3.4, page 5",
+      "note": "With censuses only at 1981, 1998 and 2017, every population value the correlation uses between those dates comes from the constant-growth formula of Eq. 1 and the rest from this forecast, so the series is a smooth monotone curve by construction. Correlating it with a monotone built-up curve over 7-8 points gives r near 0.98 whether or not a relationship exists. No detrending, lag or alternative driver is tested."
+    },
+    {
+      "quote": "In 2015, the percentages of vegetation cover, water bodies, built-up and bare land were 58.8% (951 km2), 2.1% (34 km2), 10.4% (168 km2), and 28.7% (463 km2), respectively.",
+      "where": "Section 4.2.2, page 8",
+      "note": "Rawalpindi vegetation runs 27, 37.3, 29.9, 25.4, 58.8, 53.9, 51.5 percent. The \"almost double\" conclusion comes entirely from the 2010 to 2015 step, 410 to 951 km2, in which bare land falls 976 to 463. The 2010 image is 14 March and the 2015 image 13 April, a month apart in spring green-up, and Section 3.1 itself cites \"the rabi crops and prevailing vegetation\" as a reason for the March-April window. The swing is never discussed."
+    },
+    {
+      "quote": "The outcomes of this study may be helpful in policymaking for better planning and management of land use land cover and urban sprawl in the context of sustainable development goals.",
+      "where": "Abstract, page 1",
+      "note": "The stated payoff names no user and no decision. The conclusion does better, citing RDA and CDA figures on unapproved housing, which is why this is partly and not no."
+    },
+    {
+      "quote": "The current study results for the year 1995 differ from Ref. [29], wherein the LULC in 1992 recorded 18.09% as built-up, however for comparison purpose, the real time imageries of the study area are shown in the Annex A as supplementary material of the paper.",
+      "where": "Section 4.2.1, page 6",
+      "note": "This paper gives 8.6% built-up for Islamabad in 1995 against Hassan et al.'s 18.09% for 1992, and Section 4.2.1 also notes Shah et al. [95] report 52.2% built-up for 2019 where this paper gives 23.4%. Neither gap is resolved. The Annex A offered as the resolution is not attached to the open-access record: the Europe PMC entry reports hasSuppl: N and the JATS XML has no supplementary-material element.",
+      "source_url": "https://www.ebi.ac.uk/europepmc/webservices/rest/search?query=DOI:%2210.1016/j.heliyon.2023.e13297%22&resultType=core&format=json",
+      "source_quote": "'hasSuppl': 'N'"
+    },
+    {
+      "quote": "Data included in article/supp. material/referenced in article.",
+      "where": "Data availability statement, page 14",
+      "note": "No repository, DOI or link for the authors' own outputs. The raw inputs are recoverable because Table 1 names satellite, sensor and acquisition date and gives Path/Row = 150/37; earthexplorer.usgs.gov returned HTTP 200 and 95,444 bytes when fetched, and www.pbs.gov.pk returned HTTP 200."
+    },
+    {
+      "quote": "Maximum likelihood algorithm and confusion matrix were employed for classification and accuracy assessment.",
+      "where": "Abstract, page 1",
+      "note": "No confusion matrix appears anywhere in the paper. Table 3 reports only overall accuracy and kappa; two producer accuracies (71% built-up 2000, 67% bare land 2015) are mentioned in the text with no table behind them."
+    },
+    {
+      "quote": "Zhang X.Q. The trends, promises and challenges of urbanisation in the world. Habitat Int. 2016;54:241-252.",
+      "where": "Reference 6, page 15",
+      "note": "Reference 10 is the same work again (\"Zhang X.Q.J.H.i. 2016. The Trends, Promises And Challenges Of Urbanisation In The World; pp. 241-252. 54.\"). About eleven such duplicate pairs appear in the 103-item list, including 5 and 15, 7 and 16, 29 and 63, 38 and 100, 51 and 82, 65 and 69, 71 and 97, 79 and 85, 80 and 81, 91 and 93. Duplicates, not missing references."
+    }
+  ],
+  "looked_at": "Full text, all seven tables and all thirteen figures of the Heliyon paper, read from the Europe PMC JATS XML (PMC9905946) and from the publisher PDF, with pages 10, 11, 13 and 14 rendered as images to read Figs. 7, 9, 12 and 13 (the publisher site itself returned HTTP 403). Recalculated in Python: every area column of Tables 4 and 5 against the stated city areas, every percentage, all six derived percentages in the conclusion, both change-detection matrices against the class-area tables, the 1990 and 2017 population densities from the stated censuses and areas, and all 20 Pearson p-values in Tables 6 and 7 from r at n=8 and n=7. Eight distinctive sentences searched with Europe PMC full text; each returned only this paper. Two of those also searched on the open web, with no match. Europe PMC indexes open-access full text only, so no hit there is not proof a passage is original, and no search of subscription full text was possible. Twelve references looked up in Crossref, Europe PMC and arXiv: ten found directly; Rosenfield and Fitzpatrick-Lins 1986 confirmed in the USGS Publications Warehouse and Khan 2021 confirmed in PubMed (PMID 34793423); one more, Badamasi and Yelwa 2010 in a Nigerian local journal, was not pursued further. Retraction checked through Crossref update-to and Europe PMC: none. Data and code links tried with curl: earthexplorer.usgs.gov and pbs.gov.pk return HTTP 200, the DOI resolves to ScienceDirect which returns 403, and the cited Annex A supplementary is absent from the open-access record. Closest earlier work read or checked: Hassan et al. 2016 (10.1186/s40064-016-2414-z), Shah et al. 2021 (10.1016/j.indic.2021.100108), Liu and Jiang 2021 (10.1007/s10708-020-10172-w) and the uncited Land 2020 ICT study (10.3390/land9040123). An SSRN preprint of this same paper exists (10.2139/ssrn.4261709) and is treated as the authors' own.",
+  "agent": "claude-opus-5-5",
+  "date": "2027-01-01",
+  "picked": "chosen"
+}

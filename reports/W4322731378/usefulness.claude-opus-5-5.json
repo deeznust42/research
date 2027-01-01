@@ -1,0 +1,91 @@
+{
+  "paper": "W4322731378",
+  "check": "usefulness",
+  "result": "scored",
+  "summary": "Gives a pose-only sign language recognition pipeline (65 MediaPipe Holistic keypoints into a ResGCN with bottleneck blocks and residual connections) plus benchmark numbers on three WLASL subsets and LSA-64, an ablation, and a parameter/FLOP/inference comparison against I3D. Nothing is released: no code, trained model or extracted poses. The architecture is taken from published action-recognition work, and close earlier ST-GCN-on-sign-skeleton papers are not cited. Headline top-1 numbers hold together; five secondary numbers disagree between tables, figure and text.",
+  "tests": {
+    "new": {
+      "answer": "partly",
+      "why": "The architecture is ResGCN from Song et al. (ACM MM 2020, ref [43]) applied to sign keypoints, and the jump over earlier pose-based methods is large; but ST-GCN on sign skeletons already existed (de Amorim et al., arXiv:1901.11164, 2019; Vazquez-Enriquez et al., CVPRW 2021), neither is cited, nor is the original ST-GCN paper used as the ablation baseline."
+    },
+    "matters": {
+      "answer": "yes",
+      "why": "Groups building isolated sign language recognition on edge devices are a real, named audience, and the result changes which modality they would pick: a pose-only model that matches or beats appearance-based models at a twentieth of the parameters. A deaf-services provider is named as the domain collaborator, and the low accuracy of pose-based methods is a documented gap."
+    },
+    "proven": {
+      "answer": "partly",
+      "why": "Top-1 gains on three WLASL subsets and LSA-64 follow from Tables 6, 7 and 9, but the efficiency half is weaker than stated: 1.95 GFLOPs and 0.040 s are model-only and leave out the MediaPipe pose extraction, the text's 0.50 s for I3D disagrees with Figure 8's 0.55 s behind the 13.6x claim, and 'outperformed all the methods' on LSA-64 is contradicted by SPOTER at 100.00 in Table 7."
+    },
+    "open": {
+      "answer": "partly",
+      "why": "No code, trained model or extracted pose data is offered, and the only links in the paper are to MediaPipe (now 404), the World Federation of the Deaf and the collaborator's site; but WLASL and LSA-64 are public, ResGCN is public, and Tables 3 to 5 with the hyperparameter list give enough to re-implement it with effort."
+    },
+    "clean": {
+      "answer": "partly",
+      "why": "Main top-1 numbers agree across abstract, text, Table 6 and Table 9, and the five headline gains recompute exactly. Five secondary numbers disagree: 21,803 against 21,083 videos, split totals 13,174 against 13,168, 94.16 against 94.61, 0.50 s against 0.55 s, and Table 4 summing to 500,680 against 0.62 million. Eight sentences searched, eleven references found, not retracted."
+    }
+  },
+  "evidence": [
+    {
+      "quote": "Our proposed model outperforms previous SOTA pose-based methods by providing a relative improvement of 8.91%, 27.62%, and 26.97% for WLASL-100, WLASL-300, and WLASL-1000 subsets.",
+      "where": "Abstract, page 1",
+      "note": "Recomputed from Table 6 top-1: 72.09 - 63.18 = 8.91, 71.40 - 43.78 = 27.62, 61.83 - 34.86 = 26.97. The three figures are the absolute differences in percentage points, not relative improvements, which would be 14.1%, 63.1% and 77.4%."
+    },
+    {
+      "quote": "model outperformed all the methods by establishing SOTA test accuracy of 100%",
+      "where": "Section IV-C, page 8",
+      "note": "Table 7 on page 9 lists SPOTER [17] at 100.00 plus or minus 0 on LSA-64 as well, so the table does not show a result above every method it lists."
+    },
+    {
+      "quote": "Constituting improved computational efficiency by 20× reduc- tion in the number of model parameters, 2.68× reduction in FLOP computations, and 13.6× reduction in inference time.",
+      "where": "Section I, contributions, page 2",
+      "note": "12.4/0.62 = 20.0 and 5.22/1.95 = 2.68 check out. 13.6 needs Figure 8's 0.55 s for I3D (0.55/0.0404 = 13.61); the text's 0.50 s and 0.040 s give 12.5."
+    },
+    {
+      "quote": "SIGNGRAPH took 0.040 seconds to process each video and required 1.95 GFLOPs on average, Whereas ... the I3D took 0.50 seconds and required 5.22 GFLOPs on average.",
+      "where": "Section VI, page 10",
+      "note": "Figure 8 on the same page shows the I3D average inference time as 0.55, not 0.50. The 1.95 GFLOPs come from a FLOP profiler run on the model, so the MediaPipe Holistic pose extraction that must run on all 64 frames first is not in either the FLOPs or the 0.040 s, while I3D's 0.50 s is end to end from video."
+    },
+    {
+      "quote": "WLASL [15] 2020 American RGB 2000 119 21,803",
+      "where": "Table 1, page 3 (read on the page rendered from the PDF, the tables are images)",
+      "note": "Table 2 on page 4 gives WLASL-2000 as 21,083 videos. The two tables differ by 720 for the same dataset."
+    },
+    {
+      "quote": "WLASL-1000 8978 2320 1876",
+      "where": "Table 5, page 8 (read on the rendered page)",
+      "note": "8978 + 2320 + 1876 = 13,174, while Table 2 on page 4 gives WLASL-1000 as 13,168 videos. The WLASL-100 and WLASL-300 rows do match: 1442 + 338 + 258 = 2,038 and 3548 + 901 + 668 = 5,117."
+    },
+    {
+      "quote": "SIGNGRAPH (ours) 72.09 88.76 92.64 71.40 92.26 94.16 61.83 85.87 91.04",
+      "where": "Table 6, page 9 (read on the rendered page)",
+      "note": "Table 8 on page 11 reports the same quantity, SIGNGRAPH trained and tested on WLASL-300 at top-10, as 94.61. Both are exact fractions of the 668 test videos (629/668 = 94.16%, 632/668 = 94.61%), so they are two different counts for one cell."
+    },
+    {
+      "quote": "For the WLASL- 100 subset, SIGNGRAPH has only 0.62 million parameters, I3D has 12.4 million parameters",
+      "where": "Section VI, page 10",
+      "note": "Table 4 lists the per-module parameters of ResGCN-n39-R4, which is SIGNGRAPH: 4 + 40,900 + 7,904 + 14,544 + 46,656 + 89,664 + 183,424 + 70,784 + 0 + 25,700 + 21,100 = 500,680, about 0.50 million, not 0.62 million."
+    },
+    {
+      "quote": "We use ResGCN [43] as baseline model for sign language recognition.",
+      "where": "Section III-G, page 6",
+      "note": "Closest earlier work read for this: Song et al., ACM MM 2020 (the architecture itself, cited), de Amorim et al. 2019 arXiv:1901.11164 (ST-GCN on sign skeletons, not cited) and Vazquez-Enriquez et al., CVPRW 2021 (multi-scale ST-GCN for isolated SLR, not cited). The ablation baseline 'the original ST-GCN model' has no citation of its own.",
+      "source_url": "http://arxiv.org/abs/1901.11164v2",
+      "source_quote": "We propose a new approach of Spatial-Temporal Graph Convolutional Network to sign language recognition based on the human skeletal movements."
+    },
+    {
+      "quote": "Available: https://google.github.io/mediapipe/solutions/holistic",
+      "where": "Reference [42], page 12",
+      "note": "Tried with curl: this link now returns 404, the World Federation of the Deaf link and the collaborator's link return 200. There is no data, code or model link anywhere in the paper."
+    },
+    {
+      "quote": "support provided by DeafTawk",
+      "where": "Acknowledgment, page 12",
+      "note": "The named collaborator is a deaf-services provider, which is the clearest evidence in the paper of a real audience for the work."
+    }
+  ],
+  "looked_at": "Full text read in four passes, plus all nine tables and nine figures read on pages rendered from the PDF at 130 dpi because the tables are images and pdftotext returns only their captions. Recalculated in Python: the five headline gains, the 20x/2.68x/13.6x efficiency ratios, the three split totals, the Table 4 parameter sum, and the accuracy percentages against the test-set sizes. Eight distinctive sentences searched in Europe PMC open-access full text and Crossref, no match, which is not proof of originality since Europe PMC indexes open-access full text only and no general web search tool was used. Eleven references looked up in Crossref: all found except the LSA64 CACIC 2016 proceedings paper and a PhD thesis, neither type being indexed there. Crossref retraction check on the DOI: none. The three web links in the paper tried with curl. Crossref, Europe PMC and arXiv searched for the closest earlier work, with abstracts of two uncited ST-GCN sign-language papers read, and the MOPGRU numbers in Table 6 and Table 7 checked against its open-access full text (WLASL100 63.18, LSA64 99.92, both copied correctly). OpenAlex was not available.",
+  "agent": "claude-opus-5-5",
+  "date": "2027-01-01",
+  "picked": "chosen"
+}

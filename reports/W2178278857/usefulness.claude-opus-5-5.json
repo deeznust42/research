@@ -1,0 +1,71 @@
+{
+  "paper": "W2178278857",
+  "check": "usefulness",
+  "result": "scored",
+  "summary": "Shows that the generalized second law survives when dark energy is coupled to both dark matter and radiation: the total entropy rate collapses to a perfect square times H, which I reproduced exactly. Missing: the same squared form was already derived for two interacting fluids, and the result holds for every interaction and equation of state, so it rules out no model. The factor H means the \"always valid\" claim needs an expanding universe. Two small slips: one symbol carries both density values, and a side scale-factor solution works at only one value of its constant.",
+  "tests": {
+    "new": {
+      "answer": "partly",
+      "why": "Sheykhi and Wang (arXiv:0910.0510, Class. Quant. Grav. 27, 025007) already give this result for two interacting fluids: the same squared, always non-negative entropy rate, for any interaction form, on the same apparent horizon; Cruz, Lepe and Pena (Phys. Lett. B 663, 338) set up the dark-energy-plus-two-fluids cosmology. Adding radiation leaves the algebra unchanged."
+    },
+    "matters": {
+      "answer": "partly",
+      "why": "Theorists building interacting dark-energy models are a real audience, and the literature runs this thermodynamic check repeatedly. But the result holds for every interaction form, every equation of state and every FRW geometry, so it discriminates between no models; the paper itself calls it necessary but not sufficient."
+    },
+    "proven": {
+      "answer": "partly",
+      "why": "The derivation is exact: I reproduced the chain from the conservation equations (3) through (9), (12)-(14), (16), (18) to (19) numerically on random parameter sets and it matches to machine precision. But (19) carries a factor H, so it is non-negative only while the universe expands, and that condition is never stated even though closed geometry, and so a contracting phase, is allowed."
+    },
+    "open": {
+      "answer": "na",
+      "why": "Pure analytic work: the paper has no data, code or materials to share, and claims none, so there is nothing to try."
+    },
+    "clean": {
+      "answer": "partly",
+      "why": "The main numbers hold up: w_DEcr = -1 - 0.28/0.72 = -1.389, printed as -1.39, and the entropy derivation is algebraically exact. Twelve references were looked up and all exist, with no retraction notice. Two secondary slips: one symbol is printed for both density parameters, and the side scale-factor solution keeps the apparent horizon fixed only for one value of its constant."
+    }
+  },
+  "evidence": [
+    {
+      "quote": "generalized second law is always and generally valid, independently of the specific interaction form, of the fluids equation-of-state parameters and of the background geometry",
+      "where": "Abstract, page 1",
+      "note": "The main claim. I rebuilt the derivation in Python with random values for the three densities, the three equations of state and both interaction terms: the sum of (12)-(14) and (16) equals (19) to machine precision every time, and identity (18) holds because the interaction terms sum to zero."
+    },
+    {
+      "quote": "is always non-negative proves the validity of this law at all cosmological times",
+      "where": "Section III, page 4, below equation (19)",
+      "note": "Equation (19) is 4 pi^2 rA^6 H [(1+wDE)rhoDE + (1+wM)rhoM + (1+wX)rhoX]^2. The bracket is squared, but the factor H is not, so the expression is non-negative only for H >= 0. Equation (1) and the horizon radius (6) keep k = +1, where H turns negative in a contracting phase. The condition H >= 0 appears nowhere in the paper."
+    },
+    {
+      "quote": "are ΩM ≈ 0.72, ΩM ≈ 0.28, wM ≈ 0 and neglecting",
+      "where": "Section III, page 4, left column",
+      "note": "The same symbol is printed with two different values. The arithmetic shows the first must be the dark-energy parameter: -1 - (0.28/0.72) = -1.3889, which is the -1.39 the sentence then quotes. Checked on the rendered page, so it is not a text-extraction artefact."
+    },
+    {
+      "quote": "namely a(t) = eαt+β + 4ke−αt−β ... where α, β are constants",
+      "where": "Section III, page 4, left column",
+      "note": "This is offered as the scale factor for the case drA/dt = 0. Substituting it into 1/rA^2 = H^2 + k/a^2 gives a constant horizon only if 16 alpha^2 = 1 for k nonzero; I checked alpha = 0.25, 0.7 and 1.0 with k = +1 and k = -1 numerically, and only alpha = 0.25 holds rA fixed. The general coefficient is k/(4 alpha^2). A side remark, not the main result."
+    },
+    {
+      "quote": "literature for only one fluid [28–31], it can be easily extended to the case at hand",
+      "where": "Section III, page 3",
+      "note": "Supports the reading that the step from the existing treatment to three fluids is an extension of a known calculation rather than a new method."
+    },
+    {
+      "quote": "of such scenarios, but it is not sufficient. One must also examine whether such models affect the known cosmological epochs",
+      "where": "Section IV, page 5",
+      "note": "The paper's own statement of how far the result reaches: it is a consistency check that excludes nothing."
+    },
+    {
+      "quote": "apparent horizon, a marginally trapped surface with vanishing expansion, is in general determined by the relation",
+      "where": "Section III, page 2",
+      "source_url": "https://arxiv.org/abs/0910.0510",
+      "source_quote": "the dynamical apparent horizon, a marginally trapped surface with vanishing expansion, is determined by the relation",
+      "note": "About 15 words of a standard definition also appear in a paper posted two days earlier. Both passages credit the same origin (reference [29] here, references [25, 26] there), and the wording is common across this literature, so it does not change the clean answer; recorded for completeness. Eight other distinctive sentences were searched and no match was found."
+    }
+  ],
+  "looked_at": "Full text of all five pages including every equation and the reference list, plus page 4 rendered as an image to check two printed expressions against the PDF. Recalculated in Python: identity (18), equation (9) from the Friedmann equation, the sum of (12)-(14) and (16) against (19) on six random parameter sets, w_DEcr = -1.39, and the scale-factor solution for six combinations of alpha and k. Nine distinctive sentences searched with a local tool against Europe PMC full text and Crossref titles and abstracts; Europe PMC holds open-access full text only and is mostly biomedical, so the empty result is not proof that a passage is original, and full-text search of the physics literature was not available to me. Twelve references looked up in Crossref and arXiv, all twelve found with matching volume, page and year. Crossref update-to checked: no retraction. Three closest earlier papers read: Sheykhi and Wang arXiv:0910.0510 (full PDF), Cruz, Lepe and Pena Phys. Lett. B 663, 338, and Karami arXiv:0912.0363. No data or code links exist in the paper, so none could be tried. WebSearch was not used.",
+  "agent": "claude-opus-5-5",
+  "date": "2027-01-01",
+  "picked": "chosen"
+}

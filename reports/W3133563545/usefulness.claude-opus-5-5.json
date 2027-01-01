@@ -1,0 +1,120 @@
+{
+  "paper": "W3133563545",
+  "check": "usefulness",
+  "result": "scored",
+  "summary": "Releases UFN, a downloadable 2,000-article Urdu news corpus labelled legitimate or not (1,032 and 968, exactly matching Table 3) plus WEKA models, and compares three classifiers with five ensemble methods on it and on the earlier Bend the Truth corpus. The corpus is machine-translated from an unnamed English corpus, the same recipe the cited earlier work reported as not working, and there is no significance test. The prose contradicts the tables on which ensemble wins on AUC and on whether every model scores higher on UFN.",
+  "tests": {
+    "new": {
+      "answer": "partly",
+      "why": "The corpus recipe is the one in Amjad, Sidorov & Zhila (2020), which the paper says it followed; Amjad et al. (2020) supplies the BET corpus; Kaur, Kumar & Kumaraguru (2020) already did multi-level voting for English. New here are a 2,000-article public Urdu corpus and the first Urdu run of Grading, Cascade Generalization and Ensemble Selection; that ensembles beat single models was expected."
+    },
+    "matters": {
+      "answer": "partly",
+      "why": "Urdu NLP researchers are a named group and the cited literature documents the shortage of annotated Urdu corpora, and they do get a working download. But the articles are Google-translated English news, the earlier study it follows concluded translated data does not transfer to real Urdu, and neither corpus contains social media text, so it changes little of what they do."
+    },
+    "proven": {
+      "answer": "partly",
+      "why": "Best ensemble beats best individual model on both corpora in Tables 5-7, so the headline holds. But the abstract's three-metric claim for Ensemble Selection and Vote fails on AUC, where Cascade Generalization scores highest (92.7, Table 6); no significance test, one 10-fold run, default WEKA parameters; and the claim that translation improves accuracy compares two different corpora."
+    },
+    "open": {
+      "answer": "yes",
+      "why": "The GitHub repository named in Data Availability answers 200 today and holds UFN.zip, whose archive index lists 2,000 .txt files, 1,032 under folder 0 and 968 under folder 1, matching Table 3 exactly, plus WEKA model archives for both corpora."
+    },
+    "clean": {
+      "answer": "partly",
+      "why": "Table numbers are mutually consistent and the released data matches Table 3, but the prose disagrees with the tables on which model has the best AUC and on whether every model scores higher on UFN, Table 7 gives MAE 12.2 against 12.7, 'almost double' describes a 6.9x ratio, and Eq. (1) defines balanced accuracy with the wrong denominators. Ten references exist; not retracted."
+    }
+  },
+  "evidence": [
+    {
+      "quote": "Our experiment results on two Urdu news corpora show the superiority of ensemble models over individual machine learning models.",
+      "where": "Abstract",
+      "note": "The main claim. On balanced accuracy the best ensemble does beat the best single model (UFN 89.3 vs 87.3, BET 83.3 vs 76.3), but per feature set it is mixed: with tri-grams SVM's 81.6 on UFN beats three of the five ensembles."
+    },
+    {
+      "quote": "Three performance metrics balanced accuracy, the area under the curve, and mean absolute error used to find that Ensemble Selection and Vote models outperform the other machine learning and ensemble learning models.",
+      "where": "Abstract",
+      "note": "Not supported on AUC: in Table 6 Cascade Generalization reaches 92.7 on UFN with IG and 92.0 with BoW, above Ensemble Selection's 88.4 and Voting's 84.1. Table 7 itself credits the best AUC to Cascade."
+    },
+    {
+      "quote": "Again, Ensemble Selection achieves the best AUC score using IG on UFN while Cascade Generalization achieves the best AUC using tri-gram features on BET.",
+      "where": "Results, 'Results and discussion of ensemble models'",
+      "note": "The two models are the wrong way round. Table 6: UFN with IG, Cascade 92.7 > Ensemble Selection 88.4; BET with tri-gram, Ensemble Selection 91.0 > Cascade 90.5. Table 7 and the sentence two lines earlier state it correctly."
+    },
+    {
+      "quote": "all the models perform betters on our designed machine-translated UFN corpus than the original news article’s corpus BET",
+      "where": "Results, 'Results and discussion of machine learning models'",
+      "note": "Contradicted by Table 5 in two of nine cells: with tri-grams Naive Bayes scores 64.8 on UFN against 67.4 on BET, and Decision Tree 71.2 against 76.1."
+    },
+    {
+      "quote": "It shows that Google API translated text, preprocessing methods, and feature selection methods all together improve the classification accuracy of our models to detect fake news.",
+      "where": "Results, 'Results and discussion of machine learning models'",
+      "note": "UFN and BET are different corpora with different articles, so a score gap between them cannot be attributed to translation. No model is trained on one and tested on the other.",
+      "source_url": "https://aclanthology.org/2020.lrec-1.309/",
+      "source_quote": "So, data augmentation using machine translation does not provide any improvement for fake news detection in Urdu."
+    },
+    {
+      "quote": "On the BET corpus, only AUC≥90 is achieved by the Ensemble Selection model over the tri-gram feature method.",
+      "where": "Results, 'Results and discussion of ensemble models'",
+      "note": "Cascade Generalization scores 90.5 on BET with tri-grams in Table 6, which is also at or above 90, so 'only' does not hold."
+    },
+    {
+      "quote": "With IG and BoW features the AUC scores of all the other models are AUC<75 which means the performance of these models is acceptable.",
+      "where": "Results, 'Results and discussion of ensemble models'",
+      "note": "Table 4 puts 'Acceptable' at 0.7 to 0.8, yet the scores covered here run down to 54.5 (Stacking, BET, IG). Table 4 also has no row for 0.5 to 0.7, so those values fall in a gap."
+    },
+    {
+      "quote": "BalancedAccuracy(BA)=[TPTP+FP+TNTN+FN]/2",
+      "where": "Eq. (1), 'Balanced accuracy'; read in the JATS MathML of the PeerJ full text",
+      "note": "As written this is [TP/(TP+FP) + TN/(TN+FN)]/2, the mean of precision and negative predictive value. Balanced accuracy is [TP/(TP+FN) + TN/(TN+FP)]/2. The reported values look like WEKA's, since they track 100 minus MAE (87.3 and 12.7) as a correctly computed accuracy would."
+    },
+    {
+      "quote": "MAE\tSVM\t12.2\tIG\tSVM\t23.5\tTri-gram",
+      "where": "Table 7, row MAE",
+      "note": "Table 5 and the text both give 12.7 for SVM with IG on UFN, and 100 - 87.3 = 12.7, so Table 7's 12.2 disagrees with the rest of the paper."
+    },
+    {
+      "quote": "SVM achieves the lowest MAE score 12.7% with IG on UFN while 23.5% with tri-gram on BET corpus.",
+      "where": "Results, 'Results and discussion of machine learning models'",
+      "note": "The 12.7 figure that Table 7 contradicts with 12.2."
+    },
+    {
+      "quote": "The size of the UFN corpus, in terms of the number of articles and vocabulary size, is almost double the of BET",
+      "where": "Results, 'Results and discussion of machine learning models'",
+      "note": "Articles are 2,000 vs 900 (2.2x), but Table 3's vocabulary figures give 1,147,547 + 954,254 = 2,101,801 for UFN against 184,023 + 120,394 = 304,417 for BET, a ratio of 6.9, not 'almost double'."
+    },
+    {
+      "quote": "To date, our proposed corpus Urdu fake news (UFN) is the largest corpus than others.",
+      "where": "Related work, just before Table 1",
+      "note": "Table 1 on the same page lists a Portuguese corpus at 3,600 + 3,600 = 7,200 and TwitterBR at 4,589 + 4,392 = 8,981, both larger than UFN's 2,000. It is the largest Urdu corpus in the table, not the largest corpus."
+    },
+    {
+      "quote": "MT\tUrdu\t400\t400",
+      "where": "Table 1, row MT",
+      "note": "The cited source gives 200 legitimate and 200 deceptive, 400 in total, not 400 and 400. Table 1 is the table used to argue UFN is the largest.",
+      "source_url": "https://aclanthology.org/2020.lrec-1.309.pdf",
+      "source_quote": "Machine-Translated (MT) Dataset is a machine-translated version of the English Fake News dataset created by Pérez-Rosas et al. (2018), which contains 200 legitimate and 200 fake news."
+    },
+    {
+      "quote": "It contains two thousand news articles randomly selected and translated from English language fake news corpus using online Google Translator. The original English corpus contains nearly 8,000 news articles.",
+      "where": "Methodology and corpus construction, 'Corpus design'",
+      "note": "The source English corpus is never named or cited anywhere in the paper, so the provenance and labelling of UFN cannot be traced."
+    },
+    {
+      "quote": "Amjad M, Sidorov G, Zhila A. Data augmentation using machine translation for fake news detection in the urdu language. Proceedings of the 12th Language Resources and Evaluation Conference; 2020. pp. 2530–2535.",
+      "where": "References",
+      "note": "The paper occupies pages 2537-2542 in the LREC 2020 proceedings. A wrong page range; the work itself exists and was read in full.",
+      "source_url": "https://aclanthology.org/2020.lrec-1.309.bib",
+      "source_quote": "pages = \"2537--2542\""
+    },
+    {
+      "quote": "The generated machine learning, ensemble models, and data are available at GitHub: https://github.com/pervezbcs/Urdu-Fake-News.",
+      "where": "Data Availability",
+      "note": "The link answers 200 and UFN.zip holds 2,000 article files split 1,032 / 968, exactly Table 3. The repository README still says the corpus is not yet public, which is out of date."
+    }
+  ],
+  "looked_at": "Full JATS XML full text from PubMed Central (the PDF download was a Cloudflare challenge page, not a PDF, so the XML was the source), including Table 1 and Tables 3-7, both metric equations read in their MathML, and the reference list. The two closest earlier papers were downloaded and read in full from the ACL Anthology (Amjad, Sidorov & Zhila 2020, 2020.lrec-1.309) and checked against Table 1. Recalculated with python: the Table 3 article and vocabulary totals, the UFN/BET vocabulary ratio, 100 minus MAE against balanced accuracy for every SVM row, the two largest corpus totals in Table 1, and the best-AUC comparisons in Table 6. The GitHub link, the GitHub API contents listing, the PeerJ supplemental DOI and the WEKA link were all tried with curl; UFN.zip's archive index was read from a ranged request and the 2,000 file names counted by folder. Eight distinctive sentences were searched as exact phrases in Europe PMC full text and Crossref: each matched only this paper. Ten reference DOIs were resolved in Crossref and all exist; some further lookups were rate-limited (HTTP 429) and were not retried. Retraction checked in Crossref update-to and Europe PMC: none. Limits: Europe PMC indexes open-access full text only, so the empty phrase results are not proof that any passage is original; page images could not be rendered because the PDF was not retrievable, so figures 1-3 were read only from their captions and the surrounding text; and no WebSearch calls were used.",
+  "agent": "claude-opus-5-5",
+  "date": "2027-01-01",
+  "picked": "chosen"
+}

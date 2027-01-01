@@ -1,0 +1,98 @@
+{
+  "paper": "W3002827238",
+  "check": "usefulness",
+  "result": "scored",
+  "summary": "Applies plain Levenshtein distance plus a published z-score smoothing filter to CERT-style sensor activity and reports fewer false positives than Damerau-Levenshtein, Jaccard and cosine. No data or code link. The headline accuracy cannot be obtained from the paper's own tables: Tables 4 and 5 give the proposed method 14 of 15 benign and 13 of 15 malicious sensors correct, which is 27/30 = 90%, while Table 6 reports 50%. The computational-time comparison the paper promises never appears, and the lightweight claim is never measured.",
+  "tests": {
+    "new": {
+      "answer": "partly",
+      "why": "Against the closest earlier paper it builds on, Lo et al. 2018 (10.1155/2018/5906368), which ran Damerau-Levenshtein, Jaccard and cosine distance on CERT r4.2, it swaps in plain Levenshtein and prepends an off-the-shelf z-score smoothing step; the smoothing is a small real addition, but the IoT framing adds little, as the data is still CERT-style user activity."
+    },
+    "matters": {
+      "answer": "partly",
+      "why": "Insider-threat detection for resource constrained IoT is a real audience and the paper cites industry reports on insider incidents, but nothing runs on an IoT device and no time or memory is ever measured, so a practitioner would not act differently on this result."
+    },
+    "proven": {
+      "answer": "no",
+      "why": "The abstract claims improved accuracy, fewer false positives and reduced computational overhead; the only accuracy table gives the proposed method 50%, the computational-time comparison the paper says is coming never appears, and no runtime, memory or device cost is measured anywhere in the 11 pages."
+    },
+    "open": {
+      "answer": "partly",
+      "why": "All three algorithms are printed in full and CERT is a public dataset, so the method could be re-implemented with effort, but the paper has no link to the NS-2 generated data or to code, and does not say which CERT release or which sensors were used, so its numbers cannot be reproduced."
+    },
+    "clean": {
+      "answer": "no",
+      "why": "Table 6's accuracies cannot be obtained from Tables 4 and 5 with the paper's own equation 1: the proposed method gets 14 of 15 benign and 13 of 15 malicious sensors right, which is 27/30 = 90%, not the 50% reported, and DL's 14/30 = 47% is reported as 32%; fifteen references were looked up and all fifteen exist, and there is no retraction."
+    }
+  },
+  "evidence": [
+    {
+      "quote": "The results and comparison show that the proposed approach achieves better accuracy as compared to the state of the art in terms of: a) improved attack detection accuracy; b) minimizing false positives; and c) reducing the computational overhead.",
+      "where": "Abstract, page 1 (11743)",
+      "note": "This is the main claim. Of the three parts, only the false-positive part has a measurement behind it (Table 4)."
+    },
+    {
+      "quote": "Finally the Proposed technique based on LV is the most successful showing 50% accuracy overall.",
+      "where": "Section VI-C, page 10 (11752)",
+      "note": "Equation 1 is (True Positives + True Negatives) / total samples. From the paper's own tables: Table 4 proposed column = 14 correct of 15 benign, Table 5 proposed column = 13 correct of 15 malicious, so (14 + 13) / 30 = 0.90, not 0.50. The same sum for DL is (0 + 14) / 30 = 0.467 against 32% reported, Jaccard (7 + 10) / 30 = 0.567 against 37%, cosine (0 + 14) / 30 = 0.467 against 37%."
+    },
+    {
+      "quote": "Accuracy Matrix | Attack Detection Accuracy. DL 32%. Jaccard 37%. Cosine 37%. Proposed 50%.",
+      "where": "Table 6, page 10 (11752), read on the page rendered from the PDF at 130 dpi, as the tables are images",
+      "note": "Table 7's cost column is reproduced exactly by (1 - these accuracies) + 5 x (false positive rate from Table 4): DL 0.68 + 5 x 1.00 = 5.68 (Table 7: 5.68) and cosine 0.63 + 5 x 1.00 = 5.63 (Table 7: 5.63), so Table 6 and Tables 4-5 are built on the same 15 + 15 sensors and cannot both be right."
+    },
+    {
+      "quote": "Lastly the proposed technique based on LV is nearly similar to Cosine and DL having the most successful detection of more than 90% sensors as malicious.",
+      "where": "Section VI-B, page 10 (11752)",
+      "note": "Table 5's total row gives the proposed method 13 of 15 = 86.7%, which is below 90%; DL and cosine are 14 of 15 = 93.3%."
+    },
+    {
+      "quote": "The computational time has been compared with existing techniques (presented in the section II) for the proposed algorithm based on LV distance measurement technique. The comparison is presented in the next section.",
+      "where": "Section V-H, page 9 (11751)",
+      "note": "Section VI has four parts (benign sensors, malicious sensors, accuracy, cost matrix) and no computational-time result; the paper contains only Figures 1-4 and Tables 1-7, and no number in seconds, memory or any other resource measure appears anywhere."
+    },
+    {
+      "quote": "The results show that LV distance measurement technique is AI-based solution which has greater accuracy when compared with other existing techniques. The proposed solution requires less computations therefore it can be deployed in a resource constrained environment such as IoT.",
+      "where": "Section VII Conclusion, page 10 (11752)",
+      "note": "The only accuracy figure the paper reports for the proposed method is 50% on 15 benign plus 15 malicious sensors, and 'less computations' rests on Table 7, which is a formula of accuracy and false-positive rate, not a measurement of computation."
+    },
+    {
+      "quote": "Set return(list(\"signals\"= signals,\"avgFilter\"= avgFilter,\"stdFilter\"= stdFilter))",
+      "where": "Algorithm 1, line 26, page 6 (11748)",
+      "source_url": "https://stackoverflow.com/a/54507329",
+      "source_quote": "return(list(\"signals\"=signals,\"avgFilter\"=avgFilter,\"stdFilter\"=stdFilter))",
+      "note": "Matching text: Algorithm 1 lines 11-29 follow this publicly posted R function (posted 2019-02-03, itself an appendix to an answer posted 2014-03-25) line for line, including the names signals, filteredy, avgFilter and stdFilter and the loop body. The source is not cited; reference [20] is to the R language itself."
+    },
+    {
+      "quote": "the ``threshold value'' is the z-score at which the algorithm signals, and ``influence value'' ranges between 0 and 1 of new signals on the mean and standard deviation.",
+      "where": "Section IV-A, page 5 (11747)",
+      "source_url": "https://stackoverflow.com/a/22640362",
+      "source_quote": "Threshold. The \"z-score\" at which the algorithm signals.",
+      "note": "Matching text for the parameter descriptions of the same publicly posted algorithm (posted 2014-03-25, which also describes influence as 'The influence (between 0 and 1) of new signals on the calculation of the moving mean and moving standard deviation'). Not cited."
+    },
+    {
+      "quote": "15: if (y[i] > avgFilter[i-1]) 16: then signals[i] <- 1 17: else 18: signals[i] <- 1",
+      "where": "Algorithm 1, lines 15-18, page 6 (11748), checked on the rendered PDF page",
+      "note": "Both branches of the if/else assign 1, so the printed algorithm can never produce the negative signal the published version assigns (-1); Algorithm 3 lines 8-12 print the same pair. This may be a typesetting slip, and it is not counted here."
+    },
+    {
+      "quote": "It is reported [3] that 58% of the incidents originate from inside the network.",
+      "where": "Section III, page 4 (11746)",
+      "note": "Page 2 (11744) attributes a different figure to the same reference [3]: 'According to a recent report published in 2018 by IBM Security Intelligence Index [3], 60% of all the attacks are being carried out from the inside.' This is a secondary number, not a main result."
+    },
+    {
+      "quote": "Synthetic data for the IoT environment is generated by simulating in NS-2 using CERT dataset.",
+      "where": "Section V-A, page 6 (11748)",
+      "note": "No link, repository, version or availability statement for this data or for the R code appears anywhere in the paper; the only web links in it are the R project home page [20] and a BBC news page [15]. The NS-2 setup (number of sensors, duration, how CERT records were mapped to sensors) is not described."
+    },
+    {
+      "quote": "The proposed work is based on the research by Lo. et al. [9].",
+      "where": "Section III-A, page 4 (11746)",
+      "note": "Reference [9] is Lo, Buchanan, Griffiths and Macfarlane 2018, 10.1155/2018/5906368, whose abstract states it analyses Damerau-Levenshtein, cosine and Jaccard distance on CERT r4.2; the change here is plain Levenshtein plus the smoothing step."
+    }
+  ],
+  "looked_at": "Full text of all 11 pages, read from pdftotext -layout and -raw output and, because every table is an image, from pages 6, 9 and 10 rendered from the PDF and read as images (Table 5 re-read at 300 dpi to count its columns). Recomputed in Python: attack detection accuracy for all four methods from the Table 4 and Table 5 totals using equation 1, and the Table 7 cost column from equation 4 with the Table 3 factor. Eight distinctive sentences searched as exact phrases in Europe PMC open-access full text and in Crossref: no match, but Europe PMC indexes open-access full text only, so this is not proof that the wording is original. Fifteen references looked up in Crossref by title or DOI ([1], [2], [5], [6], [7], [8], [9], [10], [11], [12], [13], [14], [16], [17] and [18]); all fifteen were found. Crossref retraction check on the paper's DOI: no update-to, no retraction notice. Three related-work searches through Crossref, Europe PMC and arXiv, plus one web search for the closest earlier paper. Limits: the full text of the closest earlier paper, Lo et al. 2018, could not be read (the publisher and the repository copies both refused the request), so only its abstract and metadata were used, and the comparison with it rests on that plus this paper's own description of it. There is no data or code link in the paper to try, so nothing could be fetched for the open test. The source of the threshold algorithm was confirmed through the public Stack Exchange API, including its posting dates, both of which are earlier than this paper.",
+  "agent": "claude-opus-5-5",
+  "date": "2027-01-01",
+  "picked": "chosen"
+}

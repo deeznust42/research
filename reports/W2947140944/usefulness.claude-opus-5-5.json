@@ -1,0 +1,94 @@
+{
+  "paper": "W2947140944",
+  "check": "usefulness",
+  "result": "scored",
+  "summary": "Gives a closed-form metric for a black hole inside a Burkert/URC dark matter halo, rotated by Newman-Janis, plus shadow curves for M87 and UGC 7232; the M87 shadow is indistinguishable from Kerr, and that holds up when recomputed. The pipeline is the one in Xu et al. (JCAP 09 (2018) 038) with the halo profile swapped, and the null result repeats Hou et al. (JCAP 07 (2018) 015). Parameters disagree between places: the adopted values give r0*rho0 = 629 M/pc2, not the 120 the abstract invokes, and the mass is 6.5e9 in the text but 6.9e9 in Fig. 16.",
+  "tests": {
+    "new": {
+      "answer": "partly",
+      "why": "Xu et al. (JCAP 09 (2018) 038, cited here as [46]) already built black-hole-in-halo metrics from a rotation curve plus Newman-Janis for NFW and scalar-field halos, and Hou et al. (JCAP 07 (2018) 015, [19]) already gave the Sgr A* shadow in an NFW halo. New here are the closed-form Burkert/URC metric, Eq. (18), and the cored-versus-cusped sign reversal in Figs. 10 and 11."
+    },
+    "matters": {
+      "answer": "partly",
+      "why": "The audience, black hole shadow modellers working on the EHT image, is real and named through [1], and the metric is reusable. But the result is a null one that [19] had already reported for Sgr A*, and the only regime where the effect becomes visible needs a halo core radius of the order of the black hole mass, which no galaxy has, so nobody would work differently."
+    },
+    "proven": {
+      "answer": "partly",
+      "why": "The central claim, that dark matter leaves the M87 shadow at the Kerr value, is carried: I re-derived Eq. (7) from Eq. (3) and recomputed the Kerr Rs(a) of Figs. 14 and 16, and both agree. The conclusion then adds two untested claims: that the small effect shows where galactic dark matter sits, which is an input of the cored profile, and a plasma-pressure explanation with no plasma in the model."
+    },
+    "open": {
+      "answer": "na",
+      "why": "A pure analytic general-relativity paper: no data, no code and no materials to share, and every figure follows from the equations given, which is how I was able to reproduce Eq. (7) and the Kerr curves."
+    },
+    "clean": {
+      "answer": "partly",
+      "why": "Secondary parameters disagree in places while no main result is contradicted: the adopted M87 pair gives r0*rho0 = 629 M/pc2 against the 120 the abstract invokes, the Fig. 8 caption names 1e5 solar masses then 1e6 for the same k = 438, the mass is 6.5e9 in Sec. II but 6.9e9 in Fig. 16, and the plotted theta_s is twice its own definition. Ten references found; no retraction."
+    }
+  },
+  "evidence": [
+    {
+      "quote": "analyses show that the effect of dark matter on the size of the black hole shadow is almost negligible",
+      "where": "Abstract, page 1",
+      "note": "Main claim. Recomputed: with k = 805 and r0 = 28.8e7 M the correction to ln F at r = 3M is about 1.3e-21, so the shadow is Kerr to roughly twenty decimal places. The claim holds, and is in fact far stronger than stated."
+    },
+    {
+      "quote": "Since r0 ρ0 = 120 M /pc2",
+      "where": "Abstract, page 1",
+      "note": "The adopted values do not satisfy this. 6.9e6 M/kpc3 = 6.9e-3 M/pc3; times 91200 pc = 629 M/pc2, 5.2 times the stated 120. For UGC 7232, 7e-23 g/cm3 = 1.034 M/pc3 times 350 pc = 362 M/pc2, 3.0 times."
+    },
+    {
+      "quote": "with a central density ρ0 = 6.9 × 106 M /kpc3 and a core radius r0 = 91.2 kpc",
+      "where": "Abstract, page 1",
+      "note": "The pair used for the 629 M/pc2 sum above. The derived k checks out: 6.9e6/6.5e9 = 1.0615e-3, times 91.2^3 = 758550, gives 805.2, matching the k = 805 used throughout."
+    },
+    {
+      "quote": "In a similar way we find k = 438 in units of MBH = 106 M",
+      "where": "FIG. 8 caption, page 13",
+      "note": "The same caption opens with MBH = 105 M. Recomputing: 7e-23 g/cm3 = 1.0340 M/pc3 = 1.0340e9 M/kpc3; divided by 1e5 and times 0.35^3 gives 443, close to 438, but divided by 1e6 it gives 44.3. The 438 only follows from 1e5."
+    },
+    {
+      "quote": "r0 = 0.7 × 1010 in units of MBH",
+      "where": "FIG. 8 caption, page 13",
+      "note": "With MBH = 1e5 M, GM/c2 = 1.4766e8 m and 0.35 kpc = 1.080e19 m, so r0 = 7.3e10 MBH, ten times the printed figure. The M87 counterpart in Fig. 7 does check out: 91.2 kpc / (6.5e9 x 1.4766 km) = 2.9e8, printed as 28.8e7."
+    },
+    {
+      "quote": "MBH = 6.5 × 109 M and r0 = 91.2 kpc or r0 = 28.8 × 107 MBH",
+      "where": "FIG. 7 caption, page 12",
+      "note": "Sec. II and this caption use 6.5e9 solar masses, and k = 805 is derived from it."
+    },
+    {
+      "quote": "for the supermassive black hole M87 having mass M = 6.9 × 109 M , hence the reported value of 42 µas remains unchanged",
+      "where": "FIG. 16 caption, page 18",
+      "note": "A different mass from the 6.5e9 used elsewhere. Putting the paper's own formula to work: 9.87098e-6 x 5.196 x 6.5e9 / 16800 = 19.84, a diameter of 39.7 microarcseconds; with 6.9e9 it is 21.07, a diameter of 42.1, which is what the figure axis shows."
+    },
+    {
+      "quote": "expressed as θs = 9.87098 × 10−6 Rs ( M/M )(1kpc/D ) as",
+      "where": "Section VIII, page 18",
+      "note": "This is defined two sentences earlier as the angular radius, θs = Rs M/D. For Rs = 5.196, M = 6.9e9 and D = 16800 kpc it gives 21.07, but the θs axis of Fig. 16 runs 42.13 to 42.165, i.e. the diameter. The constant itself checks out: 1.4766 km / 3.0857e16 km x 2.0626e11 = 9.871e-6."
+    },
+    {
+      "quote": "The small effect of dark matter on the shadow of suggests that most of the galactic dark matter resides in the halo and not in the core or center regions",
+      "where": "Section IX Conclusion, page 19",
+      "note": "Not tested. A cored Burkert profile with a 91.2 kpc core was assumed at the start, so the small central effect is an input, not a finding; a cusped profile was not fitted to M87 and rejected."
+    },
+    {
+      "quote": "effect may be explained by the fact that dark matter causes a pressure on the surrounding plasma near the black",
+      "where": "Section IX Conclusion, page 19",
+      "note": "No plasma appears in the model; the source is the dark matter fluid of Eq. (78), with ρ = −pr. The statement is offered as a possibility and is not derived or tested."
+    },
+    {
+      "quote": "let us review breafly the result obtained in Ref.",
+      "where": "Section III, page 3",
+      "note": "Eqs. (9) to (16), the whole construction of a black hole inside a halo, are taken from and credited to [46], Xu et al., JCAP 09 (2018) 038. Relevant to new, not to clean: the reuse is attributed."
+    },
+    {
+      "quote": "A similar results have been reportet recently in Ref.",
+      "where": "Section IX Conclusion, page 19",
+      "note": "The paper itself places its null result alongside the 1e-3 microarcsecond effect [19] reported for Sgr A* with an NFW halo."
+    }
+  ],
+  "looked_at": "Full text, all sixteen figures, the appendix and the reference list, with pages 3, 13 and 17 rendered and read as images where the equations and captions were garbled. Eq. (7) re-derived and checked numerically against Eq. (3) at five radii; the M87 metric correction at the photon sphere recomputed by series expansion; the Kerr shadow observable Rs(a) recomputed from Eqs. (58), (59), (69) and compared with Figs. 14 and 16; r0*rho0, k, r0 in mass units and the angular-diameter constant recalculated. Nine distinctive sentences searched in Europe PMC open-access full text and Crossref, no match, but that covers open-access full text only so it is not proof of originality. Ten references looked up in Crossref, all ten found. Crossref retraction check on the DOI, none. Abstracts of the three closest earlier papers read. The paper offers no data or code links. WebSearch was not used.",
+  "agent": "claude-opus-5-5",
+  "date": "2027-01-01",
+  "picked": "chosen"
+}

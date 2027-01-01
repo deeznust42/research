@@ -1,0 +1,91 @@
+{
+  "paper": "W4387197185",
+  "check": "usefulness",
+  "result": "scored",
+  "summary": "Gives a one-season drone trial at NARC Islamabad: 15 wheat varieties sown on three dates, six vegetation indices plus field traits, and three regressors compared month by month (LASSO best, R2 0.93, MAE 21.72 g/m2 in April). Nothing is shared: no data, no code, no link anywhere in the paper. The model comparison rests on one 70:30 split of 37 test points with gaps of 0.01 in R2, and the April model's leading predictor is bundle weight, a harvest measurement. Several secondary numbers disagree between text, table and figures.",
+  "tests": {
+    "new": {
+      "answer": "partly",
+      "why": "The recipe is established: Prey et al. 2022 (Remote Sensing 14:6345) already compared growth stages, vegetation indices and six ML algorithms for UAV wheat yield, and Fei et al. 2021 (Remote Sensing 13:2338) compared models across four stages; the cited Han et al. 2020 also tested four stages. What is added is local: yields of 15 Pakistani varieties under three sowing dates at one site."
+    },
+    "matters": {
+      "answer": "partly",
+      "why": "Wheat breeders and agronomists are a real audience and NARC's own Wheat Programme co-authored the work, but the paper names only 'farmers and agronomists' in general, the headline advice (sow in November, later sowing loses yield) is already standard in the Pakistani literature it cites, and the variety-by-sowing-date numbers come from one site in one season."
+    },
+    "proven": {
+      "answer": "partly",
+      "why": "The held-out result that vegetation indices plus field traits predict plot yield well does hold, but 'LASSO is best' and 'April is the optimal window' rest on one 70:30 split of 37 test points where R2 differs by 0.01, with no cross-validation; the April model's top feature is bundle weight, a harvest measurement the abstract's remote-sensing framing does not mention."
+    },
+    "open": {
+      "answer": "no",
+      "why": "The paper carries no data availability or code statement, no repository, and no dataset link; a text search of the whole article for 'available', 'request', 'repository', 'github' and 'data availability' returns nothing, and the only URL given is the WebODM software home page, whose redirect is itself broken."
+    },
+    "clean": {
+      "answer": "partly",
+      "why": "No retraction, nine searched sentences returned no matching text, and ten of fourteen references checked resolve exactly (the rest are local journals and a working paper). But several secondary numbers disagree: RMSE 33.32 in the text against 33.22 in Table 2, 292.25 against 292.23 for SD1, the SD2 minimum variety, and Table 5's actual yields against the means of Figures 20 and 22."
+    }
+  },
+  "evidence": [
+    {
+      "quote": "The results show that LASSO achieved the highest performance in April with the coefficient of determination (R2 ) of 0.93 and mean absolute error (MAE) of 21.72.",
+      "where": "Abstract, page 1",
+      "note": "The main claim. Table 4 (page 10) agrees: LASSO R2 0.93, MAE 21.72, RMSE 29.32."
+    },
+    {
+      "quote": "the dataset comprising all sowing dates is divided into training and testing splits with a ratio of 7:3 respectively",
+      "where": "Section III, page 9",
+      "note": "One split, no cross-validation and no repeats. Across Tables 2-4 the three models span R2 0.89-0.93 and MAE 21.72-30.50, so the 0.01 R2 gap that decides 'best model' and 'best month' is not separated from split-to-split noise. 135 plots minus cleaned outliers gives 0.3 x 123 = 37 test points, matching the text."
+    },
+    {
+      "quote": "illustrates the deviation between the predicted and actual wheat grain yield on a testing split containing 37 data points",
+      "where": "Section III, page 9",
+      "note": "37 test points is the whole basis of the model ranking; the scatter plots in Figures 16-18 run to about 37 on the x axis, consistent with this."
+    },
+    {
+      "quote": "'Bundle weight', 'No of tillers', 'Growth stage heading complete', and 'NDVI' are the selected features for the month of April",
+      "where": "Section III, page 10",
+      "note": "Bundle weight and tiller counts come from the destructive ground surveys described on page 4, not from the drone; the SHAP figures (14, 15) show bundle weight dominating in March and April. The best-reported number therefore is not a purely remote-sensing pre-harvest prediction, which the abstract does not say."
+    },
+    {
+      "quote": "all collected data is used to predict the wheat yield",
+      "where": "Section II-B-1, page 4",
+      "note": "Evidence for the 'no' on open: this is as close as the paper comes to a data statement. Searching the full text for 'available', 'upon request', 'repository', 'github', 'zenodo' and 'data availability' returns no hit, so there is no dataset, code or materials to obtain."
+    },
+    {
+      "quote": "a notable gap exists in the literature pertaining to the influence of sowing dates on crop production and its implications for crop productivity enhancement",
+      "where": "Section I, page 3-4",
+      "note": "The paper's own references 45, 50, 52 and 53 are sowing-date-and-yield studies in wheat, and Prey et al. 2022 (doi 10.3390/rs14246345) and Fei et al. 2021 (doi 10.3390/rs13122338) already compare growth stages and ML algorithms for UAV wheat yield; neither is cited.",
+      "source_url": "https://doi.org/10.3390/rs14246345",
+      "source_quote": "UAV-Based Estimation of Grain Yield for Plant Breeding: Applied Strategies for Optimizing the Use of Sensors, Vegetation Indices, Growth Stages, and Machine Learning Algorithms"
+    },
+    {
+      "quote": "LASSO generates the best prediction results with R2 of 0.92, MAE of 27.95 g/m2 and RMSE 33.32 g/m2",
+      "where": "Section III, page 9",
+      "note": "Table 2 on the same page gives RMSE 33.22 for February LASSO, not 33.32."
+    },
+    {
+      "quote": "SD3             47.29                     58.25              10.96",
+      "where": "Table 5, page 12",
+      "note": "The 15 variety bars in Figure 22 (SD3) read 49, 74, 85, 48, 75, 34, 36, 42, 48, 17, 42, 31, 28, 119, 47; they sum to 775 and average 51.67 g/m2, not the 58.25 given as the actual SD3 yield. Figure 20 (SD1) averages 298.60 against 292.23 in the same table. Read on the rendered pages 15 and 16."
+    },
+    {
+      "quote": "The maximum average annual yield is recorded with the sowing date SD1 (292.25 g/m2 )",
+      "where": "Section III-A, page 14",
+      "note": "Table 5 on page 12 gives 292.23 g/m2 for the same quantity."
+    },
+    {
+      "quote": "the lowest response is recorded with V9 (153 g/m2 ) as depicted in Figure 21",
+      "where": "Section III-A, page 14",
+      "note": "Figure 21 labels V3 at 150 g/m2, below V9's 153, so V3 is the lowest bar in that figure. Read on the rendered page 15."
+    },
+    {
+      "quote": "This study can help farmers and agronomists to make informed decisions about crop management activities such as planting & harvest plans, and resource handling.",
+      "where": "Abstract, page 1",
+      "note": "The named audience for the matters test; no particular group, advisory service or breeding programme is identified as needing the result, and no stated need is cited."
+    }
+  ],
+  "looked_at": "Full text of all 19 pages including every table and figure, with pages 14-16 and Figures 20-22 rendered and read as images; recomputed the variety means behind Table 5 and checked the 7:3 split against 135 plots and 37 test points; grepped the whole article for any data, code or availability statement and tried the one URL it contains (the WebODM page, whose redirect is broken); nine distinctive sentences searched as exact phrases in Europe PMC full text and Crossref with no match, which is not proof of originality since Europe PMC indexes open-access full text only; fourteen references looked up, ten resolving exactly, one more (ref 45) confirmed by web search, three (refs 42, 46, 52: a working paper and two local journals) not found in Crossref and not treated as missing; Crossref update-to checked, no retraction; four related-work searches run for the new test with Prey 2022, Fei 2021 and Camenzind 2023 read in abstract. Two WebSearch calls used, both on references.",
+  "agent": "claude-opus-5-5",
+  "date": "2027-01-01",
+  "picked": "chosen"
+}

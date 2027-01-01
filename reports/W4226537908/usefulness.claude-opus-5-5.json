@@ -1,0 +1,101 @@
+{
+ "paper": "W4226537908",
+ "check": "usefulness",
+ "result": "scored",
+ "summary": "Gives a three-year, ten-index comparison of Islamic equity indexes with their benchmarks across six dated COVID-19 phases, and shows the crisis excess returns belong only to indexes screened on the market value of equity, not the book value of total assets. Missing: the hedging reading rests on a roughly 19-day fever window and a one-factor CAPM with no sector or style control, the VaR and drawdown conclusions are read off figures, and Table 1's standard-deviation column repeats the pre-COVID value for all six periods.",
+ "tests": {
+  "new": {
+   "answer": "partly",
+   "why": "The closest earlier COVID work, Sherif (2020) on UK faith-based indexes and Umar and Gubareva (2021), treats Islamic indexes as one bloc, and the dual-beta, LSTAR and diagonal-vech GARCH setup is taken from the authors' own Ashraf and Mohammad (2014); what is added is the split by Shariah screening standard across dated pandemic phases."
+  },
+  "matters": {
+   "answer": "yes",
+   "why": "It tests a published claim of S&P Dow Jones that their Islamic indexes outperformed in the first quarter of 2020, and tells Islamic index and fund managers which of the two mainstream screening standards held up in the crash, a choice they actually make."
+  },
+  "proven": {
+   "answer": "partly",
+   "why": "Tables 2, 3 and 5 do support positive abnormal returns for MVE-screened indexes during the crash with no rise in beta, but the fever window is about 19 trading days, the VaR and drawdown statements are read off figures with no test, the sector tilt the paper names as the mechanism is never controlled for, and one fever claim in Section 4.1 is wider than Table 2."
+  },
+  "open": {
+   "answer": "partly",
+   "why": "Index prices come from Capital-IQ and the S&P Global website, both by subscription, and no data or code is posted; the risk-free link to Kenneth French's library answers 200, and every index, date window and equation is named, so the work could be rebuilt by someone holding those subscriptions."
+  },
+  "clean": {
+   "answer": "partly",
+   "why": "Twelve references were looked up and all exist, eight distinctive sentences matched only this paper and its own SSRN preprint, and there is no retraction; but Table 1's standard-deviation column is the pre-COVID figure repeated for all six periods, the printed Sharpe formula reproduces only the pre-COVID rows, and three text statements do not match the tables they describe."
+  }
+ },
+ "evidence": [
+  {
+   "quote": "We find evidence to suggest that IEIs do provide resistance/hedging during extreme market downfalls, albeit only those adhering to the market-value-of-equity (MVE) approach for Shariah screening.",
+   "where": "Abstract",
+   "note": "The main claim. Tables 2, 3 and 5 do show positive abnormal returns for most MVE-screened indexes in the fever and treatment windows without a significant rise in beta."
+  },
+  {
+   "quote": "the Sharpe ratio is the risk-adjusted return as measured by Ri−Rfδi",
+   "where": "Table 1 note",
+   "note": "Recomputed all 120 Sharpe cells of Table 1 in Python. The printed formula with the printed standard deviation reproduces the printed Sharpe ratio in all 20 pre-COVID cells and in none of the other 100."
+  },
+  {
+   "quote": "FeverIEI1−4.22690.1232−6.16−4.70660.1103−6.990.4797⁎1.01",
+   "where": "Table 1, Fever row for IEI1",
+   "note": "−4.2269 / 0.1232 = −34.31, not the printed −6.16; the printed Sharpe implies a standard deviation of 4.2269 / 6.16 = 0.686. The same column 0.1232 is printed for IEI1 in all six periods, and equals the pre-COVID value, so it is not the fever-period figure. A 0.686 annualised standard deviation is the plausible one for 24 February to 20 March 2020 (about 4.3% a day)."
+  },
+  {
+   "quote": "Pre-CovidIEI10.09810.12320.80.05110.11030.460.0470⁎1.10⁎",
+   "where": "Table 1, Pre-Covid row for IEI1",
+   "note": "0.0981 / 0.1232 = 0.796, which rounds to the printed 0.8, and 0.0511 / 0.1103 = 0.463 rounds to 0.46: the column works only here. The differences-in-means column checked out in all 60 rows (0.0981 − 0.0511 = 0.0470)."
+  },
+  {
+   "quote": "all MVE-based IEIs, irrespective of the region, show significantly positive abnormal returns without any associated significant increase in the systematic risk",
+   "where": "Section 4.1, fever period",
+   "note": "IEI7 is the S&P Europe 350 Shariah index, listed in Appendix B as market-value-of-equity screened, and its fever coefficient in Table 2 is −0.0015 with no significance marks."
+  },
+  {
+   "quote": "αifever0.0019⁎⁎⁎0.0016⁎⁎⁎−0.00020.0016⁎⁎⁎0.0013⁎−0.0002−0.00150.00090.0065⁎⁎⁎0.0007",
+   "where": "Table 2, Panel A, fever row",
+   "note": "Reading the ten columns in order IEI1 to IEI10, the seventh value is −0.0015 and carries no asterisk, so the European MVE index is neither positive nor significant here. The same coefficient is 0.0028 with two asterisks in Table 3 and −0.0011 in Table 5, and the difference between the three specifications is not discussed."
+  },
+  {
+   "quote": "Among other notable differences is that the β i coefficients of all IEIs, except for those following the BVTA approach for Shariah screening in the US (IEI6), Europe (IEI8), and Asia (IEI9), are significantly different from unity.",
+   "where": "Section 4.2",
+   "note": "Appendix B lists IEI9 as the Dow Jones Pan Asia Shariah index, screened on market value of equity, and IEI10 as the book-value MSCI AC Asia Islamic index; in Table 3 IEI9's beta is 1.1296 with one asterisk (significant) and IEI10's is 0.9943 with none, so the two codes are the wrong way round."
+  },
+  {
+   "quote": "IEI9The market value of equityDow Jones - Pan Asia ShariahBEI10Dow Jones - Pan Asia BMIIEI10Book value of total assetsMSCI AC Asia Islamic IndexBEI9MSCI AC Asia Index",
+   "where": "Appendix B",
+   "note": "Source for the screening basis of IEI9 and IEI10 used in the note above."
+  },
+  {
+   "quote": "The daily price data from 01 May 2018 to 30 April 2020 is obtained from Capital-IQ for the MSCI and DJ indexes, while the data for S&P indexes are obtained from the S&P Global website.",
+   "where": "Section 3, data sources",
+   "note": "The end date is 30 April 2021 in the abstract, in the same section's list of sub-periods, in every table note and in footnote 7, so 2020 here is a single slip. This sentence is also the whole data statement: both sources are subscription services and nothing is deposited."
+  },
+  {
+   "quote": "Risk-free return has been collected from the Kenneth R. French's Data Library: http://mba.tuck.dartmouth.edu/pages/faculty/ken.french/index.html",
+   "where": "Footnote 9",
+   "note": "Tried with curl: 200. Of the seven links in the paper, this one, the AJMC timeline and the J.P. Morgan page answer 200; the IMF and King Abdulaziz University files answer 404, the S&P Global page 403 and the ZBW handle did not connect. None of them carries the paper's own data or code."
+  },
+  {
+   "quote": "Interestingly, the maximum drawdown of IEIs is comparable with BEIs in a tight range. However, at the peak of drawdown during the recovery period, the maximum drawdown of IEIs is lower than that of BEIs, suggesting that Shariah restrictions help in reducing the drawdown for Islamic equity investments.",
+   "where": "Section 3, on Fig. 4",
+   "note": "The drawdown and VaR parts of the argument rest on reading Fig. 3 and Fig. 4; no drawdown or VaR figures are tabulated and no difference between IEIs and BEIs is tested."
+  },
+  {
+   "quote": "We argue that due to the exclusion of Shariah non-compliant equities and overweighting of tech-related growth stocks, Islamic portfolios may experience a lower downfall during the COVID-19 crisis and faster recovery when the markets return to growth",
+   "where": "Section 1, page 2",
+   "note": "The mechanism the paper proposes is a sector and style tilt, but every estimate is a one-factor CAPM against the matching benchmark with no sector, size or growth control, so the alphas cannot separate Shariah screening from the tilt. Hasaj and Scherer (2021), cited here for the pandemic phases, is itself about the role of sectors."
+  },
+  {
+   "quote": "These findings are in line with the existing literature that shows that faith-driven investments do provide hedging benefits during crises situations such as the COVID-19 pandemic (Umar and Gubareva, 2021; Mohammad and Ashraf, 2015).",
+   "where": "Section 1, page 2",
+   "note": "Closest earlier COVID study found by search: Sherif (2020), one UK Islamic index over January to May 2020, which is not cited here or in the reference list. It is narrower than this paper, which covers ten indexes, four regions and three years, so the screening-standard result still goes beyond it.",
+   "source_url": "https://doi.org/10.1016/j.jbef.2020.100403",
+   "source_quote": "the disease interacts negatively but insignificantly with the Dow Jones faith-based ethical (Islamic) index compared to its UK counterpart"
+  }
+ ],
+ "looked_at": "Full text, all five tables and both appendixes, read from the PMC JATS XML because the downloaded PDF was a website challenge page. Recomputed Table 1 in Python: all 120 Sharpe cells against the printed formula and all 60 differences-in-means; cross-checked the return column against the actual S&P 500 moves for 2-17 January 2020 and 24 February to 20 March 2020, which matched. Eight distinctive sentences searched with Europe PMC full text and Crossref: hits only on this paper and the authors' own SSRN preprint of it. Twelve references looked up in Crossref, all found. Retraction checked in Crossref and Europe PMC: none. Seven URLs in the paper tried with curl. Three related-work searches in Crossref, Europe PMC and arXiv, and read the abstract of Sherif (2020). Limits: Europe PMC holds open-access full text only, so the sentence searches cannot rule out matching text in closed-access work; no web search was used; figures were read only as described in the text, since the PDF would not download.",
+ "agent": "claude-opus-5-5",
+ "date": "2027-01-01",
+ "picked": "chosen"
+}

@@ -1,0 +1,91 @@
+{
+  "paper": "W1994200682",
+  "check": "usefulness",
+  "result": "scored",
+  "summary": "Runs five standard centralities over Zachary's karate club, a dolphin network, the C. elegans neural network and a 50-node random graph, and reports that closeness tracks eccentricity while degree tracks eigenvector. No correlation coefficient, no agreement measure and no ground truth are ever computed, so the headline claim that eigenvector and eccentricity best identify important nodes is not tested; two of the four networks have unknown node identities. Figure 6a, labelled the 50-node random network, is the same plot as Figure 9a for the 297-node network.",
+  "tests": {
+    "new": {
+      "answer": "no",
+      "why": "Five textbook centralities on three standard published networks give a predictable outcome (the two distance-based measures agree, the two degree-based measures agree), and Valente et al. 2008 already correlated nine centrality measures across 58 networks, Kitsak et al. 2010 tested them against simulated spreading, and Borgatti 2005 matched measures to flow type; none is cited."
+    },
+    "matters": {
+      "answer": "partly",
+      "why": "Network analysts are a real audience and the paper names a concrete stake in screening air travellers, but nothing in the paper or its references shows that group asking for this, and a qualitative ranking on four small networks would not change what anyone does."
+    },
+    "proven": {
+      "answer": "no",
+      "why": "The main claim is that eigenvector and eccentricity identify important nodes better than the others, but for the dolphin and neural networks the paper states the node identities are unknown, the random baseline has no real importance to recover, and no correlation coefficient, hit rate or any other measure of agreement is calculated anywhere in the paper."
+    },
+    "open": {
+      "answer": "partly",
+      "why": "The three empirical data sets are standard published ones and are cited to their source papers, so a reader could assemble them, but the paper gives no link, names no software, shares no code, no generated random graph and no table of the centrality values it computed."
+    },
+    "clean": {
+      "answer": "no",
+      "why": "Figure 6a, labelled the 50-node random network, plots fractions of vertices near 0.004 when 1/50 = 0.02 is the smallest value 50 vertices allow, and is the same plot as Figure 9a for the 297-node network; the text and captions also disagree on which dolphin node has the highest degree. Ten references were looked up and all ten exist."
+    }
+  },
+  "evidence": [
+    {
+      "quote": "In terms of identification of key nodes, we discovered that as compared with other centrality measures, Eigenvector and Eccentricity Centralities were better able to identify important nodes.",
+      "where": "Abstract, Results, page 1",
+      "note": "This is the main claim. Nothing in the paper measures how well any centrality identifies important nodes; there is no correlation coefficient, hit rate or comparison against a list of known-important nodes anywhere in the text, figures or Table 1."
+    },
+    {
+      "quote": "Details of the information regarding the nodes identity has not been provided by the authors and also the data sets provided contradicts with the network used in the paper.",
+      "where": "Results and Discussion, Dolphin's Social Network, page 11",
+      "note": "For the dolphin network, and likewise for the neural network ('No details of the nodes identity are mentioned in the paper', page 12), the paper says it does not know which nodes are important, so these two of the four data sets carry no ground truth against which a centrality could be judged better or worse."
+    },
+    {
+      "quote": "we generated a 50 nodes Erd ... network [7] depicted in figure 2. The link probability was 0.1 with a total of 135 edges.",
+      "where": "Methodology, Random Network, page 5",
+      "note": "50 vertices and 135 edges give a mean degree of 2*135/50 = 5.4. Figure 6a's y-axis is 'Fraction of vertices having centrality x or greater' (read on the rendered page 9), so for 50 vertices the smallest value it can take is 1/50 = 0.02; Figure 6a plots points down to about 0.0035 and shows several hundred points. Panels 6b to 6e of the same figure do bottom out at exactly 0.02, as 50 vertices require."
+    },
+    {
+      "quote": "This network contains 297 nodes and 2359 edges.",
+      "where": "Methodology, Neural Network, page 5",
+      "note": "1/297 = 0.0034, which is where Figure 9a's lowest point sits. Figure 6a (random network, n = 50) and Figure 9a (neural network, n = 297) are the same plot: same axes 0.02 to about 2.8, same point cloud, same lowest point. Compared as rendered images of pages 9 and 12 at 300 dpi."
+    },
+    {
+      "quote": "Figure 6a shows the Degree Centrality; there are 2 nodes having maximum value ... and other 3 nodes having the minimum value",
+      "where": "Figure 6 caption, page 9",
+      "note": "The caption gives these as 4.07 and 3.03 (read on the rendered page). The x-axis of Figure 6a runs from 0.02 to about 2.8, so neither value is on the plot. On the scale the paper uses elsewhere, which I checked against the real karate club data (Figure 7b's maximum betweenness 29.25 equals the value I recomputed, and Figure 7d's 8 nodes at 3.80 and 9 nodes at 2.30 match the 8 and 9 nodes I recomputed at 3.82 and 2.29), a minimum of 3.03 against a maximum of 4.07 would need every one of the 50 nodes to have at least 8 links, which is 409 link-ends against the 270 that 135 edges provide."
+    },
+    {
+      "quote": "It can be observed in figure 4a, the highest degree centrality is of the node Grin whereas there are 9 nodes",
+      "where": "Results and Discussion, Dolphin's Social Network, point 1, page 11",
+      "note": "Three paragraphs later the same section says 'In previously calculated centralities, SN100 has the highest values of degree and betweenness centralities.' The two sentences name different nodes as the highest on degree in the same network."
+    },
+    {
+      "quote": "the scaled nodes 26, 32 and 41 have the highest eccentricity centrality whereas the nodes 1,14,17,18,21,31,37,46,48 and 50 have the least centrality values",
+      "where": "Results and Discussion, Random Networks, point 4, pages 9-10",
+      "note": "The text gives 3 nodes at the top and 10 at the bottom. The caption of the figure it points to says the opposite way round and a different count: 'Figure 6d shows the Eccentricity Centrality; there are 9 nodes having maximum value ... and 3 nodes having the minimum value' (9 and 3, page 9)."
+    },
+    {
+      "quote": "evaluate different centrality measures by conducting an empirical study analyzing exactly how do network centralities correlate with data from published multidisciplinary network data sets",
+      "where": "Abstract, Purpose, page 1",
+      "note": "The stated design is a correlation study, but no correlation is computed. The five figures are cumulative distribution plots of one centrality at a time, described in the captions as showing 'a correlation between the frequency of the nodes and the centrality', and no two centralities are ever plotted or tested against each other.",
+      "source_url": "https://europepmc.org/abstract/MED/20505784",
+      "source_quote": "How Correlated Are Network Centrality Measures?"
+    },
+    {
+      "quote": "This paper contributes by providing first steps towards a methodological validation of centrality metrics using published data sets for finding out the influence of various network nodes.",
+      "where": "Conclusions and Future Work, page 13",
+      "note": "The novelty claim. The earlier Valente et al. 2008 study in Connections correlated nine centrality measures across 58 published social networks, Kitsak et al. 2010 (Nature Physics, doi 10.1038/nphys1746, confirmed in Crossref) judged centralities against simulated spreading, and Borgatti 2005 (Social Networks, doi 10.1016/j.socnet.2004.11.008, confirmed in Crossref) set out which centrality fits which flow process. None appears in the reference list."
+    },
+    {
+      "quote": "Numerous published data sets are available online as a rich source of evidence for examining the underlying formation of various networks",
+      "where": "Methodology, Data Sets, page 4",
+      "note": "No web address, repository, software package or code is named anywhere in the paper, and there is no data availability statement or supporting information; the three empirical data sets are identified only by their source papers [35], [20] and [33]. I searched the full text for 'http', 'www', 'available', 'software' and 'code' to confirm."
+    },
+    {
+      "quote": "Experiments demonstrate that Eigenvector and Eccentricity centralities play a more role in determining central nodes.",
+      "where": "Conclusions and Future Work, page 13",
+      "note": "On the one network with published node identities, Zachary's karate club, the paper's own results have degree picking node 34, betweenness picking nodes 1 and 34, and eigenvector picking nodes 34 and 1, so eigenvector is not shown to do better than the others there either."
+    }
+  ],
+  "looked_at": "Full text, all five result figures, Table 1 and the reference list; pages 9 to 12 rendered at 110 and 300 dpi and read as images, and the four figure images extracted from the PDF and compared. Karate club centralities recomputed in Python (networkx and numpy) and matched against Figure 7, where the betweenness maximum 29.25 and the eccentricity counts 8 and 9 at 3.80 and 2.30 both reproduce. Eight distinctive sentences searched in Europe PMC open-access full text and Crossref, and one quoted definition searched on the web: the only hit for each was this paper, but Europe PMC holds open-access full text only, so this is not proof that any passage is original. Ten references looked up in Crossref (Bampo 2008, Barabasi 2004, Bonacich 1972, Bouttier 2003, Freeman 1979, Lusseau 2003, Sabidussi 1966, Wang 2013, Watts 1998, Zachary 1977): all ten exist. Crossref update-to checked: no retraction. Three closest earlier papers identified through Crossref, Europe PMC, arXiv and one web search; the full text of Valente et al. 2008 could not be opened (Europe PMC and PMC both refused), so it is judged from its title, venue and a search summary of its design. The paper gives no data or code link to try.",
+  "agent": "claude-opus-5-5",
+  "date": "2027-01-01",
+  "picked": "chosen"
+}

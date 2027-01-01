@@ -1,0 +1,86 @@
+{
+  "paper": "W3026205458",
+  "check": "usefulness",
+  "result": "scored",
+  "summary": "Gives a stunting prevalence figure for 1,420 school children aged 4-18 in Multan district and describes an Android education app for mothers. The headline comparisons are not tested: no analysis links stunting to parental literacy, and the rural-urban claim reverses once the sampling denominators are used. The significance column of the diet tables does not match the counts beside it, the 24.93% prevalence includes children above the paper's own stunting threshold, and the data are only available on request.",
+  "tests": {
+    "new": { "answer": "partly", "why": "A prevalence figure for ages 4-18 in one Pakistani district is a number the closest earlier papers do not give (Mesfin 2015 covers Ethiopian primary schools, Tariq 2018 and Farid-ul-Hasnain 2010 cover Pakistani under-fives), but the method is a standard school survey and the app repeats the team's own EasyDetectDisease pattern." },
+    "matters": { "answer": "partly", "why": "Paediatricians, nutritionists and mothers in Punjab are named as users and the national nutrition survey documents the gap, but nothing here changes what they do: the app cannot be obtained and no risk factor is actually tested." },
+    "proven": { "answer": "no", "why": "The conclusion that maternal literacy has high impact is never tested, no table compares stunting with parental literacy, and the rural-urban claim reverses once the 1,070 rural and 350 urban denominators are applied." },
+    "open": { "answer": "no", "why": "The availability statement is request by email, there is no data or code link to try, and the app is only promised for a future Play Store release." },
+    "clean": { "answer": "no", "why": "Complementary rows of the same 2x2 diet table carry different p-values, a 9.19% against 9.60% difference is marked significant while 49.82% against 28.81% is not, and the 24.93% prevalence counts 93 children whose -1 SD to -2 SD band is above the paper's own stunting threshold. Eight sentences searched and ten references looked up found nothing further." }
+  },
+  "evidence": [
+    {
+      "quote": "The study showed that the literacy of mother or caregiver had high impact on children’s health. Therefore, Stunting Diagnostic and Education app was developed to educate mothers to prevent stunting.",
+      "where": "Abstract, Conclusions, page 2",
+      "note": "This is the paper's main claim. No table compares stunting with parental literacy: Table 1 gives literacy for the whole sample only, and the only p-values anywhere (Tables 4 and 5) are for diet."
+    },
+    {
+      "quote": "Children living in rural areas were more stunted affected as compared to the children living in urban society with percentage 58.76 and 41.24 respectively.",
+      "where": "Abstract, page 2",
+      "note": "Table 1 has 1,070 rural and 350 urban children and Table 2 has 208 and 146 stunted: 208/1070 = 19.4% against 146/350 = 41.7%, so prevalence is more than twice as high in the urban group. 58.76% and 41.24% are shares of the 354 stunted children, which follow the 75/25 sampling."
+    },
+    {
+      "quote": "The app proved to be very useful and mothers liked its all features.",
+      "where": "Conclusions, page 11",
+      "note": "The usability section reports remarks from 15 mothers with no task list, score, questionnaire or before-and-after measurement, and no comparison group."
+    },
+    {
+      "quote": "So, poor diet, poor sanitation practices and hygiene, poverty, poor maternal nutrition in pregnancy, not exclusively breastfeeding and repeated infections were other common causes found in stunted children.",
+      "where": "Conclusions, page 11",
+      "note": "Sanitation, poverty, pregnancy nutrition, breastfeeding and infections appear in no table and are not in the list of items the questionnaire collected in Methods (height, weight, age, BMI, anthropometry, physical activity, demographics, diet)."
+    },
+    {
+      "quote": "Data will be provided to each reader on demand. Reader can request via email.",
+      "where": "Availability of Data and Materials, page 12",
+      "note": "No data, code or app link appears anywhere in the paper, so there was nothing to try with curl. The app itself is described as: This app would be made available to all mothers over Google play store, in future."
+    },
+    {
+      "quote": "Skip 135 12.66 196 55.36 0.04 ... Usually eat 931 87.34 158 44.64 > 0.05",
+      "where": "Table 4, page 8",
+      "note": "These two rows are one 2 x 2 table (135 + 931 = 1066 and 196 + 158 = 354), so they must share a single p-value, yet one is 0.04 and the other > 0.05. Recomputed chi-square = 271.1 on 1 df, p = 7e-61."
+    },
+    {
+      "quote": "Egg 98 9.19 34 9.60 < 0.05",
+      "where": "Table 4, page 8",
+      "note": "98/1066 = 9.19% against 34/354 = 9.60% gives chi-square = 0.05 on 1 df, p = 0.82, so this 0.4 point difference cannot be significant at 0.05."
+    },
+    {
+      "quote": "Vegetables 531 49.82 102 28.81 > 0.05",
+      "where": "Table 4, page 8",
+      "note": "531/1066 = 49.8% against 102/354 = 28.8% gives chi-square = 47.4 on 1 df, p = 6e-12, the opposite of the > 0.05 shown. Meat (8.63% against 21.46%, shown as 0.16) recomputes to p = 9e-11 the same way."
+    },
+    {
+      "quote": "A child is defined as stunted if his height-for-age is below − 2 standard deviations (SD) ... (-2SD -<-1SD) (-3SD -<-2SD) (<-3SD) ... N = 93 N = 175 N = 86",
+      "where": "Background page 2 and Table 3, page 8",
+      "note": "Mild stunting is defined as -1 SD to -2 SD, above the paper's own threshold, yet its 93 children sit inside the 354. The 175 + 86 = 261 children at or below -2 SD are 18.4% of 1,420, not the 24.93% in the abstract and title claim."
+    },
+    {
+      "quote": "Among 8–11 years age group of participants, 58.06% children were suffering from mild stunting, 52.57% children were facing moderate stunting and 44.19% were diagnosed with severe stunting.",
+      "where": "Results, page 7",
+      "note": "These are column shares: 58.06% is 54/93 of all mild cases, not of the 184 stunted 8-11 year olds (54/184 = 29.3%). The three figures add to 154.8%, so they cannot be shares of one age group."
+    },
+    {
+      "quote": "Female 680 48.89 ... <5 374 20.34",
+      "where": "Table 1, pages 6 and 7",
+      "note": "680/1420 = 47.89%, so the gender column adds to 101.00; 374/1420 = 26.34%, so the family size column adds to 94.00. Both frequencies add to 1,420 correctly."
+    },
+    {
+      "quote": "Vegetables 56 20.92 46 31.51 < 0.05",
+      "where": "Table 5, page 9",
+      "note": "56/208 = 26.92%, not 20.92%; the other twelve cells of Table 5 recompute correctly. The comparison itself gives chi-square = 0.88 on 1 df, p = 0.35, against the < 0.05 shown."
+    },
+    {
+      "quote": "No mHealth educating tool is proposed till the date.",
+      "where": "Background, page 4",
+      "note": "Earlier mHealth tools for caregiver nutrition education exist, including a 2019 voice-messaging intervention for infant and young child feeding in Senegal and the 2017 TreC-LifeStyle nutrition education app for families.",
+      "source_url": "https://doi.org/10.1111/mcn.12825",
+      "source_quote": "An mHealth voice messaging intervention to improve infant and young child feeding practices in Senegal"
+    }
+  ],
+  "looked_at": "Full text read twice: the PDF in the folder (the Research Square preprint) and the publisher's JATS full text of the BMC Pediatrics version of record from Europe PMC, including all five tables, the figure captions, the declarations and all nineteen references. Every percentage in Tables 1 to 5 recalculated in Python and compared with the abstract, the results text and the conclusions; all sixteen two-group diet comparisons in Tables 4 and 5 recomputed as chi-square on 1 df (with and without Yates) and compared with the printed p-values; prevalence recomputed by residence and by sex using the Table 1 denominators. Eight distinctive sentences searched as exact phrases in Europe PMC open-access full text and Crossref: the only hit for each was this paper itself, and Europe PMC covers open-access full text only, so that is not proof the wording is original. Ten references looked up: five confirmed by DOI in Crossref, Nielsen and Landauer 1993 confirmed in Crossref, the JPMA 2010 item confirmed by PubMed ID 20055279; the three remaining items are agency reports (the 2017 IARAN trend analysis, the National Nutrition Survey 2018, the 2011 UNICEF IYCF programming guide) that are not indexed in Crossref, so none is counted as missing. Retraction check on the DOI: no update-to and no notice. Five related-work searches plus one Europe PMC query restricted to 2012-2019 for earlier mHealth nutrition education tools. No data or code link existed to test. WebSearch was not used. The app itself could not be inspected: the paper gives no store link or package name, so the usability claim could only be judged from the text.",
+  "agent": "claude-opus-5-5",
+  "date": "2027-01-01",
+  "picked": "chosen"
+}

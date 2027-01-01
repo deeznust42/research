@@ -1,0 +1,116 @@
+{
+  "paper": "W2422465219",
+  "check": "usefulness",
+  "result": "scored",
+  "summary": "Measures 2.4 GHz received signal strength with IRIS motes at five distances indoors and in a freshwater pool, and re-plots published equations for EM velocity and absorption against water conductivity. The underwater exponent 3.4 does follow from Figure 5, but the same measurement is reported as 3.5 one page earlier, the indoor 1.8 does not follow from Figure 3, the absorption and velocity curves match 24 GHz and 240 MHz rather than the stated 2.4 GHz, depth and sea water were never measured, and no data or code is provided.",
+  "tests": {
+    "new": {
+      "answer": "partly",
+      "why": "The closest earlier papers already test 2.4 GHz in a freshwater swimming pool (ref [7], Lloret et al. 2012) and model underwater RF path loss (ref [11], Hattab et al. 2013; ref [24], Sendra et al. 2013); what is added is a measured log-distance exponent over 0.1-0.5 m, while the velocity and absorption curves are re-evaluations of the equations of ref [7]."
+    },
+    "matters": {
+      "answer": "partly",
+      "why": "Engineers choosing a carrier frequency for underwater sensor networks are a real audience and the cited literature shows the need, but the only users named are water sports, in a single sentence with nothing behind it, and the usable output is one exponent measured over 0.1-0.5 m in one pool."
+    },
+    "proven": {
+      "answer": "no",
+      "why": "Depth was fixed at 1 ft and never varied, yet the abstract concludes EM signals propagate in fresh water at a shallow depth only; river water and sea water were never measured at all; and five distance points out to 0.5 m, with no sample counts, repeats or error bars, cannot carry conclusions about different water environments."
+    },
+    "open": {
+      "answer": "partly",
+      "why": "The article itself is open access and the setup is described in enough detail to attempt a repeat (IRIS motes, channel 11, four transmitters, 0.1-0.5 m, 1 ft depth, pool size), but no measurement data, sample counts or code are offered: the RSS values exist only as bar charts."
+    },
+    "clean": {
+      "answer": "no",
+      "why": "The same measurement is reported as n = 3.5 and as n = 3.4; freshwater absorption is 9.8-24 dB in Section 4.5 and 9-19 dB in the Conclusion; Table 5 gives the same 2.98 dB at the same 10^8 Hz for conductivities 100 times apart; 4 S/m is called 400 times 0.001 S/m; and the indoor exponent 1.8 does not follow from Figure 3."
+    }
+  },
+  "evidence": [
+    {
+      "quote": "It is observed that high frequency EM signals can propagate in fresh water at a shallow depth only and can be considered for a specific class of applications such as water sports.",
+      "where": "Abstract, page 1",
+      "note": "Depth is never a variable in the experiment: the motes sat at one fixed depth and only horizontal separation was changed, so nothing measured here speaks to depth."
+    },
+    {
+      "quote": "a 25 m wide and 50 m long swimming pool whose depth was from 3 to 16 ft. IRIS motes were put 1 ft under the water",
+      "where": "Section 4.2, page 9",
+      "note": "One depth (1 ft), one pool, one water type. Sections 4.4 to 4.6 then report river water and sea water results, which come from equations only; no sea water or river water was measured."
+    },
+    {
+      "quote": "Thus, the path loss exponent will be n = 3.5. This verifies that the path loss exponent for an underwater environment is as mentioned in Table 2.",
+      "where": "Section 4.2, page 10",
+      "note": "Section 4.3 on page 11 reports the same measurement twice as 3.4: the signal degrades with the order of 3.4, and a path loss exponent of 3.4. Fitting the five bars of Figure 5 (12.4, 21.9, 26.9, 28.9, 38.9 dB at 0.1-0.5 m, read on the page rendered at 300 dpi) to RSS = 10 n log10(d) + C gives n = 3.41, so 3.5 is the value that does not match."
+    },
+    {
+      "quote": "calculate the value for path loss exponent n = 1.8. This verifies the path loss exponent for a terrestrial indoor environment as mentioned in Table 2.",
+      "where": "Section 4.1, page 9",
+      "note": "The bars of Figure 3 (15.9, 24.9, 37.0, 43.0, 43.0 dB at 0.3, 0.6, 0.9, 1.2, 1.5 m, read on the page rendered at 300 dpi) rise 27.1 dB over a five-fold distance; n = 1.8 predicts 18 x log10(5) = 12.6 dB, and the same fit used above gives n = 4.3. If instead Equation (9) is a fit against distance in metres, 18 dB/m over 0.3-1.5 m does fit the bars, but then n = m/10, which assumes a fit against log10(d), does not apply."
+    },
+    {
+      "quote": "inside fresh water at 2.4 GHz is 1.6 times greater than the path loss in the terrestrial indoor environment using the same frequency",
+      "where": "Section 5 Conclusions, page 13",
+      "note": "The Conclusion does not say which two quantities are compared. The paper's own exponents give 3.4 / 1.8 = 1.9 (or 3.5 / 1.8 = 1.94), and on the figures as plotted the indoor slope, 4.3, is the steeper of the two."
+    },
+    {
+      "quote": "The absorption losses are about 9.8 dB to 24 dB in freshwater, when water conductivity ranges from 0 S/m to 0.9 S/m at 2.4 GHz.",
+      "where": "Section 4.5, page 12",
+      "note": "The Conclusion on page 13 states the same quantity as 9 dB to 19 dB in freshwater conductivity at 2.4 GHz. Figure 8's own tips read Y: 9.883 at X: 0.001 and Y: 24.65 at X: 0.9, so the Conclusion's upper end is 5 dB below the figure."
+    },
+    {
+      "quote": "The absorption losses are increased to 19 dB to 24 dB in river water conductivities at 2.4 GHz",
+      "where": "Section 4.5, page 12",
+      "note": "River water is 1 <= d < 2 S/m in Table 3, and Figure 9 starts at Y: 24.88 for X: 1 and rises, so the figure never shows 19 dB for river water. 19-24 dB is the range Figure 8 shows for freshwater."
+    },
+    {
+      "quote": "0.001 S                        108                        2.98\n                                               0.01 S                         107                        2.98\n                                                0.1 S                         108                        2.98",
+      "where": "Table 5, page 13",
+      "note": "Rows one and three give the same loss, 2.98 dB, at the same frequency, 10^8 Hz, for conductivities 100 times apart. Under the paper's own Equation (8), absorption goes as the square root of conductivity, so those two rows must differ by 10 log10(100) = 10 dB."
+    },
+    {
+      "quote": "Thus, for absorption losses to be less than 3 dBs at water conductivity of 0.001 S, the radios ranging from 1 × 108 Hz or greater can be used.",
+      "where": "Section 4.6, page 13",
+      "note": "Two sentences later the same paragraph says that at water conductivity of 0.001 S the radio ranging from 1 x 10^6 Hz or greater can be used. The same conductivity is given two different thresholds, 10^8 Hz and 10^6 Hz, and both sentences are repeated in the Conclusion."
+    },
+    {
+      "quote": "22           X: 0.1                                                                       Y: 24.11          Y: 24.65",
+      "where": "Figure 8, page 12",
+      "note": "Equation (8) is a = sqrt(f u s pi). With f = 2.4 GHz, u = 4 pi x 10^-7 and s = 0.9 S/m, 10 log10(a) = 19.65 dB, not 24.65 dB. Every labelled value in Figures 8 and 9 (9.883, 18.38, 19.88, 22.27, 23.38, 24.11, 24.65, 24.88, 26.87, 27.89) is reproduced to the last digit only with f = 2.4 x 10^10 Hz, ten times the frequency the figures are captioned with, and is 5.00 dB above the value at 2.4 GHz."
+    },
+    {
+      "quote": "X: 1\n                                                                              Y: 4.898e+007",
+      "where": "Figure 7, page 11",
+      "note": "For a conducting medium the velocity is sqrt(4 pi f / (u s)); at f = 2.4 GHz and s = 1 S/m that is 1.55 x 10^8 m/s. The plotted 4.898 x 10^7 m/s is the value for f = 2.4 x 10^8 Hz, a tenth of the stated frequency, and the same factor reproduces the other two tips (2.449e+008 at 0.04 S/m, 2.449e+007 at 4 S/m)."
+    },
+    {
+      "quote": "Upper Cut-off Frequency          2.405 GHz\n                                          Lower Cut-off Frequency          2.410 GHz",
+      "where": "Table 4, page 8",
+      "note": "The upper cut-off is listed below the lower cut-off. The same table lists Default Power (dBm) 3 and Default Power (Watts) 11.9 mW, while 3 dBm is 10^(3/10) = 2.0 mW."
+    },
+    {
+      "quote": "It is clearly evident from Equations (5) and (6) that the velocity of propagation and the absorption coefficient both are independent of the operating frequency.",
+      "where": "Section 3.3.2, page 7",
+      "note": "This is stated for freshwater, but Figure 8 (freshwater) and Figure 10 (freshwater conductivities of 0.001 and 0.01 S/m) both plot absorption as a function of frequency, using Equation (8), the sea water formula, instead of Equation (6). Equation (6) with s = 0.001 S/m gives 0.02 Np/m, about 0.18 dB/m, nowhere near the 9.88 dB of Figure 8."
+    },
+    {
+      "quote": "This is 400 times higher than the conductivity of freshwater, which is typically around 0.001 S/m",
+      "where": "Section 3.2.3, page 6",
+      "note": "The same sentence gives sea water as 4 S/m, and 4 / 0.001 = 4000, not 400. The 400-fold ratio holds for the 0.01 S/m freshwater value used in ref [7]. The statement is repeated in Section 3.4."
+    },
+    {
+      "quote": "Joshi, A.S.; Deshpande, S.S.; Kurtadikar, M.L. Dielectric properties of north Indian ocean seawater at 5 GHz. Int. J. Adv. Eng. Technol. 2012, 1, 220–226.",
+      "where": "Reference [22], page 15",
+      "note": "The only one of seventeen references looked up that could not be confirmed; journals of this kind are often not indexed, and one unfound reference is not enough to count against the paper.",
+      "source_url": "https://search.crossref.org/?q=Dielectric+properties+of+north+Indian+ocean+seawater+at+5+GHz",
+      "source_quote": "No match found"
+    },
+    {
+      "quote": "Much less research has been done on estimating underwater transmission loss or path loss at 2.4 GHz [15]. Therefore, this paper focuses on estimating path loss for 2.4 GHz frequency band for UW-WCSs.",
+      "where": "Section 2, page 4",
+      "note": "The claim of novelty. Ref [7] (Lloret et al., Sensors 2012) already reports 2.4 GHz link tests in a freshwater swimming pool, ref [24] (Sendra et al., IEEE Comm. Letters 2013) freshwater at 2.4 GHz, and ref [11] (Hattab et al. 2013) an underwater RF path loss model using complex permittivity rather than the fixed 81 used here."
+    }
+  ],
+  "looked_at": "The full text, all ten figures, five tables and the reference list, read in paper.txt and on pages 7 and 9-13 rendered at 300 dpi; the bar heights of Figures 3 and 5 measured off the rendered pages and refitted in Python, and the data tips of Figures 7, 8, 9 and 10 recomputed from the paper's Equations (6), (7) and (8); eight distinctive sentences searched in Crossref and Europe PMC full text, which returned only this paper itself, though Europe PMC holds open-access full text only, so that is not proof the wording is original; seventeen references looked up, sixteen found and only ref [22] not indexed; retraction checked in Crossref update-to and Europe PMC, none; ref [7] read in full from Europe PMC and refs [11] and [24] read in abstract as the closest earlier work; the paper gives no data or code link to try, and its own publisher PDF link answers 403 to a command-line request while the PDF itself opens. No web search tool was used.",
+  "agent": "claude-opus-5-5",
+  "date": "2027-01-01",
+  "picked": "chosen"
+}

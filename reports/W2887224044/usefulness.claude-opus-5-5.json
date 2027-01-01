@@ -1,0 +1,98 @@
+{
+  "paper": "W2887224044",
+  "check": "usefulness",
+  "result": "scored",
+  "summary": "Gives 15 consecutive days of eight-channel MYO armband EMG from seven able-bodied subjects and shows a CNN fed raw bipolar samples holds a lower classification error than LDA within sessions and across days (9.79% vs 14.73% over 105 pairs of days). Every mean in the text recomputes from the tables. Nothing is shared: no data, code or materials link. The abstract says no significant difference was found between CNN and SSAE-f while Section 3.3 says CNN outperformed all other classifiers (p < 0.001), and the claimed increased robustness over time is lower absolute error, not slower decline.",
+  "tests": {
+    "new": {
+      "answer": "partly",
+      "why": "The closest earlier paper is the same group's multiday SSAE study (10.3390/app8071126, cited as [46]), which already put deep learning ahead of LDA between days, and Du 2017 (10.3390/s17030458) and Cote-Allard 2017 covered CNNs across sessions within one day, so what is added here is raw bipolar samples as the CNN input and a 15-day recording rather than a new result in kind."
+    },
+    "matters": {
+      "answer": "yes",
+      "why": "The users are named: myoelectric prosthesis control, where LDA with four time-domain features is the reference and is in a commercial controller (COAPT), and the cited literature treats day-to-day robustness as the barrier to clinical use, so a 15-day comparison tells that group whether feature calibration can be dropped."
+    },
+    "proven": {
+      "answer": "partly",
+      "why": "The lower error of CNN over 15 days is tested four ways with figures and tables that agree, but increased robustness over time is not shown as slower decline (in Tables 1 and 2 the mean error rises from 7.21 to 14.98 for CNN and 11.63 to 21.29 for LDA as pairs go from one to 14 days apart), and Section 3.6 calls CNN more robust than SSAE-f where its own tests found no significant difference."
+    },
+    "open": {
+      "answer": "partly",
+      "why": "There is no data, code or materials link anywhere in the paper, so the 15-day recordings cannot be obtained, but the pipeline is given in enough detail to rebuild (filter, window, features, layer sizes, learning rate, momentum, batch size, epochs) and the LDA toolbox it uses is public."
+    },
+    "clean": {
+      "answer": "partly",
+      "why": "Every mean that can be recomputed matches the tables and the 105 cells of Tables 1 and 2 reproduce the reported overall errors, and 14 references were looked up with 13 found; the slips are the abstract and Section 3.3 disagreeing on whether CNN beat SSAE-f significantly, and the second SSAE-f layer being 16 units in the text but m = 6 in the Figure 2 caption."
+    }
+  },
+  "evidence": [
+    {
+      "quote": "These results demonstrated that CNN significantly improved performance and increased robustness over time compared with standard LDA with associated handcrafted features.",
+      "where": "Abstract, page 1",
+      "note": "Main claim. CNN does have the lower error in all four analyses, but no analysis separates absolute error from rate of decline over days."
+    },
+    {
+      "quote": "However, no significant difference was found between CNN and SSAE-f.",
+      "where": "Abstract, page 1",
+      "note": "Compare with Section 3.3, which reports CNN ahead of all other classifiers at p < 0.001 for the pairs-of-days analysis."
+    },
+    {
+      "quote": "From the statistical tests, it was found that CNN outperformed (p < 0.001) all other classifiers, while SSAE-f outperformed (p < 0.001) the remaining two classifiers (LDA and SSAE-r).",
+      "where": "Section 3.3, page 10",
+      "note": "All other classifiers includes SSAE-f, which the abstract and the discussion say was not significantly different from CNN."
+    },
+    {
+      "quote": "Hence, CNN proved to be more robust and computationally efficient than SSAE-f.",
+      "where": "Section 3.6, page 11",
+      "note": "The reported tests give p = 0.55, p = 0.538 and p = 0.219 for CNN versus SSAE-f in three of the four analyses, so the robustness half of this sentence rests on differences the paper did not find significant."
+    },
+    {
+      "quote": "Overall, LDA, SSAE-f, SSAE-r, and CNN achieved a mean CE ± SD of 14.73 ± 6.32, 10.98 ± 5.47, 25.18 ± 3.93, and 9.79 ± 4.57, respectively.",
+      "where": "Section 3.3, page 10",
+      "note": "Recomputed from the seven per-subject values in Table 3: 14.729 ± 6.32, 10.976 ± 5.47, 25.171 ± 3.94, 9.783 ± 4.57. Averaging the 105 cells of each half of Tables 1 and 2 gives 14.729, 10.976, 25.171 and 9.784. Agrees to rounding."
+    },
+    {
+      "quote": "Our proposed methods (CNN and SSAE-f) achieved mean accuracies of 97.60 ± 1.99 and 98.12 ± 1.07, respectively, in within-session analysis",
+      "where": "Section 4, page 11",
+      "note": "From the within-session row of Table 3, 100 minus the mean of the seven CNN values (1.39, 4.72, 0.68, 0.10, 2.69, 1.83, 5.38) is 97.60 with SD 2.00, and for SSAE-f (1.08, 2.90, 1.05, 0.70, 2.61, 1.36, 3.40) it is 98.13 with SD 1.07."
+    },
+    {
+      "quote": "For SSAE-f, the sizes of the first and the second layers were 32 (k = n) and 16 units, respectively",
+      "where": "Section 2.5, page 5",
+      "note": "The caption of Figure 2 on page 6 gives SSAE-f (k = 4 × 8, n = 32, m = 6), read on the rendered page; 16 and 6 cannot both be the second layer size."
+    },
+    {
+      "quote": "For an individual subject, the data of 15 days was organized into 105 unique pairs of days.",
+      "where": "Section 3.3, page 9",
+      "note": "105 = 15 x 14 / 2, correct. Grouping the 105 cells by day separation: CNN rises from 7.21 (one day apart) to 14.98 (14 days apart), LDA from 11.63 to 21.29, so CNN keeps a widening absolute lead (4.42 to 6.31) while its own error grows by a factor of 2.08 against LDA's 1.83."
+    },
+    {
+      "quote": "LDA was used from a publicly available EMG processing library (MECLAB) [22]",
+      "where": "Section 2.4, page 5",
+      "note": "The only public resource named. There is no data availability statement, no repository and no supplementary material; the armband vendor link https://www.myo.com/ no longer resolves, and https://www.coaptengineering.com answered 403 to an automated request."
+    },
+    {
+      "quote": "the study comprised a limited, small number of able-bodied subjects and presented an offline analysis, which limits the possibility of generalizing",
+      "where": "Section 4, page 12",
+      "note": "The paper states its own limits: seven able-bodied subjects, offline classification error only, no amputees and no real-time control."
+    },
+    {
+      "quote": "Stacked sparse autoencoders for EMG-based classification of hand motions: A comparative multi day analyses between surface and intramuscular EMG",
+      "where": "Reference 46, page 15",
+      "note": "The closest earlier work, by the same group, is cited. Its abstract already reports deep learning ahead of LDA between days, which is why new is partly and not yes.",
+      "source_url": "https://doi.org/10.3390/app8071126",
+      "source_quote": "In the between-day analysis, SSAE outperformed LDA (7.19 ± 9.55% vs. 22.25 ± 11.09%) using both sEMG and iEMG data from both able-bodied and amputee subjects."
+    },
+    {
+      "quote": "Cun, L.; Jackel, L.; Bottou, L.; Brunot, A.; Cortes, C.; Denker, J.; Drucker, H.; Guyon, I.; Muller, U.; Sackinger, E. Comparison of learning algorithms for handwritten digit recognition. In Proceedings of the 1st International Conference on Artificial Neural Networks, Sofia, Bulgaria, 27 November–1 December 1995",
+      "where": "Reference 39, page 14",
+      "note": "The one reference of fourteen with no Crossref record. The paper it points to is well known and exists, but the author name is split and the meeting details do not match the 1995 ICANN proceedings it appeared in. Counted as a slip, not a missing reference.",
+      "source_url": "https://api.crossref.org/works?query.bibliographic=Comparison+of+learning+algorithms+for+handwritten+digit+recognition+LeCun",
+      "source_quote": "No match found"
+    }
+  ],
+  "looked_at": "Full text including both tables and every figure, with pages 6, 8 and 11 rendered and read as images. Recomputed in Python all 16 means and SDs in Table 3, the 210 cells of Tables 1 and 2, the within-session accuracies in the discussion, the 105 pair count, and the growth of error with day separation. Searched 11 distinctive sentences through Europe PMC open-access full text and Crossref: no match outside this paper. Looked up 14 references in Crossref, 13 found. Checked Crossref update-to and Europe PMC for a retraction: none. Tried the three web links in the paper with curl. Limits: Europe PMC indexes open-access full text only, so an empty sentence search is not proof of originality; WebSearch was not used; coaptengineering.com refused the automated request with 403, so it was not read.",
+  "agent": "claude-opus-5-5",
+  "date": "2027-01-01",
+  "picked": "chosen"
+}

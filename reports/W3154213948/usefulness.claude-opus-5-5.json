@@ -1,0 +1,103 @@
+{
+  "paper": "W3154213948",
+  "check": "usefulness",
+  "result": "scored",
+  "summary": "Applies a random-neural-network-plus-MLP classifier to two public intrusion-detection datasets, DS2OS and UNSW-NB15, and reports 98% and 99% accuracy. The UNSW-NB15 confusion matrix in Table 6 gives 61,619 of 64,419 test rows correct, 95.65%, not the 99.19% reported in Table 4 and the abstract, and the paper's own list of misclassified samples implies at most 95.85%. The architecture and the DS2OS pipeline come from two earlier papers by the same group, no timing or memory is measured for the lightweight claim, and no code is shared.",
+  "tests": {
+    "new": {
+      "answer": "no",
+      "why": "The hybrid random-neural-network-with-dropout design is from Tahir et al. 2019 (ref 29) and the IIoT task with DS2OS from Latif et al. 2020 (ref 23), which the paper calls its own previous work; what is added is a second standard benchmark, and the DS2OS accuracy (98.56%) is below the simpler earlier model's reported 99.20%, a comparison the paper does not make."
+    },
+    "matters": {
+      "answer": "partly",
+      "why": "It names a plausible audience, people running intrusion detection on resource-constrained IIoT edge devices, and a target (Raspberry Pi, ARM Cortex M4), but nothing is measured on such a device and the result is one accuracy number on two public benchmarks, so no practitioner would act differently."
+    },
+    "proven": {
+      "answer": "no",
+      "why": "The 99% claimed for UNSW-NB15 is not carried by the evidence given for it: the paper's own misclassification counts and Table 6 leave at most about 95.9%. The lightweight and deployable claims rest on no measurement of size, memory or inference time, and Table 7's baselines ran at 'a moderate learning rate' while HDRaNN is its best of five."
+    },
+    "open": {
+      "answer": "partly",
+      "why": "Both datasets are public and the Kaggle link cited for DS2OS answers 200 today, but no code, trained model or repository is offered, and the dropout rate, optimizer, batch size, the two DS2OS features dropped and the 41 features picked by association rule mining are never stated, so the model cannot be rebuilt exactly."
+    },
+    "clean": {
+      "answer": "no",
+      "why": "Two places disagree on a main result: Table 6 holds 64,419 UNSW-NB15 test rows with 61,619 on the diagonal, 95.65%, while Table 4, the text and the abstract say 99.19% and 99%; the F1 also differs between text (99.10%) and Table 4 (0.9902). Fourteen references all exist, eight searched sentences found no match, and there is no retraction."
+    }
+  },
+  "evidence": [
+    {
+      "quote": "The HDRaNN classified 16 different types of cyberattacks using with higher accuracy of 98% and 99% for DS2OS and UNSW-NB15, respectively.",
+      "where": "Abstract, page 1",
+      "note": "The main claim."
+    },
+    {
+      "quote": "Normal 22465 412 3 2 0 259 1 106 2 0 ... Exploits 12 793 1 0 8 9844 1 472 0 0 ... DoS 220 63 4 2 0 78 0 3720 0 1",
+      "where": "Table 6, page 9, read on the rendered page (the tables are images, so pdftotext returns nothing for them)",
+      "note": "The ten rows sum to 23250, 6062, 582, 669, 3497, 11131, 14718, 4088, 378 and 44, which is 64,419 and matches the testing column of Table 3. The diagonal is 22465+5849+560+652+3459+9844+14673+3720+356+41 = 61,619, so 2,800 rows are wrong and accuracy is 61619/64419 = 0.9565, not the 0.9919 of Table 4."
+    },
+    {
+      "quote": "the best training and testing accuracies are achieved as 99.43% and 99.19% respectively",
+      "where": "Section IV-B-2, page 8",
+      "note": "Table 4 gives the same 0.9919 at a learning rate of 0.75; Table 6 on the next page gives 0.9565."
+    },
+    {
+      "quote": "In ''Fuzzer'', ''Exploits'', ''Shellcode'' and ''DoS'', 213, 1287, 22, and 368 samples are misclassified. In ''Normal'', 785 samples are misclassified as anomalous data.",
+      "where": "Section IV-B-2, page 8",
+      "note": "213+1287+22+368+785 = 2,675 wrong out of the 64,419 test rows of Table 3, so accuracy is at most 1 - 2675/64419 = 0.9585, below the 99.19% stated two sentences earlier."
+    },
+    {
+      "quote": "The other performance scores of the precision, recall, and F1 score that are achieved are 99.07%, 98.98%, and 99.10%, respectively.",
+      "where": "Section IV-B-2, page 8",
+      "note": "Table 4 gives F1 0.9902 in the same column, and 2*(0.9907*0.9898)/(0.9907+0.9898) = 0.99025, so the table is right and the text is 0.08 points high."
+    },
+    {
+      "quote": "we propose a lightweight HDRaNN-based attack detection scheme for IIoT networks, which is an extension of our previous work [23]",
+      "where": "Section II, page 3",
+      "note": "Reference 23 is Latif et al., IEEE Access 2020, whose abstract reports 99.20% accuracy on the same DS2OS dataset with a plain RaNN; this paper reports 98.56% and Table 7 does not include it.",
+      "source_url": "https://api.semanticscholar.org/graph/v1/paper/DOI:10.1109/ACCESS.2020.2994079",
+      "source_quote": "the proposed RaNN model achieves an accuracy of 99.20% for a learning rate of 0.01, with a prediction time of 34.51 milliseconds"
+    },
+    {
+      "quote": "it can be easily implemented on a single board computer such as Raspberry Pi with a Neural Computing Stick (NCS) or low power ARM Cortex M4 processor-based development board",
+      "where": "Section IV-C, page 8",
+      "note": "No parameter count, memory figure or inference time appears anywhere in the paper, and nothing was run on such a board; the earlier work it extends did report a prediction time."
+    },
+    {
+      "quote": "we maintained the test and training data split rates for both datasets and selected a moderate learning rate",
+      "where": "Section IV-B-3, page 8",
+      "note": "The four baselines of Table 7 are run at one learning rate while HDRaNN's row is its best of the five in Tables 2 and 4, so the comparison is not like for like."
+    },
+    {
+      "quote": "Ten-fold cross-validation was performed on the both dataset for detailed analysis.",
+      "where": "Section IV-B, page 7",
+      "note": "No per-fold result or spread is given; the x-axis of Figures 2 and 4, captioned as the 10-fold comparison, is 'No of Samples' running to 268,460 and 193,250, which is 75% of each dataset, so the figures show accuracy against training-set size."
+    },
+    {
+      "quote": "The model performed better with learning rates of 0.001 and 0.75.",
+      "where": "Section IV-B-1, page 7",
+      "note": "The five learning rates tested are 0.005, 0.01, 0.75, 1.00 and 1.50; 0.001 is not among them, and the next sentence names 0.01 as the best."
+    },
+    {
+      "quote": "Wrong setup 122 92 31",
+      "where": "Table 1, page 7, read on the rendered page",
+      "note": "92+31 = 123, one more than the 122 total; the Wrong Setup row of Table 5 sums to 32 while the text says 5 samples were misclassified of 26 correct. Data type probing is the same: 257+86 = 343 against a total of 342. The other six classes of Table 1 and all ten of Table 3 add up exactly."
+    },
+    {
+      "quote": "M.-O. Pahl and F.-X. Aubet. (2018). Ds2os Traffic Traces IoT Traffic Traces Gathered in a the Ds2Os IoT Environment. [Online]. Available: https://www.kaggle.com/francoisxa/ds2ostraffictraces",
+      "where": "Reference 24, page 10",
+      "note": "curl follows this to the Kaggle dataset page with HTTP 200 on 2027-01-01. No code or model link is given anywhere in the paper.",
+      "source_url": "https://www.kaggle.com/datasets/francoisxa/ds2ostraffictraces",
+      "source_quote": "ds2ostraffictraces"
+    },
+    {
+      "quote": "The dataset contains a total of 357952 samples with 10017 anomalous and 347935 normal values.",
+      "where": "Section III-A-1, page 3",
+      "note": "Table 1's seven attack totals add to exactly 10,017 and 347935+10017 = 357,952, so this agrees. The Table 1 testing column also means a constant 'normal' guess would score 86984/89490 = 97.20% on DS2OS, against the 98.56% reported."
+    }
+  ],
+  "looked_at": "All 11 pages of the PDF including both confusion matrices, all seven tables and five figures, which are images and were read on pages rendered at 140-300 dpi; both confusion matrices re-added row by row and checked against Tables 1 and 3, and every F1 in Tables 2, 4 and 7 recomputed from its precision and recall in Python; eight distinctive sentences searched through Europe PMC open-access full text and Crossref, no match; 14 references looked up in Crossref, arXiv and one web search, all found; Crossref update-to checked, no retraction; the DS2OS Kaggle link tried with curl (200). Limits: Europe PMC indexes open-access full text only, so no match there is not proof a passage is original; the IEEE Xplore PDF of the closest earlier paper (ref 23) would not download from this machine, so it was compared through its abstract and metadata only, and no author code exists to run.",
+  "agent": "claude-opus-5-5",
+  "date": "2027-01-01",
+  "picked": "chosen"
+}

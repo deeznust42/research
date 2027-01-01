@@ -1,0 +1,98 @@
+{
+  "paper": "W7124437390",
+  "check": "usefulness",
+  "result": "scored",
+  "summary": "Gives a clearly written protocol for federated IDS evaluation over Edge-IIoTset, CIC-IoT2023 and TII-SSRC-23, in-domain tables for FedAvg/FedProx/FedNova with LSTM and Transformer backbones, and three working dataset links. The two headline claims are untested: no cross-dataset number appears anywhere, and no centralized baseline is run. Table 8 (92.7-94.2% combined accuracy) also disagrees with Table 9 and Fig. 9, where all three algorithms reach 95%, and the rounds to 95% are given as 20, 40 and 50 for the same run.",
+  "tests": {
+    "new": { "answer": "partly", "why": "The harmonized label-and-feature protocol over these three 2022-23 datasets is a small addition, but federated cross-dataset IDS generalization was already studied by Bertoli et al. 2023 (Comput. Secur. 103106) and Cantone et al. 2024 (IEEE Access), neither cited, and the in-domain ordering reported here (Transformer over LSTM by 1-2 points, FedProx/FedNova over FedAvg) was predictable." },
+    "matters": { "answer": "partly", "why": "Teams building federated IoT/IIoT intrusion detection are a real audience and the single-dataset evaluation problem is documented in the literature, but the paper names only researchers and practitioners, and the result that would change their practice, the cross-dataset numbers, is never reported." },
+    "proven": { "answer": "no", "why": "The abstract's two main claims, up to 30 percentage-point macro-F1 loss across datasets and parity with centralized training, have no supporting numbers anywhere in the paper; the cross-dataset section gives a 3x2x3 design and says baselines are reported in text, but no such baselines appear, and no centralized run exists in any table or figure." },
+    "open": { "answer": "partly", "why": "All three dataset links resolve today and the hyperparameters are listed, but there is no code, and the supplementary package the paper points to for exact client indices, split files and subtype-level results is not attached to the article and is not held by Europe PMC." },
+    "clean": { "answer": "no", "why": "Table 9 and Fig. 9 put all three algorithms at 95% accuracy in the combined scenario while Table 8 reports 92.7-94.2%, FedNova's rounds to 95% are 20 in one paragraph and 40 in the next, and the abstract's macro-F1 up to 98% is above the highest F1 in any table, 96.5; 12 references were looked up and all exist, 9 sentences searched with no match elsewhere, and it is not retracted." }
+  },
+  "evidence": [
+    {
+      "quote": "Cross-dataset tests expose substantial degradation, with up to 30 percentage-point macro-F1 loss when models face unseen environments",
+      "where": "Abstract, page 1",
+      "note": "This is the paper's headline claim. The string 30 does not occur again anywhere in the text, and no macro-F1 is reported for any source-target dataset pair."
+    },
+    {
+      "quote": "Representative baselines are reported in text.",
+      "where": "Cross-dataset generalizability, page 17",
+      "note": "The section states the 3 x 2 x 3 design and the scaler and label map, then gives no number for any of the 18 cells. The only figure in it, 88-90% F1, is for the combined model, which is the in-domain setting already in Table 8."
+    },
+    {
+      "quote": "Results show that federated models approach centralized performance in-domain, with macro-F1 up to 98% and accuracies in the 92–98% range.",
+      "where": "Abstract, page 1",
+      "note": "Tables 5-9 are all federated; no centralized model is trained anywhere. The highest F1 in Tables 5-8 is 96.5 (Table 5, FedNova Transformer); 98.0 is an accuracy, not an F1."
+    },
+    {
+      "quote": "When comparing FL to centralized training, our experiments show minimal loss in accuracy",
+      "where": "Discussion, page 17",
+      "note": "No centralized training run is described in the Methodology or reported in any table or figure."
+    },
+    {
+      "quote": "Rounds to 95% accuracy ... FedAvg | 50 ... FedProx | 55 ... FedNova | 40",
+      "where": "Table 9, page 16",
+      "note": "Table 8, the combined 3-client scenario this table describes, gives Transformer accuracies of 92.7 (FedAvg), 93.4 (FedProx) and 94.2 (FedNova), so on the paper's own numbers none of the three reaches 95%."
+    },
+    {
+      "quote": "FedNova | Transformer | 94.2 | 92.1 | 91.4 | 91.7 | 98.0",
+      "where": "Table 8, page 12",
+      "note": "Best combined-scenario accuracy in the paper is 94.2%, against the 95% that Table 9 and Fig. 9 both report as reached."
+    },
+    {
+      "quote": "Consistent with Table 9, FedNova reaches 95% in 40 rounds versus 50 for FedAvg",
+      "where": "Training convergence and efficiency, page 16",
+      "note": "The Fig. 9 caption on the same page says FedNova reaches ~95% by 20 rounds, and that FedAvg plateaus below 95%."
+    },
+    {
+      "quote": "FedNova reaches ∼90% accuracy in just 5 rounds and hits 95% by 20 rounds, significantly faster than FedAvg’s 30-35 rounds",
+      "where": "Training convergence and efficiency, page 17",
+      "note": "Within two pages the same quantity is 20 and 40 rounds for FedNova, and 30-35 and 50 rounds for FedAvg."
+    },
+    {
+      "quote": "FedAvg converges more slowly and plateaus ∼94.5%",
+      "where": "Fig. 9 caption, page 16",
+      "note": "Table 9, printed directly below this caption, lists FedAvg as reaching 95% accuracy in 50 rounds. The plotted blue curve ends above 95% on the rendered page."
+    },
+    {
+      "quote": "the benign traffic in CIC-IoT2023 is also extremely large (tens of millions of flows)",
+      "where": "Attack distribution and diversity, page 5",
+      "note": "Fig. 3 gives every CIC client 2.3% benign, and its 10 client totals sum to 46,000,000; 0.023 x 46,000,000 = 1,058,000, about one million, not tens of millions."
+    },
+    {
+      "quote": "Data are used as-is after standard normalization, with no pre-sampling or augmentation.",
+      "where": "Deep learning models, page 10",
+      "note": "Page 14 says \"in our test splits we roughly balanced benign and attack samples to make metrics more meaningful, otherwise accuracy would be >99% simply because benign is huge\", while Fig. 3 puts benign at 2.3% for CIC and 0.85% for TII."
+    },
+    {
+      "quote": "Inputs are network-flow features (41 dims Edge, 46 CIC, 79 TII; after alignment 40 common features)",
+      "where": "Deep learning models, page 10",
+      "source_url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11679049/",
+      "source_quote": "Lastly, the Edge-IIoTset dataset, released in 2022, is particularly focused on Industrial IoT (IIoT) environments, providing 61 features that address the complexity of real IoT device traffic and include most of the multilayer attacks.",
+      "note": "Edge-IIoTset is documented with 61 features, not 41, and the 40 features Table 3 lists as the intersection are flow statistics such as fwd_iat_max and init_win_bytes_fwd, not the protocol fields Edge-IIoTset publishes."
+    },
+    {
+      "quote": "Exact client indices and split files are provided in the supplementary package.",
+      "where": "Fig. 3 caption, page 8",
+      "note": "The published article page has no Supplementary Information section and Europe PMC returns 404 for its supplementary files, so the split files, and the subtype-level analyses the Table 1 caption also defers to the supplement, are not obtainable."
+    },
+    {
+      "quote": "Client-level counts, benign versus attack proportions, class coverage, stratification keys, and seeds are summarized in Table 3.",
+      "where": "FL setup, page 7",
+      "note": "Table 3 is \"Feature intersection retained for combined training and cross-dataset testing\"; the client metadata is in Fig. 3. The same wrong pointer is repeated on page 16."
+    },
+    {
+      "quote": "Our contribution is not a new optimizer or backbone but a dataset-centric evaluation protocol that spans single-dataset, cross-dataset, and combined multi-dataset regimes",
+      "where": "Related work, page 7",
+      "source_url": "https://doi.org/10.1016/j.cose.2023.103106",
+      "source_quote": "Generalizing intrusion detection for heterogeneous networks: A stacked-unsupervised federated learning approach",
+      "note": "Cross-dataset generalization of federated IDS was already the subject of Bertoli et al. 2023, and of Cantone et al. 2024 (10.1109/access.2024.3472907); neither is cited here."
+    }
+  ],
+  "looked_at": "Full text, all 9 tables and 9 figures, with Figs. 2, 3 and 9 read from pages rendered at 100 dpi. Recalculated F1 from precision and recall for all 24 rows of Tables 5-8 (all 24 agree), the Table 9 communication model (internally consistent, implying 1.25M parameters), and the Fig. 3 per-client flow sums against Table 1 (21,000,000 / 46,000,000 / 8,700,000, all exact) and against the per-attack counts in the page 5 text (all agree). Searched 9 distinctive sentences in Europe PMC full text: no match outside this paper, but Europe PMC indexes open-access full text only, so that is not proof the text is original. Looked up 12 references in Crossref and found all 12; refs 17 and 18 (FedProx at MLSys 2020, FedNova at NeurIPS 2020) are not Crossref-indexed but are well-known published papers, so none is counted missing. Crossref update-to and Europe PMC show no retraction. Tried all three data links with curl: all three resolve (the tinyurl redirects to the Edge-IIoTset Kaggle page). Checked the article page and the Europe PMC supplementary endpoint for the supplementary package: none exists. Read the abstracts or titles of the closest earlier work through Crossref. No web search tool was used; all searching was done through Crossref, Europe PMC and arXiv.",
+  "agent": "claude-opus-5-5",
+  "date": "2027-01-01",
+  "picked": "chosen"
+}

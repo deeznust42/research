@@ -1,0 +1,74 @@
+{
+  "paper": "W1494682889",
+  "check": "usefulness",
+  "result": "scored",
+  "summary": "Gives the first quantile picture of Pakistan's public/private pay gap from the 2001-02 Labour Force Survey: a mean ceteris paribus mark-up near 49 percent, falling from about 92 percent at the 10th percentile to 20 percent at the 90th, with a worked decomposition at each quantile and full variable definitions. The methods are standard and the contrast with the one earlier Pakistan estimate follows mainly from a wider private-sector definition. No data or code link. Four numbers disagree across text and tables, including one Table 3 row that does not add up.",
+  "tests": {
+    "new": {
+      "answer": "partly",
+      "why": "Quantile estimates of the public/private gap already existed for Canada (Mueller 1998), Zambia (Skyt-Nielsen and Rosholm 2001) and Panama (Falaris 2003), and the decomposition follows Gardeazabal and Ugidos (2005); the Pakistan estimate is new, but its break with Nasir (2000) follows mainly from widening the private-sector comparator, which the paper says is not directly comparable."
+    },
+    "matters": {
+      "answer": "yes",
+      "why": "It puts a number on a first-order policy parameter for a named audience: Pakistani public pay policy and researchers on public sector labour markets in developing economies, and the paper shows the need by reviewing that the only earlier national estimate used a restricted formal-sector comparator."
+    },
+    "proven": {
+      "answer": "yes",
+      "why": "The main claim is a conditional pay gap and that is what is estimated, on 7,352 workers with education, age, gender, region, tenure and occupation controls, reported with and without a selection correction; the abstract's 49, 92 and 20 percent all map onto reported coefficients, and the limits are stated rather than hidden."
+    },
+    "open": {
+      "answer": "partly",
+      "why": "No data link, no code and no availability statement, and the 2001-02 Labour Force Survey round is not offered by the Pakistan Bureau of Statistics today (its page starts at 2005-06) nor held in the World Bank or IHSN catalogues; what is reusable is the method, since Table A1 defines every variable and the appendix spells out the steps."
+    },
+    "clean": {
+      "answer": "partly",
+      "why": "Most checks pass: share variables each sum to 1.000, nine of ten Table 3 rows and all six Table 2 rows add exactly, footnote 17's returns reproduce, thirteen references exist, no matching text and no retraction; but four numbers disagree across text and tables, one of them inside a main table."
+    }
+  },
+  "evidence": [
+    {
+      "quote": "The estimated public sector mark-up, ceteris paribus, is of the order of 49 percent and is substantial by the standards of developed economies.",
+      "where": "Abstract, page 271",
+      "note": "Main claim. Table 2 gives a treatment effect of 0.3985 for public/private, and exp(0.3985) - 1 = 0.4896, so 49 percent follows. Table 2 also adds: 0.3985 + 0.2862 = 0.6847, the stated raw gap, and 0.2862 / 0.6847 = 0.418, the 'two-fifths' in the abstract."
+    },
+    {
+      "quote": "0.4105***         0.2775***        Not applicable      0.02804        0.6524",
+      "where": "Table 3, row Public/Private at the 0.5 quantile, uncorrected for selection, page 288",
+      "note": "0.4105 + 0.2775 + 0.02804 = 0.71604, not the 0.6524 total in the same row. The residual is defined as what is left over, so the row should add exactly; for the total to hold the residual would have to be -0.0356. Checked on the rendered page. The other nine rows of Table 3 add to their totals."
+    },
+    {
+      "quote": "only 12 percent of public sector employees and about 3 percent of those in private sector waged employment are women",
+      "where": "Section 3 Data, page 282",
+      "note": "Table A1 reports Gender (= 1 if male) as .8809 public, .90633 private and .9741 SOE, so women are 11.9 percent of the public sample (matching the 12 percent) but 9.4 percent of the private sample, not 3 percent. The 3 percent figure matches the SOE column (2.6 percent)."
+    },
+    {
+      "quote": "the mark-up is computed at 92 percent compared to a more modest 21 percent in the higher paid jobs at the 90th percentile",
+      "where": "Section 4, page 286",
+      "note": "The paragraph is about the pooled model of Table 1, whose public coefficients are 0.5621 at the 10th and 0.1878 at the 90th percentile. exp(0.1878) - 1 = 0.207, so 21 percent follows, but exp(0.5621) - 1 = 0.754, not 92 percent. 92 percent matches Table 3 instead: exp(0.65026) - 1 = 0.916."
+    },
+    {
+      "quote": "This total consists of 3694, 3310 and 348 workers in the private, public and state owned enterprise (SOE) sectors",
+      "where": "Section 3 Data, page 280",
+      "note": "3694 + 3310 + 348 = 7352, the stated working sample, and Tables A1 and A3 also report 3694 private. Table A5 instead reports a private sample size of 3948, in both the uncorrected and the corrected panel. Checked on the rendered page."
+    },
+    {
+      "quote": "Thus, over one-half of waged employees are in the public sector.",
+      "where": "Section 3 Data, page 281",
+      "note": "On the paper's own counts the public sample is 3310 of 7352, which is 45.0 percent, and 49.8 percent if the 348 SOE workers are added. The same sentence opens the conclusions on page 289."
+    },
+    {
+      "quote": "This work is not directly comparable to our analysis given that we do not distinguish between formal and informal segments of the private sector.",
+      "where": "Footnote 23, page 286",
+      "note": "The paper's own reason why its result differs from Nasir (2000), the closest earlier Pakistan study. Weighed under the new test."
+    },
+    {
+      "quote": "we adopt the rather crude expedient of inserting the simple selection terms into the quantile regression models",
+      "where": "Section 2.3, page 280",
+      "note": "The selection correction at quantiles is stated as inexact, and both corrected and uncorrected results are reported throughout, so the main claim is not rested on it."
+    }
+  ],
+  "looked_at": "Full text, all eleven tables and the technical appendix; Table 2, Table 3, Table A1 and the footnote 17 rates of return recalculated in Python; three table pages re-read as rendered images to rule out garbled extraction; eight distinctive sentences searched in Europe PMC full text and Crossref, no matches, though Europe PMC indexes open-access full text only so that is not proof of originality; thirteen references looked up in Crossref and all found; Crossref update-to checked, no retraction. The paper carries no data or code link, so the Pakistan Bureau of Statistics labour force page and the World Bank and IHSN microdata catalogues were tried with curl instead; none offers the 2001-02 round. No WebSearch calls were used.",
+  "agent": "claude-opus-5-5",
+  "date": "2027-01-01",
+  "picked": "chosen"
+}

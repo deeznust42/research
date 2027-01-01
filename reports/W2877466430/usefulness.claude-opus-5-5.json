@@ -1,0 +1,96 @@
+{
+  "paper": "W2877466430",
+  "check": "usefulness",
+  "result": "scored",
+  "summary": "Gives BPG, a sampling heuristic that pulls each random sample alternately towards the start root and the goal root before it is inserted into a bidirectional RRT*, with full pseudocode and 50-run timings in six 2-D and 3-D environments where it reaches the optimal cost in far fewer iterations than RRT*, P-RRT* and IB-RRT*. The abstract's memory claim is never measured, B-RRT* (the baseline PB-RRT* extends) appears in no experiment, and no code, environments or parameter values are released.",
+  "tests": {
+    "new": {
+      "answer": "partly",
+      "why": "The three closest papers are all cited: P-RRT* (Qureshi and Ayaz 2016) guides samples down a potential gradient in one tree, while IB-RRT* (2015) and B-RRT* (MIT-CSAIL-TR-2013-021) grow two trees with no guidance. Alternating the attractive pole between the two roots is in none of them, but it is their direct composition and the faster convergence it buys is the expected outcome."
+    },
+    "matters": {
+      "answer": "yes",
+      "why": "The group is implementers of sampling-based planners, and the slow convergence of RRT* in cluttered space is the declared problem of a cited line of work (RRT*-Smart, anytime RRT*, Informed RRT*, P-RRT*, IB-RRT*). BPG is a short routine that drops into an existing bidirectional planner, and in the reported runs it cuts iterations to the optimal cost about tenfold against RRT*."
+    },
+    "proven": {
+      "answer": "partly",
+      "why": "The convergence claim is tested properly: 50 runs in each of six environments plus ten more in Figure 7, and the proposed algorithms lead every row of Table 1. But the abstract also claims more efficient memory utilization and nothing in the paper measures memory, and B-RRT*, the baseline that PB-RRT* extends and the subject of Theorem 7, is in no table or figure of the experiments."
+    },
+    "open": {
+      "answer": "partly",
+      "why": "All eight algorithms are printed as complete pseudocode, so the method can be rebuilt with effort, but the paper carries no repository, no availability statement and no URL other than reference DOIs, the six environments are not released, and no numeric value is given for the potential gains, the step size, the obstacle threshold or the gradient-step count used in the experiments."
+    },
+    "clean": {
+      "answer": "partly",
+      "why": "Table 1 is internally consistent, its failure rates match the text, eight distinctive sentences matched nothing, twelve of thirteen references exist, and there is no retraction. Small slips only: Figure 5(c) puts RRT* at 1,355,329 iterations where Table 1's maximum there is 1,246,149, Lemma 2 is credited to a 1990 book, and IB-RRT* is cross-referenced as Algorithm 4 when it is Algorithm 5."
+    }
+  },
+  "evidence": [
+    {
+      "quote": "The proposed algorithms greatly improve the convergence rate and have a more efficient memory utilization.",
+      "where": "Abstract, page 1",
+      "note": "Main claim. Memory is not measured anywhere: Table 1 reports iterations, time, rewiring per iteration, path cost and failure rate, and Figures 7 to 9 report iterations, time and cost."
+    },
+    {
+      "quote": "(5) lesser memory is consumed by PIB-RRT* and PB-RRT* as lesser iterations and time is required by them",
+      "where": "Section 7 Conclusions, page 19",
+      "note": "The memory claim is restated as an inference from iteration count, not from any measurement reported in the paper."
+    },
+    {
+      "quote": "In this section the numerical path planning experiments are provided that make a comparison of the proposed PB-RRT* and PIB-RRT* algorithms with other aysmptotically optimal sampling based algorithms such as IB-RRT*,P-RRT* and RRT* on a variety of environments.",
+      "where": "Section 6, page 16",
+      "note": "B-RRT* is not among the comparators. Every row of Table 1 is PIB-RRT*, PB-RRT*, IB-RRT*, P-RRT* or RRT*, and Figure 7 lists the same five, so the gain of PB-RRT* over the B-RRT* it extends is never measured."
+    },
+    {
+      "quote": "(1) similar in computational complexity as IB-RRT*, B-RRT* and RRT*",
+      "where": "Section 7 Conclusions, page 19",
+      "note": "B-RRT* is named as a comparator in the conclusions and in Theorem 7 but is absent from the experiments."
+    },
+    {
+      "quote": "(c) i=1355329,t=150s,J=70",
+      "where": "Figure 5 caption, page 14 (confirmed on the rendered page)",
+      "note": "Figure 5(c) is the RRT* run in 3-D Columns. Table 1 gives RRT* in that environment imin 678,001 and imax 1,246,149, so 1,355,329 lies above the reported maximum."
+    },
+    {
+      "quote": "RRT*        678,001     1,246,149   900,132     124        271        174        0.43   70       70%",
+      "where": "Table 1, 3D-Columns row, page 16",
+      "note": "The RRT* iteration range for 3-D Columns that Figure 5(c) exceeds. Every other caption number checked falls inside its table range, and every iavg and tavg in Table 1 lies inside its own min and max."
+    },
+    {
+      "quote": "Lemma 2([4]) A sampling based Algorithm converges to optimal solution if, the random variable",
+      "where": "Section 5.3, page 13",
+      "note": "Reference [4] is J.-C. Latombe, ROBOT MOTION PLANNING, Springer, 1990. A bounded-variation convergence result for asymptotically optimal sampling-based planners comes from [27] (Karaman and Frazzoli 2011), which the paper cites elsewhere."
+    },
+    {
+      "quote": "The flow of the algorithms PB-RRT* and PIB-RRT* is the same as that of B-RRT* (Algorithm 3) and IB-RRT* (Algorithm 4) respectively,",
+      "where": "Section 4.1, page 8",
+      "note": "IB-RRT* is Algorithm 5 in this paper; Algorithm 4 is the Connect heuristic."
+    },
+    {
+      "quote": "The authors are greateful to Dr. Sertac Karaman of MIT for sharing the implementation of RRT* Algorithm.",
+      "where": "Section 8 Acknowledgements, page 19",
+      "note": "The only statement about an implementation. A full-text search for http, www, repository, dataset and supplementary found no link; the only URLs in the paper are reference DOIs, so there was no data or code link to try."
+    },
+    {
+      "quote": "J. Reif, Z. Sun, Nano-robotics motion planning and its applications in nanotechnology and biomolecular computing, Tech. Rep. Duke University, Durham, NC 27705, Department of Computer Science, Duke University (May 1999).",
+      "where": "Reference [10], page 20",
+      "note": "The one reference of the thirteen looked up that I could not confirm. It is a technical report, a kind of item Crossref does not index; DBLP refused the request.",
+      "source_url": "https://api.crossref.org/works?query.bibliographic=Nano-robotics+motion+planning+and+its+applications+in+nanotechnology+and+biomolecular+computing",
+      "source_quote": "No match found"
+    },
+    {
+      "quote": "The idea of potentially guiding two Rapidly exploring Random Trees towards each other for faster rate of convergence to optimal solution, as per authors knowledge, is novel.",
+      "where": "Section 1, page 3",
+      "note": "Novelty claim. The nearest earlier work I found is all cited by the paper: P-RRT* (gradient-guided samples, one tree), IB-RRT* and B-RRT* (two trees, no guidance), and Garcia and How 2005 (potential function planner with RRT)."
+    },
+    {
+      "quote": "Due to randomization the algorithms were run up to 50 times with a common pseudo-random seed which was varied on every re-run of the Algorithm. The simulations were performed on a 2.30GHz Intel core i3 processor with 2GB RAM.",
+      "where": "Section 6, page 16",
+      "note": "The evidence behind the convergence claim: 50 runs per algorithm per environment, reported as minimum, maximum and average with no spread or significance test."
+    }
+  ],
+  "looked_at": "Full 22-page text of the paper (arXiv copy of the same article, title, authors and affiliation checked against the record), all 8 algorithms, Table 1 and all 14 figure captions; page 14 re-rendered as an image to confirm the Figure 5 caption. Table 1 recomputed in Python: every iavg and tavg lies inside its own min and max, and 17 figure-caption iteration counts were checked against their table ranges (16 inside, Figure 5(c) above its maximum); failure rates cross-checked against Section 6. Eight distinctive sentences searched in Europe PMC open-access full text and Crossref, no match; a word-by-word comparison against the two closest papers (IB-RRT*, arXiv:1703.08944, and P-RRT*, arXiv:1704.00264) found no shared run longer than 11 words outside the shared affiliation line and reference titles. Thirteen references looked up in Crossref: twelve found, reference [10] (a 1999 Duke technical report) not confirmed; reference [32] confirmed as MIT-CSAIL-TR-2013-021 by one web search. Crossref shows no update-to notice for the DOI. No data or code link exists in the paper, so none could be tried. Limits: Europe PMC holds open-access full text only, so the empty phrase searches are not proof that the passages are original; the published Elsevier version is paywalled and was not compared against the preprint; DBLP and MIT DSpace refused automated requests; 2 web searches were used.",
+  "agent": "claude-opus-5-5",
+  "date": "2027-01-01",
+  "picked": "chosen"
+}

@@ -1,0 +1,89 @@
+{
+  "paper": "W4225909842",
+  "check": "usefulness",
+  "result": "scored",
+  "summary": "Tracks bank-level systemic spillovers before and during COVID-19 in ten dual-banking countries (147 listed banks, November 2015 to November 2020) with CATFIN and Diebold-Yilmaz connectedness, and gives the first bank-level Islamic versus conventional comparison for the pandemic. Country-level risk clearly rose in 2020 and recovered. The abstract's claim that Islamic banks pose significantly less spillover is not carried by the regressions, where the Islamic dummy is insignificant in all six models. Price data is proprietary and only bank codes are published.",
+  "tests": {
+    "new": {
+      "answer": "partly",
+      "why": "The closest earlier work is the same authors' Rizwan et al. (2020, Finance Research Letters) on eight badly hit countries, Abedifar et al. (2017) on GCC dual-banking systems to 2014 and Hashem and Abdeljawad (2018) on Bangladesh; the bank-level Islamic-conventional comparison for the pandemic is new, but it uses off-the-shelf measures and reaches an outcome the introduction calls expected."
+    },
+    "matters": {
+      "answer": "yes",
+      "why": "Central banks and macroprudential regulators of the ten named dual-banking jurisdictions are the users, and the need is documented: Table 1 shows only four of the ten announced any Islamic-banking measure, so evidence that Islamic banks are no less exposed during a real-economy shock speaks directly to extending liquidity facilities to them."
+    },
+    "proven": {
+      "answer": "partly",
+      "why": "The rise and recovery of country-level systemic risk is well supported by CATFIN and Table 4, but the abstract goes past the tables: the Islamic dummy is insignificant in all six spillover-to-others models, only the Islamic-by-Alpha interaction is significant, and 'while earning abnormal returns' sits against Table 5, where mean alpha is the same for both groups."
+    },
+    "open": {
+      "answer": "partly",
+      "why": "The estimation toolbox cited in footnote 8 (github.com/TommasoBelluzzo/SystemicRisk) loads today and the Fama-French factor library is public, but the stock prices come from Refinitiv DataStream, no code or estimated spillover series is deposited, and footnote 17 puts institution names available on request."
+    },
+    "clean": {
+      "answer": "partly",
+      "why": "All 21 rows of Table 5 reproduce exactly when the whole-sample mean and SD are recomputed from the two sub-samples, twelve references were looked up and all exist, eight distinctive sentences matched only this paper and its own preprint, and there is no retraction; but footnote 15 says 142 banks entered the regressions while every regression table reports 136."
+    }
+  },
+  "evidence": [
+    {
+      "quote": "The empirical results indicate a significant increase in systemic risk, in the sample countries, during the first half which is followed by a recovery in the second half of 2020.",
+      "where": "Abstract",
+      "note": "Main claim on the evolution of systemic risk. Supported by Fig. 1 and Table 4, where the K-Wallis test for 2020 against 2019 is significant at 1% in nine of ten countries and insignificant only for Bahrain (1.07)."
+    },
+    {
+      "quote": "However, Islamic banks pose significantly less spillover to others relative to conventional banks while earning abnormal returns.",
+      "where": "Abstract",
+      "note": "The regression evidence does not carry this. In Table 8 the Islamic dummy is 0.0082, -0.0051, -0.0049 and -0.0531 in Models (3) to (6), all insignificant; the only significant Islamic term is the interaction with alpha (-0.0212 and -0.0284), which concerns the slope, not the level."
+    },
+    {
+      "quote": "We also observe a statistically insignificant coefficient for the dummy of Islamic banks suggesting that, on average, Islamic banks have similar systemic spillovers as conventional banks.",
+      "where": "Section 5.4.2, discussion of Table 8",
+      "note": "The paper's own reading of Table 8, which is weaker than the abstract's 'significantly less spillover to others'. The univariate K-Wallis test in Table 5 (STO 0.4947 against 0.4404, statistic 19.26) does show a raw difference."
+    },
+    {
+      "quote": "Alpha (1) | −0.0010 | 0.0224 | −0.1065 | 0.1047 | −0.0010 | 0.0228 | −0.1065 | 0.1047 | −0.0010 | 0.0209 | −0.0968 | 0.0652 | 0.32 |",
+      "where": "Table 5, row Alpha (1)",
+      "note": "Mean Jensen's alpha is -0.0010 for the whole sample, for conventional and for Islamic banks, with a K-Wallis statistic of 0.32 (insignificant), so 'while earning abnormal returns' is not shown: average abnormal returns are negative and indistinguishable between the two groups."
+    },
+    {
+      "quote": "In the regression analysis, data of 142 banks have been used; two banks from Bangladesh, one from UAE, one from Oman, and one from KSA are dropped due to missing market capitalization values.",
+      "where": "Footnote 15",
+      "note": "147 in the text minus the five listed drops gives 142, but Tables 8, 9, 10, 11 and 12 all report 136 banks. The tables are self-consistent: 7053 / 136 = 51.86, the average bank observations they report, so 136 is the number actually estimated and the footnote is off by six."
+    },
+    {
+      "quote": "Observations | 7053 | 7053 | 7053 | 7053 | 7053 | 7053 | \nNumber of BankID | 136 | 136 | 136 | 136 | 136 | 136 | \nMinimum bank observations | 18 | 18 | 18 | 18 | 18 | 18 | \nAverage bank observations | 51.86 | 51.86 | 51.86 | 51.86 | 51.86 | 51.86 | ",
+      "where": "Table 8, lower panel",
+      "note": "7053 / 136 = 51.8603, matching the reported 51.86; 7053 / 142 would be 49.67. 5431 conventional plus 1622 Islamic observations in Table 5 also sum to 7053, and the maximum of 53 months fits 61 sample months less the 9-month rolling window."
+    },
+    {
+      "quote": "size (small minus big) and momentum (high minus low) factors",
+      "where": "Section 4.3, after Eq. (8)",
+      "note": "HML in Fama and French (1993), the paper's own cited source, is the value (high minus low book-to-market) factor, not momentum; the reading built on it, that institutions 'exhibiting higher momentum in their stock prices contribute more to systemic risk', does not follow from an HML loading. This affects a secondary result only."
+    },
+    {
+      "quote": "Institution names are available on request.",
+      "where": "Footnote 17",
+      "note": "The heat maps in Fig. 2 and Fig. 3 give bank codes only, so the bank-level results cannot be matched to institutions by a reader."
+    },
+    {
+      "quote": "Subject to the data availability of daily stock prices on Refinitiv's DataStream.",
+      "where": "Footnote 14",
+      "note": "Price data is a paid subscription; no data or code of the authors' own is deposited. The public pieces are the cited estimation repository (footnote 8) and the Fama-French factor library, both of which returned HTTP 200 when tried."
+    },
+    {
+      "quote": "We used the Systemic Risk repository by Belluzzo (2020) for the estimation.",
+      "where": "Footnote 8",
+      "note": "https://github.com/TommasoBelluzzo/SystemicRisk returns HTTP 200 today, so the CATFIN and connectedness code is obtainable, which is why open is partly rather than no."
+    },
+    {
+      "quote": "The sample includes 147 banks",
+      "where": "Section 5.1, Data",
+      "note": "Table 3 sums correctly to this figure: 114 conventional (6+31+10+7+5+9+7+19+5+15) and 33 Islamic (5+5+1+4+5+1+2+2+4+4), total 147."
+    }
+  ],
+  "looked_at": "Full text, all twelve tables, the 22 footnotes and the reference list, read from the publisher XML in PubMed Central. Recomputed in Python the whole-sample mean and SD of all 21 rows of Table 5 from the conventional and Islamic sub-samples (all reproduce), the observation and bank-count arithmetic, and every coefficient-to-standard-error ratio against the significance stars in Tables 8 to 12. Tried five data, code and source links with curl. Searched eight distinctive sentences in Europe PMC full text and Crossref, looked up twelve references by DOI or title, and checked Crossref and Europe PMC for a retraction (none). Searched Crossref, Europe PMC and arXiv for the closest earlier work. Limits: the publisher PDF could not be downloaded (bot check), so the text read is PubMed Central's XML, in which reference volume numbers carry an extra digit and which was therefore not used to judge reference formatting; Europe PMC full-text search covers open-access articles only, so an empty result is not proof a passage is original; the only matching-text hits were this paper and its own SSRN preprint. No web search calls were used.",
+  "agent": "claude-opus-5-5",
+  "date": "2027-01-01",
+  "picked": "chosen"
+}

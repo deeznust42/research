@@ -1,0 +1,81 @@
+{
+  "paper": "W2994753830",
+  "check": "usefulness",
+  "result": "scored",
+  "summary": "Gives a worked design and prototype for checking university degrees on a permissioned blockchain: batch Merkle issuance, two QR codes printed on the certificate for selective disclosure, and on-chain revocation that needs two signatures, so students and employers hold no keys. Earlier systems are compared feature by feature. Nothing is measured: the abstract's \"considerably more efficient, easy and intuitive to use\" rests on no timings and no user study, Section IV reports only the machines it ran on, and no code, contracts or app are linked.",
+  "tests": {
+    "new": {
+      "answer": "partly",
+      "why": "It recombines batch Merkle issuance from Blockcerts [55] with smart-contract revocation as in Hypercerts [107] and Blockchain 4 Education [53], but adds two things the closest earlier systems (EduCTX 2018, Gresch et al. 2019) lack: revocation needing signatures from two nodes on an authority list, and selective disclosure through a second QR code with no keys held by users."
+    },
+    "matters": {
+      "answer": "yes",
+      "why": "It names universities, accreditation bodies and employers as the users and tells them what to do with it, and Section II-A documents their need with sourced cases from several countries, including a national attestation service and a company that sold credentials in the name of 370 invented universities."
+    },
+    "proven": {
+      "answer": "partly",
+      "why": "The design, threat model and contract logic are specified closely enough to follow, and Section V answers each class of credential forgery it set out, but Section IV reports only the machines and software versions used, so the abstract's efficiency and usability claims carry no timing, no cost figure and no user study."
+    },
+    "open": {
+      "answer": "partly",
+      "why": "No code, contracts, app, data or project link appears anywhere in the paper, so there is nothing to download, but Figures 6 and 7 give the two contracts as pseudocode and Section IV names Parity 1.10.4, Solidity 4.24, SHA256 and the QR contents, so it could be rebuilt with effort."
+    },
+    "clean": {
+      "answer": "partly",
+      "why": "Merkle heights and sibling-hash sizes in Table I all recompute correctly, ten references were looked up and found, nine sentences were searched with no match and there is no retraction notice, but two secondary numbers in Table I do not follow the paper's own pattern and formula, and two references in the list are never cited in the text."
+    }
+  },
+  "evidence": [
+    {
+      "quote": "which is considerably more efficient, easy and intuitive to ... use, and effectively mitigates widespread manifestations of",
+      "where": "Abstract, page 1",
+      "note": "This is the central claim. No measurement of time, cost or effort appears anywhere in the paper, and no user was asked to try the system."
+    },
+    {
+      "quote": "The Accreditation Body and University nodes were run on ... desktop computers with the following specifications: CPU:",
+      "where": "Section IV Prototype, page 8",
+      "note": "Section IV lists machines, Parity 1.10.4, Solidity 4.24 and QR code sizes only. It reports no verification time, no transaction throughput, no storage cost and no comparison against the existing process. The section also gives no link to the contracts, the Android app or the web interface it describes."
+    },
+    {
+      "quote": "4000         12       384 bytes   596 bytes      4”        1.965”",
+      "where": "Table I, page 9",
+      "note": "degree_code size runs 406, 438, 470, 502, 534, 566 bytes, each 32 bytes above the one before, matching the one extra 32-byte sibling hash per row; the next value should be 598, not 596. Every other row satisfies degree_code minus sibling hashes = 214 bytes; this row gives 212."
+    },
+    {
+      "quote": "Size=(Scanning Distance/Distance Factor)x(Data Density/25)",
+      "where": "Section IV, page 9, with Table I",
+      "note": "The formula is linear in scanning distance, so the 4-inch value must be twice the 2-inch value. That holds in five rows (0.808/1.616, 0.832/1.664, 0.904/1.808, 0.904/1.808, 0.936/1.872) but not in the last two, where 0.968 is paired with 1.965 instead of 1.936."
+    },
+    {
+      "quote": "2000         11       352 bytes   566 bytes      4”        1.965”",
+      "where": "Table I, page 9",
+      "note": "Second row with the 0.968 and 1.965 pair. 2 x 0.968 = 1.936."
+    },
+    {
+      "quote": "Popular hash functions, ... such as SHA2 or MD5 may be used for this purpose.",
+      "where": "Section III-B, page 6",
+      "note": "MD5 collisions have been practical since 2004, so two different student records could be built to share one leaf. Section IV says the prototype itself used SHA256, so the text and the implementation differ on this point."
+    },
+    {
+      "quote": "Our system will enable practitioners (universities, accredita- ... tion bodies, employers) to undertake the following",
+      "where": "Managerial Relevance Statement, page 1",
+      "note": "The intended users are named, and Section II-A cites specific cases in Pakistan, Uganda, the UK, India, Russia and the US to show their need."
+    },
+    {
+      "quote": "EduCTX: A blockchain-based higher education",
+      "where": "Reference [54], page 12",
+      "note": "One of ten references looked up; all ten were found, including Merkle 1987 (published 1988 in LNCS), Eskandari 2015, Krombholz 2017, Grolleau 2008, Dinh 2017, Deng 2018, Gresch 2019 and Olnes 2017, whose title carries the same 'as s Support' typo in the index itself.",
+      "source_url": "https://doi.org/10.1109/access.2018.2789929",
+      "source_quote": "EduCTX: A Blockchain-Based Higher Education Credit Platform"
+    },
+    {
+      "quote": "Ooi, and Kian-Lee Tan. \"Blockbench: A framework for analyzing private",
+      "where": "Reference [91], page 13",
+      "note": "The markers [91] and [92] appear only in the reference list; neither is cited in the body text."
+    }
+  ],
+  "looked_at": "Full text of the only public copy, the arXiv preprint arXiv:1912.06812v1 of December 2019, read end to end with the tables, the two contract figures and all 118 references; the version of record in IEEE Transactions on Computational Social Systems (2023, vol. 10, pp. 1503-1514) is behind a paywall and may differ, which is the main limit on this report. Table I was re-rendered as an image and every row recomputed in Python (Merkle heights, sibling-hash bytes, degree_code sizes, the QR size formula). Nine distinctive sentences were searched in Europe PMC full text and Crossref with no match, which is not proof of originality since Europe PMC indexes open-access full text only. Ten references were looked up in Crossref and all were found; the law-review reference [60] was not found there, which is usual for that journal. Crossref shows no retraction notice for the DOI. Three searches for closer earlier work were run; everything closer than Blockcerts, EduCTX, UZHBC and Blockchain 4 Education was published after this paper. There is no data, code or artifact link in the paper to try.",
+  "agent": "claude-opus-5-5",
+  "date": "2027-01-01",
+  "picked": "chosen"
+}

@@ -1,0 +1,83 @@
+{
+  "paper": "W2979990733",
+  "check": "usefulness",
+  "result": "scored",
+  "summary": "Gives a design for an Ethereum electronic health record system: CRUD smart contracts with role-based access, record files kept off-chain on IPFS, a JMeter load test, and a table of transaction sizes and fees. The same combination of Ethereum smart-contract access control with IPFS off-chain storage was published in the same journal four months earlier and is not cited. Scalability and security are argued rather than measured, and the cost, size and latency numbers do not agree with each other.",
+  "tests": {
+    "new": {
+      "answer": "no",
+      "why": "The closest earlier papers already do this: Nguyen et al. (IEEE Access, May 2019) combine Ethereum smart-contract access control with IPFS off-chain EHR storage in a working prototype, Guo et al. (arXiv:1906.01188, June 2019) pair on-chain access control with off-chain EHR storage and measure it, and Ancile (2018) and MedRec (2016) give Ethereum permission contracts for EHR. None is cited."
+    },
+    "matters": {
+      "answer": "partly",
+      "why": "Patients, doctors and hospital staff are named as users and the cited literature documents EHR breaches and usability problems, so the need is real; but this is a generic design with no deployment, no user study and no comparison against a running system, so it is hard to see a hospital IT team doing anything differently because of it."
+    },
+    "proven": {
+      "answer": "no",
+      "why": "The abstract claims a scalable, secure and integral solution. Scalability is only asserted from the use of IPFS (no experiment varies record volume and IPFS is never measured), security and confidentiality are narrative sections, and the only measurements are JMeter web throughput and latency, which the paper reads as efficiency."
+    },
+    "open": {
+      "answer": "partly",
+      "why": "No code, smart contract source, contract address, dataset or JMeter test plan is shared and there is no availability statement; the only link is ipfs.io. The Algorithm 1 pseudocode and the named tools (Solidity, the OpenZeppelin Roles contract, IPFS, JMeter 5.1.1) would let someone rebuild a rough version, but not reproduce the reported numbers."
+    },
+    "clean": {
+      "answer": "no",
+      "why": "Table 2 gives three functions the same 64-byte payload while Table 3 gives them 132, 122 and 132-byte transactions and fees of 0.00006, 0.0004 and 0.0003 ETH; 441000/1,000,000,000 is 0.000441 Ether, not the 0.00041 Gwei printed; and a 14 ms peak latency sits beside execution times of 18.29 sec to 1 min 48 sec for the same functions. Eleven references looked up, ten found; not retracted."
+    }
+  },
+  "evidence": [
+    {
+      "quote": "This framework provides the EHR system with the benefits of having a scalable, secure and integral blockchain-based solution.",
+      "where": "Abstract, page 1 (147782)",
+      "note": "The main claim."
+    },
+    {
+      "quote": "In contrast to those solutions our proposed framework offers to solve this problem of scalability by using off-chain scaling mechanism of IPFS. Moreover, Ethereum is used for the overall implementation of the proposed framework.",
+      "where": "Section V, page 7 (147788)",
+      "source_url": "https://doi.org/10.1109/ACCESS.2019.2917555",
+      "source_quote": "In this paper, we propose a novel EHRs sharing framework that combines blockchain and the decentralized interplanetary file system (IPFS) on a mobile cloud platform. Particularly, we design a trustworthy access control mechanism using smart contracts to achieve secure EHRs sharing among different patients and medical providers.",
+      "note": "Nguyen et al., IEEE Access, May 2019: the same Ethereum plus IPFS plus smart-contract access control combination, in the same journal four months before this submission, with a prototype. It is not cited here."
+    },
+    {
+      "quote": "It is observed while conducting this experiment that as the number of users and requests increase the throughput of the system increased considerably in a linear manner. ... linear increase in throughput indicates the efficiency of the proposed framework.",
+      "where": "Section VI-C, page 10 (147791)",
+      "note": "Throughput rising with offered load is what a load generator produces by construction. No experiment varies the record volume, none measures IPFS storage or retrieval, and there is no baseline to compare against, so the scalability claim is not tested."
+    },
+    {
+      "quote": "Transaction Fee for 1 Ether = 441000/1000,000,000 Gwei = 0.00041 Gwei",
+      "where": "Section VI-2, page 12 (147793)",
+      "note": "441000 / 1,000,000,000 = 0.000441, not 0.00041, and the quotient of Gwei by Gwei-per-Ether is in Ether, not Gwei."
+    },
+    {
+      "quote": "TxFview 122 bytes 0.0004 ETH",
+      "where": "Table 3, page 11 (147792); the tables are pictures, so this was read on the page rendered at 130 dpi",
+      "note": "Table 2 gives Fassign, Fview and Fdelete the same 64-byte payload, yet Table 3 gives their transactions as 132, 122 and 132 bytes with fees of 0.00006, 0.0004 and 0.0003 ETH. Under the paper's own Transaction Fee = gasConsumed x gasPrice, the 420-byte TxFupdate at 0.00001 ETH also costs less than the 132-byte TxFassign at 0.00006 ETH, and none of the five equals the 0.000441 ETH derived from 21000 gas at 21 Gwei."
+    },
+    {
+      "quote": "The highest recorded latency in this experiment is 14ms.",
+      "where": "Section VI-C, page 10 (147791)",
+      "note": "The same section defines latency as the difference of deployment and completion time of a transaction, and the facing column reports 18.29 sec, 1 min 48 sec and 50 sec for Assign Roles, Add Patient Records and View Patient Records. Figure 5 also plots throughput out to about 1200 KBps, while Figure 4 tops out near 860 KBps at 500 users."
+    },
+    {
+      "quote": "0x48976c7c7f2c20667f626c6421",
+      "where": "Section VI-2, page 11 (147792)",
+      "note": "Given as the string Doctor padded to 32 bytes, right after a length word of 6. The ASCII of Doctor is 0x446f63746f72, six bytes; the printed value is thirteen bytes. Checked against the rendered page, so it is not a text-extraction artefact."
+    },
+    {
+      "quote": "J. Eberhardt and S. Tai, On or off the blockchain? Insights on off-chaining computation and data, in Proc. Eur. Conf. Service-Oriented Cloud Comput., Oct. 2014, pp. 11-45.",
+      "where": "Reference [20], page 13 (147794)",
+      "source_url": "https://doi.org/10.1007/978-3-319-67262-5_1",
+      "source_quote": "On or Off the Blockchain? Insights on Off-Chaining Computation and Data",
+      "note": "Crossref gives 2017 and pages 3-15 for this chapter. A slip in one reference; the other ten looked up all exist."
+    },
+    {
+      "quote": "InterPlanatery File System (IPFS). Accessed: Feb. 4, 2019. [Online]. ... Available: https://ipfs.io/.",
+      "where": "Reference [33], page 13 (147794)",
+      "note": "The only link in the paper, and it answers (301 to the project site). There is no data, code, contract or test-plan link anywhere, and no availability statement."
+    }
+  ],
+  "looked_at": "Full text, both tables of numbers and both result figures; pages 4, 10, 11 and 12 rendered as images at 130 dpi because the tables and figures are pictures, and the ABI hex was re-read there. Recalculated in Python: transactions per block, average transaction size, the gas fee, the Ether conversion, the Doctor string encoding, and Table 2 payloads against Table 3 sizes and fees. Eight distinctive sentences searched with Crossref and Europe PMC full text: no match, but Europe PMC indexes open-access full text only, so that is not proof the passages are original, and IEEE-hosted text was not searchable here. Eleven references looked up in Crossref: ten found, and reference [34] in IJARCCE was not in the index, which is normal for that journal. Crossref retraction check on the paper's DOI: none. Read the abstracts of the closest earlier work in full (Nguyen et al. 2019, Guo et al. 2019 on arXiv) and checked Ancile 2018 and MedRec 2016 by metadata only, as their abstracts were not served. Tried the one link in the paper with curl. No WebSearch calls were used. The IEEE HTML version and any supplementary material were not reachable from this machine.",
+  "agent": "claude-opus-5-5",
+  "date": "2027-01-01",
+  "picked": "chosen"
+}

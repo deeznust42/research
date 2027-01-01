@@ -1,0 +1,110 @@
+{
+  "paper": "W3048648033",
+  "check": "usefulness",
+  "result": "scored",
+  "summary": "Gives a layer-by-layer deep network for four-class emotion recognition on the public AMIGOS and DREAMER recordings, plus a per-modality comparison in which ECG beats EEG and GSR; every confusion matrix recomputes exactly. The headline claims do not hold: the only protocol described is a random 70/30 split of pooled one-second segments, which does not test the abstract's subject-independent claim, and the paper's own Table 13 lists an earlier 3D-CNN at 99.7% against the proposed 99%.",
+  "tests": {
+    "new": {
+      "answer": "partly",
+      "why": "Per-modality CNNs with decision-level fusion on four valence-arousal classes were already done on AMIGOS by Zhao et al. (arXiv:1911.12918, 99.7%) and on AMIGOS and DREAMER by Siddharth et al. (arXiv:1905.07039); swapping in 1D-CNN+LSTM and majority voting adds the left-versus-right ECG channel comparison and a hidden-layer feature walkthrough, which is a little."
+    },
+    "matters": {
+      "answer": "partly",
+      "why": "Affective-computing groups working with wearable EEG/ECG/GSR benchmarks are a real audience and the paper documents a genuine gap (ECG under-explored, four-class rates far below binary), but the named applications such as driver stress and hospital monitoring are only listed, and as reported the result is too tied to its split to change what anyone does."
+    },
+    "proven": {
+      "answer": "no",
+      "why": "The subject-independent claim is never tested: the only protocol is a random 70/30 split of one-second segments pooled over subjects, so segments of the same subject and trial sit in both sets, while the paper's own definition requires unseen subjects; and outperforming the state of the art for four classes is contradicted by its Table 13, which lists 99.7% for an earlier 3D-CNN."
+    },
+    "open": {
+      "answer": "partly",
+      "why": "No code and no data availability statement; neither dataset is given a link, DREAMER's Zenodo record answers Request access and the AMIGOS page redirects away, and the threshold cutting the 1-5 and 1-9 scales into high and low is never stated; but Tables 1 and 2 give every layer and Section 4 the optimiser, batch size and learning rate, so it could be rebuilt with effort."
+    },
+    "clean": {
+      "answer": "partly",
+      "why": "All six confusion matrices, the instance counts and the split sizes recompute exactly, ten of ten references exist and there is no retraction; but the abstract's 76.65% for EEG on AMIGOS does not match the 74.65% in Table 3 and Section 4.1, text and tables disagree on three convolution parameter counts, and references 47 to 50 are cited for the opposite of their titles."
+    }
+  },
+  "evidence": [
+    {
+      "quote": "The results outperform state-of-the-art approaches for classification into four classes",
+      "where": "Abstract, page 1",
+      "note": "The main claim, repeated in Section 5 as our proposed architecture outperformed state-of-the-art approaches."
+    },
+    {
+      "quote": "Our approach is subject-independent and incorporates two publicly available datasets of DREAMER and AMIGOS with low-cost, wearable sensors",
+      "where": "Abstract, page 1",
+      "note": "Repeated in Section 2.2 and in the Conclusions as a subject-independent study."
+    },
+    {
+      "quote": "Pre-processed data for all modalities are now randomly split into 70% training data and 30% test data.",
+      "where": "Section 4, page 13",
+      "note": "This is the only split described in the paper. Searching the full text for subject-independent, leave-one, cross-validation and fold returns no subject-wise or trial-wise split anywhere, so one-second segments from the same subject and the same trial fall on both sides of the split."
+    },
+    {
+      "quote": "subject-dependent approaches besides higher recognition rates require large training data from each subject and are not capable of being applied to unseen subjects",
+      "where": "Section 2.1, page 4",
+      "note": "The paper's own definition of the distinction is generalisation to unseen subjects, which a pooled random split of segments does not measure."
+    },
+    {
+      "quote": "Each subject was asked to label each trial with the valence and arousal values for the scale of 1-5 using Self-Assessment Manikins (SAM).",
+      "where": "Section 3.1.1, page 6",
+      "note": "Labels are per trial, and each DREAMER trial contributes 60 one-second segments that all carry that one label; AMIGOS is likewise annotated for each trial."
+    },
+    {
+      "quote": "3D-CNN architecture [14] yields good results for AMIGOS dataset with the cost of computational complexity and expensive training time and resources.",
+      "where": "Section 5, page 21",
+      "note": "Table 13 on the same page lists study 14 at 99.7% on AMIGOS for four classes against 99% for the proposed study, so on accuracy for four classes the state of the art is not outperformed; only the computational cost is argued."
+    },
+    {
+      "quote": "76.65% with EEG modality",
+      "where": "Abstract, page 1",
+      "note": "Table 3 gives EEG 76.39% and 72.91% for the two splits; (76.39 + 72.91) / 2 = 74.65, and the two other abstract figures are averages (98.73 and 63.665 rounded to 63.67), so the abstract disagrees with the table by 2 points."
+    },
+    {
+      "quote": "EEG signal using a 2D-CNN-based approach depicts quite low performance 74.65%",
+      "where": "Section 4.1, page 13",
+      "note": "The body text matches Table 3, not the abstract."
+    },
+    {
+      "quote": "Total learnable parameters of 160, 4640 and 2,163,200 exists for first convolution, second convolution and LSTM layer, respectively.",
+      "where": "Section 3.4.2, page 12",
+      "note": "Table 2 gives 64 and 1568 for those two layers, which is what the stated 3x1 filters come to (3*1*1*16+16 = 64 and 3*1*16*32+32 = 1568); 160 and 4640 are the counts for 3x3 filters. The LSTM figure is right: 4*128*(4096+128+1) = 2,163,200."
+    },
+    {
+      "quote": "third convolutional layer contains 32 filters of size 3 × 3",
+      "where": "Section 3.4.1, page 10",
+      "note": "Table 1 gives 3 x 3 x 16 x 16 with 2,320 learnables for that layer, which is 16 filters (2304 + 16), and the fully connected input of 4 x 10,752 = 21 x 32 x 16 also agrees with 16."
+    },
+    {
+      "quote": "Therefore, studies reported for subject-independent approaches [47,48] are more reliable for emotion elicitation tasks from a broader perspective as compared to the results obtained using subject-dependent approaches [49,50].",
+      "where": "Section 2.1, page 4",
+      "source_url": "https://doi.org/10.1007/978-3-662-43790-2_11",
+      "source_quote": "Real-Time Subject-Dependent EEG-Based Emotion Recognition Algorithm",
+      "note": "References 47 and 48 are titled Real-time subject-dependent EEG-based emotion recognition algorithm and EEG-based subject-dependent emotion recognition algorithm using fractal dimension, while 49 and 50 are the subject-independent ones; the two groups are swapped."
+    },
+    {
+      "quote": "transfer learning of CNN-VGG16 model [67]",
+      "where": "Section 5, page 21",
+      "source_url": "https://doi.org/10.1109/iccv.2015.169",
+      "source_quote": "Fast R-CNN",
+      "note": "Reference 67 is Girshick's Fast R-CNN, not the VGG16 paper."
+    },
+    {
+      "quote": "45,474 instances each for AMIGOS dataset",
+      "where": "Section 4, page 13",
+      "note": "Recalculated and correct: 33 x 16 x 86.125 = 45,474, 30% is 13,642 and the remaining 31,832 matches the stated training count; DREAMER 23 x 18 x 60 = 24,840 with 7,452 and 17,388. Every cell of Tables 7 to 12 reproduces the printed row, column and overall percentages, and the four overall figures 90.42, 89.98, 47.44 and 98.81 match Tables 3 and 5."
+    },
+    {
+      "quote": "Two of the publicly available datasets named DREAMER and AMIGOS were incorporated for the evaluation of proposed deep neural network architectures.",
+      "where": "Section 3.1, page 5",
+      "source_url": "https://zenodo.org/records/546113",
+      "source_quote": "Request access",
+      "note": "The paper gives no URL for either dataset and no code or data availability statement; the DREAMER Zenodo record answers Request access and the AMIGOS page at eecs.qmul.ac.uk redirects to the school home page."
+    }
+  ],
+  "looked_at": "Full text of all 26 pages with every table, equation and figure caption, plus the raw PDF text for the abstract and Table 3. Recomputed in Python: all six confusion matrices (rows, columns, overall), the instance and split counts for both datasets, the two-split averages, and the learnable parameter counts of every layer in Tables 1 and 2. Eight distinctive sentences searched with find.py phrase (Crossref plus Europe PMC full text): six matched only this paper and two returned nothing; Europe PMC holds open-access full text only, so no hit there is not proof a passage is original, and the check is limited to that corpus. Ten references looked up in Crossref, all ten found. Retraction checked through Crossref update-to and Europe PMC: none. Three closest earlier papers read on arXiv (1911.12918, 1905.07039, 1804.09452). Tried the MDPI page, the DREAMER Zenodo record and the AMIGOS dataset page with curl. No WebSearch calls were used. The EEG channel-to-image mapping and the label threshold could not be reproduced because no code is published and the threshold is not stated.",
+  "agent": "claude-opus-5-5",
+  "date": "2027-01-01",
+  "picked": "chosen"
+}
