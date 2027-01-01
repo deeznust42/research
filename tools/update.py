@@ -8,12 +8,29 @@ Set OPENALEX_API_KEY to use your own OpenAlex allowance.
 """
 import datetime, hashlib, html, json, os, re, sys, time, urllib.parse, urllib.request
 from common import ROOT, SCHOOLS, papers, save, tidy
-NUST = re.compile(r'\bnust\b|\bnational univ[a-z.]* of sciences?,? ?(and|&|,)? ?tech', re.I); PK = re.compile(r'pakistan|islamabad|rawalpindi|risalpur|karachi|quetta|h-12', re.I)
-ELSEWHERE = re.compile(r'zimbabwe|bulawayo|namibia|windhoek|misis|moscow|norw|oman\b|muscat|seeb', re.I)      # other universities called NUST
+NUST = re.compile(r'\bnust\b|\bnational univ[a-z.]* of sciences?,? ?(and|&|,)? ?tech', re.I); PK = re.compile(r'pakistan|islamabad|rawalpindi|risalpur|karachi|quetta|h-12|nust\.edu\.pk', re.I)
+# Half a dozen other universities abbreviate NUST, and several print no country: Bulawayo (Zimbabwe), Windhoek
+# (Namibia), Muscat (Oman), MISIS (Moscow), Politehnica Bucharest (Romania), Seoul (Korea), Thi-Qar (Iraq).
+ELSEWHERE = re.compile(r'zimbabwe|bulawayo|harare|ascot|namibia|windhoek|misis|moscow|russia|norw|oman\b|muscat|seeb|politehnica|bucharest|romania|\bseoul\b|korea|thi-?qar|iraq', re.I)
+# Parts of NUST Pakistan, as printed on its papers. Only these count as proof that a bare "National University
+# of Science(s) and Technology" is the one in Pakistan: the other NUSTs spell their name the same way, plural
+# included, so the name alone proves nothing. Deliberately leaves out the loose patterns in SCHOOLS
+# ("business school", "social sciences", "art, design", \bnit\b, \bnice\b), which other NUSTs also match.
+PK_UNIT = re.compile(r'\b(seecs|smme|scme|scee|iese|igis|sines|rcms|asab|uspcas|pnec|ceme|mcs|cae|nshs|s3h|sada|cips|niit|nbs|camp)\b'
+                     r'|school of electrical engineering|electrical engineering (and|&) computer science|mechanical (and|&) manufacturing'
+                     r'|chemical (and|&) materials|civil (and|&) environmental|national institute of transportation|interdisciplinary engineering'
+                     r'|modell?ing (and|&) simulation|atta[- ]ur[- ]rahman|applied bio-?sci|military college of (signals|engineering)'
+                     r'|college of (aeronautical|signals)|electrical (and|&) mechanical|navy engineering|advanced studies in energy'
+                     r'|cent(er|re) for advanced mathematics|peace (and|&) stability|school of health sciences|army medical college', re.I)
 WHERE = {k: re.compile(p, re.I) for k, (_, p) in SCHOOLS.items()}
 def ours(affiliations):
-    """(is it NUST, which schools) from the affiliations printed on the paper."""
-    a = [x for x in affiliations if x and NUST.search(x) and not ELSEWHERE.search(x)]
+    """(is it NUST Pakistan, which schools) from the affiliations printed on the paper.
+
+    An address counts only if it names NUST *and* places it in Pakistan, either by a Pakistani
+    city, the country, a nust.edu.pk address, or a part of NUST Pakistan by name. Without that
+    the name on its own belongs to any of the other universities called NUST.
+    """
+    a = [x for x in affiliations if x and NUST.search(x) and not ELSEWHERE.search(x) and (PK.search(x) or PK_UNIT.search(x))]
     return bool(a), sorted(k for k, p in WHERE.items() if any(p.search(x) for x in a))
 SKIP = {'peer-review', 'erratum', 'paratext', 'dataset', 'editorial', 'retraction', 'conference-abstract', 'software', 'letter', 'book-review'}
 NOT_PAPER = re.compile(r'(abstract \w*\d+\s*:|reply to\b|correction\b|corrigendum|erratum|retraction note|editorial\b)', re.I)
