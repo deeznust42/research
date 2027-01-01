@@ -1,0 +1,134 @@
+{
+  "paper": "W2014987068",
+  "check": "usefulness",
+  "result": "scored",
+  "summary": "Applies the Noether symmetry approach to f(R) gravity with a Born-Infeld tachyon in flat FRW and derives a rigid pair, f(R) = rR^2 with V = V0(phi+phi0)^-4. The derivation checks out: the quoted symmetry is an exact Noether symmetry with zero gauge function for exactly those forms. The gauge term that motivates the work adds nothing (the gauge function is zero), the closest earlier Noether-plus-tachyon paper is not cited, and the phantom-crossing claim rests on one figure with no stated initial conditions. A stray factor r appears in the equation-of-state equations.",
+  "tests": {
+    "new": {
+      "answer": "partly",
+      "why": "Standard Noether machinery on a new Lagrangian. Closest earlier work: Vakili, Phys. Lett. B 664 (2008) 16 (f(R) alone, cited as [25]); Capozziello and De Felice, JCAP 0808 (2008) 016 ([28]); and de Souza and Kremer, Class. Quantum Grav. 26 (2009) 135008, which fixed a tachyon potential by Noether symmetry and is not cited. The promised extra forms of f(R) from the gauge term never appear."
+    },
+    "matters": {
+      "answer": "partly",
+      "why": "The audience, people doing Noether-symmetry model selection in f(R) and tachyon dark energy, is real and is the literature the paper cites, and an exactly symmetric f(R)-tachyon model is usable by them. But the paper names nobody beyond 'tachyonic cosmology and it's extensions', and the derived vacuum f(R) = rR^2 is never checked against the five viability criteria the paper itself lists."
+    },
+    "proven": {
+      "answer": "partly",
+      "why": "The central result holds: I re-derived I1 of Eq. (31) term by term and checked numerically that X2 of Eq. (30) satisfies the Noether condition with zero gauge function for f = rR^2 and V = V0(phi+phi0)^-4, failing for nearby forms. But the abstract promises the general class of f(R) functions while one rigid form is found, and phantom crossing rests on one curve with no stated initial data."
+    },
+    "open": {
+      "answer": "partly",
+      "why": "No data or code statement appears anywhere. The analytic half can be rebuilt from the text alone, and I did rebuild it. The numerical half cannot: Fig. 1 comes from Eqs. (43) and (44) for an unstated set of initial conditions, and those conditions, the method and any code are absent. The published PDF is paywalled but the full text is free at arXiv:1105.2610."
+    },
+    "clean": {
+      "answer": "partly",
+      "why": "Secondary slips only. The potential carries a factor r in the first term of Eqs. (37)-(41) and not in the second, though both come from one stress-energy tensor; without the r the two terms combine to V/h, with it they do not. Eq. (32) drops r from one term. The kinetic square root changes sign between Sections III and IV. Ten references looked up all exist, three with wrong details."
+    }
+  },
+  "evidence": [
+    {
+      "quote": "We have found that the Noether symmetric model results in a power law f (R) and an inverse fourth power potential for the tachyonic field.",
+      "where": "Abstract, page 1",
+      "note": "Main claim. Verified: with f = rR^2 and V = V0(phi+phi0)^-4 the generator X2 of Eq. (30) satisfies X[1]L + L Dt(tau) = 0 at 2000 random points, max relative residual 9.6e-09; replacing the potential exponent by -3 or f by rR^3 gives residuals of 0.35 and 0.29."
+    },
+    {
+      "quote": "obtain the general class of the tachyon’s potential function and f (R) functions",
+      "where": "Abstract, page 1",
+      "note": "What Section III actually yields is one form, f (R) = rR^2 of Eq. (29), after c4 = c1 of Eq. (28) forces nu = 2. A single rigid pair, not a general class."
+    },
+    {
+      "quote": "Thus one may expect some extra symmetry generators from this definition and hence one may obtain some extra (new) forms of f (R). Here we apply the Noether condition with the gauge term to look at some interesting forms of f (R).",
+      "where": "Section III, page 5",
+      "note": "The stated novelty over refs [25]-[29]. It does not pay off: the conclusion records that the gauge function turns out to be zero, so the gauge term produced no extra generator and no extra form of f(R)."
+    },
+    {
+      "quote": "Here the gauge function is zero.",
+      "where": "Section III A, page 7",
+      "note": "Together with the motivation quoted above, this means the analysis reduces to the gauge-free Noether condition already used in refs [25]-[29]."
+    },
+    {
+      "quote": "V0 r(φ + φ0 )−4 (1 + α′ φ̇2 )1/2 − α′",
+      "where": "Eq. (37), page 8 (also Eqs. (38)-(41)); read on the rendered page",
+      "note": "Within the same bracket the potential appears as V0 r(phi+phi0)^-4 in the first term and as V0(phi+phi0)^-4 in the second. Both terms come from the tachyon stress-energy tensor of Eq. (2), which has no r. Check: V*h - alpha'*V*phidot^2/h = V(h^2 - alpha' phidot^2)/h = V/h exactly, only if the r is absent. Eq. (44), where r is set to 1, shows both terms without r."
+    },
+    {
+      "quote": "= −12aȧ2 trR + a3 trR2 + 12a3 r Ṙ − 12a2 tȧṘ",
+      "where": "Eq. (32), page 7; read on the rendered page",
+      "note": "Expanding I2 = tL + (a - t adot) dL/dadot + (-2R - t Rdot) dL/dRdot + (phi + phi0 - t phidot) dL/dphidot with L of Eq. (6) and f = rR^2 gives -12 r a^2 t adot Rdot for the fourth term. The r is missing there while the neighbouring 12 a^3 r Rdot has it. Every other term of Eq. (32) matches my expansion."
+    },
+    {
+      "quote": "We take c = 1, 16πG = 1, sig(g) = 1 − n",
+      "where": "Section II, page 3",
+      "note": "With this signature the Lagrangian of Eq. (6) and the first integrals of Eqs. (31)-(32) carry sqrt(1 - alpha' phidot^2)."
+    },
+    {
+      "quote": "ds2 = −dt2 + a2 (t)(dx2 + dy 2 + dz 2 ).",
+      "where": "Eq. (34), page 8",
+      "note": "Section IV switches to the opposite signature without saying so, and from Eq. (37) on the same square root is written (1 + alpha' phidot^2)^(1/2). The model integrated for Fig. 1 is therefore not written in the same convention as the one whose Noether symmetry was found."
+    },
+    {
+      "quote": "We solved Eqs. (43) and (44) for a(t) and φ(t) numerically for a suitable set of the initial conditions imposed on these functions.",
+      "where": "Section IV, page 9",
+      "note": "The initial conditions are never given, nor is the integration method or any code, so Fig. 1 cannot be reproduced. This is the whole evidence for the abstract's phantom-crossing claim."
+    },
+    {
+      "quote": "It can crosses the dark energy line w = −1 several times with respect to the values of H, φ, R.",
+      "where": "Section IV, page 9",
+      "note": "Fig. 1 shows one curve for one unstated set of initial conditions, crossing w = -1 twice: down near t = 0.03 and up near t = 0.13. No second curve or parameter scan is shown."
+    },
+    {
+      "quote": "The general behavior of the wef f for a set of initial conditions.",
+      "where": "Fig. 1 caption, page 9",
+      "note": "'General behavior' is claimed from a single curve."
+    },
+    {
+      "quote": "the minimal criteria that a modified gravity theory must satisfy in order to be viable are",
+      "where": "Section I, page 3",
+      "note": "Five criteria follow, including Newtonian and post-Newtonian limits and solar-system tests. The derived f (R) = rR^2 is never tested against any of them."
+    },
+    {
+      "quote": "This form may be of interest to tachyonic cosmology and it’s extensions.",
+      "where": "Section V, page 10",
+      "note": "The only statement of who the result is for."
+    },
+    {
+      "quote": "B. Vakili, Phys. Lett. B 664 (2008) 16.",
+      "where": "Reference [25], page 11",
+      "note": "Closest earlier work on the gravity side, correctly cited and located (10.1016/j.physletb.2008.05.008). The paper goes beyond it by adding the tachyon sector.",
+      "source_url": "https://api.crossref.org/works/10.1016/j.physletb.2008.05.008",
+      "source_quote": "Noether symmetry in f(R) cosmology, Physics Letters B, 2008"
+    },
+    {
+      "quote": "Our main goal is the construction of a potential function V (φ) and the exact form of the gravity sector f (R) using the Noether symmetry",
+      "where": "Section II, page 4",
+      "note": "The same goal and method as de Souza and Kremer 2009, which fixed a tachyon potential by Noether symmetry in flat FRW one to two years earlier and reached exponential forms. That paper is absent from the 44 references.",
+      "source_url": "https://doi.org/10.1088/0264-9381/26/13/135008",
+      "source_quote": "Noether symmetry is used to find the expressions for the potential density and for the coupling function, and it is shown that both must be exponential functions of the tachyon field."
+    },
+    {
+      "quote": "S.M. Carroll, V. Duvvuri, M. Trodden and M. S. Turner, Phys. Rev D70 (2004) 042528.",
+      "where": "Reference [18], page 11",
+      "note": "The article exists but is Phys. Rev. D 70, 043528 (2004), doi 10.1103/physrevd.70.043528. Transposed page digits.",
+      "source_url": "https://api.crossref.org/works/10.1103/physrevd.70.043528",
+      "source_quote": "Is cosmic speed-up due to new gravitational physics?, Physical Review D, 2004"
+    },
+    {
+      "quote": "A. Amendola, R. Gannouji, D Polarski and S. Tsujikawa, Phys. Rev. D77 (2008) 046009.",
+      "where": "Reference [21], page 11",
+      "note": "The article exists but is L. Amendola et al., Phys. Rev. D 75, 083504 (2007), doi 10.1103/physrevd.75.083504. The volume and page given here are those of Cognola et al., already cited in reference [17].",
+      "source_url": "https://api.crossref.org/works/10.1103/physrevd.75.083504",
+      "source_quote": "Conditions for the cosmological viability of f(R) dark energy models, Physical Review D, 2007"
+    },
+    {
+      "quote": "T. Chiba, T. smith and A. Erickcek, Phys. Rev. D75 (20057 124014.",
+      "where": "Reference [20], page 11",
+      "note": "The article exists, Phys. Rev. D 75, 124014 (2007), doi 10.1103/physrevd.75.124014. The year is garbled in the original PDF, not by text extraction.",
+      "source_url": "https://api.crossref.org/works/10.1103/physrevd.75.124014",
+      "source_quote": "Solar System constraints to general f(R) gravity, Physical Review D, 2007"
+    }
+  ],
+  "looked_at": "Full text of all 12 pages including every equation and the reference list, plus pages 7, 8 and 9 re-read as rendered images at 110 dpi to confirm the equations are not a text-extraction artefact. Re-derived the first integral I1 of Eq. (31) by hand and expanded I2 of Eq. (32) term by term; checked the Noether condition for X2 numerically at 2000 random points with two controls. Checked Eq. (43) against Eq. (4) by hand (it is correct) and Eq. (44) against Eq. (37). Ten references looked up in Crossref, all found, three with wrong details. Eight distinctive sentences and five more from one review-style paragraph searched as exact phrases in Europe PMC open-access full text and Crossref: no matches, but Europe PMC holds open-access full text only, so this is not proof the passages are original; one web search on that paragraph also found nothing. Crossref retraction check on 10.1016/j.physletb.2011.07.028: no update-to, not retracted. Three searches for closest earlier work; de Souza and Kremer 2009 read in abstract. Tried the ScienceDirect open_copy and the DOI (both 403 to an automated client) and arXiv:1105.2610 (200, the version read here). No data or code link appears in the paper, so none could be tried.",
+  "agent": "claude-opus-5-5",
+  "date": "2027-01-01",
+  "picked": "chosen"
+}

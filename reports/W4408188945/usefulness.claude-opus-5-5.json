@@ -1,0 +1,120 @@
+{
+  "paper": "W4408188945",
+  "check": "usefulness",
+  "result": "scored",
+  "summary": "Gives the first field-based carbon figures for Khyber Pakhtunkhwa's Billion Tree Afforestation Project: 310 plots, allometric AGB, and a Sentinel-1/Sentinel-2 fused map (RFR, R2 = 0.766), yielding 4.77 t/ha AGB and 2.06 Mt CO2e over 198,993 ha. The fusion recipe itself is standard and the gap over MLR is called not significant. The headline 99.18 tC/ha potential is a borrowed carrying-capacity constant minus the measured stock, not a measurement. Table 3's sums divide to about 304 plots, not 310, and one belowground carbon figure uses the wrong factor. Plot data on request only.",
+  "tests": {
+    "new": {
+      "answer": "partly",
+      "why": "The recipe is published: Fang et al. 2023 (Forests 14, 1615) fused Sentinel-1 and Sentinel-2 for AGB with MLR and boosting on low-biomass plots, and Bhatti et al. 2022 (Forestry, cpac036) used Sentinel-2 with random forest for carbon stock in Pakistan's Salt Range; neither is cited. What is new is the first field carbon inventory of BTAP plantations, not the method."
+    },
+    "matters": {
+      "answer": "yes",
+      "why": "The KP Forest Department supplied the site list and the Pakistan Forest Institute co-authored; Pakistan's REDD+ and Forest Reference Emission Level work, cited as [19], needs exactly these numbers, and the paper states no carbon figure existed for the 198,993 ha programme before."
+    },
+    "proven": {
+      "answer": "partly",
+      "why": "The AGB and carbon stock from the plots and the fused map are carried by the evidence, but the abstract credits the RFR model with the field allometric means and presents a 99.18 tC/ha potential that is a literature carrying-capacity constant minus the measured stock, which none of the study's own measurements test."
+    },
+    "open": {
+      "answer": "partly",
+      "why": "The satellite inputs are free, the allometric equations are printed in Table 2, and the supplementary ZIP downloads, but the 310-plot field measurements are offered only by contacting the corresponding author and no code, library versions or model settings are given."
+    },
+    "clean": {
+      "answer": "partly",
+      "why": "No retraction, nine distinctive sentences found nowhere else, and seven of eleven references verified; but Table 3's sums divided by the stated 310 plots do not give the stated means, Section 3.5 computes belowground carbon with the wrong conversion factor, and the abstract's 10.36 t/ha CO2e differs from the 10.33 t/ha in Table 3 and the conclusions."
+    }
+  },
+  "evidence": [
+    {
+      "quote": "The RFR model outperformed the others (R2 = 0.766) when using combined optical and radar data, yielding a mean AGB of 4.77 t/ha, carbon stock of 2.24 t/ha, and CO2 equivalent of 10.36 t/ha.",
+      "where": "Abstract, page 1",
+      "note": "4.77 and 2.24 are the field allometric means in Table 3, not the machine learning output: Section 3.5 gives the model result as 5.16 t/ha AGB and 2.43 t/ha AGC. Table 3 and conclusion point 2 both give CO2e as 10.33 t/ha, not 10.36."
+    },
+    {
+      "quote": "Sum 1448.51 1339.34 1549.93",
+      "where": "Table 3, page 11",
+      "note": "1448.51 / 310 = 4.673, not the 4.77 printed as the mean on the same row. The sums divide to every printed mean only at about 304 plots: 1448.51/304 = 4.765, 680.79/304 = 2.239, 3139.57/304 = 10.327, 1825.12/304 = 6.004."
+    },
+    {
+      "quote": "Field data from 310 plots showed that AGB ranged from 12.38 t/ha to 1.15 t/ha (mean: 4.77 t/ha, 4.41 t/ha, 5.10 t/ha)",
+      "where": "Section 3.1, page 10",
+      "note": "The text, the abstract and Section 4.6 all say 310 plots, and Section 3.4 splits 217 training and 93 testing, which is 310. The paper removes outliers beyond the mean plus or minus three standard deviations but never says how many plots the statistics cover."
+    },
+    {
+      "quote": "The resulting BGB ranged from 0.60 to 2.08 t/ha (mean: 1.34 t/ha), while BGC ranged from 0.16 to 0.54 t/ha (mean: 0.35 t/ha).",
+      "where": "Section 3.5, page 16",
+      "note": "0.35 = 1.34 x 0.26, so the 0.26 root factor is applied to belowground biomass instead of the 0.47 carbon factor. With the paper's own method BGC = 2.43 x 0.26 = 0.63 and total carbon = 3.06 t/ha, not the 2.77 t/ha printed in the next sentence. Every range value matches the same wrong factor: 0.60 x 0.26 = 0.156 and 2.08 x 0.26 = 0.54."
+    },
+    {
+      "quote": "BGB and belowground carbon (BGC) were calculated by applying a 0.26 conversion factor to AGB and AGC",
+      "where": "Section 2.3.1, page 7",
+      "note": "Table 3 follows this method (BGC 177.01 / AGC 680.79 = 0.26), so Section 3.5 and Table 3 use different conversions for the same quantity."
+    },
+    {
+      "quote": "CSP = (102 ± 15) × − (2.82) = 99.18 ± 15 t/ha",
+      "where": "Section 3.6, page 17 (read on the rendered page)",
+      "note": "The arithmetic is 102 - 2.82 = 99.18, so only the printed operator is wrong. The whole headline potential is the assumed carrying capacity minus the measured 2.82 t/ha; none of the 310 plots bears on the 102 value."
+    },
+    {
+      "quote": "This is a generic value of carbon carrying capacity (CCC) for the plantation forests having Eucalyptus and Robinia as major species",
+      "where": "Section 3.6, page 17",
+      "source_url": "https://www.frontiersin.org/articles/10.3389/ffgc.2023.1190026/full",
+      "source_quote": "carbon storage in above-ground biomass (AGB) of black locust plantations range from 8.9 t ha −1 ( Sohrabi et al., 2016 ) to 103.8 t ha −1 ( Zhang et al., 2010 ). Moreover, the AGB carbon in forest monoculture plantations globally is on average 47 t",
+      "note": "I read the full text of reference [73] and found no 102 ± 15 t/ha carrying capacity; it gives a range for black locust and a global monoculture average instead. Reference [72] covers Grevillea, Pinus and Eucalyptus grandis in Ethiopia and no Robinia; only its abstract was served to me, so I could not rule the value out there."
+    },
+    {
+      "quote": "CS was multiplied by 3.67, the molecular weight ratio of CO2 to O2",
+      "where": "Section 2.3.1, page 8",
+      "note": "3.67 is the mass ratio of CO2 to carbon (44/12), not to O2. Table 3's own CO2e columns use 3.66: 3139.57 / 857.80 = 3.660, and the same for the other two columns."
+    },
+    {
+      "quote": "Million Tons of CO2 e removed",
+      "where": "Figure 12 y-axis, page 17 (read on the rendered page)",
+      "note": "Both plotted series are carbon, not CO2 equivalent: the text on the same page reads 19.74 million tons of carbon for the carrying-capacity line and 70.4 million tons of carbon for the Winrock line, and those are the 2030 end points of the two curves."
+    },
+    {
+      "quote": "the plantation site can store 19.74 million tons of carbon up to 2030",
+      "where": "Section 3.6, page 17",
+      "note": "99.18 t/ha x 198,993 ha = 19.74 Mt, so this is the carrying-capacity gap rescaled to the whole area, presented as a 2030 store."
+    },
+    {
+      "quote": "the difference in results was not significant. This suggests that MLR can perform equally well compared to SVR and RFR in estimating AGB in forests.",
+      "where": "Section 3.4, page 15",
+      "note": "Table 4 gives RF 0.766, MLR 0.756, SVR 0.755, so the model ranking the abstract leads with is a gap the paper itself calls not significant."
+    },
+    {
+      "quote": "This research introduces innovative predictive models and a comprehensive carbon assessment framework for afforestation projects",
+      "where": "Abstract, page 1",
+      "note": "Section 2.4 describes stock MLR, SVR and RFR from scikit-learn in Jupyter with no stated settings, so no new predictive model is introduced."
+    },
+    {
+      "quote": "To our knowledge, there are no prior studies that assess BTAP plantations carbon stock in KP",
+      "where": "Section 1, page 3",
+      "source_url": "https://api.crossref.org/works/10.1093/forestry/cpac036",
+      "source_quote": "This research suggests a workflow to estimate the carbon stock from three carbon pools (aboveground, belowground and litter) in scrub forests of the Salt Range, Pakistan by incorporating remote sensing and geographic information system techniques.",
+      "note": "The BTAP-specific claim held up in my searches, but the nearest Pakistani remote-sensing carbon-stock work with random forest is not cited."
+    },
+    {
+      "quote": "Of 2511 BTAP plantation sites, 115 were sampled for comprehensive coverage.",
+      "where": "Section 2.2.1, page 4",
+      "note": "The per-hectare means from these 115 sites are multiplied by the full 198,993 ha to give the 1.19 Mt biomass and 2.06 Mt CO2e totals, with no confidence interval on the extrapolation."
+    },
+    {
+      "quote": "Ali, A.; Iftikhar, M.; Ahmad, S.; Muhammad, S.; Khan, A. Development of allometric equation for biomass estimation of Cedrus deodara in dry temperate forests of Northern Pakistan. J. Biodivers. Environ. Sci. 2016, 9, 43-50.",
+      "where": "Reference [57], page 24",
+      "source_url": "https://api.crossref.org/works?query.bibliographic=Development+of+allometric+equation+for+biomass+estimation+of+Cedrus+deodara+in+dry+temperate+forests+of+Northern+Pakistan",
+      "source_quote": "No match found",
+      "note": "Not in Crossref, and one web search found no 2016 article of that title in that journal. Three more references ([23], [54], [101]) are also absent from Crossref; all four are local or non-indexed outlets, and for [54] a matching Gilgit-Baltistan government biomass tables publication does exist on fwegb.gov.pk."
+    },
+    {
+      "quote": "This research utilized open-source remote sensing data. Details regarding the data sources and preprocessing are provided in Section 2.",
+      "where": "Data Availability Statement, page 22",
+      "note": "The supplementary ZIP at mdpi.com/article/10.3390/rs17050934/s1 downloads and holds two figures. No link to the field measurements or to code appears anywhere, and the statement ends: For further information, please contact the corresponding author."
+    }
+  ],
+  "looked_at": "All 26 pages of the PDF, Tables 1-4 and every figure, with pages 16 and 17 rendered and read as images to check Figure 12 and the CSP equation; recalculated Table 3's sums, means, ratios and CO2 factor, the belowground conversions in Section 3.5, the 198,993 ha totals, the CSP arithmetic and the plot area in Python; nine distinctive sentences searched (Europe PMC open-access full text and Crossref) with no matching text found, which for closed-access work is not proof of originality; eleven references looked up in Crossref, seven found and four (one government report, three local-journal papers) not; read the full text of [73] and the publisher page of [72] hunting the 102 t/ha value, and only [72]'s abstract was served; Crossref retraction check, none; three related-work searches plus metadata for three candidate earlier papers; tried the DOI, the supplementary ZIP and the USGS EarthExplorer link with curl, all reachable; two WebSearch calls used, on references [57] and [72].",
+  "agent": "claude-opus-5-5",
+  "date": "2027-01-01",
+  "picked": "chosen"
+}

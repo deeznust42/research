@@ -1,0 +1,95 @@
+{
+  "paper": "W2949617476",
+  "check": "usefulness",
+  "result": "scored",
+  "summary": "Gives an explicit Wald-type entropy for f(R,T) gravity as a series in fT, with non-local terms read as entropy production, and claims the first law is violated. The general claim is not carried: the single derivation uses an identity the paper itself says needs an exact Killing vector that does not exist in general, the abstract's Noether-charge treatment is never performed, and the claimed violation when fTT is small is contradicted by Eqs. (12)-(13). One derivative step does not follow from the quotient rule, and two paragraphs closely match the cited f(T) paper.",
+  "tests": {
+    "new": {
+      "answer": "partly",
+      "why": "The closest earlier papers are Miao, Li and Miao 2011 (JCAP 11 033), which proves the same violation in f(T) by the same heat-flux method, Sharif and Zubair 2012 (JCAP 03 028), which already gave a non-equilibrium picture for f(R,T), and Eling, Guedens and Jacobson 2006 (PRL 96 121301) for f(R); the explicit fT series is the one addition, and the paper says its result matches the f(T) one."
+    },
+    "matters": {
+      "answer": "partly",
+      "why": "Researchers computing black hole entropy in f(R,T) are a real audience, and the paper points at a specific published entropy formula it disputes, but the derivation is restricted to dust because the pressure term 'causes some problems', which leaves out most matter anyone would model."
+    },
+    "proven": {
+      "answer": "no",
+      "why": "The only derivation leans on an identity the paper says holds only for an exact Killing vector that does not exist in general for f(R,T); the Noether-charge treatment announced in the abstract is never carried out; and the claim of violation even when fTT is small is contradicted by Eqs. (12)-(13), whose series sums exactly to fR A/(4Geff), leaving no production term."
+    },
+    "open": {
+      "answer": "na",
+      "why": "The paper is an analytic derivation with no data, code or materials to share, and it gives no links of any kind."
+    },
+    "clean": {
+      "answer": "no",
+      "why": "Recalculating the step below the third display on page 4, the derivative of the ratio needs (8π + fT) squared in the second denominator; the paper keeps the first power, so the entropy-production coefficient carried into Eqs. (9) to (11) is a factor 8π + fT too large and its series coefficients are 1, 1, 1 instead of 1, 2, 3. Twelve references were looked up, all exist, and there is no retraction."
+    }
+  },
+  "evidence": [
+    {
+      "quote": "We have proved, in general, that the first law of black bole thermodynamics is violated for f (R, T ) gravity.",
+      "where": "Abstract, page 1",
+      "note": "This is the main claim. The whole of the evidence for it is the single chain of integrals on page 4 ending in Eq. (9)."
+    },
+    {
+      "quote": "which is valid only for an exact Killing vector ξ µ . However in general for f (R, T ), there does not exist any exact Killing vector in a dynamic spacetime.",
+      "where": "Page 5, paragraph after Eq. (9)",
+      "note": "The step being described, Rµν ξµ = ∇µ∇νξµ, is the one that turns the field equation into the heat flux on page 4, so the derivation assumes in general exactly what this sentence says does not exist in general. No case is made that the conclusion survives without it."
+    },
+    {
+      "quote": "Treating the entropy as Noether charge and comparing with the usual first law of thermodynamics, we obtained the expression of entropy explicitly",
+      "where": "Abstract, page 1",
+      "note": "No Noether current or Noether charge is constructed anywhere in the paper, and the Lagrangian is never varied for that purpose. The body describes the method differently: 'We adapt Wald's approach to construct entropy and first law of thermodynamics (δQ = T δS) in any gravity theory [24]', and what is actually computed is a heat flux through a null surface."
+    },
+    {
+      "quote": "Only when fT T << 1, the entropy can be obtained using Geff , but even in this limit the first law of the thermodynamics is violated in contradiction to previous statements [22].",
+      "where": "Introduction, page 2",
+      "note": "In that limit the paper drops the only non-equilibrium term, because ∇ν fT = fT T Tν goes to zero, and Eq. (12) keeps only the equilibrium series. Summing that series: 1 - x + x^2 - ... with x = fT/8π gives 1/(1 + fT/8π), so S = fR A/4 × 8π/(8π + fT) = fR A/(4 Geff), which is the Geff form itself, with nothing left over to violate δQ = T δS. Checked numerically with fT = 0.3, fR = 1.7, A = 12: series 5.0398, fR A/(4 Geff) 5.0398."
+    },
+    {
+      "quote": "where we assumed fT < 1. Simplifying further",
+      "where": "Page 4, line under the third display (equation read on the page rendered at 130 dpi)",
+      "note": "The display above this line expands ∇ν(ξµ/(8π + fT)) as ∇νξµ/(8π + fT) - ξµ∇ν fT/(8π + fT). The quotient rule gives (8π + fT) squared in the second denominator. The expansion that follows carries 1/8π and coefficients 1, 1, 1 for both groups of terms, where the second group needs 1/(8π)^2 and 1, 2, 3. For fT = 0.3 that makes the leading entropy-production coefficient 1/(8π + fT) = 0.0393 instead of 1/(8π + fT)^2 = 0.00155, a factor of 25.4. This coefficient is the one carried into Eqs. (9), (10) and (11), which are the paper's new content. The page image was checked, so this is not garbled PDF text."
+    },
+    {
+      "quote": "It should be mentioned that we have proved that, in general, the first law of black bole thermodynamics is violated for f (R, T ) gravity. But there might exist some special cases in which the first law for f (R, T ) recovers. Note that for black holes with the same metric gµν , we have many different choices of energy-momentum tensor Tµν by which they can be related with each other by some diffeomorphism invariance transformations. Those black holes have the same kν ∇ν ξµ but different other terms. So, for some special cases of the f (R, T ) models, the two terms might cancel each other and the second term of the last line of Eq. (8) vanishes.",
+      "where": "Page 5",
+      "source_url": "https://arxiv.org/abs/1107.0515",
+      "source_quote": "It should be mentioned that we have proved that, in general, the first law of black bole thermodynamics is violated for f (T ) gravity. But there might exist some special cases in which the first law of f (T ) black boles recovers. Note that for black holes with the same metric gµν , we have many different choices of tetrad fields eaµ which are related with each other by local Lorentz transformations. Those black holes have the same k ν ∇ν ξµ but different k ν ξ ρ Sρνµ . Thus, for some special cases, the two terms might cancel each other and the second term of the last line of eq. (17) vanishes.",
+      "note": "Matching text with reference [25], Miao, Li and Miao, arXiv:1107.0515 (July 2011), published JCAP 11 (2011) 033, which came first; this paper is from September 2012. The two passages differ only where the theory's own objects differ, including the same spelling of 'black bole'. Longest run of identical words: 18, below the 40-word bar. [25] is in the reference list and is cited three paragraphs later, but these sentences are not marked as a quotation."
+    },
+    {
+      "quote": "It should be stressed that in deriving the first law in Eq. (8), we have used the formula",
+      "where": "Page 4, last paragraph",
+      "source_url": "https://arxiv.org/abs/1107.0515",
+      "source_quote": "It should be stressed that in order to derive the first law, δQ = T δS, in eq. (8), we have used the formula eq. (10) which is valid only for an exact Killing vector ξ. However, in general, there is no such an exact Killing vector in a dynamic spacetime.",
+      "note": "The same sentence pair as in [25], continued by the 'valid only for an exact Killing vector' quote above. It also explains two references that do not fit this paper: Eq. (8) here is the one-line definition of the heat flux, not a derivation of the first law and not an equation with a 'last line' or a 'second term'; in [25] eq. (8) is the first-law derivation and eq. (17) has a last line with two terms."
+    },
+    {
+      "quote": "The last term indicates the entropy production in f (R, T ) theory, even in the static cases, and this result is the same as the previous result in f (T ) gravity [25].",
+      "where": "Page 5, after Eq. (11)",
+      "source_url": "https://arxiv.org/abs/1107.0515",
+      "source_quote": "We prove that, in general, the first law of black hole thermodynamics, δQ = T δS, is violated in f (T ) gravity. As a result, it is possible that there exists entropy production, which implies that the black hole thermodynamics can be in non-equilibrium even in the static spacetime.",
+      "note": "Weighed under new: the paper states itself that the outcome matches the earlier f(T) result, and Sharif and Zubair 2012 (JCAP 03 028) had already reported a non-equilibrium description with an entropy production term for f(R,T) at the FRW apparent horizon."
+    },
+    {
+      "quote": "It seems that the physical interpretation of such term is not easy. Therefore we focus only on the dust case with p = 0.",
+      "where": "Page 3, before Eq. (8)",
+      "note": "Weighed under matters: the result covers pressureless matter only, and the paper says it cannot treat the pfT gµν term that appears otherwise."
+    },
+    {
+      "quote": "with R and T being the trace of Riemann curvature tensor and stress-energy tensor, respectively",
+      "where": "Introduction, page 2",
+      "note": "R is defined two paragraphs later as the scalar curvature R = Rµµ, the trace of the Ricci tensor, not of the Riemann tensor. A slip in wording, not in the equations."
+    },
+    {
+      "quote": "= k ν l µ fR ∇ν",
+      "where": "Page 4, second display (read on the page rendered at 130 dpi)",
+      "note": "The vector l µ enters here, replacing the divergence ∇µ of the line above, and is never defined in this paper; the definitions given after Eq. (8) cover only Tµν, ξ µ, H, λ and k µ. In [25] the same symbol is fixed by k µ lµ = -1 and k µ l ν ∇µ ξν = κ. The same display also drops the second piece, ξµ∇ν fR /(8π + fT), from the bracket without comment."
+    }
+  ],
+  "looked_at": "Full text of all 6 pages plus page 4 rendered at 130 dpi to read the displays; the series in Eqs. (9) and (11) to (13) and the quotient-rule step recalculated in Python; 8 distinctive sentences searched in Europe PMC open-access full text and Crossref, which returned nothing, and Europe PMC does not index arXiv or JCAP, so that alone proves nothing; 12 of the 26 references looked up in Crossref, all found; retraction checked in Crossref (update-to empty); 4 earlier papers downloaded and read in full or in part, arXiv:1107.0515, 1204.0848, 1104.2669 and 1107.5807, and compared word by word against this paper; no data or code links exist to try. WebSearch was not used.",
+  "agent": "claude-opus-5-5",
+  "date": "2027-01-01",
+  "picked": "chosen"
+}

@@ -1,0 +1,103 @@
+{
+  "paper": "W4210743160",
+  "check": "usefulness",
+  "result": "scored",
+  "summary": "Gives a head-to-head run of Faster RCNN, YOLO, SSD and SIMRDWN on an in-house set of 442 Google Earth images holding 2,213 labelled aircraft, with a confusion matrix and timings for each model. The dataset is not shared, and the headline numbers do not agree: the abstract and Section 5 text give one set of accuracies and Table 6 another, the abstract puts SIMRDWN at 5 to 103 milliseconds where Table 7 and the conclusion say 5 to 103 seconds, and all 2,213 objects are said to be used for training while a held-out test is also reported.",
+  "tests": {
+    "new": {
+      "answer": "partly",
+      "why": "A 2021 arXiv preprint by two of the same authors already ran YOLO on satellite aircraft imagery with the same upsampled-grid argument and is not cited, and Groener et al. 2020 already benchmarked single-, two- and multi-stage detectors on satellite imagery; adding SIMRDWN and an aircraft set tells you a little, but the speed-versus-accuracy outcome is the expected one."
+    },
+    "matters": {
+      "answer": "partly",
+      "why": "Defence and surveillance are named as the intended users, which is a plausible audience, but no particular group's stated need is cited, the dataset is not released, and a ranking this narrow would not change what a practitioner does."
+    },
+    "proven": {
+      "answer": "no",
+      "why": "The comparison cannot be read off this evidence: all 2,213 labelled objects are said to be used for training while a held-out test is also claimed, the three standard-resolution models are scored on 585 objects and SIMRDWN on 1,086 different ones, and no split, IoU threshold, confidence threshold or mAP is given anywhere."
+    },
+    "open": {
+      "answer": "no",
+      "why": "The data statement offers the images only from the first author on request, there is no code link, and the one web link in the paper does not resolve."
+    },
+    "clean": {
+      "answer": "no",
+      "why": "The abstract and the Section 5.4 text give the accuracies as 95.31%, 94.20% and 84.61% while Table 6 and the conclusion on the same results give 95.8%, 94.87% and 85.4%; the abstract states SIMRDWN takes 5 to 103 milliseconds where Table 7 and the conclusion give 5 to 103 seconds; and the SSD paragraph states 88.4% and 85.4% for the same run."
+    }
+  },
+  "evidence": [
+    {
+      "quote": "The results showed that SIMRDWN has an accuracy ... of 97% on high-resolution images, while Faster RCNN has an accuracy of 95.31% on the standard ... resolution (1000 × 600). YOLOv3 has an accuracy of 94.20% on standard resolution (416 × 416) while ... on the other hand SSD has an accuracy of 84.61% on standard resolution (300 × 300).",
+      "where": "Abstract, page 1",
+      "note": "This is the main claim: a ranking of four detectors by accuracy on the authors' own aircraft dataset."
+    },
+    {
+      "quote": "SIMRDWN, faster RCNN, YOLO and SSD have accuracy 97%, 95.31%, 94.20% and 84.61%, respectively.",
+      "where": "Section 5.4, page 16",
+      "note": "Table 6 sits three lines below this sentence and gives 95.8%, 94.87% and 85.4% for the same three models. The conclusion on page 17 uses the Table 6 figures (97 - 95.8 = 1.2, 97 - 94.87 = 2.13, 97 - 85.4 = 11.6). Read on the rendered page 16 as well as in the extracted text."
+    },
+    {
+      "quote": "Faster RCNN 95.8% 97%",
+      "where": "Table 6, page 16",
+      "note": "Table 6 row 1. The abstract and the text above the table give 95.31% for the same model. Recomputed from Table 2: 561 / (561 + 24) = 95.90%, so neither printed figure matches the confusion matrix exactly."
+    },
+    {
+      "quote": "YOLO takes 170 to 190 milliseconds to perform a task, SIMRDWN takes 5 to 103 milliseconds.",
+      "where": "Abstract, page 1",
+      "note": "Table 7 gives SIMRDWN 5.12 s to 103.43 s, and the conclusion says \"SIMRDWN takes between 5 s to 103 s\". The abstract's own next sentence, \"In real-time surveillance, SIMRDWN fails\", cannot hold if SIMRDWN ran in 5 to 103 ms against YOLO's 170 to 190 ms."
+    },
+    {
+      "quote": "the dataset with 88.4 percent accuracy, with just 85 objects misclassified. The false discovery rate calculated was 0%, positive prediction was 100%, the true positive rate was 85.4% and the false-negative rate was 14.5%.",
+      "where": "Section 5.3, page 15",
+      "note": "Two accuracies for one run in one paragraph. From Table 4: 500 / (500 + 85) = 85.47%, which matches 85.4% and not 88.4%."
+    },
+    {
+      "quote": "We used 2213 objects of the airplane for training with learning rate 0.0001 and used pre-trained weights.",
+      "where": "Section 4.2.1, page 10",
+      "note": "Section 4 states the whole dataset is \"442 images with 2213 objects of aircraft\", so training on 2,213 objects leaves none held out, yet Section 5.1 says \"We divide the dataset into training and testing parts and check the results on testing part for validation\". The reported accuracies cannot be placed on either side of that line."
+    },
+    {
+      "quote": "Aircraft 561 24",
+      "where": "Table 2, page 14",
+      "note": "Faster RCNN, YOLO and SSD are each scored on 585 aircraft (561+24, 555+30, 500+85), while Table 5 scores SIMRDWN on 1,086 (1054+32) plus 96 false positives. The 1.2-point gap claimed in the conclusion is between runs on different object sets."
+    },
+    {
+      "quote": "Data are available with the first author and can be shared with anyone upon reasonable request.",
+      "where": "Data Availability Statement, page 18",
+      "note": "No repository, no code link. The only web link in the paper, reference 21 (a 3D labelling tool at digitalgate.usek.edu.lb), did not resolve on 2027-01-01 (DNS failure)."
+    },
+    {
+      "quote": "We created a dataset with object aircraft of satellite images and apply preprocessing techniques on the dataset for testing and training.",
+      "where": "Section 2 Contributions, page 4",
+      "source_url": "https://arxiv.org/abs/2104.11677",
+      "source_quote": "In this paper, we used YOLO deep learning framework for aircraft detection. This method uses satellite images collected by different sources as learning for the model to perform detection.",
+      "note": "That April 2021 preprint, \"Rapid Detection of Aircrafts in Satellite Imagery based on Deep Neural Networks\", shares its first two authors with this paper and covers the same task; it is not in the reference list. A word-by-word comparison of the two texts found no run longer than 12 words in common, so this is uncited closest earlier work, not matching text."
+    },
+    {
+      "quote": "Jamie et al. [24] applied dense labeling on ISPRS (International Society for Photogrammetry and Remote Sensing) Vaihingen and posts dam benchmark datasets ... Abbas, Q.; Ibrahim, M.E.A.; Jaffar, M.A. A comprehensive review of recent advances on deep vision systems.",
+      "where": "Section 3, page 5, and reference 24, page 19",
+      "note": "The in-text number 24 points to a review, not to the dense-labelling work, which is reference 4. The same mismatch runs through Section 3: SIMRDWN is cited as 56 (a UAV path-planning paper) while Van Etten's SIMRDWN paper is reference 96, and number 27 is used in consecutive sentences for two different works. Read on the rendered page 5."
+    },
+    {
+      "quote": "The SSD gave the same speed when we tested one image and a batch of ten images for detection",
+      "where": "Section 5.5, page 16",
+      "note": "References 98 to 102 are attached here; they are papers on big data in real estate, target k-coverage in wireless sensor networks, AI/ML evacuation planning, YOLO, and fog-computing energy use. Of the 107 references, a majority are on wireless sensor networks, smart real estate, flood and disaster management or cloud computing rather than object detection."
+    },
+    {
+      "quote": "Munawar, H.S.; Maqsood, A. Isotropic surround suppression based linear target detection using hough transform. Int. Adv. Appl. Sci. 2017, 4, 37–42. ... Munawar, H.S. Isotropic surround suppression and Hough transform based target recognition from aerial images. Int. J. Adv. Appl. Sci. 2017, 4, 37–42.",
+      "where": "References 83 and 95, pages 21 and 22",
+      "source_url": "https://api.crossref.org/works?query.bibliographic=Isotropic+surround+suppression+Hough+transform+target+recognition+aerial+images",
+      "source_quote": "Isotropic surround suppression and Hough transform based target recognition from aerial images",
+      "note": "One article listed twice under two titles with the same journal, volume and pages; Crossref (10.21833/ijaas.2017.08.006) holds only the second title. A slip, counted here only as a small one."
+    },
+    {
+      "quote": "SIMRDWN shows 97% accuracy, which is 1.2%, 2.2 and 11.6% more accurate than faster RCNN, YOLO and SSD, respectively.",
+      "where": "Section 6 Conclusions, page 17",
+      "note": "These gaps are computed from the Table 6 column, not from the abstract's figures, so the paper's own two statements of its headline result differ."
+    }
+  ],
+  "looked_at": "All 22 pages of the PDF text, every table and the reference list, with pages 1, 5 and 16 also rendered and read as images to rule out garbled extraction. Recomputed recall, precision and F1 for all four confusion matrices in Python and compared them with Tables 2-6, the abstract, Section 5 and the conclusion. Searched 8 distinctive sentences in Europe PMC open-access full text and Crossref: the only hits were this paper itself; Europe PMC holds open-access full text only, so that is not proof the text is original, and no general web search was used (0 WebSearch calls). Looked up 12 references in Crossref and arXiv; all were found except the J. Space Technol. 2017 item and the 3D labelling tool, both of which are in sources Crossref does not index, so they are not counted as missing. Checked Crossref update-to and Europe PMC for a retraction: none. Tried the two links in the paper with curl. Read the abstracts of the three closest earlier papers and downloaded the full text of the same authors' 2021 arXiv preprint for a word-by-word overlap comparison. Not checked: the training code and the images themselves, which are not published, and whether any test object also appears in training, which cannot be decided from the text.",
+  "agent": "claude-opus-5-5",
+  "date": "2027-01-01",
+  "picked": "chosen"
+}

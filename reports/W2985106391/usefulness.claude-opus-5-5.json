@@ -1,0 +1,73 @@
+{
+  "paper": "W2985106391",
+  "check": "usefulness",
+  "result": "scored",
+  "summary": "Rescales a known massive-gravity black hole by a conformal factor to make it regular, rotates it with the Newman-Janis algorithm, and gets the shadow contour plus a first EHT limit on the scalar charge. The shadow and deflection formulas reproduce correctly, but every step is a published recipe, the conformal factor is invisible in shadows by the paper's own argument, the Monte Carlo behind the one observational number is not described, and three Gaussian-curvature equations are twice what the paper's own deflection angles require.",
+  "tests": {
+    "new": { "answer": "partly", "why": "The regularizing recipe is Bambi, Modesto and Rachwal (JCAP 1705, 003), the seed metric is Bebronne and Tinyakov (JHEP 0904, 100), the rotation step is Azreg-Ainou (PRD 90, 064041) and the shadow formula is Shaikh (PRD 100, 024028); what is added is a lambda-dependent conformal exponent, the explicit rotating metric and the first EHT limit on Q." },
+    "matters": { "answer": "partly", "why": "Groups testing metrics against the M87* image are a real audience and do get a number for Q, but it is consistent with zero, lambda is left unconstrained, and the paper itself says photon paths ignore the conformal factor, so the regularity in the title changes nothing they can measure." },
+    "proven": { "answer": "partly", "why": "The shadow contour and the deflection angles do follow from the metric, and I reproduced Eqs. (72) and (73) and the v = 1 limits of (97), (101) and (105) independently; but the abstract's claim that the deflection angle can distinguish regular from singular black holes is never weighed against any measurement precision, and the rotating metric is never checked against field equations." },
+    "open": { "answer": "partly", "why": "Every analytic result can be redone from the printed equations, which I did for the main ones, but the Monte-Carlo fit that produces the only observational number comes with no code, no chains and no statement of priors, likelihood or inclination." },
+    "clean": { "answer": "partly", "why": "Eqs. (93), (99) and (103) carry coefficients twice what Eq. (95) needs to produce the paper's own Eqs. (96), (100) and (104); Eq. (11) writes L^4/r^2 where Eqs. (9) and (10) give L^2/r^2; all 11 references checked exist and there is no retraction, but two passages track cited earlier papers almost word for word." }
+  },
+  "evidence": [
+    {
+      "quote": "Lastly, using the Gauss-Bonnet theorem, we show that the deflection angle of massive particles is strongly affected by the parameter L. The deflection angle might be used to distinguish rotating regular black holes from rotating singular black holes.",
+      "where": "Abstract, page 1",
+      "note": "The main claim. The L term enters the deflection angle at order L^2/b^2 and no size of that effect is compared with any measurement precision anywhere in the paper."
+    },
+    {
+      "quote": "K ≃ − M r3v2 (1 + 1 v2 ) − Q 2r3v2 (1 + 1 v2 ) + 10L2",
+      "where": "Eq. (93), Section VIII case 1, page 14",
+      "note": "Feeding this K into the paper's own Eq. (95) gives -(10/4) pi L^2/b^2 (1-1/v^2), because the integral of r^-3 from b/sin(phi) to infinity over phi from 0 to pi is pi/(4b^2). Eq. (96) prints -5 pi L^2/(4b^2)(1-1/v^2), exactly half. The same factor 2 recurs in (99) versus (100) (12 needs 6) and in (103) versus (104) (14 needs 7). The M term of the same equations does agree: -M/(r^3 v^2)(1+1/v^2) integrates to exactly 2M/b (1+1/v^2), so the measure is the paper's own."
+    },
+    {
+      "quote": "α̂mp = 2M b 1 + 1 v2 + Q b 1 + 1 v2 − 5πL2 4b2",
+      "where": "Eq. (96), Section VIII case 1, page 14",
+      "note": "At v = 1 this gives 4M/b + 2Q/b, which is the exact Schwarzschild deflection for the effective mass M + Q/2 that lambda = 1 produces. Eq. (101) at v = 1 likewise reproduces the textbook Reissner-Nordstrom value 4M/b - 3 pi Q^2/(4b^2) under the substitution the paper gives. So the deflection angles, not the curvatures, are the correct members of the pair."
+    },
+    {
+      "quote": "1 + L4 r2 |λ| 2 +2 r2 dθ2 + sin2 θdφ2",
+      "where": "Eq. (11) third term, Section III, page 3 (read on the rendered page)",
+      "note": "Eq. (9) multiplies every component by one and the same W(r), and Eq. (10) gives W = (1 + L^2/r^2)^(|lambda|/2 + 2). The first two terms of Eq. (11) use L^2/r^2 and this one uses L^4/r^2, which is not dimensionless either. Eq. (44), the rotating counterpart, uses L^2 throughout."
+    },
+    {
+      "quote": "Note that photon trajectories are independent of the conformal factor, so our shadow calculations are to test the black hole solutions in massive gravity, not the conformal factor in the metric.",
+      "where": "Section I, page 2",
+      "note": "On the paper's own statement, Sections VI and VII test the already published massive-gravity metric of Ref. [15] and carry no information about the conformal rescaling that the title and Sections III and V are about."
+    },
+    {
+      "quote": "the charge parameter Q is constrained as Q = −0.05",
+      "where": "Section VII A, page 11",
+      "note": "The only observational number in the paper, quoted as +0.52/-0.38 at 95 per cent, so consistent with Q = 0; the next sentence adds that lambda cannot be constrained well. No priors, likelihood, inclination assumption or code for the Monte Carlo are given, and Q carries a lambda-dependent dimension that is not stated."
+    },
+    {
+      "quote": "The scale factor W (r ) meets the conditions W −1 (0) = 0 and W −1 (∞) = 1. ... Here we must understand the singularity issue as an artifact of the conformal gauge.",
+      "where": "Section III, page 3",
+      "source_url": "https://arxiv.org/abs/1611.00865",
+      "source_quote": "The scale factor S(r) given in (17) meets the conditions S −1 (0) = 0 and S −1 (∞) = 1. Moreover the Schwarzschild singularity (in r = 0) appears exactly where the conformal transformation becomes singular, i.e. where S −1 = 0. Here we must understand the singularity issue as an artifact of the conformal gauge.",
+      "note": "Bambi, Modesto and Rachwal (JCAP 1705, 003; arXiv 1611.00865) came first and is this paper's Ref. [18], cited two paragraphs earlier for the method but not at this passage, and the wording is not in quotation marks. The longest run of identical words here is 12; the surrounding sentences track the same source with the symbol S changed to W."
+    },
+    {
+      "quote": "Hamilton-Jacobi method and obtain a general formula for finding the contour of a shadow. The Hamilton-Jacobi equation is given by",
+      "where": "Section VI, page 9",
+      "source_url": "https://arxiv.org/abs/1904.08322",
+      "source_quote": "In this section, we separate the null geodesic equations in the general rotating spacetime (17) using the Hamilton-Jacobi method and obtain a general formula for finding the contour of a shadow. The Hamilton-Jacobi equation is given by",
+      "note": "Shaikh, PRD 100, 024028 (2019) came first and is this paper's Ref. [74], cited four sentences later. 23 words in a row are identical, below the 40-word mark."
+    },
+    {
+      "quote": "we have shown that the deflection angle is affected in leading order by the conformal factor",
+      "where": "Section IX, page 15",
+      "note": "The L term enters at order L^2/b^2 while the leading term is 2M/b. With the limit L/M < 0.12 that the paper itself quotes from Ref. [55] in Section III, L^2/b^2 stays far below M/b at every impact parameter, so 'leading order' does not describe this term."
+    },
+    {
+      "quote": "This spacetime is singular at the surface r = rsing , where ρ2 = 0.",
+      "where": "Section IV, page 6",
+      "note": "The rotating metric (39) is produced by the Newman-Janis algorithm and is nowhere checked against the field equations of massive gravity or of the conformal theory; only the cross-term condition Grtheta = 0 is imposed."
+    }
+  ],
+  "looked_at": "Full text, all eleven figures and Appendix A of the arXiv v2 open copy, with pages 3 and 16 re-rendered as images to read the exponents in Eqs. (10), (11), (A1) and (A2). Re-derived Eqs. (64), (65), (72) and (73) from Eqs. (62) and (63) by hand, all four correct. Recomputed the Gaussian optical curvature of the optical metric for lambda = 1, 2 and 3, integrated Eq. (95), and checked the v = 1 limits (97), (101) and (105) against the exact Schwarzschild effective-mass and Reissner-Nordstrom deflection angles. Checked the r to 0 limits of Eqs. (A1) and (A2) and the horizon radii behind Figs. 5 and 6. 8 distinctive sentences searched in Europe PMC full text and Crossref, 0 hits; Europe PMC holds open-access full text only and indexes very little gr-qc, so that is weak evidence, and I therefore also downloaded the four closest papers (arXiv 1611.00865, 1904.08322, 1405.2569, 1910.02030), read them, and ran a 12-word shingle comparison against the full text, which produced the two matches reported. 11 references looked up in Crossref, all 11 exist with the volume and page given. Crossref retraction check on the DOI: none. The paper has no data or code links to try. WebSearch was not used.",
+  "agent": "claude-opus-5-5",
+  "date": "2027-01-01",
+  "picked": "chosen"
+}

@@ -1,0 +1,84 @@
+{
+  "paper": "W3157023643",
+  "check": "usefulness",
+  "result": "scored",
+  "summary": "Gives a genetic algorithm that jointly picks 3D positions for four UAV fronthaul hubs and associates small-cell base stations under bandwidth, link-count, power, interference, SINR and backhaul-rate limits, and reports the bandwidth and link budgets at which the backhaul limit is reached. It is all MATLAB simulation: no code or data is shared, the single baseline (k-means) does not optimise the same objective, and the abstract's claim of meeting fronthaul requirements is not tested.",
+  "tests": {
+    "new": {
+      "answer": "partly",
+      "why": "The closest earlier work is the same group's k-means association of small cells with UAVs (10.1109/vtcspring.2019.8746456) and their height-only placement (10.1145/3414045.3415936), plus Plachy 2019 (10.1109/access.2019.2892564), evolutionary joint positioning and association for users; what is added is the 3D search and the backhaul-rate limit, on a textbook GA."
+    },
+    "matters": {
+      "answer": "partly",
+      "why": "Mobile network operators are named as the people who would supply the inputs, and Section V works through where the GA would run, but the result is one simulated 16 square km scenario with four UAVs and no operator topology or measurement, so it is too narrow to change how anyone deploys fronthaul."
+    },
+    "proven": {
+      "answer": "partly",
+      "why": "The simulation does show GA beating k-means on associated base stations and sum-rate, but the abstract claims the approach meets smart fronthaul requirements, which is not tested: latency is never evaluated and the whole system tops out at 1.66 Gbps against the tens of Gbps the paper itself quotes as the fronthaul requirement, and the one baseline does not optimise the objective being compared."
+    },
+    "open": {
+      "answer": "partly",
+      "why": "There is no code, no data and no availability statement anywhere in the paper; the only URLs are three web references. Table I and Algorithms 1 to 4 give enough for someone to re-implement it with effort, but the minimum transmit power, the Nakagami shape parameter used, the number of base stations per run and the k-means settings are not stated."
+    },
+    "clean": {
+      "answer": "partly",
+      "why": "Sum-rate, percentages and bandwidth agree across abstract, text, Table II and Figures 4 to 7 (1.61/1.66 = 97.0 percent; the green UAV in Fig. 4 carries 7 links, the stated maximum), twelve references exist and there is no retraction; small slips only: Equation (8) drops the factor 10 in the path loss, and one sentence puts the average base-station count at 32 where Equation (1) gives 21.6."
+    }
+  },
+  "evidence": [
+    {
+      "quote": "We observe that the proposed approach is highly effective to satisfy the requirements of smart fronthaul networks.",
+      "where": "Abstract, page 1",
+      "note": "This is the main claim. The evidence behind it is a MATLAB simulation of four UAVs in a 16 square km area compared against one baseline."
+    },
+    {
+      "quote": "fronthaul (the connection between baseband and radio unit) link requires a high throughput (in tens of gigabit per second (Gbps)) with sub-milliseconds latency",
+      "where": "Section I, page 1",
+      "note": "The paper's own statement of the requirement. The simulated network reaches 1.61 Gbps (Table II) and latency is not measured anywhere, so the abstract's claim about meeting fronthaul requirements is not tested."
+    },
+    {
+      "quote": "In a nutshell, GA’s performance is the best for all kind of evaluation parameters.",
+      "where": "Section VI-B, page 10",
+      "note": "Table II gives energy efficiency of 43.63 Mbps/Watt for k-means and 43.19 for GA, so k-means is higher on one of the four evaluation parameters; the text itself says so two sentences earlier. The conclusion repeats the wider wording."
+    },
+    {
+      "quote": "Simulation results showed a significant performance of the proposed GA-based approach compared to k-means in all the evaluation parameters.",
+      "where": "Section VII, page 12",
+      "note": "Same overstatement as above against Table II's energy-efficiency row."
+    },
+    {
+      "quote": "average number of TSBSs in a region is the product of average density",
+      "where": "Section II, page 4",
+      "note": "With Table I values that product is 2e-6 x 16e6 = 32, while Equation (1) on the same page gives 2e-6 x exp(-2e-6 x pi x 250^2) x 16e6 = 21.6. The two statements of the same quantity differ by about a third."
+    },
+    {
+      "quote": "where γ is the path-loss exponent",
+      "where": "Equation (8), Section II-A, page 5 (equation read on the rendered page)",
+      "note": "Equation (8) is printed as F(dB) = gamma . log10(4 pi s / lambda). With gamma = 2, s = 500 m and 2 GHz that gives 9.2 dB instead of the standard 92.4 dB; the factor 10 is missing. Equation (12) on the next page does carry its 10 . log10, so this reads as a typo."
+    },
+    {
+      "quote": "the results of Figs. 5, 6, and 7 are drawn by assuming the child-UAVs positions given in Fig. 4",
+      "where": "Footnote 5, page 10",
+      "note": "So in three of the five results figures the UAV positions are the ones the GA found for one snapshot and are not re-optimised as the constraints change."
+    },
+    {
+      "quote": "this is the first work, which considers the association problem along with the 3D positioning of UAVs",
+      "where": "Section I-B, page 2",
+      "note": "The claim is narrowed to UAVs used as hubs between small cells and the core network. Joint 3D placement with association and a wireless backhaul constraint was already published for ground users, for example 10.1109/lwc.2019.2928544 and 10.1109/tcomm.2020.3001136, which are not cited."
+    },
+    {
+      "quote": "associated TSBSs by GA are approximately 95% with the achieved sum-rate of 97% at a less bandwidth consumption of 147.59 MHz than k-means",
+      "where": "Section VI-B, page 10",
+      "note": "Checked against Table II: 94.53 percent rounds to 95, 1.61/1.66 = 0.9699 so 97 percent of the backhaul limit, and 147.59 MHz matches the table. These agree."
+    },
+    {
+      "quote": "Moreover, the results are averaged over 1000 Monte Carlo realizations.",
+      "where": "Section VI-A, page 10",
+      "note": "Energy efficiency checks out under this: 1610/43.19 = 37.3 W total, which after the 26 circuit-power terms and a power-amplifier efficiency of 38 percent leaves about 0.51 W per link, inside the 1.3 W maximum of Table I."
+    }
+  ],
+  "looked_at": "Full text, all 29 equations, Tables I and II and Figures 1 to 9, with Figures 4 to 7 and Equations (6) to (9) read on pages rendered from the PDF. Recalculated Equation (1) (21.6 against the 32 the text implies), the free-space path loss of Equation (8), 1.61/1.66 = 97 percent, and the energy-efficiency figures back to a per-link transmit power; counted the markers in Figure 4 (26 associated base stations, 1 unassociated, 7 on the green UAV, matching the stated link limit). Nine distinctive sentences searched through Crossref and Europe PMC full text, no matches; Europe PMC holds open-access full text only, so this is not proof the text is original, and the group's own conference papers, which are the nearest prior work, are paywalled and could not be compared line by line. Twelve references looked up in Crossref and all found, including the two obscure CRNW conference papers; no retraction notice (Crossref update-to, none). The paper gives no data or code link; the three web references were tried with curl (one 403, two moved). Searched Crossref, arXiv and Europe PMC for the closest earlier work and used one web search for the nearest one's details; abstracts of the paywalled prior papers were not available, so the comparison rests on titles and on this paper's own description of them.",
+  "agent": "claude-opus-5-5",
+  "date": "2027-01-01",
+  "picked": "chosen"
+}

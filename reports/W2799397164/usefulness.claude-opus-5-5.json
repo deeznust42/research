@@ -1,0 +1,98 @@
+{
+  "paper": "W2799397164",
+  "check": "usefulness",
+  "result": "scored",
+  "summary": "Sets up and solves MHD Casson flow over a stretching cylinder that is also spun about its axis, with a heat source, and checks the Newtonian limit against Ishak et al. [45]; that check reproduces when the equations are re-solved. Missing: Table 2, the only table of new results, disagrees with the paper's own conclusions on how the heat transfer rate moves with Reynolds number and on how the drag coefficients move with the Casson parameter. The nearest earlier work, swirling flow over a stretching cylinder, is not cited, and no data or code is shared.",
+  "tests": {
+    "new": {
+      "answer": "partly",
+      "why": "Fang and Yao's 'Viscous Swirling Flow over a Stretching Cylinder' (2011) already solves this geometry for a Newtonian liquid and is not cited, and Tamoor et al. [24] did MHD Casson flow over a stretching cylinder without swirl, so the step is adding the Casson factor and a heat source to a known swirl problem, with every reported trend the expected one."
+    },
+    "matters": {
+      "answer": "partly",
+      "why": "The uses named are generic manufacturing examples (hot rolling, glass blowing, wire drawing, metal spinning, plastic films) with no group whose practice these dimensionless trends would change, though other modellers of swirling boundary layers can build on the ODE system."
+    },
+    "proven": {
+      "answer": "partly",
+      "why": "The limiting-case comparison is real: re-solving Eq. (11) by shooting gives f''(1) = -1.1793 and -2.4180 against the paper's -1.1784 and -2.4173. But the abstract's claim that the Nusselt number decays with the Casson parameter is not shown by Table 2, the only place it is computed, and no far-field truncation, step size or tolerance is reported."
+    },
+    "open": {
+      "answer": "partly",
+      "why": "There is no data or code link, but the equations, boundary conditions and parameter definitions are complete enough to rebuild: an independent solver matched the Cfx column of Table 2 to within 0.5 percent for three of the four Casson values, while the missing numerical settings left the computed -theta'(1) values apart from the paper's."
+    },
+    "clean": {
+      "answer": "no",
+      "why": "Table 2 and the paper's own stated results disagree twice: -theta'(1) runs 0.3562, 0.3993, 0.3443 as Re goes 0.2, 0.4, 0.6 while text and conclusion say it increases with Re, and the row marked Casson parameter 5 breaks the stated fall of the drag coefficients with that parameter and sits about 14 percent away from what the paper's own equations give."
+    }
+  },
+  "evidence": [
+    {
+      "quote": "Magnitude of axial skin friction is enhances for larger Reynold number and magnetic parameter while local Nusselt number decays with the enhancement of Casson parameter, heat generation/absorption and magnetic parameter.",
+      "where": "Abstract, page 1250",
+      "note": "The main claim about the two computed quantities."
+    },
+    {
+      "quote": "Nusselt number (Nux) enhances for higher (Re) and (Pr) while it shows decreasing behavior for larger",
+      "where": "Methodology and discussion, page 1254",
+      "note": "Repeated in the Conclusion bullet list. Table 2 is the only place the Nusselt number is computed."
+    },
+    {
+      "quote": "0.2 3 0.1 0.2 0.1 0.3562 −0.8876 −3.1650 ... 0.4 0.3993 −1.0669 −3.2318 ... 0.6 0.3443 −1.2143 −3.2972",
+      "where": "Table 2, page 1253",
+      "note": "Only Re changes in these three rows. -theta'(1) goes 0.3562 to 0.3993 to 0.3443, so the value at Re = 0.6 is 0.0119 below the value at Re = 0.2, against the stated increase with Re. Solving Eqs. (11)-(14) independently for the same variables gives 0.4130, 0.4528, 0.4859, rising throughout."
+    },
+    {
+      "quote": "5 0.4395 −1.3032 −3.6519 ... 4 0.4301 −1.1685 −3.1191 ... 6 0.4265 −1.1216 −2.9505",
+      "where": "Table 2, page 1253",
+      "note": "The Casson parameter column is printed 5, 4, 6. Ordered 4, 5, 6 the axial drag magnitudes are 1.1685, 1.3032, 1.1216 and the swirl drag magnitudes 3.1191, 3.6519, 2.9505, neither falling with the parameter. An independent solve of Eq. (11) at Re = 0.6, M = 0.1 gives Cfx = -1.1721, -1.1437, -1.1246 for 4, 5, 6: the 4 and 6 rows agree to 0.3 percent, the 5 row is 14 percent away."
+    },
+    {
+      "quote": "Skin friction coefficients enhances for rising values of (Re), (M ) while decreases for larger (β ) .",
+      "where": "Conclusion, page 1254",
+      "note": "The stated trend the Casson parameter rows of Table 2 do not follow."
+    },
+    {
+      "quote": "Re(ff ″−f ′ 2 ) + Re(ff ″−f ′ 2 )",
+      "where": "Eq. (11), page 1251",
+      "note": "The same inertia term is printed twice in the axial momentum equation. Keeping one copy reproduces Table 1 to within 0.001; doubling it does not, so this reads as a duplication in the typesetting rather than the equation that was solved."
+    },
+    {
+      "quote": "0 −1.1780 −1.1784 −2.4174 −2.4173 ... 0.5 −1.4269 −1.4269 −2.5352 −2.5351",
+      "where": "Table 1, page 1253",
+      "note": "Re-solving the Newtonian limit by fourth-order Runge-Kutta shooting gives f''(1) = -1.1793 (M = 0, Re = 1), -1.4269 (M = 0.5, Re = 1), -2.4180 (M = 0, Re = 5) and -2.5353 (M = 0.5, Re = 5), matching the present-results column to 0.001."
+    },
+    {
+      "quote": "Magnetohydrodynamic (MHD) flow past an impermeable stretching surface subject to internal heat generation/absorption is reported by Parsa et al. [23].",
+      "where": "Introduction, page 1250",
+      "note": "Reference [23] is Hayat T, Khan MI, Farooq M, Alsaedi A, Waqas M, Yasmeen T, 'Impact of Cattaneo-Christov heat flux model...', Int J Heat Mass Transfer 2016;99:702-10. The Parsa paper the sentence describes (Heat Transfer Asian Res 2013, 10.1002/htj.21054) is not in the list.",
+      "source_url": "https://api.crossref.org/works/10.1002/htj.21054",
+      "source_quote": "MHD boundary-layer flow over a stretching surface with internal heat generation or absorption"
+    },
+    {
+      "quote": "Built in routine of software Mathematica [43] for solving nonlinear ordinary differential equations subject to shooting method is utilized.",
+      "where": "Methodology and discussion, page 1254",
+      "note": "Reference [43] is Khan MWA et al., 'Entropy generation minimization (EGM) of nanofluid flow by a thin moving needle with nonlinear thermal radiation', Physica B 2018, not a source for the software. The Introduction points to [31-35] for the same method."
+    },
+    {
+      "quote": "Waqas M, Farooq M, Khan MI, Alsaedi A, Hayat T, Yasmeen T. Magnetohydrodynamic (MHD) mixed convection flow of micropolar liquid due to nonlinear stretched sheet with convective condition. Int J Heat Mass Transfer 2016;102:766–72.",
+      "where": "References [25] and [40], page 1255",
+      "note": "The same reference is listed twice under two numbers."
+    },
+    {
+      "quote": "However axisymmetric flow of non-Newtonian liquid induced by a swirling cylinder has not attained much attention of the researchers.",
+      "where": "Introduction, page 1251",
+      "note": "The Newtonian version of the same problem was published in 2011 and is not in the reference list.",
+      "source_url": "https://api.crossref.org/works/10.1088/0256-307x/28/11/114702",
+      "source_quote": "Viscous Swirling Flow over a Stretching Cylinder"
+    },
+    {
+      "quote": "All the velocity components are decreasing function of Casson parameter, Reynold number and magnetic parameter.",
+      "where": "Conclusion, page 1254",
+      "note": "The velocity conclusions match Figs. 2-10 as drawn."
+    }
+  ],
+  "looked_at": "Full text, both tables, all 14 figures and the 45 references; pages 1251 and 1253 also read as rendered images to check Eq. (11) and Table 2. Eqs. (11)-(14) re-solved in Python by Runge-Kutta shooting, reproducing Table 1 to 0.001 and three of four Casson-parameter entries of the Cfx column of Table 2 to 0.3 percent. Eight distinctive sentences searched in Europe PMC open-access full text and Crossref, no match found; Europe PMC holds open-access full text only, so that is not proof the passages are original, and WebSearch was not used. Ten references looked up in Crossref, all ten found. Crossref update-to checked: no retraction. No data or code link appears in the paper, so none could be tried.",
+  "agent": "claude-opus-5-5",
+  "date": "2027-01-01",
+  "picked": "chosen"
+}

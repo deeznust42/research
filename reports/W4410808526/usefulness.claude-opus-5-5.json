@@ -1,0 +1,86 @@
+{
+  "paper": "W4410808526",
+  "check": "usefulness",
+  "result": "scored",
+  "summary": "Gives a three-tier hierarchical DRL design (PPO at satellite, HAP and node level) for spectrum sharing in integrated TN-NTNs, with a small simulation showing near-exhaustive spectral efficiency and about four times lower per-decision time than MAPPO. Nothing is shared: no code, data or link, and the reward weights behind every result are said to be tuned but never given. The abstract's claim of superior performance is narrower in the text, where MAPPO matches or beats the framework in two of three settings, and the scalability claim is not tested.",
+  "tests": {
+    "new": {
+      "answer": "partly",
+      "why": "A known method in a known setting: Cao et al. [1] already published multi-tier DRL for NTNs in this magazine, and Zhou et al. (arXiv 2312.08097) did hierarchical spectrum sharing in space-air-ground networks by beamforming. The explicit meta-controller with several agents per tier, and the execution-time measurements, do add something, but neither nearest method is a baseline here."
+    },
+    "matters": {
+      "answer": "partly",
+      "why": "TN-NTN spectrum management is a real and documented need, named here through 3GPP Release 17 NTN work and the cited spectrum-sharing surveys, but the evidence comes from one simulation with 2 beams, 2 HAPs and 4 regions and no released code, so it is too narrow to change what an operator or a standards group would do."
+    },
+    "proven": {
+      "answer": "partly",
+      "why": "Taken as given, the measurements do support near-optimal spectral efficiency and lower execution time than MAPPO in the setting shown, but the abstract promises superior performance while Section V-B reports that MAPPO matches or beats the framework on spectral efficiency in two of the three hierarchies, and the repeated scalability claim is never tested on a larger network."
+    },
+    "open": {
+      "answer": "no",
+      "why": "There is no code, data or materials link anywhere in the article, and the reward functions are given only as weighted sums whose weights are stated to come from grid search but are never reported, so the reported results cannot be repeated from what is published here."
+    },
+    "clean": {
+      "answer": "partly",
+      "why": "All 15 references were found and the paper is not retracted, but the text says the reward curves settle at 700 to 800 episodes while Fig. 3 keeps rising by roughly 0.15 after episode 800, the stated convergence rule would have fired far earlier than that, and the two global decision-space formulas contradict each other."
+    }
+  },
+  "evidence": [
+    {
+      "quote": "Simulation results demonstrate the superior performance of the proposed framework compared to traditional approaches, highlighting its potential to enhance spectral efficiency and network capacity in dynamic, multi-tier environments.",
+      "where": "Abstract, page 1",
+      "note": "The main claim. Fig. 4 shows exhaustive search above the proposed framework in all three hierarchies, and MAPPO level with or above it in two of them."
+    },
+    {
+      "quote": "MAPPO also achieves similar performance and even outperforms our framework in air-ground and UAV-aided networks, which can be attributed to simpler network structures and fewer nodes.",
+      "where": "Section V-B2, page 7",
+      "note": "Read on the rendered Fig. 4: air-ground about 14.9 bps/Hz for the proposed framework against about 15.0 for MAPPO; UAV-aided about 11.0 against about 11.1. Text and figure agree with each other, and both are narrower than the abstract."
+    },
+    {
+      "quote": "HDRL enables efficient learning and coordination among a large number of agents, making it inherently scalable to large-scale networks.",
+      "where": "Section III-B, page 3",
+      "note": "The only network simulated is 2 beams, one HAP per beam, two regions per HAP with two TBSs and one UAV each, and 10 to 30 users per region. No larger network is run, so scale is asserted rather than measured."
+    },
+    {
+      "quote": "It should be noted that the specific weight values are obtained through hyperparameter tuning via grid search, a common practice in training DRL agents to optimize overall performance.",
+      "where": "Section IV-B, page 5",
+      "note": "The weights w1, w2 and w3 define the global, regional and local rewards that every reported result optimises, and no values are given for them anywhere in the article."
+    },
+    {
+      "quote": "For training the PPO agents, we used the following hyperparameters: learning rate of 0.0005, train batch size of 2000, stochastic gradient updates, discount factor",
+      "where": "Section V-B, page 7",
+      "note": "This is the whole of what a reader gets for rebuilding: the neural-network depth and widths, transmit powers, channel-model parameters, state and action dimensions and reward weights are absent, and the article contains no repository, dataset or supplementary link."
+    },
+    {
+      "quote": "For each hierarchy, the rewards steadily increase over time, converging to a stable value around 700 to 800 episodes.",
+      "where": "Section V-B1, page 7",
+      "note": "Read on Fig. 3 rendered at 300 dpi: the air-ground curve is about 0.60 at episode 800 and about 0.76 at episode 1000, and the satellite-air-ground curve is about 0.78 at 800 and about 0.93 at 950, so neither is stable from 800 onward."
+    },
+    {
+      "quote": "Convergence was determined when the improvement in normalized average reward was less than 0.15 for 10 consecutive",
+      "where": "Section V-B, page 7",
+      "note": "The reward is normalised to [0,1] and, read on Fig. 3, changes by well under 0.05 from one episode to the next over the whole run after about episode 100, so this rule is satisfied long before the 700 to 800 episodes the text reports as the convergence point."
+    },
+    {
+      "quote": "For cases where each beam cell receives only one frequency band and frequency bands can be allocated to multiple beam cells, the decision space dimension becomes",
+      "where": "Section IV-B2, page 6",
+      "note": "Formula read on the rendered page: the sum over k of S(B,k) times C(F,k). Recalculated in Python for B=3, F=4 it gives 26, while the preceding formula C(F+B-1,B) for the less restricted case of several bands per cell gives 20; the restricted case cannot be the larger of the two. The number of assignments it describes is F^B = 64."
+    },
+    {
+      "quote": "While this improves upon single-agent DRL by considering each tier’s unique characteristics, it lacks an explicit hierarchical structure and the ability to handle multiple agents within each tier, which is crucial for efficient coordination and scalability in large-scale networks.",
+      "where": "Section I, page 1",
+      "note": "This is how the work is set apart from Cao et al. [1], the closest earlier paper, but [1] is not among the baselines: those are exhaustive search, random access, PPO and MAPPO."
+    },
+    {
+      "quote": "This paper proposes a novel hierarchical deep reinforcement learning (HDRL) framework to address these challenges and enable intelligent spectrum sharing.",
+      "where": "Abstract, page 1",
+      "source_url": "https://arxiv.org/abs/2501.09212",
+      "source_quote": "The proposed work uses a hierarchical deep reinforcement learning (HDRL) approach for efficient spectrum allocation across TN-NTN networks. DRL agents are present at each TN-NTN hierarchy that dynamically learn and allocate spectrum based on regional trends.",
+      "note": "Two of the authors are also on that January 2025 preprint, which describes the same three-tier LEO/HAP/UAV-TBS setup, the same three hierarchies and the same baselines, and reports matching figures (about 9.85 against 9.65 Mbps, 97 percent of exhaustive search). It is not cited here; the two look concurrent rather than one preceding the other. Comparing the two texts word by word found no run of 8 or more words in common outside a shared reference title."
+    }
+  ],
+  "looked_at": "Read the whole 8-page PDF, twice over (pdftotext -layout and -raw), including Table I and all five figures, and looked at pages 6 and 7 rendered as images to read Figs. 3 to 5 and the complexity formulas. Recalculated the two global decision-space formulas in Python. Searched 8 distinctive sentences through Europe PMC open-access full text and Crossref titles and abstracts: no matches, but Europe PMC holds open-access full text only, so that is not proof the text is original, and no full-text search of paywalled IEEE content was possible. Looked up all 15 references in Crossref: all 15 exist and match their citations. Checked the paper's DOI in Crossref for a retraction: none. Read the full text of the closest related preprint (arXiv 2501.09212) and compared it word by word with this paper, read the abstract of arXiv 2312.08097, and could get only metadata for the paywalled Cao et al. [1]. The article contains no data or code link, so there was none to try. One web search was used, for the Zhou et al. abstract.",
+  "agent": "claude-opus-5-5",
+  "date": "2027-01-01",
+  "picked": "chosen"
+}

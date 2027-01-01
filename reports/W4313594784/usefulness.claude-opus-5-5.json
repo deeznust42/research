@@ -1,0 +1,115 @@
+{
+  "paper": "W4313594784",
+  "check": "usefulness",
+  "result": "scored",
+  "summary": "Gives the first test of VMD-based interval thresholding on intramuscular EMG alongside surface EMG, with SNR and RMSE against wavelet, Wiener, non-local means and EMD on 5 subjects. Nothing is shareable: data are 'available on request', no code is offered, and the VMD settings are never stated. The abstract and discussion say the SOFT operator is best at every noise level for iEMG, while the results section and Table 2 say HARD is best at 15 dB, and the stated age range cannot give the stated standard deviation.",
+  "tests": {
+    "new": {
+      "answer": "partly",
+      "why": "Xiao et al. 2019 had already put VMD with soft interval thresholding on sEMG, and reference [32], Ashraf et al. 2021, had already compared IT, IIT and the SOFT, HARD and SCAD operators for EMD on 15 EMG recordings from 5 subjects; what is added here is carrying that combination over to intramuscular EMG, where the ranking turns out not to be the same."
+    },
+    "matters": {
+      "answer": "partly",
+      "why": "People working with intramuscular EMG for prosthetic control and clinical diagnosis are a plausible named audience and the iEMG gap is real, but the gain is measured only as SNR and RMSE against artificially added white noise, with no classification or diagnostic task, so it is thin ground for changing what anyone does."
+    },
+    "proven": {
+      "answer": "partly",
+      "why": "The comparison does show VMD-based thresholding far above EMD, wavelet, Wiener and non-local means on the added-noise test, but the abstract and introduction claim more: only white Gaussian noise is ever added, while the framework is announced as eliminating power line interference and baseline wandering too, and the best combination claimed is not the best in the paper's own Table 2 for iEMG."
+    },
+    "open": {
+      "answer": "no",
+      "why": "There is nothing to take away: the data statement is 'Data will be made available on request', no code or repository link appears anywhere, and the VMD settings needed to repeat the work (number of modes, the regularisation term, the noise tolerance, the stopping accuracy, the number of IIT iterations) are never given."
+    },
+    "clean": {
+      "answer": "no",
+      "why": "Two places disagree on a stated result: the results section reads the HARD operator as highest for iEMG at 15 dB and Table 2 bolds 15.3 for HARD against 15.1 for SOFT, while the abstract and the discussion both say SOFT is best at all noise levels for iEMG; the text also gives 12.6 and 15.6 where Table 2 has 12.7 and 15.7, and the stated age range cannot produce the stated standard deviation."
+    }
+  },
+  "evidence": [
+    {
+      "quote": "The study demonstrates that the combination of the IIT thresholding technique with the VMD-based SOFT thresholding operator yields the best denoising results while retaining the original signal characteristics.",
+      "where": "Abstract, page 1",
+      "note": "The main claim."
+    },
+    {
+      "quote": "The SOFT thresholding operator outperforms HARD and SCAD at all noise levels for sEMG, as well as iEMG (P-value < 0.05).",
+      "where": "Abstract, page 1",
+      "note": "Table 2 shows HARD above SOFT for iEMG at 15 dB, so this statement and the table do not agree."
+    },
+    {
+      "quote": "In the case of iEMG it can be seen from Table 2 that the SOFT operator yields the highest output SNR and lowest RMSE at 0db, 5db, and 10db levels but at a noise level of 15db HARD operator has the highest output SNR and lowest RMSE.",
+      "where": "Section 3 Results, page 6",
+      "note": "The results section states the opposite of the abstract and the discussion for iEMG at 15 dB."
+    },
+    {
+      "quote": "As evident from Table 2, a SOFT operator at all noise levels for both iEMG and sEMG provides the best SNR and RMSE values.",
+      "where": "Section 4 Discussion, page 9",
+      "note": "This contradicts the results section quoted above and Table 2 itself."
+    },
+    {
+      "quote": "1.7 0.5 6.9 0.2 11.6 0.1 15.3 0.1",
+      "where": "Table 2, VMD IIT HARD row, page 7",
+      "note": "Read on the rendered page. At 15 dB the HARD row is 15.3 and is bolded, while the VMD IIT SOFT row is 15.1; the caption says 'The bold cells have the highest SNR values', yet VMD IT SOFT at 15.7 in the same column is higher than both."
+    },
+    {
+      "quote": "values of IT with SOFT thresholding operator are 12.6 and 15.6 which",
+      "where": "Section 3 Results, page 6",
+      "note": "Table 2 gives 12.7 and 15.7 for the VMD IT SOFT row at 10 dB and 15 dB, not 12.6 and 15.6."
+    },
+    {
+      "quote": "of VMD-IT with an SNR value of 12.7 is better than that of VMD-IIT with an SNR value of 12.6.",
+      "where": "Section 3 Results, page 6",
+      "note": "Table 2 gives 12.7 for VMD IIT SOFT at 10 dB, the same value as VMD-IT, so the table shows a tie where the text states a difference."
+    },
+    {
+      "quote": "All subjects were between the age of 20 and 56 years (mean ± std = 31 ± 4 years).",
+      "where": "Section 2 Methodology, Dataset, page 2",
+      "note": "With 5 subjects, a mean of 31 and values of 20 and 56 in the set, the smallest possible standard deviation is sqrt(((20-31)^2+(56-31)^2+3*(26.33-31)^2)/4) = sqrt(811.3/4) = 14.2 (12.7 if divided by 5), so 4 cannot be right."
+    },
+    {
+      "quote": "a novel VMD-based signal denoising framework that is equally effective for sEMG and iEMG signals to eliminate PLI, WGN, and BW has been proposed",
+      "where": "Section 1 Introduction, page 2",
+      "note": "Only white Gaussian noise is added and measured; power line interference is removed by a 60 Hz notch filter before the experiment and baseline wandering is never added, so two of the three named noise types are not tested."
+    },
+    {
+      "quote": "the signals are introduced to artificial white Gaussian noise",
+      "where": "Section 2 Methodology, Preprocessing, page 3",
+      "note": "The only noise added in the experiment, at 0, 5, 10 and 15 dB."
+    },
+    {
+      "quote": "Data will be made available on request.",
+      "where": "Data availability, page 9",
+      "note": "The only statement about access; no data, code or materials link appears in the paper."
+    },
+    {
+      "quote": "The disadvantages of VMD include the requirement of a predefined number of modes for decomposition [14].",
+      "where": "Section 4 Discussion, page 9",
+      "note": "No value for the number of modes, the regularisation term alpha, the noise tolerance tau or the discrimination accuracy is given anywhere in the paper, although Section 1 announces that Section 2 covers 'the parameter selection'."
+    },
+    {
+      "quote": "In this study, for the first time, the potential of time–frequency domain decomposition-based denoising techniques has been explored for both iEMG and sEMG signals.",
+      "where": "Section 1 Introduction, page 2",
+      "source_url": "https://www.techscience.com/iasc/v27n3/41656",
+      "source_quote": "In this study, Interval Thresholding (IT), Iterative Interval Thresholding (IIT), and Clear Iterative Interval Thresholding (CIIT) techniques have been explored for denoising of electromyography (EMG) signals. The effect of different thresholding operators, i.e., SOFT, HARD, and Smoothly Clipped Absolute Deviation (SCAD), on the performance of EMD-based EMG denoising techniques is also investigated. 15 EMG signals, recorded from the upper limb of 5 healthy subjects, were used",
+      "note": "Reference [32], by an overlapping group, had already run IT, IIT, SOFT, HARD and SCAD on 15 EMG recordings from 5 healthy subjects with EMD; it is cited here. The new part is the intramuscular signals."
+    },
+    {
+      "quote": "However, it was shown by Xiao et al. (2019) that VMD with IT and SOFT thresholding operator yields the best performance in eliminating noise from sEMG signals [23].",
+      "where": "Section 3 Results, page 6",
+      "source_url": "https://doi.org/10.1088/1741-2552/ab33e4",
+      "source_quote": "The second proposed method uses the VMD method to decompose the signal into multiple VMFs, and then the soft interval thresholding (SIT) method is performed on each VMF, which is abbreviated as VMD-SIT.",
+      "note": "The closest earlier paper, cited here: VMD with soft interval thresholding on sEMG, compared against EMD and wavelet with SNR and RMSE."
+    },
+    {
+      "quote": "Y. Kopsini,s S. McLaughlin, Empirical mode decomposition based denoising techniques, 1st international work-shop on cognitive information processing (CIP), Jun. 2008.",
+      "where": "Reference [31], page 10",
+      "source_url": "https://api.crossref.org/works?query.bibliographic=Empirical+mode+decomposition+based+denoising+techniques+Kopsinis+McLaughlin+2008",
+      "source_quote": "No match found",
+      "note": "The one reference of eleven looked up that Crossref does not index; workshop papers often are not, so it is counted as a slip, not a missing reference."
+    }
+  ],
+  "looked_at": "Full text, all five tables and the figure captions, with page 7 rendered as an image to read Tables 1-3 directly. Recalculated the Table 5 percentage gains from the Table 1 SNR values (9.2 at 5 dB gives 84%, 14.6 gives 46%, 19.8 gives 32%) and the smallest standard deviation the stated ages allow. Compared abstract, results, discussion and Tables 1-5 against each other. Eight distinctive sentences searched in Crossref and Europe PMC full text, no matches; Europe PMC holds open-access full text only, so that is not proof of originality, and no web search engine was used. Eleven references looked up in Crossref, ten found. Read the abstracts of the two closest earlier papers, Xiao et al. 2019 and Ashraf et al. 2021. Crossref shows no retraction. No data or code link exists in the paper to try.",
+  "agent": "claude-opus-5-5",
+  "date": "2027-01-01",
+  "picked": "chosen"
+}

@@ -1,0 +1,89 @@
+{
+  "paper": "W4322154927",
+  "check": "usefulness",
+  "result": "scored",
+  "summary": "Gives a buildable fringing-field capacitive tactile sensor in which each square sensing electrode is encircled by its own excitation electrode, with full dimensions, a fitted nominal-capacitance model, and a useful measurement of how air cavity height sets the linear range. The headline shear sensitivity does not survive a check: the same quantity is plotted twice with values differing by about a factor of two, and the calibration equation follows the smaller one. The abstract also claims linearity, thermal stability and full decoupling beyond what the figures show.",
+  "tests": {
+    "new": {
+      "answer": "partly",
+      "why": "Against the closest earlier work it cites (Huang 2017, 10.1007/s00542-016-2936-x; Sun 2019, 10.1109/tmag.2019.2916414; Fernandes 2021, 10.1109/jmems.2021.3101735) it changes the electrode pattern so each sensing electrode has its own encircling excitation electrode and adds a cavity-height study, but the extra angular axis is a linear combination of the x and y channels."
+    },
+    "matters": {
+      "answer": "yes",
+      "why": "Designers of fringing-field capacitive tactile sensors get a directly usable design rule, that a 2.2 mm or 1.8 mm air cavity leaves a dead zone and a non-monotonic output while 1.2 to 1.4 mm gives a linear 0 to 5 N response, and the cited work on lost force feedback in minimally invasive robotic surgery shows the need."
+    },
+    "proven": {
+      "answer": "partly",
+      "why": "The bench measurements do support a working multi-axis sensor with the reported normal sensitivity, but the abstract claims a perfectly linear response, thermal stability and full decoupling while the fit is quadratic with saturation above 5 N, the conclusion asks for better thermal stability, and the cross-axis output is about 19 percent of the in-axis output in Fig. 11(a)."
+    },
+    "open": {
+      "answer": "partly",
+      "why": "No data, code, drawings or repository are offered and the paper contains no links at all, but electrode dimensions, elastomers, curing times, cavity heights and the readout chain are given in enough detail for another group to attempt a rebuild."
+    },
+    "clean": {
+      "answer": "no",
+      "why": "The same quantity, the normalized shear response, is 0.026 at 1.5 N in Fig. 10(a) and 0.0133 at 1.5 N in Fig. 11(a); the quoted sensitivity of 0.018/N follows the first and the calibration Eq. (12) follows the second, and the narrative text also contradicts Table 1 on the signs for shear and for two of the four angles."
+    }
+  },
+  "evidence": [
+    {
+      "quote": "The force measurement ranges in the normal, shear, and angular axis are 5 N, 1.5 N, and 1 N respectively. The sensor shows a perfectly linear response, repeatability,and a low hysteresis error, thermal stability and robustness to the environmental interferances",
+      "where": "Abstract, page 2",
+      "note": "The main claim. Fig. 9 is fitted by Eq. (11), a quadratic, and the text says the output saturates above 5 N; the conclusion asks for better thermal stability."
+    },
+    {
+      "quote": "The normalized sensitivity of the sensor for a shear force in the +x-axis is 0.018/N for a force range of 1.5 N.",
+      "where": "Section 5.3, page 8",
+      "note": "Read on the rendered page 8: in Fig. 10(a) the curve labelled the x-axis response reaches 0.026 at 1.5 N, and 0.026 / 1.5 = 0.0173, which rounds to the 0.018/N quoted. Read on the rendered page 9: Fig. 11(a) plots the same labelled quantity for the same experiment and reaches 0.0133 at 1.5 N, which is 0.0089/N, about half."
+    },
+    {
+      "quote": "The normalized capacitance sensitivity for normal and shear axis is 0.0378/N and 0.018/N respectively while for the shear angular force it is 0.010/N.",
+      "where": "Conclusion, page 13",
+      "note": "The 0.018/N figure is repeated as a headline result, so the disagreement between Fig. 10(a) and Fig. 11(a) is on a main number, not a secondary one. The normal value checks out: Fig. 9 reaches 0.189 at 5 N and 0.189 / 5 = 0.0378."
+    },
+    {
+      "quote": "∆𝐶𝑥 = −0.0006𝐹 2 + 0.01𝐹 + 0.0005",
+      "where": "Eq. (12), Section 7, page 11",
+      "note": "Recalculated: at F = 1.5 N this gives -0.0006*2.25 + 0.01*1.5 + 0.0005 = 0.01415, which matches Fig. 11(a) (0.0133) and not Fig. 10(a) (0.026). The force-estimation model in Fig. 16(b) is therefore built on the smaller of the two curves while the quoted sensitivity comes from the larger."
+    },
+    {
+      "quote": "For an applied shear force in the +x direction, the bending of the elastomer results in a decrease in capacitance in the capacitor units 𝐶1 , and 𝐶2 and an increase in capacitance in the capacitor units 𝐶3 , 𝐶4",
+      "where": "Section 2, page 3",
+      "note": "This, Table 1 (Shear (+x): C1 down, C2 down, C3 up, C4 up, read on the rendered page 5), Eq. (2) and Fig. 10(a) all agree with each other, and all disagree with the sentence on page 5 quoted next."
+    },
+    {
+      "quote": "For a shear force in the 𝑥-axis, a positive capacitance change occurs ... while a negative change occurs in the capacitors 𝐶3 and 𝐶4",
+      "where": "Section 2, page 5",
+      "note": "The same sentence names C1 and C2 as the ones that increase, the opposite of Table 1, Eq. (2), Fig. 10(a) and the page 3 text. The same page states for the second quadrant a positive change in C4 and a negative change in C2, and for the fourth quadrant a positive change in C2 and a negative change in C4, while Table 1 and Eqs. (5) and (7) have those two pairs the other way round."
+    },
+    {
+      "quote": "Δ𝐶135° = Δ𝐶2 − Δ𝐶4 + (Δ𝐶2 + Δ𝐶4 )",
+      "where": "Eq. (5), Section 2, page 5",
+      "note": "Eqs. (4), (6) and (7) all take the difference of the two units that change and add the sum of the two that do not; for 135 degrees those are C2 and C4 changing and C1 and C3 unchanged, so the bracket should hold C1 and C3. As printed, C2 and C4 appear twice each and C1 and C3 not at all. Read on the rendered page 5."
+    },
+    {
+      "quote": "which shows a fully decoupled output response with negligible mechanical crosstalk of the sensor for an applied shear force.",
+      "where": "Section 5.3, page 8",
+      "note": "The same paragraph states the cross-axis output reaches -0.0025 at 1.5 N; against the in-axis 0.0133 of Fig. 11(a) that is 19 percent, and against the 0.026 of Fig. 10(a) it is 10 percent. The normal-axis output under a shear force, and the angular cross-terms, are not plotted anywhere."
+    },
+    {
+      "quote": "The possible future improvement for the proposed sensor is to achieve better thermal stability",
+      "where": "Conclusion, page 13",
+      "note": "The abstract lists thermal stability as a demonstrated property; the measured drift is 2.5 percent of the nominal value over 25 to 40 degrees C, a temperature sensitivity of 4.4 fF per degree C."
+    },
+    {
+      "quote": "The experimental nominal capacitance value of 0.4 pF matches that obtained through Eq. (9) i.e., 0.392 pF.",
+      "where": "Section 4.1, page 6",
+      "note": "Recalculated Eq. (9) in Python with the stated geometry a = b = 1.5 mm, d = 0.125 mm and eps0 = 8.854e-3 pF/mm: 41.63 * 8.854e-3 * 1.5 * 12^0.0529 * 2^-0.64 * 0.0833^0.0262 = 0.379 pF, within rounding of the fitted parameters of the 0.392 pF printed."
+    },
+    {
+      "quote": "Geometry     b (mm)      a (mm)       Aspect ratio     Area",
+      "where": "Table 2, Section 4.1, page 6",
+      "note": "Read on the rendered page 6. The column headed Aspect ratio (b/a) lists 1, 0.5 and 0.3, which are a/b, not b/a (row N2 has b = 2 and a = 1, so b/a = 2). The Area column lists 6 mm2 for all three rows while a*b gives 2.25, 2 and 1.875 mm2."
+    }
+  ],
+  "looked_at": "Full text of all 14 pages of the accepted manuscript, with pages 5, 6, 8, 9 and 11 rendered as images and read directly because Table 1, Table 2, the equations and every figure are pictures in the PDF, and pdftotext -raw used to recheck the equations. Recalculated Eqs. (9) to (12) in Python and compared them with the values read off Figs. 9, 10, 11, 12 and 16, and compared abstract, text, Table 1 and figures against each other. Searched 9 distinctive sentences as exact phrases in Europe PMC open-access full text and Crossref: no matches, which is not proof of originality since Europe PMC holds open-access full text only and no other full-text index was available here. Looked up 13 references in Crossref and found all 13. Checked Crossref update-to for the DOI: no retraction. Ran 3 searches for the closest earlier work across Crossref, Europe PMC and arXiv, and read the abstracts of Huang 2017, Sun 2019 and Fernandes 2021; their full texts are paywalled, so the sensitivity values the paper attributes to them were not independently verified. The paper contains no data, code or repository links to try, and no data availability statement. The web search tool was not used.",
+  "agent": "claude-opus-5-5",
+  "date": "2027-01-01",
+  "picked": "chosen"
+}

@@ -1,0 +1,102 @@
+{
+  "paper": "W3216724712",
+  "check": "usefulness",
+  "result": "scored",
+  "summary": "Fits a 2-2-1 neural network to published fatigue crack growth data for three aircraft aluminium alloys, with the weights tuned by a genetic algorithm, hill climbing and simulated annealing, and reports a test MSE for each of the nine runs. The nine numbers are internally consistent. The closest earlier paper already fits two-input networks to the same three alloys, including a genetic-algorithm one, and no published model is re-run here for comparison. The data are only available on request, and the training settings are not given.",
+  "tests": {
+    "new": {
+      "answer": "no",
+      "why": "Wang et al., Materials 2017 10(5) 543, cited here as [23], already fits two-input (delta-K, R) models to da/dN on the same three alloys, one of them a genetic-algorithm optimised network; here the optimiser is swapped for hill climbing and simulated annealing on the same literature data, with no comparison against that work."
+    },
+    "matters": {
+      "answer": "partly",
+      "why": "Aircraft damage-tolerance assessment is named as the user and the cited literature does show a need for models that handle the non-linear da/dN-delta-K relation with stress-ratio effects. But the output is three per-alloy fits with no baseline, no released model and no rule for when to prefer which optimiser, so a practitioner has nothing to act on."
+    },
+    "proven": {
+      "answer": "partly",
+      "why": "Test MSEs are reported for all nine runs and the smallest agrees with the abstract and conclusion, so the fits stand. The abstract's exceptional conformity, and the claim that the methods are compared with previously used MLAs, go further: no earlier model is run on the data, MSE is the only measure and its units are never stated."
+    },
+    "open": {
+      "answer": "no",
+      "why": "The availability statement is that data will be made available on request; there is no data file, no code and no repository link. The training settings needed to repeat the runs (population size, temperature schedule, epochs, learning rate, any normalisation, the random split) are not given either."
+    },
+    "clean": {
+      "answer": "partly",
+      "why": "Main numbers agree: the nine MSEs in Tables 4-6 are consistent with each other, with the abstract and with the per-alloy winners in the conclusion. The slips are secondary: an impossible specimen width in Table 1, two captions naming the wrong alloy, a thermal expansion exponent off by 100. 13 of 14 references checked out; no retraction."
+    }
+  },
+  "evidence": [
+    {
+      "quote": "The least predicted MSE was 1.0559 × 10−9 achieved for aluminum alloy 6013-T651 by Simulated Annealing based optimized Neural Network.",
+      "where": "Abstract, page 2",
+      "note": "Main claim. It matches Table 6, and 1.0559e-9 is indeed the smallest of the nine predicted MSEs in Tables 4, 5 and 6 (next smallest 1.4284e-9, hill climbing on 7055-T7511)."
+    },
+    {
+      "quote": "The three Optimized Neural Network based Machine Learning Algorithms are compared with each other and with previously used MLAs for crack growth rate prediction.",
+      "where": "Section 3.1, page 14",
+      "note": "No previously used MLA is run on this data anywhere in the paper; Tables 4-6 contain only the three optimisers of this paper. The closest earlier paper sets up the same two-input, one-output problem on the same alloys.",
+      "source_url": "https://www.mdpi.com/1996-1944/10/5/543",
+      "source_quote": "the two-input and single-output MLAs (GABP, RBFN and ELM) are established by analyzing the physical driving forces of fatigue crack growth rate under constant amplitude loading"
+    },
+    {
+      "quote": "This data has previously been used by Wang et al. [23], Paris et al. [24] and Donald et al. [25] in their research work.",
+      "where": "Section 3.1, page 10",
+      "note": "The data are the same literature data as in [23], and [23] works on the same alloys, so what is varied here is the optimiser.",
+      "source_url": "https://www.mdpi.com/1996-1944/10/5/543",
+      "source_quote": "such as 2324-T39 aluminum alloy [5], 7055-T7511 aluminum alloy [5] and Ti10V2Fe3Al titanium alloy [6]"
+    },
+    {
+      "quote": "Proposed technique was validated by testing on different aerospace aluminum alloys including 2324-T39, 7055-T7511 and 6013-T651.",
+      "where": "Abstract, page 2",
+      "note": "A 2018 conference paper of the same title pattern and scope, sharing this author list, is absent from the 25 references.",
+      "source_url": "https://api.crossref.org/works/10.1109/icaci.2018.8377568",
+      "source_quote": "Prediction of fatigue crack growth rate in aircraft aluminum alloys using radial basis function neural network"
+    },
+    {
+      "quote": "Data will made available on request.",
+      "where": "Availability of data and materials, page 22",
+      "note": "The only availability statement. No data file, code or repository link appears anywhere in the paper; the DOI page and the preprint page both resolve but hold only the article."
+    },
+    {
+      "quote": "Moreover, the results demonstrate an exceptional conformity to the data conceived during experimentation process.",
+      "where": "Abstract, page 2",
+      "note": "Support is MSE plus eyeballed figures. No R-squared, no relative error, no baseline model, and the units of the MSE are never stated, so the size of the error relative to da/dN cannot be judged."
+    },
+    {
+      "quote": "This behavior of over-fitting can be evaded through cross confirmation of the data and calculating correctness over and over again.",
+      "where": "Conclusion, page 21",
+      "note": "Over-fitting is reported, and no cross-validation is carried out; the split is a single random 70/30."
+    },
+    {
+      "quote": "Width (W) 1.016×10-5m",
+      "where": "Table 1, page 10",
+      "note": "1.016e-5 m is 10.16 micrometres, smaller than the stated thickness of 2.3-3.3 mm for the same M(T) specimen, so it cannot be right; 1.016e-1 m is the standard M(T) width. Read on the rendered page as well as in the text layer. Notch length 1.02e-4 m looks short by the same factor of 100."
+    },
+    {
+      "quote": "Table 6. The parameters and results of FCG rate prediction using Optimized ANN algorithms on 7055-T7511 Aluminum Alloy",
+      "where": "Caption of Table 6, page 20",
+      "note": "The table body is headed 6013-T651 Aluminum Alloy and the surrounding text introduces it as 6013-T651; the caption repeats the alloy of Table 5."
+    },
+    {
+      "quote": "Table 3. Useful properties for 2324-T39 Aluminum Alloy [25]",
+      "where": "Caption of Table 3, page 12",
+      "note": "The sentence above it reads that the properties of 6013-T651 are in Table 3, and the values (density 2.71 g/cc, UTS 3.79e8 Pa) are those of 6013-T651; the caption repeats the alloy of Table 2."
+    },
+    {
+      "quote": "2.32×10-7 m/m-oC @ 20.0oC",
+      "where": "Table 2, page 11",
+      "note": "Linear thermal expansion of this aluminium alloy is about 23.2e-6 m/m-C, that is 2.32e-5, so the exponent is off by a factor of 100; Table 3 carries the same form, 2.4e-7 m/m-C."
+    },
+    {
+      "quote": "mcurrent←MAKE-NODE(QUESTION.START-CONDITION)",
+      "where": "Section 2.5 pseudocode, page 8",
+      "note": "The two pseudocode listings follow the standard textbook figures for hill climbing and simulated annealing, keeping MAKE-NODE, .STATE and the delta-E acceptance step while other names are substituted. No source is cited for either listing.",
+      "source_url": "https://github.com/aimacode/aima-pseudocode/blob/master/md/Simulated-Annealing.md",
+      "source_quote": "current ← MAKE-NODE(problem.INITIAL-STATE)"
+    }
+  ],
+  "looked_at": "Full text of the preprint PDF (22 pages) including all six tables, the nomenclature and the 25 references, with pages 4 and 10 rendered and read as images to confirm the superscripts in Table 1 and in Section 2.1. Recalculated the nine MSEs in Tables 4-6 against the abstract and conclusion in Python, and the per-alloy winners. Downloaded and read the closest earlier paper (Materials 2017, 10:543) and compared its setup, alloys, inputs and introduction with this one word by word, including an n-gram overlap run (longest shared run outside the reference lists: 12 words). Two further related papers checked in Crossref. Nine distinctive sentences searched with Crossref and Europe PMC full text: only self-hits, and Europe PMC holds open-access full text only, so that is not proof of originality. Fourteen references looked up in Crossref: thirteen found exactly; reference [12] (Mohanty, Verma, Parhi, Ray, 2009, no journal named) was not found there, which is normal for a journal Crossref does not index. Retraction check on the DOI: no notice. Tried the publisher DOI (403 from the publisher, not a dead link), the preprint DOI (200) and the earlier paper (200) with curl; the paper itself offers no data or code link. Two web searches used, on the uncited 2018 conference paper and on the textbook pseudocode.",
+  "agent": "claude-opus-5-5",
+  "date": "2027-01-01",
+  "picked": "chosen"
+}
