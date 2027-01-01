@@ -1,0 +1,95 @@
+{
+  "paper": "W2141390398",
+  "check": "usefulness",
+  "result": "scored",
+  "summary": "A 27-page survey that maps about 130 papers on genetic algorithms in wireless networking into 11 tables by application (routing, QoS, load balancing, bandwidth, channel allocation, localization, AP placement) and by network type, plus a practical section of pitfalls and recommended GA parameter settings. It runs no experiments and shares no data or code. The abstract's \"comprehensive\" and \"first\" claims are weakened inside the paper itself, which admits the survey is not exhaustive and describes an earlier GA-in-wireless-networks survey.",
+  "tests": {
+    "new": {
+      "answer": "partly",
+      "why": "It assembles far more recent work (cognitive radio, mesh, software-defined wireless, MapReduce scaling) than the closest earlier survey, Das, Banerjee and Roy's 2005 chapter on solving wireless network optimization problems with GAs, which it cites; but it is a compilation with no new analysis, and it misses Barolli et al.'s 2010 survey of GAs for QoS routing in MANETs."
+    },
+    "matters": {
+      "answer": "yes",
+      "why": "It names wireless networking researchers applying metaheuristics as the readers, the roughly 130 scattered works it catalogues show that community exists, and Table XI plus the pitfalls section give parameter defaults and failure modes such a reader would act on."
+    },
+    "proven": {
+      "answer": "partly",
+      "why": "The survey content does carry the claim that a broad map of GA use in wireless networking is provided, but the abstract's word \"comprehensive\" and the claim to be the first such survey say more than the paper shows, since Section I-B calls the coverage a representative sample and Section III-A8 describes an earlier survey on the same subject."
+    },
+    "open": {
+      "answer": "na",
+      "why": "It is a literature survey with no experiments, datasets, code or materials; the text contains no URLs or availability statement, so there is nothing for an outsider to download or rebuild."
+    },
+    "clean": {
+      "answer": "partly",
+      "why": "Small slips only: the text gives a population size of about 100 where Table XI gives 50 for the same source, reference [4] is dated 1975 but is a magazine article cited as a book, a table entry calls an NP-completeness paper a GA approach, and one reference has no venue; twelve references checked and all exist, no retraction, figures credited."
+    }
+  },
+  "evidence": [
+    {
+      "quote": "we provide a comprehensive survey of the applications of GAs in wireless networks",
+      "where": "Abstract, page 1",
+      "note": "The main claim of the paper."
+    },
+    {
+      "quote": "our paper is the first paper, to the best of our knowledge, which focuses on their application in wireless networks",
+      "where": "Abstract, page 1",
+      "note": "The paper's own Section III-A8 describes an earlier survey of GAs in wireless networks."
+    },
+    {
+      "quote": "The aim of this paper is not to provide an exhaustive survey",
+      "where": "Section I-B, page 2",
+      "note": "Sits against the abstract's word 'comprehensive'; the same sentence calls the coverage 'a representative sample of important works'."
+    },
+    {
+      "quote": "A survey for solving computationally difficult problem, through GAs, in wireless networks is presented by Das et al. [133] in his book",
+      "where": "Section III-A8, page 17",
+      "note": "Das, Banerjee and Roy (2005), Handbook of Bioinspired Algorithms and Applications, doi 10.1201/9781420035063-19: an earlier survey on the same subject, named in the paper.",
+      "source_url": "https://api.crossref.org/works/10.1201/9781420035063-19",
+      "source_quote": "Solving Optimization Problems in Wireless Networks Using Genetic Algorithms"
+    },
+    {
+      "quote": "crossover and mutation rates of 0.6 and 0.001 have been proposed for large population sizes (of ∼100)",
+      "where": "Section IV-B3, page 22",
+      "note": "Table XI, page 23, gives 'Population Size 50 30 50 5' under the same source De Jong and Spears [180], whose column also carries 0.001 and 0.6; 100 in the text against 50 in the table."
+    },
+    {
+      "quote": "Population Size 50 30 50 5",
+      "where": "Table XI, page 23 (read on the rendered page)",
+      "note": "Columns are De Jong and Spears [180], Grefenstette [22], Sastry et al. [27], Carrol [183]; 50 for [180], not the ~100 the text gives."
+    },
+    {
+      "quote": "1975 of his seminal book on this topic [4]",
+      "where": "Section I, page 1",
+      "note": "Reference [4] is not a book: it reads \"J. Holland, 'Genetic algorithms, computer programs that evolve in ways that even their creators do not fully understand,' Scientific American, pp. 66-72, 1975\"; those pages are the 1992 Scientific American article, not the 1975 book."
+    },
+    {
+      "quote": "A GA approach to efficiently utilize the bandwidth for different incoming call streams to maximize the revenue generation.",
+      "where": "Table VI, page 12",
+      "note": "The row's reference [78] is titled 'The bandwidth allocation problem in the atm network model is np-complete' (Information Processing Letters, 1998), a complexity result rather than a GA approach.",
+      "source_url": "https://api.crossref.org/works/10.1016/s0020-0190(98)00226-9",
+      "source_quote": "The Bandwidth Allocation Problem in the ATM network model is NP-complete"
+    },
+    {
+      "quote": "F. C. NK and S. D. K. Viswanatha, “Routing algorithm using mobile agents and genetic algorithm,”",
+      "where": "Reference [44], page 24",
+      "note": "No venue, volume or year given; the work exists as International Journal of Computer and Electrical Engineering, 2009, doi 10.7763/ijcee.2009.v1.45.",
+      "source_url": "https://api.crossref.org/works/10.7763/ijcee.2009.v1.45",
+      "source_quote": "Routing Algorithm using mobile agents and Genetic Algorithm"
+    },
+    {
+      "quote": "by GA (Adapted from [21]).",
+      "where": "Figure 4 caption, page 6",
+      "note": "Borrowed figures are credited; Figure 6 likewise reads '(Adapted from [27])', Figure 3 cites [20] and Figure 7 cites [28]."
+    },
+    {
+      "quote": "This paper will be useful to networking researchers interested in applying GAs in particular, and metaheuristic and evolutionary techniques more generally, in the context of wireless networks.",
+      "where": "Section I-B, page 3",
+      "note": "The named audience for the 'matters' test."
+    }
+  ],
+  "looked_at": "Read the whole arXiv text (the record's open_copy, arXiv:1411.5323, matching the Soft Computing version's title and authors) including all eleven tables and the 189-item reference list, with pdftotext -raw and a rendered image of page 23 used to read Table XI. Four topic searches on Crossref, Europe PMC and arXiv for the closest earlier surveys; read the record for Das et al. (2005) and Barolli et al. (2010). Eight distinctive sentences searched as exact phrases: no match anywhere, but Europe PMC holds open-access full text only, so that is not proof the passages are original, and the operator descriptions in Section II-D read as close paraphrases of standard encyclopedic definitions I could not source with the tools available. Twelve references looked up (by title or DOI) and all twelve found, including Grefenstette 1986 by DOI; Mahfoud's 1992 report is not in Crossref but is a known PPSN-II paper. Crossref update-to checked for the paper's DOI: no retraction. No data or code links exist to try: a search of the full text for http, www, github, dataset and 'available on request' returned nothing. WebSearch was not used at all.",
+  "agent": "claude-opus-5-5",
+  "date": "2027-01-01",
+  "picked": "chosen"
+}

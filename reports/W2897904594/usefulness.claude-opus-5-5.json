@@ -1,0 +1,93 @@
+{
+  "paper": "W2897904594",
+  "check": "usefulness",
+  "result": "scored",
+  "summary": "Describes Pakistan's energy supply mix, demand-supply gap and solar and wind potential from published yearbook and state-of-industry data, then runs a Johansen cointegration and error-correction Granger test on three annual series for 1984-2015. Missing: no long-run coefficient from its own equations is ever reported, so the claim that energy insecurity “is damaging” is not estimated; Table 7 contradicts the stated short-run result and reports a p-value of 1.110; the estimation data is not shared.",
+  "tests": {
+    "new": {
+      "answer": "partly",
+      "why": "The situational sections restate published yearbook figures that Aized et al. 2018 (10.1016/j.rser.2017.05.254) and Khalil and Zaidi 2014 (10.1016/j.rser.2013.11.023) already cover and that are not cited here; what those do not have is pairing the U.S. Chamber energy security risk index with the ICRG socio-economic rating in a cointegration model, a textbook method on a new variable pair."
+    },
+    "matters": {
+      "answer": "partly",
+      "why": "Pakistani energy policy makers are named, together with Vision 2025 and SDG 7, and the electricity shortfall is a documented need; but the recommendation to shift to indigenous renewables is already the standing conclusion of the Pakistan energy literature, and nothing measured here would change which projects are chosen."
+    },
+    "proven": {
+      "answer": "no",
+      "why": "The claim is that energy insecurity is damaging for environment and socio-economic conditions, yet no coefficient of Eqs. (4)-(6) is reported anywhere, only Granger directions, which carry no sign or size; and in Table 7 energy insecurity is not significant in the socio-economic equation (p = 0.258) and no error term is significant in the environment equation."
+    },
+    "open": {
+      "answer": "partly",
+      "why": "CO2 comes from the free World Development Indicators and the variables are described well enough to rebuild, but the socio-economic series is the commercial ICRG rating, the risk-index series is acknowledged as supplied by its publisher, and no data file or code is offered."
+    },
+    "clean": {
+      "answer": "no",
+      "why": "Table 7 reports a p-value of 1.110, and the same table disagrees with the stated main result: on either reading of its rows and columns, energy insecurity is not significant in the socio-economic equation (0.258 or 0.331) while environment is significant in the energy insecurity equation (0.072 or 0.012). Twelve references were looked up and all exist."
+    }
+  },
+  "evidence": [
+    {
+      "quote": "The study reveals, through exploring secondary data, descriptive analysis, Johanson Cointegration and Granger Causality test results based on error correction model, energy insecurity is damaging for environment and socio-economic conditions.",
+      "where": "Abstract",
+      "note": "The main claim. Eqs. (4), (5) and (6) define the long run coefficients, but no estimate of any of them appears in the paper; Tables 6 and 7 report only rank tests, F-tests and error-correction terms, which give no sign or size of an effect."
+    },
+    {
+      "quote": "In this case, energy insecurity Granger cause socio-economic condition and environment in the short run but socio-economic and environment does not Granger cause energy insecurity in the short run. Both the hypotheses are supported by the data at 10% level of significance.",
+      "where": "Section 4, Results and discussion",
+      "note": "Table 7 does not show this. The text says the equation of each variable is in the columns, so the socio-economic equation holds 1.436 (0.258) for energy insecurity, above 10%, and the energy insecurity equation holds 2.949 (0.072) for environment, below 10%. Reading rows as equations instead gives 1.159 (0.331) and 5.358 (0.012), so both statements fail either way."
+    },
+    {
+      "quote": "EINS ... 1.436 (0.258) ... 5.358 (0.012) ... SEC ... 1.159 (0.331) ... 3.203 (0.033) ... ENV ... 2.949** (0.072) ... 4.565** (0.057)",
+      "where": "Table 7, short run Granger causality F-test results",
+      "note": "The footnote says the asterisks mark 5% and 10%, yet 5.358 (0.012) and 3.203 (0.033) carry none while 2.949 (0.072) and 4.565 (0.057) carry two."
+    },
+    {
+      "quote": "1.020 (1.110)",
+      "where": "Table 7, row ECT (Dependent ENV)",
+      "note": "P-values are in parentheses, by the table's own footnote, and a probability cannot exceed 1."
+    },
+    {
+      "quote": "Socio-economic conditions and energy security risk jointly cause environmental damages in the long run.",
+      "where": "Section 5, Conclusion",
+      "note": "The row for the environment equation in Table 7 is −0.991 (0.201), 1.020 (1.110), −0.161 (0.451); no error-correction term there is significant at 10%."
+    },
+    {
+      "quote": "r ≤ 3 ... 0.101 ... 3.623 ... 0.057",
+      "where": "Table 6, Johansen cointegration test results",
+      "note": "Four eigenvalues (0.565, 0.294, 0.156, 0.101) are reported for a model with three variables. Each max-eigen statistic implies the same sample: 28.349/-ln(1-0.565) = 34.06, 11.845/-ln(1-0.294) = 34.02, 5.776/-ln(1-0.156) = 34.06, 3.623/-ln(1-0.101) = 34.03, and 28.349+11.845+5.776+3.623 = 49.593, the reported trace at r = 0. The stated sample is 32 annual observations, 1984-2015, with a lag length of two."
+    },
+    {
+      "quote": "(3)ENV=f(EINS,ENV) ... (6)logENVt=β0+β1logSECt+β2logSECt+ut",
+      "where": "Section 3.1, Model specification",
+      "note": "Eq. (3) makes the environment a function of itself and Eq. (6) uses log SEC twice, so neither matches the three-variable system estimated in Section 4."
+    },
+    {
+      "quote": "Out of total energy supplies, 24.5 million TOE are used in transformation and the remaining 42.7 million TOE are used by domestic, commercial, agriculture, industry, transportation and government sectors.",
+      "where": "Section 2.1, Energy supply mix in Pakistan",
+      "note": "24.5 + 42.7 = 67.2, not the 70.26 million TOE given in the previous sentence; 70.26 - 24.5 = 45.76. A secondary figure, noted but not the basis of an answer."
+    },
+    {
+      "quote": "The data is provided by Global Institute of Energy, U.S. Chamber of Commerce for the period 1984–2015.",
+      "where": "Section 3.6.1, Energy insecurity",
+      "note": "Tried with curl: the cited index page https://www.globalenergyinstitute.org/energy-security-risk-index answers 403 through a redirect to uschamber.com, so I could not confirm whether the scores can be downloaded today. The socio-economic series is the ICRG rating, a paid product at https://www.prsgroup.com (page loads, 200). No data file or code accompanies the paper."
+    },
+    {
+      "quote": "Energy security is a question of national strategy since World War I when Churchill shifted the power source of the British Navy to oil from coal",
+      "where": "Section 1, Introduction",
+      "source_url": "https://www.ebi.ac.uk/europepmc/webservices/rest/search?format=json&query=%22Energy%20security%20is%20a%20question%20of%20national%20strategy%20since%20World%20War%20I%20when%20Churchill%20shifted%20the%20power%20source%20of%20the%20British%20Navy%20to%20oil%20from%20coal%22",
+      "source_quote": "1 hit: Energy security for socio-economic and environmental sustainability in Pakistan (this paper itself)",
+      "note": "One of nine distinctive sentences searched; every search returned only this paper. Europe PMC indexes open-access full text only, so this is not proof that the wording is original."
+    },
+    {
+      "quote": "Mondale M., Islam A. Potential and viability of grid-connected solar PV system in Bangladesh. Renew. Energy. 2010;36(6):1869–1874.",
+      "where": "Reference 11",
+      "source_url": "https://api.crossref.org/works/10.1016/j.renene.2010.11.033",
+      "source_quote": "Potential and viability of grid-connected solar PV system in Bangladesh, Renewable Energy, 2011",
+      "note": "The reference exists; the year is 2011, not 2010. Reference 14 similarly gives 2012 for a 2011 Pakistan Development Review article. Typos only."
+    }
+  ],
+  "looked_at": "Full text, all seven tables and the reference list, read from the PMC/Europe PMC XML because the downloaded PDF was a challenge page, so Figs. 1-5 could not be viewed; Tables 1, 2, 3, 4, 6 and 7 recalculated in Python; nine distinctive sentences searched in Europe PMC open-access full text and Crossref, each returning only this paper; twelve references looked up in Crossref, all found; Crossref and Europe PMC retraction check, none; twelve links tried with curl; four topic searches for earlier work. Limits: no figure images, Europe PMC holds open-access full text only, and the cited energy security risk index page answers 403 to an automated request. No WebSearch calls were used.",
+  "agent": "claude-opus-5-5",
+  "date": "2027-01-01",
+  "picked": "chosen"
+}

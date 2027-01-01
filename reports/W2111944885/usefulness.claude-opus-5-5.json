@@ -1,0 +1,83 @@
+{
+  "paper": "W2111944885",
+  "check": "usefulness",
+  "result": "scored",
+  "summary": "Organises the network-layer multipath literature around five design questions and maps about 250 proposals onto route computation, routing metric, flow splitting, number of paths and concurrent-versus-backup use, in five tables a protocol designer can read off. It measures nothing of its own. The claim that the surveyed set is a balanced representative view of the literature comes with no stated selection method, and the shares in Figure 3 fit a count of 44 works while Table III lists 45. A few reference numbers point at the wrong work.",
+  "tests": {
+    "new": {
+      "answer": "yes",
+      "why": "The closest earlier surveys each stay in one setting and are all cited here: Radi et al. 2012 (WSN), Sha et al. 2013 (WSN), Tarique et al. 2009 (MANET), plus He and Rexford's short 2008 piece on Internet-wide multipath. This one puts wired, WSN, MANET, WMN, CRN, VANET, overlay and SDN proposals in one frame and says which design choice is usual in each setting."
+    },
+    "matters": {
+      "answer": "yes",
+      "why": "It is written for people designing multipath protocols and gives them something to act on: 'A multipath algorithm designer can consult Figures 2 and 3 to quickly learn which design choices have traditionally been most popular'. The need is shown by the work surveyed, in particular MP-TCP's standardisation in RFC6824 and the interdomain multipath problem left open by He and Rexford [15]."
+    },
+    "proven": {
+      "answer": "partly",
+      "why": "The articulation and the survey are delivered and can be read off the five tables, so the main contribution stands. But the abstract promises a 'comprehensive survey' and Section II-F claims a 'balanced representative view of the overall multipath routing literature', while no search method or inclusion rule is stated, so that claim and the percentages built on it are asserted, not shown."
+    },
+    "open": {
+      "answer": "na",
+      "why": "A survey with no data, code or materials to share; the only links in it are citations to other work, so there is nothing to make available either way."
+    },
+    "clean": {
+      "answer": "partly",
+      "why": "Small slips only. Figure 3's network-type shares fit 44 works with one cognitive-radio work, while Table III lists 45 rows and two such works. Table I labels [40], [41] as SMR, which is [110] elsewhere. MicroTE is cited as [173], the MP-TCP architecture RFC. A MANET survey sits among the WSN surveys. 12 references looked up, 11 found; no retraction; 8 sentences searched, no matching text."
+    }
+  },
+  "evidence": [
+    {
+      "quote": "The aim of this paper is to provide a comprehensive survey",
+      "where": "Abstract, page 1",
+      "note": "The main claim. The evidence for it is the paper itself: five classification tables and about 250 references. Nothing is measured, simulated or recomputed in the paper."
+    },
+    {
+      "quote": "provide a balanced representative view of the overall ... multipath routing literature",
+      "where": "Section II-F, page 17",
+      "note": "Figures 2 and 3 then give percentages over that set, but how the set was chosen is never stated: no database, query, date range or inclusion rule appears anywhere in the paper."
+    },
+    {
+      "quote": "CRNs 2%",
+      "where": "Figure 3, page 17",
+      "note": "The six network-type shares (WSNs 39, MANETs 43, WMNs 7, CRNs 2, VANETs 7, PANs 2) are exact for 44 works with one CRN work: 17/44=38.6, 19/44=43.2, 3/44=6.8, 1/44=2.3, 3/44=6.8, 1/44=2.3. I counted 45 rows in Table III, two of them under CRNs, which would give 17/45=37.8 and 2/45=4.4."
+    },
+    {
+      "quote": "Proposed a learning automata based multipathing solution for multicast routing in CRNs.",
+      "where": "Table III, page 8",
+      "note": "The second CRN row, dated 2015. Figure 3's path-usage shares also fit only a count that leaves it out: 12/43=27.9 backup and 31/43=72.1 concurrent, against the printed 28% and 72%."
+    },
+    {
+      "quote": "Split Multipath Routing (SMR)",
+      "where": "Table I, page 6",
+      "note": "This row carries [40], [41], but SMR is [110] (Lee and Gerla, 2001) in Table III, in Table IV and in Section II-A2; Table III lists [40] as On-demand (1999) and [41] as MSR (2000), and the row's description matches MSR."
+    },
+    {
+      "quote": "which is called MicroTE, is presented in [173]",
+      "where": "Section III-C2, page 22",
+      "note": "MicroTE is [84] (Benson et al., CoNEXT 2011), as cited in Section II-D1 and Table V. [173] is Ford et al., the MP-TCP architecture RFC 6182, cited correctly seven lines later."
+    },
+    {
+      "quote": "sensor networks [34], [35], [36], mobile ad hoc networks",
+      "where": "Section I-E, page 4",
+      "note": "[36] is Tarique et al., 'Survey of multipath routing protocols for mobile ad hoc networks' (found in Crossref, 10.1016/j.jnca.2009.07.002), a MANET survey placed in the list of wireless-sensor-network surveys.",
+      "source_url": "https://api.crossref.org/works/10.1016/j.jnca.2009.07.002",
+      "source_quote": "Survey of multipath routing protocols for mobile ad hoc networks | Journal of Network and Computer Applications"
+    },
+    {
+      "quote": "have proposed a multipath routing technique that also relies",
+      "where": "Section III-A, page 19",
+      "note": "The sentence attributes a technique to Merindol et al. and gives no reference number for it; no Merindol entry appears in the reference list."
+    },
+    {
+      "quote": "Dispersity routing in store-and-forward networks",
+      "where": "Reference [54], page 31",
+      "note": "The one reference of the 12 I looked up that Crossref does not return; it is a 1975 University of Pennsylvania PhD dissertation, a kind of work Crossref does not index, so I do not count it as missing.",
+      "source_url": "https://api.crossref.org/works?query.bibliographic=Dispersity+routing+in+store-and-forward+networks",
+      "source_quote": "No match found"
+    }
+  ],
+  "looked_at": "Full text of the arXiv copy, all five tables, both trend figures and the whole reference list. Recounted Table III in Python (45 rows; WSN 17, MANET 19, WMN 3, CRN 2, VANET 3, PAN 1) and checked every share in Figures 2 and 3 against it, and against Table II (19 rows, whose backup/concurrent split of 53/47 comes out exact). 12 references looked up in Crossref, 11 found. Crossref retraction check on the DOI: none. 8 distinctive sentences searched in Europe PMC full text and Crossref, 2 of them also on the web; no matching text found, but Europe PMC holds open-access full text only and covers little of the IEEE and ACM networking literature, so that check is weak and no hit there proves nothing. Compared the three cited configuration-specific surveys (Radi 2012, Sha 2013, Tarique 2009) and He and Rexford 2008; a second COMST survey of Internet multipath (Singh et al., 10.1109/comst.2015.2460222) appeared in the same year, so it is not earlier work. Tried the five URLs in the reference list with curl: two are dead after ten years, but they are citations, not data or code. The paper itself offers no data, code or materials.",
+  "agent": "claude-opus-5-5",
+  "date": "2027-01-01",
+  "picked": "chosen"
+}

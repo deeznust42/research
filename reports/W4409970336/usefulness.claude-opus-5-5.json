@@ -1,0 +1,97 @@
+{
+  "paper": "W4409970336",
+  "check": "usefulness",
+  "result": "scored",
+  "summary": "Runs nine free SAST and DAST tools over 75 downloadable PHP web applications, maps every finding to OWASP Top 10:2021 and CWE Top 25:2023, and publishes all raw tool reports on GitHub and Zenodo, where the links work today. The counts do not line up: the severity table and the category tables disagree about how many vulnerabilities the same tool found, and the worked example reports more medium-severity findings in one application than the tool's total for all 75. No false positives were checked.",
+  "tests": {
+    "new": {
+      "answer": "partly",
+      "why": "Khanum, Qadir & Jehan (2023) already ran OWASP ZAP over 70 applications with OWASP Top 10:2021 mapping, Cruz, Almeida & Oliveira (2023) already compared many free SAST and DAST tools, and Amankwah et al. (2020) compared scanners with precision figures; nine tools over 75 applications, a dual OWASP and CWE breakdown and published reports add something, but the recipe is unchanged."
+    },
+    "matters": {
+      "answer": "yes",
+      "why": "The named readers are development and testing teams with no budget for commercial scanners, and Tables 6 and 7 give per-category approach and tool picks such a team can act on. Aydos et al. (2022), cited here, states the need for empirical evaluation of these tools."
+    },
+    "proven": {
+      "answer": "partly",
+      "why": "Effectiveness is defined as count and severity, so the counts do rank the tools; but nothing is validated (no true or false positive check, severity for one tool assigned by the authors) and the 75 targets are free sample PHP projects from phpgurukul.com and kashipara.com run locally under XAMPP, which the abstract calls real-world applications that enhance generalization."
+    },
+    "open": {
+      "answer": "yes",
+      "why": "All nine per-tool report repositories, the target list and results spreadsheets, the methodology file and the 52 MB Zenodo archive answered HTTP 200 on 2027-01-01, and the Yasca and ZAP reports I downloaded match the worked example in the paper."
+    },
+    "clean": {
+      "answer": "no",
+      "why": "Table 8 and Tables A9 to A11 disagree on how many vulnerabilities the same tool found: Yasca is given 6 medium-severity findings for all 75 applications while Table 4 lists 22 in one of them, and OWASP ZAP totals 1,247 in Table 8 against 11,921 in Table A9. Twelve references were looked up and all exist; no retraction."
+    }
+  },
+  "evidence": [
+    {
+      "quote": "Our results show that using only DAST tools is the preferred option for four OWASP Top 10:2021 risk categories while using only SAST tools is preferred for only three risk categories.",
+      "where": "Abstract",
+      "note": "The main claim, with the tool ranking in Tables 6 to 8. The OWASP part of it does follow from Table A7: DAST-only leads in A01, A04, A06, A08 (4), SAST-only in A02, A07, A10 (3), both in A03 and A05 (2)."
+    },
+    {
+      "quote": "Medium 6 0 402 10 501 1,471 6 0 690",
+      "where": "Table 8, severity results (columns Yasca, Progpilot, Synk, SonarQube, Vega, Iron WASP, Burp Suite, Wapiti, OWASP ZAP)",
+      "note": "Yasca is credited with 6 medium-severity vulnerabilities across all 75 applications, but Table 4 lists 22 medium-severity Yasca findings in the single Employee Record Management System application: 22 is larger than 6, and that application is one of the 75."
+    },
+    {
+      "quote": "Weak Credentials A07:2021 Identification and Authentication failures CWE-259 Use of Hard-coded Passwords Medium 22",
+      "where": "Table 4, analysis of Yasca's report for one application",
+      "note": "The other side of the same disagreement. The authors' own published Yasca report for this application holds exactly 145 Cross Site Scripting, 39 SQL Injection and 22 Weak Credentials results, and marks all three at Yasca severity 1, which that report's own scale calls Critical, not High and Medium.",
+      "source_url": "https://raw.githubusercontent.com/daisy2310/Yasca-Reports/main/report-35.Employee-Record-Management-System.html",
+      "source_quote": "\"severity\":1,\"category\":\"Weak Credentials\""
+    },
+    {
+      "quote": "A05:2021 Security Misconfiguration 1,279 50 780 80 10,294 547 3,761 1,611 112",
+      "where": "Table A9, OWASP categories by tool (OWASP ZAP column)",
+      "note": "OWASP ZAP is given 10,294 findings in this one category and 11,921 over the ten rows of Table A9 (500+537+335+10,294+227+28), while Table 8 gives it 217+690+340 = 1,247 in total. The two tables cannot both be counting the same thing, yet both are captioned number of vulnerabilities found."
+    },
+    {
+      "quote": "High 19,465 4,001 1,776 36 845 676 392 291 217",
+      "where": "Table 8, severity results",
+      "note": "Under the category tables Yasca's figures are per finding (17,748 in A03 alone) while OWASP ZAP's 217 here is of the order of its alert types: the six published ZAP reports I downloaded list 0, 1, 2, 2, 4 and 4 high-risk alert types per application, against 115 separate findings in the one worked example. The ranking in this row therefore compares two different units.",
+      "source_url": "https://raw.githubusercontent.com/daisy2310/OwaspZAP-Reports/main/37.Employee-Record-Management-System.html",
+      "source_quote": "This table shows the number of alerts for each level of risk and confidence included in the report."
+    },
+    {
+      "quote": "CWE-89: Improper Neutralization of Special Elements used in an SQL Command (‘SQL Injection’) 21 4,056 1,291 0 219 110 307 336 200",
+      "where": "Table A10, CWE categories by tool (Progpilot column)",
+      "note": "Progpilot is given 4,056 here and 3,436 for CWE-79, and Table 3 maps both CWEs to A03:2021 Injection, so A03 for Progpilot should be at least 7,492. Table A9 gives Progpilot 1,179 for A03, and Table 8 gives it 4,031 in total."
+    },
+    {
+      "quote": "For CWE Top 25:2023 list, all three approaches were equally effective and found vulnerabilities belonging to three risk categories each.",
+      "where": "Abstract",
+      "note": "Counting Table A8 by the paper's own rule, the approach that reached the most applications, SAST-only leads in 10 of the 25 categories (CWE-20, 77, 269, 287, 306, 362, 434, 798, 918, 94), DAST-only in 4 and both in 3, with 8 all-zero. The body says the same: only SAST is better for more than half of the CWEs."
+    },
+    {
+      "quote": "utilising only SAST tools is more effective than using only DAST tools for more than half of the CWEs shown in Fig. 9",
+      "where": "Results for RQ1",
+      "note": "Sits beside the abstract sentence above and contradicts it; Table 6 still lists only three CWE categories per approach."
+    },
+    {
+      "quote": "This study also addresses significant limitations in previous research by testing multiple real-world Web applications across diverse domains (technology, health, and education), enhancing generalization of the findings.",
+      "where": "Abstract",
+      "note": "The target list the paper links gives 75 rows, all free sample PHP projects: 45 from phpgurukul.com, 29 from kashipara.com and one GitHub repository, each deployed locally under XAMPP. The Limitations section concedes the local hosting, the abstract does not.",
+      "source_url": "https://github.com/devNowRO/WebAppSecurity/blob/main/Web%20apps%20sources.xlsx",
+      "source_quote": "https://phpgurukul.com/employee-record-management-system-in-php-and-mysql/"
+    },
+    {
+      "quote": "we considered two parameters to measure effectiveness: count and severity of the vulnerability found",
+      "where": "Abstract",
+      "note": "No true or false positive rate is computed anywhere, although the paper notes that SAST tools are known for high false-positive rates, so the tool ranking rests on unvalidated counts."
+    },
+    {
+      "quote": "Annals of Emerging Technologies in Computing. 2020;4(3):1–8. doi: 10.33166/AETiC.2017.10.01.",
+      "where": "References, Li (2020)",
+      "note": "The DOI given resolves to the journal, not the paper; the paper's DOI is 10.33166/aetic.2020.03.001. One slip in twelve references I looked up, the rest resolved.",
+      "source_url": "https://doi.org/10.33166/aetic.2020.03.001",
+      "source_quote": "Vulnerabilities Mapping based on OWASP-SANS: A Survey for Static Application Security Testing"
+    }
+  ],
+  "looked_at": "Full text, all 16 tables and the appendix read from the publisher's JATS XML (the stored PDF was a Cloudflare challenge page, not the article). Recalculated the OWASP, CWE and severity totals per tool in Python and compared them against each other and against the two spreadsheets in the authors' repository. Tried 17 data, code and reference links with curl: all 200, including the 52 MB Zenodo archive (metadata only). Downloaded and parsed the authors' own Yasca report and six OWASP ZAP reports and compared them with Tables 4 and 5. Searched 8 distinctive sentences (only self-hits; Europe PMC full text covers open-access only, so this is not proof of originality), looked up 12 references, checked Crossref and Europe PMC for a retraction (none), and ran three related-work searches. I could not test the tools myself, check any finding for false positives, or read the one target hosted outside those two PHP project sites.",
+  "agent": "claude-opus-5-5",
+  "date": "2027-01-01",
+  "picked": "chosen"
+}

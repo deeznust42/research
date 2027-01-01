@@ -1,0 +1,106 @@
+{
+  "paper": "W3120792505",
+  "check": "usefulness",
+  "result": "scored",
+  "summary": "Gives a full build recipe for an eight-parameter indoor air sensing node: named off-the-shelf parts and a readable PCB schematic anyone can copy. The data and code are only on request. The headline accuracies classify labels that the paper itself derives from the same sensor values by fixed thresholds, on a set where 88% of records share one class, so they cannot show what is claimed. Table 1 and the text of Section 5.1 give different accuracies for the same classifier, and Figure 13 disagrees with Figures 8, 9 and 10 on the recorded CO, NO2 and CH4 levels.",
+  "tests": {
+    "new": {
+      "answer": "no",
+      "why": "The stated gap, that existing systems monitor but do not forecast, did not exist: Saini, Dutta and Marques systematically reviewed indoor air quality prediction systems in September 2020 (10.3233/AIS-200574), and Ahn et al. (Sensors 2017) already paired a sensor node with deep learning to forecast it; refs 19 and 21 gave IoT nodes with portal and app. What is left is more channels in another room."
+    },
+    "matters": {
+      "answer": "partly",
+      "why": "It names a real audience, facility managers and building occupants in Pakistan, and backs the need with the collapse of the JICA monitoring network in 2014, but the result is one prototype in one lab with no user deployment, no shared data and no reference-instrument check, so nobody could act differently on it yet."
+    },
+    "proven": {
+      "answer": "no",
+      "why": "Each record's class is set by applying the fixed bands of Figure 12 to the same eight values the models are given, so the label is a deterministic function of the input and any classifier recovers it. 88% of records (32,033 of 36,388) carry one class, one holds 14, and no confusion matrix, per-class score or baseline is given. The LSTM's 99.37% is one sentence with no table or split."
+    },
+    "open": {
+      "answer": "partly",
+      "why": "The hardware can be rebuilt today: every sensor and chip is named with a part number and Figure A1 gives a legible PCB schematic. The dataset and the model code are not available, the Data Availability Statement offers the data only by emailing the authors, and no repository or link is given anywhere in the paper."
+    },
+    "clean": {
+      "answer": "no",
+      "why": "Two places disagree on a headline number: Table 1 reports NN accuracy 99.1%, while Section 5.1's own counts of 69 misclassified and 10,848 correct out of 10,917 test records give 99.37%. Figure 13, the shown fragment of the data-set, disagrees with the text and Figures 8, 9 and 10 on CO, NO2 and CH4. Nine sentences searched with no match, thirteen references all exist, no retraction."
+    }
+  },
+  "evidence": [
+    {
+      "quote": "This model has shown promising results for predicting the air pollutants' concentration as well as the overall air quality with an accuracy of 99.37%, precision of 99%, recall of 98%, and F1-score of 99%.",
+      "where": "Abstract, page 1",
+      "note": "The main claim. The same figures reappear in Section 5.2.6 and, as 99.3%, in the conclusion."
+    },
+    {
+      "quote": "There are 69 records which are misclassified as other classes whereas 10,848 records are correctly classified by NN classifier.",
+      "where": "Section 5.1, page 16",
+      "note": "10,848 + 69 = 10,917, the stated test set. 10,848 / 10,917 = 99.368%, i.e. 99.37%. Table 1 on page 16 reports NN accuracy as 99.1%, which would need about 98 misclassified records (10,917 x 0.009 = 98.3). The two do not agree."
+    },
+    {
+      "quote": "where NN provided the classification accuracy of 99.1% and LSTM achieved the prediction accuracy of 99.3% with precision of 99%, recall of 98% and F1-score of 99%",
+      "where": "Section 6 Conclusions, page 23",
+      "note": "The 99.1% repeated from Table 1 and the abstract, against the 99.37% that Section 5.1's own record counts give for the same classifier. 99.3% here also differs from the 99.37% given in the abstract and Section 5.2.6."
+    },
+    {
+      "quote": "the values for CH4 are consistently below 2.0 ppm with ranges from 1.11 ppm to 2.5 ppm",
+      "where": "Section 4.2, page 12",
+      "note": "Figure 13 on page 14, captioned 'Fragment of Collected Data-set', shows a CH4 column of 178.55 to 186.90 in its seven rows (read on the rendered page). Figure 10 on page 13 plots CH4 on a 0 to 3 ppm axis, agreeing with the text and not with Figure 13. Under Figure 12 the difference moves CH4 from 'Good' (<50) to 'Unhealthy' (150-200), and the record labels are set by the worst pollutant."
+    },
+    {
+      "quote": "The concentration of CO is close to 0.9 ppm at all times",
+      "where": "Section 4.2, page 12",
+      "note": "Figure 8 on page 12 plots CO on a 0.5 to 1.1 ppm axis, agreeing with this. The CO column of Figure 13 on page 14 reads 3.12 to 3.16."
+    },
+    {
+      "quote": "the values of NO2 are consistently above 2 ppm",
+      "where": "Section 4.2, page 12",
+      "note": "Figure 9 on page 12 plots NO2 between about 1.1 and 3.3 ppm and the text says the majority lie between 2.50 and 3.25 ppm. The NO2 column of Figure 13 on page 14 reads 0.86 to 0.88. Under Figure 12 that is the difference between 'Highly Dangerous' (1.64+) and 'Very Unhealthy' (0.65-1.24)."
+    },
+    {
+      "quote": "The class is assigned based on the lowest quality of any pollutant existing in the given record.",
+      "where": "Section 4.3.1, page 14",
+      "note": "The target is computed from the same eight values that are given to the classifiers, through the fixed bands of Figure 12, so the label is a deterministic function of the input. High accuracy recovers that lookup rule rather than showing that air quality is being assessed; even the weakest model, SVM, reaches 95.35% in Table 1."
+    },
+    {
+      "quote": "There are 32,033 records of class 'HD', 535 records of class 'HZ', 3628 records of class 'VU', 178 records of class 'UH' and 14 records of class 'US' in the collected data-set.",
+      "where": "Section 4.3.1, page 14",
+      "note": "32,033 + 535 + 3,628 + 178 + 14 = 36,388, which matches the stated total, and 25,471 + 10,917 = 36,388 matches the 70:30 split. But 32,033 / 36,388 = 88.0% of records are one class and one class holds 14 records, and no confusion matrix, per-class score or majority-class baseline is reported against the 99.1% and 99.37% headline figures."
+    },
+    {
+      "quote": "The observed accuracy of LSTM on the combined features is 99.37% with precision of 99%, recall of 98% and F1-score of 99%.",
+      "where": "Section 5.2.6, page 23",
+      "note": "This is the whole evidence given for the headline prediction claim: one sentence, with no table, no train/test split for the LSTM and no confusion matrix. The per-pollutant errors in Tables 2 and 3 are in the normalised [0-1] scale with no naive or persistence baseline to compare against."
+    },
+    {
+      "quote": "The data may be requested by reaching out to authors through email.",
+      "where": "Data Availability Statement, page 24",
+      "note": "The only route to the data. No repository, dataset DOI or code link appears anywhere in the paper; the hardware, by contrast, is fully specified in Section 3.2 and Figure A1."
+    },
+    {
+      "quote": "The existing air quality monitoring systems typically provide status of the air quality & generate alerts accordingly but generally do not provide prediction of air quality for next time instances.",
+      "where": "Section 1, contributions list, page 4",
+      "source_url": "https://doi.org/10.3233/AIS-200574",
+      "source_quote": "The IAQ prediction systems contribute to smart environments where advanced sensing technologies can create healthy living conditions for building occupants. This paper reviews the applications and potential of AI for the prediction of IAQ",
+      "note": "Saini, Dutta and Marques, 'Indoor air quality prediction systems for smart environments: A systematic review', published 21 September 2020, before this paper was submitted on 4 November 2020, reviews the field of indoor air quality prediction systems. The paper cites the same authors' monitoring review as ref 13."
+    },
+    {
+      "quote": "The PM 2.5 observations are in the moderate class based on the range limits defined in Figure 12.",
+      "where": "Section 5.2.4, page 21",
+      "note": "Figure 12 puts 'Moderate' dust at 12-35.4 and 'Unhealthy' at 55.4-150.4. Figure 11 on page 13 plots PM 2.5 mostly between about 40 and 90 ug/m3, which those bands make 'Unhealthy for Sensitive' to 'Unhealthy', not 'Moderate'."
+    },
+    {
+      "quote": "This sensor is calibrated using the code provide by the manufacturer (SeeedStudio.com) where sensor is placed in fresh air for almost 30 min as per the given instructions.",
+      "where": "Section 3.2.1, page 9",
+      "note": "A fresh-air baseline reset, not a calibration against known concentrations, and no reference instrument is used anywhere. The NO2 readings of 2.50 to 3.25 ppm the paper reports are above the top band of its own Figure 12 (1.64+), which carries the judgement that the lab air is dangerous."
+    },
+    {
+      "quote": "the predicted and actual values lie in the hazardous zone according to Figure 12",
+      "where": "Section 5.2.3, page 20",
+      "note": "This health judgement rests entirely on the uncalibrated multichannel gas sensor above, with no comparison against a reference analyser."
+    }
+  ],
+  "looked_at": "Full text of all 26 pages, both tables of LSTM errors, Table 1, the appendix schematic, and pages 11 to 15, 17 and 24 rendered as images to read Figures 7 to 13 and Figure A1. Recalculated in Python: the five class counts against the 36,388 total, the 70:30 split, NN accuracy from the 69 / 10,848 record counts, F1 from precision and recall for all four classifiers, sqrt(MSE) against every RMSE in Tables 2 and 3 (all twelve agree), the 5-minute sampling rate and the battery-life figure. Nine distinctive sentences searched with find.py phrase (Europe PMC open-access full text plus Crossref): no match on any, but Europe PMC holds open-access full text only, so this is not proof the passages are original and no clean finding rests on it. Thirteen references looked up in Crossref (refs 4, 10, 12, 13, 16, 18, 19, 21, 23, 36, 46, 49, 54): all exist; year slips of one against online-first dates on refs 10, 18 and 46 only. Retraction checked on the DOI through Crossref update-to: none. Eight reference web links tried with curl: three are dead in 2027 (avtec.co.za, the WHO 2005 guidelines page, arthapedia.in), which is ordinary link rot since the 2020 access dates and is not counted against the paper. No data or code link exists to try. Closest earlier work found with find.py papers and read: Saini et al. 2020 review (10.3233/AIS-200574, abstract read), Ahn et al. Sensors 2017 (10.3390/s17112476, abstract read from MDPI), plus the paper's own refs 19 and 21. WebSearch was not used at all.",
+  "agent": "claude-opus-5-5",
+  "date": "2027-01-01",
+  "picked": "chosen"
+}
