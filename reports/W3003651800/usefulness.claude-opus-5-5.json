@@ -1,0 +1,91 @@
+{
+  "paper": "W3003651800",
+  "check": "usefulness",
+  "result": "scored",
+  "summary": "A readable entry-point review that gathers 5G enabling technologies (carrier aggregation, M-MIMO, CoMP, HetNets, D2D, CRAN, SD-WSN, NFV, cognitive radio), 5G spectrum and KPI figures, standardisation status and an AI use-case section into one place, with a challenge-and-solution table over 2018-19 work. Most technical content restates three surveys it cites. There is no method, no new measurement, and several background device-count forecasts in the paper disagree with each other.",
+  "tests": {
+    "new": {
+      "answer": "partly",
+      "why": "Against the three closest earlier surveys it leans on - Akpakwu 2018 (10.1109/access.2017.2779844), Li/Xu/Zhao 2018 (10.1016/j.jii.2018.01.005) and Gupta/Jha 2015 (10.1109/access.2015.2461602) - the enabling-technology and standardisation material is a restatement; the AI-driven use cases and the challenge/solution table are the additions, and they mostly summarise four already-cited papers."
+    },
+    "matters": {
+      "answer": "partly",
+      "why": "5G-IoT researchers and network designers can plausibly use the spectrum, KPI and challenge tables as a starting map, but the paper names its audience only as industry and academia and shows no evidence that anyone needed this synthesis."
+    },
+    "proven": {
+      "answer": "partly",
+      "why": "The review does cover every technology the abstract lists and sources each to the literature, but it calls itself an exhaustive review while giving most enabling technologies one or two descriptive paragraphs, with no search method, no selection criteria and no comparison against the existing surveys."
+    },
+    "open": {
+      "answer": "na",
+      "why": "It is a literature review with no data, code or materials to release; the five reference URLs that could be tried were checked and three resolve, one is 403 and one is 503."
+    },
+    "clean": {
+      "answer": "partly",
+      "why": "Not retracted and ten of eleven references checked exist, but background device forecasts disagree (28 billion by 2021 against 7 billion by 2025), reference [26] is cited for the Deluge protocol while it is Weiser's ubiquitous-computing paper, and the text sources Table 2 to [53] while the table itself cites [63]-[66]."
+    }
+  },
+  "evidence": [
+    {
+      "quote": "This paper presents an exhaustive review for these key enabling technologies and also discusses the new emerging use cases of 5G-IoT",
+      "where": "Abstract, page 1",
+      "note": "Main claim. Each enabling technology in Section III-C and III-D gets one to three descriptive paragraphs; there is no stated search method or selection criterion anywhere in the paper."
+    },
+    {
+      "quote": "The comprehensive review presented in this paper will help in more coordinated efforts from both industry and academia",
+      "where": "Section VI Conclusion, page 14 (23036)",
+      "note": "The only statement of who the review is for; no named field, industry group or kind of practitioner, and no cited evidence of that need."
+    },
+    {
+      "quote": "According to the reports from Ericsson [4], about 28 billion smart devices will be connected across the world by 2021.",
+      "where": "Section I Introduction, page 1 (23022)",
+      "note": "Compare with the next item: 28 billion by 2021 cannot sit with around 7 billion by 2025 in the same paper."
+    },
+    {
+      "quote": "IoT is a heterogeneous network that will be connecting around 7 billion devices by 2025 using different wireless technologies",
+      "where": "Section II-G, page 5 (23026)",
+      "note": "Fewer devices in 2025 than the 28 billion given for 2021 four pages earlier, and Section II also states 500 billion by 2030. The three forecasts cannot all hold."
+    },
+    {
+      "quote": "According to Cisco, there will be 500 billion devices connected to the internet by the year 2030.",
+      "where": "Section II, page 2 (23023)",
+      "note": "Third forecast, and the sentence carries no reference number of its own."
+    },
+    {
+      "quote": "These are mostly based on a standard protocol called Deluge [26].",
+      "where": "Section II-B, page 3 (23024)",
+      "note": "Reference [26] is the next item, Weiser's ubiquitous-computing essay, which is not about the Deluge network-reprogramming protocol. [26] is cited correctly later in Section II-F."
+    },
+    {
+      "quote": "M. Weiser, ''The computer for the 21st century,'' ACM SIGMOBILE Mobile Comput. Commun. Rev., vol. 3, no. 3, pp. 3-11, Jul. 1999.",
+      "where": "Reference [26], page 15 (23037)",
+      "note": "Confirms the mismatch with the Deluge sentence above."
+    },
+    {
+      "quote": "The specifications of previously used wireless technologies are listed in Table 2 [53].",
+      "where": "Section II-G, page 5 (23026)",
+      "note": "Table 2's own Reference column gives [63], [63]-[64], [63]-[65] and [65]-[66] for its rows, not [53]; read on the rendered page 5 image."
+    },
+    {
+      "quote": "K. Ashton, ''Internet of Things,'' RFID J., vol. 22, no. 7, pp. 97-114, 2009.",
+      "where": "Reference [12], page 15 (23037)",
+      "note": "Not found in Crossref; the RFID Journal piece by Ashton is a short 2009 web column without a volume 22, issue 7 or pages 97-114. One of eleven references checked that could not be located.",
+      "source_url": "https://api.crossref.org/works?query.bibliographic=Ashton+Internet+of+Things+RFID+Journal+2009",
+      "source_quote": "No match found"
+    },
+    {
+      "quote": "It can be seen from Table 9 and Table 10, that about 50% decrease in latency can be seen in the control plane in case of 5G network with significant improvement in the cell spectral efficiency.",
+      "where": "Section III-F, page 12 (23033)",
+      "note": "Recalculated from Table 10 as read on the rendered page: control plane 100 to 50 msec is exactly a 50% decrease, so this one checks out; the larger user-plane change, 10 to 1 msec (90%), is not mentioned."
+    },
+    {
+      "quote": "In 5G technology, one million devices could be connected over 0.38 mi2 , whereas in 4G, only two thousand devices can be connected [96].",
+      "where": "Section V-C, page 13 (23036)",
+      "note": "Recalculated: 0.38 mi2 = 0.984 km2, so this is the standard IMT-2020 target of one million devices per square kilometre correctly converted."
+    }
+  ],
+  "looked_at": "Read the full 19-page PDF text (pdftotext -layout and -raw) including all references and the author biographies. Tables 1-11 and Figures 2 and 3 are images in the PDF, so pages 5, 6, 7, 9, 11, 12 and 14 were rendered at 110 dpi and read as images. Recalculated the Table 10 latency percentage, the 0.38 mi2 device-density conversion and the Table 9 spectral-efficiency ratios, and cross-checked the abstract, body, tables and conclusion against each other. Searched 8 distinctive sentences with the local tool (Crossref plus Europe PMC full text): no hits, but Europe PMC holds open-access full text only and does not index IEEE journals, so this is NOT evidence that the passages are original - the passages most likely to be close paraphrase (Section IV-E attributed to [105] and Section V-B attributed to [106]) could not be compared side by side because no free copy of either source could be fetched (IEEE and one repository both refused, and one WebSearch on an exact phrase was inconclusive). Looked up 11 references in Crossref: 10 found, only the Ashton RFID Journal item [12] not found. Checked Crossref update-to for the paper's DOI: no retraction. Tried the 5 reference URLs in the bibliography with curl: 3 return 200, Gartner 403, 3GPP portal 503. Compared against 4 earlier surveys found with the local search tool (Akpakwu 2018, Li/Xu/Zhao 2018, Gupta/Jha 2015, Palattella 2016, all cited by the paper) and noted that Chettri/Bera 10.1109/jiot.2019.2948888, online before submission, is not cited; abstracts for those surveys were not available through Crossref and full texts could not be fetched, so the overlap judgement rests on this paper's own citations to them.",
+  "agent": "claude-opus-5-5",
+  "date": "2027-01-01",
+  "picked": "chosen"
+}
