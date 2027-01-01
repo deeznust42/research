@@ -1,0 +1,108 @@
+{
+  "paper": "W4313473357",
+  "check": "usefulness",
+  "result": "scored",
+  "summary": "Gives measured rework delays and costs for wing, canopy and control-surface assembly in one aircraft factory, plus a Teachable Machine MobileNet classifier for wing-tip images at 0.7250 accuracy. The headline 52.88% time and 34.32% cost reductions are a projection onto the old model, not a measured deployment, and the ground and air test results the abstract promises are absent. The dataset is 200 images per class in one place and 1550 in another, and the reported accuracy fits neither stated split of 1550. Data and code are on request only.",
+  "tests": {
+    "new": {
+      "answer": "partly",
+      "why": "The closest earlier work holds the pieces already: Dogru et al. 2020 (Aerospace 7, 171) automate aircraft visual inspection with a CNN, Dai et al. 2021 (Aerospace 8, 335) use a CNN in aerospace manufacturing, and Jeong 2020 tests this same Teachable Machine workflow; what is added is the statistical-process-control step that picks the wing section before an off-the-shelf classifier is applied."
+    },
+    "matters": {
+      "answer": "partly",
+      "why": "Aerospace assembly-line planners are a real named audience and the measured rework figures (wing section mean 13.02 days, 102.24 man-hours) show the need, but a classifier at 0.7250 accuracy and a saving that is only projected are too weak to change what an assembly line does."
+    },
+    "proven": {
+      "answer": "no",
+      "why": "The main claim is a 52.88% time and 34.32% cost reduction, yet the after-AI values are a projection rather than a measurement, the classifier itself reaches only 0.7250 accuracy, and the ground and air test results the abstract announces are reported nowhere."
+    },
+    "open": {
+      "answer": "no",
+      "why": "The only availability statement is that the dataset and code can be had from the corresponding author on request, and the paper gives no data, code or model link anywhere."
+    },
+    "clean": {
+      "answer": "no",
+      "why": "The labelled dataset is 200 images per class in one section and 1550 in another, the reported accuracy of 0.7250 cannot arise from either stated split of 1550 images, and the text gives the after-AI wing cost as $0.23 where Table 5 and Figure 15 give $0.44; twelve references were looked up, ten found, and there is no retraction."
+    }
+  },
+  "evidence": [
+    {
+      "quote": "52.88% and 34.32% reduction in time delays and total cost, respectively",
+      "where": "Abstract, page 1",
+      "note": "The main claim. Table 5 gives wing delays 13.01 to 6.13 days, which is (13.01-6.13)/13.01 = 52.88%, and cost 0.67 to 0.44, which is (0.67-0.44)/0.67 = 34.33%, so the percentages follow from Table 5."
+    },
+    {
+      "quote": "The AI detection tool was implemented theoretically on the old model and the results were analyzed.",
+      "where": "Section 3.9, page 15",
+      "note": "The after-AI columns of Table 5 are headed Improved Model Theoretical Performance Value; no measured post-deployment delays or costs are reported."
+    },
+    {
+      "quote": "impact value followed by the air tests of the final assembled aircraft",
+      "where": "Abstract, page 1",
+      "note": "No ground test or air test result appears in Sections 3, 4 or 5; the only quantitative results are the SPC tables, the classifier metrics and the projected Table 5."
+    },
+    {
+      "quote": "A total of 1550 images of aircraft wing tip assemblies were taken using a high-definition camera",
+      "where": "Section 3.7.2, page 12",
+      "note": "Section 3.6.1 instead gives 200 images per class, i.e. 400 in total, for the labelled dataset."
+    },
+    {
+      "quote": "200 good-quality images were selected from each class to develop the labeled dataset",
+      "where": "Section 3.6.1, page 7",
+      "note": "200 + 200 = 400, against the 1550 of Section 3.7.2 and Section 4. The two figures cannot both describe the dataset used for the reported results."
+    },
+    {
+      "quote": "Accuracy              0.7250",
+      "where": "Table 4, page 15",
+      "note": "With the stated 1550 images and a 20% test split the test set is 310 images and 0.7250 x 310 = 224.75, not a whole number; with the 10% split it is 155 and 0.7250 x 155 = 112.375. The three scores are exactly consistent with a 40-image test set (TP 15, FP 5, FN 6, TN 14: accuracy 29/40 = 0.7250, precision 15/20 = 0.7500, F1 = 0.7317), that is 10% of 400."
+    },
+    {
+      "quote": "Data were randomly split into 0.8, 0.1, and 0.1 ratios for training, testing, and validation",
+      "where": "Section 3.7.3, page 13",
+      "note": "Section 4 instead says 80% training and the remaining 20% test, so the split is stated two ways."
+    },
+    {
+      "quote": "AI model was $0.67m which was reduced to $0.23, indicating that the model can improve",
+      "where": "Section 4, page 17",
+      "note": "Table 5 gives the after-AI wing cost as 0.44 and Figure 15b is labelled mu = 0.67 Mn before and mu = 0.44 Mn after, with 0.23 Mn marking the gap between them; 0.23 as an after value would mean a 65.67% reduction, not the 34.32% claimed."
+    },
+    {
+      "quote": "The accuracies for the no-fault wing tip and for the tooth-marked",
+      "where": "Section 4, page 15",
+      "note": "The sentence continues tongue/no-marked tongue were 72.5% and 70%, respectively. No tongue or dental image data is described anywhere in this paper; tooth-marked tongue is the subject of reference [28], the Teachable Machine study by Jeong."
+    },
+    {
+      "quote": "In [31], the authors performed vibration control analysis for aircraft wings with the use of a smart material.",
+      "where": "Section 2, page 4",
+      "note": "Reference [31] is Zheng et al., Improvement of generalization ability of deep CNN via implicit regularization in two-stage training process, IEEE Access 2018. The description fits reference [11] (Abdulameer and Wasmi) instead."
+    },
+    {
+      "quote": "The dataset and code is available from the corresponding author on",
+      "where": "Data Availability Statement, page 18",
+      "note": "The sentence ends reasonable request. No repository, archive or download link is given in the paper."
+    },
+    {
+      "quote": "Abdulameer, H.A.; Wasmi, H.R. Vibration control analysis of aircraft wing by using smart material. Innov. Syst. Des. Eng. 2015,",
+      "where": "Reference 11, page 19",
+      "note": "Not found in Crossref; it is a local journal that Crossref does not index, which is not evidence that it does not exist.",
+      "source_url": "https://api.crossref.org/works?query.bibliographic=Vibration+control+analysis+of+aircraft+wing+by+using+smart+material",
+      "source_quote": "No match found"
+    },
+    {
+      "quote": "Nesakumar, C.D. Teachable Machine based Crop Health Monitoring System. Bull. Monum. 2021, 22, 20–33.",
+      "where": "Reference 29, page 20",
+      "note": "Not found in Crossref; the other ten references looked up were all found.",
+      "source_url": "https://api.crossref.org/works?query.bibliographic=Teachable+Machine+based+Crop+Health+Monitoring+System",
+      "source_quote": "No match found"
+    },
+    {
+      "quote": "Wing Section              102.24             57.74",
+      "where": "Table 3, page 11",
+      "note": "The measured man-hours that justify choosing the wing section; this part of the work is observational factory data and is internally consistent with Table 2 (wing mean 13.02 days) apart from Table 5 giving 13.01."
+    }
+  ],
+  "looked_at": "Full text of the 20-page PDF including all five tables, the reference list and the rendered images of pages 15 to 17 for Table 4, Table 5 and Figure 15. Recalculated the F1 score, the implied confusion matrix and every before/after percentage in Table 5 in Python. Searched eight distinctive sentences for matching text with Crossref and Europe PMC full text: no match, but Europe PMC holds open-access full text only, so this is not proof of originality, and no full-text web search was run. Looked up twelve references: ten found in Crossref, two local-journal entries not found. Checked Crossref update-to for a retraction: none. Tried the MDPI article and PDF URLs with curl: both answer 403 from this machine, so supplementary material could not be inspected; no data or code link is given in the paper itself. Found the closest earlier work with Crossref, Europe PMC and arXiv queries. WebSearch was not used.",
+  "agent": "claude-opus-5-5",
+  "date": "2027-01-01",
+  "picked": "chosen"
+}
