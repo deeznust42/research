@@ -1,0 +1,91 @@
+{
+  "paper": "W2156892531",
+  "check": "usefulness",
+  "result": "scored",
+  "summary": "Gives a Noether gauge symmetry classification of Bianchi type I cosmology in a Saez-Ballester model with a phi^k kinetic coupling: generators, gauge functions and first integrals for V = 0, V = constant and an exponential potential. Three generators reproduce exactly when re-checked. The cosmological section does not hold up: re-solving the paper's own equations (9)-(12) with its potential, parameters and initial conditions gives w between -0.78 and -0.08 and a positive deceleration parameter, not the phantom w and negative q of Figs. 1 and 2.",
+  "tests": {
+    "new": {
+      "answer": "partly",
+      "why": "Closest earlier work: Camci & Kucukakca, Phys. Rev. D 76, 084023 (2007), Noether symmetries of Bianchi I, III and Kantowski-Sachs with scalar fields, and Hussain, Jamil & Mahomed, Astrophys. Space Sci. 337, 373 (2012), the same gauge condition in f(R); this algebra is in neither, but psi = 2 phi^((k+2)/2)/(k+2) makes the kinetic term standard, so the model is a minimally coupled scalar."
+    },
+    "matters": {
+      "answer": "partly",
+      "why": "No group is named who needs the result. The usable part is the table of generators, gauge functions and first integrals, which people working on exact anisotropic solutions can build on; the wider consequence claimed (phantom dark energy and a value of q0) is the part that does not survive recomputation."
+    },
+    "proven": {
+      "answer": "no",
+      "why": "Re-solving equations (9)-(12) with V = alpha exp(beta phi^((k+2)/2)), alpha = 1, beta = -1, omega = 1 and the stated initial conditions gives w from -0.78 to -0.08 and q positive (+0.08 to +0.66, decelerating), while Figs. 1 and 2 show w below -1 and q about -0.65; by (17)-(19), w = (K - V)/(K + V) with K >= 0 and V > 0 cannot fall below -1 at omega = 1. No data set is fitted anywhere."
+    },
+    "open": {
+      "answer": "partly",
+      "why": "There is no data or code to fetch and none is offered, although the determining system and both figures are said to be solved numerically. Every input is printed (equations, potential, parameters, initial conditions), so the numerics can be rebuilt with effort, which I did; the full text is free on arXiv (HTTP 200) and the DOI resolves."
+    },
+    "clean": {
+      "answer": "no",
+      "why": "Fig. 1 shows w between -1.45 and -1.02 for k = 1..4, which equations (17)-(19) cannot give at the caption's omega = 1; those values reproduce only at omega = -1. Fig. 2's q of about -0.65 corresponds to w about -0.77, disagreeing with Fig. 1. Ten references were looked up and all exist, nine sentences were searched with no match, and there is no retraction."
+    }
+  },
+  "evidence": [
+    {
+      "quote": "We discuss cosmological implications of our model and show that it is compatible with the observational data.",
+      "where": "Abstract, page 1",
+      "note": "Main claim of the cosmological part. No data set, fit or error bar appears anywhere in the paper; the only contact with data is the single number q0 cited to reference [26]."
+    },
+    {
+      "quote": "The numerical simulations of w is drawn in figure-1 which shows that w behaves like the phantom form of dark energy.",
+      "where": "Section IV, page 10",
+      "note": "With (17) rho = (1/2) omega phi^k phidot^2 + V and (18) p = (1/2) omega phi^k phidot^2 - V, w = (K - V)/(K + V) with K = (1/2) omega phi^k phidot^2. At the caption's omega = 1 and even k, K >= 0, and V = alpha exp(beta phi^((k+2)/2)) > 0 for any real argument, so w lies in [-1, 1) and cannot reach the -1.28 (k = 2) or -1.45 (k = 4) read off Fig. 1. Re-integrating (9)-(12) with the stated values gives w = -0.78 at t = 1 falling to -0.08 by t = 9; the same integration at omega = -1 gives w = -1.279 at t = 1, matching the figure."
+    },
+    {
+      "quote": "Again using the numerical calculation displayed in figure-2, we show that q remains always negative indicating the accelerated expansion of the universe.",
+      "where": "Section IV, page 11",
+      "note": "Re-integrating (9)-(12) with the printed potential, parameters and initial conditions and then using the paper's own formula (20) gives q = +0.659 at t = 1 and q positive (+0.08 to +0.66) for k = 1, 2, 3, 4 over t = 1 to 10, i.e. deceleration; Fig. 2 shows q between -0.648 and -0.666. My q routine agrees with a finite-difference -1 - Hdot/H^2 to 8 decimal places, and the same result follows whether the integration starts at t = 0 or t = 1."
+    },
+    {
+      "quote": "Note that our model predicts the present value q0 = −0.67 which is in good agreement with the astrophysical data [26].",
+      "where": "Section IV, page 11",
+      "note": "Nothing in the paper fixes which time on the horizontal axis is the present, the curves of Fig. 2 run from -0.648 to -0.666, and -0.67 is outside that range; -0.666 rounds to -0.67, so this is the end point of one curve rather than a prediction compared with a fitted value."
+    },
+    {
+      "quote": "The model parameters chosen as α = 1, β = −1, ω = 1.",
+      "where": "Caption of FIG. 1, page 9",
+      "note": "w < -1 needs rho + p = omega phi^k phidot^2 < 0. With omega = 1 and k = 2 or 4 this quantity is non-negative for every real phi, so the four curves of Fig. 1 cannot follow from (17)-(19) at the stated omega. Setting omega = -1 and integrating (9)-(12) gives w(t=1) = -1.279 for k = 2, which is where the blue curve starts."
+    },
+    {
+      "quote": "In figures, we chose the initial conditions A(0) = 0.2, B(0) = 0.1, C(0) = 0.3",
+      "where": "Section IV, page 10",
+      "note": "These values with Adot(0) = Bdot(0) = Cdot(0) = 1, phi(0) = 1, phidot(0) = 0.3 do not satisfy the paper's own constraint (6): the left side is 2(AdotBdot/AB + BdotCdot/BC + AdotCdot/AC) = 200.0 and the right side is -0.5*1*0.09 + exp(-1) = 0.32 (0.41 with the opposite kinetic sign). The energy function of Lagrangian (8) is -1.198 instead of 0, so the trajectories drawn are not solutions of the field equations (5)-(6)."
+    },
+    {
+      "quote": "In this case the system (15) again yields nine Noether symmetries of which six NSs",
+      "where": "Section III B, page 8",
+      "note": "The same sentence continues that X1, X4, X5, X7, X8, X9 are the same as before and that there are two additional symmetries: 6 + 2 = 8, not 9. Only two further invariants are then listed."
+    },
+    {
+      "quote": "Using metric (1) in the field equations (3) and (4), we obtain",
+      "where": "Section II, page 4",
+      "note": "Equation (6) that follows reads sum AdotiAdotj/(AiAj) = -(1/2) omega phi^k phidot^2 + V(phi). The energy function of Lagrangian (8), which the rest of the paper uses, gives the same expression with +(1/2) omega phi^k phidot^2, and (17) also puts the kinetic term into rho with a plus sign, so the two places disagree on the sign of that term. Read on the rendered page 4."
+    },
+    {
+      "quote": "Varying the Lagrangian (8) w.r.t. φ, A, B and C, we get a system of Euler-Lagrange equations",
+      "where": "Section III, page 4",
+      "note": "Equations (10)-(12) follow from (8) exactly as printed, but the scalar equation (9) carries 2*omega*k*phi^k*phidot^2*ABC in the numerator where varying (8) gives omega*k*phi^k*phidot^2*ABC, i.e. a factor 2 on that term; equation (7) of the same paper agrees with the Lagrangian, not with (9). Read on the rendered page 4."
+    },
+    {
+      "quote": "Scalar-tensor theories have been investigated via Noether symmetry [16] but via NGS approach, the analysis is not reported earlier.",
+      "where": "Section I, page 2",
+      "note": "Searching Crossref for Noether symmetry work on Saez-Ballester theory before 2012 returns nothing earlier, so the combination does look first. The nearest earlier work is Camci & Kucukakca, Phys. Rev. D 76, 084023 (2007), cited here as [14], and the gauge-symmetry condition itself comes from the authors' own [19].",
+      "source_url": "https://api.crossref.org/works?query.bibliographic=Noether+symmetry+Saez-Ballester+theory&filter=until-pub-date:2012-12-31",
+      "source_quote": "No match found"
+    },
+    {
+      "quote": "The system (15) yields five Noether symmetries of which four X1 , X4 , X5 , X9 are the same as above. An additional NSs is",
+      "where": "Section III C, page 8",
+      "note": "This one checks out. Substituting the generator that follows, with a constant gauge function, into the gauge symmetry condition (14) for Lagrangian (8) with V = alpha exp(beta phi^((k+2)/2)) leaves a residual of order 1e-10 at random points for k = 0, 1, 2, 3. The same test passes for X6 of case A (gauge function -(4/3)ABC) and for the first extra generator of case B, which also confirms the printed V = (2/3) alpha^2."
+    }
+  ],
+  "looked_at": "Full text of the arXiv v3 PDF, all equations, both figures and the reference list; pages 4, 8, 9 and 10 read as rendered images to check equations and figure values. Re-integrated equations (9)-(12) in Python with the paper's potential, parameters and initial conditions for k = 1, 2, 3, 4 and recomputed w and q; checked formula (20) against a finite-difference value of -1 - Hdot/H^2; evaluated the constraint (6) and the energy function of (8) at the stated initial conditions; verified three reported symmetries against condition (14) numerically. Nine sentences searched for matching text in Europe PMC open-access full text and Crossref, which cover open-access text only, so no hit there is not proof of originality. Ten references looked up in Crossref, all found. Crossref update-to checked: no retraction. arXiv copy and DOI both resolve; the paper offers no data or code link. Read the abstracts of three related papers and the full text of arXiv:1107.5211. WebSearch was not used.",
+  "agent": "claude-opus-5-5",
+  "date": "2027-01-01",
+  "picked": "chosen"
+}

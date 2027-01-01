@@ -1,0 +1,91 @@
+{
+ "paper": "W4306937574",
+ "check": "usefulness",
+ "result": "scored",
+ "summary": "Trains gradient boosting and random forest on the authors' own laboratory tests of cement mortar made with waste glass powder, and uses SHAP to rank six ingredients; reported held-out R2 is 0.94 for compressive and 0.91 for flexural strength. The data, the mix proportions and the number of specimens are never given and no code is shared, so nothing can be rebuilt. The conclusions quote only the high R2, not the paper's own 10-fold averages of 0.75 and 0.70, and the pipeline repeats the group's earlier papers on other materials.",
+ "tests": {
+  "new": {
+   "answer": "no",
+   "why": "The same gradient boosting plus random forest plus ingredient-impact pipeline was published by this group three months earlier for steel-fibre concrete (Polymers 2022, 14, 3065, cited here as [49]) and for recycled-aggregate concrete (Materials 2022, 15, 3430); only the material is swapped, and the paper says its headline outcome, random forest beating gradient boosting, was already known."
+  },
+  "matters": {
+   "answer": "partly",
+   "why": "Mortar mix designers and glass recyclers are a plausible audience and one usable number is offered (80 to 120 kg/m3 of waste glass powder), but the stated beneficiary is the building industry as a whole, no practitioner need is documented, and neither the data nor the model is released for anyone to use."
+  },
+  "proven": {
+   "answer": "partly",
+   "why": "The held-out fits do support the narrow claim that both models track these measurements, but the conclusions advertise only R2 of 0.94 and 0.91 while the paper's own 10-fold averages are 0.75 and 0.70, and the ingredient-impact claim rests on a dataset whose size and mix proportions are never stated, with two of the six ingredients admitted to be uninformative."
+  },
+  "open": {
+   "answer": "no",
+   "why": "There is no dataset, no code and no mix-proportion table: the data availability statement says the data are reported in the main text, but the text gives only the descriptive statistics of Table 1, and the article page lists no supplementary file."
+  },
+  "clean": {
+   "answer": "partly",
+   "why": "Everything recalculable checks out (the ten rows of Table 3 average exactly to the twelve stated means, and MAPE matches mean error over mean strength), eleven references were looked up and there is no retraction; but Table 1's minimum cement and fine aggregate of 612 kg/m3 cannot come from the 0 to 15% replacement described in Section 2.1, which bottoms out at 688.5 kg/m3."
+  }
+ },
+ "evidence": [
+  {
+   "quote": "while the RFR models had a higher degree of precision, with an R2 of 0.94 and 0.91 for CS and FS prediction, respectively",
+   "where": "Section 5, page 18",
+   "note": "The main claim of the paper, as stated in the conclusions."
+  },
+  {
+   "quote": "However, the average R2 values for GBR and RFR were 0.72 and 0.75, respectively.",
+   "where": "Section 3.3, page 13",
+   "note": "The paper's own 10-fold result for compressive strength is 0.72 and 0.75, against the 0.93 and 0.94 carried into the conclusions. Averaging the ten rows of Table 3 reproduces both: GBR R2 mean 0.718 and RFR R2 mean 0.752."
+  },
+  {
+   "quote": "The average MAE, RMSE, and R2 values for the GBR model were 0.30 MPa, 0.39 MPa, and 0.68, respectively, whereas for the RFR model, the average MAE, RMSE, and R2 values were 0.26 MPa, 0.31 MPa, and 0.70, respectively.",
+   "where": "Section 3.3, page 13",
+   "note": "Recomputed from the ten flexural rows of Table 3: 0.300, 0.389, 0.679 and 0.262, 0.310, 0.702. The flexural conclusions give 0.89 and 0.91 instead."
+  },
+  {
+   "quote": "The data used in this research have been properly cited and reported in the main text.",
+   "where": "Data Availability Statement, page 18",
+   "note": "The main text gives only the eight-column summary of Table 1. No per-specimen strengths, mix proportions, specimen count, test standards or code appear anywhere, and the article page at mdpi.com/1996-1944/15/20/7344 (HTTP 200) lists no supplementary file."
+  },
+  {
+   "quote": "In predicting the strength of CM, previous research has similarly demonstrated ... RFR method is more exact than the GBR method",
+   "where": "Section 4, page 17",
+   "note": "The modelling outcome is stated to repeat earlier work. Reference [49], by overlapping authors and published in July 2022, runs the same two ensemble models plus raw-material interaction analysis on a different material.",
+   "source_url": "https://doi.org/10.3390/polym14153065",
+   "source_quote": "Compressive Strength Estimation of Steel-Fiber-Reinforced Concrete and Raw Material Interactions Using Advanced Algorithms"
+  },
+  {
+   "quote": "Samples of CM were cast with varying amounts of WGP as a cement and fine aggregate replacement, ranging from 0% to 15% with a 2.5% increment.",
+   "where": "Section 2.1, page 3",
+   "note": "This is the only description of the experiment; the mixes themselves are never tabulated."
+  },
+  {
+   "quote": "Minimum 612 612 180 122 36 0 34.24 3.55",
+   "where": "Table 1, page 3",
+   "note": "Maximum cement is 810 kg/m3, so a replacement of at most 15% gives 810 - 121.5 = 688.5 kg/m3. A minimum of 612 kg/m3 is 24.4% below 810 and does not follow from the design described in Section 2.1. Water (180 to 203), silica fume (122 to 180) and superplasticizer (36 to 40.5) also vary, which that design does not cover either."
+  },
+  {
+   "quote": "The proportion of experimental data used for modeling was 30% for testing and 70% for validation.",
+   "where": "Section 2.2, page 3",
+   "note": "The number of data points is never stated. Figures 7b to 10b plot 36 test points, and the reported error splits are exactly 17/36 = 47.2%, 11/36 = 30.6% and 8/36 = 22.2%, so the test set is 36 and the full set about 120; Table 1's standard errors imply about 117."
+  },
+  {
+   "quote": "Due to the deficiency of variance in silica fume (SF) and superplasticizer (SP) in the data set, the effect of SF and SP was unclear.",
+   "where": "Section 5, page 18",
+   "note": "Two of the six ingredients carry no usable explanation, so the advertised impact analysis covers four."
+  },
+  {
+   "quote": "New techniques, such as ML-based modeling and SHAP analysis, will aid the building industry by fostering the advancement of fast and economical ways of determining material properties and the impact of raw ingredients.",
+   "where": "Section 5, page 18",
+   "note": "The beneficiary named is the building industry as a whole; no particular practitioner group, and no evidence of a request for this result."
+  },
+  {
+   "quote": "Therefore, WGP may be utilized in the range of 80 to 120 kg/m3 to increase material strength.",
+   "where": "Section 3.4, page 16",
+   "note": "The one recommendation a mix designer could act on; it restates the optimum already visible in the unpublished experimental data."
+  }
+ ],
+ "looked_at": "Full text, all three tables and all fifteen figures of the PDF, with Table 1 and Figures 7 and 9 re-read from pages rendered at 100-120 dpi because the two text layers of the PDF interleave. Recomputed with python3 all twelve k-fold averages from the ten rows of Table 3 (every one matches), the MAPE values against mean error over mean strength, the error percentage splits (17/36, 11/36, 8/36 and 20/36, 11/36, 5/36), the implied sample size from standard deviation over standard error, and the cement floor implied by a 15% replacement. Nine distinctive sentences searched with Europe PMC full text and Crossref: no match outside this paper, but Europe PMC covers open-access full text only, so that is not proof of originality, and no full-text search of closed journals or books was possible. Eleven references looked up in Crossref; all found except a 2012 NIT Rourkela thesis and one Ecol. Environ. Conserv. article, neither of which is indexed. Retraction checked in Crossref and Europe PMC: none. Three links tried with curl (the MDPI article page, the SHAP repository, the Molnar book); all answer 200, and the article page lists no supplementary file. Closest earlier work checked with Crossref, Europe PMC and one web search. The dataset and the models could not be checked at all because neither is published.",
+ "agent": "claude-opus-5-5",
+ "date": "2027-01-01",
+ "picked": "chosen"
+}

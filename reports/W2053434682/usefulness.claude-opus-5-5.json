@@ -1,0 +1,88 @@
+{
+  "paper": "W2053434682",
+  "check": "usefulness",
+  "result": "scored",
+  "summary": "Solves the classical nanofluid natural-convection vertical-plate problem with the unlinearized Rosseland radiative flux, plus magnetic field, Joule heating and viscous dissipation, and tabulates wall heat and mass transfer rates that an independent re-implementation reproduces to four decimals. Missing: no code or data is shared, the qualitative findings were already reported for other geometries, and the abstract's claim that heat transfer from the plate falls with the radiation parameter holds only for the conductive part.",
+  "tests": {
+    "new": {
+      "answer": "partly",
+      "why": "The nonlinear Rosseland treatment and the S-shaped profiles it gives were already reported by Pantokratoras and Fang (Phys Scr 87:015703), Cortell (J King Saud Univ Sci 26:161) and the authors' own Mushtaq et al. (J Taiwan Inst Chem Eng 45:1176); what is new is the buoyancy-driven plate of Kuznetsov and Nield, with benchmark tables and a bound on when linear and nonlinear radiation agree."
+    },
+    "matters": {
+      "answer": "partly",
+      "why": "Users are named only in general terms (solar film collectors, nuclear reactors, heat exchangers) with no cited need behind them; the concrete audience is other boundary-layer modellers, who can use the tables as a check on their own codes, which is real but narrow."
+    },
+    "proven": {
+      "answer": "partly",
+      "why": "The numerics hold up under an independent re-solution of Eqs (10)-(13), but the abstract says more than the figures show: heat transfer falls with the radiation parameter only for the wall temperature gradient, while the paper's own Nusselt number in Eq. (17) rises from 0.2738 to 0.663, and the adiabatic case claimed above a temperature ratio of 10 is not plotted."
+    },
+    "open": {
+      "answer": "partly",
+      "why": "There is no data or code link, and the MATLAB shooting code and computed profiles are not shared, but Eqs (10)-(15), the wall quantities and every parameter value are given in full, and I rebuilt the solver from them and reproduced the published tables."
+    },
+    "clean": {
+      "answer": "partly",
+      "why": "Every number I recomputed agrees, thirteen references were looked up and all exist, and there is no retraction; the slips are secondary: Eq. (17) writes Ra to the power +1/4 where the reduced Nusselt number needs -1/4, the table captions call the wall temperature gradient the Nusselt number although Eq. (17) adds a factor, and reference 39 lists ZAMM as ZAMP."
+    }
+  },
+  "evidence": [
+    {
+      "quote": "The results reveal an existence of point of inflection for the temperature distribution for sufficiently large wall to ambient temperature ratio",
+      "where": "Abstract, page 1",
+      "note": "The main claim. It is supported by Fig. 7, where the profiles for a temperature ratio of 2 and above are visibly S-shaped."
+    },
+    {
+      "quote": "Moreover temperature increases and heat transfer from the plate decreases with an increase in the radiation parameter",
+      "where": "Abstract, page 1",
+      "note": "True of the wall temperature gradient only. Using the paper's own Eq. (17), Nur = (1 + Rd*thetaw^3)*(-theta'(0)), with thetaw = 1.5 so thetaw^3 = 3.375: Table 3 row Nt = 0.1, Nb = 0.2, Le = 2 gives Nur = 1*0.2738 = 0.2738 at Rd = 0 and 4.375*0.1516 = 0.6633 at Rd = 1, so the total wall heat flux rises by a factor of 2.4 as radiation strengthens."
+    },
+    {
+      "quote": "Nur~Rax Nux ~{ 1zRd h3w h",
+      "where": "Eq. (17), page 7",
+      "note": "Read on the rendered page 7, where it is Nur = Ra_x^(1/4) Nu_x = -[1 + Rd thetaw^3] theta'(0). The exponent should be -1/4, since Nu_x itself grows as Ra_x^(1/4); the factor in brackets is what makes the radiative part of the wall flux count."
+    },
+    {
+      "quote": "0.2738   0.4332         0.1516          0.5299",
+      "where": "Table 3, page 3 (Nt = 0.1, Nb = 0.2)",
+      "note": "My own Python solver (fourth-order Runge-Kutta with Newton shooting on Eqs (10)-(13), boundary conditions (15)) returns 0.2738 and 0.4332 at Rd = 0 and 0.1516 and 0.5299 at Rd = 1, matching all four to four decimals."
+    },
+    {
+      "quote": "To assess the accuracy of code, the results are compared with Kuznetsov and Nield [13] in a limiting case and found in very good agreement (see Table 1)",
+      "where": "Numerical Results and Discussion, page 7",
+      "note": "Reproduced: for Pr = 1 in that limiting case I get -theta'(0) = 0.401028 against the paper's 0.401007, and for Pr = 10 I get 0.4649 against 0.4633. Six Table 2 and Table 3 entries also came out right, five of them to four decimals and one (Pr = 1, M = 1, Nr = 1) 0.1372 against 0.1361."
+    },
+    {
+      "quote": "the profiles become S-shaped (earlier pointed out by Pantokratoras and Fang [50]) indicating the occurrence of adiabatic case for sufficiently larger value of",
+      "where": "Numerical Results and Discussion, page 8",
+      "note": "The sentence ends with a temperature ratio above 10, but Fig. 7 stops at 6 and Fig. 13, which reaches 25, shows the wall gradient settling on a small non-zero constant rather than zero, so the adiabatic limit is asserted rather than shown."
+    },
+    {
+      "quote": "The idea of nonlinear radiation heat transfer has recently been presented by some researchers",
+      "where": "Introduction, page 2",
+      "note": "The closest earlier work: Pantokratoras and Fang 2013 (Sakiadis flow, same nonlinear Rosseland treatment), Cortell 2014 (stretching sheet) and the authors' own Mushtaq et al. 2014 (nanofluid, stretching sheet), with Kuznetsov and Nield 2010 supplying the vertical-plate formulation this paper extends.",
+      "source_url": "https://doi.org/10.1088/0031-8949/87/01/015703",
+      "source_quote": "Sakiadis flow with nonlinear Rosseland thermal radiation"
+    },
+    {
+      "quote": "Further natural convection in nanofluids has vital importance in next generation solar film collectors, nuclear reactor application, heat exchangers etc.",
+      "where": "Conclusions, page 9",
+      "note": "The whole statement of who needs the result. No design problem, measurement or request from any of those fields is cited."
+    },
+    {
+      "quote": "The code for shooting method with fourth-fifth-order Runge-Kutta integration using adaptive step size has been developed in MATLAB",
+      "where": "Numerical Results and Discussion, page 7",
+      "note": "The code is not linked or deposited and neither are the plotted profiles; the equations and parameter values are complete enough that I rebuilt an equivalent solver in a few hours."
+    },
+    {
+      "quote": "Rapits A, Perdikis C (1998) Viscoelastic flow by the presence of radiation. ZAMP 78: 277",
+      "where": "Reference 39, page 9",
+      "note": "The paper exists but is in ZAMM, not ZAMP, and the author name is Raptis. Of the thirteen references I looked up in Crossref, every one was found; this and a handful of volume numbers (reference 44 given as 24, reference 47 as 21) are the only slips.",
+      "source_url": "https://doi.org/10.1002/(sici)1521-4001(199804)78:4<277::aid-zamm277>3.0.co;2-f",
+      "source_quote": "Viscoelastic Flow by the Presence of Radiation, ZAMM, 1998"
+    }
+  ],
+  "looked_at": "Full text, both tables of results, the comparison table, all fourteen figures and the reference list, with pages 5, 6 and 7 rendered and read as images to check the equations. Eqs (10)-(15) were re-solved independently in Python (RK4 with Newton shooting), reproducing the Pr = 1 entry of Table 1 (0.401028 against 0.401007) and six Table 2 and Table 3 entries. Ten distinctive sentences were searched in Europe PMC full text and Crossref: the only hits were this paper itself. Thirteen references were looked up in Crossref and all were found. Crossref and Europe PMC show no retraction. The PLOS open copy link answered HTTP 200. Limits: Europe PMC holds open-access full text only, so the sentence searches cannot show that a passage is original, nothing behind a paywall could be searched, no web search was used, and the high Prandtl number rows of Table 1 were not settled because my own solution there was not grid-converged.",
+  "agent": "claude-opus-5-5",
+  "date": "2027-01-01",
+  "picked": "chosen"
+}

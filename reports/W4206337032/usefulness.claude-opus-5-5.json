@@ -1,0 +1,96 @@
+{
+  "paper": "W4206337032",
+  "check": "usefulness",
+  "result": "scored",
+  "summary": "Gives a field-collected set of wheat yellow rust leaf photos from NARC Islamabad, labelled by experts as healthy, resistant or susceptible, and a like-for-like comparison of five tree models on GLCM, LBP and combined texture maps. Every accuracy, class metric and confusion matrix reconciles exactly. But the images are offered only on request, there is no code, and the four-fold flip augmentation was done before the 70:30 split, so flipped copies of the same leaf sit on both sides and 92.30% is not a figure for unseen leaves.",
+  "tests": {
+    "new": {
+      "answer": "partly",
+      "why": "The recipe is off-the-shelf and the closest earlier papers cover most of it: Mi et al. 2020 grade stripe rust into six levels from mobile-phone photos, and Gaikwad and Musande 2017 and Sood and Singh 2020 feed GLCM features to stock classifiers; added here are the healthy/resistant/susceptible target, a locally collected set, and the finding that LBP adds nothing to GLCM."
+    },
+    "matters": {
+      "answer": "partly",
+      "why": "Wheat breeders and the NARC disease screening nursery, whose healthy/resistant/susceptible scale this is, are a real named audience, but cut leaves on a uniform grey background, no released images or code, and errors concentrated in the resistant class make the result too narrow to change what anyone does."
+    },
+    "proven": {
+      "answer": "partly",
+      "why": "The model ranking and every class-wise number reconcile with the confusion matrices, but the four flipped copies of each photo were made before the 70:30 split, so near-duplicates of training leaves sit in the test set and the headline 92.30% is not an estimate for unseen leaves; no plain-grayscale baseline is reported, so the texture features are never shown to beat raw pixels."
+    },
+    "open": {
+      "answer": "no",
+      "why": "The data availability statement offers the images only on request by email, and there is no code link anywhere in the paper; the only working links are to CatBoost, scikit-learn and Plantix."
+    },
+    "clean": {
+      "answer": "partly",
+      "why": "Small slips only: 268 images flipped four ways gives 1,072, not the stated 996; the abstract's almost 3% of GDP for wheat is 1.7% in the text; one sentence says all susceptible images were correct for Decision Tree on GLCM-LBP while Figure 6c and Table 2 show eight wrong. Nine sentences searched with no match, twelve references looked up with ten confirmed, no retraction."
+    }
+  },
+  "evidence": [
+    {
+      "quote": "The results indicate that CatBoost outperformed on GLCM texture features with an accuracy of 92.30%.",
+      "where": "Abstract, page 1",
+      "note": "This reproduces exactly: Figure 10a (read on the rendered page) has rows 97, 5, 0 / 13, 68, 5 / 0, 0, 111, so 97 + 68 + 111 = 276 correct of 299 = 92.31%. Every one of the fourteen accuracies in Table 7 times 299 lands within 0.03 of a whole number, and all five confusion matrices sum to the Table 1 test counts of 102, 86 and 111."
+    },
+    {
+      "quote": "The images with low information are removed, where the refined dataset comprises 268 images. In order to increase the dataset, horizontal flopping, vertical flopping, and horizontal with vertical flopping were performed on the entire dataset. Subsequently, the final dataset contained 996 images",
+      "where": "Section 3.2, page 8",
+      "note": "Two problems in one passage. The sum: 268 x 4 = 1,072, not 996; 996 / 4 = 249, so the refined count and the final count cannot both be right. And the three flipped copies are made here, before the split in the next paragraph."
+    },
+    {
+      "quote": "After labeling, the dataset is split into training and testing with the ratio of 70:30, respectively, where the training dataset contained 697 images and the test dataset contained 299 images.",
+      "where": "Section 3.2, page 9",
+      "note": "697 + 299 = 996, the augmented total, and Table 1 confirms it (238 + 201 + 258 = 697; 102 + 86 + 111 = 299). So the split is over flipped copies, and three copies of a leaf can be in training while the fourth is in the test set. The 92.30% therefore measures performance on leaves already seen in another orientation."
+    },
+    {
+      "quote": "The dataset used in this research work can be provided upon the requests through the emails.",
+      "where": "Data Availability Statement, page 19",
+      "note": "Nothing can be downloaded today. A grep of the full text for github, zenodo, gitlab, kaggle, figshare, dryad or mendeley returns nothing; the only external links are the paper's own DOI, finance.gov.pk, pestwarning.agripunjab.gov.pk, plantix.net, catboost.ai and scikit-learn.org. Tried with curl: plantix.net and catboost.ai answer 200, the two Pest Warning pages no longer resolve."
+    },
+    {
+      "quote": "Wheat is a staple crop of Pakistan that covers almost 40% of the cultivated land and contributes almost 3% in the overall Gross Domestic Product (GDP) of Pakistan.",
+      "where": "Abstract, page 1",
+      "note": "Section 1 on page 2 gives a different figure for the same thing, citing reference [1]: wheat production in 2019-20 was 24.946 million tonnes, accounting for 8.7% value addition in agriculture and 1.7% in GDP. A background number, not a result."
+    },
+    {
+      "quote": "It is evident from the confusion matrix that all susceptible images are correctly classified when Decision Tree is applied on combined texture GLCM-LBP images.",
+      "where": "Section 4, page 13",
+      "note": "Figure 6c (read on the rendered page) gives the susceptible row as 0, 8, 103, so 8 of the 111 went to resistant, and Table 2 gives susceptible recall 0.93 for GLCM-LBP, not 1.00. The figure and the table agree with each other; only this sentence differs. 83 + 61 + 103 = 247 of 299 = 82.61%, matching the 82.60% reported."
+    },
+    {
+      "quote": "Performance comparison for CatBoost classification on Grayscale, GLCM, LBP, and combined texture GLCM-LBP images.",
+      "where": "Table 6 caption, page 16",
+      "note": "The table has only GLCM and LBP columns. No grayscale result appears anywhere in the paper, so there is no baseline showing that the texture features beat raw grayscale pixels. Figure 10's caption has the same slip, naming three panels where two are drawn."
+    },
+    {
+      "quote": "Developed an indigenous dataset by performing ground/field surveys and collected images containing different yellow rust infection types. The acquired data are useful for the agricultural community and researchers for further conducting their study on wheat rust disease;",
+      "where": "Section 1, contributions list, page 3",
+      "source_url": "https://doi.org/10.3389/fpls.2020.558126",
+      "source_quote": "which contains a total of 5,242 wheat leaf images with 6 levels of stripe rust infection. The dataset was collected by using various mobile devices in the natural field condition.",
+      "note": "Mi et al. 2020, cited here as reference [17], had already built a larger mobile-phone stripe rust image set graded into more levels. This paper's distinct ground is that the images are Pakistani field data and that small-data handcrafted features are used instead of a deep network. The set is not released, so the first contribution does not reach anyone outside the group."
+    },
+    {
+      "quote": "The development of the proposed study could be useful for the agricultural community for the early detection of wheat yellow rust infection and assist in taking remedial measures to contain crop yield.",
+      "where": "Abstract, page 1",
+      "note": "Agricultural community names no particular practitioner. The nearest real audience the paper does name is the NARC disease screening nursery in Section 3.1, where varieties are scored for resistance; but the images are detached leaves on a uniform background photographed at close range, not standing crop, and no yield or remedial effect is measured."
+    },
+    {
+      "quote": "The confusion matrix of CatBoost model is shown in Figure 10, which reveals that all images of the susceptible class were correctly classified by CatBoost. However, there are small numbers of resistant and healthy images that were misclassified by CatBoost.",
+      "where": "Section 4, page 17",
+      "note": "Correct this time, and it shows where the accuracy comes from: Figure 10a gets 111 of 111 susceptible right but only 68 of 86 resistant (recall 0.79). Figure 3 on page 8 shows susceptible leaves as bright yellow against green healthy ones, so the easiest class carries the headline number while the resistant/healthy distinction that breeders care about is where every error sits."
+    },
+    {
+      "quote": "Contrast: This measures the change in gray level or intensity value of a specific pixel concerning the neighborhood pixel.",
+      "where": "Section 3.3.1, page 9",
+      "note": "Equation (1) that follows, read on the rendered page, is Contrast = sum over i, j of (i - j) squared, with the GLCM term E(i,j) left out; as printed it depends only on the number of gray levels and would be the same for every image. Equation (4) for correlation drops E(i,j) too and adds a square root over the product of the standard deviations. Equations (2), (3), (5) and (6) carry E(i,j) correctly, so these are transcription slips in standard definitions."
+    },
+    {
+      "quote": "Accuracy: This is the ratio between the number of correctly classified samples to the number of miss-classified samples.",
+      "where": "Section 3.4.2, page 12",
+      "note": "The words say correct over incorrect; Equation (7) printed directly beneath is the standard correct over total. The reported accuracies follow Equation (7), not the sentence."
+    }
+  ],
+  "looked_at": "Full text, all seven tables, all five confusion matrix figures and the equations, from paper.txt plus pages 8, 9, 10, 14, 15, 16 and 17 rendered as images and read. Recomputed in python3 every class-wise F1 from its precision and recall, every macro average in Table 7, and every one of the fourteen accuracies against the 299 test images and against the confusion matrix counts. Nine distinctive sentences searched in Europe PMC open-access full text and Crossref: no match outside this paper, which is not proof of originality since Europe PMC holds open-access full text only. Twelve references looked up in Crossref, Europe PMC and publisher sites: ten confirmed, two in journals Crossref does not index (IJCSMC 2018, IRJET 2018) neither confirmed nor shown missing. Crossref update-to checked, no retraction. No data or code link exists in the paper, so nothing could be downloaded; the four external links in the references were tried with curl, two reachable, the two Pest Warning pages no longer resolve. Three closest earlier papers checked, Mi et al. 2020 in full abstract, Zhang et al. 2019 and Gaikwad and Musande 2017 by record. Two WebSearch calls used, both to confirm references Crossref does not index.",
+  "agent": "claude-opus-5-5",
+  "date": "2027-01-01",
+  "picked": "chosen"
+}

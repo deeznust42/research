@@ -1,0 +1,94 @@
+{
+  "paper": "W4391342389",
+  "check": "usefulness",
+  "result": "scored",
+  "summary": "Gives a full design, stability proof and parameter list for a feedback-linearization controller with a supertwisting outer loop and a harmonic disturbance observer on a quadrotor, compared against three other controllers over five trajectories in MATLAB and on a dSPACE board. Two of the sixteen result tables repeat earlier tables entry for entry for a different trajectory, one yaw ISE value cannot follow from the other indices in its own row, the abstract promises rise time and hardware-in-loop that the body does not show, and no data or code is shared.",
+  "tests": {
+    "new": {
+      "answer": "partly",
+      "why": "The harmonic observer is taken from reference [30] and the closest earlier papers already join feedback linearization with a disturbance observer on a quadrotor (Aboudonia 2016, cited as [19]; Benallegue 2006, not cited) or supertwisting with a finite-time observer (Tripathi 2020, [20]), so this is a new combination of known parts whose measured comparison still tells you a little."
+    },
+    "matters": {
+      "answer": "partly",
+      "why": "Quadrotor control designers are a plausible audience and the need is argued only as a gap in the literature, not from any named user, and the result stays inside simulation and a board-level emulation of one 63 g drone under one sinusoidal disturbance."
+    },
+    "proven": {
+      "answer": "partly",
+      "why": "Lower error indices over five trajectories do support the tracking claim as reported, but the abstract also claims rise time, which is never reported (only settling time, and only for z and yaw), and a Hardware-In-Loop validation that the body describes as S-HIL with the plant itself simulated, while robustness is tested only against 0.1 sin(2t), the exact disturbance form the observer assumes."
+    },
+    "open": {
+      "answer": "partly",
+      "why": "There is no data, code or availability statement anywhere in the paper, but the model, the control laws, the trajectories and the parameter tables in Appendix A let someone rebuild it with effort, except that the observer gains are not given numerically and three parameter rows are repeated with conflicting values."
+    },
+    "clean": {
+      "answer": "no",
+      "why": "Table 8 repeats all sixteen entries of Table 5 for a different trajectory, Table 13 repeats all twenty entries of Table 10 for a different trajectory, and the yaw ISE of 3.609 in Table 4 is more than ten times larger than the largest value its own row allows."
+    }
+  },
+  "evidence": [
+    {
+      "quote": "The efficacy and superiority of the results can be seen in terms of tracking error, rise time and robustness to disturbances when comparing it with other three robust controllers",
+      "where": "Abstract, page 1",
+      "note": "The main claim. Rise time is not reported in any of the twenty tables; the tables give IAE, ITAE, ISE, ITSE and, for z and yaw only, settling time."
+    },
+    {
+      "quote": "RFBL Controller         1.045       7.353       0.2528       0.3782",
+      "where": "Table 5 (X-Axis, Circular Trajectory), page 12, and Table 8 (X-Axis, Infinity Shaped Trajectory), page 13",
+      "note": "All sixteen entries of Table 8 equal Table 5 entry for entry (checked in python on both tables, 16/16 equal), although the circular run uses z_d = 1 and y_d = cos(0.5t) while the infinity run uses z_d = 1.5 and y_d = cos(0.5t) sin(0.5t), so the thrust and the x channel differ. Both tables read on the rendered pages 12 and 13."
+    },
+    {
+      "quote": "Results of tracking the infinity shaped trajectory shown in table 8, 10 and 9 clearly highlights the efficacy and superi-",
+      "where": "Section IV-B-3, page 13",
+      "note": "This conclusion rests on Table 8, whose entries are the circular-trajectory entries of Table 5."
+    },
+    {
+      "quote": "RFBL Controller        0.4759      0.09486     0.5083      0.07416      0.6443",
+      "where": "Table 10 (Z-Axis, Infinity Shaped Trajectory), page 13, and Table 13 (Z-Axis, Square Shaped Trajectory), page 14",
+      "note": "All twenty entries of Table 13 equal Table 10 entry for entry, settling times included, although the square run drives x and y in steps at 2.5, 10 and 15 s while the infinity run is smooth, so the roll and pitch excursions that enter the z equation differ. Both tables read on the rendered pages 13 and 14."
+    },
+    {
+      "quote": "However RFBL Controller is way more superiror in the Z axis as shown in table 13.",
+      "where": "Section IV-B-4, page 14",
+      "note": "This conclusion rests on Table 13, whose entries are the infinity-trajectory entries of Table 10."
+    },
+    {
+      "quote": "Integral SMC               0.5104      0.95         3.609    ",
+      "where": "Table 4 (Yaw-Axis, Multi-Input Trajectory), page 11",
+      "note": "IAE = 0.5104 and Figure 9(d) shows the yaw angle staying between 0 and about 0.57 rad against a setpoint of pi/6 = 0.5236, so ISE = integral of e^2 cannot exceed max|e| x IAE = 0.57 x 0.5104 = 0.291, while 3.609 is reported. The same row also gives ITSE/ISE = 0.1422/3.609 = 0.039 s against ITAE/IAE = 0.95/0.5104 = 1.86 s, two error-weighted mean times that cannot both come from one signal with a settling time of 3.0573 s. The value 3.609 is also the Integral SMC ISE in Table 3 on the same page. Figure 9(d) read on the rendered page 11."
+    },
+    {
+      "quote": "The results are also validated by testing the system in a Hardware-In-Loop (HIL) environment on MicroLabBox dSPACE RTI-1202 platform.",
+      "where": "Abstract, page 1",
+      "note": "Paired with the next quote: the plant is emulated on the board too, and Figure 24 shows the comparison for the circular trajectory only."
+    },
+    {
+      "quote": "Although implementation on real hardware provides a better validation",
+      "where": "Section IV-C, page 15",
+      "note": "Continues: due to limited resources S-HIL was implemented. The conclusion lists implementation on the experimental drone platform as future work."
+    },
+    {
+      "quote": "The reference disturbance acting on each axis is dz , dϕ , dθ , dψ , dx , dy = 0.1 sin(2t).",
+      "where": "Section IV-A, page 10",
+      "note": "The only disturbance used anywhere in the paper, and it is the single known-frequency sinusoid the harmonic observer is built for, so the robustness comparison does not cover other disturbance shapes."
+    },
+    {
+      "quote": "To the best of authors ... knowledge harmonic nonlinear disturbance observer has not ... been implemented on a quadrotor along with a robust feed- ... back linearization approach.",
+      "where": "Section I, page 3",
+      "note": "The novelty claim. The observer formulation itself is attributed to reference [30], and feedback linearization with a disturbance observer on a quadrotor appears in [19] and in Benallegue 2006."
+    },
+    {
+      "quote": "The desired trajectory to track for the x and y axis are: xd = cos(0.5t) and y d = cos(0.5t).",
+      "where": "Section IV-B-2, page 11",
+      "note": "Two identical cosines trace a straight line, while Figure 12 on page 12 plots a circle; the spiral on page 14 is defined the same way and Figure 21 plots a helix. A small slip in the text, noted for completeness."
+    },
+    {
+      "quote": "k2x                                         0.5",
+      "where": "Table 18 (Robust Feedback Linearization Controller Parameters), Appendix A, page 17",
+      "note": "The next row of the same table is k2x 0.6. Table 19 likewise lists c1psi twice (10 and 8) and c2psi twice (1 and 3), and Table 20 lists a parameter as 22z. Small slips that leave some gains ambiguous for anyone rebuilding the work."
+    }
+  ],
+  "looked_at": "Full text of the accepted author version, all 20 tables, both appendix parameter tables and the figures, with pages 3 and 11 to 14 rendered and read as images to confirm the tables and Figure 9(d) against the extracted text. Recalculated the index ratios and the ISE bound in python, and compared all 16 result tables entry for entry. Nine distinctive sentences searched (Europe PMC open-access full text and Crossref): no matching text found. Twelve references looked up in Crossref: eleven found, the one not indexed being the Russian book [32], which is normal. Retraction checked in Crossref (update-to: none). The paper has no data, code or availability statement; the publisher PDF link in the record and the DOI were tried with curl (418 and a redirect to a paywalled landing page). Limits: Europe PMC holds open-access full text only, so the empty sentence searches are not proof the passages are original; the copy read is the IEEE Access accepted version marked as not fully edited and the final published version is behind a paywall, so the table repetitions are reported as they stand in this version; WebSearch was not used.",
+  "agent": "claude-opus-5-5",
+  "date": "2027-01-01",
+  "picked": "chosen"
+}

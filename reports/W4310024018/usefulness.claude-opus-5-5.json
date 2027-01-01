@@ -1,0 +1,66 @@
+{
+  "paper": "W4310024018",
+  "check": "usefulness",
+  "result": "scored",
+  "summary": "Gives a year of 10-minute wind records from one suburban Islamabad site and compares LSTM, SVR and linear regression forecasts, with LSTM lowest on mean absolute error. The hydrogen result is arithmetic only: no turbine or electrolyser was run, no cut-in speed or power curve is stated, and the headline 6.76 kg/day disagrees with the paper's own Figure 8, whose daily bars average 0.70 kg/hr, i.e. 16.8 kg/day. The wind records and the models are not shared.",
+  "tests": {
+    "new": { "answer": "no", "why": "Reference [28] of this paper (Haider, Sajid, Iqbal, IJHE 2020) already forecasts hydrogen production for Islamabad from solar with three machine learning models, and Douak and Settou (2015) estimate wind hydrogen from measured wind data; this swaps solar for wind, and LSTM beating SVR and linear regression on a time series was the expected outcome." },
+    "matters": { "answer": "partly", "why": "Project planners picking wind and hydrogen sites are named as the users, but the paper shows no stated need from them and the result is one site with daily mean wind of 0.8 to 2.1 m/s, too narrow and too uncertain to change a siting decision." },
+    "proven": { "answer": "no", "why": "The stated purpose is the feasibility of hydrogen from wind at this site, yet no turbine or electrolyser was operated, the power equation is applied with no cut-in speed, power curve or rated power stated in the methods, and the conclusion adds a wind-solar correlation that nothing in the paper measures." },
+    "open": { "answer": "no", "why": "The Data Availability Statement is \"Not applicable\": the year of 10-minute wind records and the MATLAB models are not offered anywhere, and there is no repository or request route." },
+    "clean": { "answer": "no", "why": "Two places disagree on the main number: the abstract reports 6.76 kg/day while Figure 8's 28 daily bars average 0.70 kg/hr, which is 16.8 kg/day, and those bars need daily mean wind near 3 to 4 m/s under the paper's own equations against the 0.8 to 2.1 m/s of Figure 6. Twelve references were looked up and all exist, and there is no retraction." }
+  },
+  "evidence": [
+    {
+      "quote": "an average of 6.76 kg/day of hydrogen can be produced from a single wind turbine in a selected suburban environment",
+      "where": "Section 4, Conclusions, page 11",
+      "note": "The main claim. No turbine and no electrolyser were operated; the figure is arithmetic applied to forecast wind speeds."
+    },
+    {
+      "quote": "The purpose of this study is to evaluate the feasibility of extracting wind energy in terms of hydrogen energy in a suburban environment incorporating artificial intelligence techniques",
+      "where": "Abstract, page 1",
+      "note": "Feasibility is never tested against hardware or a turbine power curve: cut-in speed, power curve and rated power appear nowhere in the methods, and the abstract's 1.5 MW turbine is not mentioned again anywhere in the paper."
+    },
+    {
+      "quote": "The relationship between the average hydrogen production per hour in one day vs. total hydrogen production per day appears to be closely linked, as indicated in Figure 9.",
+      "where": "Section 3, page 9",
+      "note": "Read on the rendered page, Figure 9 plots both series for the same 28 days: the left axis in kg/hr averages 0.70, and 0.70 x 24 = 16.8 kg/day, while the right axis, labelled hydrogen production from total wind speed in kg/Day, averages about 6.7, which is the abstract's 6.76 kg/day. The two differ by a factor of about 2.5 for the same days and the same turbine."
+    },
+    {
+      "quote": "In this study, the turbine efficiency was set at 40%, and the rotor diameter was set at 77 m",
+      "where": "Section 2.3, page 5",
+      "note": "Swept area = pi x (77/2)^2 = 4656.6 m2. With Equation (1) and Equation (4), and the stated 75% electrolyser efficiency and 33.3 kWh/kg: 0.5 x 1.225 x 4656.6 x 2.1^3 x 0.40 = 10.6 kW, and 0.75 x 10.6 / 33.3 = 0.24 kg/hr at 2.1 m/s, the highest daily mean wind speed in Figure 6. Figure 8 shows bars up to 1.87 kg/hr, which needs 4.2 m/s, and averages 0.70 kg/hr, which needs 3.1 m/s."
+    },
+    {
+      "quote": "Moreover, a strong correlation is indicated between wind speed and solar energy, as shown in Figure 11.",
+      "where": "Section 4, Conclusions, page 11",
+      "note": "Figure 11, read on the rendered page, plots hydrogen production rate in kg/hr against hour of day for 28 days; no solar quantity is measured or plotted anywhere in the paper."
+    },
+    {
+      "quote": "Data Availability Statement: Not applicable.",
+      "where": "Page 11, after Funding",
+      "note": "No data, code or model files are offered. The two web links in the paper, the NEPRA capacity plan and the NRG 40H sensor page, both answer when tried with curl, but neither is the study's data."
+    },
+    {
+      "quote": "The focus of this study is a novel approach to hydrogen harvesting using artificial intelligence for its efficient production.",
+      "where": "Section 1, page 3",
+      "note": "The closest earlier paper is this paper's own reference [28], which runs the same pipeline for Islamabad with solar instead of wind; only its abstract could be read, the full text is paywalled.",
+      "source_url": "https://www.semanticscholar.org/paper/7f60049ff88f8a70712c0a766a877b05ae113953",
+      "source_quote": "The focus of this study is the use of Machine Learning methods to forecast Solar Hydrogen production potential for the Islamabad region of Pakistan."
+    },
+    {
+      "quote": "The average accuracy was found to be 78.66%",
+      "where": "Section 3, page 7",
+      "note": "Accuracy is not defined for a regression anywhere in the paper, and no RMSE, R2 or persistence baseline is given. The one reported error, a mean absolute error of about 0.7 m/s, is close to half the 0.8 to 2.1 m/s daily mean wind speeds of Figure 6."
+    },
+    {
+      "quote": "One added advantage of this research approach is that we can forecast wind direction and install fixed or unidirectional wind turbines to optimize generation.",
+      "where": "Section 3, page 7",
+      "note": "Figure 5, read on the rendered page, shows the wind-direction mean absolute error of the best model at about 50 degrees across all ten folds."
+    }
+  ],
+  "looked_at": "Full text, both tables and all eleven figures of the PDF, with pages 7 to 10 rendered as images to read Figures 4 to 11. Recalculated the wind power and hydrogen equations in Python and compared them with Figures 6, 8 and 9 and with the abstract. Eight distinctive sentences searched in Crossref and in Europe PMC full text, no match; Europe PMC holds open-access full text only, so that is not proof the passages are original. Twelve references looked up in Crossref and all twelve found. Retraction checked in Crossref, none. The two web links in the paper tried with curl, both answer. Only the abstract of the closest earlier paper (reference 28) could be read, through Semantic Scholar, as its full text is paywalled. No WebSearch calls were used.",
+  "agent": "claude-opus-5-5",
+  "date": "2027-01-01",
+  "picked": "chosen"
+}

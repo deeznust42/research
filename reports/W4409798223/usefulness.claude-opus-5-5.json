@@ -1,0 +1,104 @@
+{
+  "paper": "W4409798223",
+  "check": "usefulness",
+  "result": "scored",
+  "summary": "Gives a CYME model of a real 420 V Karachi feeder at about 267 % PV penetration, with metered voltages, and compares unity power factor, curtailment and Volt-Var inverter modes: Volt-Var lowers the highest bus voltage from about 429.5 V to about 425 V. The per-bus Volt/VAR rules and the stability promised in the abstract are never shown, no earlier analysis is reproduced, data is on request only, and counts disagree: 174 against 169 PV systems, phase loads summing to 800.79 kW against a stated 773.97 kW, and the 430 V trace named C-12 in the text but C-9 in Fig. 11.",
+  "tests": {
+    "new": {
+      "answer": "partly",
+      "why": "The closest earlier work already holds the parts: Azhar 2022 (10.1109/appeec53445.2022.10072154) analyses a Pakistani low-voltage network under high rooftop PV, and Smith 2011 (10.1109/psce.2011.5772598) and Howlader 2018 (10.1016/j.renene.2018.04.058) test the same three inverter modes; what is added is one real Karachi feeder at an unusually high penetration."
+    },
+    "matters": {
+      "answer": "partly",
+      "why": "Distribution utilities in Karachi and the NEPRA net-metering regime are a real, named audience with a documented rooftop-PV voltage problem, but every simulated voltage stays inside the 85-110 % band the paper itself quotes, and Volt-Var is already required by the IEEE 1547 and UL 1741 standards in that same table, so the result is too narrow to change what they do."
+    },
+    "proven": {
+      "answer": "partly",
+      "why": "The narrow result holds (the highest bus voltage falls from about 429.5 V in Fig. 11 to about 425 V in Fig. 15), but the abstract's per-bus Volt/VAR rules are never built, no stability analysis is run although the title and keywords promise one, no earlier analysis is reproduced, and Fig. 17 shows larger deviations with Volt-Var than with unity power factor under normal insolation."
+    },
+    "open": {
+      "answer": "no",
+      "why": "The data availability statement is \"Data will be made available on request\", and no CYME model, metered data, simulation files or code are linked anywhere in the paper."
+    },
+    "clean": {
+      "answer": "no",
+      "why": "Table 3 counts 174 PV systems and Table 5 counts 169; the three phase loads of Table 4 sum to 800.79 kW against the 773.97 kW used for the penetration figure; Table 7 sums to 2085.897 kW against Table 5's 2065.97 kW; and the text puts the 430 V maximum at C-12 while in Fig. 11 that trace is C-9. Ten references were looked up and all exist, and there is no retraction."
+    }
+  },
+  "evidence": [
+    {
+      "quote": "The results obtained from this study outperform the previous analysis done in this area",
+      "where": "Abstract, page 1",
+      "note": "Main claim. No earlier analysis is reproduced, re-run or compared numerically anywhere in the paper; Section 4.4 compares only the paper's own four inverter settings."
+    },
+    {
+      "quote": "a novel approach is proposed to offer ancillary services support through rooftop PVs by customizing Volt/VAR control rules on a per-bus basis",
+      "where": "Abstract, page 1",
+      "note": "The only Volt/VAR rule given is Eq. (13), one fixed voltage-to-Qref table applied to every bus; no bus-specific rule or per-bus tuning appears in Section 3, Section 4 or any figure."
+    },
+    {
+      "quote": "Data will be made available on request",
+      "where": "Data availability, page 17",
+      "note": "Quote for the no on open: nothing can be obtained today."
+    },
+    {
+      "quote": "Feeder-1          263.77         267.22               269.80            773.97",
+      "where": "Table 4, page 10",
+      "note": "Quote for the no on clean: 263.77 + 267.22 + 269.80 = 800.79, not the 773.97 kW given as Total Load, a difference of 26.82 kW (3.4 %). 773.97 kW is the annual peak load used for the penetration figure."
+    },
+    {
+      "quote": "PV            174     PVs are installed at different locations of feeders",
+      "where": "Table 3, page 6",
+      "note": "Quote for the no on clean: Table 3 counts 174 PV systems on the feeder."
+    },
+    {
+      "quote": "169               2564.61                 2065.97                    1",
+      "where": "Table 5, page 10",
+      "note": "Quote for the no on clean: Table 5 counts 169 PV systems, five fewer than Table 3's 174, for the same feeder."
+    },
+    {
+      "quote": "1                      C13                            80.1",
+      "where": "Table 7, page 12",
+      "note": "Quote for the no on clean: the ten generation entries of Table 7 (80.1, 181.92, 421.735, 434.65, 20, 273.595, 247.61, 168.865, 147.49, 109.932) sum to 2085.897 kW, 19.927 kW more than the 2065.97 kW total active generation of Table 5."
+    },
+    {
+      "quote": "maximum voltage reach is 430 V at C-12 which is not very far",
+      "where": "Section 4.4.1, page 10",
+      "note": "Quote for the no on clean: in Fig. 11 the only trace reaching about 429.5 V is the olive one the legend gives to C-9; the two orange traces (C-2 and C-12) peak at about 422.9 V and the lower one stays near 410-413.7 V. Read from the rendered page and confirmed by sampling the legend and curve colours pixel by pixel."
+    },
+    {
+      "quote": "At 0.95 power factor mode maximum voltage reach is 428 V at C-12",
+      "where": "Section 4.4.2, page 10",
+      "note": "The same attribution is repeated for Fig. 13, where the highest trace (about 428.5 V) is again the olive C-9 one; two sections later the text says C12 has the lowest voltage of all."
+    },
+    {
+      "quote": "Table 1 shows the real-life feeder details, while Table 2 defines the maximum load at each phase in a year",
+      "where": "Section 2.1, page 4",
+      "note": "Table 1 is the literature-review summary and Table 2 the NEPRA grid code; the feeder details, the phase loads and the PV generation are in Tables 3, 4 and 5."
+    },
+    {
+      "quote": "selective 15 substations from a real-world distribution grid are considered",
+      "where": "Section 2.1, page 4",
+      "note": "Table 7 and every result figure carry 13 substations, C1 to C13, not 15."
+    },
+    {
+      "quote": "NEPRA             47.5 ≤ f ≤ 51.5             85 % ≤ V ≤ 110 %",
+      "where": "Table 2, page 4",
+      "note": "On the 420 V base of Figs. 11 to 15 this band is 357-462 V; the worst simulated case, about 429.5 V at unity power factor, is 102.3 % of nominal, so no simulated voltage leaves the limit the paper cites as the reason for the control."
+    },
+    {
+      "quote": "Grid Events & PV Stability – Examines how faults and load shedding",
+      "where": "Contribution bullets, page 15",
+      "note": "No fault and no load-shedding case is simulated; Section 4.2.6 only lists grid events as one cause of changing irradiance. The state-space model of Eq. (4) is derived and then never used for any stability assessment."
+    },
+    {
+      "quote": "Voltage deviations Under normal insolation",
+      "where": "Caption of Fig. 19, page 17",
+      "note": "The chart's own title, read on the rendered page, is \"Voltage Deviations (Abrupt Insolation change)\", and Section 4.4.4 describes it as the abrupt case; Fig. 17 already carries the normal-insolation caption."
+    }
+  ],
+  "looked_at": "Full text, all seven tables, all nineteen figures and the reference list, with Tables 3, 4, 5 and 7 and Figs. 2, 3, 11 to 19 re-read on pages rendered at 130-300 dpi and the Fig. 11 curves identified by sampling legend and curve colours. Recalculated in Python: the Table 4 phase loads (800.79 vs 773.97 kW), the Table 7 generation entries (2085.897 vs 2065.97 kW), the penetration ratio (2065.97/773.97 = 267 %), the rated-to-active ratio (80.6 %) and the voltage scale of Fig. 11 from its gridlines. Nine distinctive sentences searched for matching text through Crossref and Europe PMC open-access full text, with no match; Europe PMC covers open-access full text only, so this is not proof the passages are original, and no subscription full-text index was available. Twelve references looked up in Crossref, all found, including reference 33's NEPRA link, which resolves (HTTP 200); references 2 and 32 are the same paper, and several reference titles are printed with \"microgrids\" where the indexed title reads \"distribution network\". Crossref shows no retraction. Three closest earlier papers identified and compared through the local Crossref, Europe PMC and arXiv search; their full texts were not opened, as they are paywalled conference and journal papers. Data availability checked: nothing to download, so no data or code link could be tried. No web search was used.",
+  "agent": "claude-opus-5-5",
+  "date": "2027-01-01",
+  "picked": "chosen"
+}

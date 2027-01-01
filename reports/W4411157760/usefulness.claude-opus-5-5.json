@@ -1,0 +1,73 @@
+{
+  "paper": "W4411157760",
+  "check": "usefulness",
+  "result": "scored",
+  "summary": "Pools 732 Marshall test points from 11 published studies, compares six standard machine learning models and three feature-importance methods, and reports Random Forest as the best. Nothing is released: no dataset, no code, no fitted model or equation, and Table 1 gives only per-source ranges. The abstract's claim that Random Forest is best for Marshall Flow is contradicted by the paper's own Table 7, where Gradient Boosting has the lower test error and the higher R2, and two training RMSE cells do not match their own MSE.",
+  "tests": {
+    "new": { "answer": "no", "why": "Pooling published Marshall data and ranking standard models was already done by Atakan and Yildiz (cited as [24]) and, with a 721-point database and Shapley importance, by Asi et al. in October 2024 (not cited); what is added here is a longer algorithm list whose winner (an ensemble over linear regression) was predictable." },
+    "matters": { "answer": "partly", "why": "Marshall mix designers, named as the audience and said to be common in Pakistan, are a real group, but no equation, fitted model or dataset is released, so a laboratory is given nothing it can act on beyond the statement that Random Forest did best here." },
+    "proven": { "answer": "partly", "why": "The comparison was run and Random Forest is genuinely best for Marshall Stability on the test set, but Table 7 gives Gradient Boosting the better test MSE, MAE, RMSE and R2 for Marshall Flow, so the abstract's 'best performance for both' reaches past what the table shows." },
+    "open": { "answer": "no", "why": "The data availability statement directs readers to the authors, there is no code or dataset link and no supplementary file on the publisher page, and Table 1 reports only per-source ranges, so the 732 rows cannot be rebuilt from the paper." },
+    "clean": { "answer": "partly", "why": "Table 2 agrees with the ranges in Table 1 and Figure 2 agrees with Table 3, but two training RMSE cells do not match their own MSE and the Linear Regression testing paragraph repeats the training numbers; nine phrase searches found no matching text and ten of twelve references were located." }
+  },
+  "evidence": [
+    {
+      "quote": "Our results indicate that the RF algorithm had the best performance for both MS and MF parameter prediction, followed by ANN and DT.",
+      "where": "Abstract, page 1",
+      "note": "This is the main claim. By test R2 in Table 7 the order for MS is RF 0.932, GBM 0.910, ANN 0.894, DT 0.837, and for MF it is GBM 0.848, RF 0.805, ANN 0.718, DT 0.705."
+    },
+    {
+      "quote": "MSE             0.341           0.191          0.126          0.242          0.098          0.182 ... R2              0.473           0.705          0.805          0.626          0.848          0.718",
+      "where": "Table 7, MF testing rows, page 16",
+      "note": "Columns are LR, DT, RF, SVM, GMB, ANN. For MF on the test set GBM beats RF on every metric: MSE 0.098 < 0.126, MAE 0.159 < 0.202, RMSE 0.314 < 0.355, R2 0.848 > 0.805. Read again on the rendered page image."
+    },
+    {
+      "quote": "For the Marshall Flow (MF) variable, the results demonstrated that the RF algorithm, followed by DT and ANN, outperformed other models. It is also noteworthy that the GBM and LR algorithms performed poorly among all models for both MS and MF prediction.",
+      "where": "Section 3.3, page 17",
+      "note": "Table 7 on the previous page gives GBM the best test metrics of all six models for MF and the second best for MS. The text discounts GBM for overfitting on the training set, but the sentence says it performed poorly."
+    },
+    {
+      "quote": "Many researchers have attempted to predict pavement properties like MS and MF but often fail to undertake a thorough analysis of feature importance. This study attempts to address this gap by employing and comparing three feature-importance techniques to identify the key factors influencing model performance.",
+      "where": "Section 1, page 3",
+      "note": "A 721-point compiled Marshall database with machine learning models and Shapley variable importance was posted on 14 October 2024, two months before this paper was submitted on 18 December 2024, and is not cited.",
+      "source_url": "https://doi.org/10.20944/preprints202410.0854.v1",
+      "source_quote": "A comprehensive database comprising 721 hot mix asphalt (HMA) data points was established, including variables such as aggregate percentage, asphalt content, and specific gravity. Models were constructed using the PyCaret Python library ... Additionally, Shapley values were used to quantify the variable effects on the predictions."
+    },
+    {
+      "quote": "Ref. [24] employed machine learning (ML) techniques to predict Marshall design parameters and collected datasets from various literature sources. Four ML algorithms were employed, namely, Linear Regression, Polynomial Regression, k-Nearest Neighbor (KNN) and Support Vector Regression (SVR).",
+      "where": "Section 1, page 3",
+      "note": "The paper's own description of the closest cited earlier work, which uses the same recipe of literature-pooled data and a comparison of standard algorithms for Marshall parameters.",
+      "source_url": "https://doi.org/10.1080/14680629.2023.2213774",
+      "source_quote": "Prediction of Marshall design parameters of asphalt mixtures via machine learning algorithms based on literature data"
+    },
+    {
+      "quote": "Data Availability Statement: Further inquiries can be directed to the corresponding authors.",
+      "where": "Back matter, page 18",
+      "note": "No data or code link appears anywhere in the paper, and the publisher page lists no supplementary file; the 732 rows appear only as per-source ranges in Table 1."
+    },
+    {
+      "quote": "MSE             16.635          0.913          0.855          8.196          0.120          2.531 ... RMSE            4.079           0.955          0.925          2.863          0.110          1.591",
+      "where": "Table 7, MS training rows, page 16",
+      "note": "For GMB the square root of the MSE 0.120 is 0.346, not the 0.110 given as RMSE. The other five columns agree: sqrt(16.635)=4.079, sqrt(0.913)=0.955, sqrt(0.855)=0.925, sqrt(8.196)=2.863, sqrt(2.531)=1.591."
+    },
+    {
+      "quote": "MSE             0.473           0.154          0.131          0.380          0.020          0.216 ... RMSE            0.688           0.392          0.361          0.616          0.043          0.465",
+      "where": "Table 7, MF training rows, page 16",
+      "note": "Again for GMB, the square root of the MSE 0.020 is 0.141, not the 0.043 given as RMSE. The other five columns agree to three decimals."
+    },
+    {
+      "quote": "By contrast, the testing dataset showed a low R-squared of 0.53, RMSE of 4, MAE of 3.4, and an MSE of 16.6.",
+      "where": "Section 3.2.1, page 12",
+      "note": "Table 7 gives the LR testing values as MSE 20.153, MAE 3.868 and RMSE 4.489; the numbers in this sentence are the LR training values 16.635, 3.385 and 4.079. Only R2 0.53 matches the testing row."
+    },
+    {
+      "quote": "The graph illustrates that MS has an inverse relationship of –0.61 and –0.51 with VMA and amount of bitumen, respectively, while showing a positive relationship of 0.52 with Bulk Specific Gravity (Gmb).",
+      "where": "Section 2.3, page 8",
+      "note": "Checked against the heatmap on the rendered page 7: the Marshall Stability row shows -0.61 for VMA, -0.51 for Amount of Bitumen Pb and 0.52 for Gmb, so text and figure agree here."
+    }
+  ],
+  "looked_at": "All 19 pages of the PDF including every table and both figure-heavy pages, with pages 7 and 16 rendered and read as images to confirm Table 3, Figure 2 and Table 7. Recalculated RMSE from MSE for all 24 model-dataset cells of Table 7, re-derived the variance, range, minimum and maximum columns of Table 2 against Table 1, and re-ranked the six models by each test metric. Nine distinctive sentences searched in Europe PMC open-access full text and Crossref, two of them also on the open web, with no matching text found; Europe PMC covers open-access full text only, so this is not proof of originality and no clean answer rests on it. Twelve references looked up in Crossref: ten found, two regional-journal entries ([22] Solatifar and Lavasani, [27] Pasha and Madhuri) not located in Crossref or on the journal site, which is normal for those venues. Crossref update-to checked: no retraction. Data and code: there are no links to try; the publisher page was fetched and lists no supplementary file, and the one external link in the references (reference [32]) returns content. Four of the closest earlier papers were read at abstract level (Atakan and Yildiz 2024, Gul et al. 2022, Awan et al. 2022, Asi et al. 2024 preprint); their full texts were not read.",
+  "agent": "claude-opus-5-5",
+  "date": "2027-01-01",
+  "picked": "chosen"
+}

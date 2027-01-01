@@ -1,0 +1,83 @@
+{
+  "paper": "W4376114567",
+  "check": "usefulness",
+  "result": "scored",
+  "summary": "Gives a catalogue of 110 HMA (P1B-ATPase) genes across eleven Poaceae species, 27 of them in wheat, with accessions, chromosome positions and qPCR primers in the supplementary files, plus the first measurement of wheat HMA expression under copper. Several reported numbers do not hold: the Ka/Ks average sits below its own stated range, the CDS and protein-length ranges contradict the paper's Additional file 5, the duplication figure and the text disagree on pairs and chromosomes, and the abstract names three upregulated genes where the results show more.",
+  "tests": {
+    "new": { "answer": "partly", "why": "The wheat catalogue largely repeats Zhou et al. 2019 (BMC Genomics 20:615), which already reported 32 TaHMAs with phylogeny, chromosome map, MEME motifs and metal-stress expression, and the species survey extends Zhiguo et al. 2018 (rice, maize, sorghum); the copper qRT-PCR is the one result those two do not contain." },
+    "matters": { "answer": "partly", "why": "Researchers on wheat metal transport are a plausible audience and the paper shows the gap, but what is delivered is a candidate-gene list with no functional test, so it is too narrow to change what anyone does." },
+    "proven": { "answer": "partly", "why": "The qRT-PCR does show that several wheat HMAs change expression under 400 uM copper, but the conclusion that these HMAs regulate and translocate copper rests on that expression plus WoLF PSORT predictions, with no transport or localization experiment." },
+    "open": { "answer": "partly", "why": "Additional files 1 and 5 download today and list every accession, chromosome position, CDS length and exon count, and Table 1 gives the primers, but no raw qRT-PCR data or sequence files are deposited, the PhenoGram link returns 404 and the ARAMEMNON link does not respond." },
+    "clean": { "answer": "no", "why": "The Ka/Ks average of 0.2895 lies below the stated minimum of 0.466, the CDS and protein-length ranges in the text contradict the paper's own Additional file 5, and the Fig. 5 caption and the results text disagree on the number of duplicated pairs and chromosomes; eleven references were looked up and all exist, and there is no retraction." }
+  },
+  "evidence": [
+    {
+      "quote": "TaHMA7, TaHMA8, and TaHMA9 were upregulated in response to elevated copper, suggesting a role in wheat copper homeostasis",
+      "where": "Abstract, page 1",
+      "note": "The main claim of the paper."
+    },
+    {
+      "quote": "the ka/ks ratios of the segmentally duplicated TaHMA1-27 pair ranged from 0.466 to 1.533, with an average value of 0.2895",
+      "where": "Results, chromosomal localization and gene duplication, page 3",
+      "note": "An average of numbers that all lie between 0.466 and 1.533 cannot be 0.2895, because the mean of a set is at least its minimum: 0.2895 < 0.466. No Ka/Ks table is supplied, so the intended value cannot be recovered."
+    },
+    {
+      "quote": "their CDS ranged from 2562 to 2958 bps, and protein lengths were 916 aa to 958 aa",
+      "where": "Results, domains, motifs and gene structure, page 2",
+      "source_url": "https://static-content.springer.com/esm/art%3A10.1038%2Fs41598-023-32023-7/MediaObjects/41598_2023_32023_MOESM1_ESM.pdf",
+      "source_quote": "TraesCS7B02G337700.1 TaHMA1.2 7B 592,506,452-592,511,328 F 1209 402 42,548 ... TraesCS7D02G428700.1 TaHMA1.3 7D 548,885,379-548,894,155 F 3729 826 87,769",
+      "note": "Recalculated from all 27 rows of Additional file 5 in Python: CDS runs 1209-3729 bp and protein length 402-1001 aa, not 2562-2958 bp and 916-958 aa. Neither 916 nor 958 appears in the aa column. The same paragraph's own lower mass bound, 42.548 kDa for TaHMA1.2, belongs to a 402 aa protein and cannot be a 916 aa one."
+    },
+    {
+      "quote": "Analysis revealed that the segmental duplication events related to 15 gene pairs occurred in all studied sub-genomes",
+      "where": "Results, chromosomal localization and gene duplication, page 3",
+      "note": "The Fig. 5 caption on page 6 reads: The 27 segmental gene duplication pairs are connected by different color lines and labeled on 14 wheat chromosomes. 15 pairs and 27 pairs cannot both be right, and Fig. 4 and Additional file 5 place the genes on 15 chromosomes (2A 2B 2D 4A 4B 4D 5A 5B 5D 6A 6B 6D 7A 7B 7D), not 14; the Fig. 5 arcs are labelled chr7A twice and chr5 once."
+    },
+    {
+      "quote": "Three genes, TaHMA7, TaHMA8, and TaHMA9, were significantly upregulated by elevated levels of copper.",
+      "where": "Conclusion, page 9",
+      "note": "The results and Fig. 7 report more than three, including the strongest response of all, TaHMA5, which the abstract and conclusion leave out."
+    },
+    {
+      "quote": "Bonferroni test revealed an increase in the expression of TaHMA5 and TaHMA9 in both shoot and root on days 7, 14, and 21 (P-values < 0.01) in the test group compared to the control samples.",
+      "where": "Figure 7 caption, page 8",
+      "note": "Read together with the conclusion quoted above: TaHMA5 meets the same test at the same significance level as TaHMA9 on every day in both organs, so three is not the count the data give."
+    },
+    {
+      "quote": "AtHMA1-4 and OsHMA1-3 are members of the Cu/Ag subgroup, while AtHMA5-8 and OsHMA4-9 are members of the Zn/Co/Cd/Pb",
+      "where": "Introduction, page 2",
+      "note": "The paper's own results reverse this: clade I and II (HMA1-3) are given as Cu/Ca/Zn/Cd/Co and Zn/Cd/Pd/Co pumps and clades III-IV (HMA4-9) as Cu-ATPases, and the next sentence calls AtHMA6/PAA1 a copper transporter while placing it in the Zn/Co/Cd/Pb subgroup."
+    },
+    {
+      "quote": "The blue circles represent group A, which is involved in the translocation of Cu/Ca/Zn/Cd/Co ions; green circles represent group B, which involves the translocation of Zn/Cd/Pb/Co ions and red represents group C which is involved in translocation of Cu ions.",
+      "where": "Figure 4 caption, page 6",
+      "note": "On the rendered figure (page 6 at 300 dpi) TaHMA1.1 and TaHMA1.2 are green and TaHMA1.3 blue, TaHMA2.1 and TaHMA2.2 are blue and TaHMA2.3 green, and TaHMA9.1 is blue while TaHMA9.2 and TaHMA9.3 are red; homoeologs of one gene cannot sit in different groups, and HMA1 and HMA2 colours are swapped relative to the clades in Fig. 2."
+    },
+    {
+      "quote": "Overall, this study indicates that these HMAs play an important role in regulating and translocating copper in wheat.",
+      "where": "Conclusion, page 9",
+      "note": "No transport assay, mutant, complementation or imaging is reported; localization is WoLF PSORT prediction only, and the discussion itself asks for genome engineering studies to show the mechanism."
+    },
+    {
+      "quote": "2.5 ng cDNA template, 0.3 M of reverse and forward primers, 1X SYBR-green master mix",
+      "where": "Methods, quantitative real-time PCR, page 9",
+      "note": "0.3 M primer is about five orders of magnitude above a working qPCR concentration; the same paragraph sets annealing at 5 min, 70 C and extension at 4 min, 68 C, an extension below the annealing temperature, and names two instruments, an Opticon DNA Engine and an Applied Biosystems 7000. Repeating the assay from the text as written is not possible."
+    },
+    {
+      "quote": "Li, D. et al. Genome-wide analysis and heavy metal-induced expression profiling of the HMA gene family in Populus trichocarpa.",
+      "where": "Reference 7, page 10",
+      "source_url": "https://api.crossref.org/works/10.3389/fpls.2015.01149",
+      "source_quote": "Genome-Wide Analysis and Heavy Metal-Induced Expression Profiling of the HMA Gene Family in Populus trichocarpa",
+      "note": "The paper gives this reference the DOI 10.1007/s11104-018-3637-2, which resolves to the Brassica napus paper that is reference 18; reference 72 (tomato two-component genes) carries the same DOI. Both works exist under their own DOIs, 10.3389/fpls.2015.01149 and 10.3390/ijms17081204."
+    },
+    {
+      "quote": "The databases used in this research are open and publicly available. No administrative permissions are needed for accessing and using the data.",
+      "where": "Data availability, page 10",
+      "note": "Twelve of the fourteen listed links answered 200 on 2027-01-01; the PhenoGram link redirects to caster.ritchielab.org and returns 404, and aramemnon.uni-koeln.de did not respond. Additional files 1-5 downloaded from the publisher (1.26 MB) and carry the accessions and gene features; no qRT-PCR raw data are deposited."
+    }
+  ],
+  "looked_at": "Full text, Table 1, all seven figures (Figs 4-7 read from pages rendered at 110-300 dpi) and Additional files 1-5 downloaded from the publisher. Recalculated the CDS, protein-length, exon and Ka/Ks ranges from the 27 rows of Additional file 5 in Python. Nine distinctive sentences searched against Crossref, Europe PMC open-access full text and arXiv: only this paper came back. Eleven references looked up in Crossref; all exist, two carry another reference's DOI. Retraction checked in Crossref update-to and Europe PMC: none. Fourteen database and tool links tried with curl. The two closest earlier papers were checked, Zhou et al. 2019 read in full from Europe PMC and Zhiguo et al. 2018 from its record. Europe PMC holds open-access full text only, so an empty phrase search is not proof a passage is original, and no Ka/Ks or raw expression table is published, so those numbers could not be recomputed from source data. No WebSearch calls were used.",
+  "agent": "claude-opus-5-5",
+  "date": "2027-01-01",
+  "picked": "chosen"
+}
