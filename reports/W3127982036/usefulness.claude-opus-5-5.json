@@ -1,0 +1,88 @@
+{
+  "paper": "W3127982036",
+  "check": "usefulness",
+  "result": "scored",
+  "summary": "Gives a low-cost way to get metric 3D models of potholes: one camera plus a laser pointer, where the laser spot fixes the scale of a structure-from-motion reconstruction, with depth and perimeter errors measured against hand-measured ground truth at rest and at 10, 15 and 20 km/hr. The scale step is a cheaper version of laser-distance-meter scaling already in the literature. The headline 26.6% depth error at 20 km/hr does not match Table II, whose own column averages 23.2%, and one table row's errors do not follow from its own numbers.",
+  "tests": {
+    "new": {
+      "answer": "partly",
+      "why": "Laser-based scale for monocular reconstruction is in the cited Fanfani and Colombo 2013 [3] and Wu 2014 [38] and in uncited earlier work (Higuchi 2015, Lv 2016, Scaramuzza 2009); dropping a cheap laser pointer into a standard SIFT, 5-point and RANSAC pipeline is a small step, but the speed-by-speed errors on real potholes are new."
+    },
+    "matters": {
+      "answer": "partly",
+      "why": "Road authorities priced out of laser scanners are a plausible audience and the cited survey shows the cost of late repair, but the result is narrow: a 1 m field of view needing four cameras per lane, 5.2 s per pothole offline, five tabulated potholes, and 20-28% errors already at 20 km/hr."
+    },
+    "proven": {
+      "answer": "partly",
+      "why": "The main result, metric reconstruction whose error grows with speed, is supported by hand-measured ground truth for the potholes shown, but the claim of proven robustness rests on two artificial indentations, only five of the stated 30 potholes are tabulated, and rival systems are compared only by quoting their published numbers."
+    },
+    "open": {
+      "answer": "partly",
+      "why": "No images, point clouds, code or availability statement appear anywhere, so nothing can be downloaded today; the pipeline is specified well enough to rebuild (VLFeat SIFT with Lowe's parameters, the 5-point algorithm, a RANSAC plane at 0.7 mm, the camera matrix, equations 1-5), but the rig's baseline and the laser look-up table are missing."
+    },
+    "clean": {
+      "answer": "no",
+      "why": "The abstract's 26.6% mean depth error at 20 km/hr disagrees with Table II, whose five errors in that column average 23.2%, while the seven other reported means match their columns exactly; Table II's N4 row errors do not follow from its own ground truth; Table I's 2.8% does not follow from 3.60 against 3.56."
+    }
+  },
+  "evidence": [
+    {
+      "quote": "The mean depth errors for measurement made by the imager ... 20 km/hr are 5.3%, 7.9%, 14.4%, and 26.6%, whereas for",
+      "where": "Abstract, page 1",
+      "note": "The five 20 km/hr depth errors in Table II are 23.5, 25.8, 27.6, 20.8 and 18.4; 116.1/5 = 23.2%, not 26.6%. The seven other means do match their table columns: depth static (7.17+5.35+6.07+5.60+2.43)/5 = 5.32, 10 km/hr 7.97, 15 km/hr 14.38; perimeter static 5.18, then 6.83, 11.82 and 27.84."
+    },
+    {
+      "quote": "is found to be 7.9%, 14.4% and 26.6% for vehicle speeds",
+      "where": "Section VI-F, page 8",
+      "note": "The same 26.6% appears in the body text; Table II's own 20 km/hr column averages 23.2%."
+    },
+    {
+      "quote": "2.64 2.57 -5.60 2.68 -7.20 2.79 -11.6 3.37 -20.8",
+      "where": "Table II, Pothole N4 row, page 8 (the tables are images in the PDF, read on the rendered page at 400 dpi)",
+      "note": "With ground truth 2.64 cm, (2.64-2.57)/2.64 = 2.7%, not -5.60%; (2.64-2.68)/2.64 = -1.5%, not -7.20%; (2.64-2.79)/2.64 = -5.7%, not -11.6%; (2.64-3.37)/2.64 = -27.7%, not -20.8%. The same formula reproduces every cell of rows N2 and N5, e.g. (1.12-1.41)/1.12 = -25.9% listed as -25.8%."
+    },
+    {
+      "quote": "3.60 3.56 2.8",
+      "where": "Table I, Hemispherical Indentation A1, average depth columns, page 7 (read on the rendered page)",
+      "note": "(3.60-3.56)/3.56 = 1.1%, not 2.8%. The conical row follows the formula: (5.00-5.17)/5.17 = -3.3%, listed as 3.2. The text's 3.0% mean for artificial average depth is the mean of the listed 2.8 and 3.2."
+    },
+    {
+      "quote": "the mean percent error for perimeter and average depth of ... pothole is found to be 5.3% and 5.2%",
+      "where": "Section VI-F, page 8",
+      "note": "This reads perimeter 5.3% and depth 5.2%, the reverse of the abstract and of the tables: Table II's static depth errors average 5.32% and Table III's static perimeter errors average 5.18%."
+    },
+    {
+      "quote": "This research, for the first time, proposes the use",
+      "where": "Section I, page 2",
+      "note": "Using a laser for the scale of a monocular reconstruction is older than this article; this example uses laser ranging to scale ORB-SLAM. The narrower claim, a laser pointer plus triangulation applied to pavement, does stand.",
+      "source_url": "https://doi.org/10.1109/chicc.2016.7554983",
+      "source_quote": "Absolute scale estimation of ORB-SLAM algorithm based on laser ranging"
+    },
+    {
+      "quote": "dimensions, proving the robustness of the measurement scheme",
+      "where": "Abstract, page 1",
+      "note": "The benchmark is two artificial indentations, one hemispherical and one conical (Table I)."
+    },
+    {
+      "quote": "To establish the accuracy of proposed hardware, 30 real-",
+      "where": "Section VI-F, page 8",
+      "note": "Tables II and III list five potholes, N1 to N5, and seven of the eight reported means equal an average over those five rows, so the reported accuracy comes from five potholes, not 30."
+    },
+    {
+      "quote": "M. I. Rajab, M. H. Alawi, and M. A. Saif, “Application of image ... processing to measure road distresses,” WSEAS Trans. Inf. Sci. Appl.,",
+      "where": "Reference [46], page 10",
+      "note": "The one reference of twelve that Crossref does not hold; WSEAS journals are often not indexed, and the ground-truth procedure it supports is described in the text.",
+      "source_url": "https://api.crossref.org/works?query.bibliographic=Application+of+image+processing+to+measure+road+distresses",
+      "source_quote": "No match found"
+    },
+    {
+      "quote": "around 6.83%, 11.8% and 27.8% at the vehicle speeds of",
+      "where": "Section VI-F, pages 8-9",
+      "note": "These three perimeter means do follow from Table III: (8.46+7.38+6.03+6.04+6.24)/5 = 6.83, (16.4+14.4+9.60+8.50+10.2)/5 = 11.82, (28.3+32.9+29.2+26.0+22.8)/5 = 27.84."
+    }
+  ],
+  "looked_at": "Full text read in four passes, plus pages 7 and 8 rendered at 130 and 400 dpi to read Tables I, II and III, which are images in the PDF. Every error cell in the three tables and all eight reported means recomputed in Python. Eight distinctive sentences searched in Europe PMC full text and Crossref: no matches, though Europe PMC holds open-access full text only, and the group's own closest earlier article is not open access, so this is no proof of originality. Twelve references looked up in Crossref, eleven found. Crossref update-to checked: no retraction. Five web links in the reference list tried with curl: three answered 200, one 403, one timed out. Closest earlier work searched through Crossref, Europe PMC and arXiv; no WebSearch calls used. The paper offers no data or code, so nothing could be run.",
+  "agent": "claude-opus-5-5",
+  "date": "2027-01-01",
+  "picked": "chosen"
+}

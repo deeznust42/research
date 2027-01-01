@@ -1,0 +1,129 @@
+{
+  "paper": "W3097893171",
+  "check": "usefulness",
+  "result": "scored",
+  "summary": "Gives a measured microstrip dual-band filter (4.6-10.6 GHz wide band plus a 270 MHz band at 11.5 GHz) with full layout dimensions and closed-form LC equations, so others can rebuild it. The headline numbers recompute correctly from the measurements. The advertised bandwidth tuning is only simulated on redrawn layouts, the modal-resonance equation (6) gives no real frequency at the paper's own component values, and several comparison-table and citation details do not match.",
+  "tests": {
+    "new": {
+      "answer": "partly",
+      "why": "The wide band repeats the first author's earlier Electron. Lett. 2017 filter in Table 1 row [7] (4.8-10.8 GHz, 78% FBW, 0.4 ns GD), and [27] Weng 2019 already combines a narrow and a wide band; what is added is the bent T-plus-L-stub topology with closed-form edge-control equations, while a very close earlier paper by overlapping authors, Electronics 2020, 9(7), 1088, is not cited."
+    },
+    "matters": {
+      "answer": "partly",
+      "why": "Microwave filter designers can reuse the topology and the narrow band sits in the fixed-satellite downlink range, but no named system or cited source shows a need for this particular 78.9% plus 2.34% combination."
+    },
+    "proven": {
+      "answer": "partly",
+      "why": "A built prototype measured on a network analyzer backs the reported passbands, insertion loss and group delay, but the bandwidth tunability promised in the abstract and keywords is shown only by EM simulation of redrawn layouts, with one prototype and no measured tuning."
+    },
+    "open": {
+      "answer": "partly",
+      "why": "No data, code or measured files and no data-availability statement, but every dimension, the substrate and the instrument are given, so the filter can be rebuilt with EM simulation and board production."
+    },
+    "clean": {
+      "answer": "partly",
+      "why": "The main numbers recompute (6.0/7.6 = 78.9%, 0.27/11.5 = 2.35%, and equations (2)-(3) give 3.71 and 11.65 GHz against the stated 3.8 and 11.6 GHz), but equation (6) has a negative quantity under its root at the paper's own component values, the text and Table 1 disagree on a cited filter's group delay, and two table bandwidth entries do not follow from their own band edges."
+    }
+  },
+  "evidence": [
+    {
+      "quote": "A prototype of the proposed BPF is fabricated and tested, showing very good agreement between the numerically predicted and measured results.",
+      "where": "Abstract, page 1",
+      "note": "Main claim. Figure 10b,c show measured S-parameters and group delay from an Agilent N5230A, and they follow the simulation."
+    },
+    {
+      "quote": "The filter has a large FBW of 78.9%, extending from 4.6 to 10.6 GHz with a negligible IL of 0.136 dB (simulation) and 0.6 dB (measurement)",
+      "where": "Section 3, page 10",
+      "note": "Recalculated: (10.6 - 4.6) / 7.6 = 0.7895, so 78.9% is right, and (4.6 + 10.6) / 2 = 7.6 GHz matches the stated centre."
+    },
+    {
+      "quote": "The second passband is fixed at 11.5 GHz with a bandwidth of 270 MHz from 11.35 to 11.62 GHz with 0.92 IL and 2.34% FBW for fixed satellite applications.",
+      "where": "Section 3, page 10",
+      "note": "Recalculated: 11.62 - 11.35 = 0.27 GHz and 0.27 / 11.5 = 2.35%, matching 2.34% to rounding."
+    },
+    {
+      "quote": "L1 = 5.8 nH, L2 = 1.931 nH, L3 = 2.01 nH, C1 = 0.446 pF, C2 = 0.198 pF, and C3 = 0.39 pF",
+      "where": "Section 2.2, page 4",
+      "note": "Putting these into equations (2) and (3) gives TZ1 = 3.71 GHz and TZ2 = 11.65 GHz, close to the 3.8 and 11.6 GHz read off Figure 2b."
+    },
+    {
+      "quote": "In the resonance condition (Zine = Zino = 0), the Equations of even and odd mode resonance frequencies are approximately obtained by Equations (6)-(8).",
+      "where": "Section 2.2, page 6",
+      "note": "With the same component values and Cg = 0.1 pF, the quantity under the outer root of equation (6) is negative (-5.2e19), so fe1 has no real value; equation (7) gives 7.47 GHz. Solving Zine = 0 from equation (4) directly gives 5.32 and 8.87 GHz, which match the roughly 4.9 and 9.3 GHz peaks in Figure 5. Equations checked on the rendered page 6, not only the extracted text."
+    },
+    {
+      "quote": "To visualize the modal resonances and verify Equations (6)-(8), the bent T-shaped resonator is simulated under a weak coupling condition.",
+      "where": "Section 2.2, page 6",
+      "note": "Figure 5 is the stated verification of equations (6)-(8); its lower even mode near 4.9 GHz cannot be produced by equation (6) for any value of Cg I tried between 0.05 and 1 pF (highest result 2.1 GHz)."
+    },
+    {
+      "quote": "for designing a BPF operating over 1.22 to 2.77 GHz, presenting 6 ns GD",
+      "where": "Section 1, page 2",
+      "note": "Table 1 row [6] on page 11 lists the same filter with GD 5 ns, so the two places differ on a secondary number."
+    },
+    {
+      "quote": "[3]                 2.05               1.96-2.08            4.96",
+      "where": "Table 1, page 11",
+      "note": "(2.08 - 1.96) / 2.05 = 5.85%, and against the midpoint 2.02 GHz it is 5.94%, neither of which is the listed 4.96%."
+    },
+    {
+      "quote": "[27]                 2.4/4             2.3-2.5/3-5          8/39",
+      "where": "Table 1, page 11",
+      "note": "The narrow row checks out ((2.5 - 2.3) / 2.4 = 8.3%), but (5 - 3) / 4 = 50%, not the listed 39%."
+    },
+    {
+      "quote": "the upper out-of-band rejection is better than 10 dB, extending up to 20 GHz and the lower stopband has a rejection level of 37 dB, from dc to 3.6 GHz",
+      "where": "Section 3, page 10",
+      "note": "Read off the enlarged Figure 10b: the simulated S21 peaks near -10.5 dB at about 15.2 GHz and the measured curve a little above -10 dB there, and the measured lower stopband peaks near -35 dB rather than -37 dB, so both claims are at the edge of the measured data."
+    },
+    {
+      "quote": "Figure 4a,b depict the adjustability of the passband's upper edge by varying d11 with a small effect on the lower edge of the passband.",
+      "where": "Section 2.2, pages 4-5",
+      "note": "Figures 4, 5 and 8, the whole tunability case, are labelled EM simulation; only the single nominal layout was built and measured, so the abstract's tuning of the bandwidth is not measured."
+    },
+    {
+      "quote": "The bent T-shaped resonator generates two transmission zeros (TZs) near the wide passband edges, which are used to tune the bandwidth of the first band",
+      "where": "Abstract, page 1",
+      "note": "The abstract and the keyword tunable bandwidth promise tuning that is demonstrated by redrawing d11 and d12 in simulation, not on hardware."
+    },
+    {
+      "quote": "In this paper, a dual-band passband filter with a modified T-shaped resonator is designed to provide a flat GD throughout a wide passband of 78.9%",
+      "where": "Section 1, page 2",
+      "note": "Table 1 row [7], the first author's own Electron. Lett. 2017 filter, already gives 4.8-10.8 GHz, 78% FBW and 0.4 ns GD, so the wide band itself is close to earlier work; the new part is the added 2.34% band.",
+      "source_url": "https://doi.org/10.1049/el.2016.4447",
+      "source_quote": "Triple mode spiral wideband bandpass filter using symmetric dual-line coupling, Electronics Letters 2017"
+    },
+    {
+      "quote": "The advantage of introducing L-shaped resonators to the bent T-shaped resonator is the addition of a second controllable passband without affecting the filter's total footprint.",
+      "where": "Section 2.2, page 9",
+      "note": "An earlier paper by overlapping authors in the same journal makes the same structural point and is not cited here.",
+      "source_url": "https://www.mdpi.com/2079-9292/9/7/1088",
+      "source_quote": "A size-efficient coupling system is proposed with the capability of being integrated with additional resonators without increasing the size of the circuit."
+    },
+    {
+      "quote": "A modified BPF with T-shaped resonators was designed in [19] to achieve a flat GD throughout a wide passband; however, only the passband's upper edge is tunable.",
+      "where": "Section 1, page 2",
+      "note": "Reference [19] is about two resonant-mode generation approaches named SQR and DCR for UWB filters, not T-shaped resonators.",
+      "source_url": "https://doi.org/10.1049/iet-map.2017.0028",
+      "source_quote": "Two novel generation approaches of resonant mode (RM) are first presented and analysed, which are named as synchronous-quasi-resonance (SQR) and double-curved-route (DCR)"
+    },
+    {
+      "quote": "An interdigital structure coupled with bent rectangular stubs has been proposed for designing wide-band BPF [14]. In this approach, the interdigital structure is used to feed the SIRs.",
+      "where": "Section 1, page 2",
+      "note": "Reference [14] is a reconfigurable bandpass/lowpass filter based on generalized NRI metamaterial, and the same entry is dated 2019 while the volume 30 issue is 2020.",
+      "source_url": "https://doi.org/10.1002/mmce.22074",
+      "source_quote": "A compact reconfigurable bandpass/lowpass filter with independent transmission zeros based on generalized NRI metamaterial"
+    },
+    {
+      "quote": "Dehghani, K.; Karimi, G.; Lalbakhsh, A.; Maki, S.V. Design of lowpass filter by using a novel Stepped Impedance Resonator. Electron. Lett. 2004, 50, 37-39.",
+      "where": "Reference 15, page 12",
+      "note": "The work exists but is from 2014; Electronics Letters volume 50 is 2014, so the year is off by ten.",
+      "source_url": "https://doi.org/10.1049/el.2013.3144",
+      "source_quote": "Design of lowpass filter using novel stepped impedance resonator, Electronics Letters, 2014"
+    }
+  ],
+  "looked_at": "Full text, all 13 pages, both the extracted text and rendered pages 6, 7, 8 and 10 for the equations and figures. Recomputed the fractional bandwidths, the footprint in guided wavelengths, every band-edge to FBW entry in Table 1, equations (2), (3), (4), (6), (7) and (8) from the paper's own component values, and a sweep of Cg from 0.05 to 1 pF. Eight distinctive sentences searched with Europe PMC full text and Crossref: no match, though Europe PMC holds open-access full text only, so that is not proof of originality. Twelve references looked up in Crossref: eleven found, one (ACES Journal 2014) not indexed there, which is normal for that venue. Crossref shows no retraction. Read the abstracts of three cited works and downloaded one related open-access paper by overlapping authors (Electronics 2020, 9(7), 1088) and compared its text word by word with this one: only shared reference strings and affiliations, no shared prose. No data or code links exist to try. One web search was used, to find related work by the same authors.",
+  "agent": "claude-opus-5-5",
+  "date": "2027-01-01",
+  "picked": "chosen"
+}

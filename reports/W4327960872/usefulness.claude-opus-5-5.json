@@ -1,0 +1,100 @@
+{
+  "paper": "W4327960872",
+  "check": "usefulness",
+  "result": "scored",
+  "summary": "Gives a simulated fog-and-UAV smart-farming design in which an intrusion detection verdict sets how much charge a UAV earns, so flagged UAVs run out of energy and leave the fleet. The 99.77% detection figure is XGBoost on the public CICIDS2017 network dataset, not on UAV behaviour, and the claimed energy saving, the comparison with existing methods and the robustness to spoofing and jamming are never measured. Nothing is released: the data statement asks readers to email the authors, and the toolkit, simulation model and energy parameters are not given.",
+  "tests": {
+    "new": {
+      "answer": "partly",
+      "why": "Tying an intrusion verdict to a charging token that prunes UAVs is not in the closest earlier work (Fu 2023, 10.1109/jiot.2023.3236322; Malik 2020, 10.1109/jiot.2020.2967405; Kumar 2021 SP2F), but the four-tier detector and its CICIDS2017 setup repeat MTH-IDS (arXiv:2105.13289), which is not cited."
+    },
+    "matters": {
+      "answer": "partly",
+      "why": "Agriculture 4.0 security work is a real audience and the paper backs the need with FBI warnings on farm ransomware, but the result is a closed simulation with no toolkit to take, so nobody operating UAV data collection would act differently today."
+    },
+    "proven": {
+      "answer": "no",
+      "why": "The abstract's energy saving is never compared against a run without the token scheme, Section 5.2 asserts higher data collection rates and robustness to spoofing and jamming attacks that appear in no figure or table, and the detection figure comes from a generic network dataset rather than from UAV behaviour in the framework."
+    },
+    "open": {
+      "answer": "no",
+      "why": "The data availability statement asks readers to email the authors, and no code, toolkit, simulation model or energy-model parameter values are given; the only obtainable material is the third-party CICIDS2017 dataset."
+    },
+    "clean": {
+      "answer": "partly",
+      "why": "Two F1 values in Table 2 do not follow from the precision and recall printed beside them, that table's numbers track an earlier paper's table with the columns shifted, Table 3 lists 5-15 UAVs while Figures 8 and 9 run to 600, and the memory percentages do not match Figure 8; the headline accuracy is consistent and there is no retraction."
+    }
+  },
+  "evidence": [
+    {
+      "quote": "The results show a 99.7% accuracy in detecting intrusions. Moreover, due to ... token-based elimination, the system is able to conserve energy.",
+      "where": "Abstract, page 1",
+      "note": "The two main claims. The accuracy is measured; no measurement anywhere compares energy use with and without the token scheme."
+    },
+    {
+      "quote": "The simulation results show that the proposed framework can achieve higher data collection rates and better energy efficiency compared to existing methods.",
+      "where": "Section 5.2, page 15",
+      "note": "No figure or table compares the framework with another method. Table 2 compares detection scores only, and Figures 5 to 11 show the proposed system alone."
+    },
+    {
+      "quote": "The simulation model is also used to evaluate the robustness of the system under different types of attacks, such as denial of service attacks, spoofing attacks, and jamming attacks.",
+      "where": "Section 5.2, page 15",
+      "note": "Spoofing and jamming are not in the threat model of Section 3.4, which lists DDoS, heart bleed, brute force and infiltration, and no result for either is reported."
+    },
+    {
+      "quote": "Data Availability Statement: The data may be requested by reaching out to authors through email.",
+      "where": "Back matter, page 20",
+      "note": "The toolkit of contribution 1, the AnyLogic model and the values of the energy parameters P1 to P5 are not given. Only CICIDS2017, a third-party dataset, is reachable: https://www.unb.ca/cic/datasets/ids-2017.html answered HTTP 200 on 2027-01-01."
+    },
+    {
+      "quote": "In our proposed framework, we used the CICIDS2017 dataset to evaluate the performance of our UAV-assisted intrusion detection system. ... The AnyLogic simulator was used to generate synthetic network traffic data for testing our intrusion detection system.",
+      "where": "Section 5.2, page 16",
+      "note": "Two sentences on the same page give different sources for the data behind the detection result, and no UAV-to-UAV behaviour log, of the kind Section 4.4.2 says the model is trained on, is described or reported."
+    },
+    {
+      "quote": "DC [70] 98.55 98.22 99.59 0.983 34,986",
+      "where": "Table 2, page 15",
+      "note": "2 x 98.22 x 99.59 / (98.22 + 99.59) = 98.90, so the F1 beside them would be 0.989, not 0.983. Same for PCA-RF [71] 99.60 and 99: 2 x 99.60 x 99 / (99.60 + 99) = 99.30, that is 0.993, not the 0.996 printed."
+    },
+    {
+      "quote": "SU-IDS [44] 99.13 99.65 98.60 0.991 15,243",
+      "where": "Table 2, page 15",
+      "source_url": "https://arxiv.org/abs/2105.13289",
+      "source_quote": "KNN [11] 96.3 96.2 6.3 0.963 15243.6 ... SU-IDS [26] 99.13 99.65 1.4 - - ... DBN [79] 98.95 95.82 4.19 0.9581 - ... Multi-SVM [82] 98.55 98.22 0.41 0.983 34896.5 ... PCA-RF [83] 99.6 99.6 1.0 0.996 -",
+      "note": "In that earlier table the columns are Acc, DR, FAR, F1, time: 15243.6 s belongs to KNN and SU-IDS has no time, and the Recall column here equals 100 minus that table's FAR in four rows (1.4 to 98.60, 4.19 to 95.81, 0.41 to 99.59, 1.0 to 99). The 34,986 s here reads 34896.5 there."
+    },
+    {
+      "quote": "STDG [53] 99.13 98.60 98.70 0.986 1848",
+      "where": "Table 2, page 15",
+      "source_url": "https://arxiv.org/abs/2105.13289",
+      "source_quote": "RF [11] 98.82 98.8 0.145 0.988 1848.3 ... STDeepGraph [27] 99.4 98.6 1.3 - -",
+      "note": "In the earlier table STDeepGraph's accuracy is 99.4 with no time reported, while 1848.3 s is the time of RF and 99.13 is the accuracy of SU-IDS."
+    },
+    {
+      "quote": "the first tier consists of four tree-based machine learners namely decision tree, random forest, extra tree, and extreme gradient boost, which are used ... to identify known attacks",
+      "where": "Section 4.4.2, page 13",
+      "source_url": "https://arxiv.org/abs/2105.13289",
+      "source_quote": "training four tree-based machine learners as the first tier of the proposed MTH-IDS: DT, RF, ET, XGBoost. In the second tier, a stacking ensemble model and the BO-TPE method are used to further improve the intrusion detection accuracy by combining the output of the four base learners from the first tier and optimizing the learners. ... a cluster-labeling (CL) k-means model as the third tier ... The fourth tier of the MTH-IDS comprises the BO-GP method and two biased classifiers used to optimize the model and reduce the classification errors of the CL-k-means.",
+      "note": "The whole four-tier design, the k-means cluster sampling, the information gain and correlation feature selection, the KPCA step and the CICIDS2017 evaluation follow this 2021 paper, which the article does not cite. The wording is reworked: the longest run of identical words between the two is ten."
+    },
+    {
+      "quote": "it can detect intrusions with 99.77% accuracy, with an F1 score of 0.1055 RMSE and a 99.81% R-squared score",
+      "where": "Section 7, page 19",
+      "note": "0.1055 is the root mean square error given in Section 5.1, not an F1 score; the F1 for the proposed model is 0.997 in Table 2."
+    },
+    {
+      "quote": "With 200 UAVs, only 4.5% of memory is utilized, whereas with 400 UAVs, 6.4% of memory is used.",
+      "where": "Section 5.2, page 16",
+      "note": "Figure 8 is drawn in GBs, about 0.43 GB at 200 UAVs and 0.62 GB at 400 (read on the rendered page), which on the 8 GB machine of Table 3 is 5.4% and 7.8%."
+    },
+    {
+      "quote": "UAVs 5–15",
+      "where": "Table 3, page 15",
+      "note": "Figures 8 and 9 plot memory and CPU against Number of UAVs from 50 to 600 and Figure 10 uses 10, 15 and 20 UAVs, so the stated range and the reported runs do not agree; the caption of Figure 8 reads Memory utilization with increasing sensors while its axis reads Number of UAVs."
+    }
+  ],
+  "looked_at": "Full text, both tables, all 11 figures (pages 14, 17 and 18 rendered and read as images), the references and the back matter. Recalculated the F1 column of Table 2 and the memory percentages against Figure 8 and the 8 GB machine in Table 3 in Python, and checked the rotary-wing energy model of reference 65 numerically. Searched 8 distinctive sentences in Europe PMC open-access full text and Crossref: no match; Europe PMC holds open-access full text only, so this is not proof of originality. Looked up 12 references in Crossref and arXiv: 11 found, only the Muchiri and Kimathi conference paper (reference 27) not indexed. Checked Crossref update-to for the DOI: no retraction. Tried 4 links with curl: the CICIDS2017 page and the BBC article answer 200, anylogic.com and beefmagazine.com answer 403 to an automated request. For earlier work, searched Crossref, Europe PMC and arXiv, read the full text of MTH-IDS (arXiv:2105.13289) and compared it word by word with this paper in Python; for Fu 2023 and Malik 2020 only the indexed records were available, both are paywalled. No WebSearch was used.",
+  "agent": "claude-opus-5-5",
+  "date": "2027-01-01",
+  "picked": "chosen"
+}

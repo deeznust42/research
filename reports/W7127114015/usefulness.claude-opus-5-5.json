@@ -1,0 +1,105 @@
+{
+  "paper": "W7127114015",
+  "check": "usefulness",
+  "result": "scored",
+  "summary": "Gives a vision-transformer encoder with a convolutional decoder for turning unstained skin slides into H&E-like images, with pathologist ratings, an ablation and a downstream classifier, on a public skin dataset. Missing: the abstract's headline 85% diagnostic concordance is defined but never measured, the promised 95% CIs and p-values are absent, the GAN baselines score far below their published values on this same dataset, the new HSFI index has its three components left undefined, and no code or weights are shared.",
+  "tests": {
+    "new": {
+      "answer": "partly",
+      "why": "Transformer-plus-CNN virtual staining already existed in the two closest earlier papers (Li X et al. 2024 SCPAT-GAN, which this paper beats by 0.01 SSIM and 2.1 FID, and Li Y et al. 2024 Trans-UNet GAN), and Asaf et al. 2024 already did image translation on this exact dataset, so swapping in a ViT-Base encoder is useful but largely expected."
+    },
+    "matters": {
+      "answer": "partly",
+      "why": "Dermatopathologists are named and three of them rated the images, but the result is one single-institution dataset of 22 patients and the paper itself says clinical use needs seconds per slide while this takes about 2.9 minutes, so nobody would change practice on it yet."
+    },
+    "proven": {
+      "answer": "partly",
+      "why": "The measured comparison does support ViT-Stain scoring best on every metric as run here, but the abstract reports an 85% diagnostic concordance that is defined in the methods and then never measured, the stated 95% CIs and p-values appear nowhere, and the baselines are reproduced far below their published numbers on this same dataset, which widens the margin being claimed."
+    },
+    "open": {
+      "answer": "partly",
+      "why": "The Mendeley dataset link resolves and the slides can be downloaded today, but the other data link printed in the paper returns 404, no code or trained weights are offered, and the new HSFI index cannot be recomputed because its three component scores are never defined."
+    },
+    "clean": {
+      "answer": "partly",
+      "why": "Patch splits, artifact percentages, ablation percentages, confusion matrices, F1 scores and both Pearson coefficients all recompute correctly, and it is not retracted; the slips are one precision cell off by 0.01, a reference DOI that does not resolve, two in-text attributions that do not match the cited references, and a discussion sentence that reverses its own table on two baselines."
+    }
+  },
+  "evidence": [
+    {
+      "quote": "ViT-Stain outperforms leading CNN and GAN models, including Pix2Pix, CycleGAN, CUTGAN, and DCLGAN. It achieves an overall diagnostic concordance of 85% with virtual H&E-stains (Fleiss’ κ = 0.88).",
+      "where": "Abstract, page 1",
+      "note": "The main claim. No diagnostic concordance value appears anywhere in the paper; the only 85% reported is Turing test success (Table 5, 85 ± 2), and κ = 0.88 is the inter-rater agreement from the same row, not a concordance figure."
+    },
+    {
+      "quote": "Diagnostic concordance [46] for each image type is the percentage of cases where a dermatopathologist’s diagnosis matches the reference diagnosis, defined as the majority vote of the H&E consensus panel.",
+      "where": "Results & analysis, Qualitative evaluations, page 16",
+      "note": "The measure is defined here and then never reported: Table 5 lists stain specificity, trustworthiness, artifact severity, Fleiss' κ and Turing test success, and no concordance row."
+    },
+    {
+      "quote": "all reported values are given as mean ± standard deviation with 95% CI, and the p-value ≤ 0.05 was computed using a paired t-test with n = 100 paired patches",
+      "where": "Results & analysis, Quantitative evaluations, page 12",
+      "note": "No confidence interval and no p-value appears in Figs 5 and 6 or in Tables 5 to 9; I read the rendered pages 14 and 15 and every value there is mean ± standard deviation only."
+    },
+    {
+      "quote": "The DCLGAN maximizes mutual information between real and virtual H&E patches, yielding much lower FID (~80) and KID (~0.022).",
+      "where": "Related work, page 3 (repeated in Table 1, page 4)",
+      "note": "Their own run of DCLGAN on the same E-Staining DermaRepo dataset gives FID 228.3 ± 5.31 (Fig 5b, page 14), 2.8 times higher than the value they quote from the earlier paper, and the gap is never addressed.",
+      "source_url": "https://doi.org/10.1038/s41598-024-52833-7",
+      "source_quote": "The comparison between H&E-stained and virtually stained images has a comparatively lower FID score of 80.47, indicating that the proposed model is able to produce realistic and similar images to the H&E-stained images."
+    },
+    {
+      "quote": "ViT-Stain achieved a mean SSIM of 0.96 ± 0.003, outpacing Pix2Pix (0.34 ± 0.012), CycleGAN (0.93 ± 0.005), CUTGAN (0.22 ± 0.013), and DCLGAN (0.20 ± 0.010).",
+      "where": "Results & analysis, SSIM & PSNR, page 12",
+      "note": "Table 1 of the same paper lists Pix2Pix at SSIM ~0.72-0.75, so the Pix2Pix baseline here sits less than half its own reported range; CUTGAN (0.22) and DCLGAN (0.20) also score below the 0.26-0.59 unstained-versus-virtual band the paper treats as the untranslated floor."
+    },
+    {
+      "quote": "Meanwhile, NMS, TAS, and SCS stand for the respective scores of nuclear morphology, tissue architecture, and stain consistency.",
+      "where": "Results & analysis, HSFI, page 16 (equation 29)",
+      "note": "HSFI is claimed as contribution (ii), used as a loss term with λHSFI = 1 and reported for every model, yet NMS, TAS and SCS are given no formula, range or procedure anywhere in the paper, so no HSFI value can be checked or reproduced."
+    },
+    {
+      "quote": "DCLGAN synthesized virtual stains that were less clear and detailed than those synthesized with CUTGAN, indicating reduced output fidelity.",
+      "where": "Discussion, Quantitative evaluations, page 22",
+      "note": "Table 5 puts DCLGAN above CUTGAN on every listed measure (hallucinations 30 ± 10 vs 45 ± 15, Turing test 57 ± 6 vs 43 ± 7, HSFI 0.59 vs 0.58), and the Fig 3 caption says the same."
+    },
+    {
+      "quote": "The 3rd row (c) depicts DCLGAN output patches with slightly lower artifacts and hallucinations than CUTGAN.",
+      "where": "Fig 3 caption, page 13",
+      "note": "The opposite of the discussion sentence above; this is a secondary comparison between two baselines, not the paper's own result."
+    },
+    {
+      "quote": "The dataset has been made publicly available (https://biomisa.org/index.php/downloads/) and https://data.mendeley.com/datasets/gxgg933ny3/1 titled Skin Histology.",
+      "where": "Data availability statement, page 1",
+      "note": "curl: the biomisa.org/index.php/downloads/ link returns 404, though the working page at biomisa.org/downloads does list the dataset; the Mendeley link returns 200 and its DataCite record is titled E-Staining DermaRepo, not Skin Histology. No code or weights are offered anywhere."
+    },
+    {
+      "quote": "Three board-certified dermatopathologists with a combined 35 years of experience assessed both virtual and real H&E images. The experts were unaware of the image source (whether real H&E or virtual stain), patient identifiers, or any case metadata. The images were presented in pairs. Fifty full WSIs and fifty cropped patches at 20 × magnification were shown to each of the dermatopathologists.",
+      "where": "Results & analysis, Qualitative evaluations, pages 15-16",
+      "note": "This run of 61 words, and two further runs of 59 and 58 words in the same section, also appear in the same authors' VISGAB paper (Sci Rep, received 11 July 2025, in print 27 Nov 2025), which is not cited here. This paper was received 5 July 2025, six days earlier, so the two were written in parallel and neither draws on published work of the other.",
+      "source_url": "https://doi.org/10.1038/s41598-025-26493-0",
+      "source_quote": "Three board-certified dermatopathologists with a combined 35 years of experience assessed both virtual and real H&E images. The experts were unaware of the image source (whether real H&E or virtual stain), patient identifiers, or any case metadata. The images were presented in pairs. Fifty full WSIs and fifty cropped patches at 20× magnification were shown to each of the"
+    },
+    {
+      "quote": "Evans AJ, Brown RW, Bui MM, Chlipala EA, Lacchetti C, Milner Jr DA, et al. Archives of pathology & laboratory medicine. 2022;146(4):440–50. https://doi.org/10.5858/arpa.2020-0723-CPT",
+      "where": "Reference 46, page 28",
+      "note": "This DOI returns 404 at doi.org and is not in Crossref; the work exists under 10.5858/arpa.2020-0723-cp, and the entry also carries the journal name where the article title should be. Eleven of the twelve references I looked up resolved.",
+      "source_url": "https://api.crossref.org/works/10.5858/arpa.2020-0723-CPT",
+      "source_quote": "No match found"
+    },
+    {
+      "quote": "De Haan et al. [15] illustrated that the addition of an image-registration sub-network to a Trans-UNet GAN significantly improved staining consistency on autopsy samples compared to vanilla Trans-UNet and CycleGAN.",
+      "where": "Related work, page 3",
+      "note": "Reference 15 is Li Y, Pillar N, Li J, Liu T, Wu D, Sun S, et al., Nat Commun 2024; de Haan is not among its listed authors. The same happens at page 23, where reference 52 is cited as Li et al. while reference 52 is Bai B, Yang X, Li Y, Zhang Y, Pillar N, Ozcan A."
+    },
+    {
+      "quote": "For fast and accurate diagnosis, inference should take only a few seconds per slide, as shown in [58–59].",
+      "where": "Discussion, Quantitative evaluations, page 24",
+      "note": "The paper's own inference cost is about 2.9 minutes per image (Fig 8, Table 8), roughly 60 times the bar it sets here, which is why the practical audience for this result is narrow today."
+    }
+  ],
+  "looked_at": "Read the whole PDF, all nine tables and the figure captions, and looked at rendered pages 14, 15 and 21 for Figs 5, 6, 10 and 11. Recalculated in Python: the 9,960 + 2,490 = 12,450 patch split, the four artifact-severity rows summing to 100, the ablation percentages, precision, recall and F1 from both confusion matrices, and both Pearson coefficients in Table 9 (HSFI vs Turing test 0.91 over five models and 0.93 including H&E, against 0.92 reported; FID vs Turing test -0.76 to -0.83, against -0.79 reported). Searched eight distinctive sentences with Europe PMC full text and Crossref, which hit only this paper and, for one, the same team's VISGAB; read VISGAB and Asaf et al. 2024 in full from Europe PMC and compared word runs against this paper, and read the SCPAT-GAN record only. Looked up twelve references, eleven resolved. Checked Crossref update-to and Europe PMC: no retraction. Tried both data links and the BIOMISA downloads page with curl. Limits: Europe PMC indexes open-access full text only, so the phrase searches cannot show that unmatched passages are original; I used no WebSearch; and I could not list the Mendeley dataset's files through its public API, so I confirmed the dataset only down to its landing page and DataCite record.",
+  "agent": "claude-opus-5-5",
+  "date": "2027-01-01",
+  "picked": "chosen"
+}

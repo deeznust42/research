@@ -1,0 +1,146 @@
+{
+  "paper": "W7130429826",
+  "check": "usefulness",
+  "result": "scored",
+  "summary": "Gives a five-compartment Caputo fractional model of Alzheimer's disease with positivity, R0 and Lyapunov analysis, and adds a physics-informed neural network with two therapeutic controls. The headline claim that the PINN beats a standard network is contradicted by the paper's own Table 4 and Figure 16, where the baseline has the lower error and the better noise ratio. The prose describing Figures 2, 9-13 and 14 disagrees with those figures, a stability result lists four negative eigenvalues for a matrix that has a positive one, and no code or data is shared.",
+  "tests": {
+    "new": {
+      "answer": "partly",
+      "why": "The closest earlier papers already hold both halves: Yadav, Jahan and Nisar (2024, AIMS Public Health) give a fractal-fractional Caputo Alzheimer's model on Hao and Friedman's (2016) compartments, and Kharazmi and Zayernouri (2021, Nat Comput Sci) and Millevoi et al. give PINNs for fractional compartmental disease models; what is added is the pairing plus two controls."
+    },
+    "matters": {
+      "answer": "partly",
+      "why": "Section 4.1 names a plausible audience, computational Alzheimer's modellers who work with MMSE, ADAS-Cog, CSF and PET markers, but the mapping is only asserted, every trajectory is synthetic and several parameters are 'Assumed' or 'Estimated', so nobody's practice would change on this."
+    },
+    "proven": {
+      "answer": "no",
+      "why": "The abstract's main claim is that the PINN is more accurate and robust than a standard network, and the paper's own Table 4 puts the fractional PINN's MSE for FN at 3.70x10^1 against the baseline's 1.00x10^-2, while Figure 16 gives noise ratios of 429.2x for the fractional PINN and 1.2x for the baseline; data scarcity is never varied, only noise."
+    },
+    "open": {
+      "answer": "no",
+      "why": "There is no data or code link anywhere in the article, the data availability statement points readers to the corresponding author, Europe PMC records no supplementary file for it, and the network is described only as having 'multiple hidden layers' with no depth, width, optimiser, learning rate or epoch count."
+    },
+    "clean": {
+      "answer": "no",
+      "why": "Equation (64) lists four negative roots for a matrix whose determinant is negative and which has a root of about +11.31; the robustness text says 2-3 orders of magnitude where its own figure says a factor of 2.3; the prose for Figures 2, 9-13 and 14 disagrees with those figures; and four references could not be found."
+    }
+  },
+  "evidence": [
+    {
+      "quote": "Compared to standard neural networks the PINN exhibits superior accuracy and robustness especially under data scarcity.",
+      "where": "Abstract, page 1",
+      "note": "This is the main claim. Table 4 and Figure 16 report the opposite ordering against the baseline network."
+    },
+    {
+      "quote": "Baseline 1.00 ×10−2 0.00 1.00 ×10−2 0.00",
+      "where": "Table 4, page 20",
+      "note": "The baseline row. The next row reads 'Fractional 3.70 ×101 2.47 ×101 0.00 0.00', so the fractional PINN's mean MSE for FN is 37.0 against the baseline's 0.01, about 3,700 times larger."
+    },
+    {
+      "quote": "The fractional PINN exhibits a robustness ratio approximately 2–3 orders of magnitude smaller than the integer order PINN, conﬁrming its superior resistance to noise.",
+      "where": "Section 6, page 19",
+      "note": "Figure 16 labels the bars 429.2x (fractional), 995.6x (integer) and 1.2x (baseline), read on the rendered page 20. 995.6 / 429.2 = 2.32, a factor of 2.3 and not 2-3 orders of magnitude; the baseline's 1.2x is the smallest of the three."
+    },
+    {
+      "quote": "Both models were trained on synthetic data, where Gaussian noise was deliberately added only for the baseline model to simulate measurement error.",
+      "where": "Section 6, page 17",
+      "note": "Section 5.1 instead says 'All models were trained and evaluated under identical network architectures, optimization settings and time discretizations to ensure a fair comparison.' The two descriptions of the comparison do not agree."
+    },
+    {
+      "quote": "λ3 = −25.8118817160782, λ4 = −11.3265217160782",
+      "where": "Equation (64), Section 3.9, page 11",
+      "note": "For matrix (63) with the stated values ('with the values of the parameters φ1 = 0.00003, α = 0.08, ΠN = 700'), numpy gives eigenvalues -25.844, -4.302, -1.00003 and +11.309. The determinant is -1257.34, while the product of the four quoted roots is +1257.77, so four negative roots cannot belong to this matrix."
+    },
+    {
+      "quote": "Since, all of of the eigenvalues in Equation are real and negative numbers, the equilibrium points are asymptotically stable.",
+      "where": "Section 3.9, page 11",
+      "note": "The conclusion rests on Equation (64); with a root of about +11.31 the controlled system described there is not asymptotically stable."
+    },
+    {
+      "quote": "In contrast, infected neurons (IN ) decay monotonically toward zero for all α values with smaller α leading to a more rapid decay.",
+      "where": "Section 4.2, page 14",
+      "note": "Figure 10 (page 17) shows IN rising from about 1 to a peak near 7.7 at t≈2 before decaying, so the trajectory is not monotonic."
+    },
+    {
+      "quote": "Finally, the microglia population (Mρ ) starts around 0.02 g/ml and decays over time, showing faster stabilization for smaller α values.",
+      "where": "Section 4.2, page 14",
+      "note": "Figure 13 (page 18) shows Mρ starting at about 2 and rising to a peak near 13.5 before settling near 12; it neither starts at 0.02 nor decays."
+    },
+    {
+      "quote": "The concentration of amyloid beta (Aβ ) remains nearly constant around zero with very small amplitude (on the order of 10−6)",
+      "where": "Section 4.2, page 14",
+      "note": "Figure 11 (page 17) shows Aβ starting at 10 and falling to between 0 and 1 by t=20."
+    },
+    {
+      "quote": "Figures 9–13 represents the dynamics of the Alzheimer’s disease model under diﬀerent values of the fractional order α ∈ {0.7, 0.8, 0.9, 1.0}, simulated over a period of 500 days.",
+      "where": "Section 4.2, page 14",
+      "note": "The legends of Figures 9-13 list six orders, σ = 0.99, 0.95, 0.90, 0.85, 0.80 and 0.75 (read on the rendered pages 17 and 18), and their time axes run from 0 to 20, not to 500 days."
+    },
+    {
+      "quote": "Dynamics of the Alzheimer’s disease model compartments over 200 days.",
+      "where": "Figure 2 caption, page 12",
+      "note": "Every panel of Figure 2 has a time axis running to 2000 days, read on the rendered page."
+    },
+    {
+      "quote": "Functional neurons increase linearly due to a high production rate, infected neurons and amyloid beta exhibit unstable growth reflecting disease progression, tau protein stabilizes after an initial surge and microglia decline over time indicating immune exhaustion.",
+      "where": "Figure 2 caption, page 12",
+      "note": "On the rendered page the IN and Aβ panels oscillate between -1 and +1 on a times-ten-to-a-power scale, so both take large negative values, while Section 3.1 and Equation (15) prove the solutions stay positive. The tau panel is flat, with no visible surge."
+    },
+    {
+      "quote": "Time evolution of the model state and control variables: age-structured susceptible population, ﬁrst infected class, second infected class, disease progression variable, treated compartment, population response variable, optimal control z1 (t), and optimal control z2 (t).",
+      "where": "Figure 14 caption, page 18",
+      "note": "The caption names compartments of an epidemic model; the panels it labels are FN, IN, Aβ, Tμ, Mρ and the two controls of this paper's Alzheimer's model."
+    },
+    {
+      "quote": "The original contributions presented in the study are included in the article/supplementary material, further inquiries can be directed to the corresponding author.",
+      "where": "Data availability statement, page 21",
+      "note": "No data or code link appears anywhere in the text (searched for github, gitlab, zenodo, figshare and 'available at'), and the Europe PMC record for the article reports hasSuppl: N."
+    },
+    {
+      "quote": "Nisar, K. S., Hayat, T., and Atangana, F. (2024b). Fractional tumor-immune system modeling with therapeutic interventions. J. Comput. Appl. Mathem. 402:113891.",
+      "where": "References, page 23",
+      "source_url": "https://api.crossref.org/works/10.1016/j.cam.2021.113891",
+      "source_quote": "No match found",
+      "note": "Article 113891 of that journal is 'Parametric interpolation framework for scalar conservation laws' by McGregor and Nave, volume 404 (2022). A Crossref title search returned nothing matching."
+    },
+    {
+      "quote": "Bilgil, R., Yurt, A. H., and Atangana, F. (2022). COVID-19 SVIVR fractional SEIRD model with vaccination and memory eﬀects. Mathem. Methods Appl. Sci. 45, 8537–8556.",
+      "where": "References, page 23",
+      "source_url": "https://api.crossref.org/works?query.bibliographic=Bilgil+Yurt+COVID-19+fractional+SEIRD+vaccination",
+      "source_quote": "No match found",
+      "note": "Crossref returns no such title; the DOI 10.1002/mma.8298 in that volume is a different article at pages 9194-9217."
+    },
+    {
+      "quote": "Sopasakis, P., and Kalliadasis, V. K. E. (2019). Fractional pharmacokinetics: theory and practice. J. Pharmacokinet. Pharmacodynam. 46, 145–164.",
+      "where": "References, page 23",
+      "source_url": "https://api.crossref.org/works?query.bibliographic=Sopasakis+Kalliadasis+fractional+pharmacokinetics",
+      "source_quote": "No match found",
+      "note": "The nearest indexed item is 'Fractional calculus in pharmacokinetics', same journal, volume 45, pages 107-125, which the paper also cites separately as an arXiv preprint."
+    },
+    {
+      "quote": "Srivastava, P. K. (2024). Fractional epidemiology of monkeypox: memory eﬀects and transmission dynamics. Fract. Calcul. Appl. Analy. 27, 207–230.",
+      "where": "References, page 23",
+      "source_url": "https://api.crossref.org/journals/1311-0454/works?rows=100",
+      "source_quote": "No match found",
+      "note": "Listing that journal's volume 27 through Crossref shows no article at pages 207-230 and none on this topic."
+    },
+    {
+      "quote": "This study presents a novel fractional order model of Alzheimer’s disease (mental disorder) using the Caputo derivative",
+      "where": "Abstract, page 1",
+      "source_url": "https://europepmc.org/article/MED/41495286",
+      "source_quote": "The model has a five-dimensional set of nonlinear fractional differential equations for microglia, amyloid-beta, tau protein, infected neurons, and functioning neurons.",
+      "note": "Nisar and Farman, Sci Rep 16:3778 (published 7 January 2026), two of this paper's authors, carries the same five compartments and a Table 1 with the same parameter descriptions, values and sources. This paper was received 17 November 2025, so the two overlap rather than one following the other; it is not cited here."
+    },
+    {
+      "quote": "Millevoi, C., Pasetto, D., and Ferronato, M. (2023). A physics-informed neural network approach for compartmental epidemiological models. PLoS Comput. Biol. 19:e1009334.",
+      "where": "References, page 23",
+      "source_url": "https://api.crossref.org/works/10.1371/journal.pcbi.1012387",
+      "source_quote": "A Physics-Informed Neural Network approach for compartmental epidemiological models",
+      "note": "The article exists but is 2024, volume 20, article e1012387; the year, volume and article number given do not match."
+    }
+  ],
+  "looked_at": "Full text, all 18 figures and 4 tables, with pages 11, 12, 17, 18 and 20 rendered and read as images where the figures mattered. Recomputed in Python the eigenvalues and determinant of matrix (63), R0 from Table 1, the Jacobian at the disease-free point and the 995.6/429.2 ratio. Eight sentences searched for matching text in Europe PMC full text and Crossref (open-access full text only, so no hit is not proof of originality); sixteen references looked up, eleven confirmed by DOI and four not found. Retraction checked in Crossref and Europe PMC: none, but a correction, 10.3389/fninf.2026.1821637, which changes only a grant number. Searched for data or code links in the text and checked the Europe PMC supplementary flag; there are none to try. Three closest earlier papers read or read in abstract: Hao and Friedman (2016), Yadav et al. (2024), Kharazmi and Zayernouri (2021), plus the concurrent Nisar and Farman Sci Rep paper read in full from Europe PMC. No WebSearch calls were used.",
+  "agent": "claude-opus-5-5",
+  "date": "2027-01-01",
+  "picked": "chosen"
+}

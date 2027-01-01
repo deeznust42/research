@@ -1,0 +1,84 @@
+{
+  "paper": "W4403404748",
+  "check": "usefulness",
+  "result": "scored",
+  "summary": "Gives 2023 serotype data for 184 PCR-confirmed dengue cases in Islamabad and Rawalpindi (DENV-2 in 92.93%) and compares six classifiers that predict the PCR result from routine labs. The data and code are not shared, the \"external validation\" set is synthetic, and numbers disagree: three models in Table 3 have the same precision and recall but three different F1 scores, and positivity is 61.33% in the abstract and 58.48% in the discussion.",
+  "tests": {
+    "new": {
+      "answer": "partly",
+      "why": "The 2023 twin-cities serotype counts are a genuine local addition, but predicting dengue confirmation from age, sex, serology and blood counts with standard classifiers was already done on far larger cohorts by Ming et al. 2022 (8,100 febrile patients), Ho et al. 2020 (4,894 emergency patients) and Huang et al. 2020 (798 patients, same NS1/IgM/IgG and demographic inputs), none of which is cited."
+    },
+    "matters": {
+      "answer": "partly",
+      "why": "Clinicians and dengue surveillance staff in Pakistan are a real named audience with a documented need, but at 71% accuracy on a cohort that is 61% positive, and with dengue serology already among the inputs, nobody would act differently on the model."
+    },
+    "proven": {
+      "answer": "no",
+      "why": "The conclusion claims the risk of a fatal outcome can be predicted, yet the only modelled outcome is the binary PCR result, and the title's claim that SVM outperforms the others is not supported once Table 3 gives logistic regression, LightGBM and SVM the same accuracy, recall and precision."
+    },
+    "open": {
+      "answer": "no",
+      "why": "The data are \"available from the corresponding author on request\" and explicitly not public, no code is given, the synthetic validation set is not provided, and no sequence accession numbers are reported for the Sanger sequencing."
+    },
+    "clean": {
+      "answer": "no",
+      "why": "Three models in Table 3 report the same precision (0.70) and recall (1.00) but F1 scores of 0.81, 0.78 and 0.83, which one precision-recall pair cannot produce, and the positivity rate is 61.33% in the abstract and results but 58.48% in the discussion; 24 references were looked up and all exist, 8 sentences were searched with no match, and no retraction notice was found."
+    }
+  },
+  "evidence": [
+    {
+      "quote": "The SVM was the best-performing ML model for predicting RT-PCR results, with 71.4% accuracy, 97.4% recall, and 71.6% precision. Hyperparameter tuning improved the recall to 100%.",
+      "where": "Abstract, Results",
+      "note": "The main claim. In Table 3 the tuned logistic regression, LightGBM and SVM all show accuracy 0.70, recall 1.00 and precision 0.70, so the tuned SVM does not outperform them on those three metrics."
+    },
+    {
+      "quote": "Logistic regression ... 0.70 1.00 0.70 0.81 ... LightGBM ... 0.70 1.00 0.70 0.78 ... SVM (RBF kernel) ... 0.70 1.00 0.70 0.83",
+      "where": "Table 3, Comparison of evaluation metrics of various classification algorithms based on hyperparameter tuning",
+      "note": "F1 = 2PR/(P+R). With P = 0.70 and R = 1.00, F1 = 0.824. Allowing for rounding (P in 0.695-0.705, R in 0.995-1.000) F1 can only fall between 0.818 and 0.827, so 0.81 and 0.78 cannot follow, and three rows with identical accuracy, recall and precision cannot have three different F1 scores. The same column gives XGBoost, random forest and CatBoost 0.65, 0.68 and 0.77 where P = 0.69 and R = 0.97 give 0.806."
+    },
+    {
+      "quote": "Decisively, the assessment of a patient's infection status, and the risk of a fatal disease outcome during the course of the disease can be accurately predicted through ML models ahead of DENV PCR results.",
+      "where": "Section 5, Conclusion and Limitation",
+      "note": "Severity and death are never recorded or modelled. Section 2.7.1 states the only outcome: \"The outcome variable was the dengue PCR result, which is a binary variable indicating the presence (positive) or absence (negative) of the DENV in the patient's blood sample.\""
+    },
+    {
+      "quote": "The total number of tests performed was 300, out of which, 184 came positive contributing to 58.48% of infection.",
+      "where": "Section 4, Discussion",
+      "note": "184 / 300 = 61.33%, which is what the abstract and Section 3.1 give: \"Of the 300 patients, 184 (61.33%) were PCR positive.\" 58.48% matches no denominator in the paper."
+    },
+    {
+      "quote": "the ratio of negative to positive results is approximately 1:1.86, meaning the minority class (negative results) makes up about 35% of the data",
+      "where": "Section 3.2, page of Table 1",
+      "note": "300 - 184 = 116 negatives. 116 / 300 = 38.67%, and 184 / 116 = 1.586, so the ratio is about 1:1.59 and the minority class is about 39%, not 35%. The 35% figure is repeated in Section 4."
+    },
+    {
+      "quote": "21–40 years, 79 (29.04%); 31–40 years, 53 (19.48%)",
+      "where": "Section 3.1, age distribution",
+      "note": "The six age groups total 79 + 53 + 51 + 42 + 38 + 9 = 272, and each percentage is that count over 272, which is neither the 300 patients nor the 184 positives. The first two labels also overlap; Section 4 calls the group of 79 \"21-30 years\"."
+    },
+    {
+      "quote": "the mean platelet and leukocyte counts and the hematocrit percentages were 75,447%, 4189.02%, and 46.05%, respectively",
+      "where": "Abstract, Results",
+      "note": "Platelet and leukocyte counts are cell counts, not percentages; Section 3.1 gives the same figures as counts, 75,447 (10,800-97,000) and 4189.02 (300-9300)."
+    },
+    {
+      "quote": "To assess the generalizability of the SVM model, we utilized a synthetic external dataset consisting of 200 samples. This external validation was crucial to ensure the model's applicability in different clinical settings beyond the initial study cohort. The validation process demonstrated that the SVM model maintained high accuracy and recall, indicating its effectiveness in real-world applications.",
+      "where": "Section 2.9, Algorithms' Selection Logic",
+      "note": "A synthetic dataset carries no information about other clinical settings, so it cannot show real-world applicability. Table 2's own numbers are internally consistent: 2 x 0.76 x 0.80 / 1.56 = 0.78, the reported F1."
+    },
+    {
+      "quote": "The data that support the findings of this study are available from the corresponding author on request. The data are not publicly available due to privacy or ethical restrictions.",
+      "where": "Data Availability Statement",
+      "note": "No repository, no code and no accession numbers; the word accession, and the names of the usual repositories, appear nowhere in the full text."
+    },
+    {
+      "quote": "Firstly, the challenge of a small sample size (n = 300) is a significant concern in ML research, as it can restrict the model's ability to generalize effectively.",
+      "where": "Section 4, Discussion",
+      "note": "Performance is reported from a single 70/30 split with no cross-validation or confidence interval, so the 0.71 against 0.70 accuracy gap behind the title's claim is about one patient in a test set of roughly 90."
+    }
+  ],
+  "looked_at": "Full JATS text from Europe PMC (PMC11493476), all three tables and all eight figure captions; the Wiley PDF link returns 403. Recalculated in Python: every F1 in Tables 2 and 3 from its own precision and recall, the serotype, sex, age-group and detection-method percentages, the positivity rate and the class ratio. Searched 8 distinctive sentences with Europe PMC open-access full text and Crossref: only this paper came back, which is not proof of originality because Europe PMC holds open-access full text only. Looked up 24 of the 27 references by DOI in Crossref and all exist; the other three are web pages, of which the NCBI BLAST and Complete Blood Count links return 200 and the CDC Yellow Book link returns 403 to a script. Crossref shows no update-to and Europe PMC no retraction. Read the abstracts of the three closest earlier papers (Ming et al. 2022 Front Digit Health, Ho et al. 2020 and Huang et al. 2020 PLoS Negl Trop Dis). No data or code link exists to try. The detector was not run.",
+  "agent": "claude-opus-5-5",
+  "date": "2027-01-01",
+  "picked": "chosen"
+}

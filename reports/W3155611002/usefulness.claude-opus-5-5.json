@@ -1,0 +1,76 @@
+{
+  "paper": "W3155611002",
+  "check": "usefulness",
+  "result": "scored",
+  "summary": "Gives a worked semi-analytical solution for Ag-CuO/water hybrid nanofluid over a thin moving needle with chemical reaction and viscous dissipation, with tables comparing CuO against CuO + Ag. The Hall current of the title enters only as a fixed 1/(1+m^2) factor: m = 0.4 throughout, never varied and absent from the parameter table. No convergence check, residual or comparison with published results is given, no figure carries parameter values, and one statement about the Sherwood number disagrees with the table it points to.",
+  "tests": {
+    "new": {
+      "answer": "no",
+      "why": "The needle plus Buongiorno plus hybrid-nanofluid template is already in Waini, Ishak and Pop (Mathematics 8:612, 2020), Hamid (J Mater Res Technol 9:11220, 2020) and Ahmad, Mustafa and Hina (Chin J Phys 55:1264, 2017); here the pair becomes Ag-CuO with properties from reference 39 and a 1/(1+m^2) factor is added, and that one new ingredient is never varied, so the trends are the expected ones."
+    },
+    "matters": {
+      "answer": "partly",
+      "why": "Others modelling needle and slender-body boundary layers can reuse the Ag-CuO formulation, but the users named are whole industries (glass making, food processing, air flow past an aircraft) with no cited need, and qualitative trend curves with no parameter values would not change a design."
+    },
+    "proven": {
+      "answer": "partly",
+      "why": "The figures do show the trends the abstract lists, but the solution is reported with no convergence-control parameter, order of approximation or residual, no comparison against any published numerical result, and no parameter values on any figure, while the Hall current named in the title and abstract is never varied in a single figure or table."
+    },
+    "open": {
+      "answer": "partly",
+      "why": "The only shared item is the S1 Nomenclature file, which downloads; the governing equations and the property values in Tables 2 and 3 would let someone re-solve the problem, but no code is given and the solution settings are incomplete, since the two constants in the initial guesses of Eq (14) are never defined."
+    },
+    "clean": {
+      "answer": "partly",
+      "why": "Twelve references were looked up and all exist, there is no retraction, and eight sentences searched brought back only this paper; the slips are secondary: Table 6's Sherwood numbers fall where the text says they expand, the skin-friction discussion points at Table 3 instead of Table 4, and a Prandtl claim cites a table with no Prandtl column."
+    }
+  },
+  "evidence": [
+    {
+      "quote": "The needle is placed horizontally in nanofluid with an application of Hall current and viscous dissipation.",
+      "where": "Abstract, page 1",
+      "note": "The Hall parameter enters the model only through the factor 1/(1+m^2) in Eqs (8) and (9)."
+    },
+    {
+      "quote": "Impact upon skin friction coefficient f”(c) when Pr = 7, ϕ1 = 0.02 = ϕ2, m = 0.4.",
+      "where": "Table 4 caption, page 15",
+      "note": "This is the only value of m printed anywhere. Table 1, which lists the eight emerging parameters (Pr, Nb, Nt, Ec, M, Le, K, ε), has no entry for m, and no figure or table varies it, so the Hall current of the title carries no result."
+    },
+    {
+      "quote": "We observed from the above stated and other similar literature that many studies have been presented for heat transfer regarding nanofluid flow upon a needle, but very few studies are available for hybrid nanofluid flow over a needle in the presence of different effects of surrounding medium.",
+      "where": "Section 1, page 4",
+      "note": "Hybrid nanofluid over a thin needle with surrounding effects is the subject of Waini, Ishak and Pop 2020 (reference 5) and Hamid 2020 (reference 29), and of a companion paper by the same group with the same dimensionless energy equation, submitted 11 January 2021 and published 13 April 2021.",
+      "source_url": "https://doi.org/10.1038/s41598-021-86968-8",
+      "source_quote": "In this work, the thermal analysis for bio-convective hybrid nanofluid flowing upon a thin horizontally moving needle is carried out."
+    },
+    {
+      "quote": "It is also revealed from these tables that the skin friction reduces whereas Nusselt and Sherwood numbers expand for increasing values of emerging parameter (ε).",
+      "where": "Section 4.4, page 11",
+      "note": "Table 6 disagrees for the Sherwood number: the CuO column reads 2.71848 at ε = 0.2 and 2.52108 at ε = 0.3, and the CuO + Ag column 2.719510 then 2.543410, so both fall over that step instead of expanding."
+    },
+    {
+      "quote": "Due to increase in resistive forces for corresponding increase in magnetic parameter the values of friction also enhances as shown in Table 3.",
+      "where": "Section 4.4, page 11",
+      "note": "Table 3 holds the thermophysical property values of Ag, CuO and water; the skin-friction numbers are in Table 4."
+    },
+    {
+      "quote": "Similarly with increase in Prandtl number the thermal characteristics reduce and hence Nusselt number drops down",
+      "where": "Section 4.4, page 11",
+      "note": "Table 5 has columns for c, ε, ϕ1 = ϕ2, M, Ec, Nb and Nt and no Prandtl column, so the Prandtl statement has no numbers behind it in that table; only the Eckert part can be read there (7.78790 at Ec = 2 rising to 10.44528 at Ec = 7 for CuO)."
+    },
+    {
+      "quote": "To employ this method we need some initial guess for solution of Eqs (8–10), these initial guesses are stated below",
+      "where": "Section 3, page 7",
+      "note": "Section 3 ends four equations later at the Taylor expansion, Eq (17). No convergence-control parameter, order of approximation, residual error or comparison with an earlier published solution is given, and the two constants in the initial guesses of Eq (14) are used but never defined. Read on the rendered page 7 as well as in the extracted text."
+    },
+    {
+      "quote": "All relevant data are within the paper.",
+      "where": "Data Availability statement, page 1",
+      "note": "The one downloadable item is S1 Nomenclature (fetched 2027-01-01, HTTP 200, 71,033 bytes, .docx); it lists a Peclet number, which this paper never uses, and no Hall parameter. No code and no solution files are offered."
+    }
+  ],
+  "looked_at": "Full text, all six tables, all fifteen figures and the reference list; pages 6, 7, 9, 13, 14 and 15 re-rendered as images to read the equations, figures and table signs. Table 4, 5 and 6 columns checked by hand against every trend claim in Section 4.4; Eq (13) re-derived from Eq (12) and the similarity variables of Eq (6); Eq (9) compared term by term with the same group's companion paper. Eight distinctive sentences searched with Europe PMC full text and Crossref: every hit was this paper itself. Twelve references looked up in Crossref, all twelve found. Crossref update-to checked: no retraction. The S1 supporting file downloaded and read. Three closest earlier papers and the companion paper read. Limits: Europe PMC indexes open-access full text only, so an empty sentence search is not proof a passage is original; no web search engine was used, only Crossref, Europe PMC and arXiv; the figures print no parameter values, so their curves could not be matched to the table entries.",
+  "agent": "claude-opus-5-5",
+  "date": "2027-01-01",
+  "picked": "chosen"
+}

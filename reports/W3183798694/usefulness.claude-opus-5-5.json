@@ -1,0 +1,89 @@
+{
+  "paper": "W3183798694",
+  "check": "usefulness",
+  "result": "scored",
+  "summary": "Works out circular orbits, ISCO and OSCO, accretion efficiency and epicyclic frequencies for the already published Schwarzschild-de Sitter metric with perfect fluid dark matter, and fits the twin peak QPOs of GRS 1915+105. The orbit and frequency equations and the QPO fit all reproduce on recomputation. Missing: the fitted cosmological constant is about 10^40 times the value the paper itself quotes, and two figures disagree with the paper's own equations on the Keplerian frequency and on where an ISCO exists.",
+  "tests": {
+    "new": {
+      "answer": "partly",
+      "why": "The metric comes from references [38,76], and the closest earlier papers already give most of the outcome: arXiv:2004.06811 and Phys. Rev. D 102, 104062 (dark matter shrinks the ISCO and mimics Kerr spin) and Phys. Rev. D 101, 024050 (ISCO and OSCO with positive Lambda, uncited). Adding Lambda gives one result they lack: stable orbits above the limit Lambda M^2 = 4/5625."
+    },
+    "matters": {
+      "answer": "partly",
+      "why": "A concrete audience is named, twin peak QPO modellers working on microquasars, and a real object is fitted. But the fit needs Lambda/M^2 = 4e-4, which for 10 solar masses is 1.8e-12 per square metre, about 10^40 times the 10^-52 per square metre the paper itself quotes, so no observer would act on the numbers. The value left is the method for other theorists."
+    },
+    "proven": {
+      "answer": "partly",
+      "why": "The orbital results hold: the horizon, angular momentum, energy, ISCO, Keplerian and radial frequency expressions check out symbolically, and the best fit values reproduce the observed frequencies to 0.4 Hz. But two frequencies are matched with three free parameters, and the object is modelled as non-rotating although the cited source of the data is about its rapid spin."
+    },
+    "open": {
+      "answer": "na",
+      "why": "An analytic and numerical study with no data, code or materials to share; the published version states that the manuscript has no associated data. Everything needed is in the equations, and Figs. 3, 7, 8, 10 and the four QPO fits were reproduced from them."
+    },
+    "clean": {
+      "answer": "no",
+      "why": "Fig. 9 puts the Keplerian frequency near 77 Hz at r = 2M, below the 168 Hz the same paper reports at r = 6.34M and below the radial frequency in Fig. 10, which cannot hold. Fig. 7 draws the ISCO efficiency for Lambda = 8e-4 from lambda = 0 to about 0.47, where Eq. (22) gives an ISCO only between 0.05 and 0.23. Eleven references looked up, ten found; no retraction; no matching text found."
+    }
+  },
+  "evidence": [
+    {
+      "quote": "We find the corresponding values of the black hole parameters which could best fit and explain the observed twin peak QPO object GRS 1915+109 from microquasars",
+      "where": "Abstract, page 1",
+      "note": "Main claim. Recomputed: at r/M = 6.3365, lambda = 0.24877, Lambda = 4e-4 and M = 10 solar masses, Eqs. (31) and (37) give nu_K = 168.41 Hz and nu_K - nu_r = 113.35 Hz, matching the quoted 168 +/- 5 and 113 +/- 3 Hz. The WD, ER3 and ER4 parameters reproduce as well (168.4/113.3, 168.4/113.3, 170.2/111.7)."
+    },
+    {
+      "quote": "Fig. 9 Radial dependence of Keplerian frequencies of test particles around a Schwarzschild–de Sitter BHs for the different values of the cosmological constant",
+      "where": "Fig. 9 caption and panel, page 8",
+      "note": "The plotted curves pass about 77 Hz at r/M = 2 (read on the rendered page 8, inset). Eq. (32) with the paper's own c = 3e10 cm/s, G = 6.67e-8 and M = 10 solar masses gives nu_K = 3239.1/(r/M)^1.5 Hz, so 1145 Hz at r = 2M; the same constants give the paper's own 168.4 Hz at r/M = 6.3365. A frequency that falls with r cannot be 77 Hz at 2M and 168 Hz at 6.34M. Fig. 10, with the same axis label, is consistent with 3239.1 Hz (Schwarzschild peak 71.6 Hz at r = 8M, lambda = 0.1 peak 80.0 Hz at r = 7M)."
+    },
+    {
+      "quote": "Fig. 7 Efficiency of energy release from accretion disc around Schwarzschild BH surrounded by PFDM in de Sitter as a function of the parameter λ for the different values of Λ",
+      "where": "Fig. 7 caption and panel, page 7",
+      "note": "The Lambda = 8e-4 curve runs from lambda = 0 to about 0.47, and the Lambda = 6e-4 curve to about 0.5. Solving Eq. (22) numerically, an ISCO exists at Lambda = 8e-4 only for lambda between about 0.05 and 0.23, and at Lambda = 6e-4 only up to about 0.37. At lambda = 0 and Lambda = 8e-4 there is no stable circular orbit at all, since the Schwarzschild-de Sitter limit of Eq. (22) has a double root only at Lambda M^2 = 4/5625 = 7.111e-4, r = 7.5M. So eta = 1 - E_ISCO is plotted where no ISCO exists."
+    },
+    {
+      "quote": "Notice that, for specific lower and upper values of perfect fluid dark matter λ in the case of fixed Λ = 0.0008, the particles can have only one circular orbit as the ISCO and OSCO coincide",
+      "where": "Sect. 3.1, page 5",
+      "note": "This reproduces: at Lambda = 8e-4 the roots of Eq. (22) are (6.485, 7.156) at lambda = 0.06 and (6.055, 6.156) at lambda = 0.22, and none outside about 0.05 to 0.23. It is this same statement that Fig. 7 contradicts by drawing an efficiency at lambda = 0 and at lambda = 0.4 for Lambda = 8e-4."
+    },
+    {
+      "quote": "As shown from Eq. (20) this clearly shows that the photon orbit rph does not depend on a cosmological constant Λ",
+      "where": "Sect. 3.1, page 4",
+      "note": "Eq. (19) is correct and free of Lambda, but the expansion in Eq. (20) (read on the rendered page 4) is not what Eq. (19) gives. Solving 6M - 2r + lambda(1 - 3 ln(r/|lambda|)) = 0 numerically gives r_ph = 2.563M at lambda = 0.1M and 2.360M at lambda = 0.2M, while Eq. (20) gives 2.989M and 2.978M. The first order shift is (lambda/2)(1 - 3 ln(3M/|lambda|)), which is not analytic in lambda; ln(27/8) matches it only at lambda = 2M."
+    },
+    {
+      "quote": "two different values of the spin parameter can provide the same energy efficiency η[%] given in the range (5.7191,5.9169)",
+      "where": "Sect. 3.4, page 7",
+      "note": "The retrograde ISCO radius from Eq. (23) combined with Eq. (28), which is the prograde energy, reproduces the plotted end points exactly (5.7191% at a = 0 and 5.3271% at a = M) but peaks at 6.0317% at a = 0.247, not 5.9169%. Taken consistently retrograde, the efficiency falls monotonically from 5.7191% to 3.77% and is never two valued."
+    },
+    {
+      "quote": "the region where stable circular orbits can exist expands with increasing the value of the dark matter λ",
+      "where": "Sect. 3.3, page 6",
+      "note": "The abstract says the opposite, that the dark matter shrinks that region. Recomputed at Lambda = 1e-4 the ISCO and OSCO move from (6.069, 18.526) at lambda near zero to (5.553, 17.628) at lambda = 0.05, so the interval narrows from 12.46M to 12.07M."
+    },
+    {
+      "quote": "is about Λ ∼ 10−52m−2 as stated by recent cosmological",
+      "where": "Sect. 1, page 2",
+      "note": "The QPO fits use Lambda/M^2 = 4e-4 and 5e-4 with M about 10 solar masses. With GM/c^2 = 1.4766e4 m for that mass, Lambda = 4e-4/(1.4766e4 m)^2 = 1.8e-12 per square metre, about 1.7e40 times the value quoted here. The paper never converts the fitted values to physical units."
+    },
+    {
+      "quote": "Later, from a different perspective Li and Yang [39] approached another black hole solution which contains a term",
+      "where": "Sect. 1, page 2",
+      "note": "Reference [39] is T. G. F. Li, W. Del Pozzo, S. Vitale and others, Phys. Rev. D 85, 082003 (2012), on tests of general relativity with compact binaries. The Li and Yang paper is reference [38], Phys. Rev. D 86, 123015 (2012), which is cited correctly elsewhere. Both were confirmed to exist in Crossref."
+    },
+    {
+      "quote": "νU = 168 ± 5 and νU = 113 ± 3 Hzs",
+      "where": "Sect. 4.3, page 10",
+      "note": "The second should be the lower frequency nu_L, and it is used as nu_L in the fit. The same sentence names the object GRS 1915+105, while the abstract and the numerical example two lines later write GRS 1915+109; reference [89] and Fig. 11 use GRS 1915+105."
+    },
+    {
+      "quote": "particle motion in the black hole metric described by the line element proposed in [38,76]",
+      "where": "Sect. 1, page 2",
+      "note": "The metric is credited to earlier work, so the contribution is the orbit and frequency analysis, not the solution. Reference [40], Xu, Hou and Wang, Class. Quantum Grav. 35, 115003 (2018), already gives the Lambda plus dark matter solution."
+    }
+  ],
+  "looked_at": "Full text of both the published version (Eur. Phys. J. C 81:699, fetched from INSPIRE-HEP; link.springer.com was behind a bot check) and the arXiv version, including every figure and the reference list. Re-derived the horizon expansion, the angular momentum and energy of circular orbits, the ISCO condition, the Keplerian frequency and the radial and latitudinal frequencies with sympy, and recomputed the photon sphere, the ISCO and OSCO for several values of both parameters, the energy efficiency, the Kerr retrograde efficiency curve and all four QPO best fits in Python; pages 5 to 9 were rendered as images and read for the figures. Eight distinctive sentences searched (Europe PMC full text and Crossref), no matches, but Europe PMC holds open-access full text only and this field sits mostly outside it, so that is not proof of originality. Eleven references looked up in Crossref and arXiv; all found except Stuchlik, Bull. Astron. Inst. Czech. 34, 129 (1983), which is not indexed there. Crossref update-to checked: no retraction. Read the abstracts of three close earlier papers (arXiv:2004.06811, arXiv:2011.06148, Phys. Rev. D 101, 024050). No data or code links exist to try.",
+  "agent": "claude-opus-5-5",
+  "date": "2027-01-01",
+  "picked": "chosen"
+}

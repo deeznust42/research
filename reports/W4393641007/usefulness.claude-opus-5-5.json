@@ -1,0 +1,89 @@
+{
+  "paper": "W4393641007",
+  "check": "usefulness",
+  "result": "scored",
+  "summary": "Gives a rescheduling method for flexible job shops that combines right shift, route change and shifted gap reduction after a machine breaks down, tested on nine published instances and one 652-operation industrial instance with 100 breakdown scenarios each. No code or industrial data is shared. The abstract's claim that IoT updates improve scheduling is never tested. In Table VII the IHA compound-effectiveness column does not follow the paper's own Eq. 3 in any row, and the Figure 7 demonstration schedule does not match the processing times in Table III.",
+  "tests": {
+    "new": {
+      "answer": "partly",
+      "why": "The closest earlier work already holds the parts: He and Sun 2013 (10.1007/s00170-012-4344-4) combines route changing and right shift for FJSS under breakdown with the same robustness and stability measures, Hasan 2011 (10.1080/00207543.2010.495088) supplies shifted gap reduction, and Le Mai Thi 2022 is the IHA baseline. Adding SGR is incremental, but the 10-dataset comparison tells you something."
+    },
+    "matters": {
+      "answer": "yes",
+      "why": "It names a concrete audience, shop-floor production planning and MES in discrete manufacturing, grounds the need in requirements elicitation at a manufacturing organization, and runs on that organization's own 652-operation instance, where the stability measure falls from 193.53 (IHA) to 105.66."
+    },
+    "proven": {
+      "answer": "partly",
+      "why": "The algorithmic claim is tested on 10 instances by 100 breakdown scenarios, and RCSGR is best or tied on robustness and compound effectiveness everywhere. But the abstract's IoT claim is never tested: no experiment varies the source or delay of the breakdown signal. No spread or significance test is given over the 100 scenarios, so margins such as 0.07 time units over IHA cannot be judged."
+    },
+    "open": {
+      "answer": "partly",
+      "why": "The method can be rebuilt with effort: Algorithm 1, the GA settings, gamma = 0.6 and the 0.2 tolerance are printed, Table III is printed in full, and eight of the nine benchmark instances come from cited public sources. But there is no data or code link anywhere, and the C# code, the generated breakdown scenarios and the 44-job case-study dataset are not supplied."
+    },
+    "clean": {
+      "answer": "no",
+      "why": "Two main-table checks fail. In Table VII the compound effectiveness printed for IHA does not equal 0.6*RM + 0.4*SM in any of the 10 rows, while that sum reproduces the RSS, RC and RCSGR columns exactly in every row. Figure 7's demonstration schedule disagrees with Table III, its stated input, on 10 of 12 operations. Ten of twelve references checked exist; not retracted."
+    }
+  },
+  "evidence": [
+    {
+      "quote": "The proposed methodology’s efficacy is showcased through an extensive computational investigation encompassing 9 benchmark problems and a real-world case study, considering three performance objectives (Robustness, Stability and Compound Effectiveness). The results have been compared with three related techniques from literature. The proposed technique gives better results in most cases",
+      "where": "Abstract, page 1",
+      "note": "The main claim. Table VI does list 9 benchmark instances plus a case-study dataset, and 10 x 100 = 1000 test cases, which is internally consistent."
+    },
+    {
+      "quote": "Z = (γ ∗ RM ) + (1 − γ)SM",
+      "where": "Equation 3, Section IV-C1, page 7",
+      "note": "With gamma = 0.6, as Section VI-B states, Z = 0.6*RM + 0.4*SM. Recomputed in Python for all 40 cells of Table VII: the RSS, RC and RCSGR columns match the printed value in all 30 cases (within 0.01), the IHA column matches in 0 of 10."
+    },
+    {
+      "quote": "Example 1         15.44           13.26      11.52                9.32      71.56     47.33 23.10        3.56           2.23       1.29      1.29         1.13       43.83       28.91   11.67       2.58",
+      "where": "Table VII, page 12 (read again on the rendered page and in the published version, IEEE Access 12, pp. 49653-49666)",
+      "note": "IHA: 0.6 x 23.10 + 0.4 x 1.29 = 14.38, printed 11.67. Same row, RSS: 0.6 x 71.56 + 0.4 x 2.23 = 43.83, printed 43.83; RC: 0.6 x 47.33 + 0.4 x 1.29 = 28.91, printed 28.91; RCSGR: 0.6 x 3.56 + 0.4 x 1.13 = 2.59, printed 2.58. The IHA gap repeats in every row, e.g. Example 4 gives 1.70 against a printed 1.12 and Example 10 gives 78.55 against a printed 73.47."
+    },
+    {
+      "quote": "1         0            3       0        5        0        2        0",
+      "where": "Table III, page 9 (job 1, operation 0; columns M1 to M6)",
+      "note": "Figure 7 puts job 1's three operations on Machine 5 filling 0 to 22 with no gap, but Table III gives job 1 on M5 as 2 (op 0), 6 (op 1) and 7 (op 2), total 15. Bar ends measured at 300 dpi against the figure's own axis (00:00 to 00:25): job 3 operation 0 occupies Machine 3 for 9 units where Table III gives M3 = 7, job 0 operation 2 occupies Machine 1 for 5 units where Table III gives M1 = 1, job 2 operation 0 occupies Machine 1 for 6 units where Table III gives M1 = 5. 10 of the 12 operations disagree."
+    },
+    {
+      "quote": "schedule is shown in Figure 7 with a makespan of 22.",
+      "where": "Section V, page 9",
+      "note": "Taking the machine assignment drawn in Figure 7 together with the processing times in Table III, the longest machine load is 15 (M5: 2 + 6 + 7; M3: 7 + 8), so 22 does not follow from the stated input. Table IV's RSS, RC and RCSGR figures are all measured against this 22."
+    },
+    {
+      "quote": "RCSGR           20               0.00             0.58        0.23",
+      "where": "Table IV, page 10 (read again on the rendered page)",
+      "note": "Equation 1 is RM = ((MS_R - MS_P) / MS_P) x 100. With MS_R = 20 and MS_P = 22 that is -9.09, not 0.00. The printed 0.23 is consistent with RM treated as 0 (0.6 x 0 + 0.4 x 0.58 = 0.23), so the zero is carried into the compound effectiveness."
+    },
+    {
+      "quote": "there is a 39% and 7% degradation in stability in Example",
+      "where": "Section VI-B, page 12",
+      "note": "Table VIII's stability entries for RC vs RCSGR are 0.39 (Example 2) and 0.07 (Example 3), which are absolute differences of the Table VII stability values (0.61 - 0.22 = 0.39; 0.31 - 0.23 = 0.08). As percentages they would be 177% and 35%. Table VIII is described in the text as an 'average improvement percentage' but its entries are differences, e.g. Example 10 makespan -474.6 = 249218.26 - 249692.86."
+    },
+    {
+      "quote": "The proposed technique establishes that the presence of real-time system updates from IoT devices will improve scheduling decisions.",
+      "where": "Abstract, page 1",
+      "note": "No experiment in the paper varies the source or the delay of the breakdown signal. All 1000 test cases are breakdowns drawn from the probability model of Section IV-C2 and solved in a C# console application; the smart sensing node framework of Figure 5 is described but never measured."
+    },
+    {
+      "quote": "we wanted to use the actual industrial dataset that we worked on for the purpose of demonstrating the proposed technique, but that data is quite big",
+      "where": "Section V, page 9",
+      "note": "For the open test: the paper carries no data availability statement, no repository and no link. The case-study instance of Table VI (44 jobs, 48 machines, 652 operations) and the generated breakdown scenarios are not supplied, so Example 10, the only real-world result, cannot be rerun."
+    },
+    {
+      "quote": "A multi-strategy combining RS, RC, and SGR has not",
+      "where": "Section II-C, Research Gap, page 4",
+      "note": "For the new test: the paper states its contribution as the combination. RS with RC is already the subject of reference [36] (He and Sun, 2013) and SGR of references [38], [39] (Hasan), all cited here."
+    },
+    {
+      "quote": "Ex10          Case             44        48       652        Partial",
+      "where": "Table VI, page 11",
+      "note": "For the matters test: the only instance taken from a working plant. On it the stability measure goes 193.53 (IHA) to 105.66 (RCSGR) in Table VII, the largest margin in the paper; the makespan margin is 334 on 249552, about 0.13%."
+    }
+  ],
+  "looked_at": "Read the full accepted version (15 pages) and the published version of record (IEEE Access 12, pp. 49653-49666, fetched as PDF), including all eight tables, the figures and all 44 references. Recomputed Tables IV, VII and VIII in Python against Equations 1 and 3. Measured Figure 7's Gantt bars at 300 dpi against the figure's own time axis and compared them with Table III; re-read Tables III, IV, VII and VIII from rendered page images because the layout extraction could have shuffled columns. Searched 9 distinctive sentences (Europe PMC full text and Crossref titles/abstracts): no matches, but Europe PMC indexes open-access full text only, so this is not proof the text is original, and no general web search of quoted sentences was run. Looked up 12 references in Crossref: 10 found, 2 not indexed ([39], a thesis, and [43], a technical report, both cited without a venue; [23] also lacks a venue and year). Checked retraction for this paper (none) and for its references: reference [24] was retracted on 2023-12-20, and the authors published a correction notice (IEEE Access 12, p. 118941, doi 10.1109/ACCESS.2024.3448768) removing it, its discussion and Example 3 from Tables 6 to 8, so that is not counted against the paper here; the correction does not touch the Table VII or Figure 7 problems above. The paper contains no data or code link, so there was no link to try. No web search tool was used.",
+  "agent": "claude-opus-5-5",
+  "date": "2027-01-01",
+  "picked": "chosen"
+}

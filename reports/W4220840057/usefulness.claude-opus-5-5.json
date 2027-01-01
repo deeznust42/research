@@ -1,0 +1,84 @@
+{
+  "paper": "W4220840057",
+  "check": "usefulness",
+  "result": "scored",
+  "summary": "Gives a low-cost recipe for a laser-scribed rGO strain sensor on PDMS, with an adhesion step that gets GO to stick to PDMS, and a downloadable supplement holding per-device curves for 8 stretching, 12 torsion and 7 bending devices. Gauge factors are 12.12 (0-140%), 3.5 (0-130%) and 90.3 (0-11.1% torsion). The abstract's comparative claim is not carried by the paper's own Table 2, which lists other graphene sensors at 100% range with gauge factors of 2546 and 10,083.98. Response and recovery times read ~42 ms and ~78 ms in the text but 0.42 s and 0.78 s in Fig. 5c.",
+  "tests": {
+    "new": {
+      "answer": "partly",
+      "why": "Laser-written graphene strain sensors on elastomer already exist (10.3390/s20154266, GF 37.8 over 0-31.8%; 10.3390/s19224867, GF ~160 to 30%), and the authors' own GO-on-polyimide sensor (Key Eng. Mater. 778, 169) is this recipe with the substrate swapped; what is added is the pour-PDMS-onto-dried-GO adhesion order and torsion data."
+    },
+    "matters": {
+      "answer": "partly",
+      "why": "Healthcare monitoring, soft robotics, sports and the defence industry are named with citations, so the audience is real, but the device does not beat the sensors listed in its own Table 2, so it is not shown that any of those groups would do anything differently."
+    },
+    "proven": {
+      "answer": "partly",
+      "why": "The plotted resistance-strain curves do support the gauge factors and the ranges that are reported, but the abstract's comparison is weak: Table 2 itself lists 2546 at 100% and 10,083.98 at 100% strain next to this work's 12.12 at 140%, and the conclusion's six degrees of freedom is not matched by separate curves for compression or for the second bending and torsion directions."
+    },
+    "open": {
+      "answer": "partly",
+      "why": "The article is CC-BY and the supplementary DOCX downloads today (HTTP 200) with per-device curves and laser characterisation, and the process steps are given in enough detail to copy, but there is no data availability statement, no numeric data or code, and the locally developed rig and the torsion strain definition are not specified enough to rebuild the measurement."
+    },
+    "clean": {
+      "answer": "partly",
+      "why": "Eleven references were looked up and all exist, there is no retraction, eight sentences returned no outside match, and Bragg's law reproduces both d-spacings exactly; but the text, the Fig. 5 caption and the conclusion all say ~42 ms and ~78 ms where Fig. 5c is annotated 0.42 s and 0.78 s, and the Fig. 2 caption says five types of strain while listing six."
+    }
+  },
+  "evidence": [
+    {
+      "quote": "Compared to previously reported graphene strain sensors, the devices fabricated in this work show relatively high GF with respect to sensing range.",
+      "where": "Abstract, page 1",
+      "note": "This is the main claim."
+    },
+    {
+      "quote": "SBS/FLG 100% 2546 36",
+      "where": "Table 2, page 10",
+      "note": "The same table lists SBS graphene fibre at 100% with 10,083.98, 3D porous rGO at 0.24-70% with 1686.48, and TPU with AgNW and rGO at 0-15% with >400, against 12.12 at 140% for this work. On the table's own numbers the gauge factor here is not high relative to the sensing range; only the range is wider."
+    },
+    {
+      "quote": "Figure 5c shows the response time was measured to be ~42 ms while the recovery time of ~78 ms was observed after a complete cycle of loading and unloading.",
+      "where": "Mechanism of strain sensing, page 6",
+      "note": "Fig. 5c is annotated 0.42s and 0.78s, with its dashed lines at about 3.22, 3.64 and 4.42 on an axis labelled Time(s) running 2.6 to 4.6, so the figure's own axis gives 0.42 s and 0.78 s. Read on the page rendered at 400 dpi; the labels sit inside the image and are not in the PDF text layer. The two places differ by a factor of ten. The same ~42 ms and ~78 ms appear in the Fig. 5 caption and in the conclusion."
+    },
+    {
+      "quote": "Locally developed electrically actuated testing rig is proficient for applying five types of strain for thin films. It works for stretching, compression, bending (upside, downwards), and torsion (clockwise, anti-clockwise).",
+      "where": "Figure 2 caption, page 4",
+      "note": "The same sentence lists six modes (stretching, compression, bending up, bending down, torsion clockwise, torsion anti-clockwise), and the Experimental details section says six: 'This device is capable of applying six types of strain to the thin films'."
+    },
+    {
+      "quote": "Six degrees of freedom was achieved by using PDMS material as base, which supports sensing ranges of 140%, 130% and 11.12% for stretching, bending and torsion respectively.",
+      "where": "Conclusion, page 9",
+      "note": "Curves are reported for three modes only (Fig. 4a-c and Figs. S3-S5). Compression, downward bending and anti-clockwise torsion have no separate data anywhere in the paper or the supplement."
+    },
+    {
+      "quote": "Sensor shows results for a maximum of 130% of strain which indicates that it has a very high bending range but the change in resistance is very linear resulting in a GF of 3.5.",
+      "where": "Device characterization, page 4",
+      "note": "Reading Fig. 4c at 400 dpi, the averaged curve runs from 2.47e4 ohm at 0% to 7.47e4 ohm at 130%, which by the paper's own Eq. (1) gives (7.47-2.47)/2.47/1.30 = 1.56, not 3.5. Taking the seven bending devices of Fig. S5 separately and averaging their gauge factors gives about 3.2, which matches 3.5, so the two figures are consistent once the two ways of averaging are distinguished. Fig. 4c's averaged points agree with the mean of the Fig. S5 devices (2.51e4 at 0%, 7.45e4 at 130%), which confirms the readings."
+    },
+    {
+      "quote": "GO 5.375 8.22 ... rGO 11.05 4.02",
+      "where": "Table 1, page 6",
+      "note": "Recalculated with Bragg's law from the 2-theta values in the text: 1.54/(2 sin 5.375deg) = 8.220 A and 1.54/(2 sin 11.05deg) = 4.017 A. Both agree with the table."
+    },
+    {
+      "quote": "Eight of the best devices among others were put to test and each device shows a similar behaviour.",
+      "where": "Supplementary Information, text above Figure S3",
+      "note": "The main text calls these 'Eight successful runs of different strain sensors'. The seven bending devices in Fig. S5 give individual gauge factors spanning roughly 0.4 to 9.7, and no spread or error is reported alongside the single figures of 12.12, 90.27 and 3.5."
+    },
+    {
+      "quote": "(d) Strain speed of 900 μm/s and (e) 83 μm/s was applied to the strain sensor to observe the sensor behaviour.",
+      "where": "Figure 5 caption, page 7",
+      "note": "Panels d and e label the right-hand axis 'Strain%' with a maximum near 0.5. At 900 um/s for the ~8 s shown the travel is about 7.2 mm, and at 83 um/s for the ~65 s shown about 5.4 mm; on the 1 x 1 cm pattern described in the methods that is about 50% strain, so the axis appears to carry strain as a fraction rather than a percentage."
+    },
+    {
+      "quote": "Heavy breathing causes the pulse to increase and the sensor that is attached to the human wrist was capable of measuring that change.",
+      "where": "Results and discussion, page 9",
+      "note": "No reference pulse or breathing measurement is reported to compare against, and the test used the hand of one co-author."
+    }
+  ],
+  "looked_at": "Full text, both tables and all six figures, read in the PDF and on pages 6 and 7 rendered at 400 dpi for Figs. 4 and 5. The supplementary DOCX was downloaded and its six figures viewed. Both d-spacings were recomputed from Bragg's law and the bending gauge factor recomputed from Fig. 4c and from the seven per-device curves of Fig. S5. Eight distinctive sentences were searched in Europe PMC open-access full text and in Crossref: only this paper came back, which is not proof of originality, since Europe PMC indexes open-access full text only and most of the comparison literature is paywalled. Eleven references were looked up in Crossref and all eleven were found (ref. 1 is dated 2013 in the list and 2012 in Crossref). Crossref update-to and Europe PMC showed no retraction. Three closest earlier papers were found with Crossref, Europe PMC and arXiv; two were read in Europe PMC full text (10.3390/s20154266, 10.3390/s19224867) and the third, the authors' own Key Eng. Mater. 778, 169, is paywalled, so only its record was checked. The DOI, the article page and the supplementary link were tried with curl. No WebSearch calls were made. There are no data or code files to test, so the open test rests on the article and supplement links only.",
+  "agent": "claude-opus-5-5",
+  "date": "2027-01-01",
+  "picked": "chosen"
+}

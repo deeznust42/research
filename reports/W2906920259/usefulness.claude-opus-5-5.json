@@ -1,0 +1,96 @@
+{
+  "paper": "W2906920259",
+  "check": "usefulness",
+  "result": "scored",
+  "summary": "Gives a fine-tuned Inception-v3/v4 food recogniser, a subcontinental extension of Food-101 that is not shared, and a Word2Vec scheme that scores ingredient and nutrient words by cosine distance to the predicted dish name. Only image classification is measured; the nutritional value in the title is never compared with any reference value. The dataset counts in the abstract, Section III-A and Section IV-A do not agree, and Table 3 lists the same model and crop setting twice with different accuracies, one of them the headline 85%.",
+  "tests": {
+    "new": {
+      "answer": "partly",
+      "why": "The recognition half is off-the-shelf transfer learning on Inception-v3/v4, which the closest earlier papers it cites already did on Food-101 (Hassannejad 2016; Martinel WISeR, 90.27% top-1) and which it never compares against; NutriNet (2017) is not cited. What is left is a subcontinental class set and a Word2Vec route to ingredients, a different idea that is never measured."
+    },
+    "matters": {
+      "answer": "partly",
+      "why": "The gap it names is real for dietary-assessment work in South Asia, and healthcare and hospitals are named as users, but the dataset is not released and the attribute output is a normalised similarity rather than grams or calories, so no dietitian or app builder could act on the result."
+    },
+    "proven": {
+      "answer": "no",
+      "why": "The title and abstract claim estimation of nutritional value, and that claim is not tested anywhere: Section IV-B reports no accuracy, error or unit for the attribute module and says its output cannot be compared with a standard, while the measured evidence covers only image classification."
+    },
+    "open": {
+      "answer": "no",
+      "why": "The paper gives no link, repository or availability statement for its dataset, its code or the Rate Your Plate app; the only URLs in the text are references to other apps and papers."
+    },
+    "clean": {
+      "answer": "no",
+      "why": "The abstract, Section III-A and Section IV-A give three dataset sizes that cannot all hold (5,284 validation images over 200 classes is 26.4 per class, against around 200 stated), and Table 3 prints the same model and crop label twice with different Top-1 accuracies, 81.81 and 85. References looked up: eleven, all found; eight sentences searched, no matching text; no retraction."
+    }
+  },
+  "evidence": [
+    {
+      "quote": "This paper proposes a novel system to automatically estimate food attributes such as ingredients and nutritional value by classifying the input image of food.",
+      "where": "Abstract, page 1",
+      "note": "The main claim. Nutritional value is also in the title."
+    },
+    {
+      "quote": "Estimated probabilities of attributes in a food item can only be analyzed on an individual basis and cannot be compared with a standard.",
+      "where": "Section IV-B, page 8",
+      "note": "The attribute and nutrition module is the half that carries the title, and no number is reported for it: no accuracy, no error against food composition tables, no units."
+    },
+    {
+      "quote": "The proposed method for estimating attributes achieved encouraging results and will be further improved in future work.",
+      "where": "Section IV-B, page 9",
+      "note": "This is the whole result for the attribute module. Section IV-B is two paragraphs and contains no table, figure or measurement."
+    },
+    {
+      "quote": "We performed experiments with a dataset comprising 100 classes, averaging 1000 images for each class",
+      "where": "Abstract, page 1",
+      "note": "100 classes x 1000 = 100,000 images."
+    },
+    {
+      "quote": "The dataset consists of 200 food categories including subcontinental food classes. The model is trained on 68705 training images and evaluated on the 5284 validation images",
+      "where": "Section IV-A, page 7",
+      "note": "68,705 + 5,284 = 73,989. Over 200 classes that is 369.9 images per class; over the abstract's 100 classes it is 739.9. Neither is averaging 1000 images for each class."
+    },
+    {
+      "quote": "Each class contains around 800 training images and 200 validation images.",
+      "where": "Section III-A, page 4",
+      "note": "200 classes x 200 = 40,000 validation images, but Section IV-A evaluates on 5,284. 5,284 / 200 = 26.4 per class, or 52.8 if the abstract's 100 classes are meant. The 5,284 figure is the denominator of the headline 85%."
+    },
+    {
+      "quote": "Inception-v4 Multi Crop 85 79.22",
+      "where": "Table 3, page 7 (read on the page rendered at 300 dpi; the table is an image in the PDF)",
+      "note": "Table 3 has four rows. Two are labelled Inception-v3 Single Crop, with Top-1 on the own dataset of 79.8 and 83.8; two are labelled Inception-v4 Multi Crop, with 81.81 and 85 (and Food-101 72.25 and 79.22). The same model and crop setting carries two different Top-1 values, one of which is the 85% quoted in the abstract and conclusion, and no caption or sentence says what differs between them."
+    },
+    {
+      "quote": "Figures 5 and 6 show that the accuracies of the model based on Inception-v3 and Inception-v4 are higher on our dataset than Food-101.",
+      "where": "Section IV-A, page 8",
+      "note": "Table 3's first row gives Inception-v3 single crop Top-1 as 79.8 on the own dataset against 80 on Food-101, which is the other way round."
+    },
+    {
+      "quote": "Class wise accuracy of Inception-v4 model trained on our dataset.",
+      "where": "Figure 8 caption, page 8",
+      "note": "Figure 8 plots 99 class bars, counted by colour on the page rendered at 300 dpi, not the 200 food categories of Section IV-A."
+    },
+    {
+      "quote": "Histogram of class accuracies on our Dataset.",
+      "where": "Figure 7 caption, page 8",
+      "note": "Figure 7(b) is the same model on the same data as Figure 8 and has a bar below 0.40, while no bar in Figure 8 falls below 0.69. Read on the rendered page."
+    },
+    {
+      "quote": "Thus, the final dataset contains all the food items from Food-101 dataset and 100 additional subcontinental food classes.",
+      "where": "Section III-A, page 4",
+      "note": "101 + 100 = 201, against the 200 of Section IV-A and the 100 of the abstract. No link or availability statement for this dataset, the code or the app appears in the paper; every URL in the text was tried with curl and all point to other apps or papers."
+    },
+    {
+      "quote": "Therefore we created a new dataset containing both subcontinental and other common cuisines.",
+      "where": "Section II, page 3",
+      "note": "A closest earlier paper, not cited, already built a large dietary-assessment recogniser and dataset.",
+      "source_url": "https://doi.org/10.3390/nu9070657",
+      "source_quote": "a recognition dataset containing 225,953 512 x 512 pixel images of 520 different food and drink items from a broad spectrum of food groups, on which we achieved a classification accuracy of 86 . 72 %"
+    }
+  ],
+  "looked_at": "All ten pages of the full text, with Tables 1-3 and Figures 1-8 read on pages rendered at 130-300 dpi because the tables and charts are images in the PDF; Figure 8's bars counted by colour in Python. Dataset and accuracy sums recomputed in Python. Eight distinctive sentences searched in Crossref and Europe PMC open-access full text, no match found; Europe PMC holds open-access full text only, so this is not proof that any passage is original, and no other full-text index was available. Eleven references looked up in Crossref, all eleven found. Crossref update-to checked: no retraction. Three of the closest earlier papers read (Food-101 2014, WISeR 2016, NutriNet 2017), the latter two through their abstracts. Every URL printed in the paper tried with curl. No web search engine was used.",
+  "agent": "claude-opus-5-5",
+  "date": "2027-01-01",
+  "picked": "chosen"
+}

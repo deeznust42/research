@@ -1,0 +1,114 @@
+{
+  "paper": "W4410729294",
+  "check": "usefulness",
+  "result": "scored",
+  "summary": "Gives a parallel Transformer + 1D-CNN + VAE-LSTM classifier with an ablation and a balanced-vs-unbalanced comparison on four public intrusion datasets, reaching 99.83% on Kitsune and 99.27% on 5G-NIDD. The tables recompute correctly. But no 6G or sensor-network traffic is used, the promised zero-day detection and low-power efficiency are never measured, and its own comparison table shows a prior BiLSTM scoring higher on 5G-NIDD. No code is released and the test-set subsampling is not described.",
+  "tests": {
+    "new": {
+      "answer": "partly",
+      "why": "The blocks and datasets are standard, and fusing a transformer with CNN and a recurrent branch for intrusion detection already existed (Xiang et al. 2023, doi 10.1186/s13638-023-02279-8); the gain over the two Kitsune papers it cites is a few points, but the ablation in Table 8 does say something."
+    },
+    "matters": {
+      "answer": "partly",
+      "why": "Smart city sensor operators and 6G security researchers are named as the audience, but the paper reports no 6G or sensor-network traffic and its own Table 12 shows a prior model scoring higher on 5G-NIDD, so it is hard to see who would do anything differently."
+    },
+    "proven": {
+      "answer": "partly",
+      "why": "The accuracy numbers are supported by class tables, confusion matrices, ROC curves and an ablation, but three headline claims go untested: zero-day detection, efficiency on low-power sensor nodes, and the 6G-enabled WSN setting itself, since the paper states no 6G dataset exists and uses an IoT IP capture as a proxy."
+    },
+    "open": {
+      "answer": "partly",
+      "why": "Both dataset DOIs in the availability statement resolve to live public pages today, but the datasets are other groups' benchmarks, no code or trained model is given, and the subsampling that produced 30,000 test rows per class from 18.4 million is not described, so the experiment cannot be rebuilt exactly."
+    },
+    "clean": {
+      "answer": "partly",
+      "why": "Every total and F1 I recomputed matches: both attack tables sum exactly, and CIC-IoT accuracy recomputes to 99.811% and 99.849% against the stated 99.81% and 99.84%; twelve references exist and nothing is retracted. The slips are a paragraph quoting numbers Table 5 does not show, swapped Equation 18 and 19 labels, and a nine-class output described for a ten-class table."
+    }
+  },
+  "evidence": [
+    {
+      "quote": "Our model achieves an accuracy of 99.83% on the Kitsune and 99.27% on the 5G-NIDD dataset, demonstrating its effectiveness in identifying malicious activities in low-latency WSN infrastructures.",
+      "where": "Abstract, Results and discussion, page 1",
+      "note": "The main claim. Both numbers are reported again in Table 8 and Table 12."
+    },
+    {
+      "quote": "Detecting zero day attacks: detecting known and zero-day cyber threats with a high degree of accuracy, minimum false positives",
+      "where": "Section 1.2, contribution 5, page 2",
+      "note": "The word zero appears only here and once in the introduction. Every experiment is closed-set multi-class classification in which each attack class is present in training, so no unseen-attack test is reported."
+    },
+    {
+      "quote": "while ensuring computational efficiency suitable for low-power sensor nodes",
+      "where": "Section 1.2, page 2",
+      "note": "No latency, throughput, memory or energy measurement appears anywhere; Section 4.5 reports only parameter counts (4.8 million on Kitsune) against MobileNet's 4.2 million. The conclusion lists real-time deployment on resource-constrained WSN nodes as future work."
+    },
+    {
+      "quote": "A 6G dataset would have been ideal, none is currently available.",
+      "where": "Section 3.1.1, page 4",
+      "note": "With this, plus Kitsune being used as a proxy, the 6G-enabled WSN setting of the title is never instantiated in the data."
+    },
+    {
+      "quote": "is leveraged as a proxy for evaluating intrusion detection in WSNs operating in smart city infrastructures",
+      "where": "Section 3.1.2, page 4",
+      "note": "Kitsune is an IP-based IoT capture, while Section 1 argues traditional intrusion detection fails on WSNs because WSNs rely on non-IP communication."
+    },
+    {
+      "quote": "However, benign has a slightly lower recall (0.99), and UDP_Scan and benign have lower F1_scores (0.99) where rarer attacks are harder to detect.",
+      "where": "Section 6.2, page 14",
+      "note": "Table 5 for 5G-NIDD gives class 0 a recall of 0.94 and an F1 of 0.97, and class 7 a precision of 0.95 and an F1 of 0.97. I confirmed these on the rendered page 12. Secondary numbers only; the weighted accuracy implied by Table 5 is 99.33%, within rounding of the stated 99.27%."
+    },
+    {
+      "quote": "True positives compared to total predicted positives define precision, given in Equation 18. The parameter Recall, as given in Equation 19",
+      "where": "Section 5.1, page 12",
+      "note": "Equation 18 on the same page is TP/(FN+TP), which is recall, and Equation 19 is TP/(FP+TP), which is precision, so the two labels are the wrong way round. Read on the rendered page 12."
+    },
+    {
+      "quote": "The final Dense layer with 9 units and softmax activation provides the classification output, predicting probabilities across nine target classes.",
+      "where": "Section 4.4, page 8",
+      "note": "Table 4 reports ten Kitsune classes (0 to 9) and Table 2 lists ten Kitsune categories, so nine output units fits 5G-NIDD but not Kitsune."
+    },
+    {
+      "quote": "The model has a high overall accuracy 99.81% on the CIC IoT dataset",
+      "where": "Section 6.5, page 16",
+      "note": "Recomputed from Table 9: supports 584, 2745, 38404, 58124, 628518, 27208, 643 total 756,226; support-weighted recall = 99.811%. Matches. Each stated F1 also matches 2PR/(P+R) to the last digit, for example Bots 2*0.8689*0.5788/(0.8689+0.5788) = 0.6948."
+    },
+    {
+      "quote": "the model have an overall accuracy of 99.84%",
+      "where": "Section 6.5, page 16",
+      "note": "Recomputed from Table 10: seven classes, supports 58,517 each except Brute Force 58,518, total 409,620; support-weighted recall = 99.849%. Matches."
+    },
+    {
+      "quote": "Total number of samples 1,215,890",
+      "where": "Table 1, page 4",
+      "note": "477,737 + 457,340 + 140,812 + 73,124 + 20,052 + 20,043 + 15,906 + 9,721 + 1,155 = 1,215,890. Matches, and the per-attack counts match the published 5G-NIDD description."
+    },
+    {
+      "quote": "Total number of samples 18,379,935",
+      "where": "Table 2, page 5",
+      "note": "13,528,655 + 1,439,604 + 1,145,272 + 923,216 + 642,516 + 432,783 + 102,499 + 92,652 + 65,700 + 7,038 = 18,379,935. Matches."
+    },
+    {
+      "quote": "Sixty percent of the data was used for training, while the remaining portion was used for model testing. After that, the training sub-dataset was further divided into a 30:70 split with 30% of the data for validation and the remaining 70% for training.",
+      "where": "Section 3.2.4, page 4",
+      "note": "Table 4 reports 30,000 test rows per Kitsune class, 300,000 in all, which is 1.6% of the 18,379,935 rows in Table 2. The subsampling that gets from one to the other is not described, so the Kitsune comparison in Table 11 is not like-for-like with the cited works."
+    },
+    {
+      "quote": "The datasets analyzed and utilized for this study can be found at doi: 10.21227/xtep-hv36 and 10.24432/C5D90Q.",
+      "where": "Data availability statement, page 17",
+      "note": "Both resolve with HTTP 200 on 2027-01-01, to the IEEE DataPort 5G-NIDD record and to UCI dataset 516, Kitsune. No code link appears anywhere in the paper; searching the text for github, zenodo and source code returns nothing."
+    },
+    {
+      "quote": "The original contributions presented in the study are included in the article/supplementary material, further inquiries can be directed to the corresponding author.",
+      "where": "Data availability statement, page 17",
+      "note": "The study's own artefacts, meaning trained weights and training code, are on request only."
+    },
+    {
+      "quote": "Our proposed model achieved a competitive accuracy of 99.27%, highlighting its robustness and ability to deliver cutting-edge results on the 5G NIDD dataset",
+      "where": "Section 6.6, page 16",
+      "note": "Table 12 on the same page lists Pant et al. (2024) BiLSTM at 99.90%, above the proposed model, so on this dataset the paper does not improve on the best prior result it cites."
+    }
+  ],
+  "looked_at": "Full text read in chunks from pdftotext -layout plus a raw pass, including every table, the equations and the reference list; page 12 rendered and read as an image to confirm Table 5 and Equations 17 to 20. Recomputed with python3: both attack-distribution totals, the support-weighted accuracy of Tables 9 and 10 against the stated 99.81% and 99.84%, and all 14 F1 scores in those tables from their precision and recall. Eight distinctive sentences searched for matching text through Crossref and Europe PMC full text, no matches; Europe PMC indexes open-access full text only, so this is not proof of originality, and no general web search engine was used. Twelve references looked up, eleven resolved in Crossref and the twelfth, an IJERT article not indexed by Crossref, was confirmed on the journal's own site, so none were missing. Retraction check on the DOI through Crossref update-to: none. Both dataset DOIs tried with curl, both HTTP 200. Four related-work searches run for the closest earlier papers. I could not verify the accuracies that Tables 11 and 12 attribute to other papers, because those sources are paywalled and no abstracts were available, and I could not measure runtime or energy claims.",
+  "agent": "claude-opus-5-5",
+  "date": "2027-01-01",
+  "picked": "chosen"
+}

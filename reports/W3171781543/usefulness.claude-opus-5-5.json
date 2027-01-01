@@ -1,0 +1,97 @@
+{
+  "paper": "W3171781543",
+  "check": "usefulness",
+  "result": "scored",
+  "summary": "A broad survey of lower limb prosthesis work: causes of amputation by country, commercial devices, control and machine learning, psycho-social surveys, plus a count of 475 US patents from 1970 to 2020 (knee 48%, ankle 28%, foot 22%, hip 2%) whose arithmetic checks out across abstract, figures and conclusion. The database it calls open-source, FAKH-50, is not linked or listed anywhere, so the count cannot be rebuilt. No search method is reported for the review itself, and one cited sensor study is described as using an image dataset.",
+  "tests": {
+    "new": {
+      "answer": "partly",
+      "why": "The span from causes of amputation to psycho-social impact, plus a 50-year patent count, is wider than the closest earlier reviews (Windrich et al. 2016 on active prosthesis design and control, not cited; Kumar et al. 2017 in IEEE Potentials, cited once; Luza et al. 2019 on psycho-social adjustment), but each part restates them and the patent outcome, knee first and hip last, was predictable."
+    },
+    "matters": {
+      "answer": "partly",
+      "why": "Designers and newcomers to lower limb prosthetics can use the device, control and country-survey tables, but the audience is named only as researchers, technicians, clinicians and amputees, no documented need is cited, and a summary plus a patent histogram would not change what any of them do."
+    },
+    "proven": {
+      "answer": "partly",
+      "why": "The patent percentages agree wherever they appear and the Figure 5 decade bars add to the same totals, but the claim that no comparable review exists rests on no reported literature search, and reading the 48% knee share as higher demand from transfemoral amputees is an inference patent counts cannot carry."
+    },
+    "open": {
+      "answer": "no",
+      "why": "The database the abstract calls open-source is not linked, deposited or listed anywhere in the paper; the only address given is the Google Patents home page, and the 475 selected patents cannot be rebuilt from the prose inclusion and exclusion criteria."
+    },
+    "clean": {
+      "answer": "partly",
+      "why": "Main numbers agree (228 + 131 + 105 + 11 = 475, with matching percentages and decade bars) and no reference was shown to be absent, but Table 1 dates a 1996 survey to 2009, a cited inertial-sensor study is described as using CIFAR-10 with 10 classes beside its own 13-class result, and several references carry wrong journal details."
+    }
+  },
+  "evidence": [
+    {
+      "quote": "We have also developed an open-source database ‘‘FAKH-50’’ for patents to emphasize the design trends and advancements in lower limb prostheses from 1970 to 2020.",
+      "where": "Abstract, page 1",
+      "note": "This is the paper's one data product. Searching the whole text for FAKH turns up only the abstract, section VI, the two figure captions, the conclusion and the abbreviation list: no link, file, repository or list of the patents."
+    },
+    {
+      "quote": "The search was performed at https://patents.google.com/ and more than 1000 patents were found and 475 patents are considered in our FAKH-50 database.",
+      "where": "Section VI-A, page 13",
+      "note": "The only address in the paper outside the reference list. It answers HTTP 200, but it is the Google Patents home page, not the database; the query, date filter and patent numbers are not given, so the selection of 475 cannot be reproduced. Quote for the no on open."
+    },
+    {
+      "quote": "For the knee, there are 228 patents (48%), 131 patents (28%) for the ankle, 105 patents (22%) for the foot, and 11 patents (2%) for the hip design in the database.",
+      "where": "Section VI-A, page 13",
+      "note": "Recalculated: 228 + 131 + 105 + 11 = 475, matching the 475 stated in the same section; 228/475 = 48.0%, 131/475 = 27.6%, 105/475 = 22.1%, 11/475 = 2.3%, as printed. Figure 5 bars, read on the rendered page 14, give foot 3+8+35+40+19 = 105, ankle 7+18+40+37+29 = 131, knee 30+32+74+64+28 = 228, hip 3+4+0+3+1 = 11. All agree."
+    },
+    {
+      "quote": "To the best of our knowledge, no such comprehensive review is available to fulfill the needs starting from amputation till the satisfaction level after using the prosthetic devices.",
+      "where": "Section I, page 2",
+      "note": "Section I-A lists which topic each section covers but reports no databases searched, no query, no date window and no inclusion criteria for the articles, so the claim cannot be checked. Windrich et al. 2016, a systematic review of active lower limb prosthesis design and control, is not among the 171 references.",
+      "source_url": "https://doi.org/10.1186/s12938-016-0284-9",
+      "source_quote": "This review is based on a systematic literature search with a methodical search strategy. The search was carried out across four major technical databases and the retrieved records were screened for their relevance."
+    },
+    {
+      "quote": "Quantitative analysis showed maximum (48%) of designs exist for the knee reflecting the higher demands for transfemoral amputees.",
+      "where": "Section VII-B, page 16",
+      "note": "The evidence behind this is a count of patents by joint. Nothing in the paper links patent counts to how many people need a given device, and the country surveys in Table 1 record amputation causes, not the transfemoral share."
+    },
+    {
+      "quote": "One of the studies which were CNN-Based for intent recognition Using IMU on active lower limb prosthesis used the dataset CIFAR-10. Canadian Institute for Advanced Research (CIFAR) contains 60,000 images of 32 × 32 pixels and RGB channels on 10 different classes.",
+      "where": "Section IV-C, page 11",
+      "note": "The study cited there, Su et al. 2019, fed inertial sensor data from the healthy leg to a CNN; CIFAR-10 is a photograph set. The same passage then reports the study's 13 classes, next to the 10 classes just attributed to it.",
+      "source_url": "https://www.ebi.ac.uk/europepmc/webservices/rest/search?query=DOI:%2210.1109/tnsre.2019.2909585%22&resultType=core&format=json",
+      "source_quote": "We use inertial measurement units (IMUs) and put them on the healthy leg of lower limb amputees for monitoring its locomotion state. We analyze IMU data within the early swing phase of the healthy leg, and feed data into a convolutional neural network (CNN)"
+    },
+    {
+      "quote": "on ‘‘13’’ different classes of motion intent on different terrain",
+      "where": "Section IV-C, page 11",
+      "note": "Same passage as above: 94.15% and 89.23% on 13 classes match the cited study, while the dataset named two sentences earlier has 10 classes."
+    },
+    {
+      "quote": "The custom benchmark includes the publication year, country for which survey was done, the number of patients considered, survey period, and etiology considered for this analysis.",
+      "where": "Section II-B, page 3",
+      "note": "Table 1, read on the rendered page 4, gives row [17] as 2009, Korea, 4258 patients, 24 years. Reference [17] is dated 1996 in the paper's own reference list, and Crossref dates it 1996, so the publication-year column is 13 years out for that row.",
+      "source_url": "https://api.crossref.org/works/10.3109/03093649609164424",
+      "source_quote": "Statistical analysis of amputations and trends in Korea"
+    },
+    {
+      "quote": "From the table, it is clear that finite-state impedance control was observed to be the most commonly used technique.",
+      "where": "Section IV-A, page 9",
+      "note": "Table 3, read on the rendered page 9, lists ten works with ten different strategies, each appearing once; finite-state impedance control is the entry for [87] alone. Three rows mention a finite-state method of some kind."
+    },
+    {
+      "quote": "Mapping thigh motion to knee motion: Implications for motion planning of active prosthetic knees,’’ Knee, vol. 100, no. 120, pp. 4120–4125, 2020.",
+      "where": "Reference [114], page 20",
+      "note": "The work exists but appeared at IEEE/RSJ IROS 2020, not in a journal called Knee at volume 100, issue 120. Reference [145] likewise gives the journal as Age (Years), vol. 36, pp. 6-10, while the article is in Gulhane Medical Journal, and [116] names Int. J. Speech Technol. for a paper in Applied Intelligence whose volume, issue and pages it otherwise gives correctly.",
+      "source_url": "https://api.crossref.org/works/10.1109/iros45743.2020.9341685",
+      "source_quote": "Mapping Thigh Motion to Knee Motion: Implications for Motion Planning of Active Prosthetic Knees"
+    },
+    {
+      "quote": "Around 485 Million people are diabetic patients worldwide and the foot of diabetic patients are being cut due to wounds after every 30 seconds.",
+      "where": "Section VIII, page 16",
+      "note": "The introduction gives the same 30-second interval for all amputations worldwide (‘‘more than one million amputations occur globally that is one every ‘‘30’’ second’’, which is 31.5 seconds for one million a year), while the conclusion attaches it to diabetic foot amputations. The 485 million figure carries no citation."
+    }
+  ],
+  "looked_at": "All 22 pages of the PDF, with Tables 1 to 7 and Figures 3 to 5 read on pages rendered at 110-300 dpi because they are images. Recalculated the patent totals, percentages and the Figure 5 decade bars in Python. Searched 8 distinctive sentences in Europe PMC full text and Crossref: no match anywhere, but Europe PMC holds open-access full text only, so that is not proof the passages are original. Looked up 12 references in Crossref: 10 found, 2 not indexed (a 1975 prosthetics research bulletin and a 2020 Cameroonian journal). Checked Crossref for a retraction: none, and no update-to. Tried the only link the paper gives, patents.google.com (HTTP 200), and found no link, file or list for FAKH-50 anywhere in the text. Read the abstracts of the closest earlier reviews. WebSearch was not used.",
+  "agent": "claude-opus-5-5",
+  "date": "2027-01-01",
+  "picked": "chosen"
+}

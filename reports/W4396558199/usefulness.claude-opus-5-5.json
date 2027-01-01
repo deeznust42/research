@@ -1,0 +1,69 @@
+{
+  "paper": "W4396558199",
+  "check": "usefulness",
+  "result": "scored",
+  "summary": "Gives closed-form weak-lensing deflection angles and image magnifications for the Starobinsky-Bel-Robinson black hole in uniform, SIS and non-singular isothermal plasma, plus a log-corrected entropy and an effective-force expression; the formulas reproduce their own figures and the Schwarzschild limit when recalculated. The method is taken unchanged from earlier plasma-lensing papers on other metrics. The conclusions state a horizon-radius trend and a force behaviour that the paper's own abstract, Eq. (5) and Fig. 11 contradict, and report a heat-capacity analysis that is nowhere in the paper.",
+  "tests": {
+    "new": {
+      "answer": "no",
+      "why": "Same pipeline as Babar, Atamurotov and Babar (Phys. Dark Univ. 32, 100798, 2021: uniform, SIS and NSIS plasma lensing plus magnification in 4D Einstein-Gauss-Bonnet) with the metric swapped; vacuum deflection and the emission rate for this metric are already in Belhaj et al. (arXiv:2304.03883) and its temperature and entropy in Delgado and Ketov (Phys. Lett. B 838, 137690)."
+    },
+    "matters": {
+      "answer": "partly",
+      "why": "Workers on black-hole optics in modified gravity can reuse the formulas, but no user group is named, the coupling beta is never constrained against Event Horizon Telescope or any other data as the cited companion papers do, and the beta-dependence shown is far too small to change what anyone measures."
+    },
+    "proven": {
+      "answer": "partly",
+      "why": "The lensing results are derived and reproduce their figures when recomputed, but the abstract infers stability from the temperature being positive alone and the conclusion reports a heat-capacity analysis that appears nowhere in the paper, so the thermodynamic stability claim is wider than what is shown."
+    },
+    "open": {
+      "answer": "na",
+      "why": "Purely analytic work with no data, code or materials to share; the equations needed to redo the figures are printed, except the angular momentum value used in Figs. 10 and 11, which is never stated."
+    },
+    "clean": {
+      "answer": "no",
+      "why": "Two stated results disagree with the paper's own abstract, equation and figure: the horizon radius against beta, and whether the effective force changes sign. Against that, eleven references were looked up and all exist, there is no retraction, and Eqs. (6), (20), (30), (35) and (61) all survived recalculation."
+    }
+  },
+  "evidence": [
+    {
+      "quote": "Moreover we observe that the deflection angle of photon beam by the black hole in uniform plasma, nonuniform self-interacting scalar plasma and non-singular isothermal gas sphere reduces with the parameter",
+      "where": "Abstract, page 1",
+      "note": "Main claim. Recomputing Eq. (30) at Rs = 2, omega0^2/omega^2 = 0.5 gives 0.7229, 0.7074, 0.6920, 0.6765 for beta = 0, 0.5, 1.0, 1.5 at b = 8.3, matching Fig. 4 (left) to the precision the plot can be read, and it reduces to 2Rs/b = 4GM/b at beta = 0."
+    },
+    {
+      "quote": "It is necessary to mention that the horizon radius, of the Schwarzschild-like BH in the SBRG increase with an increase in the parameter",
+      "where": "Section VIII, first bullet, page 13",
+      "note": "Solving f(r) = 0 from Eq. (5) with G = M = 1 gives r0 = 1.796501 at beta = 0.2, 1.796399 at beta = 0.4 and 1.796364 at beta = 0.6: a decrease, not an increase, and the same bullet then says the radius is smaller than Schwarzschild's r0 = 2."
+    },
+    {
+      "quote": "the horizon radius and the corrected entropy of the Schwarzschild-like black hole in the SBRG are not much sensitive to the parameter",
+      "where": "Abstract, page 1",
+      "note": "The abstract says the horizon radius is insensitive to beta while the conclusion says it increases with beta; the computed values above agree with the abstract."
+    },
+    {
+      "quote": "Along the radial motion, one can observe how the effective force fluctuates, going from attractive to repulsive and back to attractive.",
+      "where": "Section VII, page 12",
+      "note": "Evaluating the paper's own Eq. (61) with G = M = 1 gives F = -0.00375 at r = 8, -0.00363 at r = 10 and -0.00051 at r = 30 for beta = 0, and it stays negative for beta = 0.2 and 0.5 too; Fig. 11, read on the rendered page, runs from about -0.0037 to -0.0005 and never crosses zero, so no repulsive stretch is shown."
+    },
+    {
+      "quote": "It can be confirmed from the Fig. (11) that effective force remain negative throughout the configuration",
+      "where": "Section VIII, last bullet, page 14",
+      "note": "This sentence and the one quoted above are in the same bullet and in the same paper and cannot both hold: a force that is negative throughout never turns repulsive."
+    },
+    {
+      "quote": "we have investigated the thermal stability of the solution by analyzing its temperature and the heat capacity and mass evaporation through emission energy",
+      "where": "Section VIII, opening paragraph, page 13",
+      "note": "The words heat capacity occur only here; no heat capacity is defined, derived or plotted anywhere in the paper, and there is no plot of the temperature either."
+    },
+    {
+      "quote": "In the present work, we consider BH solution in SBRG to explore their more physical features.",
+      "where": "Section I, page 3",
+      "note": "The stated novelty. The preceding sentences cite arXiv:2308.13901 for tidal force and shadow of this metric and Phys. Dark Univ. 42, 101340 for photon motion in plasma around its rotating version."
+    }
+  ],
+  "looked_at": "Full text, all eleven figures and every equation of the arXiv PDF, with pages 3, 4, 7, 12 and 13 rendered and read as images where the text layer was garbled. Recalculated in Python: Eq. (6) derived from Eq. (5) (it matches exactly, including the 993280 and 497664 coefficients), the horizon radius for beta = 0.2, 0.4, 0.6, Eq. (20), Eq. (30) against Fig. 4 and its beta = 0 limit 4GM/b, Eq. (35) against Fig. 5, and Eq. (61) against Fig. 11 and against -(1/2) dVeff/dr at beta = 0 with L^2 = GMr^2/(r-3GM), which it reproduces term for term. Eight distinctive sentences searched in Europe PMC full text and two of them on the open web: no match, but Europe PMC holds open-access full text only and does not index gr-qc, so this is a weak check and no hit is not evidence of anything. Eleven references looked up in Crossref, all found; Crossref shows no update-to for the paper's DOI. Abstracts of the three closest earlier papers read (arXiv:2304.03883, arXiv:2209.01574, arXiv:2308.13901) plus Crossref records for Phys. Dark Univ. 32, 100798 and Eur. Phys. J. C 81, 118. No data or code links exist in the paper, so none could be tried. Note for anyone rechecking: the 4976640 that appears in Eq. (9) of pdftotext output is a text-layer artifact, the PDF page itself reads 497664, matching Eq. (6).",
+  "agent": "claude-opus-5-5",
+  "date": "2027-01-01",
+  "picked": "chosen"
+}
