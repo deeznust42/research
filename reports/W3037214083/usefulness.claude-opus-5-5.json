@@ -1,0 +1,97 @@
+{
+  "paper": "W3037214083",
+  "check": "usefulness",
+  "result": "scored",
+  "summary": "Gives a Keller-box solution and a table of wall values for MHD nanofluid flow over a nonlinearly stretching sheet in a porous medium with radiation, heat generation and viscous dissipation. The abstract reports the rate of heat transfer rising with nanoparticle volume fraction and permeability, while Table 2, the results text and the conclusion all report it falling, and the tabulated skin-friction values do not follow from the paper's own Eq. (15). The combination is close to earlier work, and no data or code is shared.",
+  "tests": {
+    "new": {
+      "answer": "no",
+      "why": "The closest earlier papers hold the pieces: Hady et al. [11], the same Tiwari-Das Cu-water nonlinear stretching sheet with radiation and dissipation, reproduced in Table 3; Bhargava and Chandra [26], MHD nanofluid over such a sheet in a porous medium; and Khidir 2014 (J. Porous Media 17(5), uncited), the same with MHD. Only heat generation is added, and every effect runs the known way."
+    },
+    "matters": {
+      "answer": "partly",
+      "why": "The users are hinted at rather than shown: the introduction lists MHD generators, pumps, nuclear reactors, geothermal extraction and oil reservoirs as applications without citing any need for these particular numbers. What a reader can actually take away is a benchmark set of wall values for other numericists, which is narrow but real."
+    },
+    "proven": {
+      "answer": "partly",
+      "why": "The computation is described well enough to place it (step 0.03, tolerance 1e-6, boundary layer 4 to 8) and the reported parameter directions do follow from the stated equations, which I re-solved independently. But the abstract states the opposite of the paper's own result on the rate of heat transfer, and the one validation table is run at conditions that differ from those its caption states."
+    },
+    "open": {
+      "answer": "partly",
+      "why": "There is no data or code statement and no supplementary file; the FORTRAN 77 program is named but not shared. The ODEs, boundary conditions, property values, grid and tolerance are given, so the work can be rebuilt with effort, which I did, although Pr, Ec and Q are never defined. The cell.com PDF link answers 403, while the DOI page and the Europe PMC copy open."
+    },
+    "clean": {
+      "answer": "no",
+      "why": "The abstract and the rest of the paper disagree on the headline result: the abstract has the rate of heat transfer rising with nanoparticle volume fraction and permeability, while Table 2, Section 4 and the conclusion have it falling. Table 2's skin-friction values also do not follow from Eq. (15). Fifteen of sixteen references exist, no retraction, eight sentences matched nothing earlier."
+    }
+  },
+  "evidence": [
+    {
+      "quote": "The results obtained reveal that there is an enhancement in the rate of heat transfer with the rise in nanoparticle volume fraction and permeability parameter.",
+      "where": "Abstract",
+      "note": "This is the paper's headline result and it points the opposite way to Table 2, to Section 4 and to the conclusion."
+    },
+    {
+      "quote": "an increase in ϕ, M, K, R, Q and Ec reduces the values of local Nusselt number",
+      "where": "Section 4, Results and discussion, after Table 3",
+      "note": "The local Nusselt number is the rate of heat transfer at the wall (Eq. 21), so this contradicts the abstract for both ϕ and K."
+    },
+    {
+      "quote": "the rate of heat transfer at the surface reduces by intensifying the values of ϕ, M, K, Ec, Q, R, and intensify with the rise in n and Pr",
+      "where": "Section 5, Conclusion, fourth bullet",
+      "note": "The conclusion agrees with Table 2 and not with the abstract. Table 2 gives -θ'(0) = 1.071278, 0.851237, 0.684889 for ϕ = 0.0, 0.1, 0.2 and 0.993365, 0.851237, 0.507483 for K = 0, 1, 4: both fall, by 36% and 49%."
+    },
+    {
+      "quote": "2.925685 ... 2.702822 ... 2.453807",
+      "where": "Table 2, -f″(0) column, rows ϕ = 0.0, 0.1, 0.2",
+      "note": "Re-solving Eq. (15) in Python with Table 1's properties gives -f″(0) = 1.794183, 1.927229, 1.951848 for these rows, that is rising with ϕ, not 2.925685 falling to 2.453807. At ϕ = 0 no nanofluid property enters and the equation reduces to f‴ + f f″ - (4/3) f'² - (2/3)(K+M) f' = 0 with K = 1, M = 2. The same solver returns -1.000000 for the exact n = 1 case, -1.148593 against Cortell's -1.14859, and Hady et al.'s Table 4 values 0.737218, 1.174748, 1.293408, 1.450669 (n = 0, 1, 2, 10 at ϕ = 0.1) to five decimals.",
+      "source_url": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC3349597/fullTextXML",
+      "source_quote": "n | -f\"(0) |"
+    },
+    {
+      "quote": "Comparison of Nusselt number at the wall for the present results and that of Hady et al. [11] when K = R = Q = 0 and n = Pr = 1.",
+      "where": "Table 3 caption",
+      "note": "The table's own second column is headed n and runs 0.75, 1.5, 7.0, 10, so n is not 1; and the figures quoted from Hady et al. are that paper's Pr = 5 column with ϕ = 0 (its Table 2), not Pr = 1, whose values are 1.252672, 1.439393, 1.699298, 1.728934. My own re-solution at Pr = 5 returns 3.125340 and 4.255984 for Ec = 0, n = 0.75 and 10.",
+      "source_url": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC3349597/fullTextXML",
+      "source_quote": "Comparison of - θ' (0) with ϕ = 0 and NR → ∞ (i.e., k0 = 1)."
+    },
+    {
+      "quote": "The main aim of this work in view of the significance of nanoparticle volume fraction in enhancing the thermal conductivity of the nanofluid flow, is studying the combined effects of thermal radiation, heat generation and viscous dissipation on boundary layer flow using Tiwari and Das mathematical model for convective transport of an electrically conducting nanofluid over a nonlinear stretching sheet through a porous medium.",
+      "where": "Section 1, last paragraph",
+      "note": "An earlier paper not cited here covers the same ground apart from heat generation.",
+      "source_url": "https://doi.org/10.1615/jpormedia.v17.i5.20",
+      "source_quote": "NANOFLUID FLOW OVER A NONLINEAR STRETCHING SHEET IN POROUS MEDIA WITH MHD AND VISCOUS DISSIPATION EFFECTS"
+    },
+    {
+      "quote": "1.193353 ... 0.509122 ... 0.175110",
+      "where": "Table 2, -θ'(0) column, the Eckert number rows",
+      "note": "The Ec rows are not a single-parameter sweep: Ec = 0.1 is listed with Q = 0.1 while Ec = 0.3 and 0.5 are listed with Q = 1.1. The Prandtl rows do the same, Pr = 5.0 with Q = 0.1 and Pr = 7.0 and 9.0 with Q = 1.1."
+    },
+    {
+      "quote": "Ec is the Eckert number and Q is the heat generation parameter which are defined as",
+      "where": "Section 2, sentence introducing Eq. (18)",
+      "note": "Equation (18) then defines only M, K and R. Pr, Ec and Q are not defined anywhere in the paper, and the printed definition of R carries a leading minus sign, a stray T in the numerator and k_nf twice in the denominator, while R is used as a positive quantity in (1 + 4R/3) in Eqs. (16) and (21)."
+    },
+    {
+      "quote": "No additional information is available for this paper.",
+      "where": "Declarations, Additional information",
+      "note": "There is no data availability statement and no supplementary material; the Keller box program written in FORTRAN 77 is not shared. The cell.com PDF link in the record returns HTTP 403 behind a Cloudflare check; https://doi.org/10.1016/j.heliyon.2020.e04201 and the Europe PMC copy both return 200."
+    },
+    {
+      "quote": "horizontal velocity increased with an increase in the value of nanoparticle volume fraction. This implies that an increase in ϕ weakens the flow and leads to the rise in the thickness of momentum boundary layer",
+      "where": "Section 4, discussion of Figs. 1 to 4",
+      "note": "The two halves of the sentence state opposite things about the flow. The figures themselves could not be inspected."
+    },
+    {
+      "quote": "Rana P., Rama B. Finite element simulation of transport phenomena of viscoelastic nanofluid over a stretching sheet with energy dissipation. J. Inf. Oper. Manag. 2012;3:212–226.",
+      "where": "Reference [9]",
+      "note": "Not found in Crossref, Europe PMC or arXiv; local and low-circulation journals are often not indexed, so this counts as one reference out of sixteen that could not be confirmed, not as a missing-reference finding. The text cites it as Rana and Bhargava.",
+      "source_url": "https://api.crossref.org/works?query.bibliographic=Finite+element+simulation+of+transport+phenomena+of+viscoelastic+nanofluid+over+a+stretching+sheet+with+energy+dissipation",
+      "source_quote": "No match found"
+    }
+  ],
+  "looked_at": "Full text, both tables, all equations and the reference list, read from the publisher's JATS XML and MathML served by Europe PMC; the cell.com PDF link answers 403, so the fourteen figures could not be viewed and figure-only claims were not checked. Equations (15) and (16) were re-solved independently in Python (RK4 plus shooting), the solver first validated against the exact n = 1 result -1.000000, Cortell's -1.14859, Hady et al.'s Table 4 skin-friction values at ϕ = 0.1 and that paper's Cortell comparison at Pr = 5; eleven rows of Table 2 were recomputed. Eight distinctive sentences searched in Europe PMC open-access full text and Crossref, which holds titles and abstracts only, so no hit there is not proof of originality; sixteen references looked up, fifteen found, reference [9] not indexed; retraction checked in Crossref and Europe PMC, none; three closest earlier papers identified, two of them read in full; the data, PDF, DOI and Europe PMC links tried with curl. No web search tool was used.",
+  "agent": "claude-opus-5-5",
+  "date": "2027-01-01",
+  "picked": "chosen"
+}

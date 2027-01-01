@@ -1,0 +1,122 @@
+{
+  "paper": "W4293062801",
+  "check": "usefulness",
+  "result": "scored",
+  "summary": "Runs correlation-based selection plus recursive feature elimination and five standard classifiers on the public WDBC data, reporting 99.12% with an MLP on 11 of 30 attributes; the UCI files still download. An earlier, uncited paper already reported about 99.04% with an MLP on the same data, no code is shared, and the 11 attributes are never named. Table 2 calls 357 of the 569 samples malignant while the text calls 357 benign, the same dataset is elsewhere given 699 instances and nine predictors, and many in-text citation numbers point to unrelated references.",
+  "tests": {
+    "new": {
+      "answer": "no",
+      "why": "The closest earlier work, Agarap 2017 on the same WDBC data, already reported about 99.04% test accuracy with an MLP, and correlation-plus-RFE selection is standard (Kavitha 2016); neither is cited, and 99.12% is 0.24 points above the best study the paper does cite, on the same benchmark."
+    },
+    "matters": {
+      "answer": "partly",
+      "why": "Radiologists and medical practitioners are named as the people who would use this, which is plausible, but the result is a fraction of a point on a 569-sample benchmark of 1990s fine-needle-aspirate features, with no external data, no code and no named feature set, so no one's practice would change."
+    },
+    "proven": {
+      "answer": "partly",
+      "why": "The WDBC numbers are internally consistent (558/569 = 98.07%, 564/569 = 99.12%), but the abstract ties 99.12% to validation on two further datasets that in fact gave 98.20% and 98.33%, the best split is picked on test performance, the comparison mixes other papers' 10-fold results with this 5-fold one, and no run without the feature selection is shown."
+    },
+    "open": {
+      "answer": "partly",
+      "why": "All three UCI dataset links resolve today and wdbc.data downloaded (569 rows), but no code is shared, the MLP settings are not given, and the final 11 attributes are never listed, so the 99.12% cannot be rebuilt as reported."
+    },
+    "clean": {
+      "answer": "no",
+      "why": "Table 2 calls 357 of 569 WDBC samples malignant while the text on the same page calls 357 benign (the file has 357 B, 212 M), the dataset is also given as 699 instances with nine predictors against 569 and 30 elsewhere, and in-text numbers point at unrelated references. Eight sentences searched found no matching text, ten references exist, no retraction."
+    }
+  },
+  "evidence": [
+    {
+      "quote": "The results demonstrate improved accuracy of 99.12% due to efficient data preprocessing and feature selection applied to the input data.",
+      "where": "Abstract",
+      "note": "The main claim. No experiment without the preprocessing or without the feature selection is reported, so the stated cause is not tested."
+    },
+    {
+      "quote": "This paper presents a state-of-the-art approach to breast cancer diagnosis.",
+      "where": "Section 4, The Proposed BCAD Framework",
+      "source_url": "https://arxiv.org/abs/1711.07831",
+      "source_quote": "The MLP algorithm stands out among the implemented algorithms with a test accuracy of ~99.04%.",
+      "note": "Earlier work on the same WDBC data, also with an MLP, reported about 99.04%; it is not cited here. Quote for the no on new."
+    },
+    {
+      "quote": "Total samples 569 Malignant 357 Benign 212",
+      "where": "Table 2, Wisconsin (Diagnostic) Breast Cancer dataset",
+      "source_url": "https://archive.ics.uci.edu/ml/machine-learning-databases/breast-cancer-wisconsin/wdbc.data",
+      "source_quote": "842302,M,17.99,10.38,122.8,1001,0.1184,0.2776,0.3001,0.1471,0.2419",
+      "note": "Counting the class column of the downloaded file gives 357 B and 212 M in 569 rows, so 357 malignant cannot be right. Quote for the no on clean."
+    },
+    {
+      "quote": "From the total 569 samples, 357 samples are benign and the rest 212 samples of malignant breast cancer cases are present.",
+      "where": "Section 5.1.1, Dataset",
+      "note": "The text says 357 benign; Table 2 says 357 malignant. Two places in the paper disagree."
+    },
+    {
+      "quote": "This dataset has been widely utilized because it has a large number of recorded instances (699), and the data comprises medical information of real patients",
+      "where": "Section 3.1, The WDBC Dataset",
+      "note": "569 is given in the abstract, Section 4, Section 5.1.1 and Table 2. 699 is the instance count of the separate WOBC dataset."
+    },
+    {
+      "quote": "The WDBC constitutes nine numerical predictors and a binary dependent variable, indicative of the presence of breast cancer.",
+      "where": "Section 5.2, Sampling and Normalization",
+      "note": "Three sentences later: \"The dataset consists of a total of 33 features\", and Section 5.3 works with 30 attributes. Nine predictors is a property of the WOBC dataset."
+    },
+    {
+      "quote": "Each of the features is evaluated on a scale of 1 to 10: 1 is interpreted as being closest to benign, and 10 is interpreted as a closet to malignant.",
+      "where": "Section 3.1, The WDBC Dataset",
+      "note": "WDBC attributes are real-valued measurements, as Table 4's scores and the downloaded file show; the 1-to-10 scale belongs to the WOBC dataset."
+    },
+    {
+      "quote": "Moreover, Wolberg et al. [ 9 ] developed a linear diagnostic model to forecast malignant risks for nonrecurring cases and the recurring time period of diseases.",
+      "where": "Section 2, Related Work",
+      "note": "Reference 9 is \"Zahid U., Ashraf I., Khan M. A., et al. BrainNet: optimal deep learning feature fusion for brain tumor classification\". The link is the publisher's own (xref rid=B9), so it is not a text-extraction artifact. No Wolberg reference is in the list."
+    },
+    {
+      "quote": "The most commonly used datasets for breast cancer prediction include the SEER Breast Cancer (SEERBCD) [ 27 ], the Coimbra Breast Cancer (CBC) dataset [ 28 ], the Wisconsin (Prognostic) Breast Cancer (WPBC) dataset [ 29 ]",
+      "where": "Section 3, Leading Datasets",
+      "note": "Reference 27 is the WDBC dataset link, 28 is SEER, 29 is Coimbra, 30 is WPBC: the six dataset citations here are each one place off."
+    },
+    {
+      "quote": "In [ 36 ], Aryal and Paudel used the WDBC for Gradient Boosting and 10-fold cross-validation, resulting in the accuracy of 98.88% with a set of 30 features.",
+      "where": "Section 3.1, The WDBC Dataset",
+      "note": "Reference 36 is de Bruijne; Aryal and Paudel are reference 37, which is how Table 6 cites the same study. Table 1 and Table 6 give the same four works different numbers."
+    },
+    {
+      "quote": "The proposed framework has been validated on two separate datasets, i.e., the Wisconsin Prognostic dataset (WPBC) and Wisconsin Original Breast Cancer (WOBC) datasets.",
+      "where": "Abstract",
+      "note": "Table 7 gives 98.20% (WOBC) and 98.33% (WPBC), not 99.12%, and Section 6.1 gives no sample counts, splits, settings or selected features for either run."
+    },
+    {
+      "quote": "The best train-test split was determined to be 80-20 (5-fold cross-validation).",
+      "where": "Section 5.4, Classification",
+      "note": "The reported figure is the best of three splits measured on test data. The values are consistent with counts over all 569 samples: 564/569 = 99.1213% and 558/569 = 98.0668%, matching the 99.12% and 98.07% in Table 5."
+    },
+    {
+      "quote": "The RFE algorithm is used with fixed 11 features. The selected features were the ones that were appearing most in the solution. Table 4 shows the value of feature scores for the above 16 features.",
+      "where": "Section 5.3, Attribute Selection",
+      "note": "Table 4 lists 16 attributes and the 11 that produced 99.12% are never named; the same section also reports 16 after correlation, 16 after RFE and 20 from RFECV."
+    },
+    {
+      "quote": "Our suggested EDFBC framework clearly outperforms state-of-the-art techniques.",
+      "where": "Section 6.1, Application of BCAD Framework on Different Datasets",
+      "note": "The framework is named BCAD in Figure 1, Section 4 and Section 4.1; EDFBC also appears at the head of Section 5."
+    },
+    {
+      "quote": "The Wisconsin Diagnostic Breast Cancer dataset is available at",
+      "where": "Data Availability",
+      "source_url": "https://archive.ics.uci.edu/dataset/17/breast+cancer+wisconsin+diagnostic",
+      "source_quote": "Breast Cancer Wisconsin (Diagnostic)",
+      "note": "Checked with curl: the printed link ends in a malformed \"(diagnostic%7d }\" but still redirects to UCI dataset 17 (HTTP 200), the WPBC and WOBC links resolve, and the SEER link works once the space inside \"da ta\" is closed. No code or notebook link appears anywhere."
+    },
+    {
+      "quote": "Salama G. I., Abdelhalim M., Zeid M. A.-E. Breast cancer diagnosis on three different datasets using multiclassifiers.",
+      "where": "Reference 41",
+      "source_url": "https://api.crossref.org/works?query.bibliographic=Breast+cancer+diagnosis+on+three+different+datasets+using+multiclassifiers",
+      "source_quote": "No match found",
+      "note": "Not indexed in Crossref and the journal field reads \"Breast Cancer (WDBC). 2012;32:p. 2\". Local and non-indexed venues are common, so this is counted as a slip, not a missing reference; ten of the twelve references checked were confirmed."
+    }
+  ],
+  "looked_at": "Full JATS text from Europe PMC (the publisher PDF is behind a challenge page), every section, all seven tables and all 44 references; the reported accuracies recomputed against 569 samples; wdbc.data downloaded and its classes counted; all five data links tried with curl; eight distinctive sentences searched in Europe PMC open-access full text and Crossref (no match outside this paper, which proves nothing for non-open-access work); twelve references looked up, ten confirmed; retraction checked in Crossref and PMC; three related searches for the closest earlier work, with the Agarap 2017 abstract read on arXiv. No WebSearch calls were used. Figures 1 to 3 are images and were judged only from their captions and the text.",
+  "agent": "claude-opus-5-5",
+  "date": "2027-01-01",
+  "picked": "chosen"
+}

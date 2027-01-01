@@ -1,0 +1,135 @@
+{
+  "paper": "W4415166616",
+  "check": "usefulness",
+  "result": "scored",
+  "summary": "Gives a working open-source Flask orchestrator (the GitHub link resolves) that wires an Isolation Forest UEBA module, an ELK SIEM, Python SOAR playbooks and Zero Trust enforcement together, plus a nine-scenario timing table. The abstract's headline, MTTR under 10 seconds for privilege escalation, lateral movement and data exfiltration, is contradicted by Table 3, which gives 23, 14 and 19 seconds. No accuracy figure is reported for the UEBA model, the dataset size is never stated, and three references could not be found.",
+  "tests": {
+    "new": {
+      "answer": "partly",
+      "why": "The parts are published: Fausto et al. (ref. 30, Sensors 2021) already run Isolation Forest over mixed security telemetry, Sridharan and Kanchana (ref. 10, INCOFT 2022) already join SIEM to SOAR, and Khan et al. (ICONICS 2022, uncited) already build enterprise UEBA; the released vendor-neutral implementation is what those lack, and the paper says it targets integration, not a new algorithm."
+    },
+    "matters": {
+      "answer": "partly",
+      "why": "SOC analysts and enterprises that want to avoid vendor lock-in are named, and the cited playbook study (ref. 22, IEEE S&P 2024) documents that need, but what is delivered is a proof of concept whose SIEM connectors are unimplemented stubs, so it is too narrow to change what a SOC does today."
+    },
+    "proven": {
+      "answer": "no",
+      "why": "For the three scenarios the abstract names, Table 3 itself reports 23 s, 14 s and 19 s rather than under 10 s, and the second headline claim, that UEBA accuracy was assessed, is supported by no accuracy, precision, recall or F1 figure anywhere, the paper stating that it omits such benchmarking."
+    },
+    "open": {
+      "answer": "partly",
+      "why": "The GitHub link printed in Data availability resolves and serves the Flask application, but the telemetry behind Table 3 is offered only on request, the models folder holds no trained model, and the one posted dataset file carries 43 KDD-style network columns instead of the seven behavioural features the paper lists."
+    },
+    "clean": {
+      "answer": "no",
+      "why": "The abstract and the contributions list say MTTR is under 10 seconds for privilege escalation, lateral movement and data exfiltration while Table 3 and the conclusion give 23, 14 and 19 seconds, Table 4's ZenGuard row omits Table 3's 65 s response and 70 s MTTR, and three references could not be found in the journals named."
+    }
+  },
+  "evidence": [
+    {
+      "quote": "We evaluate ZenGuard using real-world Security Operation Center (SOC) telemetry from enterprise environments to validate overall threat detection and response, demonstrating a Mean Time to Respond (MTTR) under 10 seconds in cases such as privilege escalation, lateral movement and data exfiltration.",
+      "where": "Abstract, page 1",
+      "note": "This is the main claim. Table 3 gives 23 s for privilege escalation, 14 s for lateral movement and 19 s for data exfiltration, so none of the three named cases is under 10 s."
+    },
+    {
+      "quote": "Privilege Escalation         User Misuse             8            15         23",
+      "where": "Table 3, page 11",
+      "note": "MTTR is defined as td + tr: 8 + 15 = 23 s here, Data Exfiltration 7 + 12 = 19 s, Lateral Movement 5 + 9 = 14 s. All nine rows add up, and all three exceed the 10 s of the abstract."
+    },
+    {
+      "quote": "with MTTR under 10 seconds for network attacks (e.g., SYN Flood, DDoS) and 15–25 seconds for user-centric threats such as privilege escalation and session hijacking",
+      "where": "Conclusion, page 15",
+      "note": "The conclusion matches Table 3 and disagrees with the abstract on the same result."
+    },
+    {
+      "quote": "These actions collectively reduce MTTR to under 10 seconds.",
+      "where": "Contributions, page 2",
+      "note": "Table 3's nine MTTR values are 70, 13, 7, 15, 23, 19, 14, 9 and 25 s; the mean is 21.7 s and only two rows are under 10 s."
+    },
+    {
+      "quote": "Python-driven playbooks within the SOAR engine ensure real-time, context-specific responses, reducing the MTTR to under 15 seconds.",
+      "where": "Adaptive and risk-aware response, page 5",
+      "note": "A third figure for the same quantity. Four of the nine rows in Table 3 are above 15 s (70, 23, 19 and 25 s)."
+    },
+    {
+      "quote": "Smurf Flood                  Network DoS Attack      5            65         70",
+      "where": "Table 3, page 11",
+      "note": "Table 4 lists ZenGuard response time as 5-15 s and MTTR as 9-23 s, which leaves out this row's 65 s and 70 s, and detection as 3-7 s, which leaves out the 10 s of the Behavioral Anomalies row."
+    },
+    {
+      "quote": "ZenGuard               3–7            5–15             9–23",
+      "where": "Table 4, page 11",
+      "note": "Compared with Table 3 on the same system: detection runs 3-10 s there, response 4-65 s and MTTR 7-70 s."
+    },
+    {
+      "quote": "The MTTR values reported in Table 3 were obtained entirely from live SOC operations, with integration into production SIEM–SOAR workflows.",
+      "where": "Introduction, page 2",
+      "note": "The ethics section says the opposite about the same measurements, so where Table 3's numbers come from cannot be settled from the paper."
+    },
+    {
+      "quote": "All experiments were conducted in a secure, isolated lab using devices owned by the research team, with no connections to external or production networks.",
+      "where": "Ethical considerations, page 13",
+      "note": "The same section adds: \"As no human subjects or real-world data were involved, Institutional Review Board (IRB) approval was not required.\""
+    },
+    {
+      "quote": "Furthermore, UEBA accuracy was assessed on synthetic behavioral datasets that emulate diverse threats that are not consistently observable in live environments.",
+      "where": "Abstract, page 1",
+      "note": "No accuracy, precision, recall, F1 or confusion matrix appears in the paper; the section headed \"Threshold Calibration and Evaluation\" (pages 8-9, checked on the rendered pages) consists of the single sentence \"Scores above 90 are flagged for Zero Trust validation.\""
+    },
+    {
+      "quote": "This study deliberately omits ROC and F1-score benchmarking against multiple models (e.g., AutoEncoder, LSTM) due to its operational focus.",
+      "where": "UEBA model selection, page 8",
+      "note": "Stated three paragraphs after the contributions list says comparative experiments with AutoEncoder and LSTM detectors were conducted; no such comparison is reported."
+    },
+    {
+      "quote": "80% training set: Used to fit the Isolation Forest model.",
+      "where": "Dataset and feature extraction, page 8",
+      "note": "The number of synthetic sessions is never given, so neither the 80/20 split nor the 15% tagged anomalous can be recalculated."
+    },
+    {
+      "quote": "ZenGuard’s risk scoring reduced false positives by approximately 18%.",
+      "where": "Result comparison with existing techniques, page 12",
+      "note": "Table 4 gives FPR 22%, 18% and 15% for the three baselines and 7% for ZenGuard. 22 to 7 is 15 percentage points or 68% relative, 15 to 7 is 53%, 18 to 7 is 61%; no pair gives 18%."
+    },
+    {
+      "quote": "session_duration (numeric) failed_logins (count) access_time (hour) device_trust_score (normalized) privilege_change_attempted (binary) external_connection (binary) MFA_bypassed (binary)",
+      "where": "Feature Engineering, page 8",
+      "note": "The only dataset file at the link, datasets/synthetic_ueba_sample.csv, has 43 columns in the KDD network-intrusion layout (protocol, service, flag, src_bytes, with labels normal, neptune, smurf, satan), not these seven fields.",
+      "source_url": "https://raw.githubusercontent.com/aaminahassan/Zenguard/main/datasets/synthetic_ueba_sample.csv",
+      "source_quote": "0,tcp,ftp_data,SF,491,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,2,2,0.00,0.00,0.00,0.00,1.00,0.00,0.00,150,25,0.17,0.03,0.17,0.00,0.00,0.00,0.05,0.00,normal,20"
+    },
+    {
+      "quote": "H. Kim & H. J. Kim, “Combining siem systems with zero trust security for next-generation threat detection,” IEEE Access 9(213), 75 204–75 (2021).",
+      "where": "Reference 15, page 16",
+      "note": "Searched in Crossref by title and in IEEE Access's 2021 volume, then on the web.",
+      "source_url": "https://api.crossref.org/journals/2169-3536/works?query.bibliographic=combining+SIEM+systems+with+zero+trust+security+next+generation+threat+detection",
+      "source_quote": "No match found"
+    },
+    {
+      "quote": "Marri, H., Patel, K. & Agarwal, P. Machine learning in siem systems: Enhancing threat detection capabilities. IEEE Transactions on Information Forensics and Security 19(2), 250–270 (2024).",
+      "where": "Reference 20, page 16",
+      "note": "Searched in Crossref by title and inside IEEE TIFS, then on the web. Reference 45 (Hariri, Moustafa and Sitnikova, Neural Computing and Applications 33, 10 231-10 261, 2021) was also not found by either route.",
+      "source_url": "https://api.crossref.org/journals/1556-6021/works?query.bibliographic=machine+learning+in+SIEM+systems+enhancing+threat+detection+capabilities",
+      "source_quote": "No match found"
+    },
+    {
+      "quote": "Isolation Forest38    High              High         Yes",
+      "where": "Table 2, page 6",
+      "note": "Reference 38 is \"Image Retrieval Using Convolutional Autoencoder, InfoGAN, and Vision Transformer Unsupervised Models\" (IEEE Access 11, 2023, which does exist); the Isolation Forest paper is reference 33. Read on the rendered page 6 to confirm the superscript."
+    },
+    {
+      "quote": "NIST’s Zero Trust architecture guidelines18 provide a vendor-agnostic baseline for modern implementations.",
+      "where": "Related work, page 3",
+      "note": "Reference 18 is \"Navigating cybersecurity training: A comprehensive review\" (Computers and Electrical Engineering 123, 2025, which does exist); NIST SP 800-207 is reference 4."
+    },
+    {
+      "quote": "the dataset is available upon request to encourage reproducibility and further community research.",
+      "where": "Data availability, page 16",
+      "note": "A GitHub address follows this sentence. It resolves (HTTP 200) and holds a Flask application, a front end and one CSV; models/ contains only .gitkeep, and services/qradar_client.py returns an empty list unless a reader writes the query themselves."
+    }
+  ],
+  "looked_at": "Full text, all five tables and both dashboard figures, with pages 6, 8 and 9 rendered and read as images to confirm Table 2's superscripts, Algorithm 1 and the calibration section. Table 3's nine td + tr sums, the MTTR and false-positive percentage claims recalculated in Python. The GitHub address in Data availability opened and its code and CSV downloaded and read. Eight distinctive sentences searched in Europe PMC full text and Crossref, with no match outside this paper; Europe PMC covers open-access full text only, so that is not proof of originality. Thirteen references looked up in Crossref, eight found, three (15, 20, 45) also searched on the web without a match, and two (46, 47) inconclusive because their venues are thinly indexed. Crossref update-to checked: no retraction. Three WebSearch calls used; OpenAlex and Semantic Scholar were unavailable.",
+  "agent": "claude-opus-5-5",
+  "date": "2027-01-01",
+  "picked": "chosen"
+}

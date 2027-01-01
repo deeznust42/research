@@ -1,0 +1,132 @@
+{
+  "paper": "W4390236053",
+  "check": "usefulness",
+  "result": "scored",
+  "summary": "Shows on the IEEE 33-bus test feeder that three and five charging stations raise losses and that one or two PSO-placed DGs cut real loss from 206.63 to 71.85 kW; the load flow reproduces. But it is standard PSO on the standard benchmark, already done on the same system in an uncited 2022 paper. The headline 1-2.5 times superiority rests on rows taken from other studies whose DG capacity is up to twelve times smaller, no run time is measured, and Table 2's reactive losses for the three- and five-EVCS cases are interchanged. No code or data is shared.",
+  "tests": {
+    "new": {
+      "answer": "no",
+      "why": "Prempeh et al. (MEPCON 2022) already allocated DG and EVCS together on the same IEEE 33-bus system with standard PSO and ABC and also found PSO best; it is not cited. Cited [2] places EVCS and DG on IEEE-33/69 with hybrid GWO-PSO and [25] uses PSO for DG to offset EV load. Standard PSO plus a textbook load flow on the usual benchmark, and more DG capacity giving lower losses was predictable."
+    },
+    "matters": {
+      "answer": "partly",
+      "why": "Distribution planners and utility operators are a plausible audience, but the output is bus numbers on a synthetic 33-bus feeder with no cost, traffic, uncertainty or real network data, and the paper itself lists the medium-sized network and the absence of fluctuating load and variable renewables as limitations, so no planner would act differently on it."
+    },
+    "proven": {
+      "answer": "partly",
+      "why": "The core result reproduces: my own backward-forward sweep on IEEE 33-bus data with a 0.99 p.u. source gives 207.5 kW and minimum voltage 0.9020 p.u. against the reported 206.6303 kW and 0.9023 p.u. But the 1-2.5 times superiority rests on rows taken from other studies, the SA row installing 175.45 kW of DG against the proposed 2184.6 kW, and no run time is reported."
+    },
+    "open": {
+      "answer": "no",
+      "why": "No data or code link appears anywhere in the paper; the only statement is that the data are available from the corresponding author upon reasonable request. The public IEEE 33-bus benchmark and the PSO parameters in Table 1 do allow the load flow to be rebuilt, but the DG reactive output needed to match the reported DG cases is never stated."
+    },
+    "clean": {
+      "answer": "partly",
+      "why": "Real power losses agree across text and tables and reproduce within 0.4%; 12 references all exist, no retraction, 8 sentences searched with no match. Slips: Table 2's reactive losses for 3 and 5 EVCS are interchanged against Section 4.2.2 and my recalculation, the base reactive loss is 137.8083 in the text and 137.3083 in Table 2, and three citations point to other subjects."
+    }
+  },
+  "evidence": [
+    {
+      "quote": "indicate a 2.5 times greater power loss reduction compared to simulated annealing (SA),... 1.6 times better than artificial bee colony, and parity with genetic algorithm (GA). Overall,",
+      "where": "Abstract, page 3173",
+      "note": "The main claim. Table 3 is the only evidence for it."
+    },
+    {
+      "quote": "showcasing 1–2.5 times better performance than other methodologies",
+      "where": "Abstract, page 3173",
+      "note": "Table 3's own reduction percentages give 65.27/10.458 = 6.2 times over SA, not 2.5; the 2.5 holds only as the ratio of remaining loss, 178.28/71.85 = 2.48."
+    },
+    {
+      "quote": "Simulated annealing [34]                             30,13         79.45,96           0.918              199.102               178.28              10.458",
+      "where": "Table 3, page 3185",
+      "note": "The SA row installs 79.45 + 96 = 175.45 kW of DG; the proposed row installs 873.8 + 1310.8 = 2184.6 kW, 12.5 times more. The comparison is not like for like, so it cannot show the algorithm is better."
+    },
+    {
+      "quote": "Particle swarm optimization [Proposed]               6,32          873.8,1310.8       0.9378             206.63                 71.850             65.27",
+      "where": "Table 3, page 3185",
+      "note": "65.27% does not match this row's own numbers: (206.63 - 71.85)/206.63 = 65.228%, which is what the text gives as 65.2278%. The sizes are also listed 873.8 at bus 6 and 1310.8 at bus 32, the reverse of the text."
+    },
+    {
+      "quote": "This also shows that PSO takes less computational... time and is more efficient and flexible than other optimization",
+      "where": "Section 4.2.2, page 3184",
+      "note": "No run time, convergence time or hardware is reported anywhere in the paper, and the baselines were not re-run, so computational time is not measured."
+    },
+    {
+      "quote": "Reactive power losses in the IEEE 33 bus distribution network... grow to 144 kVar when EVCS are optimally allocated at buses 2,",
+      "where": "Section 4.2.2, page 3183",
+      "note": "Table 2 puts 169 kVar on the 3 EVCS row and 144 kVar on the 5 EVCS row, the other way round. Rebuilding the load flow with 133.2 kW per station gives 143.8 kVar for 3 EVCS and 169.0 kVar for 5 EVCS, matching the text, not the table."
+    },
+    {
+      "quote": "rise and become 165 kVar",
+      "where": "Section 4.2.2, page 3183",
+      "note": "The text has reactive loss rising from 144 to 165 kVar as stations go from three to five; Table 2 has it falling from 169 to 144."
+    },
+    {
+      "quote": "3 EVCS           2,3,4                  219                   169",
+      "where": "Table 2, page 3183",
+      "note": "219 kW agrees with my recalculation (217.8 kW), but 169 kVar is the five-station value: three stations recalculate to 143.8 kVar."
+    },
+    {
+      "quote": "5 EVCS           2,3,4,9,13             255                   144",
+      "where": "Table 2, page 3183",
+      "note": "255 kW agrees with my recalculation (254.6 kW), but 144 kVar is the three-station value: five stations recalculate to 169.0 kVar, which also contradicts the paper's own statement that reactive losses rise as stations are added."
+    },
+    {
+      "quote": "is 137.8083kVar. The minimum value of the voltage is 0.9023",
+      "where": "Section 4, page 3182",
+      "note": "Table 2's base row gives 137.3083 kVar. The 63.8201% reactive reduction quoted for two DGs only comes out with 137.3083: (137.3083 - 49.6781)/137.3083 = 63.820%."
+    },
+    {
+      "quote": "Base             –                      206.6303              137.3083",
+      "where": "Table 2, page 3183",
+      "note": "My backward-forward sweep on the standard IEEE 33-bus data with the source held at the paper's 0.99 p.u. gives 207.46 kW and 138.43 kVar, within 0.4%, and minimum voltage 0.9020 p.u. at bus 18 against the reported 0.9023 p.u."
+    },
+    {
+      "quote": "46.003% and 47.0253%, respectively",
+      "where": "Section 4.2.2, page 3184",
+      "note": "46.003% checks out: (206.6303 - 111.5737)/206.6303 = 46.0032%. 47.0253% matches neither base: with 137.3083 it is 46.880%, with 137.8083 it is 47.072%."
+    },
+    {
+      "quote": "Kennedy and... Eberhart presented work on PSO at the conference on evo... lutionary computation in 1995 [32]",
+      "where": "Section 3.3, page 3178",
+      "note": "Reference [32] is a 2023 paper on battery swapping in island microgrids, not the 1995 PSO paper.",
+      "source_url": "https://doi.org/10.1109/ACCESS.2023.3302895",
+      "source_quote": "Renewable Energy Maximization for Pelagic Islands Network of Microgrids Through Battery Swapping Using Deep Reinforcement Learning"
+    },
+    {
+      "quote": "Waseem, M., Lin, Z., Liu, S., Jinai, Z., Rizwan, M., Sajjad, I.A.: Optimal",
+      "where": "Reference 34, page 3187",
+      "note": "Reference [34] carries the simulated annealing row of Table 3 but is about electricity demand prediction, so those baseline numbers cannot be traced to it.",
+      "source_url": "https://doi.org/10.1002/2050-7038.12967",
+      "source_quote": "Optimal BRA based electric demand prediction strategy considering instance-based learning of the forecast factors"
+    },
+    {
+      "quote": "A.M.: A novel FFA-GWO-based optimization paradigm for solving a",
+      "where": "Reference 35, page 3187",
+      "note": "Reference [35] carries the artificial bee colony row of Table 3 but is about dynamic economic emission dispatch with a firefly and grey wolf method, so that baseline cannot be traced either.",
+      "source_url": "https://doi.org/10.1049/rpg2.12833",
+      "source_quote": "A novel FFA-GWO-based optimization paradigm for solving a dynamic economic emission dispatch in power plants"
+    },
+    {
+      "quote": "PSO with the other existing approaches",
+      "where": "Section 1, page 3174",
+      "note": "The stated contribution. Prempeh et al. 2022 had already allocated DG and EVCS simultaneously on the IEEE 33-bus system with standard PSO and ABC and reported PSO best; it is not cited here.",
+      "source_url": "https://doi.org/10.1109/MEPCON55441.2022.10021807",
+      "source_quote": "The study employed the IEEE 33 bus test system in finding the solution. The study used standard Particle Swarm Optimization(PSO) and Artificial Bee Colony(ABC) algorithms for DG and EVCS allocation. The results show that PSO outperformed ABC and other algorithms"
+    },
+    {
+      "quote": "The data that support the findings of this study are available... from the corresponding author upon reasonable request.",
+      "where": "Data availability statement, page 3186",
+      "note": "The only availability statement. No data, code or repository link appears anywhere in the paper, so there was no link to try."
+    },
+    {
+      "quote": "Similarly, total power losses are determined by adding power",
+      "where": "Section 3.2, page 3177",
+      "note": "This sentence cites Equations (6) and (7), which are the DG injection limits; the summations are Equations (13) and (14). Step 7 of the PSO procedure likewise cites Equations (1) and (3) for the velocity and position update, which are Equations (15) and (17)."
+    }
+  ],
+  "looked_at": "Full text, both tables, all figures and every equation of the 15-page PDF (pdftotext -layout). Rebuilt the backward-forward sweep load flow on the standard IEEE 33-bus data in Python and recomputed the base case, both EVCS cases, both DG cases and the power factor the DG cases imply, plus every percentage and ratio in the text and Table 3. Searched 8 distinctive sentences (Europe PMC open-access full text and Crossref): no matches, but Europe PMC holds open-access full text only and no web search engine was used, so this is not proof the passages are original. Looked up 12 references, all found in Crossref. Crossref retraction check: update-to None. Read the abstracts of 4 close earlier papers (Prempeh 2022, Bilal 2021, Tounsi Fokui 2021, Reddy 2020); the full texts of the two closest are paywalled, so the comparison with them rests on their abstracts. No data or code link exists in the paper, so none could be tried. Page images could not be rendered (no disk space on this machine), so figure values were read from the extracted text, not from the plots.",
+  "agent": "claude-opus-5-5",
+  "date": "2027-01-01",
+  "picked": "chosen"
+}

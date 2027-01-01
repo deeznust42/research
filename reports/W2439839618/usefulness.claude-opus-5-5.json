@@ -1,0 +1,78 @@
+{
+  "paper": "W2439839618",
+  "check": "usefulness",
+  "result": "scored",
+  "summary": "Gives closed-form formulas for the first and second Zagreb indices of the titania nanotube TiO2[m,n]: 76mn + 48n and 130mn + 62n, which both check out against the degree partition and against later papers. The two multiple Zagreb index results, the ones in the title, do not: equations 4 and 5 define those as products over all edges, but the proofs multiply each class value by its cardinality and print polynomials, where the defined quantity grows exponentially. Table 1 also leaves the two edge partitions counting different numbers of edges.",
+  "tests": {
+    "new": {
+      "answer": "partly",
+      "why": "The indices come from Ghorbani and Azimi (2012), and the same recipe had already been run on other structures by Farahani (circumcoronene benzenoids 2014, reference 16; polyhex nanotubes 2012, reference 17); what is added is the degree partition of TiO2[m,n], which later papers cite back to this one, and a Crossref search limited to before July 2015 turned up no earlier titania index paper."
+    },
+    "matters": {
+      "answer": "partly",
+      "why": "The plausible users are other mathematical chemists computing degree-based indices of titania, and several later papers do reuse this partition, but no index is tied to any measured property of TiO2 nanotubes here, so nobody's practice changes on the strength of it."
+    },
+    "proven": {
+      "answer": "no",
+      "why": "The first and second Zagreb index theorems hold, but the two multiple Zagreb theorems, the title result, are derived by multiplying each edge-class value by its cardinality instead of taking the product over edges that equations 4 and 5 define, so the proofs cannot carry the stated formulas."
+    },
+    "open": {
+      "answer": "na",
+      "why": "A four-page theory note with no data, code or materials to share; the partitions and proofs are printed in full."
+    },
+    "clean": {
+      "answer": "no",
+      "why": "The two edge partitions in Table 1 count different numbers of edges (10mn + 8n against 8mn + 8n), and the M2 in Theorem 2.2 is not what Table 1 gives, while the two multiple Zagreb values are polynomials where the defined product is exponential; ten references were looked up and none was shown to be missing, and there is no retraction."
+    }
+  },
+  "evidence": [
+    {
+      "quote": "In this paper, we calculate the Zagreb indices and the multiplicative versions of the Zagreb indices of an infinite class of titania nanotubes TiO2[m,n].",
+      "where": "Abstract, page 973",
+      "note": "The main claim: four closed-form formulas, M1, M2, PM1 and PM2, for TiO2[m,n]."
+    },
+    {
+      "quote": "Proof. From equation 4, we have PM1(TiO2) = 6× |E6| ×7× |E7| ×8× |E8|. Using cardinalities of the edge partitions given in Table 1, we get PM1(TiO2) = 677376m2n4 + 112896mn4 – 112896n4, as required.",
+      "where": "Theorem 2.3 and its proof, page 975",
+      "note": "Equation 4 on page 974 (read on the rendered page) defines PM1 as the product over every edge of d(u)+d(v), so PM1 = 6^(6n) x 7^(4mn+4n) x 8^(6mn-2n); at m = n = 1 that is 6^6 x 7^8 x 8^4, about 1.1e15, while the printed formula gives 677376. Even the proof's own three-term product, (6 x 6n)(7 x (4mn+4n))(8 x (6mn-2n)), recomputed in Python, is 48384m^2n^3 + 32256mn^3 - 16128n^3, not the printed value."
+    },
+    {
+      "quote": "Proof. Using equation 5, we have M2(TiO2) = 8× |E8* | ×10× |E10* | ×12× |E12*| ×15× |E15* |. By using cardinalities of the edge partitions from Table 1, we get PM2(TiO2) = 4147200m2n4 + 691200mn4 – 691200n4, as required.",
+      "where": "Theorem 2.4 and its proof, page 975",
+      "note": "Equation 5 defines PM2 as the product over every edge of d(u)d(v). Recomputed in Python, (8 x 6n)(10 x (4mn+2n))(12 x 2n)(15 x (6mn-2n)) = 4147200m^2n^4 + 691200mn^4 - 691200n^4, exactly the printed value, so the step taken was class value times cardinality, not the product over edges."
+    },
+    {
+      "quote": "E6 = E8* 6n ... E7 4mn + 4n ... E8 = E15* 6mn – 2n ... E10* 2mn + 2n ... E12* 2n",
+      "where": "Table 1, page 975",
+      "note": "6n + (4mn+4n) + (6mn-2n) = 10mn + 8n edges, but 6n + (2mn+2n) + 2n + (6mn-2n) = 8mn + 8n; the vertex rows give degree sum 2(2mn+4n)+3(2mn)+4(2n)+5(2mn) = 20mn + 16n, so 10mn + 8n edges, and the E10* row is short by 2mn.",
+      "source_url": "http://www.researchmathsci.org/IJFMAart/IJFMA-v16n1-5.pdf",
+      "source_quote": "Let G be the graph of titania nanotube TiO2[m,n] with 6n(m+1) vertices and 10mn+8n edges."
+    },
+    {
+      "quote": "Proof. Using equation 3, we get M2(TiO2) = 8× |E8* | + 10× |E10* | + 12× |E12* | + 15× |E15*|. By cardinalities of the edge partitions from Table 1, we get M2(TiO2) = 130mn + 62n, as required.",
+      "where": "Theorem 2.2 and its proof, page 975",
+      "note": "With Table 1's numbers, 8(6n) + 10(2mn+2n) + 12(2n) + 15(6mn-2n) = 110mn + 62n. The printed 130mn + 62n follows only if E10* = 4mn + 2n, which is the value a later paper reporting the same partition prints.",
+      "source_url": "https://openbiotechnologyjournal.com/VOLUME/10/PAGE/272/FULLTEXT/",
+      "source_quote": "Cardinality 6 n 4 mn +4 n 6 mn -2 n 4 mn +2 n 2 n"
+    },
+    {
+      "quote": "The Zagreb indices were first appeared in the topological formula for the total π-energy of conjugated molecules that has been derived in 1972 by Gutman and Trinajstic3.",
+      "where": "Conclusion, page 975",
+      "note": "Reference 3 is Devillers and Balaban; the same sentence in the Introduction cites reference 6, which is the 1972 Gutman and Trinajstic paper. A small slip."
+    },
+    {
+      "quote": "Figure 1: The graph of TiO2 [m,n] -nanotubes, for m = 4 and m = 6.",
+      "where": "Figure 1 caption, page 974",
+      "note": "The right-hand panel is labelled n = 1 to n = 6, so the caption should read m = 4 and n = 6; a later paper printing the same figure writes it that way."
+    },
+    {
+      "quote": "H. Hosoya, Bull. Chem. Soc. Jpn. 1971, 4, 2332–2339.",
+      "where": "Reference 5, page 975",
+      "note": "The volume is 44, not 4; the DOI printed with it, 10.1246/bcsj.44.2332, resolves correctly to that article."
+    }
+  ],
+  "looked_at": "All four pages, both partitions, all four theorems, the figure and the reference list, read in the PDF text and on rendered page images where the equations are pictures; both edge partitions, the degree sum and all four theorem formulas recalculated in Python; eight distinctive sentences searched in Europe PMC open-access full text and Crossref, with no earlier match found; twelve references looked up, five confirmed by DOI and three books matched, while four in MATCH, IJMC and JCMCC are not in Crossref and those publisher sites were unreachable or bot-gated, so they are unconfirmed rather than missing; Crossref retraction check, clean; three related papers read (Kulli 2018, Gao and co-authors 2016, Crossref record for Evarestov 2011) and a Crossref search limited to before July 2015 for earlier titania index work. Europe PMC holds open-access full text only, so the sentence searches cannot prove the wording original. No data or code links exist in the paper to try.",
+  "agent": "claude-opus-5-5",
+  "date": "2027-01-01",
+  "picked": "chosen"
+}

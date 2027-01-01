@@ -1,0 +1,100 @@
+{
+  "paper": "W3035098990",
+  "check": "usefulness",
+  "result": "scored",
+  "summary": "Gives a global snapshot for 5 June 2020: coefficients of determination between countries' cumulative COVID-19 cases and deaths per million and their average high temperature, low temperature and daylight hours, built from public sources. The abstract and the Results section give different values for the same three relationships, and the direction reported, a positive association with temperature, is the opposite of the paper's conclusion that spread is faster in cooler regions. No country list, sample size, significance test or control for testing and timing.",
+  "tests": {
+    "new": {
+      "answer": "no",
+      "why": "Wu et al. (2020), in this same journal and online on 28 April 2020, already fitted temperature and humidity to daily cases and deaths in 166 countries with confounders controlled, and Sajadi et al. (2020) compared 50 cities worldwide by latitude and humidity; this paper adds bivariate R2 values for the same relation plus daylight hours, which tracks latitude, and cites neither."
+    },
+    "matters": {
+      "answer": "partly",
+      "why": "Whether COVID-19 spread was seasonal was a live question for public health planners in 2020 and the cited literature shows that, but the paper only gestures at 'international health organizations and local administrations' and a bivariate country-level R2 at one date gives them nothing they could act on."
+    },
+    "proven": {
+      "answer": "no",
+      "why": "The claim that spread slows as weather warms rests on cross-sectional coefficients of determination with no country count, no significance test and no control for testing rates, epidemic timing or population, the association actually reported runs the other way, and statements about virus survival and droplet transmission are attributed to 'the present study' although no experiment was done."
+    },
+    "open": {
+      "answer": "partly",
+      "why": "The case counts come from a public site and five of the seven climate portals named still answer, but no country-level table, assembled dataset or code is provided and there is no supplementary file, so the series behind the figures would have to be rebuilt by hand."
+    },
+    "clean": {
+      "answer": "no",
+      "why": "The abstract gives 0.42, 0.59 and 0.42 for three relationships that the Results section gives as 0.3698, 0.4016 and 0.1987, and the conclusion calls the association with temperature positive while the sentence before it says spread is faster in cooler regions; twelve references were looked up and all twelve exist, and there is no retraction."
+    }
+  },
+  "evidence": [
+    {
+      "quote": "This study gives evidence that the fast spread of cases of COVID-19 could diminish when the local weather conditions become warmer.",
+      "where": "Section 4 Conclusion",
+      "note": "The main claim. The paper measures only coefficients of determination between country totals and climate averages at one date."
+    },
+    {
+      "quote": "Average daylight hours are correlated to total the COVID-19 cases with a coefficient of determination of 0.42, while average high-temperature shows a correlation of 0.59 and 0.42 with total COVID-19 cases and death cases respectively.",
+      "where": "Abstract",
+      "note": "These three headline values do not appear anywhere else in the paper."
+    },
+    {
+      "quote": "The study observed a positive linear correlation among total COVID-19 cases and average high and low temperatures with a coefficient of determination of 0.4016 and 0.4668, respectively, while a linear correlation among total COVID-19 death cases and average high and low temperatures with a coefficient of determination of 0.1987 and 0.3008, respectively. Furthermore, a positive linear correlation was also observed among average daylight hours and total COVID reported cases with a coefficient of determination of 0.3698 and death cases with a coefficient of determination of 0.4834.",
+      "where": "Section 3 Results and discussion",
+      "note": "Against the abstract: daylight hours and total cases 0.42 here is 0.3698, a gap of 0.0502; high temperature and total cases 0.59 here is 0.4016, a gap of 0.1884; high temperature and death cases 0.42 here is 0.1987, a gap of 0.2213. Reading the abstract figures as r instead of R2 does not reconcile them either: 0.59 squared is 0.3481 and 0.42 squared is 0.1764, while the square roots of 0.4016, 0.3698 and 0.1987 are 0.6337, 0.6081 and 0.4458."
+    },
+    {
+      "quote": "The spread of the COVID-19 appears to be faster in cooler regions. The average temperature and daylight hours have shown a positive association towards the spread rate of COVID-19.",
+      "where": "Section 4 Conclusion",
+      "note": "Two consecutive sentences on the main result point opposite ways: a positive association between temperature and spread means more cases where it is warmer."
+    },
+    {
+      "quote": "R2 is an estimator used for the analyzing the mutual association among two different data sets.",
+      "where": "Section 2.2 Statistical analysis",
+      "note": "This is the whole of the statistical method. The paper gives no number of countries in the fit, no p-value or confidence interval, and no adjustment for testing capacity, epidemic timing, population density or income."
+    },
+    {
+      "quote": "In the present study, the authors suggested that the COVID-19 virus can stay alive after drying at a daily high temperature and in humid condition for at least two weeks.",
+      "where": "Section 3 Results and discussion",
+      "note": "A survival time is presented as this study's finding, but the Materials and methods describe only public case counts and climate averages, with no laboratory work."
+    },
+    {
+      "quote": "The present study revealed that unswerving droplet transmission is a more dangerous and important route of virus broadcast from the infected carrier.",
+      "where": "Section 3 Results and discussion",
+      "note": "Routes of transmission are not measured anywhere in the paper."
+    },
+    {
+      "quote": "Previous studies were only confined to a single country and smaller region, but the following study analyzed the most countries of the world.",
+      "where": "Section 3 Results and discussion",
+      "source_url": "https://doi.org/10.1016/j.scitotenv.2020.139051",
+      "source_quote": "Effects of temperature and humidity on the daily new cases and new deaths of COVID-19 in 166 countries.",
+      "note": "That study covers 166 countries, appeared in this same journal on 28 April 2020, before this paper's 7 June 2020 revision, and is not in the reference list."
+    },
+    {
+      "quote": "Research on regional weather parameters and COVID-19 is also quite limited.",
+      "where": "Section 1 Introduction",
+      "source_url": "https://doi.org/10.1001/jamanetworkopen.2020.11834",
+      "source_quote": "Temperature, Humidity, and Latitude Analysis to Estimate Potential Spread and Seasonality of Coronavirus Disease 2019 (COVID-19).",
+      "note": "A worldwide comparison of 50 cities by latitude, temperature and humidity, first posted as a preprint in March 2020; also not in the reference list, although daylight hours are a function of latitude and date."
+    },
+    {
+      "quote": "Computerized data of the COVID-19 cases until 5th June 2020 was obtained from the official health department sources of all countries as well as from the world info meter of COVID-19",
+      "where": "Section 2.1 Study area",
+      "note": "Tried all seven links with curl: worldometers.info/coronavirus, earthobservatory.nasa.gov, climatedataguide.ucar.edu, ncdc.noaa.gov/cdo-web and climate.nasa.gov answer 200; wmo.int/datastat/wmodata_en.html answers 404 and neo.sci.gsfc.nasa.gov no longer resolves. No assembled country-level table, dataset or code accompanies the paper."
+    },
+    {
+      "quote": "almost 208 countries and territories are being affected around the globe",
+      "where": "Abstract",
+      "note": "Section 2.1 says the heat maps cover '210 countries and territories of the world' and the Introduction says 'more than 210 countries'. A secondary number only."
+    },
+    {
+      "quote": "The Black Death sponged about one-third of the total European population and the Spanish Flu in 1918 affected more human beings than the entire victims of the 1st World War",
+      "where": "Section 1 Introduction",
+      "source_url": "https://doi.org/10.26480/bdwre.01.2020.04.08",
+      "source_quote": "EFFECT OF WATER QUALITY AND DIFFERENT MEALS ON GROWTH OF CATLA CATLA AND LABEO ROHITA",
+      "note": "Eleven works are cited for this sentence, among them Malik et al. 2020 on fish growth in different water qualities and Salam et al. 2020 on groundwater storage in the Indus Basin; neither concerns historical pandemics."
+    }
+  ],
+  "looked_at": "The complete text from the publisher's JATS XML (PMC7280824): abstract, highlights, all four sections, all five figure captions and all 86 references; the paper contains no tables. The figure images could not be retrieved (Europe PMC and PMC both returned 403 challenge pages, and the publisher PDF is behind one too), so the R2 labels printed on the scatter plots were not seen and the abstract-versus-Results gap was judged on the two texts alone. Recalculated the three gaps and the r-versus-R2 readings in Python. Eight distinctive sentences searched as exact phrases in Europe PMC open-access full text and in Crossref: the only hit each time was this paper, which is not proof of originality because Europe PMC indexes open-access full text only. Twelve references looked up in Crossref, all twelve found. Crossref update-to and Europe PMC checked for a retraction: none. All seven data-source links tried with curl. Three closest earlier papers found through Crossref, Europe PMC and arXiv searches, and the abstracts of Wu et al. 2020 and Sajadi et al. 2020 read in full. No WebSearch calls were used.",
+  "agent": "claude-opus-5-5",
+  "date": "2027-01-01",
+  "picked": "chosen"
+}

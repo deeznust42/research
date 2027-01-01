@@ -1,0 +1,106 @@
+{
+  "paper": "W4221027191",
+  "check": "usefulness",
+  "result": "scored",
+  "summary": "Gives a dermoscopy segmentation pipeline (UNet, ResUNet, ResUNet++) with hair-removal preprocessing and test-time augmentation plus CRF postprocessing, ablations on loss, batch and image size, and Jaccard of 85.96% on ISIC-2016 and 80.05% on ISIC-2017. Data are the public ISIC sets; no code or weights are shared. The postprocessing the title rests on moves Jaccard by at most 0.76 points, settings were chosen on the same test data, and the best combined-dataset Jaccard is printed as 85.44% beside a Dice of 83.73% and as 82.44% in Table 8.",
+  "tests": {
+    "new": {
+      "answer": "partly",
+      "why": "Every part exists in the closest earlier work: Lesion-Net (arXiv 2012.14249) and Zafar et al. (Sensors 20, 1601) segment the same ISIC sets with U-Net and residual U-Net, Moshkov et al. supply test-time augmentation, and uncited Salido and Ruiz (10.1145/3095140.3095142) removed hair the same way; pooling the two sets and the ablations still tell a reader something."
+    },
+    "matters": {
+      "answer": "partly",
+      "why": "Builders of dermoscopy CAD systems are named and the inter-observer Jaccard threshold taken from references 13 and 14 shows the need, but the gain over the best cited method is 1.77 Jaccard points on one dataset and no code or weights are released, so little would change in what that group does."
+    },
+    "proven": {
+      "answer": "partly",
+      "why": "The numbers do support a competitive segmenter, but the augmentation set, batch size, image size and loss were selected on the same combined test data with no validation split described, TTA and CRF move Jaccard by at most 0.76 points and by -0.01 for ResUNet++, and a 1.77-point gap against numbers copied from other papers is called significant with no statistical test or repeated runs."
+    },
+    "open": {
+      "answer": "partly",
+      "why": "The ISIC archive link in Data availability still answers and the ISIC-2017 challenge archive downloads (both HTTP 200 today), so the raw images are obtainable, but no code, no trained weights and no list of the de-duplicated 2,150 training and 979 testing images are shared, so the pipeline cannot be rerun as described."
+    },
+    "clean": {
+      "answer": "no",
+      "why": "Table 9 gives ResUNet++ on the combined set a Dice of 83.73 with a Jaccard of 85.44, which cannot be right because Dice equals 2J/(1+J) and is never below Jaccard, and Table 8 gives 82.44 for the same model and setting while the text and the discussion call 85.44 the highest Jaccard of the study."
+    }
+  },
+  "evidence": [
+    {
+      "quote": "It achieved an average Jaccard Index of 85.96% and 80.05% for ISIC-2016 and ISIC-2017 datasets, when trained individually.",
+      "where": "Abstract, page 1",
+      "note": "Main claim. These two figures match the proposed UNet rows of Table 10, which is the only place they appear."
+    },
+    {
+      "quote": "ResUNet++        83.73     85.44       86.11       93.85",
+      "where": "Table 9, page 13",
+      "note": "Columns are Dice, Jaccard, Precision, Recall. Dice = 2J/(1+J) is at least J for every image, so a mean Dice cannot fall below a mean Jaccard: 83.73 < 85.44. The same row's precision and recall give 2*86.11*93.85/(86.11+93.85) = 89.81, a third value again. All eight other rows of Table 9 have Dice above Jaccard."
+    },
+    {
+      "quote": "ResUNet++                82.45               82.44       82.43       82.44",
+      "where": "Table 8, page 10",
+      "note": "Columns are Normal, CRF, TTA, CRF-TTA on the combined dataset. The reported final configuration is CRF-TTA, so 82.44 is the value that should reappear in Table 9, which instead prints 85.44."
+    },
+    {
+      "quote": "ResUNet++ yielded the highest Jaccard index of 85.44% on the combined testing dataset.",
+      "where": "Results, page 10",
+      "note": "Repeated in the discussion as 84.60%, 81.07%, 85.44%. With Table 8's 82.44 the ranking reverses and UNet at 84.60 is highest, so the two places disagree on which model is best on the combined set."
+    },
+    {
+      "quote": "UNet                     83.84               83.94       84.59       84.60",
+      "where": "Table 8, page 10",
+      "note": "The postprocessing named in the title adds 84.60 - 83.84 = 0.76 Jaccard points for UNet, 81.07 - 80.34 = 0.73 for ResUNet and 82.44 - 82.45 = -0.01 for ResUNet++, with no repeated runs or spread reported."
+    },
+    {
+      "quote": "only combined (ISIC-2016 and ISIC-2017) dataset was used in these experiments for training and testing of the models",
+      "where": "Results, Optimal configurations, page 7",
+      "note": "Tables 4, 5, 6 and 7 report Jaccard on testing data, and the configuration chosen from them (batch 16, seven augmentations, Dice loss, 256 x 256) is then evaluated on those same test sets in Tables 9 and 10. No validation split is described."
+    },
+    {
+      "quote": "the proposed method significantly outperformed the state-of-the-art frameworks on ISIC-2017 datasets while achieving a competitive Jaccard Index on the ISIC-2016 dataset",
+      "where": "Results, Comparison with state-of-the-art, page 10",
+      "note": "The margin is 80.05 - 78.28 = 1.77 Jaccard points over Lesion Net in Table 10, against numbers copied from those papers, with no statistical test."
+    },
+    {
+      "quote": "by removing the duplicate images, the newly merged dataset contains 2150 training images and 979 testing images",
+      "where": "Methods, Datasets, page 4",
+      "note": "900 + 2000 - 2150 = 750 duplicates removed from training, while 379 + 600 = 979 means none were removed from testing. No check of the ISIC-2016 test images against the ISIC-2017 training images is reported, which bears on the 90.02% reported for the combined-trained model on ISIC-2016."
+    },
+    {
+      "quote": "we have extended the application of inpainting algorithm by utilizing it to remove hair structures from dermoscopic images",
+      "where": "Methods, Preprocessing, page 4",
+      "note": "Morphological operators plus inpainting for hair removal in dermoscopic images is earlier work, and no hair-removal paper is cited anywhere.",
+      "source_url": "https://doi.org/10.1145/3095140.3095142",
+      "source_quote": "Using morphological operators and inpainting for hair removal in dermoscopic images"
+    },
+    {
+      "quote": "93.40% of the predicted masks achieved a jaccard index above the inter-observer agreement of dermatologists for the ISIC-2016 dataset",
+      "where": "Results, Qualitative analysis, page 10",
+      "note": "This one checks out. The Figure 8 bars for ISIC-2016 are 1, 0, 1, 1, 3, 2, 2, 15, 56, 298, summing to the 379 test images, and (56 + 298)/379 = 93.40%. The ISIC-2017 bars sum to 600 and give 409/600 = 68.17% above 0.8 and 121/600 = 20.2% below 0.7, as stated."
+    },
+    {
+      "quote": "Recall calculates the percentage of pixels that do not belong to the lesion area and are incorrectly segmented.",
+      "where": "Methods, Evaluation metrics, page 7",
+      "note": "Contradicts Table 3 on the same page, REC = TP/(TP+FN), which is the share of lesion pixels that are found; the same paragraph also calls precision specificity. A slip in a definition, not in a reported number."
+    },
+    {
+      "quote": "The ISIC-2017 dataset includes 2000 training images and annotated ground masks, 150 validation images and ground masks, and 600 testing images",
+      "where": "Methods, Datasets, page 4",
+      "note": "This sentence cites reference 19, Gutman et al. on the 2016 challenge, while the ISIC-16 sentence just above cites reference 13, Codella et al. on the 2017 challenge: the two are swapped. Reference 21, a batch-size study, is also cited for the CRF and coarse-FCN statements, and the discussion points to Table 5 for preprocessing (Table 7) and Table 9 for postprocessing (Table 8). All 19 references were found in Crossref or arXiv."
+    },
+    {
+      "quote": "Proposed UNet                  90.39     85.96     87.46       92.76",
+      "where": "Table 10, page 13",
+      "note": "The ISIC-2017 block of the same table prints the identical Dice of 90.39 for proposed UNet with a Jaccard of 80.05, a 10.3-point gap where the other proposed rows differ by 1.6 to 4.4 points."
+    },
+    {
+      "quote": "The datasets generated during and/or analysed during the current study are available in the ISIC repository",
+      "where": "Data availability, page 15",
+      "note": "The link answers HTTP 200 today and the ISIC-2017 challenge archive also answers 200, so the images can be had. Nothing is said about code, trained models or the merged image list."
+    }
+  ],
+  "looked_at": "Full text, all ten tables and ten figures, with Tables 7 to 10 and Figure 8 read on rendered PDF pages. Recalculated in Python: the Figure 8 bar counts (379 and 600), 93.40%, 68.16%, 20%, the 750 and 150 image differences, the 1.77-point margin, the Dice-Jaccard relation for all nine rows of Table 9, and Dice from precision and recall. Nine distinctive sentences searched in Europe PMC full text and Crossref, with no hit outside this paper; Europe PMC indexes open-access full text only and no general web search was used, so that is not proof of originality. All 19 references looked up in Crossref or arXiv and all found. Retraction checked through Crossref update-to and Europe PMC: none. The data-availability link and the ISIC-2017 challenge archive tried with curl, both 200. Closest earlier work searched with the local Crossref, Europe PMC and arXiv tool. Not checked: whether ISIC-2016 test images sit inside the ISIC-2017 training set, since the datasets were not downloaded, and any code, since none is published.",
+  "agent": "claude-opus-5-5",
+  "date": "2027-01-01",
+  "picked": "chosen"
+}

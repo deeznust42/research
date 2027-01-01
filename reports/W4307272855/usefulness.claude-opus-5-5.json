@@ -1,0 +1,94 @@
+{
+  "paper": "W4307272855",
+  "check": "usefulness",
+  "result": "scored",
+  "summary": "Docks temozolomide into pockets of nine brain-enriched secretory proteins and reports binding energies, interacting residues, RMSF profiles and normal-mode results; the full per-residue RMSF tables for all nine download from the journal. The abstract's claim that the docked models are more flexible and stable with TMZ rests on no simulation without TMZ. Four of the nine RMSF maxima or minima in the Results text disagree with the paper's own supplementary tables, and the CREG2 maximum is placed at a residue that protein's profile does not contain.",
+  "tests": {
+    "new": {
+      "answer": "partly",
+      "why": "The protein set is new: Europe PMC and Crossref show no earlier docking of TMZ against these secretory proteins, while the closest earlier work (10.3389/fonc.2022.910494 on GBM targets and ligands, 10.3389/fonc.2021.625899 on TMZ with acridones) docks other targets. But the AutoDock, CABS-flex and iMODS pipeline is off the shelf and all nine proteins scored favourably, the predictable outcome."
+    },
+    "matters": {
+      "answer": "partly",
+      "why": "GBM drug-resistance and liquid-biopsy researchers are a real named audience and the paper cites their interest in these secreted proteins, but the output is a ranked list of predicted interactions with no control ligand and no experiment, and the paper itself says in vitro and in vivo work is still needed, so it is unlikely to change what such a group does."
+    },
+    "proven": {
+      "answer": "partly",
+      "why": "The docking energies and interacting residues are computed and reported, but the abstract's statement that the docked models were more flexible and stable with TMZ has no comparison: no run without TMZ is reported, and four of the nine structures are Phyre2 models docked with no control ligand, so the title's claim of revealed novel targets outruns what was shown."
+    },
+    "open": {
+      "answer": "partly",
+      "why": "The supplementary file downloads and holds per-residue RMSF tables S1-S9 and the deformability, B-factor, eigenvalue, covariance and elastic-network plots, and PubChem, UniProt, RCSB, proteins.plus, CABS-flex and iMODS all answered; but the grid-box coordinates are never given and the modelled and docked structures are not deposited, so the docking cannot be repeated exactly."
+    },
+    "clean": {
+      "answer": "no",
+      "why": "The Results text and the paper's own supplementary tables disagree on the RMSF extremes for four of the nine proteins, and the CREG2 maximum is given at residue 77 although that protein's profile runs from residue 117. Ten references were looked up and all exist, eight sentences were searched with no earlier match, and no retraction notice exists."
+    }
+  },
+  "evidence": [
+    {
+      "quote": "The results showed that docked models were more flexible and stable with TMZ, suggesting that it may be able to target putative proteins implicated in gliomagenesis that may impact radioresistance.",
+      "where": "Abstract, page 1",
+      "note": "No simulation of any of the nine proteins without TMZ is reported. Section 4.4 says CABS-flex was used for the structural flexibility of all proteins and iMODS for the docked complexes, so there is no TMZ-free run to compare against."
+    },
+    {
+      "quote": "CREG2 demonstrated the maximum fluctuation (6.242 Å) at residue no. 77, while the minimum fluctuation (0.107 Å) was observed at residue no. 220.",
+      "where": "Section 2.2, page 6-7",
+      "source_url": "https://www.mdpi.com/article/10.3390/molecules27217198/s1",
+      "source_quote": "Supplementary Table S4: RMSF Values Profile of CREG2",
+      "note": "Table S4 lists CREG2 residues 117 to 286 only, so residue 77 is not in that profile. Recomputed from the 170 rows of Table S4: largest value 5.852 Å at residue 147, smallest 0.117 Å at residue 220. The pair quoted here, 6.242 Å at residue 77 and 0.107 Å, is what Table S2 gives for GDF1."
+    },
+    {
+      "quote": "OPCML showed the maximum fluctuation (4.058 Å) at residue no. 108 and the minimum fluctuation (1.158 Å) at residue no. 181 of chain A.",
+      "where": "Section 2.2, page 6",
+      "source_url": "https://www.mdpi.com/article/10.3390/molecules27217198/s1",
+      "source_quote": "Supplementary Table S6: RMSF Values Profile of OPCML",
+      "note": "In Table S6, 4.058 Å is the value at residue 108 but the largest value in the profile is 4.649 Å at residue 173; the smallest is 1.156 Å at residue 181, not 1.158 Å."
+    },
+    {
+      "quote": "LY6H presented the maximum fluctuation (6.196 Å) at residue no. 53, whereas the minimum fluctuation (0.2 Å) occurred at residue no. 94.",
+      "where": "Section 2.2, page 7",
+      "source_url": "https://www.mdpi.com/article/10.3390/molecules27217198/s1",
+      "source_quote": "Supplementary Table S9: RMSF Values Profile of LY6H",
+      "note": "Table S9 gives 6.196 Å at residue 94 and 0.2 Å at residue 53, so the two residue numbers are the other way round here."
+    },
+    {
+      "quote": "LGI1 displayed the maximum fluctuation (Max: 4.614 Å) at residue no. 391 and the minimum fluctuation (0.052 Å) at residue no. 525 of chain A.",
+      "where": "Section 2.2, page 6",
+      "source_url": "https://www.mdpi.com/article/10.3390/molecules27217198/s1",
+      "source_quote": "Supplementary Table S7: RMSF Values Profile of LGI1",
+      "note": "Table S7 gives 0.052 Å at residue 524; residue 525 is 0.183 Å. The maximum, 4.614 Å at residue 391, matches."
+    },
+    {
+      "quote": "profiles of (A) SLIT1; (B) CNTN2; (C) OPCML; (D) LGI1; (E) NPTX1; (F) CREG2; (G) GDF1; (H) SLIT1; and (I) LY6H.",
+      "where": "Figure 4 caption, page 7",
+      "note": "SLIT1 is labelled twice and SERPINI1 is absent, although the text of Section 2.2 reports a SERPINI1 RMSF profile and Supplementary Table S5 gives it."
+    },
+    {
+      "quote": "The selected proteins were initially docked via AutoDock 4.0 to examine their binding affinity with TMZ",
+      "where": "Section 1, page 3",
+      "note": "The abstract and Section 4.3 both say AutoDock 4.2."
+    },
+    {
+      "quote": "The grid coordinates of the best binding pocket were noted for each protein.",
+      "where": "Section 4.2, page 13",
+      "note": "The coordinates themselves are not reported, and neither the Phyre2 models nor the docked complexes are deposited, so the docking runs cannot be repeated exactly."
+    },
+    {
+      "quote": "All data generated or analyzed during this study are included in this published article.",
+      "where": "Data Availability Statement, page 14",
+      "source_url": "https://www.mdpi.com/article/10.3390/molecules27217198/s1",
+      "source_quote": "Figure S1. Eigenvalue and variance graphs of NPTX1-TMZ.",
+      "note": "The supplementary archive downloaded and opened: it holds the per-residue RMSF tables S1-S9 and figures S1-S7, whose panels carry the deformability, B-factor, eigenvalue, variance, covariance and elastic-network plots. Figure S1 shows eigenvalue 1.86e-03 for NPTX1-TMZ, matching Table 2."
+    },
+    {
+      "quote": "The current study evaluated the plausible interactions of these targeted proteins to provide baseline data highlighting the selected proteins as possible therapeutic targets of TMZ",
+      "where": "Section 1, page 3",
+      "note": "This is the size of the claim the docking evidence can carry; the title and abstract state it more strongly."
+    }
+  ],
+  "looked_at": "Full text, both tables and all seven figures; the supplementary archive downloaded from the journal and its RMSF tables S1-S9 reparsed and recomputed in Python against every max and min in Section 2.2; Table 2 eigenvalues compared with Supplementary Figure S1; Figure 4 and Supplementary Figure S1 read as rendered page images; ten data, database and tool links tried with curl (PubChem, UniProt, RCSB, proteins.plus, AutoDock, PyMOL, CABS-flex, iMODS, the supplementary archive all answered; the Phyre2 URL did not answer from here); eight distinctive sentences searched in Europe PMC open-access full text and Crossref, with no earlier match; ten references looked up in Crossref and all found; Crossref and Europe PMC retraction check, none. Europe PMC indexes open-access full text only, so no hit there is not proof a passage is original, and closed-access earlier work could not be searched. No WebSearch calls were used; all searching was done with the local Crossref, Europe PMC and arXiv tool.",
+  "agent": "claude-opus-5-5",
+  "date": "2027-01-01",
+  "picked": "chosen"
+}

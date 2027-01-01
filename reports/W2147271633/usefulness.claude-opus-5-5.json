@@ -1,0 +1,93 @@
+{
+  "paper": "W2147271633",
+  "check": "usefulness",
+  "result": "scored",
+  "summary": "Works out new agegraphic dark energy in Hořava-Lifshitz cosmology with curvature, an interaction and both versions of the theory, and keeps the gravitational and cosmological Newton constants apart, which the closest earlier paper does not. The non-interacting w0 = -0.780 and w1 = 0.050 reproduce exactly. The headline interacting w0 = -0.82 +-0.08 does not follow from equation (49) given for it, and the interaction term of (41) is three times smaller than (40) implies; restoring it gives w0 = -1.068 at b = -0.08, against the paper's no-phantom-crossing conclusion.",
+  "tests": {
+    "new": {
+      "answer": "partly",
+      "why": "Wei and Cai 2008 gave new agegraphic dark energy, Sheykhi 2009 the interacting non-flat version in general relativity, and Setare and Jamil JCAP 1002:010 holographic dark energy in this same gravity. What is added is the Ggrav/Gcosmo = (3L-1)/2 factor, absent from that last one; but L sits within 0.02 of 1, so the outcome barely differs from general relativity."
+    },
+    "matters": {
+      "answer": "partly",
+      "why": "The readers are the small group building dark-energy models inside Hořava-Lifshitz gravity, and later papers do reuse this differential equation; but the paper names no need of its own and says its results count only if Hořava-Lifshitz gravity passes theoretical tests it does not address."
+    },
+    "proven": {
+      "answer": "partly",
+      "why": "The stated equations do yield the quoted w0 and w1, and I reproduced the non-interacting pair exactly; but nothing is fitted to any data. The quoted 1-sigma intervals are other authors' priors pushed through the formulas, while the abstract says the scenario can be compatible with observations."
+    },
+    "open": {
+      "answer": "na",
+      "why": "An analytic calculation with no data, code or materials to share. Everything needed to redo it is in the text, and I redid the derivation and the numbers from it."
+    },
+    "clean": {
+      "answer": "no",
+      "why": "Equation (49), the closed form given for the interacting w0, carries the coupling b with the opposite sign to equation (41) it comes from: it returns -0.816 at b = 0.03 where (41) gives -0.744, and never reaches the -0.90 edge of the quoted w0 = -0.82 +-0.08. The same term in (41) is three times smaller than (40) implies. Fourteen references were looked up and all exist; no retraction."
+    }
+  },
+  "evidence": [
+    {
+      "quote": "w0 = −0.82+0.08−0.08 is smaller than the corresponding one of the non-interacting model, while w1 = 0.08+0.09−0.07 is significantly larger.",
+      "where": "Section VI, page 13 (same values in the abstract and in (51))",
+      "note": "The main claim. Equation (49), the formula the paper says produced it, returns -0.816 at b = 0.03 and -0.684 at b = -0.08; scanning the whole stated 1-sigma box it spans -0.833 to -0.659, so it never reaches -0.90."
+    },
+    {
+      "quote": "Inserting these values and variation intervals into (49),(50), within 1σ we obtain",
+      "where": "Section V B, page 12",
+      "note": "Recomputed (49) in Python over the stated intervals (ODE0 0.712-0.743, Ok0 -0.020 to -0.007, lambda 0.98-1.02, n 2.61-2.83, b -0.08 to 0.03): centre -0.746, range -0.833 to -0.659, against the printed -0.82 +-0.08."
+    },
+    {
+      "quote": "n [Ωk0 − 3 + b(Ωk0 − 1)]",
+      "where": "Equation (49), page 12, read on the rendered page",
+      "note": "Deriving w0 from (41) the same way (46) follows from (39) gives n[Ok0 - 3 + b(1 - Ok0)] here, the opposite sign on b. With +b(1 - Ok0) the formula returns -0.744 at b = 0.03 and -0.876 at b = -0.08, and over the full box -0.896 to -0.722, which does match the printed -0.82 +-0.08."
+    },
+    {
+      "quote": "(ΩDE − 1) − b(1 − Ωk )",
+      "where": "Equation (41), page 10",
+      "note": "Equation (40) adds (3/2)b(OM + ODE) to Hdot/H^2 and (32) multiplies by -2ODE, with OM + ODE = 1 - Ok, so this term should be -3b(1 - Ok). Integrating the paper's own (16), (33) and (35) numerically at ODE = 0.728, Ok = -0.013, lambda = 1, n = 2.72, b = 0.03 gives dODE/dln a = 0.41291, which is (41) with -3b (0.41291), not with -b (0.45716)."
+    },
+    {
+      "quote": "+ b(ΩM + ΩDE )",
+      "where": "Equation (40), page 9; the coefficient 3/2 in front read on the rendered page",
+      "note": "This is the same interaction term as in (41). 2 x (3/2) = 3, so after (32) it has to appear as 3b(1 - Ok) in (41), where it appears as b(1 - Ok)."
+    },
+    {
+      "quote": "However, in both the basic and interacting scenarios, the increased bounds in w0 are still not too large in order to make the phantom-divide crossing possible.",
+      "where": "Section VI, page 13",
+      "note": "With the interaction term of (41) restored to -3b(1 - Ok), w0 = -1.068 at the paper's own central ODE0 = 0.728, Ok0 = -0.013, lambda = 1, n = 2.72 and the stated b = -0.08, i.e. below -1; over the full box it runs to -1.100."
+    },
+    {
+      "quote": "and Ωk0 = −0.013",
+      "where": "Section V A, page 11 (printed as -0.013 +0.006 -0.007 in 1 sigma, citing [32])",
+      "note": "The cited source gives Ok = -0.0023 +0.0054 -0.0056 at 68 per cent; -0.0133 is the lower end of its 95 per cent interval. ODE0 = 0.728 +0.015 -0.016 in the same sentence does match that source. w0 is insensitive to this: using -0.0023 moves the non-interacting w0 from -0.7800 to -0.7888.",
+      "source_url": "https://arxiv.org/abs/1001.4538",
+      "source_quote": "−0.0133 < Ωk < 0.0084 (95% CL)"
+    },
+    {
+      "quote": "8πGgrav",
+      "where": "first equality of Equation (44), page 10",
+      "note": "Definition (30) sets ODE = 8 pi Gcosmo rhoDE/(3H^2), so rhoDE = 3H^2 ODE/(8 pi Gcosmo); (44) writes Ggrav there. The later equalities of (44) carry the matching Gcosmo/Ggrav factor, which is constant and drops out of dln rhoDE/dln a, so w0 and w1 are unaffected."
+    },
+    {
+      "quote": "These expressions provide w0 and w1 , for the basic scenario.",
+      "where": "Section V A, page 11",
+      "note": "The non-interacting case checks out. (46) and (47) at ODE0 = 0.728, Ok0 = -0.013, lambda = 1, n = 2.72 give w0 = -0.78001 and w1 = +0.05001, and scanning the stated intervals gives -0.799 to -0.759 and 0.034 to 0.066, matching (48). An independent numerical integration of (39) reproduces both."
+    },
+    {
+      "quote": "The dynamical variables are the lapse and shift functions, N and Ni respectively, and the spatial metric gij (roman letters indicate spatial indices). In terms of these fields the full metric is written as:",
+      "where": "Section II, page 3",
+      "note": "The review in Section II shares runs of up to 36 words with the cited [36] (arXiv:1001.1251), which has a shared author. Below the 40-word mark, and authors reusing their own cited text, so not counted against clean; recorded because the check was run.",
+      "source_url": "https://arxiv.org/abs/1001.1251",
+      "source_quote": "The dynamical variables are the lapse and shift functions, N and Ni respectively, and the spatial metric gij (roman letters indicate spatial indices). In terms of these fields the full metric is"
+    },
+    {
+      "quote": "where we have defined the Hubble parameter as H ≡",
+      "where": "Section II A, page 5 (equations (7) and (8) just above)",
+      "note": "Equations (7), (8), (18) and (19) print 3L-1 with a capital lambda, the symbol used for the cosmological constant, where the rest of the paper uses the running parameter 3lambda-1; checked on the rendered pages 4 and 6. A typographic slip only: (13) onwards uses the running parameter throughout."
+    }
+  ],
+  "looked_at": "Full text of the 17-page PDF, every equation and the reference list, with pages 4, 6, 9, 10, 11 and 12 also rendered as images to read equations the text layer garbles. Re-derived (13)-(15), (23)-(25), (31)-(34), (37)-(41) and (44)-(46) by hand, and checked w0 and w1 in Python both from the closed forms and by integrating the paper's own Friedmann and conservation equations, scanning the stated 1-sigma intervals. Eight distinctive sentences searched (Crossref titles/abstracts plus Europe PMC full text, which is open access only and covers almost no hep-th, so no hit there is not proof of originality). Fourteen references looked up in Crossref and arXiv, all found. Crossref retraction check: none. Read the closest earlier paper (arXiv:1001.1251) in full and ran a 12-word shingle overlap against it, and checked the cited WMAP7 paper (arXiv:1001.4538) for the two quoted density parameters. No data or code links exist to try. WebSearch was not used.",
+  "agent": "claude-opus-5-5",
+  "date": "2027-01-01",
+  "picked": "chosen"
+}

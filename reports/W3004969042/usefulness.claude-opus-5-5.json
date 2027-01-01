@@ -1,0 +1,79 @@
+{
+  "paper": "W3004969042",
+  "check": "usefulness",
+  "result": "scored",
+  "summary": "Places TCSC, SVC and UPFC at lines and buses picked by the Lmn index and PV curves, then sizes and coordinates them with transformer taps and generator VArs using whale optimization on the IEEE 14- and 30-bus systems, reporting lower operating cost than PSO and GA. Each algorithm is run once and the margins are about one percent. The tables do not agree: the IEEE-30 TCSC settings repeat the IEEE-14 ones, and the reported operating cost is short of the loss cost plus the FACTS cost the objective function says it contains.",
+  "tests": {
+    "new": {
+      "answer": "partly",
+      "why": "The closest earlier work is its own reference [29] (Raj and Bhattacharyya 2018, whale optimization for TCSC and SVC siting, sizing and coordination) plus [4] and [22] for multi-type FACTS placement; this adds UPFC and an Lmn/PV-curve placement step to a known recipe. A 2019 SVC and TCSC sizing paper by three of the same authors (10.1109/icaem.2019.8853728) is not cited."
+    },
+    "matters": {
+      "answer": "partly",
+      "why": "Transmission utilities that want more out of an existing network are named as the users and the need is argued in Section 1.1, but the work stops at the IEEE 14- and 30-bus test systems and never states how the per-unit device sizes map to the kVAr its cost equations take, so a planner could not act on the numbers."
+    },
+    "proven": {
+      "answer": "partly",
+      "why": "Losses do fall and WOA reaches the lowest cost in all six cases reported, but each of PSO, GA and WOA is run once, with no repeated runs, no spread, no significance test and no matched tuning for GA, while the margin over GA is about one percent ($125,000 of $11.2 million), which single runs of stochastic search cannot carry."
+    },
+    "open": {
+      "answer": "partly",
+      "why": "The test systems [43], PSAT [40] and WOA [42] are public and the cost coefficients are printed, but there is no code, no data or supplementary statement anywhere in the paper, and the size-to-cost scaling and the constraint handling are not given, so a rebuild needs guesswork."
+    },
+    "clean": {
+      "answer": "no",
+      "why": "Table 6 repeats Table 4: 24 of the 27 TCSC settings reported for the IEEE-30 system are the same numbers reported for the IEEE-14 system. Operating cost with FACTS in Tables 3 and 5 is $216,630 to $301,165 short of loss cost plus FACTS cost in all 18 cases, though the same arithmetic reproduces the without-FACTS column. Section 6.1 says 13.393 MW where Figure 10 shows 0.1393 pu."
+    }
+  },
+  "evidence": [
+    {
+      "quote": "The findings showed that total system operating costs and transmission line losses were considerably reduced by WOA as compared to existing metaheuristic optimization techniques.",
+      "where": "Abstract, page 1",
+      "note": "The main claim."
+    },
+    {
+      "quote": "TCSC (20) 0.048 0.008 0.050 0.018 0.001 0.059 0.011 0.016 -0.040 ... TCSC (9) 0.002 0.008 0.050 0.018 0.001 0.059 0.011 0.016 -0.040",
+      "where": "Table 6, page 20 and Table 4, page 15",
+      "note": "The IEEE-30 row and the IEEE-14 row share 8 of 9 values. The same holds for TCSC (15) in Table 6 against TCSC (8) in Table 4 (0.026 against 0.001, then 0.014 0.050 0.086 0.124 0.005 0.034 0.102 0.060 in both) and for TCSC (7) in Table 6 against TCSC (15) in Table 4 (0.015 against 0.014, then 0.024 0.061 0.000 0.067 0.073 0.040 0.043 0.051 in both): 24 of 27 values are identical for two different networks, three algorithms and three loadings. Read on the rendered pages as well as in the text."
+    },
+    {
+      "quote": "OC consists of active power loss cost, and FACTS device installation cost.",
+      "where": "Section 4, page 8, with Equations (14) and (16)",
+      "note": "Checked with python3 on all 18 cases. The conversion loss(pu) x 100,000 kW x 0.092 $/kWh x 8760 h reproduces the without-FACTS column exactly: 0.1756 pu (Figure 16) gives $14,151,955 against Table 5's 1.4152 x 10^7, and 0.1393 pu (Figure 10) gives $11,226,466 against Table 3's 1.1226 x 10^7. The same conversion applied after FACTS does not: IEEE-14, 100%, WOA gives 0.1237 pu = $9,969,230, plus the $242,400 FACTS cost in the same row = $10,211,630, but Table 3 reports 0.9995 x 10^7 = $9,995,000, short by $216,630. The shortfall runs from $216,630 to $301,165 in all 18 cases, about the size of the FACTS cost itself."
+    },
+    {
+      "quote": "the total reactive and real power losses before placement of FACTS devices are 13.393 MW and 54.54 MVAr",
+      "where": "Section 6.1, page 13",
+      "note": "Figure 10 gives the without-FACTS loss at 100% loading as 0.1393 pu, which on the 100 MVA base is 13.93 MW, and Table 3's 1.1226 x 10^7 $ is 13,930 kW x 0.092 x 8760 = $11,226,466, not the $10,793,687 that 13.393 MW gives."
+    },
+    {
+      "quote": "In this work, energy cost is considered as 0.092 $/kwh.",
+      "where": "Section 6.1, page 14",
+      "note": "Equation (15) on page 9 sets the same cost at 0.09 $/kwh. The table arithmetic follows 0.092."
+    },
+    {
+      "quote": "The active and reactive power flow equations between the respective buses where UPFC are connected are given as:",
+      "where": "Section 2.3, page 7",
+      "note": "Equations (11) and (12) that follow have identical right-hand sides, Pj and Qj both set equal to VjVs[Gij sin(theta_s - theta_j) - Bij cos(theta_s - theta_j)]; confirmed with pdftotext -raw on page 7, so it is not a layout artefact."
+    },
+    {
+      "quote": "None of the work has been carried out in the placement of multiple types of FACTS devices at weak lines and buses determined through sensitivity analysis and simultaneously determining the sizing and coordination of these devices in the power system network.",
+      "where": "Section 1.2, page 4",
+      "note": "The novelty claim. Reference [29] already applies the same algorithm to TCSC and SVC siting, sizing and coordination; the step added here is UPFC plus the Lmn and PV-curve placement."
+    },
+    {
+      "quote": "Similarly, WOA is run for 100 times, and the number of whales/search-agent taken are 100",
+      "where": "Section 6.1, page 14",
+      "note": "Nothing in the paper reports more than one run per algorithm, or any spread across runs."
+    },
+    {
+      "quote": "At 100% reactive loading in the 14 bus system, WOA saved $719,000 more as compared to PSO, and $125,000 more as compared to GA.",
+      "where": "Conclusions, page 22",
+      "note": "These differences follow from Table 3 (1.0714 - 0.9995 = 0.0719 x 10^7 and 1.012 - 0.9995 = 0.0125 x 10^7), and the IEEE-30 figures of $957,000 and $67,000 follow from Table 5, so the savings are arithmetically consistent with the operating cost column; the shortfall noted above is in that column itself."
+    }
+  ],
+  "looked_at": "All 24 pages of the PDF including every table, figure and the reference list, with pages 14, 15, 18 and 20 read as rendered images and page 7 re-extracted with pdftotext -raw to check the equations. Recalculated with python3: the loss-to-cost conversion for all 18 rows of Tables 3 and 5 against Figures 10 and 16, the net savings in Figures 11 and 17 and in the conclusion, and the variable counts in Table 2 against Tables 4 and 6. Compared Table 4 against Table 6 row by row. Eight distinctive sentences searched through Crossref and Europe PMC full text: no match found, and Europe PMC holds open-access full text only, so that is not proof the text is original. Sixteen references looked up in Crossref, all sixteen found; reference [37] is dated 2002 where the item found is 1998, and [4] and [26] are each a year out. Crossref shows no retraction or update-to for the DOI. Three related-work searches; found an uncited 2019 conference paper by three of the same authors. No data or code link exists in the paper and there is no data availability statement; the MDPI article page (200) and the licence link (302) were checked with curl. No WebSearch calls were used. The FACTS device cost column could not be reproduced from Equations (17) to (19) because the paper never states how the per-unit sizes in Tables 4 and 6 convert to kVAr, so that column is reported as unverified rather than wrong.",
+  "agent": "claude-opus-5-5",
+  "date": "2027-01-01",
+  "picked": "chosen"
+}
