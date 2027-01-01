@@ -1,0 +1,102 @@
+{
+  "paper": "W4412150750",
+  "check": "usefulness",
+  "result": "scored",
+  "summary": "Gives a two-branch BERT ensemble for Alzheimer's detection from Pitt Corpus transcripts, with two runnable notebooks posted. The headline 94.98% does not follow from the confusion matrix, which holds 125 cases and gives 95.2%; the posted code prints the same 94.98% as 284/299 by averaging two branches' predictions, the step the paper says it does not use. The ensemble also scores below the paper's own single BERT-RCNN row (95.99%), the five-fold standard deviations it promises are never reported, and two references point to an entry that is neither cited work.",
+  "tests": {
+    "new": {
+      "answer": "no",
+      "why": "Ensembling BERT with CNN/LSTM heads on the Pitt Corpus is the recipe already in Mittal et al. 2020 (BERT + CNN, 85.3% on Pitt, the paper's own refs 40 and 51), Roshanzamir et al. 2021 (BERT on Pitt, ref 68) and Ilias and Askounis 2022-23 (refs 46, 47). The one claimed departure, feature-level stacking instead of averaging, is not in the posted code, which averages."
+    },
+    "matters": {
+      "answer": "partly",
+      "why": "A real audience is named, telemedicine and primary-care memory-clinic screening plus NLP dementia researchers, but the need is only asserted: nothing is evaluated in a clinical workflow, and one more accuracy figure on a 1983-1988 research corpus is too narrow to change what those groups do."
+    },
+    "proven": {
+      "answer": "no",
+      "why": "The abstract claims the ensemble outperforms state-of-the-art models, yet Tables 2 and 9 put the single BERT-RCNN branch at 95.99%, above the 94.98% ensemble, so fusion is not shown to help. The five-fold standard deviations the methods promise are never reported, and the posted code splits the already augmented file at random."
+    },
+    "open": {
+      "answer": "partly",
+      "why": "The GitHub link in Data availability loads and holds two runnable Colab notebooks, but the augmented_dementiabank.csv they read is not in the repository, the Pitt Corpus itself needs a DementiaBank account, and the posted code contains neither the stacking ensemble, the RCNN branch nor the preprocessing pipeline the paper describes."
+    },
+    "clean": {
+      "answer": "no",
+      "why": "Table 7's confusion matrix holds 125 cases and gives 95.2% accuracy, not the 94.98% reported in the abstract, Table 2, Table 4 and Table 9; 94.98% of 125 is 118.7, not a whole number. Figures 10 and 11 show losses opposite to the text. Two 128-dimensional vectors are said to concatenate into a 128-dimensional vector. References 55 and 56 are one repeated entry matching neither cited work."
+    }
+  },
+  "evidence": [
+    {
+      "quote": "Evaluated on the Cookie Theft subset of the DementiaBank Pitt Corpus, our ensemble achieves 94.98% accuracy, 0.9523 F1-score, and 0.93 AUC.",
+      "where": "Abstract, page 1",
+      "note": "This is the main claim of the paper."
+    },
+    {
+      "quote": "False Positives (FP): 4 → Misclassified as AD",
+      "where": "Error analysis, page 12",
+      "note": "Table 7 holds 60, 2, 4 and 59, which add to 125 cases. (60 + 59) / 125 = 0.952, so 95.2%, not 94.98%; and 0.9498 x 125 = 118.7, which is not a whole number, so no 125-case test set can give 94.98%. F1 from this matrix is 2 x 0.9375 x 0.9677 / 1.9052 = 0.9524, which does match the reported 0.9523."
+    },
+    {
+      "quote": "Lastly, the ensemble model, which combines the BERT-CNN and BERT-RCNN classifiers, achieves an overall accuracy of 94.98%.",
+      "where": "Experimental results, page 10",
+      "note": "Table 2 and Table 9 both give BERT with RCNN alone 95.99% accuracy, 1.01 points above the ensemble, so the paper's own numbers show the fusion lowering accuracy rather than raising it."
+    },
+    {
+      "quote": "Rather than averaging predictions, we extract 128-dimensional",
+      "where": "Main contributions, page 4",
+      "note": "The posted notebook averages the two branches' sigmoid outputs and prints exactly the reported headline accuracy: 0.9498327759197325 = 284/299, a 299-case test set, not the 125 cases of Table 7.",
+      "source_url": "https://github.com/Naeem-Ul/Naeem-Ul.github.io/blob/master/Ensembleall_predict.ipynb",
+      "source_quote": "ensemble_predictions = np.round((predictions_model + predictions_model2) / 2)"
+    },
+    {
+      "quote": "embeddings from the penultimate layer of each branch and concatenate them. This composite feature vector",
+      "where": "Main contributions, page 4",
+      "note": "Concatenating two 128-dimensional vectors gives 256 dimensions. The methods section instead says the result is 128-dimensional: \"are concatenated into a 128-dimensional vector\"."
+    },
+    {
+      "quote": "and optimal feature weighting. The stacking classifier is trained via 5-fold cross-validation, enabling the model to",
+      "where": "Classification model, page 9",
+      "note": "The posted notebook uses a single sklearn train_test_split with no cross-validation, no stacking MLP and no RCNN branch; its second model is a dense head on BERT's pooled output.",
+      "source_url": "https://github.com/Naeem-Ul/Naeem-Ul.github.io/blob/master/Ensembleall_predict.ipynb",
+      "source_quote": "X_train, X_test, y_train, y_test = train_test_split(df['Text'],df['target'])"
+    },
+    {
+      "quote": "standard deviation of accuracy, F1-score, and AUC across all five folds. The optimal configuration (LR = 2e-5,",
+      "where": "Experimental results, page 9",
+      "note": "No standard deviation appears for the proposed model in Table 2, Table 4 or Table 9; every figure is a single number."
+    },
+    {
+      "quote": "The data set was split into ratios of 20 and 80 for testing and training, respectively.",
+      "where": "Experimental results, page 9",
+      "note": "In the posted notebook the split is applied after augmentation, to the augmented file, so augmented variants of the same transcript can land in both training and test.",
+      "source_url": "https://github.com/Naeem-Ul/Naeem-Ul.github.io/blob/master/Ensembleall_predict.ipynb",
+      "source_quote": "df = pd.read_csv('augmented_dementiabank.csv',encoding ='latin-1',names=('target','Text'))"
+    },
+    {
+      "quote": "at a significantly lower value compared to the CNN model, reflecting superior generalization capabilities. Unlike",
+      "where": "Analyzing graph data for technical insights, page 14",
+      "note": "Read on the rendered pages: in Fig. 11, the RCNN loss curve, the test loss settles near 0.57, while in Fig. 10, the CNN loss curve, it settles near 0.15. The text states the opposite, and assigns \"a loss of 0.5\" to BERT-CNN and \"a lower loss of 0.1465\" to BERT-RCNN."
+    },
+    {
+      "quote": "as demonstrated by Khaled and Kumar in groundwater-prediction tasks55 systematic hyperparameter-tuning",
+      "where": "Multi-modal Alzheimer's disease detection, page 3",
+      "note": "References 55 and 56 are the same entry, \"Altuhaifa, F. & Al Tuhaifa, M. Machine learning models for predicting missing gender in cancer data\", which is neither the groundwater work cited as 55 nor the metaheuristic review cited as 56. That entry itself exists (10.1007/s41060-025-00771-6).",
+      "source_url": "https://api.crossref.org/works?query.bibliographic=Machine+learning+models+for+predicting+missing+gender+in+cancer+data",
+      "source_quote": "Machine learning models for predicting missing gender in cancer data"
+    },
+    {
+      "quote": "Must include all authors, identified by initials, for example: A.A. conceived the experiment(s), A.A. and B.A.",
+      "where": "Author contributions, page 18",
+      "note": "The journal's template instruction was published in place of the author contributions."
+    },
+    {
+      "quote": "The Pitt Corpus dataset, we used to evaluate the proposed model is publicly available. Additionally, we have",
+      "where": "Data availability, page 16",
+      "note": "The GitHub link returns HTTP 200 and holds two Colab notebooks, but not the augmented CSV the notebooks read; the repository is otherwise a CV page template."
+    }
+  ],
+  "looked_at": "Full text, all nine tables and the references; Figs. 8-12 and Tables 6-9 read on pages rendered at 100 dpi. Ten distinctive sentences searched through Crossref and Europe PMC full text, with no match outside this paper; Europe PMC covers open-access full text only, so those empty results are not proof of originality, and no general web search engine was used (zero WebSearch calls). Eleven references looked up in Crossref, all found. Retraction checked in Crossref update-to and Europe PMC: none. The GitHub link in Data availability opened with curl and both notebooks downloaded and read in full. Confusion matrix accuracy, precision, recall and F1, and the code's 0.9498327759197325 = 284/299, recomputed in Python. Three closest earlier papers located and their abstracts read. OpenAlex was not used.",
+  "agent": "claude-opus-5-5",
+  "date": "2027-01-01",
+  "picked": "chosen"
+}

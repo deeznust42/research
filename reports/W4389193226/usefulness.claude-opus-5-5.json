@@ -1,0 +1,146 @@
+{
+  "paper": "W4389193226",
+  "check": "usefulness",
+  "result": "scored",
+  "summary": "Applies an existing ResNet-50 + Vision Transformer network (RMT-Net) to the public PlantVillage potato set of three classes. The headline figures 97.65% and 99.12%, the 38.5 M size and the 5.46/4.12 ms speeds are the X-ray and CT results of an earlier uncited RMT-Net paper; this paper's own tables report 97.6%. Counts in the text, Table 3, Table 4 and Figure 8 disagree, and every F1-score in Tables 6 and 7 is higher than the paper's own Equation (12) gives.",
+  "tests": {
+    "new": {
+      "answer": "no",
+      "why": "The network, equations, stage structure and headline numbers come from an earlier paper, RMT-Net (Sci Rep 2023), which is not among the 49 references; the swap is chest X-ray/CT to potato leaves. The same PlantVillage potato task was already done by Nazir 2023 (98.12%) and Mahum 2022, both cited."
+    },
+    "matters": {
+      "answer": "partly",
+      "why": "Potato growers and plant pathologists are a real audience and the paper cites a 9-11% annual output loss, but the result is lab images of three classes at an accuracy below what the cited earlier papers already report, and the paper itself says field conditions are untested."
+    },
+    "proven": {
+      "answer": "no",
+      "why": "The main claim of 97.65% and 99.12% is supported by no table in the paper: Tables 7 and 8 give 97.6% for the potato set, and Figure 8's confusion matrix gives 3090/3174 = 97.35% over a test set of 3,174 images when Table 4 says the test set is 2,160."
+    },
+    "open": {
+      "answer": "partly",
+      "why": "The PlantVillage link in the Data Availability Statement resolves today (HTTP 200, CC0), but no code, weights or split files are offered, and the subset actually used cannot be rebuilt because Table 3, Table 4, the augmentation text and Figure 8 give four different sets of counts."
+    },
+    "clean": {
+      "answer": "no",
+      "why": "The abstract and conclusion claim 99.12% while Tables 7 and 8 report 97.6% for the same dataset; the text says 600 healthy and 1200 blight images where Table 3 says 800 and 1400; Table 3's training and test columns do not sum to its image counts; and every F1 in Tables 6 and 7 exceeds what Equation (12) gives."
+    }
+  },
+  "evidence": [
+    {
+      "quote": "achieves an accuracy of 97.65% on a general image dataset and 99.12% on a ... specialized Potato leaf image dataset, outperforming existing methods",
+      "where": "Abstract, page 1",
+      "note": "Main claim. No table in the paper reports 99.12%; Table 7 and Table 8 both give 97.6% for the potato leaf dataset."
+    },
+    {
+      "quote": "Potato leaf                 50                    97.6%                  96.2%",
+      "where": "Table 8, page 23",
+      "note": "97.6%, not the 99.12% of the abstract and conclusion. Table 7's Proposed Model row gives ACC 97.6 as well."
+    },
+    {
+      "quote": "EfficientRMT-Net achieves an accuracy of 97.65% on the image dataset and 99.12% on ... the Potato leaf image dataset, demonstrating its superior classification performance",
+      "where": "Section 5.1, list item (1), page 25",
+      "note": "The same two numbers are the test accuracies of an earlier model on chest X-ray and CT images.",
+      "source_url": "https://doi.org/10.1038/s41598-023-32462-2",
+      "source_quote": "the RMT-Net model has a Test_ acc of 97.65% on the X-ray image dataset, 99.12% on the CT image dataset"
+    },
+    {
+      "quote": "4.12 ms for X-ray and Potato leaf images, respectively.",
+      "where": "Section 1, page 3",
+      "note": "The sentence reports the size 38.5 M and the speeds 5.46 ms and 4.12 ms, and names X-ray images; the earlier RMT-Net paper gives the same size and the same two speeds for X-ray and CT.",
+      "source_url": "https://doi.org/10.1038/s41598-023-32462-2",
+      "source_quote": "The size of RMT-Net model is only 38.5 M, and the detection speed of X-ray image and CT image is 5.46 ms and 4.12 ms per image, respectively."
+    },
+    {
+      "quote": "the detection speeds are reported as 10.37 ms, 7.83 ms, 5.79 ms, 4.23 ms, and 4.12 ms",
+      "where": "Section 4.7, page 21",
+      "note": "All five speeds, and the four improvement percentages given next to them (60.3%, 47.4%, 28.8%, 2.6%), are the CT-image speeds of the earlier paper.",
+      "source_url": "https://doi.org/10.1038/s41598-023-32462-2",
+      "source_quote": "On CT image data, the detection speed are 10.37 ms, 7.83 ms, 5.79 ms, 4.23 ms and 4.12 ms."
+    },
+    {
+      "quote": "EfficientRMT-Net is 55.4% faster than ResNet-50, 45.9% faster than VGGNet-16, 36.4%",
+      "where": "Section 4.7, page 21",
+      "note": "Same four percentages as the earlier paper's X-ray comparison.",
+      "source_url": "https://doi.org/10.1038/s41598-023-32462-2",
+      "source_quote": "RMT-Net is 55.4% faster than ResNet-50, 45.9% faster than VGGNet-16, 36.4% faster than i-CapsNet and 9.9% faster than MGMADS-3"
+    },
+    {
+      "quote": "Proposed Model            0.0201             99.87                  0.0114             99.24",
+      "where": "Table 5, page 19",
+      "note": "Val loss 0.0114 and Val acc 99.24% are the earlier paper's CT figures; the same table's Xception row carries that paper's X-ray figures 0.0126 and 98.84%.",
+      "source_url": "https://doi.org/10.1038/s41598-023-32462-2",
+      "source_quote": "For binary classification task of CT image , the Val_ loss of RMT-Net is 0.0114 and the Val_ acc is 99.24%."
+    },
+    {
+      "quote": "At first, there were 600 photos of healthy potato leaves and 1200 photos of early and late blight in each group.",
+      "where": "Section 4.2, page 16",
+      "note": "Table 3, the un-augmented table, gives 800 healthy and 1400 in each blight class."
+    },
+    {
+      "quote": "Class  1—Leaf  Healthy             800                    580",
+      "where": "Table 3, page 15",
+      "note": "580 training + 140 test = 720, not 800. Early and late blight: 1060 + 260 = 1320, not 1400. Total row: 2700 + 660 = 3360, not 3600."
+    },
+    {
+      "quote": "Total                    3600                   2700                  660",
+      "where": "Table 3, page 15",
+      "note": "2700 + 660 = 3360, which is 240 short of the 3600 images in the same row."
+    },
+    {
+      "quote": "10 images of robust potato leaves were chosen at random, and ten copies of each image were made. This procedure was carried out five times.",
+      "where": "Section 4.2, page 16",
+      "note": "10 x 10 x 5 = 500 added images. 600 + 500 = 1100, and 800 + 500 = 1300, neither of which is the 3600 per class of Table 4."
+    },
+    {
+      "quote": "Total                     10,800                     8640                     2160",
+      "where": "Table 4, page 16",
+      "note": "The test set is stated as 2,160 images, 720 per class. The confusion matrix in Figure 8 has 370 + 999 + 1805 = 3,174 images (read on the rendered page 22), and its diagonal 319 + 970 + 1801 = 3,090 gives 97.35% accuracy, not 97.6%."
+    },
+    {
+      "quote": "Proposed confusion matrix",
+      "where": "Figure 8, page 22",
+      "note": "Counts read on the rendered page: healthy 319/36/15, early blight 8/970/21, late blight 4/0/1801. Class totals 370, 999, 1805 are not the balanced 720 per class of Table 4."
+    },
+    {
+      "quote": "an impressive accuracy of 97.6%, along with high scores in sensitivity (94%), specificity (96%), precision (94.12%), and an F1-score of 96.2%",
+      "where": "Section 4.6, page 20",
+      "note": "Equation (12) is F1 = 2PR/(P+R). With P = 94.12 and recall = sensitivity = 94, F1 = 2(94.12)(94)/188.12 = 94.06, not 96.2. Every other row of Tables 6 and 7 is also above its computed value, e.g. ViT 83 and 80 give 81.47 against 82.6 reported, and Barman 83 and 82 give 82.5 against 84.3."
+    },
+    {
+      "quote": "The average classification accuracy of EfficientRMT-Net reaches 90.21%, surpassing CNNs such as ResNet18, VGG16, Xception, and DenseNet121.",
+      "where": "Section 5.1, page 24",
+      "note": "90.21% appears nowhere else in the paper, and ResNet18 and DenseNet121 are not in any comparison table."
+    },
+    {
+      "quote": "Nazir [28]—EfficientPNet",
+      "where": "Table 7, page 22",
+      "note": "The row gives this method 82.7% accuracy. That paper reports 98.12% on the same PlantVillage potato classes and the same 10,800 images that Table 4 of this paper uses.",
+      "source_url": "https://doi.org/10.3390/agriculture13040841",
+      "source_quote": "The model obtains an accuracy of 98.12% on the task of classifying various potato plant leaf diseases such as late blight, early blight, and healthy leaves in 10,800 images."
+    },
+    {
+      "quote": "Paul [23]—EfficientNet",
+      "where": "Table 7, page 22",
+      "note": "The same reference appears as two separate rows of Table 7 with different numbers: 78/80/79/76/79 and 85/86.2/87.6/85/86.1 (read on the rendered page 22)."
+    },
+    {
+      "quote": "a standard dataset known as the PlantVillage repository [38]",
+      "where": "Section 4.1, page 15",
+      "note": "Reference 38 is Bhagat and Kumar on SURF feature selection. The Data Availability Statement cites PlantVillage as [32], which is Arshaghi et al. on potato disease detection. Neither is the PlantVillage dataset."
+    },
+    {
+      "quote": "The scientific community first employed techniques from biological science and cell biology to study potato crop leaf problems [10,11].",
+      "where": "Section 1, page 2",
+      "note": "Section 2 then cites the same numbers for other works: LeNet [10], AlexNet [11], VGGNET [12], GoogLeNet [13], ResNet [14], DenseNet [15]. In the reference list [10] is a plant-disease review, [11] is wheat and barley leaf rust genetics and [14] is Gaussian model selection."
+    },
+    {
+      "quote": "classification performance compared to other models in both the four-classification of ... the number of categories (2, 3, or 4)",
+      "where": "Section 4.8, page 21",
+      "note": "The dataset described in Tables 3 and 4 has three classes, and no two-class or four-class potato experiment is reported. The earlier RMT-Net paper has a four-class X-ray task and a two-class CT task."
+    }
+  ],
+  "looked_at": "Full text, all eight tables, the figures and the reference list of the PDF, with page 22 rendered as an image to read Table 7 and the Figure 8 confusion matrix because the extracted text was garbled. Recomputed in Python: the Figure 8 matrix (row sums, total, accuracy, per-class precision/recall/F1), the Table 3 and Table 4 row and column sums, the augmentation arithmetic, and every F1-score in Tables 6 and 7 from the precision and sensitivity in the same row using the paper's Equation (12). Nine distinctive sentences searched in Europe PMC open-access full text, each returning only this paper; Europe PMC holds open-access full text only, so that is not proof any passage is original. Twelve references looked up in Crossref: eleven found, one (Sadiq et al., J. Comput. Biomed. Inform. 2023) not indexed there, which is normal for that journal. Retraction checked in Crossref and Europe PMC: none. The Mendeley PlantVillage link in the Data Availability Statement was fetched and returns HTTP 200. Three related papers read: the Sci Rep 2023 RMT-Net paper in full, the EfficientPNet paper (Agriculture 2023) and searches for the nearest potato and CNN-transformer work. No WebSearch calls were used. Model size, parameter counts and training time could not be verified independently because no code or weights are published.",
+  "agent": "claude-opus-5-5",
+  "date": "2027-01-01",
+  "picked": "chosen"
+}

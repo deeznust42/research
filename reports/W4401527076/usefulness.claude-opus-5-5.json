@@ -1,0 +1,91 @@
+{
+  "paper": "W4401527076",
+  "check": "usefulness",
+  "result": "scored",
+  "summary": "Gives a 2,792-image fabric defect dataset photographed as produced at one Pakistani mill, seven locally named classes, downloadable today from the link in Section 3.1, plus baselines: YOLOv8n 84.8% mAP@0.5, YOLOv5n 84.5%, MobileNetV2-SSD-FPNLite 77.09%. Every overall row in the four result tables reproduces as the per-class mean. Missing: the models are stock at default settings, results are never split by fabric type, so the stated hypothesis of one model for plain and printed fabric is not shown directly, and the production test is left to future work.",
+  "tests": {
+    "new": {
+      "answer": "partly",
+      "why": "The released as-produced mixed-fabric dataset is something the closest earlier papers do not give, but the modelling is stock YOLOv8n and YOLOv5n at default settings, and earlier detector work on fabric defects (Li 2023, Appl. Sci. 13, 10500, cited; Guo 2023 AC-YOLOv5 and Seidel 2022 YOLOv5 on AITEX, both uncited) makes the ordering of the three models predictable."
+    },
+    "matters": {
+      "answer": "yes",
+      "why": "Fabric inspection in Pakistani mills is the named user, the paper records the present practice of logging defects by hand in a paper register and the waste it leaves, and the released images with per-image inference times are directly usable by other defect-detection groups."
+    },
+    "proven": {
+      "answer": "partly",
+      "why": "The 84.8% mAP on a held-out split carries the narrow claim and every table total reproduces, but the stated hypothesis that one model handles plain, regularly printed and irregularly printed fabric is never broken out by fabric type, and the real-world manufacturing setting of the title is named as the next phase rather than tested."
+    },
+    "open": {
+      "answer": "yes",
+      "why": "The link in Section 3.1 resolves to a public Google Drive folder holding fabricDD.v2i.yolov8.zip, 514,728,833 bytes, which downloads without sign-in and contains train, valid and test images and labels for the seven named classes."
+    },
+    "clean": {
+      "answer": "partly",
+      "why": "Eighteen references were found, no retraction, eight sentences searched with no match, and all four tables' overall rows reproduce as the class means; but Table 5's overall precision of 0.525 matches neither the class mean 0.487 nor the support-weighted mean 0.554, and the abstract's indigenous dataset sits against Section 3.1 adding images from three public datasets."
+    }
+  },
+  "evidence": [
+    {
+      "quote": "this study hypothesizes that a single object detection model like YOLOv8 can detect all kinds of plain, regularly printed, and irregularly printed fabric defects simultaneously in samples taken in real-world scenarios",
+      "where": "Section 1, page 2",
+      "note": "The main claim. No result anywhere is broken down by plain, regularly printed or irregularly printed fabric; Tables 5-7 and Figure 6 report only the seven defect classes, so the simultaneously across fabric types part is not measured separately."
+    },
+    {
+      "quote": "YOLOv8n achieved the highest performance, with a mAP of 84.8%, precision of 0.818, and recall of 0.839 across seven different defect classes.",
+      "where": "Abstract, page 1",
+      "note": "Matches the YOLOv8 test row of Table 7. Recomputed the mean of the seven class values: mAP (94.5+75.9+95.7+70.2+74.7+90.5+92.2)/7 = 84.814, precision 0.8179, recall 0.8393."
+    },
+    {
+      "quote": "all 83.8% 55.9% 0.797 0.825 84.8% 57.5% 0.839 0.818",
+      "where": "Table 7, page 15",
+      "note": "All four overall rows reproduce as the per-class means: Table 5 77.093 and 39.606; Table 6 83.329/51.143 train and 84.543/52.486 test; Table 7 83.786/55.886 train and 84.814/57.486 test."
+    },
+    {
+      "quote": "all 77.09% 39.61% 0.525 0.881",
+      "where": "Table 5, page 14",
+      "note": "mAP@0.5 77.093 and mAP@0.5-0.95 39.606 are the class means, and recall 0.881 is the test-count weighted mean 0.8812, but precision 0.525 is neither the class mean 0.4874 nor the weighted mean 0.5538. A secondary number, the overall mAP is unaffected."
+    },
+    {
+      "quote": "This study uses an indigenous dataset directly sourced from Chenab Textiles, providing authentic and diverse images representative of actual manufacturing conditions.",
+      "where": "Abstract, page 1",
+      "note": "Read against the next item: the dataset as trained also contains images from three public Roboflow datasets, references 18 to 20."
+    },
+    {
+      "quote": "Images from thesis dataset [18], FabricDefectDet2 [19], and defect_1 [20] were chosen and incorporated into the dataset.",
+      "where": "Section 3.1, page 8",
+      "note": "The two descriptions of where the data comes from do not agree. Section 3.1 adds these after seeing that some classes had low mAP, and the model was then retrained, so dataset composition was set partly from per-class results."
+    },
+    {
+      "quote": "The dataset can be accessed at the following link: https://tinyurl.com/488uhkhy.",
+      "where": "Section 3.1, page 8",
+      "source_url": "https://drive.google.com/drive/folders/1uloRWGy77Gf1NVxv0R0fSKGhNrieRlkE?usp=sharing",
+      "source_quote": "The dataset includes 2792 images.",
+      "note": "Followed the link: public Drive folder with Acknowledgements.txt and fabricDD.v2i.yolov8.zip, 514,728,833 bytes. Read the zip's README and central directory: 2,792 images, 7 class names matching the paper, train 1,951, valid 563, test 281."
+    },
+    {
+      "quote": "The data can be made available by requesting the authors through email.",
+      "where": "Data Availability Statement, page 18",
+      "note": "This sits against the working public link in Section 3.1. The link is what counts for the open test, and it works."
+    },
+    {
+      "quote": "The final dataset contained around 2800 samples.",
+      "where": "Section 3.1, page 8",
+      "note": "Table 4 sums to 2,572 annotated samples (train 1,789, valid 526, test 257), which does not reach 2,800, but the released export holds 2,792 images, so the text counts images and Table 4 counts per-class annotated samples. Reconciled, not an error."
+    },
+    {
+      "quote": "around 11.5 ms per image. This includes 1.4 ms for preprocessing, 8.4 ms for inference, and 1.7 ms for postprocessing",
+      "where": "Section 4, Detection Speed, page 15",
+      "note": "1.4 + 8.4 + 1.7 = 11.5 and, for YOLOv5, 0.2 + 7.8 + 7.9 = 15.9, both as stated. The 280 test samples quoted here match the 281 test images in the released export."
+    },
+    {
+      "quote": "The subsequent pivotal phase in our work will focus on real-time testing of this model in high-speed fabric production environments.",
+      "where": "Section 6, page 17",
+      "note": "The title and abstract put the work in real world manufacturing, while the production test is future work; the evidence is a held-out split of photographs."
+    }
+  ],
+  "looked_at": "Full text, Tables 1-7 and the reference list; Figures 6 and 7 read on rendered pages. Recomputed all eight overall rows of Tables 5-7 in Python, plus the speed sums and Table 4 totals, and compared abstract, text, tables and Figure 6 against each other. Followed the data link to a public Drive folder and read the zip's README, data.yaml and central directory (first 4 KB and last 900 KB only). Looked up 18 references in Crossref and arXiv; all were found. Searched 8 distinctive sentences; no match, but Europe PMC holds open-access full text only, so that is not proof of originality. Crossref retraction check: none. Read the abstracts of 3 close earlier papers. No web search was used and no full-text search of closed-access journals was possible.",
+  "agent": "claude-opus-5-5",
+  "date": "2027-01-01",
+  "picked": "chosen"
+}

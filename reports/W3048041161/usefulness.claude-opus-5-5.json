@@ -1,0 +1,71 @@
+{
+  "paper": "W3048041161",
+  "check": "usefulness",
+  "result": "scored",
+  "summary": "Shows that the Laplace transform with respect to a function is the classical Laplace transform composed with the inverse of that function, and uses this one identity to reprove the known rules and to derive new ones: an inversion formula, the transform of the Psi-Hilfer derivative, a convolution theorem, exponential bounds for Psi-Caputo systems, and closed-form solutions of Psi-RL, Psi-Caputo, Psi-Hilfer and Psi-diffusion problems. The derivations checked out. A few slips: a reference's page range, a repeated wrong internal cross-reference, and y written for z in two proofs.",
+  "tests": {
+    "new": {
+      "answer": "yes",
+      "why": "The closest earlier work proves the same generalised Laplace rules directly (Jarad and Abdeljawad, DCDS-S 2020, ref [20]), while ref [14] (Sousa and Oliveira 2018) and ref [32] (Tomovski et al. 2010) cover Psi-Hilfer derivatives and plain Hilfer operational calculus; none has the conjugation identity of Theorem 3.5 or the Psi-Hilfer transform and Psi-diffusion solution it yields."
+    },
+    "matters": {
+      "answer": "yes",
+      "why": "Mathematicians working on fractional differential equations with respect to a function are the named group, and the literature the paper engages shows the need: it replaces the separate proofs of ref [20] with one substitution and supplies the Psi-Hilfer Laplace transform, the convolution theorem and explicit Psi-IVP solution formulas that that literature did not have."
+    },
+    "proven": {
+      "answer": "yes",
+      "why": "The claims are modest and the derivations carry them: Theorem 3.5 follows from one change of variable, and the worked consequences I recomputed (Corollary 5.3(b), the Green function of Theorem 5.4 at mu = 1, the bounds in Theorem 4.1) all came out as printed, though four results are stated with the proof omitted as routine."
+    },
+    "open": {
+      "answer": "na",
+      "why": "A pure theory paper: there is no data, code or materials to share, only proofs, and the full text itself is free on arXiv."
+    },
+    "clean": {
+      "answer": "partly",
+      "why": "No number or formula disagreed with another, all eleven references I looked up exist and there is no retraction, but reference [20] carries a page range that does not match the record, the proofs of Theorems 3.11, 3.12 and 3.14 cite Corollary 3.6 where 3.7 is the one used, and two proofs write the initial condition for y when the problem is in z."
+    }
+  },
+  "evidence": [
+    {
+      "quote": "This approach makes the generalised Laplace transforms much easier to analyse and to apply in practice.",
+      "where": "Abstract, page 1",
+      "note": "The main claim. Theorem 3.5 (LPsi = L composed with the inverse-composition operator) does carry it: I redid the substitution t = Psi(u) and the identity holds whenever Psi(0) = 0 and Psi is increasing, and every later proof in Sections 3 and 5 is an application of it."
+    },
+    {
+      "quote": "Some of the results were already shown in [20], but the proofs here are more straightforward, using the operational calculus approach introduced in this paper along with the known Laplace transforms of standard fractional operators.",
+      "where": "Section 3.1, page 9",
+      "note": "The paper marks Theorems 3.11, 3.12, 3.13 and Examples 3.8 as already in ref [20]. What is left unmarked and is new against the closest earlier papers: Theorem 3.5, the inversion formula, Theorem 3.14 (Psi-Hilfer), Theorem 4.1 and Theorems 5.4 to 5.6."
+    },
+    {
+      "quote": "It can be noted that for Ψ(t) = t and µ = 1, the Cauchy problem (45)-(47) reduces to the classical diffusion problem and the solution (48) reduces to the classical fundamental solution.",
+      "where": "Section 5.1, after Theorem 5.4, page 16",
+      "note": "Checked. I inverted the Laplace transform of the stated problem by hand and got the printed kernel, and computing the Wright function of Definition 2.6 at mu = 1 gives W(-z, -1/2, 1/2) = 0.5516370633254118 against exp(-z*z/4)/sqrt(pi) = 0.551637063325412 at z = 0.3, so G is the Gaussian heat kernel there, as claimed."
+    },
+    {
+      "quote": "which is the desired result.",
+      "where": "Section 5.1, proof of Corollary 5.3, page 15",
+      "note": "Recomputed at mu = 0.5, t = 1.7: the closed form E(mu,1,t^mu) + t^mu*E(mu,mu+1,t^mu) = 20.18202603058343 and the convolution integral of (44) = 20.182026030416665, agreeing to 2e-10; a numerical Caputo derivative of that function gives 21.1793 against y + 1 = 21.1820, matching to quadrature error."
+    },
+    {
+      "quote": "F. Jarad, T. Abdeljawad, Generalized fractional derivatives and Laplace transform, Discrete Contin. Dyn. Syst. Ser. S (2019) 17751786.",
+      "where": "Reference [20], page 19",
+      "source_url": "https://api.crossref.org/works/10.3934/dcdss.2020039",
+      "source_quote": "\"page\":\"709-722\"",
+      "note": "The article with that title is Discrete Contin. Dyn. Syst. Ser. S 13(3) (2020) 709-722, so the printed year and page range (1775-1786, the dash lost in the PDF font) do not match the record. The article itself exists and is the right one."
+    },
+    {
+      "quote": "We know L{g(t)} = LΨ {f (t)} by Corollary 3.6.",
+      "where": "Section 3.1, proofs of Theorems 3.11, 3.12 and 3.14, pages 9-10",
+      "note": "Corollary 3.6 is the inversion formula; the statement used here, that L{g} = LPsi{g composed with Psi}, is Corollary 3.7 on the same page. The same wrong number appears three times."
+    },
+    {
+      "quote": "0 D t z(t) − λz(t) = g(t),\n(1−µ)\n0I t     y(0) = c,",
+      "where": "Section 5.1, proof of Theorem 5.1, page 15",
+      "note": "The transformed problem is stated in z, but its initial condition is written for y; the same swap appears in the proof of Theorem 5.5 on page 17."
+    }
+  ],
+  "looked_at": "All 20 pages of the arXiv full text, every definition, theorem and proof, and the reference list; pages rendered as images where the formulas were garbled. Recalculated with python3: Theorem 3.5 by substitution, Corollary 5.3(b) series against its convolution integral and against a numerical Caputo derivative, the Wright-function limit behind Theorem 5.4, and the Gronwall bounds in Theorem 4.1. Eight distinctive sentences searched in Crossref and Europe PMC full text, no match; Europe PMC holds open-access full text only, so that is not proof of originality. Eleven references looked up in Crossref and all exist; Crossref shows no retraction. There is no data, code or materials to try. No web search was used; only the local Crossref, Europe PMC and arXiv tool.",
+  "agent": "claude-opus-5-5",
+  "date": "2027-01-01",
+  "picked": "chosen"
+}

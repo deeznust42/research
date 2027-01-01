@@ -1,0 +1,84 @@
+{
+  "paper": "W4319878687",
+  "check": "usefulness",
+  "result": "scored",
+  "summary": "Gives a working end-to-end pipeline for driver drowsiness: EAR/MAR/ear-to-nose thresholds on Dlib landmarks running on a Raspberry Pi or Jetson Nano, a Firebase real-time database, and an Android app where a fleet admin sees alerts, images, location and a drowsiness score. Class-wise scores on a 185-image set recompute correctly from the confusion matrix. Missing: no data, code or app is released, the time thresholds the method depends on are never tested, no comparison with any earlier method, and the claimed robustness, portability and usability are not measured.",
+  "tests": {
+    "new": {
+      "answer": "partly",
+      "why": "The parts are all cited prior work put together: Biswal 2021 (ref [37]) already runs EAR on Dlib landmarks on a Raspberry Pi with an IoT alert carrying location, Mounika 2022 (ref [46]) already combines EAR, MAR and a distraction cue, and Jabbar 2018 (ref [31]) already puts detection in an Android app; the added fleet admin app and board timings tell you a little, but the outcome was predictable."
+    },
+    "matters": {
+      "answer": "partly",
+      "why": "It names a real group, operators of long-route logistics and public transport fleets, but the cited literature shows a need for drowsiness detection in general rather than for this framework, nothing is released for those operators to use, and the evidence is 185 posed images rather than any vehicle in service, so nobody would yet act differently."
+    },
+    "proven": {
+      "answer": "partly",
+      "why": "Table 3's per-class Precision, Recall and F1 recompute exactly from the Fig. 15 confusion matrix and the overall 96% is 177/185, but the rules are time-based (EAR < 0.20 for over 2 s, MAR >= 0.60 for over 3 s) while the samples are still images, so the durations go untested, the 100% alert rate has no trial count, and the claimed usability is not measured."
+    },
+    "open": {
+      "answer": "partly",
+      "why": "The paper has no data, code or availability statement: the evaluation set it says it created, the Android app and the Firebase schema are not shared, so a reader can take only equations (1)-(6) with their thresholds, Dlib and commodity boards, enough to rebuild the detection pipeline with effort, plus the Kaggle page of ref [49], which loads but names no images."
+    },
+    "clean": {
+      "answer": "partly",
+      "why": "Main numbers check out (confusion matrix rows match the Table 2 counts; 49/55 = 0.89, 34/36 = 0.94, 46/50 = 0.92, 177/185 = 0.96), 12 references all exist and there is no retraction, but small slips remain: Table 3's Accuracy column repeats the overall 0.96 for all four classes, the text says 'EAR > 30' where equation (2) says 0.30, and one trigger is 2 s in one section, 3 s in another."
+    }
+  },
+  "evidence": [
+    {
+      "quote": "An overall accuracy of 96% is achieved along with an enhanced robustness, portability, and usability of the proposed framework.",
+      "where": "Abstract, page 1",
+      "note": "The main claim. Accuracy is measured; robustness is only argued from appearance variety in the dataset, portability from two boards, and usability is never measured: Table 4 is pass/fail black-box testing of app functions by the authors, with no users."
+    },
+    {
+      "quote": "The results show that Precision =0.89, Recall =0.98, F1-Score = 0.93, and Accuracy = 0.96",
+      "where": "Section IV-B, page 9",
+      "note": "Recomputed from Fig. 15: active column 49+1+1+4 = 55, so precision 49/55 = 0.891; recall 49/50 = 0.98; F1 = 2*0.891*0.98/(0.891+0.98) = 0.933. All agree."
+    },
+    {
+      "quote": "hence, Precision = 0.94, Recall = 0.97, and F1-Score = 0.95",
+      "where": "Section IV-B, page 9",
+      "note": "Eyes closed column of Fig. 15 is 1+1+34 = 36, so 34/36 = 0.944 and 34/35 = 0.971, F1 = 0.958. Rows of the matrix sum to 50, 50, 35 and 50, matching Table 2. Overall (49+48+34+46)/185 = 0.957, i.e. the 96% of the abstract."
+    },
+    {
+      "quote": "Accuracy assesses the performance based on the use of true positives, false positives, false negatives, and true negatives.",
+      "where": "Section IV-B, page 9",
+      "note": "By that definition the Yawning row's accuracy would be (48+135)/185 = 0.99, not the 0.96 printed in Table 3; the column repeats the overall 0.96 for all four classes. Read in Table 3 on the rendered page."
+    },
+    {
+      "quote": "whereas if EAR < 0.20 for more than 2 seconds, it is considered as closed eye, thus triggering an alert as well as sending a notification to the admin",
+      "where": "Section III-B1, page 5",
+      "note": "Section IV-D instead defines falling asleep as eyes continuously closed for more than 3 seconds, so the two places give different durations for the same trigger."
+    },
+    {
+      "quote": "As used in [45], if EAR > 30 is considered as open eyes",
+      "where": "Section III-B1, page 5",
+      "note": "Equation (2) on the same page gives the open-eye condition as x > 0.30, so the 30 in the sentence is a typo; ref [45] (10.3390/APP12042224) was opened and does set the EAR threshold at 0.2 and MAR at 0.60, so the attribution holds."
+    },
+    {
+      "quote": "and acquired a 100% success rate for both on-board and mobile application alert notifications as shown in Table 5.",
+      "where": "Section IV-D, page 10",
+      "note": "Table 5 lists a mobile admin alert only for the Eyes Closed case, with '--' for Yawning and Distraction, and no number of trials is given anywhere. Read in Table 5 on the rendered page."
+    },
+    {
+      "quote": "dataset that contains 50 subjects in total, out of which the data for 25 subjects have been collected by us and the data for the remaining 25 subjects have been obtained from a public online source [49]",
+      "where": "Section IV-A, page 8",
+      "note": "Ref [49] is a Kaggle notebook page; it loads (HTTP 200 on GET) but does not identify which images were used. The authors' own 25 subjects are not shared and the paper has no data or code availability statement."
+    },
+    {
+      "quote": "if D >= 90 (set empirically) for more than 3 seconds, distraction is said to have occurred",
+      "where": "Section III-B3, page 6",
+      "note": "A time-based rule, like the EAR and MAR rules, but the evaluation in Section IV-B uses still image samples (Table 2 counts samples, Figs. 16-19 show single images), so the duration part of every rule is untested."
+    },
+    {
+      "quote": "Existing works do not provide holistic end-to-end IoT-based automated solutions for driver drowsiness detection, remote monitoring, as well as evaluation",
+      "where": "Section II-D, page 4",
+      "note": "The novelty claim. The closest cited works cover the pieces separately: [37] Biswal 2021 (EAR, Dlib, Raspberry Pi, IoT alert with location), [46] Mounika 2022 (EAR, MAR and distraction), [31] Jabbar 2018 (Android app). No experimental comparison with any of them is reported."
+    }
+  ],
+  "looked_at": "Read the whole PDF including references and recomputed the numbers with python3; rendered pages 4, 9 and 11 to read Tables 1-6 and the Fig. 15 confusion matrix, which are images and do not come out in the extracted text. Recalculated every precision, recall, F1 and accuracy from the confusion matrix and checked the row sums against Table 2. Searched 8 distinctive sentences with the local phrase tool (Europe PMC open-access full text plus Crossref titles and abstracts): no matches, though Europe PMC covers open-access full text only, so that is not proof of originality, and no general web search engine was used. Looked up 12 references by DOI in Crossref: all 12 found. Checked Crossref update-to for a retraction: none. Ran 4 related-work searches and opened the closest earlier work I could reach: ref [45] Zhu 2022 in full text at MDPI, ref [37] Biswal 2021 abstract through Crossref (the publisher page returned 403), ref [46] Mounika 2022 metadata only (no abstract indexed, chapter not free). Tried 8 links from the paper with curl: the Kaggle page of ref [49], NVIDIA, Firebase, OpenFace, WHO and the Makerere dissertation return 200; raspberrypi.com and nhtsa.gov return 403 to a command-line client, which looks like bot blocking rather than dead links. There is no data or code link to try, because the paper provides none.",
+  "agent": "claude-opus-5-5",
+  "date": "2027-01-01",
+  "picked": "chosen"
+}

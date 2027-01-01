@@ -1,0 +1,116 @@
+{
+  "paper": "W3183198325",
+  "check": "usefulness",
+  "result": "scored",
+  "summary": "Gives a working code link: the notebook and the Framingham csv download today, and the paper's dataset counts match that csv exactly. The headline 99.1% is not carried by it: the notebook cell that prints 0.9917 runs after a cell that rebinds X and y to make_classification(n_samples=10000, weights=[0.99]), so the number is measured on generated rows, not on Framingham. No precision, recall or AUC is reported. The set cited as Cleveland is described as 7000 patients with attributes the cited source does not list, and the text and Table 8 disagree on its 10-fold accuracy.",
+  "tests": {
+    "new": {
+      "answer": "no",
+      "why": "Mean imputation plus SMOTE plus univariate feature selection plus a two-classifier vote is the recipe of the paper's own [53] (Khateeb and Usman 2017) and [28] (Krishnani et al., TENCON 2019, oversampling plus feature selection on Framingham); only the classifier pair is swapped, and [54] (Tama et al. 2020) already ensembles on Cleveland, so the outcome was predictable."
+    },
+    "matters": {
+      "answer": "partly",
+      "why": "Early cardiovascular screening is a real need and the paper points at hospitals, but the audience is only hinted at ('We are now working with different hospitals') and accuracy figures on three public benchmark sets, with no calibration or clinical metric, would not change what any clinician does."
+    },
+    "proven": {
+      "answer": "no",
+      "why": "The main claim is 99.1%, 98.0% and 95.5% accuracy and fitness for 'real environment', but in the published implementation the 0.9917 figure is cross-validated on 10,000 rows from make_classification with 99% of them in one class, the abstract promises 'high precision' while no precision, recall or confusion matrix appears, and the claimed Mann Whitney U test is never reported."
+    },
+    "open": {
+      "answer": "yes",
+      "why": "The GitHub link in [56] works today: I downloaded SSDA.ipynb, framingham.csv and the user manual from it, and re-ran the row and class counts from that csv."
+    },
+    "clean": {
+      "answer": "no",
+      "why": "The set cited as Cleveland [14] is described as 7000 patients with attributes the cited KEEL page (303 instances) does not list; the text gives 99.5% for the Cleveland 10-fold where Table 8 gives 95.5%; Table 9 gives KNN 86.6% under mean substitution where the text gives 83.4%; Table 5's five features list SysBP twice. Eleven of thirteen references were found, and it is not retracted."
+    }
+  },
+  "evidence": [
+    {
+      "quote": "The validation of framework is performed through three benchmark datasets (i.e. Framingham, Heart Disease and Cleveland) and the accuracies of 99.1%, 98.0% and 95.5 % are achieved respectively.",
+      "where": "Abstract, page 1",
+      "note": "The main claim of the paper."
+    },
+    {
+      "quote": "An accuracy of 99.1% has been achieved in prediction using this ensemble.",
+      "where": "Section IV-D, page 8",
+      "source_url": "https://raw.githubusercontent.com/20-8/Machine-Learning/main/SSDA.ipynb",
+      "source_quote": "X, y = make_classification(n_samples=10000, n_features=5, n_redundant=0,\n\tn_clusters_per_class=1, weights=[0.99], flip_y=0, random_state=1)",
+      "note": "In the repository the paper names as its implementation, the cell whose stored output is 0.9917 ends with cross_val_score(pipeline, X, y, cv=kfold). The cell above, which rebinds X and y to the 10,000 generated rows quoted here, has execution_count 11 and the 0.9917 cell has 26, so X and y hold the generated data, 99% of it in one class, when that figure is computed. 0.9917 rounds to the 99.1% reported."
+    },
+    {
+      "quote": "An accuracy of 94.2 % has been achieved using Logistic Regression Model on the selected features.",
+      "where": "Section IV-E-1, page 8",
+      "source_url": "https://raw.githubusercontent.com/20-8/Machine-Learning/main/SSDA.ipynb",
+      "source_quote": "Mean ROC AUC: 0.942",
+      "note": "0.942 is the stored output of the same cell that builds the generated data, and it is a ROC AUC, not an accuracy. The decision tree (0.7441) and KNN (0.8349) outputs in the notebook do come from the Framingham split and match the paper's 74.3% and 83.4%."
+    },
+    {
+      "quote": "a MaLCaDD (Machine Learning based Cardiovascular Disease Diagnosis) framework is proposed for the effective prediction of cardiovascular diseases with high precision",
+      "where": "Abstract, page 1",
+      "note": "No precision, recall, F1, confusion matrix or AUC for the framework is given anywhere in the article; every reported result is an accuracy percentage."
+    },
+    {
+      "quote": "the effectiveness of proposed framework is further confirmed by performing Mann Whitney U test",
+      "where": "Section V-A, page 12",
+      "note": "No statistic, sample or p-value from that test is reported in any section, table or figure."
+    },
+    {
+      "quote": "After performing the data preprocessing, MaLCaDD framework suggests the process of feature selection, as the right subset of features can increase the accuracy of the model",
+      "where": "Section III, page 5",
+      "note": "Fig. 2 on the same page orders the framework Dataset, Data Preprocessing (boxplot, mean substitution, SMOTE), Feature Selection, Ensemble Classification, 5-Fold Cross Validation, so oversampling and feature selection are fitted on all rows before the folds are cut (read on the rendered page)."
+    },
+    {
+      "quote": "contains the records of 7000 patients with no missing or null values",
+      "where": "Section V, page 10",
+      "source_url": "https://sci2s.ugr.es/keel/dataset.php?cod=57",
+      "source_quote": "Total instances 303 Instances without missing values 297",
+      "note": "That page is reference [14], the source the paper cites for Cleveland. It lists Age, Sex, Cp, Trestbps, Chol, Fbs, Restecg, Thalach, Exang, Oldpeak, Slope, Ca, Thal and Num, while Table 7 of the paper lists Id, Age in days, Gender, Height in cm, Weight in kg, Ap_hi, Ap_low, Cholesterol, Gluc, smoke, Alcohol, Active and Cardio (read on the rendered page 10)."
+    },
+    {
+      "quote": "10-folds we achieved the accuracy of 99.1%, 98.0% and 99.5% % for Framingahm, Heart Disease and Cleveland dataset respectively.",
+      "where": "Section V, page 10",
+      "note": "Table 8, one page later, gives the proposed framework on Cleveland as 95.5% at 3-fold, 5-fold and 10-fold alike (read on the rendered page 11). 99.5 and 95.5 are two places disagreeing on a reported result."
+    },
+    {
+      "quote": "The accuracy achieved using this technique is 83.4%.",
+      "where": "Section IV-E-2, page 8",
+      "note": "Table 9 on page 11 gives KNN 83.4% when missing values are removed and 86.6% when they are replaced by the mean; the framework replaces them by the mean. The same table gives Logistic Regression 95.0% under mean substitution where Section IV-E-1 gives 94.2% and Fig. 6 gives 94.3 (read on the rendered pages)."
+    },
+    {
+      "quote": "Features with a score greater than 100 are selected for further computation. The important features selected from the dataset are given in Table 5.",
+      "where": "Section IV-C, page 8",
+      "note": "Table 5 has six rows for what the paper elsewhere calls 5 Features: SysBP 727.935535 is listed as both the first and the last row, with Age 319.266019, totChol 235.502392, CigsPerDay 209.897040 and diaBP 152.748563 between them (read on the rendered page 8)."
+    },
+    {
+      "quote": "all the missing values of specific attribute (in the dataset) are replaced by the mean of all the values of corresponding attribute",
+      "where": "Section IV-B-1, page 7",
+      "source_url": "https://raw.githubusercontent.com/20-8/Machine-Learning/main/SSDA.ipynb",
+      "source_quote": "df['BPMeds'].fillna(0, inplace = True)\ndf['glucose'].fillna(df.glucose.mean(), inplace = True)\ndf['totChol'].fillna(df.totChol.mean(), inplace = True)\ndf['education'].fillna(1, inplace = True)",
+      "note": "In the published notebook BPMeds is filled with 0 and education with 1, and cigsPerDay with the mean of smokers only. The notebook also contains no outlier removal step, and its SMOTE call is SMOTE(sampling_strategy=0.1), which does not make the two classes equal as Section IV-B-2 states; its ensemble uses KNeighborsClassifier(n_neighbors=3) where Section IV-E-2 says k is 5."
+    },
+    {
+      "quote": "It consists of 4240 samples which contains 644 values from class 1 (Yes) and 3596 from class 2 (No).",
+      "where": "Section IV-A-1, page 6",
+      "note": "This checks out: 644 + 3596 = 4240, and framingham.csv in the repository has 4240 rows with exactly 644 ones and 3596 zeros in TenYearCHD. Table 4's missing counts (glucose 388, education 105, BPMeds 53, totChol 50, cigsPerDay 29, BMI 19, heartRate 1) match the file exactly, and the glucose mean is 81.9637, printed as 81.9."
+    },
+    {
+      "quote": "the problem of class imbalance (in which samples of one class is relatively less than the samples of the other class / classes) has also not been amply focused in previous researches for improving accuracy",
+      "where": "Section II-B, page 4",
+      "source_url": "https://doi.org/10.1145/3175684.3175703",
+      "source_quote": "Efficient Heart Disease Prediction System using K-Nearest Neighbor Classification Technique",
+      "note": "The paper's own reference [53] applies SMOTE then feature reduction then classification, and [28] (doi 10.1109/tencon.2019.8929434) uses oversampling with feature selection on Framingham; Table 8 lists SMOTE and Over sampling against both."
+    },
+    {
+      "quote": "The framework is publically available [56] at GitHub repository.",
+      "where": "Section I, page 2",
+      "source_url": "https://raw.githubusercontent.com/20-8/Machine-Learning/main/README.md",
+      "source_quote": "Upload the dataset i.e., Framingham dataset",
+      "note": "The link in [56] returns HTTP 200 and holds README.md, SSDA.ipynb, framingham.csv and a user manual, all of which I downloaded. It carries no code for the Heart Disease or Cleveland results, and the Kaggle link in [15] now returns 404."
+    }
+  ],
+  "looked_at": "All 14 pages of the PDF, with every table and figure read on pages rendered at 110 dpi because the tables are images. Recomputed the row count, class counts, missing-value counts and the glucose mean from framingham.csv in the repository of [56], and read SSDA.ipynb with its stored outputs and execution counts. Searched 8 distinctive sentences in Europe PMC open-access full text and Crossref: no match, which is not proof of originality since Europe PMC indexes open-access full text only. Looked up 13 references in Crossref: 11 found; [22] (Int. J. Recent Res. Aspects) is not indexed and [18]'s own annalsofrscb.ro URL did not answer, both local journals. Retraction check on the DOI via Crossref update-to: none. Tried 5 links with curl ([56] 200, KEEL 200, UCI 200, Kaggle [15] 404, Kaggle [16] 200). No WebSearch was used.",
+  "agent": "claude-opus-5-5",
+  "date": "2027-01-01",
+  "picked": "chosen"
+}

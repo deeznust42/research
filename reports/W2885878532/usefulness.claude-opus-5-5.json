@@ -1,0 +1,89 @@
+{
+  "paper": "W2885878532",
+  "check": "usefulness",
+  "result": "scored",
+  "summary": "Gives a head-to-head experiment on Al2O3, AlN and graphene-nanoplatelet additives in one paraffin-filled shell-and-tube heat exchanger, charging and discharging, and quantifies the storage capacity each costs. The abstract reports melting-time reductions as rates enhanced, from one of four thermocouples: the same sample at another probe gives 11.36% where the abstract gives 28.01%. The numerical model's own inputs (+3.6% thermal conductivity at 1% GnP) cannot produce the separation its output curves show. No data or code.",
+  "tests": {
+    "new": {
+      "answer": "partly",
+      "why": "The closest earlier papers - Arasu and Mujumdar 2012 (Al2O3 in paraffin, square enclosure), Das et al. 2016 (graphene in a vertical shell-and-tube unit) and Mahdi and Nsofor 2016 (Al2O3, triplex tube) - are numerical and single-additive, so three families side by side in one real heat exchanger is new; but the direction, and the small-concentration finding, are in Arasu and Mujumdar."
+    },
+    "matters": {
+      "answer": "yes",
+      "why": "Designers of latent heat storage for solar thermal, waste heat recovery and building temperature control are named in the introduction, with reviews cited for the low-conductivity barrier. They get a ranking between additive families, a loading cap, and a storage-capacity penalty of up to 20.58% that argues against metal-oxide additives - things that change which additive they buy."
+    },
+    "proven": {
+      "answer": "partly",
+      "why": "The times are measured directly and the trend holds, but the abstract turns melting-time reductions into charging rates enhanced by the same percentages, from the 57 C probe only. The model's validation claim is not carried: its own 1% GnP inputs differ from paraffin by +3.6% conductivity, -0.6% latent heat and +8% viscosity, which cannot move the front the 25-30% its Fig. 6 curves show."
+    },
+    "open": {
+      "answer": "partly",
+      "why": "No data, no code, no supplementary material and no availability statement. But rig dimensions, thermocouple positions, operating conditions, commercial materials with suppliers and particle sizes, every equation, and the mesh and time step are given, so it could be rebuilt with effort. The paraffin molecular weight that Eq. (13) needs is never stated."
+    },
+    "clean": {
+      "answer": "partly",
+      "why": "Small slips only: the Table 3 masses for the 5% sample give 5.26 vol%; the conclusions give 28.01% and 11.36% for the same sample at 57 C without saying they are different thermocouples; Fig. 4 is cited where Fig. 5 is meant; the flow range is 1 to 3 l/min against 1.5-3.0 in the method. Thirteen references exist, eight sentences searched with no match, no retraction."
+    }
+  },
+  "evidence": [
+    {
+      "quote": "the charging rates for Al2O3, AlN and GnP based nano-PCM samples are significantly ... enhanced by 28.01%, 36.47% and 44.57% as compared to pure paraffin",
+      "where": "Abstract, page 2",
+      "note": "The main claim. In the body these are reductions in melting time, not increases in rate: a 28.01% shorter time is a 38.9% higher rate (1/(1-0.2801) = 1.389). The abstract does not say they come from one inlet temperature (57 C) and one of the four thermocouples."
+    },
+    {
+      "quote": "a fraction of 19.04%, 28.57% and 49.78% at top position and 28.01%, 36.47% and ... fraction of 11.36%, 21.71% and 24.74% for Al2O3 based nano-PCM samples as compared to",
+      "where": "Section 4.2.1, pages 21 and 20",
+      "note": "Same sample (Al2O3, 1% volume fraction), same inlet temperature of 57 C, bottom thermocouple: 28.01% in one figure (zone A) and 11.36% in the other (zone B). The body names the zones, the conclusions on pages 28-29 repeat both sets without them. At 52 C the pair is 32.70% and 35.92%, at 47 C both read 33.75%."
+    },
+    {
+      "quote": "results for pure paraffin and nano-PCM samples are computed to be 2.87%, 2.53% and",
+      "where": "Section 3.3, page 16",
+      "note": "The validation claim. Recomputing Eq. (14) in Python with the paper's own inputs (k_pcm 0.2, Cp 2.0 kJ/kg.K, rho 700, Eq. (12) viscosity) reproduces Fig. 5 to within 0.001 W/m.K for d_np of 60, 100 and 7 nm, giving k = 0.2073 W/m.K for 1% GnP at 40 C against 0.2 for paraffin, i.e. +3.6%."
+    },
+    {
+      "quote": "Effective thermal conductivity of nano-PCM samples with varied volume fractions and nano-",
+      "where": "Fig. 5 caption, page 15",
+      "note": "Read on the rendered page: 1% curves at 40 C are about 0.2029 (Al2O3), 0.2023 (AlN) and 0.2079 (GnP) against 0.2 for paraffin. Eq. (10) drops latent heat by 0.57% for 1% GnP and Fig. 4 raises its viscosity about 8%. With conduction the melting time would fall about 4%; with convection the Rayleigh number falls (nu +8%, alpha +4%) so it would fall less. Fig. 6 shows the numerical GnP curve leaving the plateau near 78 min against about 105 min for paraffin."
+    },
+    {
+      "quote": "C         Al2O3        5%        55.26 (g)         198.95 (g)",
+      "where": "Table 3, page 7",
+      "note": "55.26 g / 3500 kg per m3 = 15.79 mL of Al2O3; 198.95 g / 700 kg per m3 = 284.21 mL of paraffin; 15.79 / 300.00 = 5.26%, not 5%. The 1% rows come out at 1.01% and the 3% row at 3.09%, so only the 5% sample is off by more than rounding."
+    },
+    {
+      "quote": "considerably decreased by a fraction of 35.92%, 48.80% and 56.37%, respectively. ... However, with an increase in volume fraction from 3% to 5%, just a slight increment",
+      "where": "Section 4.2.1, page 20",
+      "note": "The optimum-3% conclusion. At 52 C the step from 3% to 5% still cuts the charging time a further 7.57 points: if paraffin takes T, 3% takes 0.512T and 5% takes 0.4363T, a further 14.8% off the remaining time, which is called a slight increment."
+    },
+    {
+      "quote": "temperature controller for electric heater and turbine flow meter are ± 1.5 oC, 0.5% and 3%",
+      "where": "Section 2.2, page 9",
+      "note": "Melting times are read off temperature curves whose whole phase-change plateau spans 41-44 C, yet the reductions are quoted to two decimals (56.37%, 28.01%) with no uncertainty band and no repeat runs reported for most samples."
+    },
+    {
+      "quote": "fact that GnP based nano-PCM possess higher effective thermal conductivity, as shown in ... Fig. 4.",
+      "where": "Section 4.2.2, page 25",
+      "note": "Fig. 4 is dynamic viscosity; thermal conductivity is Fig. 5."
+    },
+    {
+      "quote": "the variations in volume flow rate of HTF from 1 to 3 ... the charging cycles are conducted at three inlet ... temperatures of 47, 52 and 57 oC and four volume flow rates of 1.5, 2.0, 2.5 and 3.0 l/min",
+      "where": "Section 4.2.1 page 21 and Section 2.3 page 10",
+      "note": "The results section says 1 to 3 l/min; the method tested 1.5 to 3.0 l/min."
+    },
+    {
+      "quote": "the total enthalpy is decreased by a fraction of 20.58%, 19.64% and 2.88%, respectively",
+      "where": "Section 4.2.2, page 24",
+      "note": "These check out. Eqs. (8)-(10) with the Table 2 densities give, for 5% volume fraction, 19.66% (Al2O3), 18.80% (AlN) and 2.78% (GnP) for latent plus sensible enthalpy; the 1% values 4.75%, 4.46% and 0.55% recompute as 4.54%, 4.30% and 0.55%. Table 4's mesh errors also recompute exactly: (98 - 91.75) / 91.75 = 6.81%."
+    },
+    {
+      "quote": "identified that the literature lacks an experimental and numerical examination of thermal ... performance enhancement of nano-PCM in an actual shell-and-tube heat exchanger",
+      "where": "Section 1, page 6",
+      "note": "The novelty claim. Searching Crossref, Europe PMC and arXiv for earlier work turned up only numerical, single-additive studies in other geometries (Arasu and Mujumdar 2012, Mahdi and Nsofor 2016, Das et al. 2016), so the claim stands for the experiment, though comparisons between carbon additives at property level already existed (Yu et al. 2013, ref. 28)."
+    }
+  ],
+  "looked_at": "Full text, nomenclature, all 5 tables and all 15 figures, reading pages 14, 15 and 16 as rendered images because the figure values matter; pdftotext -raw as a cross-check. Recalculated in Python: Eqs. (11)-(16) against every curve in Figs. 4 and 5, Eqs. (8)-(10) against the enthalpy reductions in Section 4.2.2, the Table 3 volume fractions from the stated masses and densities, and the Table 4 mesh and time-step errors. Eight distinctive sentences searched for matching text (Europe PMC open-access full text plus Crossref titles and abstracts): no hits, which for Europe PMC is not proof of originality since it indexes open-access full text only. Thirteen references looked up in Crossref, all found. Retraction checked in Crossref: none. Three closest earlier papers found and compared. Data and code: the paper has none and no availability statement; the accepted-manuscript link and the DOI were checked with curl and both resolve. No web search was used, only the local search tool; nothing was run that needed a browser or a model download.",
+  "agent": "claude-opus-5-5",
+  "date": "2027-01-01",
+  "picked": "chosen"
+}

@@ -1,0 +1,64 @@
+{
+  "paper": "W3159185355",
+  "check": "usefulness",
+  "result": "scored",
+  "summary": "Compiles 298 fly-ash geopolymer concrete mixes from published work, fits ANN, ANFIS and GEP with ten mix variables, and publishes a closed-form GEP equation plus k-fold cross-validation. The database is offered only on request and no code is posted. Evaluated at the mean inputs of Table 2, the published equation returns about -4,504 MPa, while the paper's own Figure 12, said to be drawn from Equation 16 with the other variables held at their means, sits near 36 MPa and the mean measured strength is 37 MPa.",
+  "tests": {
+    "new": {
+      "answer": "partly",
+      "why": "Closest earlier work: Alkroosh and Sarker (2019) fitted GEP to fly ash geopolymer strength on 56 instances, and Dao et al. (2019) applied ANN and ANFIS to geopolymer concrete. The 298-point, ten-variable database and three-way comparison add a little, but the same database and GEP method appear in a companion paper by overlapping authors (10.1155/2021/6618407) that is not cited."
+    },
+    "matters": {
+      "answer": "partly",
+      "why": "Designers of fly-ash geopolymer mixes are a real audience and the paper documents the gap it aims at, but what is delivered is one more regression over literature-compiled data, already modelled on the same 298 points elsewhere, and too narrow to change what a mix designer does."
+    },
+    "proven": {
+      "answer": "partly",
+      "why": "Taken as reported, Tables 6 and 7 support the claim that the three models fit the data. The stronger claim that the GEP equation is ready for preliminary design rests on nothing outside the 30% validation split, and ANFIS scores better on validation (R 0.9783) than on training (R 0.9256)."
+    },
+    "open": {
+      "answer": "no",
+      "why": "There is no data or code to take. The only material the study produced, the 298-instance database, is offered on request, and the publisher's article page and PDF carry no supplementary file."
+    },
+    "clean": {
+      "answer": "no",
+      "why": "At the mean inputs listed in Table 2 the published equation returns about -4,504 MPa, a negative compressive strength, while Figure 12, which the text says comes from Equation 16 with the other variables at their means, reads about 36 MPa and Table 2's mean is 37 MPa. Ten references were looked up and all exist, eight sentences were searched with no match, and there is no retraction."
+    }
+  },
+  "evidence": [
+    {
+      "quote": "proposed GEP equation can be used in the preliminary design of FGPC",
+      "where": "Abstract, page 1, repeated in Conclusion, page 16",
+      "note": "This is the paper's main deliverable: the closed-form equation of Eqs 16-20."
+    },
+    {
+      "quote": "a parametric study is also conducted via GEP...model outcomes (using Equation 16)...rest all are kept constant at their mean values",
+      "where": "Sensitivity and Parametric Analysis, page 14",
+      "note": "Equations 16-20 read on the rendered page 10. At the Table 2 means (T 71.6, A 20.9, M 11.7, %AG 72, %P 2.0, %EW 3.89, %S/W 61.7, Ns/No 2.28, AL/FA 0.455, F/AG 0.357) they give A = -53.60, B = -3.32, C = -45.16, D = 0.560, so A x B x C x D = -4,504 MPa. Reading the radical in Eq 18 as covering only the fraction gives B = 11.15 and +15,125 MPa. Figure 12's ten fitted lines at the same point give 33.2 to 36.2 MPa."
+    },
+    {
+      "quote": "fc′ (MPa)                         37",
+      "where": "Table 2, page 7",
+      "note": "Mean measured strength is 37 MPa and the Table 2 range is 8.2 to 63 MPa, so neither -4,504 nor +15,125 MPa can be right."
+    },
+    {
+      "quote": "The raw data supporting the conclusion of this article will be...made available by the authors, without undue reservation.",
+      "where": "Data Availability Statement, page 16",
+      "note": "Checked the Frontiers article page and PDF on 2027-01-01: both load, neither carries a data file, a code link or supplementary material."
+    },
+    {
+      "quote": "method is available for the prediction of its compressive strength",
+      "where": "Introduction, page 2",
+      "note": "The stated need: no mix-design prediction method for FGPC with the full set of variables. This is the audience claim weighed under matters."
+    },
+    {
+      "quote": "ANFIS                  3.286         2.084       4.086      2.593",
+      "where": "Table 6, page 12",
+      "note": "ANFIS validation errors (MAE 2.084, RMSE 2.593) are lower than its training errors (3.286, 4.086) and validation R 0.9783 exceeds training R 0.9256, so the validation split is not an independent check of the fit. Recomputed the performance index for all six rows: RRMSE/(1+R) reproduces every published value, e.g. 0.09025/1.9256 = 0.0469."
+    }
+  ],
+  "looked_at": "Full text, all seven tables, the expression trees of Figure 7, and Equations 16-20 and Figure 12 read on pages rendered from the PDF. Recalculated in Python: the performance index from RRMSE and R for all six model-stage pairs, the six percentage-improvement claims, 101 + 31 + 166 = 298, 298/10 = 30, and Equations 16-20 at the Table 2 mean inputs against the ten fitted lines of Figure 12. Eight distinctive sentences searched for matching text, none found, but the full-text search covers open-access articles only, so that is not proof of originality. Ten references looked up, all ten exist. Crossref update-to checked, no retraction. Publisher PDF and article page tried for data, code or supplementary files; none. A companion paper using the same 298-point database was found (10.1155/2021/6618407). No web-search calls were used.",
+  "agent": "claude-opus-5-5",
+  "date": "2027-01-01",
+  "picked": "chosen"
+}

@@ -1,0 +1,99 @@
+{
+  "paper": "W3010923682",
+  "check": "usefulness",
+  "result": "scored",
+  "summary": "Gives a learning rate by epoch grid for one 15-layer CNN on a new 18-subject, six-channel sEMG recording of 10 hand motions, with an ANOVA and a per-motion comparison. Tables 1, 2 and 3 agree cell for cell and the best setting (0.001, 80-100 epochs, 8% error) is carried by them. The four per-motion percentages in the abstract appear in no table, sentence or figure value; no training and test split is described; no machine learning baseline was run although the abstract closes on one; and there is no data or code to download.",
+  "tests": {
+    "new": {
+      "answer": "partly",
+      "why": "Atzori 2016 (Front. Neurorobot. 10:9) already tested the effect of optimization and layer architecture for sEMG CNNs in 78 people with classical baselines, and the group's own Zia ur Rehman 2018 (Sensors 18:2497) ran a CNN on raw EMG against LDA and autoencoders, so what is new is a fresh 18-subject recording and the motion-by-motion comparison, not that mid-range learning rates win."
+    },
+    "matters": {
+      "answer": "partly",
+      "why": "Myoelectric prosthesis control researchers are a real named audience, but the advice is tied to one architecture and one dataset, and the paper itself says that a generalized set of parameters cannot be obtained, so it is too narrow to change what they do."
+    },
+    "proven": {
+      "answer": "partly",
+      "why": "The learning rate result is carried by Tables 1 to 4 and the ANOVA, but the abstract's per-motion percentages are reported nowhere in the paper, no training, validation and test split is stated, and no traditional machine learning algorithm was run even though the abstract ends on being an alternative to them."
+    },
+    "open": {
+      "answer": "no",
+      "why": "There is nothing to take: no data link, no code, no availability statement and no supplementary file in the paper or on the publisher's article page, so the 18-subject recording the whole study rests on cannot be obtained."
+    },
+    "clean": {
+      "answer": "partly",
+      "why": "All 25 cells of Table 1 and Table 3 sum to exactly 100%, Table 2's column means match Table 4, 14 references were looked up and all exist, and there is no retraction; but Table 4's 35.7% for learning rate 0.00001 does not match the 36.5% mean of that row of Table 1, two cross-references point to the wrong table and figure, and two references are attached to statements they are not about."
+    }
+  },
+  "evidence": [
+    {
+      "quote": "Results showed that the learning rate set to either 0.0001 or 0.001 with 80-100 epochs significantly outperformed (p < 0.05) other considerations.",
+      "where": "Abstract, page 1",
+      "note": "The main claim. Table 1 supports the direction: error falls to 10.2% and 10% at 0.0001 and to 8.3% and 8% at 0.001 for 80 and 100 epochs."
+    },
+    {
+      "quote": "some motions (close hand, flex hand, extend the hand and fine grip) performed better (83.7% ± 13.5%, 71.2% ± 20.2%, 82.6% ± 13.9% and 74.6% ± 15%, respectively)",
+      "where": "Abstract, page 1",
+      "note": "These four percentages and their standard deviations appear in no table and in no sentence of the body; Figure 4 (read on the rendered page 8) plots Best, Average and Poor curves per gesture with no values, so nothing in the paper reports them."
+    },
+    {
+      "quote": "0.00001 35.7 ±9.2%",
+      "where": "Table 4, page 7",
+      "note": "Table 1 gives 50.9%, 40.1%, 33.4%, 29.5% and 28.8% for this learning rate: (50.9 + 40.1 + 33.4 + 29.5 + 28.8) / 5 = 36.54%, not 35.7%. The other four rows of Table 4 match their Table 1 row means within 0.1 (13.08, 10.30, 24.66, 64.62). Equivalently, Table 3's row mean accuracy for 0.00001 is 63.46% while Table 2's column mean is 64.30%."
+    },
+    {
+      "quote": "0.001 14.1% 11.3% 9.8% 8.3% 8%",
+      "where": "Table 1, page 6",
+      "note": "Checked against Table 3: every one of the 25 Table 1 errors plus the matching Table 3 accuracy is exactly 100%. Table 2's column means are 64.30, 86.91, 89.62, 75.42 and 35.49%, which are 100 minus the five Table 4 means to one decimal."
+    },
+    {
+      "quote": "The validation frequency was set to twice in each epoch. The minimum batch size was set to 128 since",
+      "where": "Section 2.4, page 4",
+      "note": "No training, validation or test split and no number of windows per class is stated anywhere in the paper, so what data the reported accuracies were measured on cannot be told."
+    },
+    {
+      "quote": "the deep learning-based approach has the potential to be a more robust alternative to traditional machine learning algorithms.",
+      "where": "Abstract, page 1",
+      "note": "No traditional machine learning algorithm was trained or tested in this study; only the one CNN was run, so this comparison rests on the cited literature, not on the results here."
+    },
+    {
+      "quote": "The dataset used for the case study was recorded from 18 healthy male subjects (right-handed,",
+      "where": "Section 2.1, page 3",
+      "note": "The evidence for the no on open. The paper carries no repository link, no data or code availability statement and no supplementary file, and the publisher's article page at mdpi.com/1424-8220/20/6/1642, which I fetched and searched, lists no supplementary material either."
+    },
+    {
+      "quote": "Table 2 shows the overall mean classification error for each learning rate along with standard deviation.",
+      "where": "Section 3.1, page 6",
+      "note": "The table that gives mean classification error with standard deviation is Table 4; Table 2 is the subject-wise accuracy table. Section 3.2 later points to Table 4 correctly."
+    },
+    {
+      "quote": "The trend as shown in Figure 2 clearly depicts that for a smaller learning rate value, the number",
+      "where": "Section 4, page 9",
+      "note": "Figure 2 is the network architecture; the trend being described is the one plotted in Figure 3."
+    },
+    {
+      "quote": "total acquisition time for the complete experiment (18 subjects) was around 3 hours",
+      "where": "Section 2.3, page 3",
+      "note": "The same sentence gives 400 s per subject: 400 x 18 = 7,200 s = 2 hours, not around 3."
+    },
+    {
+      "quote": "rectified linear units (ReLU) were used as activation function [24]",
+      "where": "Section 2.4, page 4",
+      "note": "Reference 24 is Smith and Le, A bayesian perspective on generalization and stochastic gradient descent; the ReLU paper in the list is reference 26, Glorot et al."
+    },
+    {
+      "quote": "dropout layer essentially used to avoid overfitting [23]",
+      "where": "Section 2.4, page 4",
+      "note": "Reference 23 is Smith, Cyclical learning rates for training neural networks, which is about learning rate schedules rather than dropout."
+    },
+    {
+      "quote": "Subject 12 66.4 89.4 90 76.6 42.5",
+      "where": "Table 2, page 7",
+      "note": "Section 3.2 lists Subject 12 among those with an average classification error of <10% at learning rate 0.001, but 100 - 90 = 10.0%, exactly at the line; the other six named subjects (3, 4, 5, 6, 9, 18) are below it."
+    }
+  ],
+  "looked_at": "Full text, all four tables and the references read in the PDF, with Figures 3 and 4 read on the rendered pages 6 and 8; Table 1 against Table 3 and Table 2 against Table 4 recalculated in Python (all 25 error-plus-accuracy cells, five row means, five column means, five standard deviations, the 400 s x 18 acquisition time and the subject-wise <10% list); nine distinctive sentences searched, each found only in this article; 14 references looked up in Crossref, 12 found and the two others (Bergstra and Bengio 2012, Bordes et al. 2009) are JMLR papers that Crossref does not index, so none is missing; Crossref checked for a retraction, none; the PDF and the publisher's article page checked for data, code or supplementary files, none found; abstracts of the two closest earlier papers (Atzori 2016, Zia ur Rehman 2018) read in full. Limits: Europe PMC indexes open-access full text only, so a sentence search finding nothing is not proof that a passage is original, and Tsinganos 2018, the third comparison the paper itself names, is behind a conference paywall so I judged it only from its record. No web search was used.",
+  "agent": "claude-opus-5-5",
+  "date": "2027-01-01",
+  "picked": "chosen"
+}

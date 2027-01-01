@@ -1,0 +1,76 @@
+{
+  "paper": "W4406277809",
+  "check": "usefulness",
+  "result": "scored",
+  "summary": "Gives a four-node quadrilateral inverse shell element (iKS4) for thin aerospace structures, with every shape function written out in the appendix, and shows on three classical benchmarks that it reaches a given accuracy with fewer elements, and so fewer strain sensors, than the FSDT-based iQS4. The closest earlier paper builds the same element and is not cited. Computational efficiency is claimed but never measured, nothing is shared beyond a request, and in Case V the stated load and thickness give a strain ten times smaller than the paper's own displacement figure.",
+  "tests": {
+    "new": {
+      "answer": "partly",
+      "why": "Wu et al. 2022 (Struct. Durability Health Monit. 16(1) 1-14) already build iDKQ4, the same four-node inverse shell element from the Batoz DKQ bending field plus Allman drilling rotations with a membrane-and-bending-only error functional, and it is not cited; what is added here is the quantified element and sensor comparison against iQS4 on three benchmarks and the two defect cases."
+    },
+    "matters": {
+      "answer": "yes",
+      "why": "Aerospace SHM engineers who size onboard strain-sensor networks are named as the users, and the paper quantifies what they would gain: 10 x 10 inverse elements for iKS4 against 40 x 40 for iQS4 at the same accuracy on the same plate, with sensor count and cost given as the reason it matters."
+    },
+    "proven": {
+      "answer": "partly",
+      "why": "The three benchmark reconstructions and the fuselage panel error recompute exactly from the paper's own numbers, but the abstract's 'computationally efficient' is never measured anywhere in the paper (no timing, operation count or degree-of-freedom comparison is reported), and the two defect cases are judged by eye against no ground-truth defect measure."
+    },
+    "open": {
+      "answer": "no",
+      "why": "The only availability statement is that data will be supplied on request; no code, mesh, synthetic strain data or element implementation is linked, so there is nothing an outside reader can take today."
+    },
+    "clean": {
+      "answer": "partly",
+      "why": "The benchmark numbers in Tables 1 to 3 and the 2.4% fuselage error all recompute, thirteen references were found and there is no retraction; the slips are that Case V's stated load, thickness and modulus give a strain about ten times smaller than its own displacement figure, the Case I dimension labels are swapped relative to Eq. (35), and two references carry mangled author names."
+    }
+  },
+  "evidence": [
+    {
+      "quote": "The proposed inverse formulation is straightforward, computationally efficient, and requires fewer strain ... sensors for full-field reconstruction than existing inverse elements based on First-Order Shear Deformation",
+      "where": "Abstract, page 1",
+      "note": "The sensor part is supported: Table 2 and Table 3 give 10 x 10 iKS4 against 40 x 40 iQS4, and 24 x 24 against 32 x 32. The computational-efficiency part is asserted in the abstract, Section 3 and the conclusion but no run time, operation count or degree-of-freedom count is reported anywhere in the paper."
+    },
+    {
+      "quote": "proposing a new quadrilateral inverse shell element (iKS4) for SHM",
+      "where": "Section 1, page 2",
+      "source_url": "https://www.techscience.com/sdhm/v16n1/46792/html",
+      "source_quote": "a new four-node quadrilateral inverse-shell element, iDKQ4, is developed by utilizing the kinematics of the classical shell theory. This new element includes hierarchical drilling rotation degrees-of-freedom (DOF) which enhance applicability to complex structures.",
+      "note": "Wu et al., Struct. Durability Health Monit. 16(1) 1-14 (2022), builds the same element three years earlier from the same Batoz DKQ bending field and Allman-type drilling rotations, with the error functional reduced to membrane and bending terms, also for aerospace thin-shell monitoring. It is not in this paper's reference list. No body text is shared: the longest run of words common to the two papers is 17, and it is a reference title both cite."
+    },
+    {
+      "quote": "Data will be made available on request.",
+      "where": "Data availability, page 13",
+      "note": "There is no link to the element code, the FEM models or the synthetic strain data, so none of the six cases can be reproduced from what is published."
+    },
+    {
+      "quote": "consider a plate of length 𝑎 = 0.1 m, ... width 𝑏 = 0.3 m, and thickness 𝑡 = 0.001 m subjected to tensile loading ... 𝑃 = 1.2×106 N/m along the horizontal direction",
+      "where": "Section 4.2, page 11",
+      "note": "1.2e6 / 0.001 = 1.2e9 Pa, and 1.2e9 / 200e9 = 6.0e-3 strain, so the half-length displacement should be 6.0e-3 x 0.15 m = 9.0e-4 m. The colour bars of Fig. 19 read 8.903e-03 m (FEM) and 8.707e-03 m (iFEM), about ten times larger; they fit a thickness of 1e-4 m instead. Read on page 12 rendered at 300 dpi. Case VI reuses the same plate and its 1.263e-03 m deflection under 1000 Pa does fit t = 0.001 m (clamped strip: q L^4 / 384D = 1.15e-3 m)."
+    },
+    {
+      "quote": "These equivalent von Mises strains can ... be computed using the following mathematical expression:",
+      "where": "Section 4.2, page 12",
+      "note": "The contours drawn from this expression are 2.727e-01 to 2.742e-01 in Fig. 20 and up to 1.448e+00 in Fig. 23, read on pages 12 and 13 rendered at 300 dpi. Eq. (37) applied to the strains implied by Fig. 19 gives 0.070, and the Case VI bending strain from its own 1.263e-03 m deflection is about 2e-4, so neither contour scale matches the displacements shown. The damage index of Eq. (38) is a ratio, so its values are unaffected."
+    },
+    {
+      "quote": "A rectangular beam with dimensions 𝑏 = 1.2192 m (length), 𝑎 = ... 0.3048 m (width)",
+      "where": "Section 3.1, page 6",
+      "note": "Eq. (35) only gives the stated 9.025 mm with a = 1.2192 m and b = 0.3048 m (9.0256 mm); with the labels as written it gives 0.024 mm. The labels in the text are swapped relative to the formula. Everything downstream is right: 8.890 against 9.025 is 1.50%, 9.039 against 9.025 is 0.16%, matching Table 1."
+    },
+    {
+      "quote": "J.S. Alexander Tessler, A variational principle for reconstruction of elastic ... deformations in shear deformable plates and shells, NASA (2003).",
+      "where": "Reference [8], page 16",
+      "note": "The author field is mangled; the work is by A. Tessler and J. L. Spangler. Reference [25], 'O. Eugenio, Structural Analysis with the Finite Element Method', has the same problem: the author is E. Onate. Both works exist and the citations are otherwise correct."
+    },
+    {
+      "quote": "iFEM-iKS4 24 × 24 −1.751 × 10−5 4.00% abs",
+      "where": "Table 3, page 8",
+      "note": "Checked against the reference −1.824e-5: (1.824 − 1.751) / 1.824 = 4.00%, (1.824 − 1.694) / 1.824 = 7.13% for the iQS4 row, (1.824 − 1.821) / 1.824 = 0.16% for the FEM row. Tables 1 and 2 check out the same way, and the 2.4% of Section 4.1 matches the 1.668e-03 and 1.709e-03 colour bars of Fig. 17."
+    }
+  ],
+  "looked_at": "Full text, all tables and the four appendices, plus Figs. 17, 19, 20, 23 and 24 read on pages rendered at 300 dpi. Recalculated Eq. (35), Eq. (36), the pinched-cylinder reference value, every error percentage in Tables 1 to 3, the Case IV 2.4% against the Fig. 17 colour bars, and the Case V and Case VI strain and deflection magnitudes. Eight distinctive sentences searched in Europe PMC open-access full text and Crossref: no hits, which is not proof of originality, since Europe PMC indexes open-access full text only and Crossref searches titles and abstracts. Thirteen references looked up in Crossref; all thirteen were found. Retraction checked in Crossref: none. Three related papers found with a local Crossref, Europe PMC and arXiv search; the closest, iDKQ4 (2022), was read in full from the publisher's open-access page and compared word by word against this paper. The data statement offers nothing to try. No web-search calls were used.",
+  "agent": "claude-opus-5-5",
+  "date": "2027-01-01",
+  "picked": "chosen"
+}

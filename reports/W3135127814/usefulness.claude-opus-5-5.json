@@ -1,0 +1,101 @@
+{
+  "paper": "W3135127814",
+  "check": "usefulness",
+  "result": "scored",
+  "summary": "Gives a closed-form gene-expression-programming equation for the compressive strength of fly-ash geopolymer concrete, fitted to 298 strength results compiled from 40 published studies, with error statistics, sensitivity and parametric analysis. The printed equation cannot be right: at the paper's own average inputs it returns about -4,510 MPa instead of 37 MPa, and it reproduces the paper's own Figure 7 only when extra water is zero. The database is not shared, and a same-author 2021 paper built on the same 298 points is not cited.",
+  "tests": {
+    "new": {
+      "answer": "partly",
+      "why": "A known method on a bigger compiled set: Alkroosh and Sarker 2019 already fitted GEP to fly-ash GPC strength (56 points) and Van Dao et al. 2019 used ANN/ANFIS on 210 GPC samples. A same-author paper (Adv. Civ. Eng. 2021, 10.1155/2021/6618407) already modelled the same 298-point database with GEP and is not cited."
+    },
+    "matters": {
+      "answer": "yes",
+      "why": "The named users are people proportioning fly-ash geopolymer concrete mixes. The paper and its cited review of geopolymer mixture-design methods argue that existing strength expressions are tied to one experimental dataset, so a general preliminary-design equation would change how a trial mix is chosen."
+    },
+    "proven": {
+      "answer": "partly",
+      "why": "Taken as given, the reported statistics do show a good fit, but generalization rests on a random 70/30 split of one compiled database from which divergent datasets had been removed, the held-out part is described as used for calibration, and the abstract lists 12 explanatory variables while the model that is fitted and reported uses 10."
+    },
+    "open": {
+      "answer": "no",
+      "why": "The data statement is 'available on reasonable request from the corresponding author', there is no code, no supplementary file and no table of the 298 data points anywhere in the paper, so a reader cannot get the compiled database today."
+    },
+    "clean": {
+      "answer": "no",
+      "why": "Putting the paper's own average inputs from Table 2 into Equations (8)-(12) gives about -4,510 MPa, while Table 2 gives a mean measured strength of 37 MPa; the equation matches Figure 7 only at zero extra water. Smaller slips: genes 3 in the text against Genes 4 in Table 3, and MAE 5.832 in the text against 5.823 in Table 5."
+    }
+  },
+  "evidence": [
+    {
+      "quote": "empirical equation is proposed to estimate the f c0 of GPC made with FA. The accuracy, generalization,",
+      "where": "Abstract, page 1",
+      "note": "This is the main claim: the proposed equation is the deliverable. The abstract adds that its accuracy, generalization and prediction capability were evaluated by parametric analysis and statistical checks."
+    },
+    {
+      "quote": "Equation (8) is the simplified equation that is presented to estimate the compressive strength, f c0 , for GPC made with FA in MPa.",
+      "where": "Section 4.1, pages 10-11",
+      "note": "Equations (8)-(12) read on the rendered page 11 at 400 dpi. Substituting the Table 2 mean inputs (T=71.57, A=20.87, AL/FA=0.4545, NS/NO=2.275, M=11.68, AG=72, F/AG=0.3568, P=1.998, S/W=61.68, EW=3.889) gives A=-53.638, B=-3.3198, C=-45.067, D=0.5621, so A x B x C x D = -4510 MPa. Compressive strength cannot be negative. The term EW% x M in Equation (11) is 3.889 x 11.68 = 45.42, which swamps F/AG = 0.3568; with the sign reversed the product is +4582 MPa, and reading %EW as a fraction gives -10.5 MPa, so no reading of Equation (11) gives a possible value."
+    },
+    {
+      "quote": "(MPa) 8.2 63 37",
+      "where": "Table 2, page 8",
+      "note": "Measured f'c runs 8.2 to 63 MPa with a mean of 37 MPa, against the -4510 MPa the printed equation returns at those same mean inputs."
+    },
+    {
+      "quote": "Figure 7. Influence of input parameters variation on the compressive strength.",
+      "where": "Figure 7, page 13",
+      "note": "The %EW panel of this figure carries the fitted line y = -0.5539x + 38.244, read on the page rendered at 110 dpi. With every other input at its Table 2 mean and EW = 0 the printed equation gives 38.28 MPa, matching that intercept to 0.1%, which confirms the equation was read correctly. At EW = 5, 15 and 25 the same equation gives -5689, -13874 and -17700 MPa, while that fitted line gives 35.5, 29.9 and 24.4 MPa."
+    },
+    {
+      "quote": "The data presented in this study are available on reasonable request",
+      "where": "Data Availability Statement, page 17",
+      "note": "No data file, no code and no table of the 298 points; this is the quote for the open answer of no."
+    },
+    {
+      "quote": "150, genes 3, and head size 10 is considered for the development of the model.",
+      "where": "Section 3.3, page 8",
+      "note": "Table 3 on page 9 reads Genes 4, and Equation (8) multiplies four sub-expression trees A, B, C and D."
+    },
+    {
+      "quote": "Genes 4",
+      "where": "Table 3, page 9",
+      "note": "Disagrees with genes 3 in the Section 3.3 text."
+    },
+    {
+      "quote": "the initial curing temperature (T), the age of the specimen (A), the curing duration (t), the fine aggregate to total aggregate ratio",
+      "where": "Abstract, page 1",
+      "note": "The abstract names 12 explanatory variables, including curing duration t and the Na2O to water ratio N/W. Table 2, Table 4, Equation (1) and Figure 3 all use 10, and Section 6 says 'consisting of ten explanatory parameters'. t and N/W appear nowhere in the fitted model."
+    },
+    {
+      "quote": "The average percent error and maximum percent error were calculated as 6.47% and 8.32% respectively",
+      "where": "Section 4.3, page 14",
+      "note": "Three sentences later the same paragraph says almost 90% of validation outcomes have error below 10%, which implies about 10% of them exceed 10% and so exceed the stated 8.32% maximum."
+    },
+    {
+      "quote": "The RMSE, MAE, and RSE for the training set of the GEP model are 5.971, 5.832, and 0.325",
+      "where": "Section 4.3, page 14",
+      "note": "Table 5 on the same page gives the training MAE as 5.823, not 5.832."
+    },
+    {
+      "quote": "No GEP model has been identified from the literature that would estimate the compressive strength ( f c0 ) of GPC made with FA and that considers the influencing input variables used in this research.",
+      "where": "Section 4.4, page 15",
+      "note": "A paper by the same first author, published 31 January 2021, uses the same 298-point fly-ash geopolymer database with GEP, the same sensitivity and parametric study and the same comparison with linear and non-linear regression; it is not in the reference list.",
+      "source_url": "https://doi.org/10.1155/2021/6618407",
+      "source_quote": "The database consists of 298 compressive strength data points."
+    },
+    {
+      "quote": "70% (208 data points) of the total data are assigned to the training set and 30% (90 data points) to the validation set",
+      "where": "Section 3.2, page 8",
+      "note": "Counts check out: 101 + 166 + 31 = 298 specimens, 208 + 90 = 298, and 298/10 inputs = 29.8, matching the stated ratio of 30. The rho column of Table 5 also checks out as RRMSE/(1+R) for all six rows, for example 0.16949/1.8586 = 0.09119 against the printed 0.0911, although Equation (7) prints rho = RMSE/(1+R)."
+    },
+    {
+      "quote": "Datasets that diverged considerably from the global norm (about 20%) were not included in the model's creation and performance evaluation.",
+      "where": "Section 3.2, page 8",
+      "note": "Outliers were dropped before both fitting and evaluation, and the held-out 30% is described as used for justification and calibration, so it is not an independent test of generalization."
+    }
+  ],
+  "looked_at": "Full text, all 9 tables and figures, and the 109-item reference list; Equations (8)-(12), Figure 6, Figure 7 and Figure 8 re-read on pages rendered at 110 and 400 dpi because the extracted text was garbled. Recalculated in Python: the GEP equation at the Table 2 mean inputs and across the %EW range against the Figure 7 fit, the specimen counts (101+166+31=298), the 70/30 split, the data-to-input ratio, the rho column of Table 5 from RRMSE and R for all six rows, the Figure 6 contributions (sum 100.02), and the quoted 14.5% and 14% improvements over linear regression. Eight distinctive sentences searched with Europe PMC full text and Crossref: no match outside the paper itself, but Europe PMC holds open-access full text only, and the closest same-author paper (10.1155/2021/6618407) is not in Europe PMC at all, so matching text against it could not be checked. Twelve references looked up in Crossref: found [1], [38], [41], [56], [62]-adjacent items, [83], [103] and [106]; not found were [3] Recent Res. Sci. Technol. 2014, [8] Int. J. Conserv. Sci. 2016, [12] Concr. Int. 2002 and [62] Comput. Concr. 2019, all from venues that Crossref indexes poorly, so these are treated as indexing gaps rather than missing references. [56] is cited as Compos. Part B Eng. but the volume and pages match Materials & Design 32(7), 3966-3979. Retraction check on 10.3390/ma14051106 via Crossref update-to and Europe PMC: none. Closest earlier work read: Alkroosh and Sarker 2019 (described in this paper), Van Dao et al. 2019 (Materials 12, 983, abstract read), and the same-author Adv. Civ. Eng. 2021 paper (abstract read). No data or code links exist to try; the three URL references were checked with HEAD and answered 403 or an HTML page, which is bot blocking rather than evidence. No WebSearch calls were used.",
+  "agent": "claude-opus-5-5",
+  "date": "2027-01-01",
+  "picked": "chosen"
+}

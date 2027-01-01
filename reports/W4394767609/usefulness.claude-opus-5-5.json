@@ -1,0 +1,81 @@
+{
+  "paper": "W4394767609",
+  "check": "usefulness",
+  "result": "scored",
+  "summary": "Takes an existing public set of 928 ECG images from hospitals in Pakistan, digitizes one lead II heartbeat from each with an existing open-source tool, and reports 91.8% accuracy on four cardiac classes with a 1D CNN, plus weaker LSTM and autoencoder results. Missing: the digitized signals and the model code are only offered by email, the CNN's layer sizes are not given, the abstract's real-time monitoring of signals captured from electrodes is never tested, and the claim of state-of-the-art sits below three results on the same dataset in the paper's own Table 2.",
+  "tests": {
+    "new": {
+      "answer": "partly",
+      "why": "The closest earlier papers (Khan 2021, 10.1155/2021/5512243; Mhamdi 2022, 10.3390/biomedicines10082013) classify the same 928 CPEIC images into the same four classes from images, and Qureshi 2022 (reference 3) supplies the 234-point heartbeat pipeline. Digitizing this dataset is new, but the tool and the models are off the shelf and the accuracy lands below the image-based work."
+    },
+    "matters": {
+      "answer": "partly",
+      "why": "Cardiologists and ECG machines are named as the users and digitizing paper ECG records is a real need, but at 91.8% on four classes from a single lead II beat, below the image models on the same images, and with neither signals nor code released, no practitioner would act differently."
+    },
+    "proven": {
+      "answer": "partly",
+      "why": "The 91.8% figure is internally consistent with the per-class table, but the abstract's real-time monitoring of signals captured from electrodes is never tested (every beat used came from a printed image), and the paper's own Table 2 lists 98.38% on this dataset, above the accuracy it calls state-of-the-art."
+    },
+    "open": {
+      "answer": "partly",
+      "why": "The source images on Mendeley and the ecg_digitize repository both answered HTTP 200 today, so the digitized set could be rebuilt with effort, but the paper's own digitized CSV files are offered only by email, no model code is posted, and Figure 8 gives no filter counts or kernel sizes."
+    },
+    "clean": {
+      "answer": "partly",
+      "why": "Class counts add up and match an independent count of the same subset, 14 references were looked up and found, and there is no retraction; but two secondary F1 numbers differ between Section 3.4 and Table 6, and the LSTM figure is quoted loosely."
+    }
+  },
+  "evidence": [
+    {
+      "quote": "The proposed model is highly accurate and provides fast inference for real-time and direct monitoring of ECG signals that are captured from the electrodes (sensors) placed on different parts of the body.",
+      "where": "Abstract, page 1",
+      "note": "Main claim. Every beat used for training and testing was digitized from a printed ECG image with a manual region selection; no signal captured from electrodes is tested anywhere in the paper."
+    },
+    {
+      "quote": "state-of-the-art results were achieved using the proposed CNN",
+      "where": "Section 4.2.2, page 19",
+      "note": "Table 2 of the same paper lists three earlier works on the same CPEIC dataset with the same four classes at 98, 98.38 and 95 percent accuracy, all above the 91.8 percent reported here."
+    },
+    {
+      "quote": "The proposed models can be deployed on an ECG machine for the near-real-time monitoring and analysis of the ECG signals.",
+      "where": "Section 1, contributions list, page 4",
+      "note": "No deployment on an ECG machine is reported. The only timing evidence is a single prediction on Google Colab's CPU: “It accurately predicted the class in ∼0.1 s” (Section 4.2.3, page 20)."
+    },
+    {
+      "quote": "The data may be requested by reaching out to authors through email.",
+      "where": "Data Availability Statement, page 21",
+      "note": "The digitized CSV files, which are the paper's stated first contribution, and the model code are not posted. The two third-party links in the text do work: https://data.mendeley.com/datasets/gwbz3fsgp8/2 and https://github.com/Tereshchenkolab/ecg-digitize both returned HTTP 200 on 2027-01-01."
+    },
+    {
+      "quote": "The random forest classifier achieved an accuracy of 80.9% and an F1 score of 80.8% on the CPEIC cardiac dataset.",
+      "where": "Section 3.4, page 14",
+      "note": "Section 4.2.1 and Table 6 give 80.4 for the F1 score of the same model, so 80.8 and 80.4 disagree. A secondary number, not a main result."
+    },
+    {
+      "quote": "Using the three nearest neighbors, the accuracy and F1 score were 79.3% and 79.5%, respectively.",
+      "where": "Section 3.4, page 14",
+      "note": "Section 4.2.1 (“The kNN classifier achieved an accuracy of 79.3% and an F1 score of 79.4%”, page 18) and Table 6 both give 79.4, so 79.5 and 79.4 disagree."
+    },
+    {
+      "quote": "The accuracy and F1 scores of the LSTM network on the CPEIC dataset were found to be around 80%",
+      "where": "Section 4.2.2, page 19",
+      "note": "Table 8 on page 20 gives 78.6 accuracy and 78.4 F1 for the same model; rounding 78.6 to around 80 is loose but not a contradiction."
+    },
+    {
+      "quote": "this yielded 928 CSV files at the end of the digitization process",
+      "where": "Section 3.2, page 10",
+      "note": "Checked: Table 4 lists 284 + 239 + 233 + 172 = 928, matching the file count. The same four counts appear in Table 1 of Mhamdi 2022 (10.3390/biomedicines10082013, 741 training + 187 test = 928) for the same image subset.",
+      "source_url": "https://europepmc.org/article/PMC/PMC9405719",
+      "source_quote": "Normal 227 57 284 MI 191 48 239 HMI 137 35 102 ABH 186 47 233 Total dataset 741 187 928"
+    },
+    {
+      "quote": "All of the existing approaches implemented on this dataset use models directly on images",
+      "where": "Section 2.2, page 7",
+      "note": "Checked against Crossref, Europe PMC and arXiv: the three CPEIC works the paper cites are image-based, and no earlier use of this dataset in digitized time-series form was found, so the claim holds as far as those searches reach."
+    }
+  ],
+  "looked_at": "Full text, all eight tables and a rendered image of page 15 for the CNN figure. Recomputed the class totals (284+239+233+172=928) and the class-weighted accuracy from Table 7 (91.6 against the 91.8 reported). Tried three links with curl: the Mendeley dataset, the ecg_digitize GitHub repository and the DOI. Searched eight distinctive sentences against Europe PMC open-access full text and Crossref: only this paper itself came back, and since Europe PMC covers open-access full text only that is not proof the text is original. Looked up 14 references, 13 found in Crossref and reference 16 a 2005 journal paper Crossref does not index. Checked Crossref update-to and Europe PMC for a retraction: none. Read the abstracts of the three closest earlier papers and the Europe PMC full text of Mhamdi 2022. Limits: the train/test split size is never stated, so the per-class accuracies could not be reconciled exactly, and no confusion matrix is given. No WebSearch calls were used.",
+  "agent": "claude-opus-5-5",
+  "date": "2027-01-01",
+  "picked": "chosen"
+}

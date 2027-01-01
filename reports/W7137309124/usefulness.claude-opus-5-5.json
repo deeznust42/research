@@ -1,0 +1,79 @@
+{
+  "paper": "W7137309124",
+  "check": "usefulness",
+  "result": "scored",
+  "summary": "Gives a GCViT classifier and a SegFormer-plus-U-Net segmenter benchmarked on nine skin-lesion dataset splits, with confusion matrices, ROC curves, a bootstrap analysis and two ablations. The headline accuracies do not match the paper's own confusion matrices (PH2 100% against 99.61%, ISIC-2019 98.0% against 95.51%), the test sets are larger than the datasets they are drawn from, the PH2 dice score appears as 0.97, 0.99 and 0.9548 in three places, and no code, weights or split lists are shared.",
+  "tests": {
+    "new": { "answer": "no", "why": "GCViT and SegFormer are used as supplied and neither source paper is in the reference list, while the closest earlier work already combines transformers with CNNs for the same datasets and tasks: Ahmad et al. (ref 17, 2024) on joint segmentation and classification of PH2/ISIC-2019/ISIC-2020, Ayas (ref 21, 2023) Swin on ISIC-2019, and Wang et al. FTU-Net (ref 31, 2024) ViT plus U-Net on PH2." },
+    "matters": { "answer": "partly", "why": "Dermoscopic screening support is a real need that the reviews cited here document, but nothing usable is handed over and the reported numbers disagree with the paper's own figures, so no clinician or CAD team would do anything differently." },
+    "proven": { "answer": "partly", "why": "The confusion matrices do show a strong classifier, but the abstract's 100% on PH2 and 98.0% on ISIC-2019 are higher than Fig. 4 gives (99.61% and 95.51%), and the comparison tables place these numbers beside published results obtained on the official test splits while the test sets used here match no split stated in Table 4." },
+    "open": { "answer": "partly", "why": "No code, weights, split lists or dataset links appear anywhere and the data availability statement points only back to the article, but the benchmark datasets are public and named and the hyperparameters are given in Tables 1 and 3, so the method could be rebuilt with effort." },
+    "clean": { "answer": "no", "why": "Fig. 4a holds 765 PH2 test images from a dataset the paper states is 200 images, and gives 99.61% accuracy where the abstract and Table 6 claim 100%; Fig. 4b gives 95.51% on ISIC-2019 against the 98.0% claimed; and the PH2 dice score is 0.97 in the abstract and Tables 7 and 8, 0.99 in the discussion and 0.9548 in Table 10." }
+  },
+  "evidence": [
+    {
+      "quote": "achieving the accuracies of 100%, 98%, 97%, and 98%, respectively",
+      "where": "Abstract, page 1",
+      "note": "The main classification claim, for PH2, ISIC-2019, ISIC-2020 and HAM10000 in that order."
+    },
+    {
+      "quote": "The proposed GlobalSkinNet model produced accuracies of 98.0% and 100% for the ISIC2019 and PH2 datasets, respectively.",
+      "where": "Experiment I results, page 10",
+      "note": "Fig. 4a rows are 251+2+0=253, 1+255+0=256 and 0+0+256=256, so accuracy = (251+255+256)/765 = 0.9961, not 100%. Fig. 4b diagonal is 1961+1930+1798+1986+1845+1791+1974+1996 = 15,281 of 16,000 = 0.9551, not 0.980. On the same table ISIC-2019 rivals are listed at 97.2 and 97.7."
+    },
+    {
+      "quote": "251 (99.2%) 2 (0.8%) 0 (0.0%)",
+      "where": "Fig. 4(a), page 9",
+      "note": "Read on the page rendered at 130 dpi; the figures are images, so this line is not in the extracted text. Three PH2 test images are misclassified, so the accuracy cannot be 100%."
+    },
+    {
+      "quote": "The PH2 dataset comprises 200 high-quality dermoscopic images obtained under controlled conditions",
+      "where": "Experimental setup, page 7",
+      "note": "The PH2 confusion matrix in Fig. 4a totals 253+256+256 = 765 test images, more than the whole dataset, and is near-balanced across the three classes although the same paragraph states 80 atypical nevi, 80 common nevi and 40 melanoma images."
+    },
+    {
+      "quote": "The dataset comprises 33,569 images, of which 33,126 are in the training set, and 10,982 are in the test set.",
+      "where": "Experimental setup, ISIC-2019, page 8",
+      "note": "Table 4 gives 25,331/-/8,238 for ISIC-2019, and 25,331+8,238 = 33,569 matches the stated size. 33,126+10,982 = 44,108, which is the ISIC-2020 size in the same table. Fig. 4b meanwhile totals 16,000 test images, 2,000 per class."
+    },
+    {
+      "quote": "achieving the highest scores across most benchmark datasets: 0.99, 0.98, 0.94, 0.99, and 0.96 on PH2, ISIC-2016, ISIC-2017, ISIC-2018, and HAM10000, respectively",
+      "where": "Discussion of segmentation results, page 15",
+      "note": "The abstract, Table 7 and Table 8 all give 0.97 for PH2, and the full model in the Table 10 ablation on PH2 gives a dice of 0.9548, below several of the competitors listed in Table 7."
+    },
+    {
+      "quote": "achieving convergence after 100 epochs with a batch size of 64",
+      "where": "Experiment II, page 13",
+      "note": "Table 3 gives a batch size of 8 for SkinFormNet. The same paragraph also states an 80/20 train/validation split, while Table 4 lists fixed train/validation/test splits for the same datasets."
+    },
+    {
+      "quote": "ISIC-2018 comprises 2594 training, 100 test, and 100 validation images",
+      "where": "Experimental setup, ISIC-2018, page 8",
+      "note": "Table 4 gives 2,594/100/1,000 for ISIC-2018, and 2,594+100+1,000 = 3,694, the size in the same row. 2,594+100+100 = 2,794."
+    },
+    {
+      "quote": "with declines of 8.54% and 13.46%, respectively, compared to the full model",
+      "where": "Ablation studies, page 16",
+      "note": "Table 10 gives IoU 0.9135 for the full model and 0.7689 without the CNN; 0.9135 - 0.7689 = 0.1446, so 14.46 points, not 13.46. The DSC figure of 8.54 does follow from 0.9548 - 0.8694."
+    },
+    {
+      "quote": "our decoder introduces a lesion-aware spatial attention mechanism that selectively strengthens feature channels most relevant to lesion boundary detection based on classification-guided contextual signals",
+      "where": "Discussion of Table 8, page 14",
+      "note": "Fig. 3 and Table 2 show a single chain of SegFormer encoder, channel expansion, one multi-head attention block, three convolutions and interpolation, with no input from the classifier and no lesion-specific module. The same holds for the claimed bi-directional feature exchange in GlobalSkinNet."
+    },
+    {
+      "quote": "The GlobalSkinNet model uses a global context vision transformer (GCViT)",
+      "where": "Proposed globalSkinNet classification model, page 4",
+      "note": "The GCViT paper is not among references 1-54, and neither is the SegFormer paper although SegFormer is named 13 times and supplies the segmentation backbone; reference 50, attached to this sentence, is the Swin transformer paper."
+    },
+    {
+      "quote": "All data generated or analysed during this study are included in this article.",
+      "where": "Data availability, page 19",
+      "note": "No repository, archive, dataset URL or code link appears anywhere in the article, and no trained weights or split lists are offered."
+    }
+  ],
+  "looked_at": "Full text from the publisher PDF, all ten tables and the complete reference list, with Figs. 3, 4, 6 and 7 read on pages rendered at 120-130 dpi because the figures carry no text layer. Recomputed in Python: all sixteen macro averages in Table 5 from the per-class figures (they agree), the accuracy of all four confusion matrices in Fig. 4 (0.9961, 0.9551, 0.9684, 0.9764), the row totals of those matrices, and the three ablation deltas in Table 10. Eight distinctive sentences searched as exact phrases in Europe PMC open-access full text and in Crossref; the only hits were this paper itself, and since Europe PMC holds open-access full text only, that is not proof the passages are original. Twelve references looked up in Crossref (17, 20, 21, 23, 25, 30, 31, 36, 39, 42, 44, 48): all found, so no reference is called missing. Retraction checked through Crossref update-to and Europe PMC: none. Closest earlier work searched with the local Crossref/Europe PMC/arXiv tool for both the classification and the segmentation design. There is no data or code link in the paper to try; checked that the DOI and the ISIC archive API resolve. No WebSearch calls were used.",
+  "agent": "claude-opus-5-5",
+  "date": "2027-01-01",
+  "picked": "chosen"
+}

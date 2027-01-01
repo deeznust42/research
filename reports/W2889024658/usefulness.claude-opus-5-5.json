@@ -1,0 +1,108 @@
+{
+  "paper": "W2889024658",
+  "check": "usefulness",
+  "result": "scored",
+  "summary": "Adds relative humidity as a sixth input to the authors' earlier fuzzy thermostat, plus a 5-min indoor-temperature feedback loop and a generator for all 486 rules; MATLAB runs for one hot and one cold city report 18-23% lower monthly energy use. The abstract's 28% is a best hourly value, not any monthly total. Nothing runs on the IoT operating system named in the title, the 2 kB figure is an estimate, and comfort is argued from a chart rather than measured. Three secondary percentages do not follow from the figures they cite. No code, rule base or output data is shared.",
+  "tests": {
+    "new": {
+      "answer": "no",
+      "why": "The paper describes itself as the authors' own world-wide adaptive thermostat [28] with humidity added as a sixth input; that work also appeared as a 2018 IEEE Access article that is not cited, Keshtkar 2015/2017 already tune set-points by fuzzy logic, and since the comfort chart lets set-points move when humidity is low, lower energy use follows from the input rather than from a finding."
+    },
+    "matters": {
+      "answer": "partly",
+      "why": "Designers of thermostats and home energy controllers are a real audience and the paper documents that earlier controllers trade away comfort, but the result is two simulated days in two extreme cities against the authors' own baseline, which is too narrow to change what such designers do."
+    },
+    "proven": {
+      "answer": "partly",
+      "why": "The simulated energy reduction from adding humidity is shown and internally consistent, but the abstract's flat 28% is the best hourly value while monthly totals give 18-23%, the feedback-loop baseline is the same controller with the indoor-temperature check removed, and the title's IoT operating system and the comfort claim are never measured."
+    },
+    "open": {
+      "answer": "partly",
+      "why": "The rule generator, equations, tariff and the two weather-data links are given and the weather pages still load, so the study could be rebuilt with effort, but no code, no rule base beyond 7 of 486 sample rules, no membership-function breakpoints outside the figures and no output data are shared."
+    },
+    "clean": {
+      "answer": "partly",
+      "why": "The main monthly and daily totals agree with each other, references exist and the paper is not retracted, but three secondary percentages (22%, 23.09%, 16.44%) do not follow from the figures they are attached to, and one monthly cost does not match its own daily value times 30."
+    }
+  },
+  "evidence": [
+    {
+      "quote": "Simulation results validate that the proposed technique reduces energy consumption by 28%.",
+      "where": "Abstract, page 1",
+      "note": "The largest monthly reduction anywhere in the paper is (2954 - 2270) / 2954 = 23.2% (hot cities, Mamdani); cold cities give 18.5% and 20.0%. The 28% is a maximum hourly value, not a total."
+    },
+    {
+      "quote": "MATLAB simulations were performed for one month that provides the validity of the proposed technique to reduce the energy consumption up to 28%.",
+      "where": "Section 6 Conclusions, page 27",
+      "note": "The one-month results are 2954 to 2270 kWh and 2837 to 2295 kWh (hot) and 3629 to 2958 kWh and 3652 to 2922 kWh (cold): 23.2%, 19.1%, 18.5% and 20.0%. No one-month run gives 28%."
+    },
+    {
+      "quote": "In a cold city scenario, Mamdani FIS and Sugeno FIS with humidity show 28% efficiency in energy consumption compared to FIS without humidity.",
+      "where": "Section 5.2, page 23",
+      "note": "Read together with the previous sentence, 'The maximum energy consumption in cold cities is 6.26 kWh, 6.30 kWh, 4.5 kWh, and 4.5 kWh': (6.26 - 4.5) / 6.26 = 28.1% and (6.30 - 4.5) / 6.30 = 28.6%. These are peak hourly values; Figure 21, read on the rendered page, shows the flat peaks at about 6.3 and 4.5 kWh."
+    },
+    {
+      "quote": "Mamdani FIS with humidity improves energy consumption by 23% while Sugeno FIS with humidity is improving energy consumption by 22% as compared to the energy consumed using Mamdani FIS and Sugeno FIS without humidity.",
+      "where": "Section 5.2, page 23",
+      "note": "(2954 - 2270) / 2954 = 23.2% matches. (2837 - 2295) / 2837 = 19.1%, not 22%; 22.3% comes out only if the Sugeno result is divided by the Mamdani baseline 2954. The cold-city percentages in the same section are computed the other way, each controller against itself."
+    },
+    {
+      "quote": "The proposed technique of FLC using Mamdani FIS with humidity reduces the cost by 23.87% and Sugeno FIS with humidity shows efficiency of 23.09% as compared to the existing FLC without humidity as an input parameter.",
+      "where": "Section 5.2, page 23",
+      "note": "With the stated daily costs, (8.92 - 6.79) / 8.92 = 23.88% matches, but (8.59 - 6.86) / 8.59 = 20.1%, not 23.09%; 23.09% comes out only as (8.92 - 6.86) / 8.92."
+    },
+    {
+      "quote": "Mamdani FIS with humidity shows the efficiency of 16.44% in cost reduction and 17.33% efficiency of Sugeno FIS with humidity in bill cost reduction",
+      "where": "Section 5.2, page 24",
+      "note": "(11.25 - 9.30) / 11.25 = 17.33% matches. For Mamdani, (11.19 - 9.42) / 11.19 = 15.8% and (11.25 - 9.42) / 11.25 = 16.3%; neither is 16.44%."
+    },
+    {
+      "quote": "Mamdani FIS costs $277.63 and Sugeno FIS without humidity parameter costs around $257.82 for a month.",
+      "where": "Section 5.2, page 23",
+      "note": "The daily costs are $8.92, $8.59, $6.79 and $6.86. Three of the four monthly figures are the daily one times 30 ($257.82, $203.83, $205.80); $8.92 x 30 = $267.60, not $277.63."
+    },
+    {
+      "quote": "The proposed controller in this paper has the potential to be embedded in the IoT operating system RIOT as IoT increases the number of parameters to be monitored along with increase in the efficiency of control over the internet.",
+      "where": "Section 3.2, page 9",
+      "note": "The title is 'IoT Operating System Based Fuzzy Inference System'. No RIOT build, port, timing or memory measurement appears anywhere in the paper; the evaluation is MATLAB only."
+    },
+    {
+      "quote": "Our fuzzy inference rule base takes 972 bytes of memory and our entire proposed system will have memory requirements of 2 kB.",
+      "where": "Section 3.2, page 9",
+      "note": "No measurement is reported for either number. 972 bytes is exactly 2 bytes for each of the 486 rules, so it reads as an estimate of a lookup table rather than a measured footprint."
+    },
+    {
+      "quote": "The proposed method provides a flexible and energy efficient decision-making system that maintains the user thermal comfort with the help of intelligent sensors.",
+      "where": "Abstract, page 1",
+      "note": "Section 5.2 item 6, the only part on comfort, argues it from the chart of Figure 8: 'Using Figure 8, we are allowed to set high set-points for hot cities and low set-points for cold cities.' No comfort index, no count of hours outside the comfort band and no comparison of comfort with the earlier controller is reported."
+    },
+    {
+      "quote": "Simulation results validated that the proposed method can reduce the energy consumption up to 50% in the worst case scenario.",
+      "where": "Section 6 Conclusions, page 27",
+      "note": "From 'energy consumption in a day using Mamdani FIS with feedback is 10.41 kWh and without feedback is 20.61 kWh', (20.61 - 10.41) / 20.61 = 49.5%. The baseline is the same controller with the 5-min indoor-temperature check removed, that is a heater that keeps running once the room has reached the set-point, so the comparison carries little weight."
+    },
+    {
+      "quote": "As the proposed technique in this paper is an extension of a worldwide adaptive thermostat model [28] by adding humidity as an input parameter, one can observe the increase in the number of rules",
+      "where": "Section 4.7, page 15",
+      "source_url": "https://doi.org/10.1109/ACCESS.2018.2828040",
+      "source_quote": "Energy Management With a World-Wide Adaptive Thermostat Using Fuzzy Inference System",
+      "note": "Reference [28] is the 2017 ICTC conference paper. A journal version with overlapping authorship appeared in IEEE Access on 17 April 2018, four months before this paper, and is not in the reference list. Its abstract reports 'a minimum energy savings of 6.5%, irrespective of where it is used around the world'."
+    },
+    {
+      "quote": "Time and Date Weather Forecast Website. Past Weather in Yakutsk, Russia-January 2017.",
+      "where": "Reference 57, page 30",
+      "source_url": "https://www.timeanddate.com/weather/russia/yakutsk/historic?month=1&year=2017",
+      "source_quote": "Weather in Januar 2017 in Yakutsk, Russia",
+      "note": "Both weather links (references 56 and 57) still return 200 and the historical data, so the inputs can be recovered. The three MathWorks help links and the Apogee comfort-chart link return 403 to a script, which may be bot blocking rather than dead pages. There is no data or code statement and no repository link anywhere in the paper."
+    },
+    {
+      "quote": "A total of 486 rules are required to be defined for the both Mamdani FIS and Sugeno FIS.",
+      "where": "Section 4.7, page 15",
+      "note": "Five inputs with three membership functions and one with two give 3^5 x 2 = 486, and the earlier system's 4 x 3 plus 1 x 2 gives 3^4 x 2 = 162, both as stated. Algorithm 1 enumerates the same combinations with a weighted sum, so the rule base is reproducible, but only 7 of the 486 rules are printed (Table 4)."
+    }
+  ],
+  "looked_at": "Full text, tables and all figure captions of the MDPI PDF, read in chunks; page 23 rendered and read as an image to check Figure 21 against the text. Every reported percentage and every daily-to-monthly total recalculated in Python. Nine distinctive sentences searched through Crossref and Europe PMC open-access full text; the only hits were this paper itself. Twelve references looked up, eleven found in Crossref, one 2013 paper in a journal Crossref does not index not located. Retraction checked through Crossref update-to and Europe PMC. All seven links in the paper tried with curl. The three closest earlier papers checked through their indexed records and abstracts. Limits: Europe PMC holds open-access full text only, so an empty matching-text search is not proof that a passage is original; the IEEE Access journal version could not be opened from this machine, so its text was not compared side by side with this paper; no web search engine was used.",
+  "agent": "claude-opus-5-5",
+  "date": "2027-01-01",
+  "picked": "chosen"
+}

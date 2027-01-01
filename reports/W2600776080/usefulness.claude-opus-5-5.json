@@ -1,0 +1,116 @@
+{
+  "paper": "W2600776080",
+  "check": "usefulness",
+  "result": "scored",
+  "summary": "Defines the extended b-metric space, replacing the constant in the b-metric triangle inequality with a function of the two points, and proves Banach- and Hicks-Rhoades-type fixed point theorems for it plus a Fredholm integral equation application. Both theorems reduce to known ones when the function is constant. The application's contraction constant drops the factor (b-a)^2, the function used there depends on a free variable t, two examples claim a uniqueness the theorem does not give, and Example 4's stated constant s = 3 does not hold for the definition printed.",
+  "tests": {
+    "new": {
+      "answer": "partly",
+      "why": "No earlier paper I found lets the b-metric coefficient depend on the two points, but the object is Czerwik 1993's b-metric with the constant s swapped for a function, and the paper itself says Theorem 3 reduces to Hicks and Rhoades 1979; the nearest other generalisations (Hussain et al. 2012 metric-type spaces, Jleli and Samet 2015) keep a constant."
+    },
+    "matters": {
+      "answer": "partly",
+      "why": "Fixed point theorists can build on a new space plus a contraction principle, but the three applied fields the introduction names (pattern matching, trademark shapes, ice floe tracking) all relax the triangle inequality by a constant, which b-metric spaces already cover, and no case is shown where a constant is not enough."
+    },
+    "proven": {
+      "answer": "partly",
+      "why": "The two theorems follow the standard Banach route and nothing shows them false, but the Fredholm application's bound omits the factor (b-a)^2 that the integral produces, the Cauchy step establishes convergence of the series only for each fixed m while the conclusion needs it uniformly in m, and Examples 5 and 6 conclude uniqueness that Theorem 3 does not state."
+    },
+    "open": {
+      "answer": "na",
+      "why": "A definitions-and-proofs paper with no data, code or materials to share; the article itself is open access under CC BY and its DOI resolves to the full text."
+    },
+    "clean": {
+      "answer": "partly",
+      "why": "Example 2's three inequalities and Examples 5 and 6's constants and limits all recompute correctly, eleven references were looked up and none appears missing, and there is no retraction; the slips are secondary: Example 4's constant s = 3 fails for the definition printed, reference 12's page field holds the journal's ISSN, and Example 6 prints x^2n where x^(2^n) is meant."
+    }
+  },
+  "evidence": [
+    {
+      "quote": "We also establish some fixed point theorems for self-mappings defined on such spaces.",
+      "where": "Abstract, page 1",
+      "note": "The main claim: the new space plus fixed point theorems on it. Theorems 2 and 3 are the theorems meant."
+    },
+    {
+      "quote": "When θ ( x, y) = 1 a constant function then Theorem 3 reduces to main result of Hicks and Rhoades ([15] (Theorem 1)).",
+      "where": "Remark 2, page 5",
+      "note": "The paper's own statement that the second theorem is the 1979 result with the constant replaced by a function. Remark 1 does the same for the definition against b-metric space."
+    },
+    {
+      "quote": "All these applications intrigued and pushed us to introduce the concept of extended b-metric space. So that the results obtained for such rich spaces become more viable in different directions of applications.",
+      "where": "Section 1, page 1",
+      "note": "The stated need. References 4, 5 and 6 (pattern matching, trademark shapes, ice floes) all relax the triangle inequality by a constant, which a b-metric already handles; no example in the paper requires a point-dependent coefficient."
+    },
+    {
+      "quote": "| M(t, s, x (s)) − M(t, s, Tx (s))| ≤",
+      "where": "Section 3, page 6, the assumed condition on M",
+      "note": "The condition bounds the difference by half of |x(s) - Tx(s)|. Integrating over [a,b] gives at most ((b-a)/2)*sup|x-Tx|, so squaring gives ((b-a)^2)/4 times d_theta(x,Tx), not 1/4 times it; the interval length is never restricted to b-a <= 1. Read on the rendered page 6 because the PDF text garbles the fraction."
+    },
+    {
+      "quote": "All conditions of Theorem 3 follows by the hypothesis. Therefore, the operator T has a fixed point, that is, the Fredholm integral Equation (8) has a solution.",
+      "where": "Section 3, page 6",
+      "note": "Besides the missing (b-a)^2, Theorem 3 also needs the limit of the coefficient along the orbit to be below 1/k = 4 and the orbital lower semi-continuity of G; neither is checked for this operator."
+    },
+    {
+      "quote": "with θ ( x, y) = | x (t)| + |y(t)| + 2, where θ : X × X → [1, ∞).",
+      "where": "Example 3, page 3, repeated in Section 3, page 5",
+      "note": "The right-hand side still contains t, which is not bound by anything, so this does not define a function of the pair (x, y) as Definition 3 requires. It is the coefficient used for the integral equation."
+    },
+    {
+      "quote": "Therefore, all conditions of Theorem 3 are satisfied hence T has a unique fixed point.",
+      "where": "Example 5, page 5, and again in Example 6, page 5",
+      "note": "Theorem 3 concludes only that the iterates converge and that the limit is a fixed point when G is orbitally lower semi-continuous there; it states no uniqueness. Theorem 2, which does, is not the theorem invoked."
+    },
+    {
+      "quote": "converges by ratio test for each m ∈ N",
+      "where": "Proof of Theorem 2, page 4",
+      "note": "The sum S and the partial sums Sn depend on m through the products of coefficients. Convergence for each fixed m does not by itself make S(m-1) - Sn small uniformly in m, which is what the next line uses."
+    },
+    {
+      "quote": "Letting n → ∞ we conclude that { xn } is a Cauchy sequence.",
+      "where": "Proof of Theorem 2, page 4",
+      "note": "The step the previous note refers to: the bound is d_theta(x0,x1) times (S(m-1) - Sn), with both terms depending on m."
+    },
+    {
+      "quote": "Then ( X, d) is a b-metric with s = 3 but it is not continuous.",
+      "where": "Example 4, page 3",
+      "note": "With the definition printed, d(1,3) = 5 while 3*(d(1,inf) + d(inf,3)) = 3*(1 + 1/3) = 4. Taking m and p odd and large makes d(m,p) = 5 while d(m,inf) + d(inf,p) = 1/m + 1/p tends to 0, so no constant works. The example is attributed to reference 14, whose own text states the same constant.",
+      "source_url": "https://fixedpointtheoryandapplications.springeropen.com/articles/10.1186/1687-1812-2012-126",
+      "source_quote": "Then it is easy to see that for all m , n , p ∈ X , we have D ( m , p ) ≤ 3 ( D ( m , n ) + D ( n , p ) ) ."
+    },
+    {
+      "quote": "dθ (1, 2) = 80, θ (1, 2) [dθ (1, 3) + dθ (3, 2)] = 4(1000 + 600) = 6400",
+      "where": "Example 2, page 2",
+      "note": "Checked: 4*1600 = 6400, 5*(80+600) = 3400 >= 1000, and the remaining case 6*(80+1000) = 6480 >= 600. All 27 triples satisfy the inequality, so Example 2 is correct."
+    },
+    {
+      "quote": "Note that for each x ∈ X, T n x = x2n .",
+      "where": "Example 6, page 5",
+      "note": "With Tx = x^2 the n-th iterate is x^(2^n), not x^(2n); the printed superscript is 2n. The limit of the coefficient, below 4, is unaffected either way."
+    },
+    {
+      "quote": "Then dθ is a complete extended b-metric on X. Define T : X → X by Tx = x2 .",
+      "where": "Example 6, page 5",
+      "note": "Recomputed: on [0, 1/4], (x^2 - y^2)^2 = (x+y)^2 (x-y)^2 <= (1/4)(x-y)^2, so the stated constant 1/4 is right, and the coefficient x + y + 2 tends to 2 < 4."
+    },
+    {
+      "quote": "Kadak, U. On the Classical Sets of Sequences with Fuzzy b-metric. Gen. Math. Notes 2014, 23, 2219–7184.",
+      "where": "Reference 12, page 7",
+      "note": "2219-7184 is the journal's ISSN, printed where the page numbers belong."
+    },
+    {
+      "quote": "O( x0 ) = { x0 , T 2 x0 , T 3 x0 , · · · } represents the orbit of x0",
+      "where": "Section 2, page 3, before Theorem 2",
+      "note": "Tx0 is missing from the list; Definition 6 on page 4 gives the orbit as {x0, f x0, f^2 x0, ...}, with f in place of T. Both proofs use the full orbit."
+    },
+    {
+      "quote": "Furthermore ξ is a fixed point of T if and only if G ( x ) = d( x, Tx ) is T-orbitally lower semi continuous at ξ.",
+      "where": "Theorem 3, page 4",
+      "note": "The converse half on page 5 ends with the line 'G(ξ) = d(ξ, Tξ) = 0 ≤ lim inf G(xn) = d(T^n x0, T^(n+1) x0)', whose right-hand side still carries a free n. The claim itself holds trivially because G is non-negative and G(ξ) = 0."
+    }
+  ],
+  "looked_at": "All seven pages, every example, both proofs, the application and the reference list, with pages 3, 5 and 6 also read as rendered images where the PDF text garbles the formulas. Recomputed in Python: all 27 triples of Example 2, the contraction constants and coefficient limits of Examples 5 and 6, the smallest constant that Example 4's distance admits, and the Fredholm bound. Eight distinctive sentences searched with Europe PMC open-access full text and Crossref, no match; Europe PMC indexes open-access full text only, so this is not proof the wording is original, and no other full-text index was available. Eleven references looked up in Crossref: eight found, while Bourbaki 1974, Kadak 2014 (Gen. Math. Notes) and Hicks and Rhoades 1979 (Math. Japon.) are a book and two journals Crossref does not index, and all three are standard citations. Reference 14 fetched in full from its open-access page and Example 4 compared with it line by line. Retraction checked in Crossref: no update-to. Three nearby earlier papers checked for the novelty test. The article PDF link in the record returned 404 to a HEAD request but the DOI resolves to the full open-access text. WebSearch was not used.",
+  "agent": "claude-opus-5-5",
+  "date": "2027-01-01",
+  "picked": "chosen"
+}

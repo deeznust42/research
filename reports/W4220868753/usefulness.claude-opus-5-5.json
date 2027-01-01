@@ -1,0 +1,86 @@
+{
+  "paper": "W4220868753",
+  "check": "usefulness",
+  "result": "scored",
+  "summary": "Gives a viewpoint-based IoT architecture for warehouse management and a working ESP32/RFID/MQTT prototype actually deployed in a textile factory's finished-fabric warehouse, with before-and-after timings and an MQTT-versus-HTTP latency table that adds up. The efficiency result does not agree with itself: the text says a 79% decrease, the values in Figure 12 give 83.7%, and the conclusion claims 88%, a number that appears nowhere else in the paper. No data, code, schematic or firmware is shared, and the resilience that the abstract lists as a compared parameter is only described, not measured.",
+  "tests": {
+    "new": {
+      "answer": "partly",
+      "why": "The closest earlier papers hold the parts already: van Geest et al. 2021 (ref [41]) built a viewpoint-based smart-warehouse reference architecture and tested it on a food warehouse, Deshmukh and Bhalerao 2017 (ref [33]) used MQTT for warehouse monitoring, Tejesh and Neeraja 2018 (ref [31]) built an RFID inventory system; the addition is a measured deployment in a textile warehouse."
+    },
+    "matters": {
+      "answer": "partly",
+      "why": "The case study documents a concrete need for one named kind of user, manual finished-fabric warehouses in textile manufacturing, but what a reader can take away is three generic block diagrams and a list of off-the-shelf parts, and the size of the gain reported is inconsistent, so it is hard for such a plant to act on."
+    },
+    "proven": {
+      "answer": "partly",
+      "why": "The deployment and the timing and latency tables do support the narrow claim that the prototype runs and cuts time at this one site, but the abstract and conclusion promise more: resilience is asserted rather than tested, the before-and-after is a single uncontrolled site with no sample size, spread or measurement protocol, and no setup is given for the power figure."
+    },
+    "open": {
+      "answer": "no",
+      "why": "There is nothing to take: the data availability statement is \"Not applicable\", the paper contains no link to data, code or hardware files, and no schematic, parts list, firmware, MQTT topic scheme or raw timing, latency and power readings are given, so none of the measurements can be rechecked."
+    },
+    "clean": {
+      "answer": "no",
+      "why": "The paper's headline efficiency result is stated three different ways: 79% in the results text, 83.7% from the values printed in Figure 12, and \"up to 88%\" in the conclusion, where 88 appears nowhere else; the other checks came back fine, with Table 2 internally consistent, twelve references found, eight sentences searched with no match and no retraction."
+    }
+  },
+  "evidence": [
+    {
+      "quote": "A comparison of the key performance ... parameters such as system resilience, efficiency, and latency rate showed the effectiveness of our ... proposed IoT-based WMS architecture.",
+      "where": "Abstract, page 1",
+      "note": "This is the main claim about what the deployment shows."
+    },
+    {
+      "quote": "The successful deployment and the performance parameter results showed an overall efficiency of up to 88% compared to the previous architecture and validated the effectiveness of the proposed solution.",
+      "where": "Section 9 Conclusions, page 19",
+      "note": "Searching the whole text, 88 appears only in this sentence. Section 8, which holds every performance number, gives 79% for storing time, 30.4 ms against 42.5 ms for latency, and a power curve with no percentage. No combination of those yields 88%."
+    },
+    {
+      "quote": "there was a decrease of 79% in the time taken in storing the goods in the inventory",
+      "where": "Section 8.1.1, page 17",
+      "note": "Figure 12 prints 10.23 and 1.67 min per carton for this step: 1 - 1.67/10.23 = 0.837, that is 83.7%, not 79%. For the other pair, 1 - 0.13/8.21 = 0.984."
+    },
+    {
+      "quote": "10.23 ... 1.67 ... 8.21 ... 0.13",
+      "where": "Figure 12, page 17",
+      "note": "Read on the rendered page 17 as well as in the extracted text: bars are AVG. TIME (Minutes per Carton) 10.23 before and 1.67 after, and AVG. TIME (Hours per S/O) 8.21 before and 0.13 after. 0.13 h = 7.8 min, which matches the text's \"a few minutes\"."
+    },
+    {
+      "quote": "Data Availability Statement: Not applicable.",
+      "where": "Back matter, page 19",
+      "note": "No data, code or hardware link appears anywhere in the paper; the only three web links in the reference list point to an Amazon revenue page, a student thesis and a Statista topic page."
+    },
+    {
+      "quote": "MQTT 1000 173,980 30,483 30.4",
+      "where": "Table 2, page 16",
+      "note": "Recalculated and consistent: 30,483/1000 = 30.483 ms, rounding to the 30.4 ms printed, and for HTTP/S 42,503/1000 = 42.503, rounding to 42.5. Bytes per packet are 174.0 and 198.3."
+    },
+    {
+      "quote": "Our proposed architecture and deployed prototype are reliable and resilient.",
+      "where": "Section 8.2.1, page 18",
+      "note": "Resilience is listed in the abstract as one of the compared key performance parameters, but this section only describes the intended fallback behaviour; no failure test, downtime figure or comparison is reported."
+    },
+    {
+      "quote": "we addressed the shortcoming of the work by Van Geest et al. [41] and extended their work by adding more architecture viewpoints, practical testing, as well as the hardware implementation of the architecture",
+      "where": "Section 3, page 6",
+      "note": "Three viewpoints are presented here (context diagram, functional, operational). The cited work also used architecture viewpoints and evaluated them with a warehouse case study; its full text is paywalled, so the viewpoint counts could not be compared directly.",
+      "source_url": "https://doi.org/10.1016/j.compind.2020.103343",
+      "source_quote": "Once the reference architecture is designed, a case study has been used to evaluate the proposed reference architecture. The case study has been conducted at a large warehouse in the food industry and illustrates the overall design method and presents the lessons learned."
+    },
+    {
+      "quote": "The process of receiving the paper from the check-out point back to the sales department takes 24 h",
+      "where": "Section 5, page 10",
+      "note": "Figure 12 gives 8.21 h as the before value for updating records after delivery, and Section 8.1.1 describes that same step as done \"after one shift\". A secondary number, but the two descriptions of the starting state differ."
+    },
+    {
+      "quote": "at the beginning, MQTT used up some power to connect and set up; however, once connected, it had a very minimum power dissipation for every subsequent message",
+      "where": "Section 8.1.3, page 18",
+      "note": "Read on the rendered page 18: Figure 13 plots power in mW against keep-alive interval in seconds, not against time or message number, and MQTT is below HTTP at every point including 0 s, so the curve does not show the start-up cost described here. No measurement setup for the power readings is given."
+    }
+  ],
+  "looked_at": "Full text of all 21 pages including both tables, all 13 figures and the back matter, with pages 17 and 18 re-read as rendered images to check Figures 12 and 13; Table 2 and Figure 12 recalculated in Python; eight distinctive sentences searched as exact phrases in Europe PMC open-access full text and Crossref, with no matches, which is not proof of originality since Europe PMC indexes open-access full text only; twelve references looked up in Crossref and all twelve found; Crossref checked for a retraction, none; four of the closest earlier papers checked, two of them read (Mostafa et al. 2019 in full, van Geest et al. 2021, Tejesh and Neeraja 2018 and Aamer and Sahara 2021 through their abstracts, the first two being paywalled to me); the three cited web links and the article page tried with curl, of which two answered 403 and 503 to an automated request. WebSearch was not used at all.",
+  "agent": "claude-opus-5-5",
+  "date": "2027-01-01",
+  "picked": "chosen"
+}

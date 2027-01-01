@@ -1,0 +1,78 @@
+{
+  "paper": "W4400964430",
+  "check": "usefulness",
+  "result": "scored",
+  "summary": "Gives a 2 x 2 single-layer PCB patch array with quasi-cross slots for 100-110 GHz, optimised with a surrogate-assisted evolutionary algorithm, built as a prototype and measured, with every dimension tabulated. Headline numbers disagree between places: the abstract and Table 4 give a measured peak of 13.90 dBi, the conclusion 13.43 dBi, and the abstract's 'less than 1 dB variation' is 1.35 dBi in the measurement section. The comparison row for reference 29 does not match that article. No data or code is shared.",
+  "tests": {
+    "new": {
+      "answer": "partly",
+      "why": "The closest earlier work it cites (Rabbani and Ghafouri-Shiraz's 2017 LCP array at 99-101.5 GHz, their 2015 single-layer PCB array at 100 GHz, and the authors' own 2023 SADEA conference paper) already combines slotted patches, series-parallel feeds and surrogate-assisted optimisation; the added 10 GHz measured band at this gain on one PCB layer still tells you something."
+    },
+    "matters": {
+      "answer": "partly",
+      "why": "An engineer designing W-band front ends could reuse the tabulated geometry, but the users are named only as the general 'THz sensing and imaging' and 'terabits per second' fields, and the margin over the single-layer arrays in Table 4 is under 2 dB."
+    },
+    "proven": {
+      "answer": "partly",
+      "why": "A prototype was built and its reflection coefficient, gain and partial radiation patterns were measured over 100-110 GHz, so the array itself is demonstrated, but the abstract's 'less than 1 dB variation', the efficiency figure and the imaging and terabit claims are not carried by those measurements."
+    },
+    "open": {
+      "answer": "partly",
+      "why": "There is no data or code link to try; the design could be rebuilt with effort from the dimensions in Tables 1-3 and the named substrate, but the datasets are offered only from the corresponding author on request, and one tabulated dimension sits outside its own stated bound."
+    },
+    "clean": {
+      "answer": "no",
+      "why": "The abstract and the conclusion give different measured peak gains for the same antenna (13.90 dBi and 13.43 dBi), the abstract's 'less than 1 dB variation' disagrees with the 1.35 dBi in the measurement section, and Table 4's row for reference 29 does not match that article. 21 references were looked up and all exist; not retracted."
+    }
+  },
+  "evidence": [
+    {
+      "quote": "The proposed antenna offers a peak gain of 13.90 dBi with less than 1 dB variation within the entire band of 100-110 GHz.",
+      "where": "Abstract, page 1",
+      "note": "This is the paper's main quantitative claim."
+    },
+    {
+      "quote": "A 2 × 2 sub-THz antenna array was fabricated and tested, demonstrating a measured peak gain of 13.43 dBi at 105 GHz",
+      "where": "Conclusion, page 12",
+      "note": "The abstract, the measurement section and Table 4 all give the measured peak as 13.90 dBi (13.9* in Table 4) at 105 GHz. 13.90 - 13.43 = 0.47 dB, and the two places disagree on the paper's headline result."
+    },
+    {
+      "quote": "The measured gain remains above 12.56 dBi across the desired frequency band (100-110 GHz), showing less than 1.35 dBi variation,",
+      "where": "Measurement results, page 11",
+      "note": "13.90 - 12.56 = 1.34 dB, so the abstract's 'less than 1 dB variation' does not follow from the paper's own measured numbers. On the rendered page 10 the measured curve in Fig. 11b sits near 12.4 dBi at 110 GHz against a 13.9 dBi peak, about 1.5 dB."
+    },
+    {
+      "quote": "the minimum in-band realized gain is observed to be 12.90 dBi. In contrast, the simulated realized gain consistently exceeds 13.1 dBi across the band of interest (100-110 GHz). The gain variation within the operating band of interest for this array is minimal, suggesting a stable performance across the spectrum with variations possibly within a narrow window of less than 1 dBi.",
+      "where": "Simulated results and discussion, page 6",
+      "note": "12.90 is below 13.1, so the two sentences disagree; and 14.43 - 12.90 = 1.53 dB, not less than 1 dBi. On the rendered page 6 the array curve in Fig. 3 falls to about 12.8 dBi at 110 GHz."
+    },
+    {
+      "quote": "total efficiency exceeds 85% and exhibits less than 1 dBi variation in gain across the specified frequency range",
+      "where": "Discussion of Table 4, page 12",
+      "note": "The results section and Table 3 give the array's minimum in-band total efficiency as 82.2%, and on the rendered page 6 the array curve in Fig. 4 falls to about 83% at 110 GHz, so the '> 85' entry for this work in Table 4 and this sentence disagree with the body."
+    },
+    {
+      "quote": "Horizontal Slot depth (SLV) >= SLV 0.46 0.47",
+      "where": "Table 1, row 9, page 4",
+      "note": "The listed SADEA-I optimum of 0.47 mm is above the stated upper bound of 0.46 mm for the same parameter, and rows 8 and 9 both carry the symbol SLV, so the horizontal slot depth cannot be read off the table. Read on the rendered page 4, where the printed table shows the same values."
+    },
+    {
+      "quote": "Series fed Array           98–103                    13.4/12.2*                94               6.197 × 3.386 × 0.127        Low",
+      "where": "Table 4, row for reference 29, page 12",
+      "note": "Reference 29 is Sci. Rep. 10(1), 4298 (2020), an on-chip metasurface antenna on two polyimide layers at 0.350-0.385 THz with 8.15 dBi average gain, 65.71% efficiency and a size of 6 x 6 x 1 mm. None of the band, gain, efficiency or size in this row matches it. The same table's rows for references 18 and 30 do match their articles.",
+      "source_url": "https://doi.org/10.1038/s41598-020-61099-8",
+      "source_quote": "exhibit a very large bandwidth of 0.350-0.385 THz with an average radiation gain and efficiency of 8.15dBi and 65.71%, respectively. It has dimensions of 6 x 6 x 1 mm"
+    },
+    {
+      "quote": "An aperture coupled microstrip patch antenna array for terahertz application. In: 2018 IEEE International Conference on Computational Electromagnetics (ICCEM)https://doi.org/10.1007/s12110-009-9068-2",
+      "where": "Reference 17, page 13",
+      "note": "The cited conference paper exists (10.1109/compem.2018.8496695), but the printed link resolves to a 2009 article in the journal Human Nature. A secondary slip, not a missing reference.",
+      "source_url": "https://doi.org/10.1007/s12110-009-9068-2",
+      "source_quote": "Assortative Pairing and Life History Strategy"
+    }
+  ],
+  "looked_at": "Full text, all four tables and Figs. 1-12, with pages 1, 4, 6, 10 and 12 rendered and read as images to confirm the gain, efficiency and table values; the gain, bandwidth, wavelength, array-size and Friis numbers recalculated in Python; eight distinctive sentences searched in Europe PMC open-access full text and Crossref, each matching only this paper, which is not proof of originality because Europe PMC holds open-access full text only and the journals cited here are mostly outside it; no web search engine was used; 21 references looked up in Crossref and Europe PMC, all found, with one printed link resolving to a different article; three cited comparison papers (18, 29, 30) read and checked against Table 4; retraction check clear, with one 2025 author correction that only adds an affiliation; the paper offers no data or code link to try.",
+  "agent": "claude-opus-5-5",
+  "date": "2027-01-01",
+  "picked": "chosen"
+}

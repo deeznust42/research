@@ -1,0 +1,91 @@
+{
+  "paper": "W4317509311",
+  "check": "usefulness",
+  "result": "scored",
+  "summary": "Applies off-the-shelf YOLOv5 s/m/l plus U-Net to crack images, adding 120 photos of two Pakistani bridges, and reports how far accuracy falls on those local images (mAP 0.993 on the public test split versus 0.867). Neither the local images, the labels nor any code are available, the headline split was made after augmentation, and the abstract reports only the public-dataset numbers. Crack sizes are given in pixels only, and the small/large severity threshold is never defined.",
+  "tests": {
+    "new": {
+      "answer": "partly",
+      "why": "The parts are all published: YOLOv5 s/m/l compared for bridge cracks in the 2022 preprint YOLOv5s-GTB (arXiv 2206.01498), YOLOv4-FPM for bridge cracks in Yu et al. 2021 (cited as [69]) and U-Net crack segmentation in Liu et al. 2019 (cited as [74]); what is added is the quantified drop on local bridge photos, which still tells you something."
+    },
+    "matters": {
+      "answer": "partly",
+      "why": "It names a real audience and shows the need (Table 1 lists seven Pakistani bridge collapses, and the Provincial Disaster Management Authority is named), but the result is too narrow to change what those authorities do: sizes are in pixels only, no mm calibration, and nothing is released for them to use."
+    },
+    "proven": {
+      "answer": "partly",
+      "why": "The detection comparison holds on its own terms, but the abstract reports only the 97.8/99.3/99.1% public-dataset numbers while the local Pakistani images gave mAP of 0.812, 0.867 and 0.777, the 7:2:1 split was made after rotation and cropping augmentation, and the claimed validation of YOLOv5 by the segmentation stage is never measured."
+    },
+    "open": {
+      "answer": "no",
+      "why": "The paper's own material is on request only: the 120 Pakistani bridge images, the polygon labels, the trained weights and the code are not posted anywhere, and the only tool link given in the paper does not answer."
+    },
+    "clean": {
+      "answer": "partly",
+      "why": "The counts agree (Table 5 sums to 1423, 427, 219 and 201), but the conclusion restates the split as 70/20/10 of 2270 when 1423 is 62.7% of it, Equation (1) prints IoU upside down, the conclusion says all cracks were detected while Table 11 records six wrong or missed, and Table 3 gives 97% where the text gives 93.5%. Ten of eleven references were found; no retraction."
+    }
+  },
+  "evidence": [
+    {
+      "quote": "The results show mAP values for the test set of the YOLOv5 s, m, and l as 97.8%, 99.3%, and 99.1%, respectively, indicating the superior performance of the YOLOv5 m model compared to the two counterparts.",
+      "where": "Abstract, page 1",
+      "note": "Main claim. These are the SDNET2018 test numbers; Table 9 on page 23 gives mAP of 0.812, 0.867 and 0.777 for the same three models on the 201 Pakistani bridge images, and those numbers appear neither in the abstract nor in the conclusions."
+    },
+    {
+      "quote": "As a result of the preprocessing and augmentation, a total of 2270 images comprising 2069 SDNET2018 images and 201 images of Pakistani bridges with a resolution of 640 × 640 were obtained for further analysis in this study.",
+      "where": "Section 3.1.4, page 14",
+      "note": "Augmentation comes before splitting: Section 3.1.5 on the same page then splits this augmented pool 7:2:1, so rotated or cropped copies of one source image can land in both the training and the test set. The 0.993 test mAP is measured on that split."
+    },
+    {
+      "quote": "The images are split into the training, validation, and test sets using a ratio of 7:2:1. Accordingly, 1423 images were used for training, 427 for validation, and 219 for testing.",
+      "where": "Section 3.1.5, page 14",
+      "note": "1423 + 427 + 219 = 2069, matching the augmented SDNET2018 count; the 201 Pakistani images are tested separately (Table 5 columns sum to 1019 small and 1251 large, 2270 in all)."
+    },
+    {
+      "quote": "Data are available from the first author and can be shared upon reasonable request.",
+      "where": "Data Availability Statement, page 32",
+      "note": "Evidence for the no on open. No repository, no code link and no weights anywhere in the paper. The public SDNET2018 link (https://digitalcommons.usu.edu/all_datasets/48/) returned HTTP 200 when tried with curl, but that is a third-party dataset, not this study's material; the LabelMe link in Section 3.1.2 (http://labelme.csail.mit.edu/Release3.0/) timed out after 40 seconds."
+    },
+    {
+      "quote": "Of the total images, 70% are used for training, 20% for validation, and 10% for testing.",
+      "where": "Conclusions, page 31",
+      "note": "Stated of the 2270 images named in the preceding sentence. 1423/2270 = 62.7%, 427/2270 = 18.8%, 219/2270 = 9.6%; 70% of 2270 would be 1589. The 7:2:1 ratio holds only for the 2069 SDNET2018 images (68.8%, 20.6%, 10.6%)."
+    },
+    {
+      "quote": "All cracks were accurately detected under different lighting conditions, including the cracks on the image border regions using the YOLOv5m variant.",
+      "where": "Conclusions, page 31",
+      "note": "Table 11 on page 26 records YOLOv5m as correct on 195 of the 201 Pakistani images with 6 wrong or missed (97.0%), and the text on that page repeats it: \"YOLOv5m detected the correct type of crack in 195 images and incorrectly identified/missed cracks in six images.\""
+    },
+    {
+      "quote": "Area of union",
+      "where": "Equation (1), Section 4.2, page 19, read on the rendered page",
+      "note": "The fraction is printed with \"Area of union\" above the bar and \"Area of intersection\" below, so Equation (1) defines IoU as union over intersection. Intersection over Union is the other way round. Checked on the original PDF page image, so this is not garbled text extraction. No reported result depends on it: mAP@0.5 is computed by the YOLOv5 code."
+    },
+    {
+      "quote": "As defined in the method, anything beyond a certain threshold was deemed a large crack.",
+      "where": "Section 4.5.2, page 29",
+      "note": "No such threshold is defined in the method. Section 3.1.2 only says \"Class 1 represents a small crack, and 0 represents a large crack\", and a search of the full text finds no size, width or area cutoff separating the two classes. The severity classification is therefore not reproducible."
+    },
+    {
+      "quote": "The result showed that the mixture of the Gaussian model had the best F-Measure (93.5%) and the lowest error rate (0.6%).",
+      "where": "Section 2.3.1, page 7",
+      "note": "Table 3 on the same page lists \"F-Measure = 97%\" for the Gaussian models and K-means clustering row describing the same 84-image study. Two different figures for one borrowed result, and the table labels the row [49] (a stereovision crack-width paper) while the text credits [52]."
+    },
+    {
+      "quote": "Andhy Panca Saputra, K. Waste Object Detection and Classification using Deep Learning Algorithm: YOLOv4 and YOLOv4-tiny. Turk. J. Comput. Math. Educ. (TURCOMAT) 2021, 12, 5583–5595.",
+      "where": "Reference 88, page 35",
+      "source_url": "https://api.crossref.org/works?query.bibliographic=Waste+Object+Detection+and+Classification+using+Deep+Learning+Algorithm",
+      "source_quote": "No match found",
+      "note": "The one reference of eleven I could not confirm; TURCOMAT is poorly indexed, so this is a single miss, not a pattern. The other ten, including Hu et al. 2021, Qiao et al. 2021, Shan et al. 2016, Oliveira and Correia 2013, Gavilán et al. 2011, Yu et al. 2021, Deng et al. 2020, Jung and Choi 2022, Cepni et al. 2020 and van Herk 1992, were all found in Crossref."
+    },
+    {
+      "quote": "However, the accuracy of around 87% for YOLOv5m is still the best among the three variants.",
+      "where": "Section 4.3.2, page 23",
+      "note": "This is the only place the local-bridge performance is summarised. Averaging the per-class mAP in Table 9 reproduces the reported \"All\" rows exactly (0.787 and 0.837 give 0.812; 0.870 and 0.865 give 0.8675; 0.687 and 0.868 give 0.7775), so the table is internally consistent."
+    }
+  ],
+  "looked_at": "Full text of all 35 pages including every table and both YOLOv5 architecture figures, read from pdftotext -layout and re-checked with pdftotext -raw; page 19 rendered to an image to read Equation (1). Recalculated with python3: the Table 5 class and split sums, the 2069/2270 totals, the per-class averages behind the \"All\" rows of Tables 7 and 9, and the 70/20/10 claim in the conclusions. Eight distinctive sentences searched with Europe PMC full text and Crossref, no match found; Europe PMC covers open-access full text only, so this is not proof the passages are original, and no general web search engine was used. Eleven references looked up in Crossref, ten confirmed, one (TURCOMAT) not indexed. Retraction checked through Crossref update-to: none. Two links tried with curl: the SDNET2018 page answered 200, the LabelMe link timed out. Three earlier papers read for the new test: the YOLOv5s-GTB preprint (arXiv 2206.01498, 2022), Yu et al. 2021 YOLOv4-FPM and Qiao et al. 2021. No WebSearch calls were used.",
+  "agent": "claude-opus-5-5",
+  "date": "2027-01-01",
+  "picked": "chosen"
+}

@@ -1,0 +1,73 @@
+{
+  "paper": "W2953747367",
+  "check": "usefulness",
+  "result": "scored",
+  "summary": "Gives a melanoma-versus-nevus pipeline (Gaussian filter, K-means with a fixed centroid initialisation, GLCM + LBP + RGB colour moments, SVM) and reports 96% accuracy on 397 DermIS images, with a four-classifier comparison. What is missing is an evaluation protocol: no split, no cross-validation, and the one procedure printed trains and tests on the same feature vectors. No data or code link. The closest cited paper already combined the same three feature families with SVM on DermIS, and its image count is given here as 227 where that paper states 69.",
+  "tests": {
+    "new": { "answer": "partly", "why": "The closest earlier paper, Almansour and Jaffar 2016 (cited as [16] and again as [53]), already combined GLCM, LBP and colour moments with an SVM on DermIS, and Amelard et al. 2015 [11] is the other close one, so what is added is a deterministic centroid initialisation for K-means plus a run over all 397 images, which is a small but measured addition." },
+    "matters": { "answer": "partly", "why": "Dermatologists and the cost and time of screening every patient are named as the need, which is a real group, but an accuracy figure from an unstated protocol on one small web image database is too narrow to change what any clinic does." },
+    "proven": { "answer": "no", "why": "The 96% accuracy is the main claim and no training and testing split, cross-validation or repetition is described anywhere in the paper, while the one procedure that is printed, Algorithm 1, trains the model and then tests it on the same feature vectors." },
+    "open": { "answer": "partly", "why": "No data or code link and no availability statement appears anywhere in the paper, but the source database DermIS is a public website that answers today, so the images could be re-collected with effort while the physician-marked ground truth and the code cannot." },
+    "clean": { "answer": "partly", "why": "Several secondary numbers do not agree: the stated feature length of 294 against Table 1's 23 + 257 + 12 = 292, a precision of 99% in Table 2 that cannot follow from the sensitivity and specificity in the same column, and 227 images attributed to a cited paper that states 69; ten references were looked up and all exist, and no retraction notice was found." }
+  },
+  "evidence": [
+    {
+      "quote": "The proposed methodology is tested on the DERMIS dataset having a total number of 397 skin cancer images: 146 are melanoma and 251 are nevus skin lesions. Our proposed methodology archives encouraging results having 96% accuracy.",
+      "where": "Abstract, page 1",
+      "note": "This is the main claim. 146 + 251 = 397, so the dataset counts agree with each other and with Section IV."
+    },
+    {
+      "quote": "17:            Model = training((f1, f2, f3. . . . . . fn), groundlabels)\n18:            Predictedlabels = testing(Model, (f1, f2, f3. . . . . . fn))",
+      "where": "Algorithm 1, lines 17-18, page 6",
+      "note": "The same feature vectors (f1...fn) are passed to training and then to testing, so as written the accuracy is measured on the data the model was fitted on."
+    },
+    {
+      "quote": "Different classification algorithms are trained and tested at their default parameter settings to achieve high accuracy as discussed below.",
+      "where": "Section III-D, page 6",
+      "note": "This is the only sentence about training and testing. Searching the full text for split, cross-validation, fold or hold-out returns nothing, so no proportion, no number of folds and no repetition is given for the 96% figure."
+    },
+    {
+      "quote": "Precision % 99",
+      "where": "Table 2, GLCM Features row, SVM column, page 10 (read on the rendered page; the tables are images in the PDF)",
+      "note": "The same column gives Sensitivity 59% and Specificity 50%. With the paper's own equations (14), (15), (17) and 146 melanoma and 251 nevus, TP = 0.59 x 146 = 86 and FP = 0.50 x 251 = 126, so precision = 86 / (86 + 126) = 41%, and on a balanced test set it would be 59 / (59 + 50) = 54%. A precision of 99% would need about 2 nevus images in the test set."
+    },
+    {
+      "quote": "The feature-length as a result of the concatenation of the individual features are summed up to a total feature length of 294.",
+      "where": "Section III-C, page 6",
+      "note": "Table 1 on page 7 (read on the rendered page) gives the sizes as GLCM 1x23, LBP 1x257 and Color Features 1x12. 23 + 257 + 12 = 292, not 294."
+    },
+    {
+      "quote": "Almansour et. al in [16] used color moments with textural features with SVM as classifier achieved 90 % accuracy with 227 melanoma and nonmelanoma skin cancer images.",
+      "where": "Section II-B, page 3; repeated in Section V-C, page 10 and in Table 3, row 4",
+      "source_url": "http://paper.ijcsns.org/07_book/201604/20160421.pdf",
+      "source_quote": "In this research, we evaluate the proposed method performance by using a dataset of 69dermoscopic images. The images have been collected from Dermatology Information System (DermIS) database [15].Those images belong to two main classes, melanoma and non-melanoma. The total number of melanoma images is 43 and non-melanoma is 26.",
+      "note": "The cited paper reports 69 images (43 + 26), not 227. Section V-C also says that work 'did not utilize the whole dataset and accuracy was calculated over only 227 images'."
+    },
+    {
+      "quote": "Ebtihal Almansour in [53] utilized Hybrid features as a combination of GLCM, LBP and color features to classify melanoma. The technique was evaluated over the DermIS dataset with an accuracy of 90% using SVM.",
+      "where": "Section V-C, page 10",
+      "source_url": "http://paper.ijcsns.org/07_book/201604/20160421.pdf",
+      "source_quote": "Two types of texture feature have been used to perform classification of melanoma and non-melanoma. First local information through Local Binary Pattern (LBP) on different scales and Gray Level Co-Occurrence Matrix (GLCM) at different angles has been extracted as a texture features. ... Support vector machine has been used as a classifier to classify melanoma and non-melanoma. Experiments have been tested on well-known dataset dermis that is freely available on the Internet.",
+      "note": "The closest earlier work already combines the same three feature families with an SVM on the same database, which is what the new test turns on. Table 3 lists its features as GLCM+LBP only, although its title and Section 3.1.1 include colour moments in six colour spaces. References [16] and [53] are the same paper, listed twice."
+    },
+    {
+      "quote": "The total segmentation accuracy of the proposed work is 0.94 in comparison to the utilization of standard K-Mean giving an overall index as 0.86. Using improved K-Mean 94% of the images were accurately segmented.",
+      "where": "Section V, page 9",
+      "note": "0.94 is introduced as a Jaccard index of overlap and then read as the share of images segmented accurately; these are two different quantities taken from one number. No per-image distribution is given beyond figure 9."
+    },
+    {
+      "quote": "by combining GLCM, LBP, and color the level of accuracy achieved by our system is 96%",
+      "where": "Section V-B, page 10",
+      "note": "Recomputed against Table 2: the hybrid SVM row (sensitivity 97, specificity 96) gives 96.5% on a balanced test set and 96.4% at the 146/251 class ratio, so the headline accuracy is at least internally consistent with its own sensitivity and specificity; the precision column is not."
+    },
+    {
+      "quote": "However, the combination of all these features is still not properly tested.",
+      "where": "Section II-C, page 4",
+      "note": "This is the stated gap, but reference [16], cited in the same paper, tests that combination on this database."
+    }
+  ],
+  "looked_at": "Full text, both numbered tables and the figures, read from paper.txt and from rendered pages 6, 7, 10 and 11 because the tables are images in the PDF. Table 2 recomputed in Python against the paper's own equations 14-17 and its 146 melanoma / 251 nevus counts, for all four classifiers on every feature set; Table 1 feature sizes added up; dataset counts and the abstract, text, tables and conclusion compared. The closest earlier paper (Almansour and Jaffar 2016) downloaded and read in full, and two other close ones checked through Crossref and arXiv. Ten references looked up in Crossref and Europe PMC and all ten found. Eight distinctive sentences searched; Europe PMC full text returned no hit for any, but it covers open-access full text only, so that is not evidence that a passage is original, and no general web search was run. Crossref checked for a retraction: none. No data or code link exists in the paper to try; the DermIS site named as the source answers 200 today.",
+  "agent": "claude-opus-5-5",
+  "date": "2027-01-01",
+  "picked": "chosen"
+}

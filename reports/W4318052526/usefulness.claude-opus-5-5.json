@@ -1,0 +1,118 @@
+{
+  "paper": "W4318052526",
+  "check": "usefulness",
+  "result": "scored",
+  "summary": "Gives a Mask-RCNN with a modified MobileNet-v2 backbone that classifies and outlines five types of endo-perio lesion on 516 periapical radiographs from one Rawalpindi hospital, with per-class scores and worked examples. The dataset and code are only available on request. The headline 94% accuracy appears nowhere in the body, three printed F1 values cannot follow from the precision and recall beside them, and the lightweight running cost that the paper calls its focus is never measured.",
+  "tests": {
+    "new": {
+      "answer": "partly",
+      "why": "The lightweight-backbone-plus-tiny-RPN recipe is taken from Yang et al. 2021 on colon polyps and Park and Moon 2022 on warships, the backbone edit from Kolonne et al. 2021, and the same group already classified endo-perio lesions on periapical X-rays in 2019; but segmenting the five-class endo-perio taxonomy is not in that earlier work, and the per-class numbers do tell you something."
+    },
+    "matters": {
+      "answer": "partly",
+      "why": "Dentists reading periapical radiographs are a real audience and the paper names inexperienced dentists as the people who misread these films, but the need is only asserted, no clinician was tested with or without the model, and with 516 private images from a single hospital and nothing released, nobody outside can act on the result."
+    },
+    "proven": {
+      "answer": "no",
+      "why": "The stated focus is a model that runs where GPU and memory are scarce, yet no parameter count, memory figure or running time appears anywhere, so that claim is untested; and outperforming state-of-the-art rests on Table 5, which sets the model's scores on its own private images against scores attributed to studies on other datasets, two of which this paper says did not report those metrics."
+    },
+    "open": {
+      "answer": "no",
+      "why": "There is no data, code or model link anywhere: the Data Availability Statement asks readers to write to the corresponding author, although introducing an annotated dental lesion dataset is listed as one of the paper's five contributions."
+    },
+    "clean": {
+      "answer": "no",
+      "why": "Table 4 gives Primary Periodontal a precision of 0.80, a recall of 1.00 and an F1 of 0.75, which is below both and so cannot be their F1; the abstract's 94% accuracy appears nowhere in the body, where Table 4's average is 0.93 and the five class accuracies average 0.922; and Table 1 says two cited studies do not report mAP or IoU while Table 5 reports both for them."
+    }
+  },
+  "evidence": [
+    {
+      "quote": "accuracy of 94%, a mean average precision of 85%, and a mean insection over a union of 71.0%.",
+      "where": "Abstract, page 1",
+      "note": "94% appears nowhere else in the paper. The only overall accuracy in the body is Table 4's Average row, 0.93, and the five class accuracies average 0.89 + 0.96 + 0.87 + 0.92 + 0.97 = 4.61, 4.61 / 5 = 0.922."
+    },
+    {
+      "quote": "Primary Periodontal                   0.96             0.80             1.00         0.75",
+      "where": "Table 4, page 11",
+      "note": "F1 of a precision of 0.80 and a recall of 1.00 is 2 x 0.80 x 1.00 / (0.80 + 1.00) = 0.889. An F1 always lies between the two, so 0.75 cannot be the F1 of these numbers. Read again on the rendered page 11 to rule out garbled PDF text."
+    },
+    {
+      "quote": "Average                               0.93             0.86             0.89         0.89",
+      "where": "Table 4, page 11",
+      "note": "The columns above average to 0.922, 0.870, 0.880 and 0.840. The printed F1 average of 0.89 is 0.05 above the column mean, and the harmonic mean of the printed 0.86 and 0.89 is 0.875."
+    },
+    {
+      "quote": "ResNet-50 [19]                  0.82         0.83     0.78       0.614",
+      "where": "Table 3, page 10",
+      "note": "F1 of 0.82 and 0.83 is 0.825, not 0.78. The ResNet-101 row (0.81, 0.84) gives 0.825 against a printed 0.74 and the MobileNet-v2 row (0.86, 0.87) gives 0.865 against a printed 0.84. Three of the four F1 values sit below both the precision and the recall beside them."
+    },
+    {
+      "quote": "Other metrics i.e., mAP, IoU",
+      "where": "Table 1, page 2, weaknesses of Jader et al., 2018 [2]",
+      "note": "The Anantharaman et al., 2018 [3] row says the same of mAP and IoU. Table 5 nevertheless lists mAP 0.74 and mIoU 0.68 for ResNet-101 [2,3], so the two tables disagree about whether those numbers exist."
+    },
+    {
+      "quote": "ResNet-101 [2,3]                     0.74                             0.68",
+      "where": "Table 5, page 11",
+      "note": "These are the comparison numbers for the same two studies that Table 1 says did not report mAP or IoU. The paper gives no source for them and no common test set."
+    },
+    {
+      "quote": "Mask-RCNN with ResNet-50 [18] achieves an mAP of 0.71",
+      "where": "Section 3.4, page 11",
+      "note": "The matching row of Table 5 is labelled ResNet-50 [19]. Reference 18 is a ResneXt-RNN caries paper and reference 19 is a cephalometric CNN paper, so the two places point at different works for the same 0.71."
+    },
+    {
+      "quote": "The focus of this research is to propose a lightweight M-RCNN model that can operate on platforms with less computational resources such as graphics processing unit (GPU) and memory",
+      "where": "Section 2.2, page 6",
+      "note": "No parameter count, memory figure, FLOP count or running time for either the proposed model or the baselines appears anywhere in the paper, although Table 1 faults two earlier studies for not reporting computational complexity."
+    },
+    {
+      "quote": "The proposed model improves the detection, classification, and localization accuracy significantly using a smaller number of images compared to existing methods and outperforms state-of-the-art",
+      "where": "Abstract, page 1",
+      "note": "The only comparison with other work is Table 5, across different datasets. No statistical test is reported, no image counts are given for the compared studies, and the model is tested once on about 10% of 516 images, roughly 52 radiographs, with no external validation."
+    },
+    {
+      "quote": "The dataset and code is available from the corresponding author on reasonable request.",
+      "where": "Data Availability Statement, page 14",
+      "note": "No repository, accession number or download link appears in the paper; the only working links are to the VGG Image Annotator tool and to background blog posts."
+    },
+    {
+      "quote": "Introduce an annotated dental lesion dataset to identify periapical lesions, considering the limitation of data availability.",
+      "where": "Section 1, page 3, contribution list",
+      "note": "The dataset offered as a contribution is the one the Data Availability Statement keeps behind a request."
+    },
+    {
+      "quote": "For this purpose, a lightweight network MobileNet-v3 is utilized for feature extraction",
+      "where": "Section 2.2, page 6",
+      "note": "Every other mention, including the abstract, Section 2.2.1 and the captions of Figures 4 and 5, says MobileNet-v2. The sentence also matches the description of reference 30, an improved MRCNN for colon polyps."
+    },
+    {
+      "quote": "softmax is used as an activation function in the output layer to predict the probability for each of",
+      "where": "Section 2.2.1, page 6",
+      "note": "Equation (1) that follows prints the logistic function, sigma(z) = 1 / (1 + e^-z), which is the sigmoid and not the softmax over five classes. Checked against the rendered PDF page."
+    },
+    {
+      "quote": "ALbahbah, A.A.; El-Bakry, H.M.; Abd-Elgahany, S. A new optimized approach for detection of caries in panoramic images. Int. J. Comput. Eng. Inf. Technol. 2016, 8, 166.",
+      "where": "Reference 10, page 15",
+      "source_url": "https://api.crossref.org/works?query.bibliographic=A+new+optimized+approach+for+detection+of+caries+in+panoramic+images",
+      "source_quote": "No match found",
+      "note": "Not indexed in Crossref or Europe PMC. A small local journal, so this is not counted against the paper."
+    },
+    {
+      "quote": "Badruswamy, S. Evaluating Mask R-CNN Performance for Indoor Scene Understanding; Stanford University: Stanford, CA, USA, 2018.",
+      "where": "Reference 38, page 15",
+      "source_url": "https://api.crossref.org/works?query.bibliographic=Evaluating+Mask+R-CNN+Performance+for+Indoor+Scene+Understanding",
+      "source_quote": "No match found",
+      "note": "A university course report, not indexed. The definition of mean average recall rests on it. The other ten references looked up were all found."
+    },
+    {
+      "quote": "Understanding Mask R-CNN Basic Architecture. Available online: https://www.shuffleai.blog/blog/Understanding_Mask_R-",
+      "where": "Reference 36, page 15",
+      "note": "curl cannot reach this host; the VGG Image Annotator and v7labs links in references 21 and 37 both return 200."
+    }
+  ],
+  "looked_at": "Read the whole PDF, all five tables, the reference list and the rendered pages 4, 10 and 11 to rule out garbled table text. Recalculated in Python every F1 in Tables 3 and 4, all four Table 4 average columns, and the five class counts and percentages in Figure 2 against the stated 516 labelled images, which do add up. Looked up twelve references in Crossref and Europe PMC and found ten; the two missing are a local journal article and a university course report. Checked for a retraction in Crossref update-to and Europe PMC: none. Searched eight distinctive sentences; Europe PMC open-access full text returned only this paper for each, and Crossref title and abstract search returned nothing relevant, but Europe PMC holds open-access full text only, so this is not proof that the passages are original. Tried the four URLs in the paper with curl; there is no data or code link to try. Read the records and, where free, the abstracts of the three closest earlier papers (Rashid et al. 2022 hybrid Mask-RCNN, Yang et al. 2021 improved MRCNN for colon polyps, Park and Moon 2022 lightweight Mask-RCNN); the latter two are paywalled, so I judged them from title and indexed metadata only. No WebSearch calls were used and the text detector was not run.",
+  "agent": "claude-opus-5-5",
+  "date": "2027-01-01",
+  "picked": "chosen"
+}

@@ -1,0 +1,128 @@
+{
+  "paper": "W4214832159",
+  "check": "usefulness",
+  "result": "scored",
+  "summary": "Compares four boosting models plus SHAP on 2015-2019 crash records from Pakistan's National Highway N-5 and reports LightGBM as best, with SHAP rankings and interaction plots for that corridor. LightGBM with SHAP for crash severity was already published in 2021. Data are only on request and there is no code. The headline numbers in Table 4 do not match the confusion matrices in Figure 6: LightGBM's 73.63% accuracy is not an attainable fraction of the 468-case test set shown there, which gives 72.65%.",
+  "tests": {
+    "new": {
+      "answer": "partly",
+      "why": "LightGBM with SHAP for crash severity was already published by Wen et al. 2021 (Accid. Anal. Prev. 106261), the paper's own ref [28], and XGBoost with SHAP by Parsa et al. 2020 [51]; Ullah et al. 2021 [73] already modelled injury severity on Pakistani national highways. What is added is the first NGBoost run for injury severity and SHAP interaction results for the N-5 corridor."
+    },
+    "matters": {
+      "answer": "partly",
+      "why": "The National Highway and Motorway Police and highway planners are named as data owners and users, and Table 1 documents Pakistan's crash-data gaps, but the reported findings on young drivers, trailers, pedestrians and July are each said to agree with earlier literature, so little would change in practice."
+    },
+    "proven": {
+      "answer": "partly",
+      "why": "LightGBM is still clearly best of the four on the confusion matrices themselves (340/468 correct against 315, 309 and 280), but the conclusion's claim to beat ANN and the logit model rests on figures taken from two cited review papers: no ANN and no logit model is fitted to the N-5 data anywhere in the paper."
+    },
+    "open": {
+      "answer": "no",
+      "why": "The Data Availability Statement offers the crash data only on request, and no code, processed dataset or supplementary file link is given anywhere in the paper."
+    },
+    "clean": {
+      "answer": "no",
+      "why": "Table 4 and Figure 6 disagree on the headline result: Figure 6e gives 340/468 = 72.65% for LightGBM while Table 4 and the abstract say 73.63%, which no count out of 468 can produce. NGBoost's AUC is 0.54 in Figure 6d and 0.588 in Table 4, and its confusion matrix has 197/271 actual cases where the other three models have 164/304 on the same test data."
+    }
+  },
+  "evidence": [
+    {
+      "quote": "Among four models, LightGBM achieved the highest classification accuracy (73.63%), precision (72.61%), and recall (70.09%), F1-scores (70.81%), and AUC (0.71)",
+      "where": "Abstract, page 1",
+      "note": "The main claim."
+    },
+    {
+      "quote": "The corresponding author will make available, upon reasonable request, the data that support the findings of this study.",
+      "where": "Data Availability Statement, page 20",
+      "note": "Evidence for the no on open: the data are on request only, and no code or materials link appears anywhere in the paper."
+    },
+    {
+      "quote": "The classification accuracy, precision, recall, F1-score, and AUC-ROC values for the LightGBM model were 73.63%, 72.61%, 70.09%, 70.81%, and 0.713, respectively, using the testing dataset.",
+      "where": "Section 3.1, page 13",
+      "note": "Figure 6e (read on the rendered page) shows LightGBM's test confusion matrix as 91, 73, 55, 249, total 468. Correct = 91 + 249 = 340; 340/468 = 72.65%, not 73.63%. With 468 cases the nearest attainable values are 344/468 = 73.50% and 345/468 = 73.72%, so 73.63% cannot come from this test set. Macro precision 69.83%, macro recall 68.70%, macro F1 69.13% also differ from 72.61, 70.09 and 70.81."
+    },
+    {
+      "quote": "Confusion matrix of four boosting-based models using testing data",
+      "where": "Figure 6 caption, page 14",
+      "note": "Read on the rendered page. Cells: CatBoost 22, 142, 11, 293; NGBoost 26, 171, 17, 254; LightGBM 91, 73, 55, 249; AdaBoost 61, 103, 56, 248. Each totals 468. Accuracies 67.31%, 59.83%, 72.65%, 66.03% against Table 4's 67.34, 61.13, 72.63 and 66.87 (LightGBM 73.63)."
+    },
+    {
+      "quote": "achieved classification accuracy (61.37%), precision (61.33%), recall (54.71%), F1-score (49.04%), and AUC-ROC (0.588)",
+      "where": "Section 3.1, page 13",
+      "note": "Table 4 on page 15 gives NGBoost accuracy as 61.13, not 61.37. The Figure 6d legend reads NGBoostClassifier (AUC = 0.54), not 0.588; a value of 0.588 would print as 0.59 at that rounding."
+    },
+    {
+      "quote": "ROC curve output of NGBoost model",
+      "where": "Figure 6d, page 14",
+      "note": "Read on the rendered page: the legend says AUC = 0.54. NGBoost's matrix in Figure 6c also has 26 + 171 = 197 actual fatal and 17 + 254 = 271 actual non-fatal cases, where CatBoost, LightGBM and AdaBoost each have 164 and 304 on the same stated test data."
+    },
+    {
+      "quote": "n_estimators (100, 5000) 11,600",
+      "where": "Table 3, CatBoost row, page 13",
+      "note": "The optimal value 11,600 lies outside the search range (100, 5000) printed beside it."
+    },
+    {
+      "quote": "The results of boosting-based ensemble learning models are also compared with existing models (Artificial Neural Network [66] and Logit Model [67]) that have been widely used in the analysis of road traffic injury severity.",
+      "where": "Section 3.1, page 13",
+      "note": "Refs [66] and [67] are both review articles (Shaik et al. 2021, Asian Transport Studies; Mujalli and Ona 2013, Proc. ICE Transport). No ANN or logit model is fitted to the N-5 data in the methodology, so the ANN and logit columns of Table 4 are not results on this dataset. Their F1 values are both 50.81."
+    },
+    {
+      "quote": "LightGBM outperforms CatBoost, novel NGBoost, AdaBoost as well as widely used ANN and logit model in terms of predictive classification accuracy, precision, recall, F1-Score, and AUC.",
+      "where": "Section 4 Conclusions, page 19",
+      "note": "The comparison with ANN and the logit model is against numbers from other studies on other data, not models run here."
+    },
+    {
+      "quote": "However, Type_of_Day and Work_Zone variables have the most negligible impact on the injury severity.",
+      "where": "Section 4 Conclusions, page 19",
+      "note": "Two sentences later the same paragraph says weekend crashes are more likely to be fatal, which is the Type_of_Day variable. Work_Zone does not appear at all in the Figure 7a importance plot or the Figure 7b SHAP summary plot (read on the rendered page)."
+    },
+    {
+      "quote": "It has also been observed that weekend crashes are more likely to cause fatal injuries.",
+      "where": "Section 4 Conclusions, page 19",
+      "note": "Sits in the same paragraph as the statement that Type_of_Day has negligible impact."
+    },
+    {
+      "quote": "Cause_of_Accident = 3 index (Tire burst) reflect a lower number of fatal injuries",
+      "where": "Section 3.2.2, page 16",
+      "note": "Table 2 lists 14 Cause_of_Accident categories and none is Tire burst; index 3 in that list is Pedestrian at-Fault. The same cell gives 15 marginal frequencies for the 14 names (0.56/1.46/7.29/1.51/56.33, 1.40/3.87/3.14/0.39/7.74/1.79/2.35/0.90/2.35/8.91, summing to 99.99), so a category name appears to be missing."
+    },
+    {
+      "quote": "If the model's output value is greater than the base value, fatal injuries occur (i.e., a lower value than the base value). When the output of the model is greater than the base value, non-fatal injuries occur (that is, a higher value than the base value).",
+      "where": "Section 3.2.2, page 16",
+      "note": "The two sentences give opposite readings of the same condition."
+    },
+    {
+      "quote": "the three variables that could potentially contribute to the fatal injuries are Driver_Age and Collision_Type",
+      "where": "Section 3.2.2, page 16",
+      "note": "Three variables are announced and two are named."
+    },
+    {
+      "quote": "Quantifying and comparing the effects of key risk factors on various types of roadway segment crashes with LightGBM and SHAP",
+      "where": "Reference [28], page 21",
+      "note": "Wen et al. 2021, Accid. Anal. Prev. 159, 106261, doi 10.1016/j.aap.2021.106261, confirmed in Crossref. Closest earlier work: LightGBM with SHAP on crash data, cited here but not compared against.",
+      "source_url": "https://api.crossref.org/works/10.1016/j.aap.2021.106261",
+      "source_quote": "Quantifying and comparing the effects of key risk factors on various types of roadway segment crashes with LightGBM and SHAP"
+    },
+    {
+      "quote": "An Empirical Assessment of Factors Influencing Injury Severities of Motor Vehicle Crashes on National Highways of Pakistan",
+      "where": "Reference [73], page 23",
+      "note": "Ullah et al. 2021, J. Adv. Transp., doi 10.1155/2021/6358321: a random parameters logit model of injury severity on Pakistan's national highways with the same variable families. Cited here only for the July and summer finding.",
+      "source_url": "https://api.crossref.org/works/10.1155/2021/6358321",
+      "source_quote": "a random parameters logit model was estimated to determine the risk factors that influence the severity of injuries caused by motor vehicle crashes on national highways"
+    },
+    {
+      "quote": "this is the first paper, to our knowledge, that discusses the use of the NGBoost model for predicting the severity of road traffic injuries",
+      "where": "Section 2.3.1, page 7",
+      "note": "The novelty claim. NGBoost came last of the four models tested."
+    },
+    {
+      "quote": "Injury Severity Category Fatal/Non-Fatal 38.09/61.91",
+      "where": "Table 2, page 6",
+      "note": "All 23 marginal frequency lists in Table 2 were added up and every one comes to 100.00 within rounding. The paper reports no total sample size; the test matrices imply 468 test cases, so roughly 2,340 records at the stated 20% test split."
+    }
+  ],
+  "looked_at": "Full text read from the PDF text layer, with pages 7, 13, 14 and 15 rendered and read as images for Tables 2, 3 and 4 and Figures 6 and 7. Accuracy, macro precision, macro recall and macro F1 recomputed in Python from all four confusion matrices in Figure 6; all 23 marginal frequency lists in Table 2 summed. 11 distinctive sentences searched with Crossref and Europe PMC full text, with no match outside this paper, though Europe PMC indexes open-access full text only, so that is not proof of originality; the CatBoost and LightGBM method paragraphs could not be compared with refs [56] and [59], whose publisher pages returned 403. 13 references looked up in Crossref: 11 found, and the two not indexed there (the NGBoost ICML 2020 paper [54] and Brownlee's self-published book [63]) are known to exist, so none is counted missing. Crossref update-to and Europe PMC checked for a retraction: none. Data and reference links tried with curl: the statement offers data on request only, and there is no code link; two reference URLs have rotted (WSDOT 404, finance.gov.pk 403). No WebSearch calls were used.",
+  "agent": "claude-opus-5-5",
+  "date": "2027-01-01",
+  "picked": "chosen"
+}

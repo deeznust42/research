@@ -1,0 +1,123 @@
+{
+  "paper": "W4309287992",
+  "check": "usefulness",
+  "result": "scored",
+  "summary": "Gives a full build description of a cane combining three ultrasonic sensors, a custom water sensor, GPS/GSM, a ThingSpeak dashboard and an off-the-shelf OpenCV detector, with a power budget that checks out (4 h 30 min and 3 h 5 min). No accuracy is reported for the recognition anywhere; the classes claimed (stairs, pit, trashcan, signpost) are not in the 20-class model of the only source cited for it, and the single motorcycle example is labelled bicycle. The gain over a normal cane rests on unquantified feedback from three people.",
+  "tests": {
+    "new": {
+      "answer": "partly",
+      "why": "It documents a two-mode build with a measured power budget, but the closest earlier work already has the parts: Kunta et al. 2020 [11] and Mind et al. 2021 [10] combine ultrasonic, water and GPS/GSM sensing, the uncited Sipos et al. (Sensors 2022, 22, 4271) pairs a cane with GPS, ultrasonic and voice, and Vorapatratorn (ICSEC 2021) already does CNN obstacle recognition for blind users."
+    },
+    "matters": {
+      "answer": "partly",
+      "why": "Visually impaired users and their caretakers are a real, named group whose need the paper documents from WHO figures, but what is delivered is an unvalidated prototype with no parts list, no code and no measured benefit, so no mobility trainer or maker would act differently on it."
+    },
+    "proven": {
+      "answer": "no",
+      "why": "The headline claim of accurate obstacle recognition is never measured: no accuracy, precision, recall, trial count or failure rate appears anywhere in the paper, the only recognition evidence is three screenshots, and the claimed advantage over a traditional cane rests on unquantified feedback from three people, which the paper itself says was not turned into statistical results."
+    },
+    "open": {
+      "answer": "partly",
+      "why": "There is no data or code and the Data Availability Statement says Not applicable, but the one link given works (HTTP 200) and supplies the pretrained model and code used, and Figure 10's schematic plus the named parts (jsn sr04t, SIM800L, Raspberry Pi 4) would let someone rebuild it with effort; the CAD, enclosure and audio files are not shared."
+    },
+    "clean": {
+      "answer": "partly",
+      "why": "The current sums, both power figures and both battery timings recalculate exactly, eight searched sentences returned only this paper, and 11 of 13 references were found, but the stated field of view cannot be right (75 degrees tilted 15 degrees each side gives 105, not 115), one limit is given as both 25 mph and 30 km/h, and the reference 19 link returns 404."
+    }
+  },
+  "evidence": [
+    {
+      "quote": "objects using voice feedback through earphones after accurately detecting and identifying objects.",
+      "where": "Abstract, page 1",
+      "note": "The main claim. No accuracy, precision, recall or error figure for the recognition appears anywhere in the 20 pages."
+    },
+    {
+      "quote": "it can differentiate between a human, stairs, car, motorcycle, chair, table, trashcan, pit, and signpost",
+      "where": "Section 3.5.2, page 10",
+      "note": "The only source given for the model is the page below, whose pretrained model has 20 classes. Stairs, trashcan, pit and signpost are not among them, and no other training data is described.",
+      "source_url": "https://pyimagesearch.com/2017/09/11/object-detection-with-deep-learning-and-opencv/",
+      "source_quote": "CLASSES = [\"background\", \"aeroplane\", \"bicycle\", \"bird\", \"boat\", \"bottle\", \"bus\", \"car\", \"cat\", \"chair\", \"cow\", \"diningtable\", \"dog\", \"horse\", \"motorbike\", \"person\", \"pottedplant\", \"sheep\", \"sofa\", \"train\", \"tvmonitor\"]"
+    },
+    {
+      "quote": "The dataset used for training the OpenCV algorithm for object detection and recognition using the Single Shot MultiBox Detector (SSDs) method is publicly available for use at:",
+      "where": "Section 4, page 13",
+      "note": "Tried with curl: HTTP 200. The page is a 2017 tutorial that loads a MobileNet SSD trained on COCO and fine-tuned on PASCAL VOC; it is not a dataset of the obstacles listed."
+    },
+    {
+      "quote": "bicycle: 82.79%",
+      "where": "Figure 13a, page 15, read on the page rendered from the PDF at 300 dpi",
+      "note": "The detector label on the one motorcycle example reads bicycle, and the terminal pane beside it prints bicycle repeatedly, while the caption calls it a motorcycle."
+    },
+    {
+      "quote": "Figure 13. (a) Motorcycle detected using OpenCV; (b) Cars detected using OpenCV; (c) Chairs detected using OpenCV.",
+      "where": "Figure 13 caption, page 15",
+      "note": "Section 4 describes the same three panels as showing the bicycle, cars, and chairs detected by the algorithm, so caption and text disagree on panel (a)."
+    },
+    {
+      "quote": "The proposed smart stick is the first successful implementation that utilizes this feature along with the standard obstacle detection features.",
+      "where": "Section 4, page 15",
+      "note": "Earlier work already pairs obstacle recognition with voice output for blind users.",
+      "source_url": "https://doi.org/10.1109/ICSEC53205.2021.9684607",
+      "source_quote": "AI-Based Obstacle Detection and Navigation for the Blind Using Convolutional Neural Network"
+    },
+    {
+      "quote": "has helped them in roaming the environment easier than with a traditional cane that they were using before",
+      "where": "Section 4, page 15",
+      "note": "Three testers, no task, no times, no error counts and no comparison measurements are reported."
+    },
+    {
+      "quote": "Conducting a survey on the fabricated stick's perceived usefulness for potential users and providing statistical results, as such statistical results are beyond the scope of this manuscript.",
+      "where": "Section 6, page 19",
+      "note": "Listed as future work, so the usefulness claim above is not backed by measurements in this paper."
+    },
+    {
+      "quote": "A 45 using both sensors is considered as the front, and the total FOV is 115 , as shown in Figure 6.",
+      "where": "Section 3.5.1, page 9",
+      "note": "Two sensors of 75 degrees tilted 15 degrees off centre cover 75 + 2 x 15 = 105 degrees and overlap by 75 - 2 x 15 = 45 degrees. The 45 matches; 115 does not. A 115 degree span would need a 20 degree tilt, which would leave a 35 degree overlap. Figure 6 carries the same 115 and 45."
+    },
+    {
+      "quote": "Moving vehicles with speeds greater than 25 mph are not efficiently recognized by the algorithm.",
+      "where": "Section 4, page 13",
+      "note": "25 mph is 40.2 km/h, so this and the 30 km/h figure three paragraphs later are different limits for the same stated limitation."
+    },
+    {
+      "quote": "Moving vehicles with a speed greater than approximately 30 km/h are not efficiently recognized by the algorithm as well.",
+      "where": "Section 4, page 16",
+      "note": "Section 6 repeats 30 km/h, so the 25 mph figure is the odd one out."
+    },
+    {
+      "quote": "The two ultrasonic sensors detect the obstacles at a maximum range of 4.5 m and a minimum range of 0.25 m.",
+      "where": "Section 4, page 13",
+      "note": "Table 3 on the same page records Output Low and Measured Distance 0 m for an actual distance of 4.5 m, and the sentence after it sets the working range to 3.5 m."
+    },
+    {
+      "quote": "In Table 6, the total current drawn is simply a sum of the current drawn by different components in each mode.",
+      "where": "Section 4, page 17",
+      "note": "Recalculated from Table 5: 90 + 300 + 20 + 700 = 1110 mA, 5 V x 1.110 A = 5.55 W, 5000/1110 = 4.50 h = 4 h 30 min; 300 + 20 + 1300 = 1620 mA, 8.1 W, 5000/1620 = 3.09 h = 3 h 5 min. All six figures match. Mode 2's sum leaves out the 90 mA of the ultrasonic sensors."
+    },
+    {
+      "quote": "SIM800l is used, which is a low-cost and small-size GSM/GPS module",
+      "where": "Section 3.7, page 11",
+      "note": "Section 4 names the same module SIM8001 twice."
+    },
+    {
+      "quote": "Data Availability Statement: Not applicable.",
+      "where": "Back matter, page 19",
+      "note": "No data, code, CAD files, audio files or bill of materials are shared with the paper."
+    },
+    {
+      "quote": "Institutional Review Board Statement: Not applicable.",
+      "where": "Back matter, page 19",
+      "note": "Section 4 reports testing with three people, one of them described as a blind person."
+    },
+    {
+      "quote": "https://www.medicalnewstoday.com/articles/silicone-for-skint",
+      "where": "Reference 19, page 20",
+      "note": "Tried with curl: HTTP 404. The page exists at the same address ending in silicone-for-skin."
+    }
+  ],
+  "looked_at": "Full text of all 20 pages with tables and appendix-level back matter; Figures 6, 10 and 13 read on pages rendered from the PDF, Figure 13a at 300 dpi. Recalculated in Python the Table 5 current sums, both power figures and both battery timings, the 75/15/45/115 degree sensor geometry, 25 mph in km/h and the Table 3 distance errors. Eight distinctive sentences searched in Europe PMC open-access full text and Crossref: only this paper came back, which is not proof of originality, since Europe PMC indexes open-access full text only. Thirteen references looked up in Crossref and arXiv: eleven found, and [15] in LC Int. J. STEM and [17] in Int. J. Control Autom. are not indexed in either; I did not reach those two journals' own sites. Crossref shows no update-to and no retraction. Three links tried with curl: the pyimagesearch page and the WHO fact sheet return 200, the reference 19 link returns 404. Closest earlier work searched through Crossref, Europe PMC and arXiv; no WebSearch calls were used.",
+  "agent": "claude-opus-5-5",
+  "date": "2027-01-01",
+  "picked": "chosen"
+}

@@ -1,0 +1,114 @@
+{
+  "paper": "W3081495241",
+  "check": "usefulness",
+  "result": "scored",
+  "summary": "Combines two already-published networks (Chen et al.'s 3D dilated multi-fiber CNN and an nnU-Net variant) on BraTS-2019 and reports official server dice scores of 0.750 enhancing tumour, 0.906 whole tumour, 0.846 tumour core. The combination rule, use the CNN for enhancing tumour and the U-Net for tumour core, is chosen by comparing the two models on the same validation set the final scores are reported on, and those per-model scores are never shown. No code is shared, and the repeated efficiency claim is never measured.",
+  "tests": {
+    "new": {
+      "answer": "no",
+      "why": "Both components come from earlier papers (Chen et al. [50] and the nnU-Net of Isensee et al. [46]), and ensembling BraTS architectures was established by Kamnitsas et al. EMMA (arXiv:1711.01468, cited as [34]) and Zhou et al. [48]; the one swapped ingredient, picking the better model per subregion, cannot lose to averaging when picking and scoring use the same set."
+    },
+    "matters": {
+      "answer": "partly",
+      "why": "BraTS segmentation researchers are a real audience for an ensembling recipe, but the paper names physicians and neuroradiologists while testing nothing clinical, and it sits below all three challenge entries it compares itself to in Table 4, so nobody would act differently."
+    },
+    "proven": {
+      "answer": "partly",
+      "why": "The headline dice scores come from the official BraTS server and are consistent throughout, but the per-subregion choice is made on the same validation set that is then reported, the individual network scores that justify the choice are never given, and the efficiency the paper repeatedly claims is never measured."
+    },
+    "open": {
+      "answer": "partly",
+      "why": "No code, weights or data of the authors' own are shared, but the BraTS-19 data is obtainable from the challenge, the evaluation server link works, and Tables 1 and 2 give the hyperparameters for two architectures whose original implementations are public."
+    },
+    "clean": {
+      "answer": "partly",
+      "why": "All dice scores agree across abstract, text and tables and 259 + 76 = 335 matches the stated n, eleven references were looked up and all exist and none is retracted, but two passages contradict each other on which normalisation nnU-Net replaces, the U-Net is attributed to reference [37] rather than [46], and a reference URL is malformed and does not resolve."
+    }
+  },
+  "evidence": [
+    {
+      "quote": "The suggested ensemble achieved dice scores of 0.750, 0.906 and 0.846 for enhancing tumour, whole tumour, and tumour core, respectively, on the validation set, performing favourably in comparison to the state-of-the-art architectures currently available.",
+      "where": "Abstract, page 1",
+      "note": "The main claim. The same three numbers appear in the Introduction, Results, Discussion and Conclusion and in Tables 3, 4 and 5, with no disagreement."
+    },
+    {
+      "quote": "In this study, we propose an ensemble of two networks; a 3D CNN and a U-Net, in a different yet straightforward combinative technique that results in better and accurate predictions in comparison to uniform weighting.",
+      "where": "Section II.B, page 3",
+      "note": "Quote for the no on new. The two networks are pre-existing: Section III.B.1 says the CNN was initially developed by Chen et al. [50] and Section III.B.2 says the U-Net keeps the same architecture as reported in an earlier paper. The only added step is choosing between their outputs per subregion."
+    },
+    {
+      "quote": "The first model used in the ensemble is a 3D CNN, initially developed by Chen et al.",
+      "where": "Section III.B.1, page 4",
+      "note": "Second quote for the no on new: the first component is an earlier published network, fine-tuned."
+    },
+    {
+      "quote": "The model is trained from scratch on our dataset while having the same architecture (Figure 3) as reported in",
+      "where": "Section III.B.2, page 5",
+      "note": "Third quote for the no on new: the second component is also an earlier published architecture, retrained."
+    },
+    {
+      "quote": "We then compare the dice scores of the two models to identify which network is more accurate, and outperforms the other, for any specific tumour region.",
+      "where": "Section III.B.3, page 6",
+      "note": "The per-subregion choice is made from scores on the BraTS-19 validation set, and the final 0.750 / 0.906 / 0.846 are reported on that same set. Figure 4 draws Validation Data feeding into this step."
+    },
+    {
+      "quote": "Qualitative and quantitative (dice scores) results demonstrate that CNN performs better for segmenting the enhancing tumour. At the same time, the U-Net is more accurate for segmenting tumour core.",
+      "where": "Section III.B.3, page 6",
+      "note": "The dice scores of the two networks on their own appear in no table or figure in the paper; Tables 3, 4 and 5 give only ensemble rows and other authors' methods."
+    },
+    {
+      "quote": "Simple Averaging",
+      "where": "Table 3, page 7",
+      "note": "Table 3 has two rows only: Simple Averaging 0.740 / 0.903 / 0.805 and Proposed Ensembling 0.750 / 0.906 / 0.846 (read on the rendered page). Since tumour core uses the U-Net alone and enhancing tumour the CNN alone, two of the three proposed numbers are single-model scores, not ensemble scores."
+    },
+    {
+      "quote": "Jiang et al.",
+      "where": "Table 4, page 7",
+      "note": "Read on the rendered page: Jiang 0.802 / 0.909 / 0.864, Zhao 0.754 / 0.910 / 0.835, McKinley 0.770 / 0.909 / 0.830, Proposed 0.750 / 0.906 / 0.846. The proposed method is last of four on enhancing tumour and on whole tumour, and second on tumour core, so favourably in the abstract is doing a lot of work."
+    },
+    {
+      "quote": "with improved efficiency and accuracy in comparison to existing methods",
+      "where": "Section II.B, page 3",
+      "note": "Efficiency is claimed here, in Section III.B (a lightweight ensemble consisting of as few as two networks), in Section IV.B and in the Discussion, but no runtime, memory, parameter count or training cost is reported anywhere."
+    },
+    {
+      "quote": "the proposed segmentation ensemble is only evaluated on the official validation set of the challenge. The soundness of the method can be validated further by testing on separate clinical MRI data, independent of the challenge.",
+      "where": "Section V, page 8",
+      "note": "The paper's own statement that nothing clinical was tested, against the Conclusion's claim that it aids in disease planning and patient management clinically."
+    },
+    {
+      "quote": "replaced ReLU activation functions with leaky ReLU and instance normalisation with batch normalisation",
+      "where": "Section II.B, page 3",
+      "note": "Slip for the partly on clean, first half. This says instance normalisation was replaced by batch normalisation."
+    },
+    {
+      "quote": "ReLU activation function is replaced by leaky ReLUs and the use of instance normalisation in place of batch normalisation",
+      "where": "Section III.B.2, page 5",
+      "note": "Slip for the partly on clean, second half. The same architecture is now described the other way round, instance normalisation in place of batch normalisation. Both passages were read on the rendered pages as well, so this is not garbled extraction. Secondary detail about a cited method, not a result of this paper."
+    },
+    {
+      "quote": "Brats 2014 Challenge Manuscripts (2014). [Online]. Available: http//www. braintumoursegmen-",
+      "where": "Reference [15], page 9",
+      "note": "Malformed URL. curl on http://www.braintumoursegmentation.org returns no response; the challenge site is http://braintumorsegmentation.org, which returns HTTP 200. Reference [1] likewise ends at Available: http://www."
+    },
+    {
+      "quote": "We trained the model for 150 epochs with a patch size of 128",
+      "where": "Section III.B.1, page 4",
+      "note": "The text gives the CNN patch size as 128 x 128 while Table 1 gives Input Size 128 x 128 x 128 (read on the rendered page). Secondary, and consistent with the 3D network described."
+    },
+    {
+      "quote": "The training set consists of 259 high-grade glioma and 76 low-grade glioma patients",
+      "where": "Section III.A, page 3",
+      "note": "Recalculated: 259 + 76 = 335, which matches both the n = 335 in Section IV and the official BraTS 2019 training set size; the 125 validation cases also match. Zero-padding 240 x 240 x 155 to 240 x 240 x 160 is consistent with a depth divisible by 32."
+    },
+    {
+      "quote": "https://ipp.cbica.upenn.edu",
+      "where": "Footnote 1, page 6",
+      "note": "Tried with curl: redirects to https://www.cbica.upenn.edu/ipp/ and returns HTTP 200. The only other working link in the paper is the arXiv page for reference [6], also HTTP 200. No code repository or trained weights are offered anywhere in the paper."
+    }
+  ],
+  "looked_at": "Full text of all ten pages including every reference, plus Tables 1 to 5 and Figures 3, 4 and 5 read from pages 3, 5, 6, 7 and 8 rendered at 150 dpi, because the tables are images and carry no text layer. Recalculated 259 + 76 = 335 against the stated n = 335, checked the 125 validation cases, the 240 x 240 x 155 to 240 x 240 x 160 padding, and every dice score in the abstract, body, Table 3, Table 4 and Table 5 against each other. Searched eight distinctive sentences as exact phrases on Europe PMC full text and Crossref: no match for any, which given that Europe PMC indexes open-access full text only is not proof of originality. Looked up eleven references (2, 3, 9, 37, 50, 51, 52, 53, 55, 56, 57) in Crossref: all found. Checked Crossref update-to for the paper's DOI: no retraction notice. Read the abstract of the closest earlier ensemble work, Kamnitsas et al. EMMA (arXiv:1711.01468), and searched for nearer prior work with Crossref, Europe PMC and arXiv. Tried every URL in the paper with curl, plus both spellings of the challenge site. No web search was used. The individual dice scores of the two networks could not be checked because they are reported nowhere in the paper.",
+  "agent": "claude-opus-5-5",
+  "date": "2027-01-01",
+  "picked": "chosen"
+}

@@ -1,0 +1,83 @@
+{
+  "paper": "W2027702172",
+  "check": "usefulness",
+  "result": "scored",
+  "summary": "Gives A1, a CDS topology-control protocol that builds the backbone in one phase with a single 25-byte hello message, plus the useful observation that a shorter backbone path length costs sensing coverage once topology maintenance runs. Simulations in Atarraya support the lower message and energy overhead. But the abstract's \"consistently better\" conflicts with Table I, where A3 converges faster at every network size; the \"30% more area\" gap appears only in the largest networks; CDS size itself is never measured; and no data, code or link is given anywhere.",
+  "tests": {
+    "new": {
+      "answer": "partly",
+      "why": "The one-phase timeout-based construction is A3's (GLOBECOM 2008, cited as [18]), which already ranks children by residual energy and signal strength; A1's change is that each child computes its own timeout instead of receiving a sorted list, and the coverage angle was already taken by A3Cov (WCNC, March 2011), cited neither here nor in the published version."
+    },
+    "matters": {
+      "answer": "partly",
+      "why": "The actionable message, that designers of CDS-based topology-control protocols should stop optimising CDS size alone because it costs coverage after maintenance, is aimed at other protocol designers and the Atarraya simulator users, and no deployment, industry or practitioner group is named or shown to need it."
+    },
+    "proven": {
+      "answer": "partly",
+      "why": "The simulations do support lower message and energy overhead for A1 and more covered area at high density, but the abstract claims consistent superiority on the selected metrics while Table I has A3 faster at every size, the \"30% more area\" holds only at the largest networks, and the conclusion about CDS size rests on backbone path length because CDS size is never reported."
+    },
+    "open": {
+      "answer": "partly",
+      "why": "No data, code or materials link appears anywhere in the paper, so a rebuild means reimplementing the protocol in the third-party Atarraya simulator from Section III, which is possible but for the timeout rule, whose mapping from the selection criteria in equation (1) to an actual timeout is not given."
+    },
+    "clean": {
+      "answer": "partly",
+      "why": "Thirteen references were looked up and all exist, no retraction notice, and eight distinctive sentences returned no match, with small slips only: the abstract overstates against Table I, reference [6] names the wrong journal, and the residual-energy paragraph explains CDS Rule K's result by describing A3's behaviour."
+    }
+  },
+  "evidence": [
+    {
+      "quote": "In addition, the A1 protocol has better connected sensing area and it covers 30% more area when compared with the other three protocols.",
+      "where": "Section I, page 2",
+      "note": "Figure 4(b), read on the page rendered at 350 dpi: at 250 nodes A1 is about 0.0441 against A3 at about 0.0321, which is +37%, but at 50 nodes A1 is about 0.0294 against A3 at about 0.0289, which is +2%. The 30% gap holds only at the largest network sizes."
+    },
+    {
+      "quote": "A1 performs consistently better in terms of message overhead and other selected metrics.",
+      "where": "Abstract, page 1",
+      "note": "Convergence time is one of the seven metrics defined in Section IV-C, and in Table I A3 is lower than A1 at every size: 39.34 against 41.77 at 50 nodes and 34.21 against 39.33 at 250 nodes, so A1 is consistently worse on that metric."
+    },
+    {
+      "quote": "250 144.71 140.29 34.21 39.33",
+      "where": "Table I (convergence time, sec), page 6",
+      "note": "Columns are EECDS, CDS Rule K, A3, A1. 39.33 minus 34.21 = 5.12 s, A3 faster; the same ordering holds in all five rows."
+    },
+    {
+      "quote": "The A1 protocol forms the reduced topology without any metric desired for the reduction in the size of the CDS.",
+      "where": "Section V-D, page 8",
+      "note": "The paper's conclusion is that CDS size should be accounted for under topology maintenance, yet no figure or table reports CDS size for any of the four protocols; the argument runs entirely through average backbone path length (Table II) and covered area (figure 4(b))."
+    },
+    {
+      "quote": "The selection criteria chooses high energy nodes with better signal strength to be selected. This is due to the reason that the neighbors of the node selects a low value for timeout if they calculate a high value for selection criteria.",
+      "where": "Section III, page 3",
+      "note": "Equation (1) is introduced as the timeout itself, Td,s = (Ed/Ei) + (RSSs/RSSc), read on the page rendered at 250 dpi. That expression grows with remaining energy and with signal strength, so a high-criteria node gets a high, not a low, timeout; the step from the criteria to the timeout actually used is not given."
+    },
+    {
+      "quote": "In comparison, A1 results in very less number of unconnected nodes which on the other hand provides better sensing coverage when compared with all the three protocols.",
+      "where": "Section V-C, page 7",
+      "note": "In figure 4(a), read on the page rendered at 300 dpi, A1 and A3 are close throughout: about 57 against 61 at 150 nodes, about 59 against 66 at 200, and about 86 against 85 at 250, where A1 is marginally the higher of the two."
+    },
+    {
+      "quote": "But, we observed that CDS Rule K ends up with better residual energy resources. This is due to the reason that A3 protocol tries to reduce the virtual backbone by selecting far nodes from the parent node.",
+      "where": "Section V-A, page 6",
+      "note": "The reason offered for CDS Rule K's result describes A3 instead, and the same paragraph then says A1 is better than all three; figure 2(c) shows A1 highest from 100 nodes on, with CDS Rule K second."
+    },
+    {
+      "quote": "A1: An Energy Efficient Topology Control Protocol for Connected Area Coverage in Wireless Sensor Networks",
+      "where": "Title, page 1",
+      "note": "The closest earlier work on the same problem is not in the reference list of this version, nor among the 21 references Crossref lists for the published version.",
+      "source_url": "https://doi.org/10.1109/wcnc.2011.5779187",
+      "source_quote": "A3Cov: A new topology construction protocol for connected area coverage in WSN"
+    },
+    {
+      "quote": "IEEE Transactions on parallel and distributed computing, Vol. 20, no. 2, Feb. 2009",
+      "where": "Reference [6], page 9",
+      "note": "The paper exists, but in IEEE Transactions on Parallel and Distributed Systems, volume 20, number 2, 2009.",
+      "source_url": "https://doi.org/10.1109/tpds.2008.74",
+      "source_quote": "Constructing Minimum Connected Dominating Sets with Bounded Diameters in Wireless Networks"
+    }
+  ],
+  "looked_at": "Full text of the author version from City Research Online (10 pages, every section, both tables, and figures 1 to 4 read on pages rendered at 110 to 350 dpi because the plotted values are not in the extracted text). 13 references looked up in Crossref, all found. 8 distinctive sentences searched in Europe PMC open-access full text and Crossref, no match; Europe PMC holds open-access full text only and the three baseline papers (A3, EECDS, CDS Rule K) are paywalled, so their wording could not be compared, and one web search for the EECDS description also returned nothing. Crossref shows no retraction. Searched for the closest earlier work with Crossref, Europe PMC and arXiv, and compared the published version's Crossref reference list with this version's. Recomputed the coverage ratios from figure 4(b) and the convergence-time gaps from Table I, and checked the energy-overhead magnitude against the stated radio model. The paper contains no data or code link to try.",
+  "agent": "claude-opus-5-5",
+  "date": "2027-01-01",
+  "picked": "chosen"
+}

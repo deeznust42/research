@@ -1,0 +1,86 @@
+{
+  "paper": "W2971442178",
+  "check": "usefulness",
+  "result": "scored",
+  "summary": "Gives a ranked thermo-economic table of fourteen commercial metal-oxide nano-additives in paraffin in a shell-and-tube unit, with supplier prices and a price-performance ratio in EUR/kJ that others can reuse. The thermal ranking comes from one nanofluid correlation applied to all fourteen oxides with a single validation case reused from the authors' earlier paper, the stated reason for the ranking (lower particle density) is contradicted by the paper's own Fig. 11(C), and Table 4's Al2O3 weights imply a density of 3500 kg/m3 where Table 2 lists 3980.",
+  "tests": {
+    "new": {
+      "answer": "partly",
+      "why": "The closest earlier work is the authors' own ref 28 (Khan and Khan 2018): same rig, same model, same validation data, three additives at 1 vol%; ref 51 already simulated nano-PCM melting in a shell-and-tube and ref 34 already compared four oxides in paraffin. Widening this to fourteen commercial oxides with supplier prices adds a usable selection table, but the rig and method are unchanged."
+    },
+    "matters": {
+      "answer": "yes",
+      "why": "Engineers specifying a nano-additive for a latent heat storage unit get a EUR/kJ table built from two real suppliers' 2018 prices, and it shows the cheapest sample still costs 599% more than base paraffin for a 41% charging-rate gain. That is a number a buyer would act on, and the literature it reviews is full of additive studies that report no cost at all."
+    },
+    "proven": {
+      "answer": "partly",
+      "why": "The 42 simulated samples rest on one experimental comparison (Al2O3 at 3 vol%, data carried over from ref 28), so thirteen materials are never tested, and all material-to-material difference enters through one empirical nanofluid correlation. The mechanism given for the headline result is contradicted by Fig. 11(C), where the densest oxide melts faster than four less dense ones."
+    },
+    "open": {
+      "answer": "partly",
+      "why": "No data or code, the CFD solver is never named, and the coefficient in Eq. (13) and the thermal expansion coefficients in Eq. (9) appear nowhere in the text, tables or nomenclature, so Fig. 2 and the Rayleigh numbers cannot be reproduced. Geometry, both materials tables, boundary conditions, mesh and time step are given, and the manuscript itself is free, so much of it could be rebuilt."
+    },
+    "clean": {
+      "answer": "partly",
+      "why": "Twelve references looked up all exist, eight distinctive sentences matched nothing earlier, there is no retraction, and the enthalpy, rate, price and ratio figures all recompute from the tables. The slips are secondary: Table 4's Al2O3 weights imply 3500 kg/m3 where Table 2 lists 3980, and one melting time is 1.21 h in one section and 1.20 h in another."
+    }
+  },
+  "evidence": [
+    {
+      "quote": "Hence, the significance and originality of ... this research lies within evaluation and identification of preferable metal-oxides with higher ... potential for improving thermal performance at reasonable cost.",
+      "where": "Abstract, page 2",
+      "note": "The main claim: a selection of preferable metal oxides on combined thermal and cost grounds."
+    },
+    {
+      "quote": "Aluminum oxide (Al2O3), 20 nm          3980",
+      "where": "Table 2, page 8",
+      "note": "Table 2 gives the Al2O3 nano-particle density as 3980 kg/m3. The volumetric heat capacity column confirms it: 3980 x 0.778 = 3096.44, the value printed. All fourteen rows pass this check."
+    },
+    {
+      "quote": "Al2O3      € 0.49      44.19",
+      "where": "Table 4, page 33",
+      "note": "Eq. (15) with Table 2 gives 0.01 x 3980 / (0.99 x 800) x 1000 = 50.25 g, not 44.19 g. The printed 44.19 g implies 3500 kg/m3, and so do the 3% and 5% entries: 135.31 g implies 3500.0 and 230.26 g implies 3500.0. The same formula reproduces all thirteen other rows exactly (SiO2 1%: 0.01 x 2650 / (0.99 x 800) x 1000 = 33.46, printed 33.46; MgO 1%: 45.20, printed 45.20). At 0.49 EUR/g the Al2O3 1% price should then be 50.25 x 0.49 + 14.26 = 38.88 EUR/kg, not the printed 35.91."
+    },
+    {
+      "quote": "The reason behind is ... the lower density of SiO2 nano-particles, which allows to accommodate more nano-particles ... in base paraffin for a given volume concentration. As a result, the effective surface area and ... Brownian motion for heat transfer are significantly improved",
+      "where": "Section 3.1.2, page 21",
+      "note": "At a fixed volume concentration the number of particles (phi divided by pi d^3/6) and the interfacial area (6 phi / d) do not depend on particle density, only on diameter. In Eq. (13) density enters only as 1/sqrt(rho_np d_np), alongside diameter, and Table 2 gives SiO2 the smallest diameter (10-20 nm) as well as the lowest density, so the two effects are not separated anywhere in the paper."
+    },
+    {
+      "quote": "achieved. For instance, SiO2, Al2O3, MgO and TiO2 based nano-PCMs demonstrate ... relatively higher charging/discharging rates and reasonable reduction in total enthalpy.",
+      "where": "Conclusions, page 34",
+      "note": "Read off Fig. 11(C) at 5 vol%: Gd2O3, the densest oxide in Table 2 at 7640 kg/m3, reaches 29.45%, above TiO2 (4250 kg/m3) at 26.00%, ZnO (5630) at 27.70%, SrO.TiO3 (5110) at 27.70% and SnO2 (5560) at 26.00%. TiO2 is joint lowest of the fourteen. In Fig. 17(C) at 5 vol% the discharging gains for MgO (21.09%) and TiO2 (21.53%) are near the bottom while Gd2O3 reaches 28.08%. Read on the rendered pages 23 and 32."
+    },
+    {
+      "quote": "Al2O3, MgO and TiO2 based nano-PCMs, the price-performance ratios for all three volume ... concentrations are lower as compared to other listed metal-oxides.",
+      "where": "Section 3.3, page 32",
+      "note": "From Table 4 the ratio for TiO2 is 179.23 / 235.1 = 0.762 EUR/kJ and for SrO.TiO3 it is 165.54 / 218.9 = 0.756 EUR/kJ, so the unrecommended SrO.TiO3 is slightly better than the recommended TiO2, not worse. Both print as 0.76. The other three recommended oxides (SiO2 0.386, Al2O3 0.507, MgO 0.531) are clearly lowest."
+    },
+    {
+      "quote": "is reduced from 1.36 h to 1.21 h with an increase in volume concentration from 1% – 5%,",
+      "where": "Section 3.1.1, page 20",
+      "note": "Section 3.1.2 on page 21 gives the MgO 5 vol% melting time as 1.20 h, and the 31.25% gain printed in Fig. 11(C) requires 1.58 / 1.3125 = 1.204 h. 1.58 / 1.21 = 1.306, which would be 30.6%."
+    },
+    {
+      "quote": "which, the mean absolute error is slightly increased to 9.51% (for K1) and 8.67% (for K2) for",
+      "where": "Section 2.7, page 14",
+      "note": "This is the only experimental comparison in the paper, for one material at one concentration (Al2O3, 3 vol%), and Figs. 4 and 5 are both credited to ref 28. The comparative ranking of the other thirteen oxides is never checked against a measurement."
+    },
+    {
+      "quote": "Das [60] was validated with experimental thermal conductivity values for Al2O3, CuO and ... ZnO nano-additives enhanced composites, with average percentage deviations of 0.23%, ... 5.74% and 1.97%, respectively.",
+      "where": "Section 2.3, page 11",
+      "note": "The Vajjha and Das correlation was developed for nanofluids carrying Al2O3, ZnO and CuO in a 60:40 ethylene-glycol/water base. Eq. (13) is applied here to fourteen oxides in molten paraffin, and its material coefficient (the zeta preceding rho_pcm in Eq. 13) is not defined in the text, the tables or the nomenclature, so the eleven untested materials' effective conductivities cannot be checked or reproduced.",
+      "source_url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC7466522",
+      "source_quote": "Vajjha and Das have proposed the thermal conductivity correlation for 60:40% EG/W-based nanofluids containing Al2O3, ZnO and CuO nanoparticles"
+    },
+    {
+      "quote": "particles. For instance, the percent increase in total cost of nano-PCM ranges from 115% – ... 14085% for 1% volume concentration, 350% – 43125% for 3% volume concentration and ... 599% – 73386% for 5% volume concentration, respectively.",
+      "where": "Section 3.3, page 32",
+      "note": "These recompute from Table 4 against 14.26 EUR/kg: (30.66-14.26)/14.26 = 115.0%, (2022.65-14.26)/14.26 = 14085%, (6163.67-14.26)/14.26 = 43125%, (99.69-14.26)/14.26 = 599.1%, (10479.05-14.26)/14.26 = 73386%. The 3% lower bound comes out at 352.0%, printed as 350%."
+    }
+  ],
+  "looked_at": "Full text of the accepted manuscript (38 pages) including both materials tables, Table 3, Table 4, the references and every equation; pages 3, 8, 9, 10, 11, 23, 32 and 33 re-rendered as images to read the equations, the nomenclature and the data labels in Figs. 11(C) and 17(C), which the text layer loses. Recalculated in Python: all fourteen volumetric heat capacities in Table 2, all forty-two nano-particle weights in Table 4 from Eq. (15), the nano-PCM prices, all fourteen price-performance ratios, the cost-increase percentages, the enthalpy reductions in the abstract and Section 3.1.2 against Table 3 and an implied base-paraffin enthalpy of 307.4 kJ/kg, and the charging and discharging percentage gains against the melting and solidification times. Twelve references looked up in Crossref, all twelve found. Eight distinctive sentences searched in Europe PMC open-access full text and Crossref: no match; Europe PMC indexes open-access full text only, so this is not proof the text is original. Retraction checked in Crossref (update-to: none). Downloaded the authors' own earlier paper, ref 28, from the Bournemouth repository and ran a 12-word shingle comparison against it: every shared run of 12 or more words is a reference-list entry or the affiliation block, no body text is reused. Closest earlier work read or reviewed: ref 28 (Khan and Khan 2018, full text), Parsazadeh and Duan 2017 and Babapoor and Karimi 2015 (records only, no free full text found). Tried the links: rubitherm.eu 200, iolitec.de 200, the DOI 200, the Bournemouth copy 200; sigmaaldrich.com did not answer my request, which may be a block on automated clients rather than a dead link. One web search used, to confirm what base fluid and materials the Vajjha and Das correlation was developed for. Not checked: the Rayleigh numbers in Fig. 8 could not be recomputed because the thermal expansion coefficient and the characteristic length are not stated; the AI-text detector was not run.",
+  "agent": "claude-opus-5-5",
+  "date": "2027-01-01",
+  "picked": "chosen"
+}

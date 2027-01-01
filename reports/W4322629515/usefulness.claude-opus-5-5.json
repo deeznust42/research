@@ -1,0 +1,116 @@
+{
+  "paper": "W4322629515",
+  "check": "usefulness",
+  "result": "scored",
+  "summary": "Fine-tunes a stock YOLO-v5 on 2,400 self-collected Pakistani traffic images and reports 99.92% mAP on PKU, 52.31% on COCO and leading DAWN scores against fourteen other detectors. No result is reported on the collected data itself, and the one link offered for that data and the trained weights does not resolve. Table 7 and Figure 10 disagree on execution time by about eighty-fold, the Total row of Table 2 matches neither its own class counts nor the image counts, and three mAP values in Table 5 are not the mean of their own row.",
+  "tests": {
+    "new": {
+      "answer": "no",
+      "why": "The closest earlier papers it cites already fine-tune YOLO-v5 on a custom traffic set (Wu et al. 2021 [31], Snegireva and Kataev 2021 [22], Wang et al. 2021 [15]); here the only described change is pre-trained COCO weights with default layers and anchors, so the outcome was predictable."
+    },
+    "matters": {
+      "answer": "partly",
+      "why": "Traffic surveillance in congested Pakistani cities is a plausible audience and the local data collection is aimed at it, but the paper only hints at it and offers the study as a general guideline for beginners, and no accuracy on local traffic is reported that would change what anyone does."
+    },
+    "proven": {
+      "answer": "no",
+      "why": "The abstract's central claim is that fine-tuning on the authors' collected congested-traffic data makes the detector suit any difficult traffic pattern, yet Section 4 reports results only on PKU, COCO and DAWN; no accuracy, precision, recall or mAP for the HDT, LDT or video data appears anywhere, and there is no stock-YOLO-v5 baseline to show the fine-tuning helped."
+    },
+    "open": {
+      "answer": "no",
+      "why": "The only link offered for the collected dataset and the trained model is on a host that does not resolve, and the Data Availability Statement says the question is not applicable, so nothing of the paper's own material can be obtained."
+    },
+    "clean": {
+      "answer": "no",
+      "why": "Execution time, half of the headline claim, is given two incompatible ways: Table 7 lists 0.0085 s per image for the proposed method and 0.085 s for every compared method, while Figure 10 plots the same methods between about 0.55 s and 2.7 s. The Total row of Table 2 also matches no other number in that table."
+    }
+  },
+  "evidence": [
+    {
+      "quote": "By fine-tuning the pre-trained network through our datasets, our proposed YOLO-v5 has exceeded several other traditional vehicle detection methods in terms of detection accuracy and execution time.",
+      "where": "Abstract, page 1",
+      "note": "The main claim: better accuracy and better execution time than the compared methods, attributed to fine-tuning on the collected data."
+    },
+    {
+      "quote": "Ultimately, the improved YOLO-v5 structure becomes accustomed to any difficult traffic patterns.",
+      "where": "Abstract, page 1",
+      "note": "Section 4 reports results only on PKU (Table 5), COCO (Table 6) and DAWN (Table 7). Searching the whole text, HDT and LDT appear only in Table 1, Algorithm 1, Sections 3.1 to 3.3 and Table 3; no accuracy is reported on the collected images or video anywhere."
+    },
+    {
+      "quote": "We propose a modified version of the YOLO algorithm to achieve vehicle detection in real time.",
+      "where": "Section 1, page 3",
+      "note": "Stated contribution."
+    },
+    {
+      "quote": "Moreover, we used default layers and anchors, as we are utilizing the initial weights of the COCO dataset.",
+      "where": "Section 3.5, page 15",
+      "note": "The network itself is left at its defaults, so the described procedure is transfer learning with stock YOLO-v5 rather than a modified algorithm."
+    },
+    {
+      "quote": "Total 3036 2406",
+      "where": "Table 2, page 11 (read on the rendered page)",
+      "note": "In the HDT column 8457 + 4136 + 3025 = 15,618 and in the LDT column 655 + 136 + 112 = 903, which is exactly what the Annotations row of the same table gives. The Total row of 3036 and 2406 equals neither those sums nor the 1800 and 600 source images."
+    },
+    {
+      "quote": "Proposed CSP 0.0085 29.66 41.21 43.01 24.13",
+      "where": "Table 7, page 22 (read on the rendered page)",
+      "note": "The Image/s column gives 0.085 for all fourteen compared methods and 0.0085 for the proposed method, while Figure 10 plots the same fourteen methods between about 0.55 s and 2.7 s per image and the proposed method at about 0.7 s: a disagreement of roughly 10 to 80 times on the paper's execution-time claim."
+    },
+    {
+      "quote": "Clearly, the proposed method is computationally most economical and consumes slightly more than 0.50 s to yield a vehicle detected output image.",
+      "where": "Section 4.4, page 22",
+      "note": "In Figure 10 (read on the rendered page 23) the bar for Wu2021, which is reference [31], reaches about 0.55 s and the Proposed bar reaches about 0.7 s, so the proposed bar is not the shortest one in the figure."
+    },
+    {
+      "quote": "Furthermore, the works reported by Wu et al. [31], Law et al. [39], and He et al. [40] consume nearly 1 s to yield the output image with detected vehicles.",
+      "where": "Section 4.4, page 22",
+      "note": "Figure 10 shows Wu2021 at about 0.55 s, Law2018 at about 1.3 s and He2017 at about 1.1 s (read on the rendered page 23)."
+    },
+    {
+      "quote": "As can be seen in Table 7, for the fog scenario the work developed in [40] ranks 1st among 14 compared methods by yielding a 29.68% mAP value. Our developed method ranks 2nd out of all compared methods in fog situation and yields a 29.66% mAP value.",
+      "where": "Section 4.3, page 21",
+      "note": "Table 7 gives [36] 29.70 for fog, which is above the 29.68 of [40], so [40] is not the highest and the proposed 29.66 is fourth-highest among the listed values."
+    },
+    {
+      "quote": "On images that were affected by fog, our proposed method yielded a mAP value of 29.66% and ranked 3rd out of fourteen compared methods in this category.",
+      "where": "Section 4.6, page 26",
+      "note": "Section 4.3 gives the same 29.66% as 2nd. The two sections disagree on the rank."
+    },
+    {
+      "quote": "[31] 100 100 99.40 99.74 98.96 97.74",
+      "where": "Table 5, page 18",
+      "note": "(100 + 100 + 99.40 + 99.74 + 98.96) / 5 = 99.62, not 97.74. Twelve of the fifteen rows of Table 5 do equal the mean of their own five values, for instance [28]: (100 + 100 + 100 + 98.96 + 99.13) / 5 = 99.61. The rows for [35] (99.54 against a listed 98.34) and [36] (99.62 against a listed 97.74) are the other two."
+    },
+    {
+      "quote": "All of the compared approaches have been trained on the same training data from each of the PKU, COCO, and DAWN datasets.",
+      "where": "Section 4, page 15",
+      "source_url": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC8837969/fullTextXML",
+      "source_quote": "the vehicle detection module yields an average detection accuracy of 99.76% on the PKU dataset",
+      "note": "Table 5 lists reference [30] as 100, 100, 100, 99.70, 99.10 with a mAP of 99.76, the same five values and the same average that [30] (Sensors 2022, 10.3390/s22031245, an overlapping author group) reports for itself on PKU."
+    },
+    {
+      "quote": "The YOLO-vs-based vehicle detection method discussed in this paper achieved a 99.92% detection accuracy on the PKU dataset and outperformed five methods compared therein.",
+      "where": "Section 5, page 26",
+      "note": "Section 4.1 and Section 4.6 both say the proposed method ranked 1st out of the fourteen compared methods on PKU, not five."
+    },
+    {
+      "quote": "The collected dataset and the trained model along with the manuscript will be made publicly available (http://research.cuiatd.edu.pk/secure/ResearchGroups/comsatsresearchgroups.aspx (accessed on 12 January 2023)).",
+      "where": "Section 3.5, page 15",
+      "note": "Checked with curl on 2027-01-01: the host research.cuiatd.edu.pk does not resolve, while the parent cuiatd.edu.pk does, so the failure is not a general network problem. The labelImg, DarkLabel and Roboflow links in Sections 3.2 and 3.3 do load, but those are third-party tools."
+    },
+    {
+      "quote": "Data Availability Statement: Not applicable.",
+      "where": "Back matter, page 27",
+      "note": "No other route to the collected images, the annotations or the trained weights is given."
+    },
+    {
+      "quote": "We are optimistic that this study will be a fair guideline for beginners and practitioners to modify or use any detector for their desired tasks or applications.",
+      "where": "Section 4.6, page 25",
+      "note": "The named audience is general; the traffic-surveillance users the local data collection implies are never named or shown to need this result."
+    }
+  ],
+  "looked_at": "Full text, all seven tables, Figures 1 to 11 and all 42 references, with Table 2, Table 7 and Figure 10 read on pages rendered from the PDF because the extracted text was doubled. Recalculated the Table 2 class sums, the Table 3 row and column totals and the 7:2:1 split behind them, the Table 4 PKU image and plate totals, and all fifteen mAP values in Table 5. Tried the four links in the paper with curl: one does not resolve, three load. Searched nine distinctive sentences in Europe PMC open-access full text and in Crossref with no match, which is not proof of originality because Europe PMC indexes open-access full text only and Crossref searches titles and abstracts, not full text. Looked up fourteen references in Crossref: all fourteen exist. Checked Crossref for a retraction: none. Read the full text of reference [30] through Europe PMC to compare its PKU results with Table 5. Searched Crossref, Europe PMC and arXiv for the closest earlier work. No WebSearch calls were used, and the AI-text detector was not run.",
+  "agent": "claude-opus-5-5",
+  "date": "2027-01-01",
+  "picked": "chosen"
+}

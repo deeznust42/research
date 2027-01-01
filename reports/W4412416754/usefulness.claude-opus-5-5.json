@@ -1,0 +1,127 @@
+{
+  "paper": "W4412416754",
+  "check": "usefulness",
+  "result": "scored",
+  "summary": "Gives a TCN-LSTM classifier on the public OpenNeuro ds004504 EEG set with re-cut frequency bands and SHAP band-importance plots, and shows re-cut bands beat standard bands in the same pipeline (80.34% vs 63.03%). The headline 99.7% binary accuracies come from a random 80/10/10 split of 6-second epochs that overlap by 50%, with no split by person, so they cannot be read as diagnostic accuracy. Class sizes also disagree between Table 6 and Figure 4d, and between Figure 4b and the other matrices.",
+  "tests": {
+    "new": {
+      "answer": "partly",
+      "why": "The closest earlier work is Miltiadous 2021 (relative band power plus classifiers on this same dataset), Miltiadous 2023 DICE-net (band power and coherence, 83.28%) and Chen 2023 (80.23% three-class); this paper's 80.34% three-class matches Chen almost exactly, so the new part is only the re-cut bands plus SHAP, and the re-cut vs standard band comparison does still tell you something."
+    },
+    "matters": {
+      "answer": "partly",
+      "why": "Clinicians reading EEG for dementia are a plausible audience and the paper argues transparency is needed in healthcare, but no clinician group is named with an evidenced need, there is no external validation, and a model evaluated on overlapping epochs from one 88-person dataset would not change what anyone does."
+    },
+    "proven": {
+      "answer": "no",
+      "why": "The 99.7% binary accuracy rests on a random 80/10/10 split and 5-fold cross-validation over 6-second epochs that overlap by 50%, with no mention of keeping one person's epochs out of the test set, and the paper's own reference 15 reports that on this dataset epoch-level k-fold gives above 90% while leave-one-patient-out gives 78.5%."
+    },
+    "open": {
+      "answer": "partly",
+      "why": "Both dataset links in the availability statement answer HTTP 200 today, but they point to someone else's public dataset; no code, trained model or extracted features are posted, the article page carries no supplementary file, and the statement sends further inquiries to the corresponding author, so the work could only be rebuilt with effort from Table 1 and Section 3.6."
+    },
+    "clean": {
+      "answer": "partly",
+      "why": "All four accuracies recompute from the confusion matrices and Table 1's parameters sum to 131,587, but Table 6 gives the healthy support as 1,596 where Figure 4d and that table's own precision and recall give 1,106, and the accuracy cited for reference 16 appears as three different numbers; 20 references exist, 8 sentences were searched with no match, no retraction."
+    }
+  },
+  "evidence": [
+    {
+      "quote": "The model achieves high classification accuracies of 99.7% for binary tasks and 80.34% for multi-class classification.",
+      "where": "Abstract, page 1",
+      "note": "The main claim."
+    },
+    {
+      "quote": "Training, validation, and test data sets were split into 80%, 10%, and 10% of the total data set.",
+      "where": "Section 3.4, page 5",
+      "note": "The split is over epochs. The word subject, patient or participant never appears in connection with the split anywhere in the paper."
+    },
+    {
+      "quote": "EEG signals are segmented into epochs, each 6 s in length and sharing a 50% overlap",
+      "where": "Section 3.3, page 4",
+      "note": "With a 50% overlap and a random epoch split, neighbouring test epochs share three seconds of signal with training epochs from the same recording."
+    },
+    {
+      "quote": "In this paper, a 5-fold cross-validation methodology was employed to validate the proposed model.",
+      "where": "Section 4.4, page 11",
+      "note": "The cross-validation is over the same epochs, so it does not remove the overlap between train and test."
+    },
+    {
+      "quote": "one-subject-out (LOSO) cross-validation and 100% with 10fold cross-validation",
+      "where": "Section 2, page 2",
+      "note": "The paper's own related work records a cited study scoring 92.01% under leave-one-subject-out and 100% under 10-fold on EEG, so the difference between the two protocols is noted in the paper but not applied to its own results."
+    },
+    {
+      "quote": "In EEG classification tasks, relative band power (RBP) (15) is often extracted",
+      "where": "Section 3.3, page 3",
+      "note": "Reference 15 uses the same dataset and the same feature family and reports that epoch-level k-fold inflates accuracy far above leave-one-patient-out.",
+      "source_url": "https://europepmc.org/article/MED/34441371",
+      "source_quote": "its accuracy, sensitivity and specificity results for almost all classification problems with almost all classification algorithms were above 90%, far above the accuracy achieved by leave-one-patient out cross validation. This can be explained by the fact that epochs of the same subject were both in the test set and the training set"
+    },
+    {
+      "quote": "Support                         1597                        1596",
+      "where": "Table 6, page 9",
+      "note": "Figure 4d shows the healthy row as 1 + 1,105 = 1,106, and Table 6's own healthy precision 0.9937 and recall 0.9991 give 1105/1112 = 0.9937 and 1105/1106 = 0.9991, so the healthy support there is 1,106, not 1,596."
+    },
+    {
+      "quote": "Support                         2,983                              1,596",
+      "where": "Table 4, page 7",
+      "note": "Alzheimer 1,876 (Figure 4c) plus frontotemporal 1,597 (Figure 4d) is 3,473, not 2,983; healthy is 1,106 in Figures 4a and 4d, not 1,596. The total 4,579 is the same, so 490 cases sit in a different class in this task than in the other three."
+    },
+    {
+      "quote": "Just one healthy case out of 1,106 is incorrectly categorized as frontotemporal",
+      "where": "Section 4.2, page 9",
+      "note": "The text agrees with Figure 4d (1,106 healthy), which is what contradicts the 1,596 printed in Table 6."
+    },
+    {
+      "quote": "Healthy                      0.67            0.58                 0.62                     0.58                       0.86                      1,876",
+      "where": "Table 8, page 10",
+      "note": "The healthy test set is 1,106 in Figure 4a, so the 1,876 healthy cases scored after SMOTE include generated samples; Table 9 likewise reports support 1876 for both classes."
+    },
+    {
+      "quote": "which achieves high performance with 98.24% accuracy in dementia detection using multichannel spatiotemporal EEG signals",
+      "where": "Section 2, page 2",
+      "note": "Section 4.6 gives the same cited model as 88.00% and 92.25% and 97.59%, Table 14 gives 97.59%, and the cited source's own abstract gives 99.29%, 99.65% and 92.25%.",
+      "source_url": "https://europepmc.org/article/MED/38826665",
+      "source_quote": "The STEADYNet outperforms existing automatic dementia detection methods with accuracies of 99.29% , 99.65% , and 92.25% for Alzheimer's disease, mild cognitive impairment, and frontotemporal dementia, respectively."
+    },
+    {
+      "quote": "The study (19) utilized a CNN with pre-trained weights, achieving an accuracy of 82.30%.",
+      "where": "Section 4.6, page 11",
+      "note": "Table 14 lists the same study at 80.23%, which is the figure in that study's abstract; the two places disagree.",
+      "source_url": "https://europepmc.org/article/MED/37841680",
+      "source_quote": "our proposed method attains an impressive 80.23% classification accuracy in distinguishing between AD, Frontotemporal dementia (FTD), and Normal Control (NC) subjects"
+    },
+    {
+      "quote": "No prior research utilized explainable AI (XAI) or lightweight models.",
+      "where": "Section 4.6, page 11",
+      "note": "Explainable machine learning for Alzheimer's and frontotemporal dementia from EEG was published earlier, for example Lal et al. 2023.",
+      "source_url": "https://doi.org/10.36227/techrxiv.23992554",
+      "source_quote": "Leveraging SVD Entropy and Explainable Machine Learning for Alzheimer's and Frontotemporal Dementia Classification"
+    },
+    {
+      "quote": "The standard RBP method achieved an accuracy of 63.03% in the multiclass classification task, whereas the modified RBP reached 80.34%.",
+      "where": "Section 4.5, page 11",
+      "note": "This comparison is the clearest new result, but it is measured under the same epoch-level protocol as everything else."
+    },
+    {
+      "quote": "the Healthy class, which showed reduced recall (35%) and F1-score (47%) as a result of data imbalance",
+      "where": "Section 6, page 16",
+      "note": "Recall 0.35 on healthy comes from Figure 4a: 392 of 1,106 healthy epochs correct, 392/1106 = 0.354. Overall three-class accuracy (1693+1594+392)/4579 = 0.8034, which matches Table 7."
+    },
+    {
+      "quote": "The original contributions presented in the study are included in the article/supplementary material, further inquiries can be directed to the corresponding author.",
+      "where": "Data availability statement, page 16",
+      "note": "The article page carries no supplementary file and no code link; the two dataset DOIs given next to this sentence both resolve with HTTP 200."
+    },
+    {
+      "quote": "it uses 514.01 KB of memory, making it suitable for deployment on edge medical devices for real-time mental disorder detection",
+      "where": "Section 3.6, page 6",
+      "note": "The parameter counts in Table 1 sum to exactly 131,587, matching Table 2; no on-device timing or memory measurement is reported."
+    }
+  ],
+  "looked_at": "Read the full PDF text, all 14 tables and the text of every figure, and read the rendered page 8 image to take the four confusion matrices off Figure 4. Recomputed 19 F1 values from the printed precision and recall, the four task accuracies from the confusion matrices, the three-class accuracy, and the Table 1 parameter sum against Table 2. Searched 8 distinctive sentences in Europe PMC open-access full text and Crossref: only this paper came back. Looked up all 20 references that carry a DOI in Crossref; all 20 exist and none is flagged as updated. Checked Crossref and Europe PMC for a retraction: none. Tried both data DOIs and the article page with curl (HTTP 200; no supplementary file, no code link). Ran four related-work searches, read the full text of Miltiadous 2021 and the abstracts of the STEADYNet, Chen and Ma papers used in Table 14. No WebSearch calls were used. Limits: Europe PMC holds open-access full text only, so the matching-text search cannot cover closed work, and references 3 and 22 carry no DOI and were not looked up.",
+  "agent": "claude-opus-5-5",
+  "date": "2027-01-01",
+  "picked": "chosen"
+}

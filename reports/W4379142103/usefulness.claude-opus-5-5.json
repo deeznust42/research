@@ -1,0 +1,131 @@
+{
+  "paper": "W4379142103",
+  "check": "usefulness",
+  "result": "scored",
+  "summary": "Gives four off-the-shelf regression models for the cast and direction-wise flexural and the tensile strength of 3D-printed concrete, trained on 77 and 49 mix designs compiled from published studies, whose DOIs are listed in the working supplementary file. The headline claim that the SVM model is the most accurate is contradicted by the paper's own Table 4 and by the numbers printed in its conclusion, where the Gaussian Process Regressor scores higher for printed flexural strength in both directions. The results text and the tables also report different values for the same models.",
+  "tests": {
+    "new": {
+      "answer": "partly",
+      "why": "The closest earlier papers (Izadgoshasb et al. 2021, 10.3390/app112210826; Bagheri and Cremona 2020, 10.1039/d0ma00036a; Jayasudha et al. 2022, 10.3390/pr10061158) fit standard regressors to small literature-built sets for compressive or polymer tensile strength, so flexural strength by print direction is a real addition, but the method is off-the-shelf and the result predictable."
+    },
+    "matters": {
+      "answer": "partly",
+      "why": "Mix designers for 3D concrete printing are a real group and the cited literature does document the trial-and-error mix-design bottleneck, but what is delivered is a model comparison on 77 and 49 rows, with no model, code or dataset released and validation mixes drawn from the same dataset, so nobody can act on it."
+    },
+    "proven": {
+      "answer": "partly",
+      "why": "The models are trained and scored on held-out test sets with R2 around 0.88 to 0.90 for flexural strength, which supports the general claim, but the abstract's claim that SVM beat the other models is not carried for printed flexural strength in either direction, and the six validation mixes were taken from the dataset itself, so the claim of robustness on novel data is not shown."
+    },
+    "open": {
+      "answer": "partly",
+      "why": "The dataset is offered only on request, but the Supplementary Materials link returns a working file listing 22 source DOIs and the fitted decision trees, so the dataset could be rebuilt with effort; no code is provided."
+    },
+    "clean": {
+      "answer": "no",
+      "why": "The conclusion lists the Gaussian Process Regressor's R2 above SVM's for both printed directions and then states SVM is highest, and Section 3.1.4 reports different values from Tables 3 and 4 for the same models on the same test sets, so two places disagree on which model is most accurate."
+    }
+  },
+  "evidence": [
+    {
+      "quote": "the SVM model performed better than other models",
+      "where": "Abstract, page 1",
+      "note": "The main claim of the paper."
+    },
+    {
+      "quote": "For the case of printing in Direction 1, the Coefficient of Relation (R2_score) for SVM is 0.8936, while for DTR, GPR, and XGBOOS, it is 0.7253, 0.8997, and 0.8571, respectively. Similarly, for printing in Direction 2, the Coefficient of Relation (R2_score) for SVM is 0.8785, while for DTR, GPR, and XGBOOS, it is 0.7166, 0.8919, and 0.8237, respectively. The highest value of R2 of SVM compared to other techniques indicates better data fitting to the regression model.",
+      "where": "Section 4 Conclusions, page 24",
+      "note": "The numbers in the same sentence give GPR 0.8997 above SVM 0.8936 for Direction 1 and GPR 0.8919 above SVM 0.8785 for Direction 2, the opposite of the sentence that follows them."
+    },
+    {
+      "quote": "0.8586     2.8223   7.9658       1.7799     0.8997   2.5521      6.5136    1.6653   0.8919   2.2298    4.9724    1.5179",
+      "where": "Table 4, Gaussian Process Regressor row, page 17",
+      "note": "For both printed directions GPR beats the best SVM row (degree 5: R2 0.8936 and 0.8785, RMSE 2.6284 and 2.3643, MAE 1.6899 and 1.6301) on R2 and RMSE, and on MAE in Direction 2. Read on the rendered page."
+    },
+    {
+      "quote": "the best results for tensile were on a linear kernel (R2 of 0.8454), MAE of 0.6108, MSE of 0.6603 MPa, and RMSE of 0.8126",
+      "where": "Section 3.1.4, page 21",
+      "note": "Table 3 gives the linear kernel 0.8893, 0.6877, 0.4729, 0.5168; the four values quoted here are the degree 5 polynomial row of the same table."
+    },
+    {
+      "quote": "Kernel = “linear”                 0.8893      0.6877          0.4729   0.5168",
+      "where": "Table 3, SVM linear row, page 16",
+      "note": "0.8893 is the highest tensile R2 in Table 3, not the 0.8454 the text calls the linear-kernel result. Read on the rendered page."
+    },
+    {
+      "quote": "For flexural, the Gaussian Process Regressor had results comparable to the best, with R2 of 0.8265, 0.87778, and 0.8673 and RMSE of 3.1262 MPa, 2.8174 MPa, and 2.4701 MPa for Casted, Direction 1, and Direction 2.",
+      "where": "Section 3.1.4, page 21",
+      "note": "Table 4 gives the same model 0.8586, 0.8997, 0.8919 and RMSE 2.8223, 2.5521, 2.2298. With the table's numbers GPR beats SVM in both printed directions; with the text's numbers it does not."
+    },
+    {
+      "quote": "it had the worst results among all models on the tensile dataset, with an R2 of -0.61268 and RMSE of 2.62509 MPa",
+      "where": "Section 3.1.4, page 21",
+      "note": "Table 3 gives the same model -0.8156 and 2.7853 for the same test set."
+    },
+    {
+      "quote": "Similarly, as indicated in Tables 3 and 4, the lowest RMSE, MSE, and MAE value for SVM indicated less deviation of predicted values from the actual values.",
+      "where": "Section 4 Conclusions, page 24",
+      "note": "In Table 4 the lowest RMSE and MSE for Direction 1 and Direction 2 belong to GPR (2.5521 and 2.2298), and the lowest MAE in Direction 1 to XGBoost (1.6562)."
+    },
+    {
+      "quote": "six mix designs were selected from the dataset to conduct the validation",
+      "where": "Section 3.3, page 22",
+      "note": "Table 6 lists five tensile test mixes and no reported tensile strengths, while Figure 12d shows six tests; the mixes also come from the dataset the models were fitted on."
+    },
+    {
+      "quote": "Diameter (micrometer)                 39                 40                 30                  23                200            0.12",
+      "where": "Table 7, page 23",
+      "note": "Table 2 gives the fibre diameter range of the flexural dataset as 11.2 to 200 micrometres, so 0.12 falls outside it. Read on the rendered page."
+    },
+    {
+      "quote": "Print Speed mm/s                   110                150                  0                 450                 30              15",
+      "where": "Table 7, page 23",
+      "note": "Table 2 gives the flexural print speed range as 10 to 450 mm/s, so 0 falls outside it. Read on the rendered page."
+    },
+    {
+      "quote": "Diameter of Fibers         µm           11.2–200            11.2–300             47.3              31.59              56.05              38.5",
+      "where": "Table 2, page 13",
+      "note": "The stated range the two Table 7 values are compared against."
+    },
+    {
+      "quote": "ML-based predictive models for the flexural and tensile strength of 3D-printed concrete do not exist in the literature.",
+      "where": "Section 4 Conclusions, page 24",
+      "note": "Table 1 of the same paper lists Zhang et al., 2019 predicting tensile strength of printed material and the introduction cites Jayasudha et al., 2022 for the same."
+    },
+    {
+      "quote": "Jayasudha et al., 2022 employed ANN and Decision Tree Regression to predict the tensile strength of printed elements",
+      "where": "Section 1 Introduction, page 4",
+      "note": "Cited by the paper itself, against the novelty sentence in the conclusions."
+    },
+    {
+      "quote": "Additionally, 49 mix designs were examined to develop a model for tensile strength [117–122,129,132–135].",
+      "where": "Section 2.2, page 10",
+      "note": "Those reference numbers are machine-learning method sources ([117] a textbook on machine learning, [119] on decision trees, [129] on support vector machines, [132-135] on ordinary concrete strength), not 3D-printing mix studies; the supplementary file lists the real source DOIs."
+    },
+    {
+      "quote": "The obtained performance results exhibit a high level of excellence and are deemed suitable for predictive purposes, surpassing the results of previous research studies.",
+      "where": "Section 3.1, page 17",
+      "note": "Table 1 of the same paper reports a correlation coefficient of 0.96 for Izadgoshasb et al., 2021 and 0.93 for Charrier et al., 2022; no comparison is made anywhere in the paper."
+    },
+    {
+      "quote": "The data used in this research paper will be made available upon request.",
+      "where": "Data Availability Statement, page 26",
+      "note": "The compiled dataset and the code are not published."
+    },
+    {
+      "quote": "The following supporting information can be downloaded at: https://www.mdpi.com/article/10.3390/ma16114149/s1",
+      "where": "Supplementary Materials, page 26",
+      "source_url": "https://www.mdpi.com/article/10.3390/ma16114149/s1",
+      "source_quote": "materials-2353812-supplementary.pdf",
+      "note": "Downloaded on 2027-01-01: HTTP 200, a 469 KB archive holding a 499 KB PDF with the fitted decision trees and a table of 22 source DOIs."
+    },
+    {
+      "quote": "the data points were carefully selected from 25 studies from the available literature",
+      "where": "Section 4.1, page 25",
+      "note": "The supplementary DOI table lists 22 distinct DOIs."
+    }
+  ],
+  "looked_at": "Full text, all seven tables, the equations and Figures 12a to 12d read on pages rendered from the PDF at 120 to 300 dpi, the supplementary archive downloaded and read, eight distinctive sentences searched with Crossref and Europe PMC open-access full text (no match outside this paper), eleven references looked up in Crossref (nine found; Gupta 2007 in World Academy of Science proceedings and Dauji 2016 in Int. J. Concr. Technol. are not indexed there, and Taffese et al. 2015 is an ESANN proceedings paper), a Crossref update-to and Europe PMC retraction check (none), RMSE, MSE and the sensitivity ranks recomputed in Python for every row of Tables 3, 4 and 5, and six searches for earlier work. Europe PMC holds open-access full text only, so the empty phrase searches are not proof of originality; the data link could not be tested because the data is offered only on request.",
+  "agent": "claude-opus-5-5",
+  "date": "2027-01-01",
+  "picked": "chosen"
+}

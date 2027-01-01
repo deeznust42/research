@@ -1,0 +1,103 @@
+{
+  "paper": "W3012192396",
+  "check": "usefulness",
+  "result": "scored",
+  "summary": "Gives a skin lesion segmentation pipeline that puts a ResNet-50 encoder in front of a U-Net decoder and adds Telea inpainting for hair removal, reporting a Jaccard Index of 0.772 on the ISIC-2017 test set and 0.854 on PH2, above the challenge's top five. Both halves are earlier work the paper itself cites, and the hair-removal gain is 0.763 to 0.772 on a single run, described as significant. No code, weights or data link. The text and Table 7 disagree on a baseline, and the PH2 Dice of 0.924 is higher than the paper's own Jaccard of 0.854 allows.",
+  "tests": {
+    "new": {
+      "answer": "partly",
+      "why": "Each half is earlier work the paper cites: Guth and de Campos (arXiv:1811.11314, 2018) pair a ResNet-34 encoder with a U-Net decoder on ISIC data, and reference 44 is Telea's 2004 inpainting, with hair removal by inpainting already in references 14 and 25. What is added is the measured size of the hair-removal gain, 0.763 to 0.772."
+    },
+    "matters": {
+      "answer": "partly",
+      "why": "Dermoscopy CAD builders and the ISIC challenge community are a real audience for lesion segmentation and the paper names the clinical setting, but 0.007 Jaccard over the challenge winner, with no released code, weights or clinical evaluation, is too narrow to change what any of them do."
+    },
+    "proven": {
+      "answer": "partly",
+      "why": "The headline 0.772 and 0.854 agree with the tables, but the abstract calls the inpainting gain significant on the strength of one run, 0.763 versus 0.772, with no repeats or test, and Table 6 is set against the ISIC-2017 leaderboard without saying whether the challenge's thresholded Jaccard was used."
+    },
+    "open": {
+      "answer": "partly",
+      "why": "The paper gives no data, code, weights or availability statement of its own; both datasets are third-party, with ISIC-2017 still downloading from challenge.isic-archive.com and PH2's original host now 404, and Tables 1 to 3 give enough architecture and hyperparameters for a rebuild with effort."
+    },
+    "clean": {
+      "answer": "partly",
+      "why": "Small slips only: the text gives Mask-RCNN 0.839 and 0.907 where Table 7 gives 0.830 and 0.904, the PH2 Dice of 0.924 is above the 0.9213 implied by its own Jaccard of 0.854, a reference label differs between text and Table 5, and Equation (1) reverses the sentence before it. Main numbers agree, nine sentences matched nothing else, 10 of 12 references were found, and it is not retracted."
+    }
+  },
+  "evidence": [
+    {
+      "quote": "Our proposed model attained a Jaccard Index of 0.772 on the ISIC 2017 test set and 0.854 on the PH2 dataset, which are comparable results to the current available state-of-the-art techniques.",
+      "where": "Abstract, page 1",
+      "note": "The main claim. Table 5 and Table 7 carry the same two numbers."
+    },
+    {
+      "quote": "Moreover, we also used image inpainting for hair removal, which improved the segmentation results significantly.",
+      "where": "Abstract, page 1",
+      "note": "The only measurement behind this is the single pair in Table 4."
+    },
+    {
+      "quote": "A Jaccard of 0.763 (as shown in Table 4) was achieved when the inpainting algorithm was not employed to remove the hair structures from the images, which improved considerably to 0.772 with the implementation of the preprocessing technique.",
+      "where": "Section 4.1, page 9",
+      "note": "0.772 - 0.763 = 0.009, from one training run each, with no repeats, spread or statistical test reported anywhere in the paper."
+    },
+    {
+      "quote": "Another framework, Mask-RCNN attained a JI of 0.839 and a DC of 0.907 on the PH2 dataset.",
+      "where": "Section 4.3, page 11",
+      "note": "Read on the rendered page 11 as well as in the text layer."
+    },
+    {
+      "quote": "Mask-RCNN                 0.830                  0.904",
+      "where": "Table 7, page 11",
+      "note": "The table gives 0.830 and 0.904 for the same method the text on the same page gives as 0.839 and 0.907. A comparison baseline, not the paper's own result."
+    },
+    {
+      "quote": "Res-Unet (Proposed)             0.854                  0.924",
+      "where": "Table 7, page 11",
+      "note": "Dice and Jaccard are tied: 2 x 0.854 / (1 + 0.854) = 0.9213, and for per-image averaging the mean Dice can only be lower still, so 0.924 is above the ceiling its own Jaccard sets. The other four rows of Tables 5 and 7 all sit below their ceilings."
+    },
+    {
+      "quote": "In addition, we propose our own novelty within the already available techniques which greatly increases the segmentation accuracy, which is image inpainting.",
+      "where": "Section 1, page 2",
+      "note": "The inpainting algorithm used is reference 44, Telea 2004; the paper's own references 14 and 25 are earlier hair removal from dermoscopic images."
+    },
+    {
+      "quote": "Frederico Guth et al. [41] introduced a U-Net 34 architecture that merged insights from U-Net and ResNet.",
+      "where": "Section 1.1.2, page 4",
+      "note": "The paper's own description of the closest earlier architecture; this work swaps ResNet-34 for ResNet-50.",
+      "source_url": "https://arxiv.org/abs/1811.11314",
+      "source_quote": "In this paper we approach the problem of skin lesion segmentation using a convolutional neural network based on the U-Net architecture."
+    },
+    {
+      "quote": "FCN-8s [48] achieved a JI (0.696) and DC (0.783), respectively.",
+      "where": "Section 4.1, page 10",
+      "note": "Table 5 on the same page labels the same row FCN-8s [47]; reference 47 is the Shelhamer FCN paper and 48 is the U-Net paper, so the text label is the one that is off."
+    },
+    {
+      "quote": "Thapar, S. Study and implementation of various morphology based image contrast enhancement techniques. Int. J. Comput. Bus. Res. 2012, 128, 2229-6166.",
+      "where": "Reference 45, page 13",
+      "source_url": "https://api.crossref.org/works?query.bibliographic=Study+and+implementation+of+various+morphology+based+image+contrast+enhancement+techniques",
+      "source_quote": "No match found",
+      "note": "One of two of the twelve references looked up that Crossref does not hold; the other is reference 20, a 2014 conference item. The digits given as pages, 2229-6166, are the journal's ISSN."
+    },
+    {
+      "quote": "ROC is a plot between the true positive rate (Sensitivity) as a function of false positive rate (Specificity) at different thresholds.",
+      "where": "Section 3.1, page 8",
+      "note": "The false positive rate is 1 minus specificity, not specificity. A definition, not a reported number."
+    },
+    {
+      "quote": "black hat filter) filtering is obtained by subtracting closing of image from original image",
+      "where": "Section 2.2.1, page 5",
+      "note": "Equation (1) on the same page reads Black Hat(A) = ABH = (A . B) - A, which is closing minus original, the reverse of this sentence. Equation (1) matches the standard definition."
+    },
+    {
+      "quote": "We trained and tested our CNN model on dermoscopic skin images acquired from two publicly accessible datasets (i.e., PH2 [42] and ISIC 2017 [43])",
+      "where": "Section 2.1, page 4",
+      "note": "No URL, code repository, trained weights or availability statement appears anywhere in the paper; the datasets are cited by reference only."
+    }
+  ],
+  "looked_at": "All 14 pages of the PDF, all seven tables and the six figures, with pages 10 and 11 re-rendered with pdftoppm and read as images to confirm the table figures against the text layer, and a second extraction with pdftotext -raw because the text layer is doubled in places. Nine distinctive sentences searched in Europe PMC full text and Crossref: each matched only this paper, and since Europe PMC holds open-access full text only that is not proof the wording is original. Twelve references looked up in Crossref: ten found (one of them by DOI), two not indexed there, a 2014 conference item and a local-journal item. Retraction checked in Crossref update-to and Europe PMC: none. Eight links tried with curl, including the publisher PDF (200), the ISIC challenge data page (200), three arXiv references (200) and two dead ones (the American Cancer Society PDF in reference 6, 406, and the PH2 host, 404). Recalculated in Python: the Dice-Jaccard ceiling for all ten method rows of Tables 5 and 7, the 0.009 ablation difference, the ResNet-50 block counts and output sizes in Table 1, and the PH2 image counts (40 + 80 + 80 = 200). Three closest earlier papers read: Guth and de Campos arXiv:1811.11314, Yuan arXiv:1703.05165 and Zhang's Deep Residual U-Net (10.1109/lgrs.2018.2802944). No WebSearch calls were used; OpenAlex was not queried.",
+  "agent": "claude-opus-5-5",
+  "date": "2027-01-01",
+  "picked": "chosen"
+}

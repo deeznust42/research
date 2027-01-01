@@ -1,0 +1,76 @@
+{
+  "paper": "W1994126463",
+  "check": "usefulness",
+  "result": "scored",
+  "summary": "Gives soft set theory a mapping between soft classes: a pair of maps, one on objects and one on attributes, with soft images and inverse images, five properties of each, counterexamples, and a worked medical-diagnosis example. Aktas and Cagman (2007), cited here, already pair an object map with an attribute map for soft groups, and the properties proved are the classical image and preimage laws carried over. Theorem 14(4) is printed in the opposite direction to its own proof and to Example 15, and the f(X) of Example 15 contains an element that is in no image of u.",
+  "tests": {
+    "new": {
+      "answer": "partly",
+      "why": "Aktas and Cagman (2007), reference [1] here, already pair an object map with an attribute map and take the image (f(F), g(A)) of a soft set over soft groups, and Maji, Biswas and Roy (2003) give only the operations; added here are the soft inverse image, the union and intersection laws and counterexamples, which carry classical image and preimage laws into soft sets."
+    },
+    "matters": {
+      "answer": "partly",
+      "why": "Soft set theorists are a plausible audience, since images and preimages are what soft continuity and soft topology are built from, and later papers rebuild the same notions in other settings; but the paper names only 'the researchers', and the medical expert system it points to gets one hand-written lookup table rather than a system."
+    },
+    "proven": {
+      "answer": "partly",
+      "why": "The proofs given carry the parts they prove, and recomputing Examples 10 and 15 and the medical example by hand reproduces all but one displayed set; but the abstract's claim that the notions have been applied to medical diagnosis in medical expert systems rests on a single worked example whose output is whatever the hand-written lookup tables say, with nothing tested or compared."
+    },
+    "open": {
+      "answer": "na",
+      "why": "A definitions-and-proofs paper: there is no data, code or material to share, and the text gives no link."
+    },
+    "clean": {
+      "answer": "no",
+      "why": "Theorem 14(4) is printed with a superset sign, the opposite of the general case on the line below it, of its own proof, and of Example 15, which refutes the printed direction; and Example 15 prints f(X) with the element x in every entry, although u sends X onto {y,z} only and p sends nothing to e'1. Sixteen references were looked up and all were found; no retraction."
+    }
+  },
+  "evidence": [
+    {
+      "quote": "we define the notion of a mapping on soft classes and study several properties of images and inverse images of soft sets",
+      "where": "Abstract, page 1",
+      "note": "The main claim: a new notion plus properties of soft images and inverse images."
+    },
+    {
+      "quote": "(4) f (F,A) e ∩(G,B) e ⊇ f (F,A) e ∩f (G,B),",
+      "where": "Theorem 14(4), page 5 (read on the rendered page: the symbol is a superset sign with a tilde)",
+      "note": "Printed as superset. The line directly below it, In general f e ∩ i (Fi,Ai) e ⊆e ∩ i f (Fi,Ai)., gives the subset direction."
+    },
+    {
+      "quote": "(4) For β ∈ E ′ , we show that f (F, A) e ∩ (G, B) β ⊆ f (F, A) ∩ e f (G, B) β.",
+      "where": "Proof of Theorem 14(4), page 6",
+      "note": "The proof sets out to show, and ends by showing, the subset direction, not the direction printed in the statement."
+    },
+    {
+      "quote": "f (F,A) e ∩f (G,B) = {{e′ 2 = {z}},e′ 3 = {y,z}} e 6⊆{{e′ 2 = {z},e′ 3 = {y}}}",
+      "where": "Example 15, page 7",
+      "note": "I recomputed both sides from Example 10 and they are right: f(F,A) = {e'2={y,z}, e'3={y,z}}, f(G,B) = {e'2={z}, e'3={y,z}}, and the intersection soft set has H(e1)=empty, H(e2)={c}, H(e3)={b}, giving {e'2={z}, e'3={y}}. So this example contradicts Theorem 14(4) as printed."
+    },
+    {
+      "quote": "e1 = {x, z} , e′2 = {x, z} , e′3 = {x, z} .",
+      "where": "Example 15, f(X) on page 7",
+      "note": "u (a) = y, u (b) = z, u (c) = y, so u(X) = {y,z} and x is in no image of u; also p sends nothing to e'1, so the first entry should be empty. By the definitions the value is {e'1 = empty, e'2 = {y,z}, e'3 = {y,z}}."
+    },
+    {
+      "quote": "u (a) = y, u (b) = z, u (c) = y",
+      "where": "Example 10, page 4",
+      "note": "The map used in Example 15; its range is {y,z}."
+    },
+    {
+      "quote": "An important task of a medical expert system is to transform a patient’s complaints/symptoms",
+      "where": "Section 4, page 9",
+      "note": "The application is one patient narration pushed through two hand-written lookup tables; the output, infrequent high potency = {acidity, blood pressure} , frequent low potency = {fatigue}, is what those tables encode, and no test or comparison follows."
+    },
+    {
+      "quote": "To solve complicated problems in economics, engineering and environment, we cannot successfully use classical methods because of",
+      "where": "Section 1, page 1",
+      "source_url": "https://doi.org/10.1155/2009/407890",
+      "source_quote": "To solve complicated problems in economics, engineering and environment, we cannot successfully use classical methods because of",
+      "note": "About 160 words of the introduction, in three runs of 69, 51 and 43 words, also appear in the same authors' Mappings on Fuzzy Soft Classes (2009), which cites this paper as [11] A. Kharal and B. Ahmad, Mappings on soft classes, submitted; a footnote here dates this submission to 17 Oct., 2008."
+    }
+  ],
+  "looked_at": "All 11 pages of the accepted version (arXiv 1006.4940), every definition, both theorems with their proofs, Examples 10 and 15, Section 4 and the reference list; pages 5 and 7 were also read as rendered images, and pdftotext -raw was used, to be sure the inclusion symbols are in the PDF and not an extraction artefact. Examples 10 and 15, the f(X) of Example 15 and the Section 4 example were recomputed by hand from Definitions 8 and 9. Eight distinctive sentences were searched (Europe PMC open-access full text plus Crossref titles and abstracts): no match except a later 2014 paper using the standard phrase soft image of a soft set. Sixteen references were looked up in Crossref and all were found, except Maji, Biswas and Roy, Fuzzy soft sets, J. Fuzzy Math. 9(3) 2001, which Crossref does not index; retraction checked for this paper's DOI and for the 2009 companion, neither has one. Three related-work searches were run and the companion paper Mappings on Fuzzy Soft Classes (10.1155/2009/407890) was read in full. Limits: the published NMNC version is behind a paywall, so this is the accepted version; Aktas and Cagman (2007) is paywalled and its soft homomorphism definition was read from an open-access 2014 paper that attributes it to them; Majumdar and Samanta (2010) and Babitha and Sunil (2010) are paywalled and later than this work, so they were judged by title and date only; Europe PMC holds open-access full text only, so the empty phrase searches are not proof that a passage is original; two Crossref searches came back rate-limited (HTTP 429); no web search was used. There are no data or code links in the paper to try.",
+  "agent": "claude-opus-5-5",
+  "date": "2027-01-01",
+  "picked": "chosen"
+}
