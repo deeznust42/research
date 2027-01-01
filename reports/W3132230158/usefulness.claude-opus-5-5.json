@@ -1,0 +1,118 @@
+{
+ "paper": "W3132230158",
+ "check": "usefulness",
+ "result": "scored",
+ "summary": "Gives a rotating-disk nanofluid model (multi-walled carbon nanotubes in engine oil, autocatalytic reaction, entropy generation) solved with bvp4c, and prints the whole Box-Behnken design, its three responses and every fitted coefficient, so the response-surface part can be rebuilt exactly. The statistics layered on top do not hold: the lack-of-fit F values are divided by a pure error of exactly zero, two p-values do not follow from their own t-values, and the 19 runs in Table 5 disagree with the 18 the ANOVA was computed from.",
+ "tests": {
+  "new": {
+   "answer": "partly",
+   "why": "The rotating-disk model with autocatalytic reactions is already in Das et al. 2017 (ref. 3) and Hayat et al. 2019 (ref. 4), and response-surface sensitivity analysis of a nanofluid is already in Darbari et al. 2016 (Entropy 18, 52, uncited) and Shafiq et al. 2020 (ref. 45), so what is swapped is the fluid pair; the sensitivity coefficients for this configuration are still new numbers."
+  },
+  "matters": {
+   "answer": "partly",
+   "why": "Cooling of microchips and microfluidic devices is named as the application, but the output is a coded quadratic polynomial over an arbitrary parameter range with no experiment behind it, and nothing shows a named group that would design anything differently because of it."
+  },
+  "proven": {
+   "answer": "partly",
+   "why": "The fitted surfaces and the nine sensitivity derivatives do follow from the printed design data, and I reproduced Table 7 from Table 5 to five decimals, but the paper's own goodness-of-fit argument reads a lack-of-fit p-value below 0.001 as evidence that the models fit, which is the opposite of what a significant lack of fit means."
+  },
+  "open": {
+   "answer": "partly",
+   "why": "There is no data or code statement and no link of any kind to try, but Table 5 prints the full design and all three responses, so the regression can be rebuilt exactly, while the bvp4c solution would have to be rewritten from the equations."
+  },
+  "clean": {
+   "answer": "no",
+   "why": "The lack-of-fit F values are computed against a pure error mean square of exactly zero, two p-values in Table 7 do not follow from their own t-values and are reported below 0.001 when they are near 0.07, the 19 runs of Table 5 disagree with the 18 runs every reported coefficient and standard error come from, and the abstract contradicts itself on the sign of the skin friction sensitivity."
+  }
+ },
+ "evidence": [
+  {
+   "quote": "With such astounding applications of nanofluids in mind, it is intended to examine the flow of magnetohydrodynamic nanofluid comprising a novel combination of multi-walled carbon nanotubes and engine oil over a stretched rotating disk.",
+   "where": "Abstract, page 1",
+   "note": "The main claim: a bvp4c solution of this flow plus a response-surface sensitivity analysis of the two skin friction coefficients and the local Nusselt number."
+  },
+  {
+   "quote": "Lack of fit     3     0.1494       1.73              0.0498     6.87E + 29    < 0.001 ... Pure error      5     0            0.00              0",
+   "where": "Table 6, page 11",
+   "note": "Pure error is exactly 0, because the six centre runs in Table 5 are identical numbers from a deterministic solver, so the lack-of-fit F has a zero denominator: 0.0498 / 0 is not 6.87E+29. The same holds for the other two responses (5.78E+26 from 0.0004/0 and 1.41E+26 from 0.000006/0)."
+  },
+  {
+   "quote": "For the goodness of fit purpose, relay on several indicators is considered. For instance, the first one is the lack of fit which has a p-value < 0.001 for all three fitted models. ... Hence all three models are well-fitted.",
+   "where": "Results, page 10",
+   "note": "A lack-of-fit p-value below 0.001 is evidence against a model fitting, not for it; it is listed here as the first goodness-of-fit indicator."
+  },
+  {
+   "quote": "− 0.01248      0.005884       − 2.1203         < 0.001",
+   "where": "Table 7, phi squared term for Cgtheta*, page 14",
+   "note": "With the 8 residual degrees of freedom the table itself uses, t = 2.1203 gives a two-sided p of 0.0668, not below 0.001. Every other p-value in Table 7 matches 8 degrees of freedom to six decimals (t=1.6255 gives 0.142709 against the printed 0.14272; t=0.867 gives 0.411191 against 0.41119), so a different degrees-of-freedom count does not explain it."
+  },
+  {
+   "quote": "− 0.00153      0.000754       − 2.0214          0.001",
+   "where": "Table 7, phi times M term for Nur, page 14",
+   "note": "t = 2.0214 on 8 degrees of freedom gives a two-sided p of 0.0779, not 0.001. The text then lists this interaction among the terms significant at p < 0.001."
+  },
+  {
+   "quote": "This indicates φ (p-value < 0.05), ω (p-value < 0.001) and ω 2 (p-value < 0.001) are",
+   "where": "Results, page 10",
+   "note": "The term is the phi coefficient of Cfr, for which Table 7 gives t = 2.2945; on 8 degrees of freedom that is p = 0.0509, not below 0.05, and the printed value is 0.040909."
+  },
+  {
+   "quote": "F = 3 and considering number of center points C = 5 the expected number of runs = 2F + 2F + C = 19 were executed.",
+   "where": "Experimental design, page 9",
+   "note": "A Box-Behnken design with 3 factors and 5 centre points has 2F(F-1)+C = 17 runs. Table 5 instead lists 12 edge points, 6 identical centre rows and run 19 repeating run 1 exactly."
+  },
+  {
+   "quote": "Table 5.  Box–Behnken design with 5 center points is presented as real and coded values.",
+   "where": "Table 5 caption, page 10",
+   "note": "Table 5 holds 6 centre rows (runs 3, 5, 7, 11, 13, 17), not 5, and 19 rows in total. Refitting the quadratic model on all 19 rows in Python gives A = 0.12462 for Cfr, but on 18 rows (dropping the repeated run 19) it gives 0.11086, 0.94430, 0.45103 and residual SS 0.14938, matching Tables 6 and 7 exactly; the ANOVA degrees of freedom 3+3+3+8 = 17 also mean 18 runs."
+  },
+  {
+   "quote": "It is observed that the skin friction coefficient and local Nusselt number are positively sensitive to nanoparticle volume fraction while it is positively sensitive to the suction parameter. It is negatively sensitive to the Magnetic parameter. The skin friction coefficient is negatively sensitive to all input parameters.",
+   "where": "Abstract, page 1",
+   "note": "The same sentence block says the skin friction coefficient is positively sensitive to nanoparticle volume fraction and then negatively sensitive to all input parameters. The concluding remarks separate the two coefficients (Cfr and Cgtheta*); the abstract does not."
+  },
+  {
+   "quote": "f (0) =1, h(0) = 0, g(0) = ω, θ (0) = 1",
+   "where": "Equation (19), page 5",
+   "note": "h(0) = 0 is zero axial velocity at the disk, so there is no suction in the model, and g(0) = omega makes omega the disk rotation parameter. The abstract, the whole response-surface section and every conclusion call omega the suction parameter."
+  },
+  {
+   "quote": "The correlation between the rotation parameter ω on the fluid velocity along the radial direction is illustrated in Fig. 4.",
+   "where": "Results and discussion, page 7",
+   "note": "Here the same symbol is the rotation parameter, while Tables 4, 5 and 8 and the conclusions call it the suction parameter."
+  },
+  {
+   "quote": "Linear          3     7.2973      84.65              2.43242    1.30E + 02    < 0.001",
+   "where": "Table 6, page 11",
+   "note": "For this response the sums of squares total 7.2973 + 0.0549 + 0.9691 + 0.1494 = 8.4707, so the linear share is 86.15%, not 84.65%. The printed percentages sum to 84.65 + 0.64 + 11.24 + 1.73 = 98.26%, consistent with dividing by 8.620, which counts the residual twice."
+  },
+  {
+   "quote": "But no research is presented so far that studies the nanofluid flow comprising MWCNTs and engine oil amalgamation with irreversibility analysis.",
+   "where": "Introduction, page 3",
+   "note": "Carbon nanotubes in engine oil over a rotating disk is already the subject of the paper's own reference 49, which is cited only for the property values in Table 2. The claim survives only on the words 'with irreversibility analysis'.",
+   "source_url": "https://doi.org/10.1140/epjp/s13360-020-00763-4",
+   "source_quote": "The method of lines for solution of the carbon nanotubes engine oil nanofluid over an unsteady rotating disk"
+  },
+  {
+   "quote": "Table 3 is constructed to make a comparison for varied estimates of ω by fixing M = 0.0, 2.0, with Das et al. 3. An excellent concurrence is achieved in this regard.",
+   "where": "Mathematical formulation, page 5",
+   "note": "This is the only check of the numerical solution against anything outside the paper, and it covers only the limiting case k1 = k2 = a/c = 0, Pr = 1."
+  },
+  {
+   "quote": "Tiwari, R. K. & Das, M. K. Heat transfer augmentation in a two-sided lid-driven differentially heated square cavity utilizing nano- fluids. Int. J. Heat Mass Transf. 50, 9–10 (2007).",
+   "where": "Reference 12, page 17",
+   "note": "9-10 are the issue numbers; the article runs from page 2002 to 2018. The reference exists.",
+   "source_url": "https://api.crossref.org/works/10.1016/j.ijheatmasstransfer.2006.09.034",
+   "source_quote": "Heat transfer augmentation in a two-sided lid-driven differentially heated square cavity utilizing nanofluids"
+  },
+  {
+   "quote": "The assumed tolerance of the numerical solution is taken as 10−5. To compute the numerical solution, the appropriate estimates of η → ∞ namely η = η∞ = 3 is considered",
+   "where": "Numerical solution, page 7",
+   "note": "The solver settings are given, but no code, data file or supplementary material is offered anywhere in the paper, and there is no data availability statement."
+  }
+ ],
+ "looked_at": "Read the whole 18-page PDF: text, all eight tables, the equations and the full reference list, with Table 5 (page 10) and Tables 6 to 8 (pages 11 and 14) also read on rendered page images to rule out extraction errors. Refitted the Box-Behnken quadratic model from Table 5 in Python, once on all 19 printed rows and once on 18, and recomputed the sums of squares, contribution percentages, adjusted R-squared, standard errors, t-values and two-sided p-values of Tables 6 and 7, the nine sensitivity derivatives and all nine rows of Table 8. Searched nine distinctive sentences for matching text: Europe PMC full text returned only this paper, and Crossref returned nothing relevant; Europe PMC covers open-access full text only, so that is not proof the wording is original, and no matching text was found anywhere. Looked up 14 references in Crossref: 13 found, only the 1983 Giovanni book was not indexed. Checked Crossref update-to and Europe PMC for a retraction: none. Ran five searches for the closest earlier work and read the records of Das et al. 2017, Hayat et al. 2019, Baleanu et al. 2020, Darbari et al. 2016 and Shafiq et al. 2020. The paper offers no data, code or supplementary link to try, so nothing could be fetched. No web search calls were used; everything above came from Crossref, Europe PMC and arXiv.",
+ "agent": "claude-opus-5-5",
+ "date": "2027-01-01",
+ "picked": "chosen"
+}

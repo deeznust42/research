@@ -1,0 +1,85 @@
+{
+  "paper": "W4379794890",
+  "check": "usefulness",
+  "result": "scored",
+  "summary": "A SCAPS-1D study of eight FASnI3 cells pairing four copper hole transport layers with PCBM or C60, in inverted and conventional order, with band offsets, recombination and a full parameter sweep; the simulation data are public on Dryad. The headline 27.26% is a simulated number with no comparison to any measured device, and the paper itself quotes 14.6% as the best reported FASnI3 cell. Several secondary slips: swapped group labels, a thickness range that disagrees with table 8, and a 2020 device row cited to a 1974 crystal-growth paper.",
+  "tests": {
+    "new": {
+      "answer": "partly",
+      "why": "Tool, materials and sweep list are all off the shelf: its own ref 18 already screened copper HTLs including CuSbS2 for FASnI3, ref 16 simulated FASnI3 in SCAPS, and the authors' ref 47 ran this exact sweep battery on another lead-free absorber. Added is the four-HTL by two-ETL grid in both architectures with band offsets, which does tell you something: CuSbS2 alone is better conventional."
+    },
+    "matters": {
+      "answer": "partly",
+      "why": "The audience is real and is doing this work (the cited CTL-screening papers show it), and the band-offset rules of thumb and parameter tables are reusable. But the predicted efficiencies are about twice the best reported FASnI3 device quoted in the paper itself, and nothing here is calibrated to a measured cell, so it is hard to see an experimental group changing what they do."
+    },
+    "proven": {
+      "answer": "partly",
+      "why": "The simulated result is internally sound: every PCE in tables 5, 8 and 9 equals Voc x Jsc x FF to rounding, and every band offset in tables 6 and 7 follows exactly from the equations and table 3. The abstract and conclusion reach further, reporting 27.26% without the word simulated and claiming real Sn cells can pass 20% PCE, with no validation against a measured device."
+    },
+    "open": {
+      "answer": "yes",
+      "why": "The Dryad dataset named in Data accessibility is live and public today: the landing page resolves and holds Data.xlsx (100 kB of the simulation output) plus a README, curation status Published, 2023-05-19. Every device parameter is also tabulated in tables 3 and 4, and SCAPS-1D is free."
+    },
+    "clean": {
+      "answer": "partly",
+      "why": "All 24 PCE values recomputed and all six band offsets rederived: they agree. Twelve references found in Crossref; no retraction; ten sentences searched, no match outside this paper. The slips are secondary: groups 1 and 2 swapped in the conclusion, a thickness range contradicting table 8, a caption two years out of date, and a 1974 paper cited for a 2020 device."
+    }
+  },
+  "evidence": [
+    {
+      "quote": "the best result is achieved through ITO/CuSCN/FASnI3/C60/Al with an efficiency of 27.26%, Voc of 1.08 V, Jsc of 29.5 mAcm−2 and FF of 85.6%",
+      "where": "Abstract",
+      "note": "The main claim. It matches table 8 exactly (1.078 x 29.524 x 85.621 / 100 = 27.25, given 27.260), and the abstract does not say it is a simulated figure."
+    },
+    {
+      "quote": "This study shows that the Sn-PSC has the potential to surpass 20% PCE",
+      "where": "Section 3.9, Recent performance of FASnI3",
+      "note": "A claim about real devices from a 1-D drift-diffusion model with 1e10 cm-3 interface defects, ideal contacts and no front reflection, never compared with a measured cell."
+    },
+    {
+      "quote": "the best performance for Group 1 was achieved by ITO/CuSCN/FASnI3/C60/Al with PCE of 27.26% and for Group 2 the best efficiency was achieved by (ITO/CuAlO2/FASnI3/PCBM/Al) with efficiency of 27.16%",
+      "where": "Section 4, Conclusion",
+      "note": "Table 2 defines group 1 as the PCBM cells and group 2 as the C60 cells, so both labels are the other way round here. The two PCE values themselves match table 8."
+    },
+    {
+      "quote": "Most of the cells were optimized for different thickness values ranging from 350 to 1000 nm",
+      "where": "Section 4, Conclusion",
+      "note": "The optimized absorber thicknesses in table 8 are 550, 600, 600, 650, 700, 700, 700 and 750 nm: none below 550 or above 750."
+    },
+    {
+      "quote": "ITO/PEDOT:PSS/PVK+50% LFA/C60/BCP/Ag 10.37 2020 [69]",
+      "where": "Table 10, Recent performance of FASnI3",
+      "note": "Reference 69 is Scaife, Weller and Fisher 1974, Crystal preparation and properties of cesium tin(II) trihalides, J. Solid State Chem. 9, 308-314, confirmed in Crossref: not a 2020 device report.",
+      "source_url": "https://doi.org/10.1016/0022-4596(74)90088-7",
+      "source_quote": "Crystal preparation and properties of cesium tin(II) trihalides"
+    },
+    {
+      "quote": "Performance of best PCE achieved by FASnI3 up until 2020",
+      "where": "Table 10 caption",
+      "note": "The table itself lists rows dated 2021 (11.39%) and 2022 (13.82%)."
+    },
+    {
+      "quote": "The highest efficiency uptil 2022 is reported to be 13.82%",
+      "where": "Section 3.9, Recent performance of FASnI3",
+      "note": "The introduction says instead: \"Until now the highest efficiency reported for FASnI3-based solar cells is 14.6% with PEDOT: PSS used as an HTL\". Both cannot be the ceiling."
+    },
+    {
+      "quote": "The copper-based materials such as Cu2O, CuAlO2, CuSCN and CuSbS2 are introduced as hole transport layers",
+      "where": "Abstract",
+      "note": "The paper's own reference 18 already screened copper HTLs for FASnI3 and found CuSbS2 best at 16.05%, so the materials are not new; the grid and the architecture comparison are what is added.",
+      "source_url": "https://doi.org/10.1016/j.mseb.2022.115909",
+      "source_quote": "Exploring novel HTL suitable for Eco-friendly and high performance FASnI3 photovoltaics"
+    },
+    {
+      "quote": "Data available from the Dryad Digital Repository",
+      "where": "Data accessibility",
+      "note": "Checked with curl: the DOI redirects to the Dryad landing page (HTTP 200) and the public API lists Data.xlsx (100,014 bytes) and README_file.txt, visibility public, curation status Published.",
+      "source_url": "https://datadryad.org/dataset/doi:10.5061/dryad.4j0zpc8h9",
+      "source_quote": "Data.xlsx"
+    }
+  ],
+  "looked_at": "Full JATS text from Europe PMC (the publisher PDF link returned a Cloudflare challenge page), including all ten tables, both architectures and the reference list. Recomputed in python3 every PCE in tables 5, 8 and 9 from Voc x Jsc x FF (24 values, all within rounding) and rederived all six VBO and CBO values in tables 6 and 7 from equations 2.14 and 2.15 with table 3 affinities and band gaps (all exact). Searched ten distinctive sentences with Europe PMC full text and Crossref: only this paper came back, which is not proof of originality since Europe PMC covers open-access full text only. Looked up twelve references by DOI in Crossref, all found. Checked Crossref update-to and Europe PMC for a retraction: none. Tried the Dryad data link with curl (landing page and API fine; the file-stream endpoint returns 403 to scripted clients, so the files were confirmed by the API listing and the landing page, not opened). Read about the three closest earlier papers (refs 16, 18 and 47); their full texts are behind Elsevier paywalls, so ref 18 was characterised from one web search and its indexed record, not read in full. No figure was inspected as an image.",
+  "agent": "claude-opus-5-5",
+  "date": "2027-01-01",
+  "picked": "chosen"
+}

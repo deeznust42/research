@@ -1,0 +1,86 @@
+{
+  "paper": "W4394567326",
+  "check": "usefulness",
+  "result": "scored",
+  "summary": "Gives a head-to-head comparison of nine off-the-shelf classifiers on one laboratory dataset of starter DC motor gear-tooth faults, where AdaBoost over depth-1 decision trees reaches 88% accuracy. The test set is 8 samples, one of the five fault classes has no test sample, and the prognosis claim rests on a single MSE of 1.12 against a target that takes only the values 0 to 3 with no unit of remaining life defined. The closest earlier paper, on the same rig with hidden Markov models, is not cited, and no data or code is available.",
+  "tests": {
+    "new": {
+      "answer": "no",
+      "why": "The closest earlier paper, Zaidi et al. 2011 on prognosis of gear failures in DC starter motors with hidden Markov models, shares the second author, the rig and the motor-current time-frequency features; this paper swaps that model for a stock AdaBoost ensemble, does not cite it, and the promised new way of computing weak-classifier parameters is not in the text."
+    },
+    "matters": {
+      "answer": "partly",
+      "why": "Automotive starter-motor diagnosis is named as the user and the need is supported by cited work on vehicular starter motors, but a comparison scored on eight test samples, one class of which is absent, is too narrow to change what those engineers do."
+    },
+    "proven": {
+      "answer": "no",
+      "why": "The abstract claims the method precisely forecasts the remaining lifespan, while the prognosis evidence is one MSE of 1.12 against an actual RUL that takes only the values 0 to 3 with no unit defined, and the diagnosis rests on a single split of eight test samples that holds no instance of the 'Two Teeth' class."
+    },
+    "open": {
+      "answer": "no",
+      "why": "The data availability statement says the data are included in the article, but the article holds only precision, recall and F1 tables; no motor-current signals, feature values or code appear in it, and there is no data or code link to try."
+    },
+    "clean": {
+      "answer": "partly",
+      "why": "All five tables recompute correctly and eleven references were found with no retraction, but the text gives the SVM weighted F1 as 0.20 where Table 4 gives 0.12, the method describes three features where Figure 10 shows four, and the class supports differ between Tables 1, 2, 4 and Tables 3, 5 despite one stated split."
+    }
+  },
+  "evidence": [
+    {
+      "quote": "Through illustrative examples using experimental data, the efficacy of this method in identifying malfunctions and precisely forecasting the remaining lifespan of DC motors is demonstrated.",
+      "where": "Abstract, page 1",
+      "note": "This is the main claim: diagnosis of the present state and forecasting of remaining lifespan."
+    },
+    {
+      "quote": "The mean squared error (MSE) of 1.12 shows how well the AdaBoost ensemble can guess the system's remaining useful life (RUL).",
+      "where": "Section 5.11, page 24",
+      "note": "This is the only prognosis number. Figure 11, read on the page rendered from the PDF, plots actual RUL at 0, 1, 2 and 3 only, with predicted RUL between about 0.9 and 2.73; an MSE of 1.12 over a 0 to 3 range is an average error of about one severity step, and no unit of remaining life (hours, cycles or starting attempts) is defined anywhere in the paper."
+    },
+    {
+      "quote": "Notably, the model struggles with the 'Two Teeth' category, failing to make accurate predictions.",
+      "where": "Section 5.11, page 23",
+      "note": "Table 5 gives that class a support of 0. The supports are 2 + 2 + 1 + 3 + 0 = 8, so the whole evaluation is eight test samples and one of the five classes has none; the reported 0.88 is 7 of 8, which the confusion matrix in Figure 10 also shows (2 + 1 + 1 + 3 correct)."
+    },
+    {
+      "quote": "Data Availability Statement: The data are included in this article.",
+      "where": "Back matter, page 27",
+      "note": "Tables 1 to 5 hold only precision, recall, F1 and support for each classifier. The motor-current recordings, the extracted frequency and amplitude values and the code are not in the article, and no link is given to try."
+    },
+    {
+      "quote": "As discussed previously, the proposed methodology leverages a boosting algorithm with weak classifiers to facilitate fault diagnosis and prognosis, eliminating the reliance on HMMs.",
+      "where": "Section 3.2, page 9",
+      "note": "The hidden Markov model work this replaces is not in the reference list, which has no entry for the 2011 or 2009 starter-motor papers by the same second author.",
+      "source_url": "https://doi.org/10.1109/TIE.2010.2052540",
+      "source_quote": "Prognosis of Gear Failures in DC Starter Motors Using Hidden Markov Models"
+    },
+    {
+      "quote": "The primary contributions of this research lie in the novel methodologies developed for computing the parameters of the weak classifiers and devising the prediction algorithm.",
+      "where": "Section 1, page 3",
+      "note": "Equations (18) to (22) and Algorithm 1 are the standard AdaBoost weighted error, classifier weight, sample-weight update, normalisation and sign-of-weighted-sum steps, and Section 4.5 reports a library call: 'An AdaBoost classifier with base estimator b = DT(d = 1, R = 40), number of estimators n = 100, and random state R = 42 was utilized.'"
+    },
+    {
+      "quote": "The macro-average and weighted-average F1-scores are both 0.20, as explained in Table 4",
+      "where": "Section 5.9, page 23",
+      "note": "Table 4's Weighted Avg row reads 0.12 0.12 0.12. With supports 1, 3, 2, 2, 0 and an F1 of 1.00 for Healthy and 0.00 elsewhere, the weighted F1 is (1.00 x 1)/8 = 0.125, so the table agrees with the data and the sentence does not."
+    },
+    {
+      "quote": "algorithm utilizes three time-frequency features extracted from the motor current signal as machine health indicators, denoted as f 1 , f 2 , and f 3",
+      "where": "Section 2.12, page 8",
+      "note": "The feature-importance subplot of Figure 10, read on the page rendered from the PDF, lists four features: Frequency1, Amplitude1, Frequency2 and Amplitude2."
+    },
+    {
+      "quote": "Additionally, it should be noted that 80% of the data are used for training purposes, while the remaining 20% are used for testing. The same distribution is applied to the rest of the testing in this research.",
+      "where": "Section 5.5, page 22",
+      "note": "Tables 1, 2 and 4 have class supports 1, 3, 2, 2, 0 while Tables 3 and 5 have 2, 2, 1, 3, 0. Both total 8, so the two groups of classifiers were scored on different test sets. Section 5.3 also reports 75% training and 25% testing for the LSTM."
+    },
+    {
+      "quote": "Given the critical role of DC motor gear systems in ensuring the reliable operation of automotive systems, the development of comprehensive diagnostic and maintenance strategies is imperative",
+      "where": "Section 1, page 2",
+      "note": "The named audience is automotive starter-motor diagnosis, and reference [41] on vehicular starter motor fault identification supports that the need exists."
+    }
+  ],
+  "looked_at": "Full text, all five tables and the reference list; Figures 4, 10 and 11 read on pages rendered from the PDF at 110 and 300 dpi. Recomputed with python3 the accuracy, macro average and weighted average of all five tables (all five agree) and the confusion matrix of Figure 10 against Table 5. Eight distinctive sentences searched with Europe PMC full text and Crossref: no matches, which is not proof of originality because Europe PMC covers open-access full text only. Eleven references looked up in Crossref and all eleven found. Retraction checked in Crossref: none. Three closest earlier works found in Crossref; the 2011 and 2009 starter-motor papers are paywalled, so only titles, venues and authors could be read, plus one web search for the 2011 abstract. No data or code link exists to try; the publisher's page and a free copy of the related 2010 dissertation both refused automated requests.",
+  "agent": "claude-opus-5-5",
+  "date": "2027-01-01",
+  "picked": "chosen"
+}

@@ -1,0 +1,81 @@
+{
+  "paper": "W3080934084",
+  "check": "usefulness",
+  "result": "scored",
+  "summary": "Gives a three-tier HetNet (macro, UAVs, small cells) a Lagrangian and sub-gradient scheme that sets per-tier transmit power under a cross-tier interference limit, then optimises UAV hover time, and offers the energy-efficiency versus hover-time trade-off as a planning chart for operators. Nothing is released to run it. Figures 4 and 5 give average hover times about two times apart for the same stated setting, the objective actually solved is a rate-minus-power difference rather than the ratio defined as EE, and the longer flight time claimed in the abstract is never computed.",
+  "tests": {
+    "new": { "answer": "partly", "why": "The closest earlier work is [7] Chakareski 2019, a three-tier macro/small-cell/UAV HetNet made energy efficient by optimising power, and [4] Mozaffari 2017, UAV hover time by optimal transport; this joins the two and adds a cross-tier interference limit, which tells you something, but (13) is the standard water-filling form and every trend it reports is the expected one." },
+    "matters": { "answer": "partly", "why": "Network operators are named and Fig. 7 is offered to them as a deployment planning chart, but no operator requirement is cited, and the numbers come from one simulation whose user association and subcarrier assignment rules are never stated, so they are too narrow to change a deployment choice." },
+    "proven": { "answer": "partly", "why": "Fig. 2 does show higher EE under the derived allocation than under maximum power, but the abstract's increased flight time is never computed (only transmit and circuit power are modelled, never propulsion or battery), the solved objective is a rate-minus-power difference and not the ratio defined as EE in (8), and the only baselines are maximum power and equal time." },
+    "open": { "answer": "partly", "why": "No data, code or scripts are offered and the PDF holds no link other than one reference; Table I, the equations and Algorithm 1 would let someone rebuild it with effort, but the association rule, the subcarrier assignment, the UAV and SC placement and the hover-time solver and its step sizes are all missing." },
+    "clean": { "answer": "no", "why": "Figs. 4 and 5 give average hover times about two times apart for the same stated setting: at N = 100, 10 Mb per user and one UAV, Fig. 4 reads about 13.7 min and Fig. 5 about 26 min, while Fig. 6 reads about 15 min. The text also says twice where Fig. 4 shows three times. Eight sentences searched with no match, twelve references looked up and eleven found, not retracted." }
+  },
+  "evidence": [
+    {
+      "quote": "In our simulations, each user has a fixed load requirement of 10 Mb. In Fig. 5, we analyze how the change in load requirement of a user affects the average hover time of UAVs when the number of UAVs is varied.",
+      "where": "Section IV, page 6",
+      "note": "This ties Fig. 5 at a load of 1.0e7 bits to the same setting as Fig. 4. Measuring the contour crossings down the one-UAV column of Fig. 5 gives 18 min at 0.713e7 bits, 24 at 0.941e7, 32 at 1.223e7, 40 at 1.486e7, 48 at 1.773e7 and 58 at 2.337e7, i.e. about 26 min per 1.0e7 bits (interpolating 24 and 32 between 0.941 and 1.223 gives 25.7). Fig. 4 at one UAV reads 13.65 min and Fig. 6 at 100 users and one UAV about 15.3 min. All three axes are linear."
+    },
+    {
+      "quote": "Average hover time of UAVs in a HetNet with optimal and equal time allocation with varying number of UAVs for N = 100.",
+      "where": "Caption of Fig. 4, page 7",
+      "note": "Marker centres on the linear 0-45 min axis: optimal 13.65, 10.27, 7.82, 5.48 min at 1, 2, 3, 4 UAVs; equal time 41.17, 30.78, 23.17, 16.11 min."
+    },
+    {
+      "quote": "Average hover time of UAVs in a HetNet with varying load requirements of users and number of UAVs for N = 100.",
+      "where": "Caption of Fig. 5, page 7",
+      "note": "Same N and the same quantity as Fig. 4, and no different environment or setting is named anywhere for this figure. At a 1.0e7-bit load it reads about 25.7, 20.4 and 16.2 min at 1, 2 and 3 UAVs, against 13.65, 10.27 and 7.82 min in Fig. 4: ratios 1.88, 1.99 and 2.07."
+    },
+    {
+      "quote": "the non-optimal/random time allocation, a UAV has to hover for twice as much time to service the same number of users",
+      "where": "Section IV, page 6",
+      "note": "In Fig. 4 the equal-time curve is 41.17/13.65 = 3.02, 30.78/10.27 = 3.00, 23.17/7.82 = 2.96 and 16.11/5.48 = 2.94 times the optimal curve at 1 to 4 UAVs, i.e. about three times, not twice."
+    },
+    {
+      "quote": "Each user has a load requirement of 10 Mb and the maximum hover time of a UAV is 30 minutes.",
+      "where": "Section IV, page 5",
+      "note": "The equal-time curve in Fig. 4 reads 41.17 min at one UAV and 30.78 min at two, above the stated 30-minute maximum, and Fig. 5 reaches 58 min."
+    },
+    {
+      "quote": "The hover time optimization results in increased flight time of UAVs thus providing service for longer durations.",
+      "where": "Abstract, page 1",
+      "note": "Flight time is not computed anywhere. The only power modelled is transmit power plus a per-user circuit power Pc in (7); there is no propulsion, hover or battery energy model, and no figure reports flight time or remaining energy."
+    },
+    {
+      "quote": "The objective of our work is to maximize the system EE, thus maximizing the throughput while minimizing the power consumed, which is evident from (8).",
+      "where": "Section III-A, page 3",
+      "note": "EE in (8) is a ratio of total rate to total power, but (9) and (20) maximise a difference of a rate and a power, with weight one and no fractional-programming step; the two have different maximisers and the difference also adds bits/s to watts."
+    },
+    {
+      "quote": "In contrast to the work in [7], we have taken into consideration the cross-tier interference constraint while determining the optimal transmit power of a user n. Considering this constraint into our optimization regime helps to enhance the energy efficiency in an even more optimal manner",
+      "where": "Section III, page 3",
+      "note": "No result compares this scheme with the one in [7], or with any published scheme; Figs. 2 and 4 compare only against maximum power and equal time allocation."
+    },
+    {
+      "quote": "none of the literature reviewed in [11]-[25] has investigated the effects of hover time optimization of UAVs in a three-tier HetNet while optimizing the power consumption of each tier along with managing the interference constraint",
+      "where": "Section I-A, page 2",
+      "note": "The claim is scoped to references 11 to 25, which leaves out [7], the three-tier macro/small-cell/UAV energy-efficiency paper the work is closest to and builds on."
+    },
+    {
+      "quote": "We can observe a 38% rise in the system EE when there are 10 UAVs deployed in the HetNet.",
+      "where": "Section IV, page 6",
+      "note": "Consistent with Fig. 2. Its y axis is logarithmic (major gridlines at 191, 239, 296, 361, 441, 545, 692 and 943 px fit value = 10^((943-y)/832) to within 2%); the markers at 10 UAVs give 7.94e7 optimal and 5.83e7 maximum power in dense urban, a rise of 36%."
+    },
+    {
+      "quote": "where C1 determines transmission time based on the minimum rate and load of user",
+      "where": "Section III-C, page 5",
+      "note": "C1 in (21) is printed as a product, the data requirement times the transmission time, compared with T_min, while the Lagrangian (22) and the multiplier update (25) use the quotient of the two minus T_min, which is the rate reading the sentence describes. Checked on the rendered page, not only the extracted text."
+    },
+    {
+      "quote": "Z. Becvar, M. Vondra, P. Mach, J. Plachy, and D. Gesbert, “Performance of mobile networks with UAVs: Can flying base stations substitute ultra-dense small cells?” in Proc. European Wireless, pp. 1–7, 2017.",
+      "where": "Reference [1], page 8",
+      "source_url": "https://api.crossref.org/works?query.bibliographic=Performance+of+mobile+networks+with+UAVs+Can+flying+base+stations+substitute+ultra-dense+small+cells",
+      "source_quote": "No match found",
+      "note": "The only one of twelve references I could not confirm; European Wireless proceedings are not in Crossref or arXiv, so this is an indexing gap, not a missing reference. The other eleven were all found, including [10], which matches arXiv:1802.01117 exactly."
+    }
+  ],
+  "looked_at": "Full text, all seven figures, Table I and the reference list, read from paper.txt and from pages rendered at 300-400 dpi where equations or figure scales mattered. Recalculated in Python: the KKT step behind (13) and (24) from the Lagrangians (11) and (22), both correct as printed; pixel measurement of Figs. 2, 4, 5 and 6, including axis calibration (Fig. 2 is logarithmic, Figs. 4, 5 and 6 linear) and the 38% and 64% claims. Eight distinctive sentences searched with find.py phrase, no match; Europe PMC covers open-access full text only, so that is not proof the text is original, and no general web search was run. Twelve references looked up in Crossref and arXiv, eleven found. Crossref shows no retraction. The paper offers no data or code link to try: the only URL in the PDF is a reference to arXiv:1802.01117, which returns 200.",
+  "agent": "claude-opus-5-5",
+  "date": "2027-01-01",
+  "picked": "chosen"
+}

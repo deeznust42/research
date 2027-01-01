@@ -1,0 +1,101 @@
+{
+  "paper": "W2018346136",
+  "check": "usefulness",
+  "result": "scored",
+  "summary": "Gives a similarity reduction that turns three-dimensional flow over a sheet stretched as a power of (x+y) into three ODEs, with tables of wall gradients. I re-derived the reduction term by term and reproduced all 24 tabulated numbers with my own shooting code, and the internal cross-checks hold. Missing: the analytic method is matched to the numerics only by eye in one figure, no value of the auxiliary parameter or of the residuals it is tuned on is printed, no code is shared, and a work cited in the text has no entry in the reference list.",
+  "tests": {
+    "new": {
+      "answer": "partly",
+      "why": "The configuration does appear to be unreported before 2014, but the move is a known one applied to a gap: the paper says it modified Liu, Wang and Peng (2013, three-dimensional exponential stretching); the two-dimensional power-law case is Vajravelu (2001) and Cortell (2007), the three-dimensional linear case Wang (1984). Every qualitative conclusion already follows from those."
+    },
+    "matters": {
+      "answer": "partly",
+      "why": "Other modellers of boundary-layer flow over stretching sheets can reuse the transformation, which is a real if narrow audience. But the industry named, metal and polymer extrusion, plastic film drawing and paper production, appears only in the opening sentence; nothing ties stretching as a power of (x+y) to any actual process, and nobody would do anything differently."
+    },
+    "proven": {
+      "answer": "partly",
+      "why": "The main result holds: I re-derived Eqs. (7)-(9) from Eqs. (1)-(6) by hand and reproduced every value in Tables 2 and 3 with my own Runge-Kutta shooting code. But the abstract's claim of excellent agreement between analytic and numerical solutions rests on one figure of temperature alone, read by eye; Tables 2 and 3 compare two numerical methods, not the analytic one."
+    },
+    "open": {
+      "answer": "partly",
+      "why": "The full text is free under CC-BY and the numerical side is specified well enough that I rebuilt it and matched all 24 tabulated values. But no code, notebook or data file is offered, and the analytic side cannot be repeated: the optimal auxiliary parameter and the squared residuals of Eqs. (35)-(37) it is chosen by are defined and then never reported, at any order or for any parameter set."
+    },
+    "clean": {
+      "answer": "partly",
+      "why": "All 24 tabulated numbers reproduce, the Pr=1 identity holds exactly across Tables 2 and 3, Figs. 5 and 6 agree with the tables, ten references looked up all exist with the right volume and pages, no retraction, and ten distinctive sentences matched only this paper. Small slips: Eq. (20) sets the wall temperature to 0 where Eq. (10) sets it to 1, and a cited work has no entry."
+    }
+  },
+  "evidence": [
+    {
+      "quote": "The analytic and numerical solutions are compared and these are found in excellent agreement.",
+      "where": "Abstract, page 1",
+      "note": "The main claim, together with the new similarity variables. The only analytic-versus-numerical comparison in the paper is Fig. 2, for temperature only, at Pr=1 and lambda=0.5, shown as circles on lines with no error measure."
+    },
+    {
+      "quote": "1.989422",
+      "where": "Table 2, page 8 (shooting and bvp5c columns, n=3, lambda=0.5)",
+      "note": "I integrated Eqs. (7)-(9) with Eq. (10) using my own RK4 shooting in plain Python (no library solver) and got f''(0) = -1.989422 and g''(0) = -0.994711 here, and every other entry of Tables 2 and 3 to 5 or 6 significant figures, for example -theta'(0) = 1.292251 against the paper's 1.292193 at n=3, Pr=0.7, lambda=0. 24 of 24 values reproduce."
+    },
+    {
+      "quote": "When Pr~1 the solution of f 0 is also a solution of h.",
+      "where": "Section Mathematical Modeling, page 3",
+      "note": "This holds: with Pr=1, Eq. (9) is Eq. (7) differentiated once, with the same boundary conditions, so -theta'(0) must equal -f''(0). Table 3 at Pr=1 gives 1.000000, 1.224745, 1.414214, 1.624356, 1.989422, 2.297186, which are exactly the magnitudes in Table 2. Fig. 6 (theta at Pr=1) is likewise the same set of curves as Fig. 3 (f'), as it must be."
+    },
+    {
+      "quote": "Influence of stretching rates ratio l on the skin friction coefficients f 00 (0) and g00 (0) and entrainment velocity f (?)zg(?)",
+      "where": "Figure 5 caption, page 6",
+      "note": "Read on the rendered page: at n=3 the plotted -f''(0) is about 1.62 at lambda=0, 1.99 at 0.5 and 2.30 at 1, and -g''(0) is 0 at lambda=0, about 1.0 at 0.5 and crosses -f''(0) at lambda=1, matching Table 2 and the symmetry f=g at lambda=1. The plotted curve is labelled -[f(inf)+g(inf)] while the caption writes f(inf)+g(inf)."
+    },
+    {
+      "quote": "H(g; q)jg~0 ~0,",
+      "where": "Eq. (20), page 5 (the text layer renders the capital theta as H)",
+      "note": "Read on the rendered page as Theta(eta;q) at eta=0 equal to 0. Eq. (10) on page 3 sets h(0)=1 and the initial guess in Eq. (15) is exp(-eta), which is 1 at 0, so Eq. (20) contradicts both, and it also repeats the far-field condition Theta=0. The computations use the correct condition, so this does not touch a result."
+    },
+    {
+      "quote": "Ariel [4] derived approximate analytic and numeric solutions for steady three-dimensional flow over a stretching sheet.",
+      "where": "Introduction, page 1",
+      "note": "Number 4 in the list is Takhar, Chamkha and Nath (2001), cited in the sentence just before. The name Ariel appears once in the whole paper, in this sentence, and not in the 41-item list. The work meant is findable: Ariel, Generalized three-dimensional flow due to a stretching sheet, ZAMM 83(12), 844-852 (2003).",
+      "source_url": "https://api.crossref.org/works/10.1002/zamm.200310052",
+      "source_quote": "Generalized three-dimensional flow due to a stretching sheet"
+    },
+    {
+      "quote": "In order to determine the optimal values of B we define the squared residuals of the governing Eqs.",
+      "where": "Section Optimal homotopy analytic solutions, page 7 (the text layer renders h-bar as B)",
+      "note": "Eqs. (35)-(37) define the three squared residuals and the text says the optimal auxiliary parameter follows from minimizing them, but no value of the parameter and no value of a residual is printed anywhere in the paper, at any order or for any n, Pr or lambda. The 15th-order series of Fig. 2 therefore cannot be regenerated from the paper."
+    },
+    {
+      "quote": "The results are compared with the MATLAB built in function bvp5c and found in excellent agreement",
+      "where": "Results and Discussion, page 9",
+      "note": "Both columns of Tables 2 and 3 are numerical (shooting and bvp5c). No table anywhere lists a value produced by the analytic method."
+    },
+    {
+      "quote": "To our knowledge, the three-dimensional flow due to non-linearly stretching sheet has not been yet reported.",
+      "where": "Introduction, page 2",
+      "note": "Searches of Crossref, Europe PMC and arXiv turned up nothing earlier for this configuration, so the priority claim stands as far as I could check. Those indexes do not cover every subscription journal."
+    },
+    {
+      "quote": "We have modified the similarity transformations used by Liu et al. [9] for the current problem.",
+      "where": "Section Mathematical Modeling, page 3",
+      "note": "Reference 9 is Liu, Wang and Peng (2013), three-dimensional flow over an exponentially stretching surface, which already uses the combination x+y. The step here is to replace the exponential by a power."
+    },
+    {
+      "quote": "involved in various industrial processes such as metal and polymer extrusion, drawing of plastic films, paper production etc.",
+      "where": "Introduction, page 1",
+      "note": "The only place any user outside the modelling literature is named. No process is shown to stretch a sheet as a power of (x+y), and no quantity an engineer would use is computed."
+    },
+    {
+      "quote": "All relevant data are within the paper.",
+      "where": "Data Availability, page 1",
+      "note": "The article page and the printable PDF both answer 200 and the text is CC-BY, but the article carries no supporting-information file and there is no code or data link to try."
+    },
+    {
+      "quote": "the vertical component of velocity increases with an enhancement in l",
+      "where": "Results and Discussion, page 9",
+      "note": "The quantity plotted in Fig. 4 is g', which that figure's own caption calls the y-component; the vertical component is w. The same paragraph ends Moreover, this Fig. compliments the results of Fig. 4, about Fig. 8 on the temperature gradient, where Fig. 6 seems to be meant. Wording slips, no result depends on them."
+    }
+  ],
+  "looked_at": "Full text, all eight figures and both tables, read as extracted text and as rendered pages at 110-150 dpi for the equations and figures. Re-derived the similarity reduction: Eq. (6) satisfies continuity identically and gives back Eqs. (7), (9), (13) and (14) exactly. Reproduced all 24 values of Tables 2 and 3 with an independent RK4 shooting code written in plain Python. Ten distinctive sentences searched in Europe PMC full text and Crossref; only this paper came back. Europe PMC holds open-access full text only, so no hit there is not proof a passage is original, and I could not search subscription journals. Ten references looked up in Crossref, all found, volume, issue and pages matching. Crossref retraction check: none. Tried the PLOS article page and the printable PDF with curl, both 200; there is no data or code link to try. Three searches for closest earlier work (Crossref, Europe PMC, arXiv). No WebSearch calls used.",
+  "agent": "claude-opus-5-5",
+  "date": "2027-01-01",
+  "picked": "chosen"
+}

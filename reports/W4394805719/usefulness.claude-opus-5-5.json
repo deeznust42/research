@@ -1,0 +1,111 @@
+{
+  "paper": "W4394805719",
+  "check": "usefulness",
+  "result": "scored",
+  "summary": "Gives a Pakistan-wide global-MPI estimate from PSLM 2018-19 (MPI 0.24, incidence 47.7%, education the largest contributor) with provincial and rural/urban breakdowns, and the full analysis dataset as a downloadable supplement. The national incidence and intensity are higher than both the rural and the urban values they are built from, which cannot hold; the text also reverses the provincial ordering its own table shows, and the abstract names a binary logistic regression while a linear regression on the MPI score is what is reported.",
+  "tests": {
+    "new": {
+      "answer": "partly",
+      "why": "The Alkire-Foster global-MPI recipe, its ten indicators, weights and the national, provincial and rural/urban breakdown all already exist for Pakistan in Ministry of Planning, OPHI and UNDP (2016), UNDP and OPHI's Global MPI 2022 and Naveed and Ali (2012); what is added is the same recipe on a newer survey at individual level plus an income-MPI regression following Wang et al. (2016) on China."
+    },
+    "matters": {
+      "answer": "partly",
+      "why": "Provincial and rural/urban deprivation shares are the kind of input Pakistan's federal and provincial planning bodies use for targeting, and the paper names budget and resource allocation as the use, but the audience is given only as policymakers in general and official MPI figures for Pakistan at this level are already published, so it is not shown that anyone would act differently."
+    },
+    "proven": {
+      "answer": "partly",
+      "why": "The index computation supports the descriptive claim about the level and composition of deprivation, but the abstract announces a binary logistic regression and a change in the probability of being poor while Table 2 reports a linear regression of the continuous MPI score, and the claim that rising national income will reduce poverty comes from one cross-section with no income variation over time."
+    },
+    "open": {
+      "answer": "yes",
+      "why": "The supplementary dataset at static-content.springer.com (41599_2024_3005_MOESM1_ESM.xlsx, 63,637,590 bytes) answered HTTP 200 and returned a valid xlsx when requested on 2027-01-01, so the analysis data can be downloaded today, although the Pakistan Bureau of Statistics URL printed in the paper answers HTTP 404 and no analysis code is provided."
+    },
+    "clean": {
+      "answer": "no",
+      "why": "The national incidence (47.70%) and intensity (50.40%) are both higher than the rural and the urban values of the same quantities, which a population average cannot be, and the text says Sindh and Balochistan have lower MPIs than Khyber Pakhtunkhwa while Fig. 3 and Table 2 show both higher; ten of twelve references were found, eight searched sentences matched nothing, no retraction."
+    }
+  },
+  "evidence": [
+    {
+      "quote": "the national global Multidimensional Poverty Index (MPI) is 0.24, meaning that multidimensionally poor people in Pakistan experience 24% of the total deprivations",
+      "where": "Abstract, page 1",
+      "note": "The paper's headline claim. 47.70% x 50.40% = 0.2404, so the national MPI agrees with the national H and A reported in Fig. 3."
+    },
+    {
+      "quote": "the multidimensional poverty's national headcount (H) ratio is 47.70%",
+      "where": "Results, page 5",
+      "note": "Fig. 3 gives rural H 45.20% and urban H 18.60%. A national headcount is the population-weighted average of the two, so with any weights it must fall between 18.60% and 45.20%; at the paper's own rural share of 69.1% it is 0.691 x 45.20 + 0.309 x 18.60 = 36.98%, not 47.70%."
+    },
+    {
+      "quote": "The national average intensity of deprivation (A), which shows the share of deprivations that each deprived person experiences on average, is 50.40%",
+      "where": "Results, page 5",
+      "note": "Intensity is the average over poor people, so the national value must lie between the rural (45.30%) and urban (41.90%) values of Fig. 3. 50.40% is above both, which cannot happen."
+    },
+    {
+      "quote": "Although the intensity of deprivation is higher in rural areas, 45.30% than in urban areas, 41.90%, this difference is not nearly as significant as the difference in the poverty headcount ratio (H0) between rural areas, 45.20%, and urban areas, 18.60%",
+      "where": "Results, page 6",
+      "note": "The same four numbers appear in Fig. 3 on the rendered page, so this is not garbled text. Combining them gives a national MPI of 0.691 x 0.205 + 0.309 x 0.078 = 0.166, against the 0.24 reported nationally."
+    },
+    {
+      "quote": "Sindh and Balochistan have significantly ... lower MPIs than Khyber Pakhtunkhwa, but their magnitude is not large",
+      "where": "Effect of monetary income on multidimensional poverty, pages 7-8",
+      "note": "Table 2 gives Sindh +0.02 and Balochistan +0.109 against the Khyber Pakhtunkhwa base, and Fig. 3 gives Sindh 0.292 and Balochistan 0.376 against KPK 0.262, all higher, not lower. The sentence spans the Table 1 and Table 2 inserts in the PDF, so the ellipsis marks the break."
+    },
+    {
+      "quote": "a binary logistic regression has been run to measure the effects of a deviation in income status on multidimensional poverty",
+      "where": "Abstract, page 1",
+      "note": "Table 2 reports coefficients on the continuous MPI score with R-squared 0.225, an F-test, AIC and BIC, and the method section writes 'The general formula for linear regression is as follows: Y = Bo + B1 X + u' with Y the multidimensional poverty score. No logistic model, odds ratio or predicted probability appears anywhere."
+    },
+    {
+      "quote": "the household's probability of being multidimensionally poor will decrease",
+      "where": "Abstract, page 1",
+      "note": "A probability statement; what is estimated is a change of -0.061 in the continuous MPI score for households above mean income."
+    },
+    {
+      "quote": "with the increase in average national income, the national poverty will reduce not only in absolute terms but also multidimensionally",
+      "where": "Abstract, page 1",
+      "note": "Drawn from one cross-section of households in PSLM 2018-19, which contains no change in income over time."
+    },
+    {
+      "quote": "The difference between the highest and lowest intensity provincially is 6.4%",
+      "where": "Results, page 6",
+      "note": "The same paragraph gives Balochistan 54.10% and Punjab 47.00%; 54.10 - 47.00 = 7.1, not 6.4."
+    },
+    {
+      "quote": "urban region. The largest contributions are by the indicators of years of schooling (33.3%), attendance (21.8%), and nutrition (21.4%)",
+      "where": "Results, page 7",
+      "note": "These three are the urban column of Table 1, but the dimension shares given in the next sentence, education 42.5%, living standards 38.1%, health 19.4%, are the rural column. The urban column gives education 33.3 + 21.8 = 55.1%, health 21.4 + 1.3 = 22.7% and living standards 22.3%."
+    },
+    {
+      "quote": "About 65% of the population lives in areas, and 35% lives in urban areas",
+      "where": "Results, page 5",
+      "note": "Page 6 gives the rural population share as 69.1% instead."
+    },
+    {
+      "quote": "For the calculation of MPI, 11 indicators have been sectioned into three dimensions",
+      "where": "Methodology, page 3",
+      "note": "Ten indicators are then listed and used: 2 education, 2 health, 6 living standards; the conclusion and Table 1 also say ten."
+    },
+    {
+      "quote": "Mean annual income is PKR 326,764 annual income. N = 137,872.",
+      "where": "Table 2 footnote, page 7",
+      "note": "Table 2 itself gives Number of obs 130538, and the results section gives 130,538 individuals after data cleaning."
+    },
+    {
+      "quote": "If analyzed dimension-wise, the greatest contribution is by the dimension education (44.7%), followed by living standards (35.3%) and health (20%)",
+      "where": "Results, page 6",
+      "note": "Checks out against Table 1: 28.2 + 16.5 = 44.7, 2.4 + 8.8 + 6.2 + 2.5 + 8.2 + 7.2 = 35.3, 18.9 + 1.1 = 20.0, and the national column sums to 100.0."
+    },
+    {
+      "quote": "The complete survey and respective separate sections of the data are available publicly on the Pakistan Bureau of Statistics website: https://www.pbs.gov.pk/content/pslm-hies-2018-19-microdata",
+      "where": "Data availability, page 8",
+      "note": "That URL answered HTTP 404 on 2027-01-01; the supplementary xlsx named in the same section downloaded normally (HTTP 200, 63,637,590 bytes, valid xlsx header).",
+      "source_url": "https://www.pbs.gov.pk/content/pslm-hies-2018-19-microdata",
+      "source_quote": "HTTP/2 404"
+    }
+  ],
+  "looked_at": "Read the whole nine-page PDF, both columns, the references and the data-availability statement, and looked at the rendered page 6 to read Fig. 2 and Fig. 3 off the charts. Recomputed in python: H x A for the national, four provincial and two regional panels; the population-weighted national H and MPI implied by the rural/urban values at both population shares the paper gives; every column sum and dimension subtotal in Table 1; the provincial intensity spread. Searched 8 distinctive sentences with Europe PMC open-access full text plus Crossref title and abstract, with no matching text found, and noting that Europe PMC covers open-access full text only so this is not proof of originality. Looked up 12 references in Crossref: 10 found, and 2 not indexed (Oldiges 2017 OPHI Working Paper 108; Alkire, Ul Haq & Alim 2019 South Asia child poverty report), both grey literature. Checked Crossref update-to for a retraction and the publisher page for a correction notice: none. Tried both data links with curl. Searched for the closest earlier work with Crossref, Europe PMC and arXiv. No WebSearch calls were made, and OpenAlex was not used, so citation-level checks beyond Crossref were not possible.",
+  "agent": "claude-opus-5-5",
+  "date": "2027-01-01",
+  "picked": "chosen"
+}

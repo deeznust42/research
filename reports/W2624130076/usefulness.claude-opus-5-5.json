@@ -1,0 +1,100 @@
+{
+  "paper": "W2624130076",
+  "check": "usefulness",
+  "result": "scored",
+  "summary": "Argues and simulates that, once arc weights carry noise, almost every network is Kalman controllable and one leader suffices, so the minimum-driver index used in the network-control literature is almost always 1. The measure-zero argument is classical and its proof is reused from the authors' own cited 2015 paper. Lemma 2's 'even with linear constraints' clause, the one a fixed topology needs, is never proved. The simulations reach about 33% uncontrollable cases and the deciding rank threshold and trial count are not given. No data or code link.",
+  "tests": {
+    "new": {
+      "answer": "partly",
+      "why": "The measure-zero argument is classical, and its proof is reused from the authors' own cited 2015 Physica A paper (arXiv:1408.0355); Yuan et al., Nat. Commun. 4 (2013), already gave ND as the maximum geometric multiplicity and studied random-weight networks. Added here: the ND = 1 framing and the adjacency-versus-Laplacian simulations. The closest paper, [5] CCC 2016, is paywalled."
+    },
+    "matters": {
+      "answer": "partly",
+      "why": "The named audience is real: the network-controllability groups who use the minimum-driver index ND ([10], [12]), who are told that index is almost always 1 once weights carry noise. But no replacement measure is offered, it is deferred to [18], and the work named as neglecting the point, [12], does treat random weights and states its own rank tolerance."
+    },
+    "proven": {
+      "answer": "partly",
+      "why": "The unconstrained measure-zero result holds, but Lemma 2's 'even with linear constraints' clause, the one a fixed network topology needs, is never proved and can fail on a linear subspace. The abstract's 'experimental verifications' are simulations reaching about 33% uncontrollable cases, on a threshold that is not stated and that the paper says the results depend strongly on."
+    },
+    "open": {
+      "answer": "partly",
+      "why": "There is no data, code or materials link in the paper, and neither the number of trials nor the rank threshold is given. But the proofs are written out in full and the network parameters are stated, so I rebuilt the Fig. 2 trend myself in numpy from the text alone."
+    },
+    "clean": {
+      "answer": "partly",
+      "why": "Small slips only: two different propositions are both numbered 3, Lemma 6 is used twice, Theorem 2 follows no Theorem 1, the first block of the controllability matrix in Example 1 is printed Aff while the substitution below it uses Afl, and reference [17] gives Science vol. 21 rather than 343. Twenty references were looked up and all exist; nothing is retracted."
+    }
+  },
+  "evidence": [
+    {
+      "quote": "It is shown that almost any weighted complex network with noise on the strength of communication links is controllable in the sense of Kalman controllability.",
+      "where": "Abstract, page 1",
+      "note": "The main claim."
+    },
+    {
+      "quote": "The maximum algebraic multiplicity of eigenvalues for any real-valued square matrix ... with linear constraints is almost 1 ... even with linear constraints on the element values.",
+      "where": "Lemma 2, Section 2.3, page 6",
+      "note": "The appendix proof works with an unconstrained matrix and never restricts to a linear subspace, so the quoted clause is not established. On a linear subspace the statement can fail: the scalar matrices cI form one, and every eigenvalue there has multiplicity n. That constrained case is what a fixed network topology needs, since absent arcs are zeros."
+    },
+    {
+      "quote": "This is partially because the structural uncontrollability being possibly to occur cannot be broken by structured noises.",
+      "where": "Section 4, page 12",
+      "note": "The paper itself records that perturbations respecting the topology do not always restore controllability, which is the linearly constrained case Lemma 2 claims to cover."
+    },
+    {
+      "quote": "The concept of almost controllability is elaborated by both theoretical discussions and experimental verifications.",
+      "where": "Abstract, page 1",
+      "note": "The theory predicts an uncontrollable set of measure zero. Fig. 4 reaches about 33% uncontrollable cases for Laplacian scale-free networks and Fig. 5 starts near 6.7% for Laplacian small-world networks at the largest noise magnitude; both read on the rendered page 13."
+    },
+    {
+      "quote": "the experimental results in this section are numerical, yielded by MATLAB under a default precision setting. Any judgement of a reduced rank is only based on a calculated result that the absolute value of determinant is less than a prescribed small threshold",
+      "where": "Remark 5, Section 4, page 14",
+      "note": "The same remark adds that the results are strongly dependent on the setting of such a threshold, and the threshold is never stated. Re-running the Fig. 2 setting in numpy (3,000 trials per point, 11 followers, ER p = 0.4, weights 1 + e/k, threshold 1e-10) gave 0.03%, 0.27% and 0.63% uncontrollable at k = 10, 100, 1000: the same rising direction, different levels."
+    },
+    {
+      "quote": "The primary manner of experiments is to generate thousands of complex networks with similar settings and observe the percentage of uncontrollable cases appeared.",
+      "where": "Section 4, page 11",
+      "note": "The number of trials is not given anywhere, and no data or code link appears in the paper."
+    },
+    {
+      "quote": "The subsequent theoretical grounds are essential for proving Lemma 2, which are quoted from linear algebra.",
+      "where": "Appendix, page 16",
+      "note": "Matching text with the authors' own earlier paper, cited here as [21]. The appendix definition, two lemmas and proof run near word for word with L renamed M and N renamed n. Reuse of the authors' own cited text.",
+      "source_url": "https://arxiv.org/abs/1408.0355",
+      "source_quote": "The subsequent theoretical grounds are essential for proving Proposition 1, which are quoted from linear algebra."
+    },
+    {
+      "quote": "The analysis is analogous to the decouplability problem for complex networks",
+      "where": "Section 2.3, page 6",
+      "note": "This is where the appendix is credited to [21], N. Cai and M. J. Khan, Physica A 436, 637-645, 2015."
+    },
+    {
+      "quote": "Nonetheless, this problem is often neglected, especially by scholars from the theoretical physics community, e.g.",
+      "where": "Section 1, page 3",
+      "note": "The sentence ends with reference [12], Yuan et al., Nat. Commun. 4, 2013, which does treat random link weights and does state and check its own rank tolerance.",
+      "source_url": "https://doi.org/10.1038/ncomms3447",
+      "source_quote": "Thus, it is reasonable to assume random-weight distributions rather than identical weights when dealing with real networks."
+    },
+    {
+      "quote": "Proposition 3: Almost all matrix pencils (M, B) with single input variable and arbitrary values of parameters are Kalman controllable.",
+      "where": "Section 3, page 9",
+      "note": "A different Proposition 3, about the maximum controllability index of Aff, appears earlier on the same page. Lemma 6 is likewise used twice, once in Section 3 and once in the Appendix, and Theorem 2 on page 9 follows no Theorem 1."
+    },
+    {
+      "quote": "The associated network is uncontrollable if and only if",
+      "where": "Example 1, page 10",
+      "note": "The displayed condition that follows prints the first block of the controllability matrix as Aff, while the substitution on the next line uses Afl, giving the 2x2 matrix with first column (a13, a23). Read on the rendered page 10. The determinant there, a21a13^2 + a22a13a23 - a11a13a23 - a12a23^2, is correct."
+    },
+    {
+      "quote": "J. Ruths and D. Ruths, “Control profiles of complex networks”, Science, vol. 21, pp. 1373-1376, 2014.",
+      "where": "Reference [17], page 18",
+      "note": "The article is Science vol. 343, pp. 1373-1376, 2014; the pages and year are right and the volume is not.",
+      "source_url": "https://doi.org/10.1126/science.1242063",
+      "source_quote": "Control Profiles of Complex Networks"
+    }
+  ],
+  "looked_at": "Full text of the arXiv copy at open_copy, all 19 pages including the appendix and all five figures, with pages 4, 10 and 13 rendered and read as images where the equations were garbled. Recalculated the Example 1 determinant by hand and re-ran the Fig. 2 experiment in numpy, 3,000 trials per noise coefficient. Nine distinctive sentences searched against Europe PMC open-access full text and Crossref titles and abstracts, with no external match; Europe PMC holds open-access full text only, so that is not proof of originality. Twenty of the twenty-two references looked up in Crossref and arXiv (the two books were not); only [3] is absent from Crossref, and one web search confirmed it in Int. J. Innov. Comput. Inf. Control 8(5A), 3315-3328, 2012. Retraction checked in Crossref for this paper and for [21]. Read in full: Yuan et al. 2013 via Europe PMC and the authors' 2015 Physica A paper via arXiv:1408.0355; [5], the closest earlier work, is paywalled and I could not read it. The paper contains no data or code link to try.",
+  "agent": "claude-opus-5-5",
+  "date": "2027-01-01",
+  "picked": "chosen"
+}

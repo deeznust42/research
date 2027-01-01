@@ -1,0 +1,78 @@
+{
+  "paper": "W2920831463",
+  "check": "usefulness",
+  "result": "scored",
+  "summary": "Gives an OMNeT++/SUMO/Veins setup for RSU-free vehicle-to-vehicle fog offloading, with relay-based result return, pluggable scheduling and measured delay, delivery ratio, hop counts and CPU/memory use. The framework is called open source twice but no repository, archive or download link appears anywhere. No baseline or without-relay run is compared, and the multi-hop split in the text (40.5% + 54.4% + 14.2% = 109.1%) does not match Fig. 7, whose five slices add to 100%.",
+  "tests": {
+    "new": {
+      "answer": "partly",
+      "why": "The closest earlier tools are the same group's FogNetSim++ (IEEE Access 2018, OMNeT++, code public) and Bonadio et al. 2018, an OMNeT++ fog framework for the Internet of Vehicles that is not cited; Kui et al. 2018 already simulated large-scale vehicular fog. Adding a Veins/SUMO V2V fog layer with relay return is useful but a predictable combination, and the claim of being first does not hold."
+    },
+    "matters": {
+      "answer": "partly",
+      "why": "It names a real audience, researchers who want to benchmark task-distribution algorithms over vehicular networks, and the literature review supports that need. But the thing they would need is the framework, which cannot be obtained, and the measured trends (delay up with density, completion down with speed) are generic, so little would change in what they do."
+    },
+    "proven": {
+      "answer": "partly",
+      "why": "The runs do show the framework works and how delay, delivery ratio, hop count, completion and CPU/memory move with density and speed. But the abstract's claim that multi-hop relaying improves the task delivery ratio is never tested: Section V contains no run without relaying, no RSU-based or other system to compare against, and no spread or interval for the 40 runs."
+    },
+    "open": {
+      "answer": "no",
+      "why": "The framework is called open source in the introduction and again in Section VII, but the paper carries no repository, archive, project page or download link (its only footnote is valgrind.org), no availability statement, and a GitHub search for a vFog repository returned nothing. The pseudocode and Table 3 alone are too thin to rebuild the reported runs."
+    },
+    "clean": {
+      "answer": "no",
+      "why": "The multi-hop split in Section V, 40.5% plus 54.4% plus 14.2%, comes to 109.1%, and disagrees with Fig. 7, whose five slices sum to 100% and put 45.3% outside the direct range. Separately Eq. (1), written as a cumulative distribution, is set equal to Eq. (2), the Nakagami density. Seventeen references were looked up and all exist, and there is no retraction."
+    }
+  },
+  "evidence": [
+    {
+      "quote": "Moreover, the proposed framework handles churn behavior and supports multi-hop communication to improve the task delivery ratio.",
+      "where": "Abstract, page 1",
+      "note": "This is the main claim. Section V reports vFog alone: there is no run with relaying turned off and no other system to compare against, so an improvement is never measured."
+    },
+    {
+      "quote": "first approach towards the design of vehicular fog computing",
+      "where": "Section VI, page 9",
+      "note": "An OMNeT++ framework for fog communications and computing in the Internet of Vehicles was published in 2018 and is not cited; the paper's own Table 1 also lists Tariq et al. [17], the group's FogNetSim++, with an OMNeT++ simulator. The claim of being first is larger than the review behind it.",
+      "source_url": "https://doi.org/10.29007/c5kn",
+      "source_quote": "An Integrated Framework for Fog Communications and Computing in Internet of Vehicles"
+    },
+    {
+      "quote": "no such open source framework exist",
+      "where": "Section I, page 1",
+      "note": "The framework is announced as open source here and again in Section VII, but the paper gives no repository, archive or download link; the only footnote in the paper is http://www.valgrind.org/."
+    },
+    {
+      "quote": "The open source vFog framework can facilitate researchers",
+      "where": "Section VII, page 9",
+      "note": "A GitHub repository search for vfog with vehicular/fog/omnet returned 0 repositories, while the same group's earlier FogNetSim++ is public at github.com/rtqayyum/fognetsimpp. Nothing is offered to download.",
+      "source_url": "https://api.github.com/search/repositories?q=vfog+vehicular+fog+omnet",
+      "source_quote": "No match found"
+    },
+    {
+      "quote": "40.5% Vu remains within the direct communication range ... whereas, other 54.4% deviate their path but still able ... However, 14.2% Vu vehicles are disconnected from the Vf",
+      "where": "Section V-A-3, pages 6-7",
+      "note": "40.5 + 54.4 + 14.2 = 109.1, not 100. Fig. 7 on page 7 (read on the rendered page) gives zero hop 40.5%, one hop 10.0%, two hop 16.3%, three hop 8.8%, four hop 10.2%; the four relayed slices are 10.0 + 16.3 + 8.8 + 10.2 = 45.3%, and 40.5 + 45.3 + 14.2 = 100.0. The text figure of 54.4% disagrees with its own chart by 9.1 points."
+    },
+    {
+      "quote": "represents the cumulative distributive func- ... tion for signal reception, x 2 describes the reception threshold",
+      "where": "Section III-A, Eq. (1) and (2), page 4",
+      "note": "On the rendered page, Eq. (1) is p(x; m, Omega) = 1 - Gamma_{mx^2/Omega}(m)/Gamma(m), a cumulative distribution, and Eq. (2) continues with an equals sign into 2m^m x^(2m-1) exp(-m x^2/Omega) / (Gamma(m) Omega^m), the Nakagami probability density. A distribution function and a density cannot be equal."
+    },
+    {
+      "quote": "after reaching mid value i.e. 60 vehicles/km, the packet ... delivery ratio becomes saturated",
+      "where": "Section V-A-2, page 6",
+      "note": "Fig. 6 on the rendered page rises to about 78% at 60 vehicles/km and then falls steadily to about 60% at 120, a drop of roughly 18 points rather than saturation; the next sentence of the same paragraph does describe a drop."
+    },
+    {
+      "quote": "The proposed framework allows researchers to benchmark their own task distribution algorithms over the dynamic vehicular networks.",
+      "where": "Abstract, page 1",
+      "note": "This is the offer to the named audience, and it depends on the framework being obtainable, which it is not."
+    }
+  ],
+  "looked_at": "Full text of all 10 pages including the abstract, Tables 1-3, Algorithms 1-3 and Figures 4-11, with pages 3, 4, 6, 7, 8 and 9 rendered as images and read because the tables, equations and figure values are not in the extracted text. Recalculated the multi-hop percentages against the Fig. 7 pie slices, checked Eq. (7)'s algebra (it is correct), checked the CPU and memory figures against the text, and compared abstract, text and figures. Eight distinctive sentences searched for matching text (Europe PMC full text plus Crossref title/abstract): no match for any, but Europe PMC holds open-access full text only, so this is not proof of originality and IEEE Xplore full text was not searchable. Seventeen of the 29 references looked up in Crossref and all seventeen were found. Retraction checked in Crossref: none. Searched for the closest earlier work in Crossref, Europe PMC and arXiv, and looked for released code with the GitHub search API plus one web search; no vFog code was found. The paper offers no data or code link to try.",
+  "agent": "claude-opus-5-5",
+  "date": "2027-01-01",
+  "picked": "chosen"
+}

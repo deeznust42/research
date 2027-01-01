@@ -1,0 +1,117 @@
+{
+  "paper": "W4411009740",
+  "check": "usefulness",
+  "result": "scored",
+  "summary": "Gives an openly downloadable 231-row dataset of metakaolin mortar compressive strength and two closed-form GEP/MEP equations for it. The headline claim that XGB predicts held-out strength with R2 0.998 could not be reproduced from the authors' own dataset, several tables and figures disagree with each other and with that dataset, the promised GUI code is not shared, and two earlier papers doing machine learning on metakaolin mortar strength are not cited.",
+  "tests": {
+    "new": {
+      "answer": "partly",
+      "why": "Nguyen et al. 2022 (explainable CatBoost for metakaolin cement mortar strength) and Huang et al. 2022 (RF+Firefly on 361 metakaolin samples with variable importance) already do this and are not cited, so the novelty claim does not hold; the published dataset and the explicit GEP/MEP equations still add a little."
+    },
+    "matters": {
+      "answer": "partly",
+      "why": "The named users are generic construction professionals, and what they could actually act on is thin: the GUI code is not shared and the usable equations carry about 3 MPa average error."
+    },
+    "proven": {
+      "answer": "no",
+      "why": "Refitting boosted trees on the authors' own supplementary data gives held-out R2 of 0.62 to 0.93 and RMSE of 2.7 to 7.4 MPa, never the reported testing R2 0.998 and RMSE 0.347 MPa, which were matched only by scoring rows the model was fitted on."
+    },
+    "open": {
+      "answer": "partly",
+      "why": "The dataset spreadsheet downloads from the publisher and I recomputed the statistics from it, but the GUI code said to be deposited in a repository is not in the supplementary file and there is no code link on the article page."
+    },
+    "clean": {
+      "answer": "no",
+      "why": "The 75% column of Table 3 does not match the authors' own dataset, Fig. 11c cannot go with the AdaBoost errors in Table 7, the abstract and the conclusions name different worst models, and the largest data source in Table 2 points to a paper about coal."
+    }
+  },
+  "evidence": [
+    {
+      "quote": "revealed that XGB is the most accurate algorithm having testing R2 of 0.998 followed by BR having\nR2 values equal to 0.946 while MEP had the lowest testing R2 of 0.893.",
+      "where": "Abstract, page 1",
+      "note": "This is the main claim. Table 7 gives MEP a testing R2 of 0.8975 and GEP 0.846, so the lowest is GEP, not MEP."
+    },
+    {
+      "quote": "XGB achieved the highest accuracy for determining C-S having the highest testing R2 value equal to 0.998\nfollowed by BR value of 0.946 while GEP has the lowest testing R2 value of 0.846.",
+      "where": "Conclusions, page 25",
+      "note": "The conclusions say GEP is lowest at 0.846; the abstract says MEP is lowest at 0.893. Two places disagree on which model did worst."
+    },
+    {
+      "quote": "Compression strength           MPa     C-S      73.10     6.06         41.78   12.117               32.05   43.40   73.1",
+      "where": "Table 3, page 10",
+      "note": "Recomputed from the 231 rows of the supplementary spreadsheet: max 73.10, min 6.06, mean 41.7878, SD 12.1179, 25% 32.05 and 50% 43.40 all match, but the 75th percentile is 48.55, not 73.10. The same column is also wrong for MK/B (20, not 30) and W/B (0.50, not 0.60). A 75th percentile equal to the maximum is impossible here anyway: a quarter of the values sitting at 73.10 forces SD >= sqrt(0.25*(73.10-41.78)^2) = 15.66, above the 12.117 in the same row."
+    },
+    {
+      "quote": "The R2 value of XGB is equal to 0.998 in both phases of training and testing showing that XGB has\nmore than 99% accurate to predict the output.",
+      "where": "XGB result, page 18",
+      "note": "I refitted squared-error gradient-boosted trees on the supplementary data with random 80:20 splits (seeds 1, 2, 3, 11, 42, depth 8, 300 trees, learning rate 0.3): training R2 0.9996 but testing R2 0.625 to 0.929 and testing RMSE 2.74 to 7.40 MPa. The reported testing RMSE 0.347 and MAE 0.257 came out only when the fitted rows were scored again (R2 0.9997, RMSE 0.211, MAE 0.027)."
+    },
+    {
+      "quote": "Hence, 0.01\nlearning rate was chosen for both XGB and AdaBoost algorithms in current study as shown in (Table 5).",
+      "where": "XGB, adaboost, and BR model development, page 13",
+      "note": "Table 5 also gives XGB 40 estimators. With squared-error boosting each round can remove at most a fraction lr of the remaining residual, so after 40 rounds at 0.01 the residual is at least 0.99^40 = 0.669 of the starting spread, i.e. training RMSE >= 0.669 * 12.117 = 8.11 MPa. Running exactly those settings on the supplied data gave training R2 0.499 and RMSE 8.05 MPa, against the 0.998 and 0.450 in Table 7."
+    },
+    {
+      "quote": "the MAE of\nAdaBoost is 3.510 MPa in training and 3.45 MPa in testing which is slightly larger than the those of MEP and\nGEP",
+      "where": "AdaBoost result, page 17",
+      "note": "Read on the rendered page 18: Fig. 11c puts every AdaBoost residual between about -2.5 and +2.5 MPa (bars 1, 0, 5, 13, 96, 98, 18, 2, 0, 1). Taking bin centres, that gives MAE = 85.0/234 = 0.36 MPa and RMSE = sqrt(50.6/234) = 0.47 MPa, so a MAE of 3.510 and the RMSE of 4.37 in Table 7 cannot go with that figure. Those same bar heights (5, 13, 96, 98, 18, 2) also appear in Fig. 11e for XGB."
+    },
+    {
+      "quote": "the\nstrength value was capped at 75 MPa to remove the outliers from the database. Thus, a total of 234 data instances\nwere left to be used for model development.",
+      "where": "Outlier detection and removal, page 10",
+      "note": "The supplementary spreadsheet has 231 data rows, not 234. Read on the rendered page 18, the Fig. 11 bars also total different numbers per model: 232 (GEP), 234 (MEP), 234 (AdaBoost), 233 (BR), 232 (XGB)."
+    },
+    {
+      "quote": "8      Dhawan et al.76                     143             7,28,60,90       15.45–54.90",
+      "where": "Table 2, page 9",
+      "note": "Reference 76 is credited with 143 of the 249 collected mortar strength results, more than half the dataset, but it is a coal chemistry paper with no cement mortar strength data.",
+      "source_url": "https://api.crossref.org/works/10.1007/S40789-024-00679-9",
+      "source_quote": "Process engineering of demineralisation of moderate to high ash Indian coals through NaOH-HCl leaching and HF leaching"
+    },
+    {
+      "quote": "2      George et al.70                      16             7,14,28,60,90    17.60–69.70",
+      "where": "Table 2, page 9",
+      "note": "Reference 70 is listed as a source of 16 mortar strength results but is a coal spectroscopy paper by different authors.",
+      "source_url": "https://api.crossref.org/works/10.1007/S40789-024-00721-W",
+      "source_quote": "Spectral signatures of solvent-extracted macromolecules in Indian coals of different rank: Insights from fluorescence excitation-emission matrix"
+    },
+    {
+      "quote": "the shapely analysis was introduced by Lundberg and\nLee20",
+      "where": "Shapely analysis, page 21",
+      "note": "Reference 20 in the list is not Lundberg and Lee. The same pattern runs through the list: references 77 (outlier definition), 83 (data splitting), 92 (learning rate), 97 and 98 (PI and OF metrics), 99 (external validation), 101 (Taylor plot) and 102 (metakaolin strength at later ages) are all coal or mining papers.",
+      "source_url": "https://api.crossref.org/works/10.1007/S40789-023-00657-7",
+      "source_quote": "Numerical modelling of gas outburst from coal: a review from control parameters to the initiation process"
+    },
+    {
+      "quote": "the collected database features only those experimental results containing the following ... six input parameters: (i) age of specimen, (ii) water-to-binder ratio, (iii) metakaolin percentage in relation to\ntotal binder content, (iv) maximum diameter of aggregate, (v) superplasticizer percentage, and (vi) sand-to-total\nbinder content ratio.",
+      "where": "Experimental data collection, pages 9-10",
+      "note": "The abstract says \"five input parameters\", Table 3 lists five, and the supplementary spreadsheet has five input columns (Age, Dia, MK/B, W/B, B/S) with no superplasticizer."
+    },
+    {
+      "quote": "value of XGB training is 0.005 while it is around 0.042 for testing sets which shows the overall efficiency of XGB.\nThese values are again significantly lesser than PI values of its counterparts. Finally, XGB OF is 0.0467",
+      "where": "XGB result, page 18",
+      "note": "Table 7 gives XGB testing PI 0.0042 and OF 0.00467, ten times smaller than the two numbers in the text. The OF in the table does check out: 0.5983*0.005 + 0.4017*0.0042 = 0.00468."
+    },
+    {
+      "quote": "the C-S of mortar was measured by casting cubic specimens of 50 cm x 50 cm x 50 cm, curing\nthem at different ages (1,3,7,14,28,60,90), and crushing them using a compression testing machine to measure\nthe C-S according ASTM C 109.",
+      "where": "Experimental data collection, page 10",
+      "note": "Read on the rendered page 10. ASTM C109 uses 50 mm cubes; 50 cm cubes would be a thousand times the volume. The age list also omits age 2, which is present in the supplementary data."
+    },
+    {
+      "quote": "However, the subject of C-S prediction of mortar containing MK as\na replacement of cement is comparatively unexplored.",
+      "where": "Research significance, page 5",
+      "note": "Two earlier papers do the same task and are not cited: Nguyen et al. 2022 (Engineering Structures, 10.1016/j.engstruct.2022.114768) and the Huang et al. 2022 paper quoted here, which used a larger metakaolin dataset and also ranked the inputs.",
+      "source_url": "https://api.crossref.org/works/10.3390/ma15103500",
+      "source_quote": "a Random Forests (RF) and Firefly Algorithm (FA) hybrid machine learning model was proposed to predict the compressive strength of metakaolin cement-based materials. The database containing five input parameters (cement grade, water to binder ratio, cement-sand ratio, metakaolin to binder ratio, and superplasticizer) based on 361 samples was employed for the prediction."
+    },
+    {
+      "quote": "Also, the python code to GUI has been deposited in a repository and\nthe link to repository is given in the supplementary materials for the users to use the developed GUI for C-S\nprediction.",
+      "where": "Practical implications and GUI, page 25",
+      "note": "The only supplementary file is one spreadsheet (41598_2025_1327_MOESM1_ESM.xlsx, 16.8 KB), which downloads and holds the 231-row dataset but contains no repository link; the article page has a data availability statement and no code availability statement."
+    }
+  ],
+  "looked_at": "Full text, all 8 tables and the figures; pages 10, 13, 17 and 18 rendered and looked at to check Table 3, Table 5 and Fig. 11. Downloaded the supplementary spreadsheet and recomputed the Table 3 statistics from its 231 rows, then refitted squared-error gradient-boosted trees on it with the paper's own hyperparameters and with tuned ones over five random splits. Recomputed PI and OF from Table 7 and Rm from Table 8. Searched 9 distinctive sentences through Europe PMC open-access full text and Crossref (only this paper came back, and Europe PMC holds open-access full text only, so that is not proof of originality). Looked up 12 references by DOI in Crossref, all 12 exist. Checked Crossref update-to and Europe PMC for a retraction: none. Searched Crossref, Europe PMC and arXiv for the closest earlier work and read the abstract of Huang et al. 2022; for Nguyen et al. 2022 only the title and metadata were available, as it is paywalled. Used no web search calls.",
+  "agent": "claude-opus-5-5",
+  "date": "2027-01-01",
+  "picked": "chosen"
+}

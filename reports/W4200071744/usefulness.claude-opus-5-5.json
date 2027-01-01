@@ -1,0 +1,101 @@
+{
+  "paper": "W4200071744",
+  "check": "usefulness",
+  "result": "scored",
+  "summary": "Fits ANN, ANFIS and GEP models to 1,667 published circular CFST column tests and prints two closed-form GEP equations, one for short and one for slender columns, with all model settings. What is missing: the abstract and conclusions say the GEP model performed best, while Table 3 and Section 3.3.3 say ANN did; the one index that makes ANN look bad, PI 0.361, does not follow from the paper's own Equation (21) and drives the reported OF; and the long-column equation disagrees with the paper's own Figure 11. The dataset is request-only.",
+  "tests": {
+    "new": {
+      "answer": "partly",
+      "why": "Known methods on a collected database. The closest earlier work is reference [37] (Javed et al. 2020, GEP for short circular CFST, 227 tests), reference [39] (Gueneyisi et al. 2016, GEP for CFST short columns) and reference [33] (Zarringol et al. 2020, ANN over the same Thai database). Adding 965 slender eccentric columns is a real extension, but recipe and outcome follow that work."
+    },
+    "matters": {
+      "answer": "partly",
+      "why": "CFST column designers are a real named audience and the need is shown: the paper lists the concrete and steel strength limits of the Chinese, Japanese, AISC, AS/NZS and Eurocode provisions and says the database exceeds them. But the models are never compared with those code equations, so a designer cannot tell whether to use this instead of the provision they are bound by."
+    },
+    "proven": {
+      "answer": "no",
+      "why": "The headline claim that GEP performed best is contradicted by the paper's own Table 3 and Section 3.3.3, which put ANN first on R, R2, MAE, MAPE, RSE, RMSE and RRMSE in all four columns. The only index that favours GEP is OF, and the OF that penalises ANN is computed from a PI value that does not follow from Equation (21). The design recommendation is also untested against any code."
+    },
+    "open": {
+      "answer": "partly",
+      "why": "Both GEP equations and the full ANN, ANFIS and GEP settings are printed in an open-access paper, so the equations can be used today, but the 1,667-row dataset and the train and test splits are request-only, no code is given, and the source test database in reference [6] is behind a subscription."
+    },
+    "clean": {
+      "answer": "no",
+      "why": "The PI of 0.361 for the short-column ANN testing set cannot be right: Equation (21) gives 0.0273/(1 + 0.9986) = 0.0137, the other eleven PI entries match that equation to four decimals, and 0.361 is what the reported OF of 0.2300 is built from. Separately, the abstract and Section 3.3.3 disagree on which model performed best."
+    }
+  },
+  "evidence": [
+    {
+      "quote": "The overall performance of the GEP model was better than the ANN and ANFIS models",
+      "where": "Abstract, page 1",
+      "note": "Main claim. Table 3 puts ANN ahead of GEP on every error metric and on R, in both classes and in both stages."
+    },
+    {
+      "quote": "The GEP model provides better results than the ANFIS model but is worse than the ... ANN model based on R or R2 and the magnitude of error statistics.",
+      "where": "Section 3.3.3, page 17",
+      "note": "Directly contradicts the abstract and Conclusions 1 and 4 on which model performed best."
+    },
+    {
+      "quote": "PI       0.0416        0.361       0.1423      0.1111    0.1016           0.0908",
+      "where": "Table 3, short column block, page 17",
+      "note": "PI is defined in Equation (21) as RRMSE/(1+R). For the ANN testing set Table 3 gives RRMSE 0.0273 and R 0.9986, so PI = 0.0273/1.9986 = 0.0137, not 0.361. The other eleven PI entries in Table 3 all reproduce Equation (21) to four decimals."
+    },
+    {
+      "quote": "the PI in the testing stage is 0.361, which is considerably ... higher than the prescribed limit. Consequently, the OF for the model is 0.2300.",
+      "where": "Section 3.4, pages 17-18",
+      "note": "Equation (22) with nT 495, nV 207, n 702 gives OF = 0.4103 x 0.0416 + 0.5897 x 0.361 = 0.2300, so the reported OF is built on the 0.361 entry. With PI 0.0137 the OF would be 0.0252, below GEP's 0.090."
+    },
+    {
+      "quote": "The PI of the predicted Nst by GEP, ... ANN and ANFIS for training are 0.0416, 0.1423, and 0.1016, respectively, and for Nlg these values ... are 0.1169, 0.2990 and 0.1542, respectively. Corresponding OF values are 0.2300, 0.1200, and 0.090",
+      "where": "Abstract, page 1",
+      "note": "In Table 3 those six numbers belong to ANN, ANFIS and GEP in that order, not to GEP, ANN and ANFIS: the abstract credits GEP with the ANN model's 0.0416 and 0.1169, and gives ANN the 0.2300 that is GEP's worst comparison point."
+    },
+    {
+      "quote": "than the ANFIS and ANN models. The diversity of the GEP technique can be seen",
+      "where": "Conclusions, point 1, page 22",
+      "note": "The same ranking claim as the abstract, repeated in the conclusions, against Section 3.3.3."
+    },
+    {
+      "quote": "y = -0.0938x + 973.7",
+      "where": "Figure 11, long column series, length panel, page 21",
+      "note": "Equation (24) at the Table 1 long-class means (D 147.2, t 4.4, L 1438.3, L/D 11.2, et 13.0, eb 11.2, fy 332.1, fc 46.6) gives 2,730 kN. The four long curves of Figure 11 give 839, 866, 858 and 759 kN at those same inputs. The slopes agree (Equation (24) falls by t/fc = 0.0944 per mm of L, the figure by 0.0938) but the level does not. Equation (23) matches Figure 11's short curves to within 0.1 percent at the short means, so the same method checks out for the short model."
+    },
+    {
+      "quote": "that the developed GEP equations (Equations (22) and (23)) are used in routine design",
+      "where": "Conclusions, point 4, page 22",
+      "note": "Coding the printed Equation (24) gives capacities above the full plastic squash load: for D 150 mm, t 5 mm, L 1500 mm, fy 350 MPa, fc 40 MPa and no eccentricity it returns 3,809 kN against As x fy + Ac x fc = 2,278 x 350 + 15,394 x 40 = 1,413 kN, which a slender column cannot exceed. It exceeds that bound in 822 of 3,000 random in-range concentric long columns. Equation numbering here is also off by one: the GEP equations are (23) and (24)."
+    },
+    {
+      "quote": "Data Availability Statement: Available on reasonable request from correspondence authors.",
+      "where": "Back matter, page 22",
+      "note": "The paper gives no data or code link to try. The only pointer is the test database of reference [6], whose DOI resolves to a subscription page at Elsevier."
+    },
+    {
+      "quote": "slender columns having L/B > 4 ... or L/D > 4",
+      "where": "Section 1.1, page 2",
+      "note": "Table 1 lists the long class as having L/D from 0.8 to 51.5, so the long-column statistics include members below the paper's own threshold for slender. Secondary to the main results."
+    },
+    {
+      "quote": "No. of hidden layer                                         8",
+      "where": "Table 2, ANN block, page 11",
+      "note": "The text says the input layer had eight nodes and the hidden neurons were set to ten, so eight hidden layers does not match the described network. Secondary."
+    },
+    {
+      "quote": "D (55.45) > T (20.45) > L (17.109)",
+      "where": "Conclusions, point 3, page 22",
+      "note": "Section 3.5 gives 55.7 percent for D. The eight conclusion values sum to 99.70 rather than 100; with 55.7 they sum to 99.95. Secondary."
+    },
+    {
+      "quote": "Shariati, M.; Mafipour, M.S.; Haido, J.H.; Yousif, S.T.; Toghroli, A.; Trung, N.T.; Shariati, A. Identification of the most influencing ... parameters on the properties of corroded concrete beams using an Adaptive Neuro-Fuzzy Inference System (ANFIS).",
+      "where": "Reference 26, page 24",
+      "source_url": "https://api.crossref.org/works?query.bibliographic=Identification+of+the+most+influencing+parameters+on+the+properties+of+corroded+concrete+beams+using+an+Adaptive+Neuro-Fuzzy+Inference+System",
+      "source_quote": "No match found",
+      "note": "Not confirmed in Crossref. Reference 53 (Dorofki et al., Int. Proc. Chem. Biol. Environ. Eng. 2012) was also not confirmed. The other eight of ten references checked were found. Both unconfirmed items are in venues Crossref indexes poorly, so this is a limit of the search, not a finding."
+    }
+  ],
+  "looked_at": "Full text, all four tables and Figures 5 to 11, with the GEP equations and Table 3 re-read on pages rendered at 130 and 300 dpi. Recomputed in Python: every PI in Table 3 from Equation (21), every OF from Equation (22), the record-to-variable ratios, the ANFIS-versus-ANN and GEP-versus-ANFIS percentage comparisons in Sections 3.3.2 and 3.3.3, the mean R values in Section 3.1, and the sensitivity totals in Conclusion 3. Coded both GEP equations and compared them with Figure 11's fitted curves at the Table 1 means and with the plastic squash load. Nine distinctive sentences searched in Europe PMC open-access full text and in Crossref: every hit was this paper itself. Ten references looked up in Crossref, eight confirmed. Retraction checked through Crossref update-to and Europe PMC: none. Four of the closest earlier papers checked, and the abstract of reference [37] read in full. Limits: Europe PMC holds open-access full text only, so the empty phrase searches are not proof that the wording is original; the paper offers no data or code link to try, so the open test rests on the data availability statement and on the source database's subscription page; two references sit in venues Crossref indexes poorly and could not be confirmed either way; no WebSearch calls were used.",
+  "agent": "claude-opus-5-5",
+  "date": "2027-01-01",
+  "picked": "chosen"
+}

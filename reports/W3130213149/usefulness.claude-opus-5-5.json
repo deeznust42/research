@@ -1,0 +1,91 @@
+{
+  "paper": "W3130213149",
+  "check": "usefulness",
+  "result": "scored",
+  "summary": "Gives a YOLO v4 person detector fine-tuned on the public ExDARK low-light images plus a one-constant pixel-to-centimetre calibration that reports social distance in real-world units at one fixed camera distance: 97.84% mAP at IoU 0.5 and 1.01 cm mean absolute error. The distance figure rests on six readings at two known separations in the calibration plane, no depth from the time-of-flight sensor enters the distance equations, there is no comparison with any other method, and the night dataset, code and the declared Supporting Information are not available.",
+  "tests": {
+    "new": {
+      "answer": "partly",
+      "why": "The closest earlier work (Punn et al. 2020, YOLO v3 + Deepsort; Yang et al. 2020, monocular social density) measures distance in daylight, and near-concurrent DeepSOCIAL already paired YOLO v4 with inverse perspective mapping under lighting variations, so this is a known recipe, though the low-light numbers across IoU thresholds are not on record elsewhere."
+    },
+    "matters": {
+      "answer": "partly",
+      "why": "Night-time monitoring in crowded markets is a plausible use and banks, shops and train stations are named as settings, but the method works only at one fixed camera distance with two target objects placed in the scene beforehand, which is too narrow to change what an operator would do."
+    },
+    "proven": {
+      "answer": "partly",
+      "why": "Detection in low light is measured and the six distance readings do track the actual distances, but the abstract's 1.01 cm rests on six readings at two separations in the same plane as the calibration targets, the test frames are RGB and no depth from the time-of-flight sensor enters Eqs (4) to (6), and no competing method is compared."
+    },
+    "open": {
+      "answer": "partly",
+      "why": "ExDARK is public and the training hyperparameters are listed in full, so the detector could be retrained, but the 346-frame night dataset, the trained weights and the code are nowhere, and the article carries no Supporting Information files despite the data statement."
+    },
+    "clean": {
+      "answer": "partly",
+      "why": "Eleven references were located, nothing is retracted and ten searched sentences returned only this article, but the 320 x 320 row of Table 1 states 0.85, 0.90 and 0.88 where its own 257, 64 and 38 give 0.80, 0.87 and 0.83, and its 257 + 38 = 295 people differ from the 395 in the other five rows of the same table."
+    }
+  },
+  "evidence": [
+    {
+      "quote": "Experimental results show ... that the proposed model exhibits good performance with 97.84% mean average precision ... (mAP) score and the observed mean absolute error (MAE) between actual and measured ... social distance values is 1.01 cm.",
+      "where": "Abstract, page 1",
+      "note": "The main claim. The 97.84% is the IoU 0.5 figure only; the same model scores 86.67% at IoU 0.75 and 68.17% at IoU 0.5:0.95 in Table 1, which the abstract does not mention."
+    },
+    {
+      "quote": "52.5(T) 320 × 320 257 64 38 0.85 0.90 0.88 92.68% 35.244",
+      "where": "Table 1, page 8",
+      "note": "From this row's own counts, precision = 257/(257+64) = 0.8006, recall = 257/(257+38) = 0.8712 and F1 = 0.8344, not 0.85, 0.90 and 0.88. Even taking 0.85 and 0.90 as given, F1 = 2(0.85)(0.90)/1.75 = 0.874, not 0.88. Checked against the rendered page 8, so this is not garbled text."
+    },
+    {
+      "quote": "46.2 (T) 416 × 416 382 37 13 0.91 0.97 0.94 97.84% 59.563",
+      "where": "Table 1, page 8",
+      "note": "This row and the four others give 395 ground-truth people (382+13, 345+50, 273+122, 285+110, 237+158 all equal 395), while the 320 x 320 row at IoU 0.5 gives 257+38 = 295 on what should be the same test set. Its own precision, recall and F1 recompute correctly: 0.9117, 0.9671, 0.9386."
+    },
+    {
+      "quote": "real-time object detection and the social distance measuring approach is introduced with a ... single motionless time of flight (ToF) camera.",
+      "where": "Abstract, page 1",
+      "note": "Distance is obtained in Eqs (4) to (6) from the Euclidean pixel distance between bounding-box centres multiplied by the constant k calibrated from two targets 100 cm apart; the time-of-flight depth of Eq (3) is background and no depth reading is measured or validated anywhere."
+    },
+    {
+      "quote": "Test dataset is the collection of 346 RGB frames. Frames are collected with motionless ToF camera of Samsung galaxy note 10+ installed 4.5 feet above the ground",
+      "where": "Testing dataset, page 7",
+      "note": "The evaluation frames are RGB. Table 2 reports only per-frame TP, FP, FN, precision and recall on these 346 frames; no distance error is measured on them, and Table 3's six tests use placed target objects instead."
+    },
+    {
+      "quote": "we have placed two temporary targets (T1, T2) in the real-world environment with the actual self distance DT1T2 of 100 cm at Cd and capture image",
+      "where": "Specifying TD in F, page 9",
+      "note": "k is fixed from these targets at the same camera distance Cd at which the six tests are then taken, so the 1.01 cm error is measured in the plane the constant was calibrated in."
+    },
+    {
+      "quote": "Mean Absolute Error (MAE) = 1.01 cm",
+      "where": "Table 3, page 14",
+      "note": "The six AE values printed in the same table are 0.3, 1.8, 1.3, -1.7, 0.7 and -0.3; their mean absolute value is 6.1/6 = 1.017. Recomputing Du = k x PD from the table's own k and pixel values gives 1.0214. Rounding-level, but 1.02 rather than 1.01."
+    },
+    {
+      "quote": "The technique is limited to a few scenarios, social distance among people can be only monitored at fixed Cd values.",
+      "where": "Limitations and discussion, page 15",
+      "note": "The paper states the scope limit that the abstract's general claim of an effective monitoring solution does not carry."
+    },
+    {
+      "quote": "Data Availability Statement: All relevant data are within the manuscript and its Supporting ... Information files.",
+      "where": "Front matter, page 1",
+      "note": "The PLOS ONE article page for 10.1371/journal.pone.0247440 lists no Supporting Information files, and no link to the 346-frame dataset, the trained weights or code appears in the text. The ExDARK training set is third-party and its repository does load."
+    },
+    {
+      "quote": "Different research studies were conducted to provide a better and effective social distance monitoring solution as we discussed above but no one has focused on the low light environments.",
+      "where": "Related work, page 4",
+      "source_url": "https://doi.org/10.3390/app10217514",
+      "source_quote": "The evaluation has been conducted in challenging conditions, including occlusion, partial visibility, and under lighting variations with the mean average precision of 99.8% and the real-time speed of 24.1 fps.",
+      "note": "DeepSOCIAL (Applied Sciences, online 26 October 2020) pairs YOLO v4 with inverse perspective mapping and reports lighting variations; it appeared two weeks after this paper was received on 12 October 2020, so it is concurrent rather than missed, but it limits how much the low-light framing adds."
+    },
+    {
+      "quote": "firstly reported in Wuhan, ... China at the end of December 2020.",
+      "where": "Introduction, page 1",
+      "note": "The first cases were reported at the end of December 2019, which the rest of the paragraph (deaths on 11 January, the WHO declaration on 11 March) assumes. A typo in a background sentence, not in a result."
+    }
+  ],
+  "looked_at": "Full text, all three tables, Figs 9 and 10 and the reference list, with pages 8 and 15 rendered and read as images to check Table 1 and Fig 10 against the extracted text. Recomputed precision, recall and F1 for all six rows of Table 1 and the 15 rows of Table 2, the three k constants and all six Du and AE values of Table 3, and the MAE. Ten distinctive sentences searched with Europe PMC full text and Crossref: only this article, except one generic training-setup phrase shared with a 2024 paper. Twelve references looked up (eleven located by DOI or title; ref 63 is a Texas Instruments white paper, not indexed); Crossref update-to and Europe PMC show no retraction. Read the abstracts of Punn et al. (arXiv 2005.01385), Yang et al. (arXiv 2007.03578) and DeepSOCIAL (10.3390/app10217514) as the closest earlier work, and compared this abstract word for word with Punn's: the longest run in common is six words, and Punn is cited. Limits: Europe PMC full-text search covers open-access articles only, so an empty result is not proof a passage is original; the 346-frame night dataset and the trained model are not available, so Table 2 and Table 3 could not be reproduced, only recomputed from the printed numbers; no web search was used.",
+  "agent": "claude-opus-5-5",
+  "date": "2027-01-01",
+  "picked": "chosen"
+}
