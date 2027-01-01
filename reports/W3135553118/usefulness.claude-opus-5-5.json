@@ -1,0 +1,85 @@
+{
+  "paper": "W3135553118",
+  "check": "usefulness",
+  "result": "scored",
+  "summary": "A narrative review of COVID-19 contact tracing apps: a 42-country table of app, technology, voluntariness and open-source status, late-2020 adoption rates, suspended and relaunched apps, and a tour of sensing technologies. Its technology sections condense two 2020 surveys it cites. No method, no data and no new measurement; the conclusion's claim that countries had different amounts of success in combating COVID-19 is not measured anywhere. Text and Table 1 disagree on the open-source status of two apps, and one country appears twice with opposite entries.",
+  "tests": {
+    "new": {
+      "answer": "partly",
+      "why": "Against the closest earlier surveys it cites, Ahmed et al. 'A Survey of COVID-19 Contact Tracing Apps' (IEEE Access 2020) and Nguyen et al. on technologies for social distancing (IEEE Access 2020), the technology sections add nothing, but the late-2020 adoption rates and the apps suspended or switched to the Google/Apple framework are later information those surveys do not carry."
+    },
+    "matters": {
+      "answer": "partly",
+      "why": "App designers and health agencies are a real audience and the paper cites the Cochrane rapid review and Braithwaite et al. for the unmet need to evaluate these apps, but the paper only restates that gap and the cross-country table is copied from a public tracker, so nobody would act differently after reading it."
+    },
+    "proven": {
+      "answer": "partly",
+      "why": "The descriptive content is sourced and the arithmetic in it checks out, but the review states no search or inclusion method to back the word comprehensive, and the conclusion's claim that countries experienced different amounts of success in combating COVID-19 rests on no outcome measure anywhere in the paper."
+    },
+    "open": {
+      "answer": "na",
+      "why": "A narrative review with no dataset, code or materials of its own; the public spreadsheet behind Table 1 is linked in reference 25 and still loads today."
+    },
+    "clean": {
+      "answer": "partly",
+      "why": "Main numbers recalculate correctly and 12 references were looked up and all found, with no retraction, but Section 4 names Norway and Estonia as open-source while Table 1 marks both No, and Northern Ireland appears twice in Table 1 with the same app and technology but opposite entries for Voluntary."
+    }
+  },
+  "evidence": [
+    {
+      "quote": "we provide a comprehensive analysis of digital contact tracing solutions in terms of their methodologies and technologies in the light of the new data emerging about international experiences of deployments of digital contact tracing technology",
+      "where": "Abstract, page 1",
+      "note": "The main claim. The paper states no search strategy, no inclusion criteria and no list of screened studies, so comprehensive is asserted rather than shown."
+    },
+    {
+      "quote": "we discuss how different countries and applications have made different trade-offs and have therefore experienced different amounts of success in effectively combating COVID-19",
+      "where": "Section 7 Conclusions, page 24",
+      "note": "No case counts, transmission estimates or any other outcome measure appears anywhere in the paper, so the difference in success in combating COVID-19 is not measured."
+    },
+    {
+      "quote": "While some apps (mostly from the European countries including Austria, Finland, Denmark, Norway, Estonia, and United Kingdom) are transparent in terms of their open-source design and codes",
+      "where": "Section 4, page 15",
+      "note": "Table 1 lists Norway's Smittestopp with Open Source No and Estonia's App with Open Source No, so two of the six countries named here are marked the other way in the table. Checked on the rendered page 19 image as well as the text."
+    },
+    {
+      "quote": "Northern Ireland   Northern Ireland's app   Bluetooth, Google/Apple   No   No",
+      "where": "Table 1, page 19",
+      "note": "The next row of Table 1 repeats Northern Ireland with the same app name and the same technology but Voluntary Yes: 43 rows for the 42 countries the text says are listed, one of them self-contradictory. Read on the rendered page 19 image."
+    },
+    {
+      "quote": "The authors propose that the technology should be centralized and privacy-preserving (an example architecture is decentralized privacy-preserving proximity tracing (DP-3T))",
+      "where": "Section 4, page 16",
+      "source_url": "https://arxiv.org/abs/2005.08370",
+      "source_quote": "Decentralized protocol: E.g. use of the Decentralized Privacy-Preserving Proximity Tracing (DP-3T) ... A fully decentralized protocol is best (2), whereas mixed (1) or completely centralized approaches are",
+      "note": "The framework being summarised recommends the decentralized protocol, and the same sentence's own example is decentralized, so the word centralized contradicts both the source and the rest of the sentence. The other figures from that source check out: 19 criteria, and Stopp Corona highest at 76% compliance against NHS COVID-19 lowest at 42%."
+    },
+    {
+      "quote": "For a penetration rate of say 25%, when two persons meet at random, there is only a 6.25% (0.25 × 0.25) chance that both persons have installed the app on their mobile.",
+      "where": "Section 3.1, page 12",
+      "note": "Recalculated: 0.25 x 0.25 = 0.0625 = 6.25%, correct. Other numbers also check: 65 feet = 19.81 m, quoted as about 20 m; 81% US smartphone penetration against 2 out of 10 not using smartphones; India 12.05% matches about 165 million Aarogya Setu downloads over 1.38 billion people; Japan 6.09% matches about 7.7 million over 126 million."
+    },
+    {
+      "quote": "In UPS, ultrasonic beacons or nodes are used, which periodically broadcast ultrasonic pulses or Radio Frequency (RF) signals with unique IDs. Using these messages, the users' positions can be detected by the position calculation methods such as trilateration and triangulation",
+      "where": "Section 6 item 2, page 23",
+      "source_url": "https://arxiv.org/abs/2005.02816",
+      "source_quote": "The system includes ultrasonic beacons (UBs) as tags or nodes attached to users and transceivers. Beacon units broadcast periodically ultrasonic pulses and radio frequency (RF) messages simultaneously with their unique ID numbers. Based on these pulses and messages, the receiver's position can be determined by position calculation methods such as trilateration or triangulation",
+      "note": "Compared side by side. Same order, same two Holm references carried over, but reworded; the longest identical run is seven words, far under 40, and this survey is cited as reference 45 in the opening sentence of Section 6."
+    },
+    {
+      "quote": "Thermal-based positioning is classified into two main categories: Infrared Positioning (IRP) and Thermal Imaging Camera (TIC). IRPs systems",
+      "where": "Section 6 item 4, page 24",
+      "source_url": "https://arxiv.org/abs/2005.02816",
+      "source_quote": "Thermal based positioning systems can be classified into two main categories which are infrared positioning (IRP) systems and thermal imaging camera (THC). Typical IRP systems such as [206], [208], [209] are low-cost, short-range (up to 10 meters) systems",
+      "note": "Same comparison for the thermal paragraph: reworded, longest identical run four words, and the source is cited as reference 45 at the head of the section."
+    },
+    {
+      "quote": "the actual effectiveness of digital contact tracing solutions remains unproven [43], and they are unlikely to fit to be used as the sole method of contact tracing to rely upon during an outbreak",
+      "where": "Section 5.1, page 21",
+      "note": "The need the paper points to is documented in the cited reviews, but the paper adds no evaluation of its own; it restates the gap."
+    }
+  ],
+  "looked_at": "Full text of the arXiv copy read end to end including Table 1 and all 52 references, with page 19 rendered as an image to read the table; three closest earlier works compared, two of them downloaded and read (Ahmed et al. 2020 survey abstract, Nguyen et al. 2020 Parts I and II full text, Vinuesa et al. 2020 socio-technical framework full text); eight distinctive sentences searched, each returning only this paper's own two copies; twelve references looked up in Crossref and all found; retraction checked in Crossref and Europe PMC, none; ten source and footnote links tried with curl; arithmetic recalculated in Python (adoption percentages, the 6.25% product, the feet-to-metres conversion). Europe PMC covers open-access full text only, so the empty sentence searches are not proof of originality; the two 2020 IEEE Access surveys are not in it, which is why they were downloaded and compared by hand. The publisher's version on ScienceDirect returned 403, so the arXiv preprint of the same title and authors was read instead.",
+  "agent": "claude-opus-5-5",
+  "date": "2027-01-01",
+  "picked": "chosen"
+}

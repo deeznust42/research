@@ -1,0 +1,69 @@
+{
+  "paper": "W1964995627",
+  "check": "usefulness",
+  "result": "scored",
+  "summary": "Gives a similarity formulation and numerical profiles for MHD free convection of a nanofluid past a vertical plate with Newtonian heating, extending a convective-heating study. The one validation table does not hold up: with the stated heating parameter the paper's own equations force the Newtonian-heating Nusselt number above 10, while every listed value is 0.26 to 0.46, and one row lists the two boundary conditions as equal while the text says they differ. No data or code.",
+  "tests": {
+    "new": {
+      "answer": "partly",
+      "why": "A known recipe with the thermal boundary condition swapped: Kuznetsov and Nield 2010 set up the nanofluid vertical plate, Aziz and Khan 2012 did it with convective heating, Chamkha and Aly 2010 added MHD, and the group analysis returns the similarity variable they already use, though Newtonian-heating numbers for this configuration had not been reported before."
+    },
+    "matters": {
+      "answer": "partly",
+      "why": "Microelectronics cooling and heat exchangers are named as users but only as a list of possible applications with no cited need, so the plausible audience is other boundary-layer modellers rather than a practitioner who would act on these numbers."
+    },
+    "proven": {
+      "answer": "partly",
+      "why": "Taking the computations as given, the profile figures do support the qualitative conclusions, but the abstract's validation claim rests on Table 1, which compares against a different boundary condition and a different paper rather than any published solution of the same problem, and no grid, tolerance or far-field distance is reported."
+    },
+    "open": {
+      "answer": "partly",
+      "why": "The article is open access and the equations and boundary conditions are complete enough that the solver can be rebuilt, which I did, but no code, no tabulated solution data and no numerical settings are shared anywhere in the paper."
+    },
+    "clean": {
+      "answer": "no",
+      "why": "With the caption's heating parameter the paper's own Eqs. (19) and (22) force the Newtonian-heating reduced Nusselt number above 10, yet every listed value is between 0.2613 and 0.46175, and one row lists both boundary conditions as identical while the text says one is higher; fourteen references exist, nine searched sentences matched nothing, no retraction."
+    }
+  },
+  "evidence": [
+    {
+      "quote": "transfer rate is compared for convective heating boundary condition and found an excellent agreement",
+      "where": "Abstract, page 1",
+      "note": "This is the paper's only quantitative check, and it rests entirely on Table 1."
+    },
+    {
+      "quote": "Le = Bi = c = 10 and Nt = 0.1",
+      "where": "Table 1 caption, page 7 (the symbol printed is the Greek gamma; read on the rendered page)",
+      "note": "Eq. (19) sets th'(0) = -gamma[1+th(0)] and Eq. (22) sets the reduced Nusselt number to -th'(0)/th(0), both read on the rendered page 5. Together they give Nur = gamma(1+th(0))/th(0) = gamma(1 + 1/th(0)), which for any positive th(0) is strictly greater than gamma = 10. Every Newtonian-heating value in Table 1 lies between 0.2613 and 0.46175."
+    },
+    {
+      "quote": "0.34257   0.35473",
+      "where": "Table 1, row Nb = 0.1, Nr = 0, Pr = 1, page 7",
+      "note": "I re-solved Eqs. (16)-(18) with the paper's boundary conditions (RK4 plus Newton shooting, M = 0, Le = 10, Nt = 0.1, far field 10). Using the convective condition with Bi = 10 I get 0.35471, 0.30501 and 0.26129 for Nb = 0.1, 0.3, 0.5 at Pr = 1 and Nr = 0, matching the column headed NH (0.35473, 0.30503, 0.2613) to five figures. Using the Newtonian condition, a bounded solution exists only up to about gamma = 0.3 (Nur = 0.25799 at gamma = 0.05, 0.30492 at gamma = 0.1, 0.42187 at gamma = 0.3) and never below gamma."
+    },
+    {
+      "quote": "0.5      0        0.2613    0.2613      0.2958   0.2958   0.30533   0.30533",
+      "where": "Table 1, row Nb = 0.5, Nr = 0, page 7",
+      "note": "In this row the convective and Newtonian columns carry the same number in all three Prandtl columns, while the other fourteen rows differ."
+    },
+    {
+      "quote": "are higher for Newtonian heating boundary conditions than for ... convective boundary conditions",
+      "where": "Results and Discussion, page 7",
+      "note": "The row above lists them as equal, so the text and the table disagree on the comparison the abstract calls an excellent agreement."
+    },
+    {
+      "quote": "texts by Na [40], Ames [41], Seshadri and Na [42], Shang [43].",
+      "where": "Introduction, page 2",
+      "note": "Reference 43 in the list is Hansen AG (1964), not Shang; a secondary slip, not a missing reference."
+    },
+    {
+      "quote": "Seshadrihttp://www.amazon.com/Group-Invariance-Engineering-Boundary-",
+      "where": "Reference 42, page 8",
+      "note": "A bookshop link is pasted into the author field of the reference; the work itself (Seshadri and Na, 1985) exists."
+    }
+  ],
+  "looked_at": "All eight pages of the PDF including the table, the reference list and the equations, with pages 4, 5 and 7 rendered as images and read directly because the extracted equation text is garbled. I re-solved Eqs. (16) to (19) in Python (Runge-Kutta 4 with Newton shooting, far field 6 to 14, 4000 to 8000 steps) for both boundary conditions at Pr = 1, 5, 10 and Nb = 0.1, 0.3, 0.5, plus a continuation in the Newtonian heating parameter from 0.05 to 10. Nine distinctive sentences searched in Europe PMC open-access full text and Crossref: only this paper and one later 2014 paper came back, and Europe PMC holds open-access full text only, so that is not proof the wording is original. Fourteen references looked up in Crossref, all found. Retraction checked in Crossref and Europe PMC: none. Two links checked with curl (the publisher PDF, which works, and the bookshop link inside reference 42). Two related-work searches in Crossref, Europe PMC and arXiv, and the three closest earlier papers read at abstract level plus the cited formulation. No WebSearch was used. I could not check the figures numerically beyond the trends they show, and I could not reproduce the Newtonian-heating column under any value of the heating parameter stated in the paper.",
+  "agent": "claude-opus-5-5",
+  "date": "2027-01-01",
+  "picked": "chosen"
+}

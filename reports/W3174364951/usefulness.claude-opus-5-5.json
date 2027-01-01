@@ -1,0 +1,116 @@
+{
+  "paper": "W3174364951",
+  "check": "usefulness",
+  "result": "scored",
+  "summary": "Gives a worked end-to-end recipe for carrying one utility model from UAV/GPR survey through IFC-to-CityGML mapping into design clash checks, excavator machine guidance and a GIS geodatabase, on a real sewer project, with field-measured location error of plus or minus 100 mm horizontal and 250 mm vertical. Missing: the claimed efficiency gain over traditional practice is never measured, there is no comparison arm, and no data, model or mapping implementation is shared.",
+  "tests": {
+    "new": {
+      "answer": "partly",
+      "why": "The closest earlier papers already cover each part: Wang et al. 2019 BIM-GIS underground utility management, Zhao et al. 2019 BIM-to-GIS mapping with conflict checks for a water network, and the authors' own Tanoli et al. 2019 machine guidance for utility damage prevention; this adds one model carried across design, excavation and maintenance with field error reported."
+    },
+    "matters": {
+      "answer": "yes",
+      "why": "It names excavator operators, earthwork contractors and utility service providers as users, reference [1] (Metje et al. on the costs of strikes on buried utility assets) documents the need, and the reported error envelope is a number a contractor can plan excavation tolerances against."
+    },
+    "proven": {
+      "answer": "partly",
+      "why": "The abstract's narrow claim, that the system supplies utility information at different project stages, is demonstrated on the case study, but the escalated claims of superiority and improved efficiency rest on Table 2, a self-declared feature checklist, and Table 3, a tally from one project with no traditional-method column, no baseline and no time or cost measurement."
+    },
+    "open": {
+      "answer": "partly",
+      "why": "The Data Availability Statement is 'Not applicable' and the MDPI page carries no supplementary files, so no point cloud, BIM model, IFC or CityGML file, mapping table or code can be obtained; the workflow, software and processing parameters are documented well enough that someone could rebuild the pipeline on their own site with effort."
+    },
+    "clean": {
+      "answer": "partly",
+      "why": "Small slips only: Table 1 and Section 3.2 give two different ground control point counts for the same 775-image dataset, and Table 3's column header calls quantitative metrics 'Qualitative Performance'. The percentages recomputed correctly, eleven of twelve references were found, and no retraction exists."
+    }
+  },
+  "evidence": [
+    {
+      "quote": "For validation, a real-time project case study indicated that the proposed system can effectively provide comprehensive underground utility information at different project stages.",
+      "where": "Abstract, page 1",
+      "note": "The main claim. This narrow version is supported by the case study."
+    },
+    {
+      "quote": "improves the efficiency of the traditional technique adopted by practitioners",
+      "where": "Section 3.4, page 20",
+      "note": "Efficiency against traditional practice is never measured anywhere: no time, cost or error figures for the traditional method are reported."
+    },
+    {
+      "quote": "The evaluation metrics identified the importance, applicability, and superiority of a developed BIM-GIS-based underground utility management system.",
+      "where": "Section 3.5, page 20",
+      "note": "Superiority is asserted from Table 2, a checklist the authors filled in themselves, and Table 3, which has only one column and no comparison arm."
+    },
+    {
+      "quote": "Considering the proposed framework's objectives, we compared this system's qualitative superiority with traditional underground utility earthwork operations.",
+      "where": "Section 3.5, page 20",
+      "note": "Table 2 records judgements such as Quantity takeoff 'Manual' versus 'Automated'; no measurement underlies any row."
+    },
+    {
+      "quote": "Total utilities excavated 47",
+      "where": "Table 3, page 20",
+      "note": "Table 3 reports 47 utilities excavated, 0 strikes, 7 clashes, 2 reworks, 5 additional and 0 missed, from a single 1.5 km section, with no traditional-method counts to compare against."
+    },
+    {
+      "quote": "Missed utility identification 0",
+      "where": "Table 3, page 20",
+      "note": "A count of missed utilities needs independent ground truth over the whole section; the paper verifies locations only by trial excavation, so this row cannot be established from what is reported."
+    },
+    {
+      "quote": "Georeferencing 22 GCPs (22 3D), mean RMS error = 0.074 m",
+      "where": "Table 1, page 8 (read on the rendered page)",
+      "note": "Table 1 says 22 ground control points; Section 3.2 says 10 for the same 775-image dataset, so the two disagree on a secondary number."
+    },
+    {
+      "quote": "a georeferenced 3D point cloud model from captured 775 airborne images and 10 GCP",
+      "where": "Section 3.2, page 16 (read on the rendered page)",
+      "note": "Same survey as Table 1, which lists 775 images and 22 GCPs."
+    },
+    {
+      "quote": "529 out of 775 images calibrated (68%)",
+      "where": "Table 1, page 8 (read on the rendered page)",
+      "note": "529 / 775 = 0.6826, so 68% is right; 775 / 775 = 100% is also right."
+    },
+    {
+      "quote": "Quantitative Metrices",
+      "where": "Table 3 header, page 20",
+      "note": "The facing column of the same table is headed 'BIM-GIS-Based Integrated Framework Qualitative Performance', a label that does not match a table of counts."
+    },
+    {
+      "quote": "The integrated BIM-GIS model can be used for different project stages such as preliminary design, construction, and operation and maintenance stage, which has novelty because the application of the previous studies has mainly been focused on a single project stage.",
+      "where": "Section 1.3, page 5",
+      "note": "The stated novelty claim: coverage of several stages rather than a new method."
+    },
+    {
+      "quote": "many researchers have developed new tools and extensions [17,21,26]",
+      "where": "Section 1.2, page 4",
+      "note": "Reference [26] is Wang et al. 2019, 'An integrated underground utility management and decision support based on BIM and GIS', the closest earlier paper on the same problem. It appears only inside this list and is never compared against.",
+      "source_url": "https://api.crossref.org/works/10.1016/j.autcon.2019.102931",
+      "source_quote": "An integrated underground utility management and decision support based on BIM and GIS"
+    },
+    {
+      "quote": "The entity IfcDistributionFlowElement can be mapped to the AbstractNetworkFeature class.",
+      "where": "Section 2.3.3, page 12",
+      "note": "The mapping, described as the basis of the framework, is given as prose class correspondences; no mapping table, schema file, rule set or tool is provided."
+    },
+    {
+      "quote": "Data Availability Statement: Not applicable.",
+      "where": "Back matter, page 22",
+      "note": "The MDPI article page was fetched and lists no supplementary files, so no point cloud, GPR scan, BIM model or CityGML file is obtainable."
+    },
+    {
+      "quote": "It was found that the error was within the range of ±100 mm (horizontal) and ±250 mm (vertical) with respect to actual utility locations.",
+      "where": "Section 3.5, page 20",
+      "note": "The one field-measured number in the evaluation, checked against a Leica Robotic Total Station during trial excavation."
+    },
+    {
+      "quote": "Available online: https://usradar.com/faq-items/gpr-recommendations/ (accessed on 31 May 2021)",
+      "where": "Reference 36, page 23",
+      "note": "Figure 3 is credited to this source; the URL returns HTTP 404 today, which is link rot rather than a crediting problem."
+    }
+  ],
+  "looked_at": "Read the whole PDF, all 23 pages, including Tables 1-3, all 15 figures and the reference list, and re-rendered pages 8, 16 and 20 as images to read Tables 1 and 3 because the PDF text layer is doubled. Recomputed the Table 1 percentages (529/775 = 68.26%, 775/775 = 100%) and compared the GCP count, image count, project lengths and evaluation counts across abstract, text and tables. Searched 9 distinctive sentences for matching text with Europe PMC full text and Crossref; no matches, but Europe PMC holds open-access full text only, so this is not proof of originality. Looked up 12 references: 11 found in Crossref, and reference 21 (Benner et al., 2005 workshop on Next Generation 3D City Models) is not indexed, which is normal for that venue. Checked Crossref update-to for a retraction: none. Tried every link: the Data Availability Statement says 'Not applicable', the fetched MDPI article page lists no supplementary files, and reference 36's URL returns 404. Read about the three closest earlier papers via Crossref (Wang et al. 2019, Zhao et al. 2019 with its full abstract, Tanoli et al. 2019); the Wang and Tanoli abstracts are behind a paywall and were not read, so those two were judged from title, venue and how this paper describes them, plus two web searches that did not surface their abstracts.",
+  "agent": "claude-opus-5-5",
+  "date": "2027-01-01",
+  "picked": "chosen"
+}
