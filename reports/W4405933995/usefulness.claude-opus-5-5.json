@@ -1,0 +1,91 @@
+{
+  "paper": "W4405933995",
+  "check": "usefulness",
+  "result": "scored",
+  "summary": "Gives a content-based recommender that rates the controls of eight or nine cybersecurity standards with TF-IDF and returns control lists for three maturity levels, plus RF, KNN and SVM numbers. Nothing is shared: no dataset, code or link. Recommendation quality is never measured against any reference, the target the classifiers predict is never defined, and the three scenarios are invented organizations. Main numbers disagree with each other: Scenario-1 RF accuracy is 81% in the tables and 61% in the discussion, and UAE controls are 128 in Figure 7 but 158 in Table 13 and the abstract.",
+  "tests": {
+    "new": { "answer": "partly", "why": "The closest earlier work (Pawlicka 2021 review of cybersecurity recommenders, Husak 2022 SoK, Varela-Vaca 2019 CyberSPL, Kure 2022 i-CSRM) does not pool controls from several national and international standards into one maturity-keyed recommender, but the method is off-the-shelf TF-IDF with cosine similarity and the outcome mostly reflects how many controls each standard contains." },
+    "matters": { "answer": "partly", "why": "Compliance staff in critical infrastructure and a national CERT are plausible users and PkCERT is acknowledged as supervising the work, but no user is shown acting on the output, the tool and data are not available, and the link to Global Cybersecurity Index rankings is asserted rather than demonstrated." },
+    "proven": { "answer": "no", "why": "The main claim is that the recommender was validated across three maturity scenarios and supports better governance, yet the scenarios are invented organizations, there is no reference set of correct controls, no baseline and no user study, and the classifier scores are for a target that is never defined and whose labels may be synthetic." },
+    "open": { "answer": "no", "why": "No data link, code link, repository or availability statement appears anywhere: the compiled 827 by 16 dataset and the named feedback file are not offered, and the pipeline is described too loosely to rebuild." },
+    "clean": { "answer": "no", "why": "Two places disagree on main results: Scenario-1 RF accuracy is 81% in the abstract, Table 7, Figure 8 and Figure 16 but 61% in the discussion, UAE Scenario-1 controls are 128 in Figure 7 but 158 in Table 13, the abstract and the conclusion, the standard count is given as nine, eight, six plus three and ten, and the Table 4 chi-square values do not give the p-values printed." }
+  },
+  "evidence": [
+    {
+      "quote": "The recommendation model was validated across three organizational growth scenarios: ad-hoc, managed, and adaptive.",
+      "where": "Abstract, page 4436",
+      "note": "This is the main claim, together with the closing sentence of the abstract about governance, maturity tracking and GCI rankings."
+    },
+    {
+      "quote": "In this scenario, we assume the name of the organization is ''ABC,'' located in the country ''XYZ,'' and operating in the ''W'' sector.",
+      "where": "Section IV-A-1, page 4449",
+      "note": "All three scenarios are hypothetical organizations. No real organization, expert panel or reference list of correct controls is used, so the quality of the recommendations is never measured."
+    },
+    {
+      "quote": "The y_true variable is extracted from the dataset (either directly or by generating synthetic binary labels) and signifies user input or the relevance of recommendations.",
+      "where": "Section III-B-2-b, page 4446",
+      "note": "What the three classifiers predict is never defined and the labels may be synthetic, so 81% accuracy and 0.98 ROC AUC cannot stand in for recommendation quality. No baseline or alternative method is compared."
+    },
+    {
+      "quote": "We split the dataset into 8% for training and 20% for testing.",
+      "where": "Section III-D, page 4446",
+      "note": "8 + 20 leaves 72% of the 827 rows unaccounted for, and no other split is stated anywhere in the paper."
+    },
+    {
+      "quote": "the RF classifier achieves the highest accuracy rates in Scenarios 2 and 3, reaching 81% and 71%, respectively. While the RF model also attained a high accuracy rate in Scenario 1, its rate of 61% for this scenario is comparatively lower",
+      "where": "Section IV-C Discussion, page 4456",
+      "note": "Table 7 and Figure 8 give RF 81% for Scenario-1, Table 9 and Figure 10 give RF 66% for Scenario-2, and Figure 16 repeats 81%, 66%, 71% (tables and figures read on the rendered page). The discussion swaps the Scenario-1 and Scenario-2 figures and introduces 61%, which appears nowhere else."
+    },
+    {
+      "quote": "The RF classifier achieved 81% accuracy and an ROC AUC score of 0.98.",
+      "where": "Abstract, page 4436",
+      "note": "The abstract uses 81% for Scenario-1, which the discussion contradicts with 61%."
+    },
+    {
+      "quote": "The model recommends128controls,withtheUAEstandardreceivinga rating of 6.",
+      "where": "Section IV-A-1 describing Figure 7, page 4450",
+      "note": "Figure 7's bars read 128, 53, 29, 20 and 66 (read on the rendered page, page 4450), which sum to 296 and match the stated top 296 recommendations. Table 13 instead lists UAE 158 for Scenario-1, whose rows sum to 326, and the abstract and conclusion both repeat 158."
+    },
+    {
+      "quote": "We selected eight cybersecurity standards, including 6 international standards (ISO/IEC 27001:2022, CIS, NIST Framework, NERC CIP, SCAP, and ISA/IEC 62443-4-3) and 3 national standards (KSA, UAE).",
+      "where": "Section V Conclusion, page 4456",
+      "note": "6 + 3 = 9, not the eight stated, and only two national standards are named. The abstract says nine standards, seven international and two national; Section III-A-1 says six international and two national; the Figure 6 description says ten distinct standards. The series number also changes between 62443-4-2 and 62443-4-3."
+    },
+    {
+      "quote": "Data preprocessing addressed duplicates and missing values, with validation via Pearson Correlation and Chi-square tests (Chi-square = 55.79, p = 0.0017).",
+      "where": "Abstract, page 4436",
+      "note": "Table 4 (read on the rendered page, page 4444) gives that row as Chi-square 55790 with 53830 degrees of freedom, not 55.79. Recomputed in Python: 55790 with df 53830 gives p = 1.8e-09, not 0.0017; the third row, 61053 with df 603648, gives p of about 1, not the 0.00026 printed, and 603648 degrees of freedom cannot come from 827 samples. Only the middle row (58717, df 58007, p 0.0188) reproduces."
+    },
+    {
+      "quote": "Our compiled dataset encompasses (827 × 16) samples.",
+      "where": "Section III-A-1, page 4444",
+      "note": "No data link, code link, repository or availability statement appears anywhere in the paper; the feedback file named Advance_User_Feedback.csv is not provided. The eight standard-source links in the references were tried with curl: seven answered 200 or 403, the UAE one timed out and then answered 404."
+    },
+    {
+      "quote": "highest number of controls generated by the UAE is 73 only.",
+      "where": "Section V Conclusion, page 4456",
+      "note": "Figure 11 and Table 13 both give 75 UAE controls for Scenario-3 (read on the rendered page, pages 4452 and 4455), and the body text also says 75."
+    },
+    {
+      "quote": "27032:2022 comprises 11 steps for implementing technical measures, while the CIS standard consists of 32 steps for management implementation.",
+      "where": "Section IV-B describing Figure 18, page 4455",
+      "note": "The standard studied throughout is ISO/IEC 27001:2022. In Figure 18 (read on the rendered page) 11 is the NIST management bar, while ISO/IEC shows 18 management and 6 technical steps."
+    },
+    {
+      "quote": "dataset from a publicly accessible source at [57], [58], [59], [60], [61], [62], [63], and [64].",
+      "where": "Section III-A-1, page 4443",
+      "note": "Reference [57] is a BERT text-summarization paper and the UAE regulation actually used is [65], outside the cited range. Citation numbers from about [55] onward are shifted by one against the reference list, for example the BERT and BiGRU method attributed to [55] is listed as [56], and the processor used for the experiments is cited as [78], an article on AI for energy infrastructure."
+    },
+    {
+      "quote": "P. Misra and A. S. Yadav, ''Improving the classification accuracy using recursive feature elimination with cross-validation,'' Int. J. Emerg. Technol., vol. 11, no. 3, pp. 659-665, 2020.",
+      "where": "Reference [72], page 4458",
+      "source_url": "https://api.crossref.org/works?query.bibliographic=Improving+the+classification+accuracy+using+recursive+feature+elimination+with+cross-validation",
+      "source_quote": "No match found",
+      "note": "One of eleven references looked up that Crossref does not index; the journal is a small one, so this is a single unindexed item rather than a pattern. The other ten were found."
+    }
+  ],
+  "looked_at": "Full text front to back, plus pages 9, 10, 11, 15, 17, 20 and 21 read as rendered images because Tables 3, 4, 5, 7, 9, 11 and 13 and Figures 7 to 18 are pictures with no text layer. Recomputed the three chi-square p-values and the Figure 7, 9 and 11 control totals in Python. Nine distinctive sentences searched in Europe PMC open-access full text and Crossref, with no match; Europe PMC indexes open-access full text only, so that is not proof the text is original. Eleven references looked up in Crossref: ten found, reference [72] not indexed. Crossref shows no retraction notice. The eight standard-source links in the references tried with curl. No WebSearch calls were used.",
+  "agent": "claude-opus-5-5",
+  "date": "2027-01-01",
+  "picked": "chosen"
+}

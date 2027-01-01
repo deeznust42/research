@@ -1,0 +1,93 @@
+{
+  "paper": "W4407128034",
+  "check": "usefulness",
+  "result": "scored",
+  "summary": "Maps extractive summarization from 1958 to 2024 over eight method families, with a selection flowchart whose counts add up, a six-stage pipeline architecture, a dataset table, a metric comparison and counts of which metrics the reviewed papers use. Coverage of 2023-2024 work is its main gain over the reviews it names. Each method gets about a sentence and no reported scores are compared; several citations point to a source that did not introduce the thing cited, and two dataset sizes disagree with the source given for them.",
+  "tests": {
+    "new": { "answer": "partly", "why": "The closest earlier reviews, which the paper itself names, El-Kassas et al. 2021 [1], Widyassari et al. 2022 [5] and Moratanch and Chitrakala 2017 [7], already use the same eight-family taxonomy, pipeline sketch, dataset and metric sections; what is added is coverage of 2023-2024 work, including GPT-4-based summarizers and G-Eval, and a count of how often each metric is used." },
+    "matters": { "answer": "partly", "why": "Researchers entering extractive summarization are a real audience and the gap is shown by citing reviews that stop at 2016 and 2020, but with about one sentence per method and no comparison of the scores those methods report, it is hard to say what a reader would do differently after reading it." },
+    "proven": { "answer": "partly", "why": "The claim of 145 reviewed articles is carried by a selection flowchart whose counts all add up, but the abstract's detailed analysis of strengths, limitations and underlying mechanisms comes to one line per family in Table 1, and the architecture offered to advance summarization models is never built, applied or tested." },
+    "open": { "answer": "partly", "why": "A review with no data or code of its own: the 145 references sit in a freely licensed article, so the corpus can be rebuilt with effort, but the search dates, the inclusion criteria beyond manual relevance, the list of which works were excluded and the DUC and TAC pages the text points to are not given." },
+    "clean": { "answer": "partly", "why": "Thirteen references were looked up and all exist, the paper is not retracted and nine searched sentences found no matching text, but Table 2 gives dataset sizes that disagree with the source cited for them, six citations point to works that did not introduce the dataset or metric attributed to them, one cited work is described two different ways, and a cited reference was retracted in 2023." }
+  },
+  "evidence": [
+    {
+      "quote": "We present a detailed, multi-layered architectural framework designed to advance and develop summarization models, thereby supporting researchers in their endeavors.",
+      "where": "Abstract, page 1",
+      "note": "The framework is Figure 6 (six stages) and Figure 7 (one worked machine-learning example). Nothing in the paper builds or measures a model with it, so the claim that it advances summarization models is not tested."
+    },
+    {
+      "quote": "Therefore, this paper will cover these 145 publications that are directly related to extractive text summarization and provide insights into the latest state-of-the-art approaches.",
+      "where": "Section II-A, page 3",
+      "note": "The reference list holds exactly 145 entries, numbered [1] to [145]. Those 145 also include papers that introduce datasets and metrics and three on text preprocessing, which are not extractive summarization research articles, so the 145 reviewed publications and the 145 references cannot both be the same list."
+    },
+    {
+      "quote": "The flowchart depicts the comprehensive selection process, from the initial identification of articles to final inclusion for detailed analysis.",
+      "where": "Figure 3 caption, page 4",
+      "note": "The flowchart's own counts are consistent, read on the rendered page: 135 + 45 = 180 identified; 155 after duplicates; 155 + 4 added from reference lists = 159 assessed; 145 included + 14 excluded = 159."
+    },
+    {
+      "quote": "PubMed Dataset [129]: It includes biological and medical research publications from the PubMed database.",
+      "where": "Section VII-A item 5, page 11",
+      "note": "Table 2 on the same page, read on the rendered page, gives the size of PubMed as 278,000 and of arXiv as 194,000 documents, both citing [129]. Cohan et al., reference [129], report 133K for PubMed and 215K for arXiv, so both figures differ and the order of the two is reversed.",
+      "source_url": "https://ar5iv.labs.arxiv.org/html/1804.05685",
+      "source_quote": "PubMed (this work) 133K 3016 203 arXiv (this work) 215K 4938 220"
+    },
+    {
+      "quote": "It measures the amount of overlapping units, like n-grams between the reference texts and the candidate summaries",
+      "where": "Section VII-B-2-a, page 11",
+      "note": "The citation given here, [138], is S. Wang et al., 'Integrating extractive and abstractive models for long text summarization', which does not define ROUGE. Lin's 2004 ROUGE paper is not in the reference list at all, although the abstract puts ROUGE variants at the centre of the review."
+    },
+    {
+      "quote": "It assesses the overlapped n-grams (n-word sequences) between the reference text and the generated summary, emphasizing precision",
+      "where": "Section VII-B-2-b, page 11",
+      "note": "The citation here, [139], is A. Ibrahim et al., 'A systematic review on text summarization of medical research articles', not a source for BLEU. The next sentence cites [140], Papineni et al., which is the BLEU paper."
+    },
+    {
+      "quote": "LCSTS Dataset [135]: It includes about two million texts and summaries.",
+      "where": "Section VII-A item 10, page 11",
+      "note": "Reference [135] is Z. Li et al., 'Text summarization method based on double attention pointer network', which did not introduce LCSTS. The same pattern holds for [131] BBC News, [132] Opinosis and [134] EASC: each cited work uses or is unrelated to the dataset rather than introducing it. Table 2 puts LCSTS at 2,400,591 against the about two million here."
+    },
+    {
+      "quote": "Yadav et al. presented a TGETS model which is a graph-based summarization method that creates summaries based on the average weight of the graph and an aggregate of sentence weights",
+      "where": "Section I, page 2",
+      "note": "Both this sentence and the one in Section IV-C cite the same reference [33]."
+    },
+    {
+      "quote": "TGETS is a query-based summarization method based on a sense-aware semantic similarity metric, where a proposed WSD (word sense disambiguation) technique determines the exact sense of words to find relevant sentences",
+      "where": "Section IV-C, page 5",
+      "note": "This describes the same reference [33] as query-based with word sense disambiguation, while Section I describes it as graph-based on average graph weight. The second description matches reference [35], 'Query-based extractive text summarization using sense-oriented semantic relatedness measure', which is a different paper in the same list."
+    },
+    {
+      "quote": "a neural model called N-GPETS that combines a Bidirectional Encoder Representations from Transformers (BERT) model with a graph attention model is introduced by Umair et al.",
+      "where": "Section I, page 2",
+      "note": "Reference [26], doi 10.1155/2022/6241373, carries a retraction notice dated December 2023, more than a year before this review was received on 11 January 2025. The review presents the work with no mention of that notice.",
+      "source_url": "https://api.crossref.org/works/10.1155/2023/9818409",
+      "source_quote": "Retracted: N‐GPETS: Neural Attention Graph‐Based Pretrained Statistical Model for Extractive Text Summarization"
+    },
+    {
+      "quote": "Access to DUC datasets requires completing application forms available on the DUC website",
+      "where": "Section VII-A item 1, page 11",
+      "note": "The superscript markers after DUC website and website of TAC have no matching footnote on that page or anywhere else. The whole article carries four web links: Google Scholar, Semantic Scholar twice, and the Creative Commons licence. All four were tried with curl and answer 200."
+    },
+    {
+      "quote": "We found almost all of the papers by searching on Google Scholar,1 semantic scholar2 and dblp3 using specific keywords",
+      "where": "Section II, page 3",
+      "note": "Footnotes 2 and 3 on that page are both https://www.semanticscholar.org/, so the dblp footnote carries the Semantic Scholar address. Read on the rendered page; the two columns interleave in the extracted text."
+    },
+    {
+      "quote": "ROUGE-1 is the most frequently used, appearing in 57 papers",
+      "where": "Section VII-B-2-d, page 12",
+      "note": "The bars in Figure 8, read on the rendered page, show 57, 55, 38, 6, 3, 3 and 1 for ROUGE-1, ROUGE-2, ROUGE-L, ROUGE-S, BLEU, human evaluation and G-Eval, which matches every number in the text."
+    },
+    {
+      "quote": "In the mid-2010's, Ryang et al. introduced a reinforcement learning based method for creating a summary",
+      "where": "Section III, page 5",
+      "note": "Reference [43] for that sentence is dated July 2012 in the same list, which is the early 2010s. In the same section, reference [41] by K. Kaikhah is written as K Khaikhah, and in Section I reference [5] by A. P. Widyassari et al. is cited as Adhika et al., which is the first author's given name."
+    }
+  ],
+  "looked_at": "All 17 pages of the full text, with Table 1, Table 2, Table 3 and Figures 3 and 8 read on pages rendered at 130 dpi because they are images. Nine distinctive sentences searched for matching text in Europe PMC full text and Crossref: no match for any of them, and since Europe PMC indexes open-access full text only this is not proof they are original. Thirteen references looked up in Crossref, all found; the reference list parsed in Python and its 145 entries counted and dated. Retraction checked for this paper, none, and for reference [26], which is retracted. Figure 3's counts and Figure 8's bars recomputed against the text. The arXiv source of the PubMed and arXiv dataset sizes read directly. The article DOI, its open-access copy and the four web links inside the paper tried with curl; the open-access mirror answers 403 to curl, but the PDF was already in hand. No web search engine and no OpenAlex were used.",
+  "agent": "claude-opus-5-5",
+  "date": "2027-01-01",
+  "picked": "chosen"
+}

@@ -1,0 +1,96 @@
+{
+  "paper": "W4214728563",
+  "check": "usefulness",
+  "result": "scored",
+  "summary": "Gives optimal DG siting and sizing results for the IEEE 33- and 69-bus test networks at unity, 0.95 and optimal power factor, with a cost index and comparison tables against ten published methods. The hybrid it proposes is not shown to beat the paper's own I-GWO baseline: in four tables the baseline wins on loss or cost, and five sentences state the opposite of the table they describe. No code, data or MATLAB model is shared, and the I-GWO/DLH part of the method comes from reference [41].",
+  "tests": {
+    "new": { "answer": "no", "why": "It swaps the published I-GWO with dimension learning-based hunting of [41] into the existing hybrid-GWO recipe for DG allocation already used by Sanjay 2017 (10.1109/ACCESS.2017.2726586, cited here only as [49]), Abdelshafy 2018 PSO-GWO [53] and Moradi 2012 GA/PSO [38], on the two most-studied benchmark feeders, and the outcome is the same as I-GWO alone in its own Tables 2 and 9." },
+    "matters": { "answer": "partly", "why": "Distribution planners and the DG-allocation literature are a real audience, but the result is a ranking among metaheuristics on two synthetic benchmark feeders that does not beat the paper's own baseline, so nothing anyone does would change." },
+    "proven": { "answer": "partly", "why": "The loss reductions themselves check out arithmetically (4.26 kW from 224.59 kW is 98.10%), but the abstract's claim of improved performance over existing literature is not carried: Tables 4, 6, 8, 11 and 13 give the I-GWO baseline the lower loss, deviation or cost, Tables 2 and 9 give the two methods identical results, and no significance test, runtime or iteration count is reported." },
+    "open": { "answer": "partly", "why": "The two test networks are standard and cited to [56] and [57] and the parameters are tabulated, so a rebuild is possible with effort, but no code, model or result file is offered anywhere, Algorithm 2 skips from Step 9 to Step 11 and points to a Section 2.2 that does not exist, and Equation (30) names three weighting factors the surrounding text defines only two of." },
+    "clean": { "answer": "no", "why": "Five passages disagree with the table they describe, including which method gives the lowest loss and which the lowest cost, and the conclusion's 97.93% loss reduction is 97.83% by the table's own numbers; the 15 references looked up all exist and the paper is not retracted." }
+  },
+  "evidence": [
+    {
+      "quote": "The results validate the efficacy of the proposed algorithm with a significant reduction in real power loss (up to 98.1%), improvement in voltage profile, and optimal reduced cost of DG operation with optimal sizing across all considered cases. A comparative analysis of the proposed approach with existing literature validates the improved performance of the proposed algorithm.",
+      "where": "Abstract, page 1",
+      "note": "The 98.1% checks out: Table 11 gives 4.26 kW against a 224.59 kW base case, and (224.59 - 4.26) / 224.59 = 98.10%. The second sentence is the claim the tables below do not carry."
+    },
+    {
+      "quote": "The CPDG of I-GWOPSO is slightly less than the I-GWO equals ... 57.75 $/MWh.",
+      "where": "Section V-A-1-a, pages 7 and 8",
+      "note": "Table 4 (read on the rendered page 10) gives I-GWOPSO 58.19 $/MWh and I-GWO 57.75 $/MWh. The table is self-consistent with Equation (8): 20 x (0.793 + 1.066 + 1.038) + 0.25 = 58.19 and 20 x (0.751 + 1.070 + 1.054) + 0.25 = 57.75, so 57.75 belongs to I-GWO."
+    },
+    {
+      "quote": "However, in comparison of I-GWOPSO with I_GWO and other optimization techniques it is concluded that I-GWO is more economical.",
+      "where": "Section V-A-1-a, page 8",
+      "note": "The sentence immediately before it says the proposed method's cost is the lower of the two. Both sentences describe Table 4."
+    },
+    {
+      "quote": "It can be seen from the table the minimum PL is obtained from the multi-objective I-GWOPSO which is 76.6538 p.u., which is nearly equal to the I-GWO.",
+      "where": "Section V-A-2-a, page 9",
+      "note": "Table 6 (read on the rendered page 12) gives I-GWO 75.6119 kW (64%) in bold and I-GWOPSO 76.6538 kW (63.5%), so the lowest loss in that table is the baseline's, not the proposed method's. The unit is kW, not p.u."
+    },
+    {
+      "quote": "The operational cost obtained by I-GWOPSO is 59.97 $/MWh which is less than the other techniques provide in table.",
+      "where": "Section V-B-2-a, page 14",
+      "note": "Table 13 (read on the rendered page 15) lists I-GWO at 59.21 $/MWh in bold in the same table: 20 x (0.630 + 2.000 + 0.318) + 0.25 = 59.21 against 20 x (0.676 + 1.970 + 0.340) + 0.25 = 59.97."
+    },
+    {
+      "quote": "At the optimal value of PF, it provides the least PL and CPDG which is approximately equal to 4.26 kW and 51.15 $/MWh and slightly less than the I-GWO as depicted in Table 11.",
+      "where": "Section V-B-1-a, page 13",
+      "note": "Table 11 (read on the rendered page 14) gives I-GWO 49.35 $/MWh in bold against I-GWOPSO's 51.15, so the proposed method's cost there is the higher one."
+    },
+    {
+      "quote": "Furthermore, in MOOP in 69-bus test DN, PL is reduced by 97.93%",
+      "where": "Section VI Conclusion, page 17",
+      "note": "Table 15 gives 4.8687 kW and 97.83%; (224.59 - 4.8687) / 224.59 = 97.832%, so the conclusion and the table differ by 0.1 percentage point."
+    },
+    {
+      "quote": "and minimum VD 0.00061898 p.u., which is less than MOSCA [10], SFSA [17], GA/PSO [38] and I-GWO",
+      "where": "Section V-B-2-a, page 14",
+      "note": "Table 13 gives MOCSCA [10] a voltage deviation of 0.0002 p.u., printed in bold as the lowest in that column, which is smaller than 0.00061898 p.u."
+    },
+    {
+      "quote": "It is observed that most above mentioned literature didn’t address properly the effect of various PF of DG units on RDNs.",
+      "where": "Section II Literature Review, page 3",
+      "note": "This is the stated gap, but Tables 4 and 11 of this paper themselves report optimal-power-factor allocations taken from SOS [4], QOCSOS [4], IHHO [14], EA-OPF [31], SFSA [17] and PSO [38]."
+    },
+    {
+      "quote": "An improved grey wolf optimizer (I-GWO) is proposed in [41] for the solution of ODGA based optimization problems.",
+      "where": "Section II Literature Review, page 3",
+      "note": "Section IV-B then says \"To solve the shortcomings of GWO, this research has proposed an improved grey wolf (I-GWO)\", and Figure 1 prints Algorithm 1, Pseudo Code for I-GWO, with no citation. Reference [41] is Nadimi-Shahraki, Taghian and Mirjalili 2021, which is about general engineering problems, not DG allocation."
+    },
+    {
+      "quote": "It can be seen that the efficiency of hybrid I-GWOPSO is better than traditional I-GWO.",
+      "where": "Section V-A-1-c, page 11",
+      "note": "Table 5, the ten-run statistics it describes, gives I-GWOPSO an average loss of 29.0777 kW and a maximum of 30.773 kW at 0.95 lagging power factor against I-GWO's 28.1521 and 28.855."
+    },
+    {
+      "quote": "Further I-GWOPSO is more efficient than I-GWO in the accuracy and speed of convergence.",
+      "where": "Section VI Conclusion, page 17",
+      "note": "No runtime, iteration count or significance test is reported for either method, and Tables 2 and 9 give the two the same loss, deviation and stability index to every digit printed."
+    },
+    {
+      "quote": "In 1995, James Kennedy and Russell Eberhart [55] presented a metaheuristic technique named particle swarm optimizer (PSO).",
+      "where": "Section IV-C, page 6",
+      "source_url": "https://doi.org/10.1002/9780470612163",
+      "source_quote": "Particle Swarm Optimization",
+      "note": "Reference [55] resolves to M. Clerc's book Particle Swarm Optimization, not to the 1995 paper the sentence describes, although the page range given, 1942-1948, is that paper's. All 15 references looked up in Crossref exist."
+    },
+    {
+      "quote": "The proposed algorithm is coded in Matlab2020 and runs on a system with Intel(R) Core (TM) i7-7500U CPU (2.7 GHz) and 8 GB of RAM.",
+      "where": "Section V, page 7",
+      "note": "No link to the code, the model or the result files appears anywhere in the paper, and there is no data availability statement; the network data is cited to [56] and [57]."
+    },
+    {
+      "quote": "The OF is determined as in [18], [38].",
+      "where": "Section III-A-2, page 3",
+      "note": "Equation (3) below it sums (Vref - Vi) with no absolute value, so over-voltage at one bus would offset under-voltage at another; the cited [18] and [38] use the magnitude. Read on the rendered page 3."
+    }
+  ],
+  "looked_at": "Full text read in chunks, plus all 15 tables, both pseudocode figures and Equations (3), (5) and (7) read on rendered PDF pages because the tables are images and pdftotext drops them. Every CPDG, loss-reduction percentage and base-case percentage in Tables 2 to 15 recomputed in Python from the printed DG sizes and base losses. 15 references looked up in Crossref, all found; Crossref retraction check, none. 9 distinctive sentences searched in Europe PMC full text and Crossref, no match. Three closest earlier papers identified and their records read. The DOI and the publisher PDF link tried with curl, both live; there is no data or code link to test. Europe PMC indexes open-access full text only and this field publishes mostly with IEEE and Elsevier, so the matching-text check is weak here and finding nothing proves nothing. WebSearch was not used.",
+  "agent": "claude-opus-5-5",
+  "date": "2027-01-01",
+  "picked": "chosen"
+}

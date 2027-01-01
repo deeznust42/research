@@ -1,0 +1,71 @@
+{
+  "paper": "W2963047670",
+  "check": "usefulness",
+  "result": "scored",
+  "summary": "Gives a side-by-side table of eight underwater ray-tracing codes with their purpose, inputs, outputs and download links, plus a review of unmanned underwater vehicles used for target tracking. The headline contribution, an integrated SDN/NFV/fog architecture for target detection and tracking, is a block diagram: no simulation, no analysis, and the paper says testing it is future work, yet it claims the scheme tracks targets more accurately. Four of the eight code links no longer resolve.",
+  "tests": {
+    "new": {
+      "answer": "partly",
+      "why": "The closest earlier work covers the parts separately: the underwater acoustic target tracking review it cites as [44], the SDN/NFV-for-underwater survey it cites as [17], and Hovem's 2013 ray-trace review (10.5772/55935), uncited. The eight-code comparison table is the one thing none of them give; the architecture recombines SDN, NFV and fog as SoftWater [68] and [70] already did."
+    },
+    "matters": {
+      "answer": "partly",
+      "why": "Someone picking an underwater acoustic simulator can act on Table 3, which lists each code's purpose, input and output files and download link. The proposed architecture is aimed at the 'research community' in general and is too thin for anyone to build from."
+    },
+    "proven": {
+      "answer": "no",
+      "why": "The conclusion's first claim is the integrated solution, and nothing about it is measured: there is no simulation, no analysis and no experiment anywhere, the paper states that testing it is future work, yet it still says the scheme tracks the target more accurately and precisely."
+    },
+    "open": {
+      "answer": "partly",
+      "why": "Of the eight code URLs listed in Table 3, four still answer (HARPO, EigenRay, the VirTEX zip and the TV-APM zip) and four do not: two return 404, one 403 and one host does not connect. The paper has no data or code of its own."
+    },
+    "clean": {
+      "answer": "partly",
+      "why": "Twelve references were looked up and all exist, there is no retraction notice, nine distinctive sentences were searched with no match found, and the numbers in the text and Table 1 agree. Two small slips: reference [27] gives volume 68 where Crossref gives volume 66, and the Gaussian Ray Bundling sentence cites [52], [23] while the Gaussian-ray-bundle reference [53] is listed but never cited."
+    }
+  },
+  "evidence": [
+    {
+      "quote": "In this paper, we first provide a comprehensive survey of unmanned underwater vehicles and different ray tracing models essential in target detection and tracking that answers several questions regarding the current necessities of underwater networks and finally, provides a solution that opens several doors for research community to excel in this area.",
+      "where": "Abstract, page 98841",
+      "note": "The survey part is delivered; the 'solution' is the part with no evidence behind it."
+    },
+    {
+      "quote": "We introduce a novel integrated solution for next-generation underwater target detection and tracking by integrating SDN, NFV, cloud and fog computing intending to resolve the existing underwater issues.",
+      "where": "Section V, page 98851",
+      "note": "This is the main claim. No simulation, measurement or analysis of this scheme appears anywhere in the paper."
+    },
+    {
+      "quote": "It remains as our future work to test our proposed solution using TRACEO ray tracing.",
+      "where": "Section V, page 98851",
+      "note": "The paper states that the proposed scheme has not been tested."
+    },
+    {
+      "quote": "The cloud then estimates the position of the target and predicts its trajectory more accurately. The scheme does not involve a single entity; it is a hybrid communication of several underwater devices such as sensors, AUVs, surface buoys, and base stations on land, each performing the tasks in a collaborative manner. Therefore, we can say that, this is an alternative solution to detect and track the mobile target more accurately and precisely.",
+      "where": "Section IV, page 98851",
+      "note": "A comparative accuracy claim with nothing measured against it; the paper reports no tracking error, no baseline and no simulation."
+    },
+    {
+      "quote": "M. P. Brito, R. S. Lewis, N. Bose, and G. Griffiths, 'Adaptive autonomous underwater vehicles: An assessment of their effectiveness for oceanographic applications,' IEEE Trans. Eng. Manag., vol. 68, no. 1, pp. 98-111, Feb. 2019.",
+      "where": "Reference [27], page 98852",
+      "note": "The paper exists; Crossref gives volume 66, not 68, for the same pages and date.",
+      "source_url": "https://api.crossref.org/works/10.1109/tem.2018.2805159",
+      "source_quote": "\"volume\":\"66\""
+    },
+    {
+      "quote": "These Gaussian beam techniques are based on Gaussian Ray Bundling (GRAB) [52], [23].",
+      "where": "Section III-C, page 98846",
+      "note": "Reference [23] is on HUGIN autonomous underwater vehicle operations. The Gaussian ray bundle reference, [53] H. Weinberg and R. E. Keenan, is in the list but is cited nowhere in the text."
+    },
+    {
+      "quote": "Numerous ray tracing models with their codes are available, but none of them satisfy all the demands of underwater acoustic monitoring for different environments.",
+      "where": "Section III, page 98848",
+      "note": "Tried all eight code URLs in Table 3 (read on the rendered page 98847, the table is an image in the PDF) with curl: harpo.htm 200, EigenRay.html 200, VirTEX_20110708.zip 200, tvapm.zip 200; USML/usml_frontpage 404, Modes/AcousticsToolbox/ 404, Rays/trimain/ 403, www.siplab.fct.ualg.pt/models.shtml no connection."
+    }
+  ],
+  "looked_at": "Full text of all 13 pages, with Tables 1, 2 and 3 and Figure 1 read on pages rendered at 130-400 dpi because they are images in the PDF. Nine distinctive sentences searched with the local phrase tool (Europe PMC open-access full text plus Crossref title/abstract): no match found anywhere, which is not proof of originality since Europe PMC indexes open-access full text only and no general web search engine was used. Twelve references looked up in Crossref and all found; retraction check on the paper's DOI clear. All eight code links in Table 3 tried with curl, four reachable. Three related-work searches for the closest earlier reviews. No arithmetic to recalculate beyond checking the speeds and percentages in the text against Table 1; the 36%, 33% and 45% energy figures quoted from references [41] and [42] could not be checked because those full texts were not reachable from here.",
+  "agent": "claude-opus-5-5",
+  "date": "2027-01-01",
+  "picked": "chosen"
+}

@@ -1,0 +1,76 @@
+{
+  "paper": "W2901574457",
+  "check": "usefulness",
+  "result": "scored",
+  "summary": "Gives a readable survey of 20 wireless emergency-response systems with four comparison tables, a phase-by-phase technology-selection figure, and deployment criteria aimed at developing countries. The abstract's claim to be the first comprehensive survey is not supported: LTE-based public safety (the dominant 2014-2018 line of work) is never discussed and the closest 2017 survey is not cited, and the promised deployment pitfalls are never given. Several secondary numbers and standard labels disagree between text and tables.",
+  "tests": {
+    "new": {
+      "answer": "partly",
+      "why": "Against the closest earlier surveys (Baldini et al., IEEE COMST 2014, cited as [24]; Reina et al. 2015, cited as [25]; Kumbhar et al., IEEE COMST 2017, doi 10.1109/comst.2016.2612223, not cited), the added part is the developing-country evaluation in Table 4 and the phase-to-technology map in Figure 11; the rest restates known technology properties and known systems."
+    },
+    "matters": {
+      "answer": "partly",
+      "why": "Public safety agencies and emergency responders in developing countries are named, and the need is backed by the 2005 Kashmir earthquake and the authors' rural Balochistan deployment, but the actual guidance is one coarse figure (802.15.4 for vital signs, Wi-Fi or satellite for backhaul) that is unlikely to change a procurement decision."
+    },
+    "proven": {
+      "answer": "partly",
+      "why": "The survey content itself holds up, but the abstract claims the first comprehensive survey while the paper never discusses LTE-based public safety networks, TETRA/P25 or mission-critical push-to-talk, and the promised pitfalls from the author's large-scale deployment are replaced by five generic design aspects."
+    },
+    "open": {
+      "answer": "na",
+      "why": "This is a literature survey with no dataset, code or materials of its own to share; the paper itself is open access in IEEE Access."
+    },
+    "clean": {
+      "answer": "partly",
+      "why": "Small slips only: an unresolved citation marker printed as [?], a 4G rate of 100 Mbps in the text against 200 Mbps in Table 2, Zigbee attributed to IEEE 802.11 one sentence after IEEE 802.15.4, and a DUMBONET version and date that do not line up. Eleven references looked up, nine found and two not indexed; no retraction; ten sentences searched with no matching text found."
+    }
+  },
+  "evidence": [
+    {
+      "quote": "This paper presents, to the best of our knowledge, the first comprehensive survey of the research on this practically important topic.",
+      "where": "Abstract, page 1",
+      "note": "Main claim. The word LTE does not appear anywhere in the body of the paper (0 occurrences outside reference [47]), and TETRA appears twice, only as one WAN option inside MIKoBOS."
+    },
+    {
+      "quote": "discuss potential pitfalls from the large-scale emergency-network deployment experience of one of the authors",
+      "where": "Abstract, page 1",
+      "note": "Section VI delivers five general design aspects (coverage, cost, equipment availability, portability, documentation); no specific pitfall from that deployment is reported."
+    },
+    {
+      "quote": "Modern wireless technologies, accruing benefits of multipathing and cooperative communication, offer high-speed transmissions and have been employed in [?], [10], [11] to provide multimedia communication.",
+      "where": "Section I-A, page 2",
+      "note": "The first citation is printed as an unresolved marker. Checked on the rendered page at 260 dpi, so it is not a text-extraction artifact.",
+      "source_url": "https://doi.org/10.1109/ACCESS.2018.2878898",
+      "source_quote": "have been employed in [?], [10], [11]"
+    },
+    {
+      "quote": "The data rate achieved with 3G is up to 2 Mbps. 4G is the latest global standard, supporting data rates up to 100 Mbps",
+      "where": "Section II-G, page 5",
+      "note": "Table 2 on the same page gives the throughput of the same row as 2 Mbps(3G) and 200 Mbps(4G), read on the rendered page since the table is an image. 100 Mbps in the text against 200 Mbps in the table."
+    },
+    {
+      "quote": "Zigbee has some additional features to those of IEEE 802.15.4 [37], [39], [40]. In fact, Zigbee utilizes the Physical and MAC layer standards defined by IEEE 802.11 for Personal Area Networks (PANs)",
+      "where": "Section II-C, page 5",
+      "note": "The two sentences name different standards for the same layer, and Table 2 labels the row Zigbee (802.15.4). Table 2 also labels NFC as (802.2) and Infrared as (802.11)."
+    },
+    {
+      "quote": "DUMBONET III, its latest version released in 2011, was deployed in real environments of Cyclone Nargis Myanmar, 2008 and Nepal Earthquake, 2015",
+      "where": "Section III-A-1, page 8",
+      "note": "A 2011 release cannot have been deployed in 2008, and Table 3 on page 9 calls the same release DUMBONET v 4.0 released in 2011, read on the rendered page."
+    },
+    {
+      "quote": "In Crete only, an island of Greece, statistics show improvement by 65% [13].",
+      "where": "Section III, page 7",
+      "note": "The sentence before it is about people who used to succumb to their injuries, but Section III-C-4 on page 12 gives the same figure as '65% of the total pre-hospital emergency cases are not required to be taken to the treatment units'. The same number is used for two different quantities."
+    },
+    {
+      "quote": "we split emergency response operation into five distinct phases, and present appropriate wireless technologies for each phase",
+      "where": "Section I-E, page 3",
+      "note": "This and Table 4 are the parts the closest earlier surveys do not have; Table 1 itself marks selection and implementation guidelines as Not Presented for Baldini et al. [24] and Ghafoor et al. [23]."
+    }
+  ],
+  "looked_at": "Full text of all 25 pages (pdftotext -layout and -raw) plus Tables 1-4 and the broken citation read as rendered page images, since all four tables are images with no extractable text. Ten distinctive sentences searched with the local tool (Europe PMC open-access full text and Crossref): no matching text found, which is not proof of originality because Europe PMC indexes open-access full text only and no general web search was used. Eleven references looked up in Crossref: nine found, two not indexed (the ISCRAM MIKoBOS paper [56] and the local-journal reference [36]); the ISCRAM digital library returned HTTP 503 so [56] could not be confirmed elsewhere. Crossref update-to checked: no retraction. Fourteen URLs from the reference list tried with curl: four still resolve (DUMBO, DistressNet, WiMesh, crunchwear), ten are dead or 404. Three closely related earlier surveys checked, one of them (Kumbhar et al. 2017) not cited by the paper. Not checked: the contents of paywalled references [24] and [13], so Table 1's claims about what those surveys do and do not present were not verified.",
+  "agent": "claude-opus-5-5",
+  "date": "2027-01-01",
+  "picked": "chosen"
+}

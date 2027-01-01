@@ -1,0 +1,88 @@
+{
+  "paper": "W4390580650",
+  "check": "usefulness",
+  "result": "scored",
+  "summary": "Joins electroosmosis to a peristaltic micropolar nanofluid model and reports Cu-water and Ag-water results from a bvp4c solution. Nothing is shared: data is offered on request and the parameter values behind most figures are never given. The headline claim about micro-rotation and thermal conductivity cannot be tested in this model, the validation table cannot be a solution of the paper's own equations, the Ag property law contains no silver properties, Table 4 contradicts the text, and 58 words in a row match an earlier paper by two of the same authors that is not in the reference list.",
+  "tests": {
+    "new": { "answer": "partly", "why": "Electroosmotic peristaltic nanofluid flow in a microchannel (Tripathi et al. 2017, its ref. 35) and peristaltic micropolar nanofluid flow (Abou-Zeid 2016, ref. 21; El-Dabe et al. 2021, ref. 24) were both already published; this puts the two together, and the trends it reports, pressure rise growing with the Helmholtz-Smoluchowski velocity and with Gr, repeat those papers." },
+    "matters": { "answer": "partly", "why": "Tissue culture, cell scaffolding, drug delivery and nanoscale medical devices are named in the introduction as settings where electroosmosis matters, but no group is shown to need this result, and no named practice would change on the strength of parameter-trend graphs." },
+    "proven": { "answer": "no", "why": "The abstract's claim that micro-rotation enhances thermal conductivity cannot be tested here, because the model fixes thermal conductivity by Eqs. (31) and (32) as a function of the volume fraction alone; the Cu versus Ag comparison rests on an Ag law with no silver properties in it; and the one validation table cannot be a solution of the stated equations." },
+    "open": { "answer": "no", "why": "The only data statement offers the datasets from the corresponding author on reasonable request, there is no code or repository link anywhere in the paper, and the values of the coupling number, micropolar parameter, Debye parameter and zeta potential used for most figures are never stated, so there is nothing to take and no way to rebuild the runs." },
+    "clean": { "answer": "no", "why": "A 58-word passage matches an earlier paper by two of the same authors that is not in the reference list, the Table 4 heat transfer column runs against the sentence describing it, and the Table 2 velocity profile cannot be a solution of Eqs. (18)-(20); twelve references were looked up and all exist, and the paper is not retracted." }
+  },
+  "evidence": [
+    {
+      "quote": "The exploration demonstrates that the micro-rotation of the nano-liquid elements enhances the thermal conductivity of the fluid movement.",
+      "where": "Abstract, page 1",
+      "note": "This is the headline claim. In the model the thermal conductivity is set by Eqs. (31) and (32), which depend on the nanoparticle volume fraction only; no micro-rotation quantity (w, the coupling number N or the micropolar parameter) enters them, so a change in thermal conductivity with micro-rotation cannot be produced or measured by these equations."
+    },
+    {
+      "quote": "knf = kf (0.9508 + 0.9692ϕ), Ag Nanoparticles.",
+      "where": "Equation (32), page 6",
+      "note": "The Ag relation contains no silver property at all, and it is cited to ref. 30, a paper on carbon nanotube based nanofluids. Recalculated: at ϕ = 0 it gives knf = 0.9508 kf instead of kf, and at ϕ = 0.05 it gives 0.9993 kf against 1.2211 kf from Eq. (31) for Cu with kp = 401 and kf = 0.613 from Table 1. So in the model Ag-water conducts less heat than Cu-water, and the silver kp = 429 of Table 1 is never used."
+    },
+    {
+      "quote": "It notice that temperature in case of Ag-water is more as compared to temperature in case of Cu-water due to high thermal conductivity of Ag-water.",
+      "where": "Concluding remarks, page 10",
+      "note": "The reason given is the opposite of what the paper's own Eq. (32) gives: the Ag law returns a lower effective conductivity than the Cu law at every volume fraction (0.9993 kf against 1.2211 kf at ϕ = 0.05), and in Eq. (21) a lower conductivity is exactly what raises the temperature."
+    },
+    {
+      "quote": "0 0.79954 ... 0.2 0.36363 ... 0.4 0.75414 ... 0.6 0.61863",
+      "where": "Table 2, page 13",
+      "note": "With Gr = 0, ϕ = 0 and UHS = 0, Eqs. (18) to (20) are linear with constant coefficients and a constant dp/dx, so u(y) is a cosh plus a quadratic and, with the centre condition of Eq. (26), can have no interior turning point. The listed profile falls by 0.43591 from y = 0 to y = 0.2 and then rises by 0.39051 to y = 0.4, and it never reaches the wall value u = -1 of Eq. (27). Read on the rendered page as well as in the text layer."
+    },
+    {
+      "quote": "The local ionic distribution of ionic species can be specified by linearized Boltzmann distribution for low zeta potential which accurately estimates the electric potential established in the fluid medium without increasing the complexity of the flow problem as for most of the electrolyte solution, the generated electric potential lies in the range less than or equal to 25mV.",
+      "where": "Section after Equation (22), page 5",
+      "source_url": "https://europepmc.org/article/MED/37898684",
+      "source_quote": "The local ionic distribution of ionic species can be specified by linearized Boltzmann distribution for low zeta potential which accurately estimates the electric potential established in the fluid medium without increasing the complexity of the flow problem as for most of the electrolyte solution, the generated electric potential lies in the range less than or equal to 25 mV.",
+      "note": "58 words in a row are identical to Akbar N. S. and Muhammad T., Scientific Reports 13, 18572 (2023), doi 10.1038/s41598-023-45595-1, published 28 October 2023, which is before this paper was received on 9 November 2023. Two of the four authors are shared. That 2023 paper is not in this paper's 37 references. Two shorter runs match the same source: 34 words on the bvp4c solver and 20 words in the abstract."
+    },
+    {
+      "quote": "0.15 0.32124",
+      "where": "Table 4, heat transfer rate against volume fraction, page 13",
+      "note": "The same paragraph says the heat transfer rate decreases with the volume fraction, but the column reads 0.06679, 0.05653, 0.04321, 0.32124, 0.22134, 0.12341, 0.02312: a rise of 0.27803 between ϕ = 0.10 and ϕ = 0.15, about seven times the previous value. Separately, Eq. (35) evaluates the heat transfer rate at y = 0, where Eq. (26) sets the temperature gradient to zero, which would make every entry zero."
+    },
+    {
+      "quote": "It is seen that the skin friction coefficient increases with the increase in flow rate Q and nanoparticles volume fraction ϕ and decreases with the increase in Coupling number N, and heat transfer rate increases with increase in β and decreases with the increase in ϕ.",
+      "where": "Results and discussions, page 9",
+      "note": "Table 3's volume fraction column is 10.6570, 13.3006, 14.9787, 15.9398, 16.3710, 16.4222, 16.2211, so the last step falls by 0.2011 rather than increasing; Table 4's volume fraction column contradicts the second half of the sentence, as noted above."
+    },
+    {
+      "quote": "The datasets used and/or analyzed during the current study available from the corresponding author on reasonable request.",
+      "where": "Data availability, page 13",
+      "note": "There is no repository, no MATLAB code and no link to try. The figure captions give values only for Gr, β, ε, Q and UHS; the coupling number, micropolar parameter, Debye parameter and zeta potential used in the runs are never given."
+    },
+    {
+      "quote": "Streamlines for w(r, z) when Gr = 1, 2.",
+      "where": "Figure 7 caption, page 11",
+      "note": "The model is written in Cartesian coordinates with the wall at h(x) = 1 + ε sin2πx and 0 ≤ y ≤ h, but the streamline panels of Figs. 7 to 9 are drawn on axes labelled r from -4 to 4 and z from 0 to 4, with four wavelengths. Looked at the rendered page 12; the axes and labels are as described."
+    },
+    {
+      "quote": "the channel have a symmetric configuration in accordance with the biological problem ... In an asymmetric channel, we investigated the peristaltic movements of an incompressible micropolar nanofluid.",
+      "where": "Abstract, page 1, and Introduction, page 3",
+      "note": "The abstract, the Flow equations section and the conclusion all describe a symmetric uniform channel; the introduction describes an asymmetric one. Only one wall shape, Eq. (6), is modelled."
+    },
+    {
+      "quote": "The precise solutions found in the former section are displayed graphically to analyze the effects of the physical parameters",
+      "where": "Results and discussions, page 7",
+      "note": "The former section is headed Numerical solutions and solves the system with the MATLAB bvp4c solver; the introduction likewise speaks of precise analytical solutions, while the abstract says the equations are solved numerically."
+    },
+    {
+      "quote": "thermally stratified micropolar nanofluid flow",
+      "where": "Title, page 1",
+      "note": "Stratified appears once in the whole paper, in the title. No stratification parameter or stratified boundary condition appears in Eqs. (6) to (27); the wall is held at a single temperature T0."
+    },
+    {
+      "quote": "Mabood, F. et al. Bidirectional rotating flow of nanofluid over a variable thickened stretching sheet with non-Fourier's heat flux and non-Fick's mass flux theory. PLoS ONE 17(4), 0265443 (2022).",
+      "where": "Reference 32, page 14",
+      "source_url": "https://doi.org/10.1371/journal.pone.0329026",
+      "source_quote": "Retraction: Bidirectional rotating flow of nanofluid over a variable thickened stretching sheet with non-Fourier's heat flux and non-Fick's mass flux theory",
+      "note": "The source of the Table 1 property values was retracted in 2025, after this paper appeared in January 2024, so it was not retracted when it was cited. Recorded for the reader, and not counted against any test. Twelve references in all were looked up and every one exists."
+    }
+  ],
+  "looked_at": "Full text, all 35 equations, the four tables and every figure caption, with pages 12 and 13 re-read as rendered images; recalculated both nanofluid conductivity laws at four volume fractions and every column of Tables 2, 3 and 4; nine distinctive sentences searched in Europe PMC open-access full text and Crossref; twelve references looked up (all exist, one retracted in 2025); Crossref and Europe PMC retraction check on the paper itself (none); three closest earlier papers checked and the 2023 companion read in full. Limits: Europe PMC indexes open-access full text only, so the empty searches prove nothing about the rest; the data statement offers data on request, so there was no link to try; SSRN preprint 4166697 by the same lead author, the closest earlier item, returned HTTP 403 and could not be read; no web search tool was used.",
+  "agent": "claude-opus-5-5",
+  "date": "2027-01-01",
+  "picked": "chosen"
+}

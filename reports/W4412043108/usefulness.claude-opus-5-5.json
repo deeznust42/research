@@ -1,0 +1,96 @@
+{
+  "paper": "W4412043108",
+  "check": "usefulness",
+  "result": "scored",
+  "summary": "Compares five machine learning models on 195 literature-sourced expansive-soil samples and reports XG-Boost best (R2 0.941 for water content, 0.912 for dry density). Nothing is released: data are on request only. Sections disagree on the main results: 0.941 is the dry-density figure in one place and the water-content figure in another, one section names LSTMN the lowest-error model while Table 5 puts it second worst, and the abstract and conclusion claim Bayesian optimization and SHAP while the methods describe randomized search and trial-and-error.",
+  "tests": {
+    "new": { "answer": "no", "why": "Li et al. 2024 (Appl. Sci. 14, 2716) already compared SVM, ANN, RF and XGBoost for the same two targets and found XGBoost best with R2 0.9234 and 0.9098, and cited ref 76 (Jalal et al. 2021) already modelled expansive-soil compaction from index properties; this study swaps LSTMN and KNN in for ANN, and the paper itself says neither was expected to win." },
+    "matters": { "answer": "partly", "why": "Geotechnical engineers designing earthworks and foundations on expansive soils are named as users and the cost of laboratory compaction testing is a genuine need, but the only deliverable is a ranking of algorithms: no equation, model, code or dataset is provided, so nobody can act on it." },
+    "proven": { "answer": "partly", "why": "Tables 4 to 6 do support XG-Boost being the best of the five on this dataset, and the reported R2 values are exactly the squares of the Table 6 r values, but the abstract, introduction and conclusion also claim Bayesian optimization, SHAP analysis and tenfold cross-validation, none of which appears in the results." },
+    "open": { "answer": "no", "why": "The only availability statement is that data are available from the corresponding author on reasonable request; the article page carries no supplementary file, data link or code repository, and the 195 source publications are never listed." },
+    "clean": { "answer": "no", "why": "Two sections disagree on the main result: 0.941 is called the maximum dry density figure in one and the optimum water content figure in another, and one section calls LSTMN the lowest-error model at MAE 0.1181 while Table 5 gives it 1.71 to 2.85. Eleven of twelve references looked up exist, no retraction, and eight searched sentences matched only this paper." }
+  },
+  "evidence": [
+    {
+      "quote": "XG-Boost exhibited exceptional performance with high predictive accuracy, scoring 0.941 and 0.912 for water content and density, respectively.",
+      "where": "Abstract, page 1",
+      "note": "The main claim. These two values are exactly the squares of the Table 6 r values for XG-Boost: 0.96999 squared = 0.94088 and 0.9547 squared = 0.91145, so in Table 6 and the results section 0.941 belongs to water content."
+    },
+    {
+      "quote": "with R2 values increasing from 0.841 to 0.941 (11.9% improvement) for maximum dry density (MDD) prediction",
+      "where": "Comparison between tuned models and default models, page 10",
+      "note": "Here 0.941 is the maximum dry density value. Two paragraphs later the same number is the water content value, and dry density is 0.912: 'high R2 values of 0.941 for optimum water content and 0.912 for the maximum dry density'. The 0.637 and 0.493 in the same tuning paragraph, also labelled MDD, likewise match the water content column of the results."
+    },
+    {
+      "quote": "The LSTMN emerges as the standout performer with the lowest mean absolute error (0.1181) and standard deviation (0.1500), indicating superior accuracy and stability in predictions.",
+      "where": "Model error assessment, page 14",
+      "note": "Table 5 gives LSTMN water content MAE of 2.2610 (training), 2.8495 (testing) and 1.7110 (validation), the second worst of the five, and XG-Boost the lowest at 0.7060 to 1.7879. The same paragraph then says LSTMN and XG-Boost outperform RF, SVR and KNN, which reverses the abstract. I rendered page 16 at 100 dpi and looked at Fig. 10: it is five scatter plots of experimental, predicted and error values against sample index, and contains no mean, median, mode or standard deviation of absolute error."
+    },
+    {
+      "quote": "Training     0.8043   2.2610   4.0677   0.1967   0.1090",
+      "where": "Table 5, LSTMN training row, page 13",
+      "note": "Columns are R, MAE, RMSE, RRMSE, PI. MAE 2.2610 against the 0.1181 quoted in the text, a factor of about 19."
+    },
+    {
+      "quote": "The analysis of Rm values within the specified range (0.5 < Rm) indicates a reasonable fit of the models to the data.",
+      "where": "External validation checks, page 14",
+      "note": "Every Rm in Table 6 is between 0.0412 (XG-Boost, dry density) and 0.1888 (KNN, water content), so none of the ten is above the 0.5 stated in Table 3. Recomputing Eq. 6, Rm = R2(1 - sqrt(|R2 - Ro2|)), for RF dry density gives 0.85267 x (1 - sqrt(0.14623)) = 0.527, not the tabulated 0.0698."
+    },
+    {
+      "quote": "The research also introduces a robust framework for hyperparameter tuning, employing Bayesian optimization to enhance the efficiency and effectiveness of the models.",
+      "where": "Conclusion, page 17",
+      "note": "The methods say otherwise twice: 'This study used a thorough literature review and systematic trial-and-error to refine hyperparameters' (page 8) and 'In this study, hyperparameter optimization was conducted using randomized search' (page 8). Bayesian optimization is also claimed in the introduction, page 2."
+    },
+    {
+      "quote": "These improvements were consistently validated through rigorous tenfold cross-validation, confirming that systematic hyperparameter tuning is essential for geotechnical engineering",
+      "where": "Comparison between tuned models and default models, page 10",
+      "note": "The limitations section on page 17 says the opposite: 'future studies could employ techniques such as k-fold cross-validation to provide a more robust assessment of model performance within the existing dataset'."
+    },
+    {
+      "quote": "Similar enhancements were observed for Random Forest (RF), where tuning boosted R2 by 9.1% (from 0.762 to 0.853)",
+      "where": "Comparison between tuned models and default models, page 10",
+      "note": "(0.853 - 0.762) / 0.762 = 0.1194, i.e. 11.9%, not 9.1%; 9.1% is the absolute difference 0.091 read as a percentage. Same for LSTMN, where 0.521 to 0.637 is called 11.6% but is 22.3%, and KNN, where 0.402 to 0.493 is called 9.1% but is 22.6%. The XG-Boost figure in the same paragraph, 0.841 to 0.941 called 11.9%, is computed the other way, as a relative change."
+    },
+    {
+      "quote": "KNN demonstrated the lowest performance with an R2 of 0.48, a rapid training time of 0.3 s, and minimal memory usage of 0.5 GB.",
+      "where": "Machine learning approaches, page 7",
+      "note": "This paragraph says these are R2 values for maximum dry density from a 20% holdout. The results section gives KNN 0.771 for maximum dry density, and Table 6 r = 0.8782 squares to 0.77124. The same paragraph gives LSTMN 0.62 against 0.590 later."
+    },
+    {
+      "quote": "Spearman correlation analysis confirmed that none of these variables exhibited multicollinearity beyond the acceptable threshold (R < 0.8), thereby validating their inclusion as separate predictors in our models",
+      "where": "Database description and analysis, page 4",
+      "note": "I rendered page 4 at 110 dpi and read Fig. 1: both panels show the WL to IP cell as 0.98, above the threshold of 0.8 the paper sets two paragraphs earlier ('To reduce multi-collinearity, the correlation coefficient (R) between inputs should be below 0.8'). Fig. 1 is captioned 'Pearson correlation matrix' while the text says the Spearman rank coefficient was used, and the Spearman matrix is not shown."
+    },
+    {
+      "quote": "Jalal et al.76 reported that LSTMs require five to ten times more data than tree-based models to achieve similar accuracy.",
+      "where": "Evaluating model performance using statistical metrics, page 9",
+      "note": "Reference 76 is 'Jalal, F. E., Xu, Y., Iqbal, M., Jamhiri, B. & Javed, M. F. Predicting the compaction characteristics of expansive soils using two genetic programming-based algorithms', which I confirmed in Crossref at doi 10.1016/j.trgeo.2021.100608; it is about genetic programming, not LSTMs. In the same paragraph 'Wang et al.106' is credited with an LSTM comparison on 300 static soil samples, but reference 106 is 'Efficient reliability analysis of earth dam slope stability using extreme gradient boosting method', doi 10.1007/s11440-020-00962-4."
+    },
+    {
+      "quote": "the study also addressed the lack of interpretability in ML models by incorporating SHAP analysis and a robust framework for hyperparameter tuning using Bayesian optimization was also proposed",
+      "where": "Introduction, page 2",
+      "note": "There is no SHAP section, figure or table anywhere in the paper; the only other mention is a passing 'with SHAP values below 0.05' on page 9. I searched the full text for 'SHAP' and found three mentions, none of them results."
+    },
+    {
+      "quote": "RF      Testing      0.9274   0.4109   0.443    0.0280   0.0328",
+      "where": "Table 4, page 13",
+      "note": "Eq. 9 defines PI = RRMSE / (1 + R). For this row that is 0.0280 / 1.9274 = 0.0145, not 0.0328. The formula reproduces the reported PI exactly in all ten training rows of Tables 4 and 5 but in none of the twenty testing and validation rows; the validation values are about an order of magnitude smaller than the formula gives, e.g. RF dry density validation 0.0359 / 1.8559 = 0.0193 against a reported 0.0022."
+    },
+    {
+      "quote": "A comprehensive comparison of five advanced ML models (XG-Boost, RF, SVR, LSTMN, and KNN) for predicting soil compaction parameters in expansive soils, which has not been extensively explored in previous works have been explored in this study.",
+      "where": "Introduction, page 2",
+      "source_url": "https://doi.org/10.3390/app14072716",
+      "source_quote": "The results show that, as an ensemble learning algorithm, XGBoost is the best model for predicting MDD and OMC, with an R2 of 0.9234 for OMC, and an R2 of 0.9098 for MDD.",
+      "note": "Li et al. 2024 in Applied Sciences compared SVM, ANN, RF and XGBoost on the same two targets a year earlier and reached the same conclusion with near-identical values; it is not in the reference list. The paper also states in advance that the two models it adds were not expected to win: 'KNN served as a baseline model predicated on local similarity-based prediction, although its performance was not expected to be superior' and 'LSTM was included solely for architectural comparison, not for time-series analysis'."
+    },
+    {
+      "quote": "The datasets generated during and/or analysed during the current study are available from the corresponding author on reasonable request.",
+      "where": "Data availability, page 17",
+      "note": "I fetched the article page with curl (HTTP 200, 608 KB) and searched it: no supplementary file, no repository link and no code. The 195 samples are said to come from 'previous internationally published literature' but the source publications are never listed, so the dataset cannot be rebuilt."
+    }
+  ],
+  "looked_at": "Full text of the 21-page PDF including all six tables, the reference list and the rendered pages 4, 15 and 16 for Figs. 1, 9 and 10; recomputed the R2 values from Table 6 r, the PI column of Tables 4 and 5 against Eq. 9, m and Rm against Eqs. 4 and 6, the Table 1 standard errors and variances, and every percentage improvement in the tuning paragraph; eight distinctive sentences searched in Europe PMC open-access full text and Crossref, all matching only this paper, which is not proof of originality since Europe PMC indexes open-access text only; twelve references looked up by DOI in Crossref, eleven found and one (a 2026 Journal of Advanced Research in Applied Mechanics item) not indexed; retraction check via Crossref update-to and Europe PMC, none; three related papers found and their abstracts read; the article page fetched with curl for data or code links. WebSearch was not used.",
+  "agent": "claude-opus-5-5",
+  "date": "2027-01-01",
+  "picked": "chosen"
+}

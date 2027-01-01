@@ -1,0 +1,101 @@
+{
+  "paper": "W4406983312",
+  "check": "usefulness",
+  "result": "scored",
+  "summary": "Gives a simulated SDN-and-fog design for healthcare IoT: a BiLSTM attack detector on the public CICDDoS2019 dataset and a CNN that picks a fog node, with 10-fold results and latency, energy and fog-selection plots. The headline F1 differs between the abstract, the text and Table 3's ten folds; Tables 4 and 5 report different per-class accuracy for the same model; and the abstract's 5% accuracy, 4% F1 and 25 W energy gains are larger than anything in the paper's own tables and figures. No code or patient dataset, and the critical-index module is never evaluated.",
+  "tests": {
+    "new": {
+      "answer": "partly",
+      "why": "The closest earlier papers already do most of this: Javeed et al. (Electronics 2021, ref [6]) run a hybrid DL detector on CICDDoS2019 behind an SDN controller with 10-fold validation, Khan and Akhunzada (Comput. Commun. 2021, ref [11]) do the same for IoMT, and the criticality index is taken from Roy et al. (ref [39]); what is added is a per-fog-node CNN."
+    },
+    "matters": {
+      "answer": "partly",
+      "why": "Designers of SDN-plus-fog healthcare networks are a plausible audience and the cited survey (ref [34]) shows interest, but everything is Mininet simulation on a generic DDoS dataset with no healthcare traffic and no patient data, so it is hard to see anyone changing what they deploy on this evidence."
+    },
+    "proven": {
+      "answer": "partly",
+      "why": "The detection result is measured (10-fold cross-validation, confusion matrix, per-class table), but the abstract's superiority claims are bigger than the paper's own numbers: the largest accuracy gap in Table 3 is 1.9 points and the largest energy gap in Fig. 6 about 10 W, against claims of 5% and 25 W. The critical-index module has no named dataset and no results."
+    },
+    "open": {
+      "answer": "partly",
+      "why": "The only artifact is the third-party CICDDoS2019 dataset, named but not linked; there is no code, no availability statement, no fog-node QoS dataset and no patient dataset. The BiLSTM is specified closely enough (layer sizes, activation, loss, batch size, epochs, split) that the detection half could be rebuilt with effort."
+    },
+    "clean": {
+      "answer": "no",
+      "why": "The headline F1 is reported three different ways (abstract 99.53%, text 99.34%, mean of Table 3's ten folds 99.05%), Tables 4 and 5 give different per-class accuracy for the same model, the text's per-class F1 values match neither table, and Table 6 credits a survey paper with a model and an accuracy it does not contain. Ten references were looked up and all exist; no retraction."
+    }
+  },
+  "evidence": [
+    {
+      "quote": "The simulation results indicate that the proposed framework achieved an accuracy of 99.59%, an F1-score of 99.53%, a latency of 3 ms, energy consumption of 55 W, and a probability of 0.92%.",
+      "where": "Abstract, page 1",
+      "note": "This is the paper's main claim. The accuracy matches the mean of Table 3's ten folds (99.587), but the F1 does not: those ten folds average 99.048."
+    },
+    {
+      "quote": "The detection accuracy highlights the model's efficiency and performance, achieving 99.59% accuracy and 99.44% precision. Additionally, the suggested method has an F1 of 99.34% and a recall of 99.15%.",
+      "where": "Section V-A, page 10",
+      "note": "Abstract says F1 99.53%, this says 99.34%, and Table 3's ten F1 folds average (99.33+99.42+98.56+98.49+98.86+99.73+98.23+99.56+99.10+99.20)/10 = 99.048. Also 2*99.44*99.15/(99.44+99.15) = 99.29, not 99.34, and Table 3's ten recall folds average 99.259, not 99.15."
+    },
+    {
+      "quote": "99.33 99.42 98.56 98.49 98.86 99.73 98.23 99.56 99.10 99.20",
+      "where": "Table 3, F1(%) row for Proposed Model, page 11 (read on the rendered page; the tables are images in the PDF)",
+      "note": "Sum 990.48, mean 99.048. The F1 bar in Fig. 8 also sits at about 99.0, agreeing with this and not with the abstract's 99.53%."
+    },
+    {
+      "quote": "99.45 99.29 99.77 99.84 99.53 99.98 99.74 99.95 99.67",
+      "where": "Table 4, Accuracy (%) row, page 11 (read on the rendered page)",
+      "note": "Table 5 gives, for the same proposed model and the same classes, 99.96, 99.43, 99.58, 99.90, 99.77, 99.42, 99.82, 99.65, 99.45. Benign differs by 0.51 points and ATK5 by 0.56 points."
+    },
+    {
+      "quote": "a f1-score of 99.69% for SYN and 99.75% for WebDDoS attack classes",
+      "where": "Section V-B, page 11",
+      "note": "SYN is ATK4 and WebDDS is ATK5 per Section IV-B. Table 4 and Table 5 both give 99.50 for ATK4 and 99.30 for ATK5, so neither quoted value appears anywhere in the tables."
+    },
+    {
+      "quote": "[34] 2023 RF, LGBM N/A 99.50",
+      "where": "Table 6, first row, page 13 (read on the rendered page)",
+      "note": "Reference [34] is Kumhar and Bhatia, Security and Privacy 6(5), e291. Its Crossref abstract describes a review of technologies with no experiment, no random forest or LightGBM model and no accuracy figure.",
+      "source_url": "https://api.crossref.org/works/10.1002/spy2.291",
+      "source_quote": "This paper covers healthcare IoT technicalities and related technologies. We examined ways to merge SDN, fog computing, and IoT to improve healthcare solutions. Finally, we concluded the paper with research issues and future healthcare system improvements."
+    },
+    {
+      "quote": "0.000011 0.000131 0.001601 0.021570 0.000120 0.000890 0.00021 0.000110 0.00032",
+      "where": "Table 4, FNR (%) row, page 11 (read on the rendered page)",
+      "note": "FNR is 100 minus TPR. The same table's Recall row starts at 99.67 and its TPR row at 99.96, so the Benign FNR should be 0.33% or 0.04%, not 0.000011%. Every column is off by three to four orders of magnitude."
+    },
+    {
+      "quote": "The CM for the suggested hybrid method is presented in Fig. 3, clearly demonstrating that the model accurately identifies all nine classes.",
+      "where": "Section V-A, page 10",
+      "note": "Adding the cells of Fig. 3 gives 76,815 test samples and 76,703 on the diagonal, which is 99.854% accuracy, not the 99.59% reported in the same paragraph. Per-class recall from Fig. 3 (for example ATK5 2504/2545 = 98.39%) also disagrees with Table 4's 99.93% for ATK5."
+    },
+    {
+      "quote": "It outperforms the baseline and current methods with improvements of 5% in accuracy, 4% in F1-score, 10 ms in latency, 25 W in energy consumption, and 0.66% in probability, respectively.",
+      "where": "Abstract, page 1",
+      "note": "From Table 3 the proposed model beats DNN by 1.91 accuracy points (99.587 vs 97.880) and 2.30 F1 points (99.048 vs 96.750), and Table 6's best comparator is 99.50% against 99.59%. None of these is 5% or 4%."
+    },
+    {
+      "quote": "devices, it consumed 55 W of energy, which is the minimum when compared to related methods such as MASS [43], CARE [42], and MobiFlow [16].",
+      "where": "Section V-C-2 and Section V-D, page 13",
+      "note": "Read off Fig. 6, the largest gap at any device count is about 10 to 11 W (42 W vs about 52.5 W at 10 devices; 55 W vs 65 W at 70 devices), not the 25 W improvement claimed in the abstract."
+    },
+    {
+      "quote": "At the training stage, we train the DL model on the patients dataset collected through IoMT devices.",
+      "where": "Section III-C-1, page 9",
+      "note": "No patient dataset is named anywhere in the paper, and no accuracy, error or other result is reported for the critical-index module, although it is one of the listed contributions. The only dataset used in Section V is CICDDoS2019."
+    },
+    {
+      "quote": "A publicly accessible, intrusion dataset namely CICIDS2019 dataset is employed for model training and evaluation.",
+      "where": "Section I, contributions list, page 2",
+      "note": "The dataset is called CICIDS2019 here and in Algorithm 1 but CICDDoS2019 in Section IV-B and Section V-D; those are two different CIC datasets. No URL, no code repository and no availability statement appear in the paper."
+    },
+    {
+      "quote": "Inspired by the idea put out by Roy et al. [39], equation 24 gives a formal",
+      "where": "Section III-C, page 9",
+      "note": "The criticality index is credited to Roy et al., Soft-Health (IEEE IoT Journal, 2022), which is one of the closest earlier papers; this supports a partly rather than a yes on new."
+    }
+  ],
+  "looked_at": "Full text of all 15 pages, plus pages 10 to 13 rendered as images to read Tables 2 to 6 and Figures 3 and 5 to 8, which are pictures in the PDF. Recomputed in Python: the ten-fold means of Table 3 for the proposed model, DNN and GRU; per-class F1 from the precision and recall of Table 4; all nine row and column sums of the confusion matrix in Fig. 3 with per-class accuracy, recall, precision, F1 and FNR; the F1 implied by the reported precision and recall. Compared abstract, text, Tables 3 to 6 and Figures 3, 6, 7 and 8 against each other. Eight distinctive sentences searched for matching text in Europe PMC open-access full text (0 hits) and two of them also on the web (no match); Europe PMC holds open-access biomedical full text only and does not index IEEE Access, so no hit there is not proof a passage is original, and no matching-text check was possible against most engineering literature. Ten references looked up in Crossref and all ten found; the abstract of reference [34] read in full; retraction checked for this paper and for reference [34], none found. The paper gives no data or code link to try: the only links checked were the article PDF and the DOI, which resolve, and the CIC DDoS2019 dataset page, which did not answer a HEAD request from this machine.",
+  "agent": "claude-opus-5-5",
+  "date": "2027-01-01",
+  "picked": "chosen"
+}

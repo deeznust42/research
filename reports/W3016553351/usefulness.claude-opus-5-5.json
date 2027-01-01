@@ -1,0 +1,76 @@
+{
+  "paper": "W3016553351",
+  "check": "usefulness",
+  "result": "scored",
+  "summary": "Gives a closed-form peristaltic solution for a blood-based Ag + Al2O3 hybrid nanofluid in a wavy non-uniform annulus with a convective outer wall. The appendix constants are exact and Fig. 2 recomputes from them. The hybrid-versus-single-nanofluid comparison the title rests on comes from a thermal conductivity relation that returns the base-fluid value when the second volume fraction is zero, so the hybrid curves are the Al2O3/blood curves to 0.2%, and the printed density relation adds a ratio of densities to two densities.",
+  "tests": {
+    "new": {
+      "answer": "no",
+      "why": "Same lubrication-plus-exact-solution recipe as the annulus peristalsis papers it cites (Sadaf, Akbar & Nadeem 2018, ref. 18; Abdelsalam & Bhatti 2018, ref. 16) with convective walls as in Sayed et al. 2016 (ref. 3), and the fluid swapped for the Ag-Al2O3/blood hybrid with the same shape factors already used by Ijaz & Nadeem 2017, which is not cited. The trends reported are the expected ones."
+    },
+    "matters": {
+      "answer": "partly",
+      "why": "Other modellers of peristaltic nanofluid flow could reuse the closed-form constants, but no group of practitioners is named beyond metabolic structures inside the human body, no need is cited, and nothing here would change what anyone does."
+    },
+    "proven": {
+      "answer": "partly",
+      "why": "The exact solution holds: the appendix constants C1 to C4 satisfy eqn (13), eqn (14) and boundary conditions (12) term for term, and Fig. 2 recomputes from them to 0.004. But the hybrid-versus-Al2O3 comparison in the title and abstract reverses in sign and grows from 0.4% to 20% under the usual two-step conductivity composition."
+    },
+    "open": {
+      "answer": "na",
+      "why": "A theoretical paper with no data, code or materials to share and no links to try; the governing equations, property relations and appendix constants are printed, and Table 3 and Fig. 2 could be recomputed from them."
+    },
+    "clean": {
+      "answer": "no",
+      "why": "Fig. 2 and Table 3 recompute from the printed thermal conductivity relation, which returns the base-fluid value when the second volume fraction is zero, so the hybrid curves are the Al2O3/blood curves to 0.2%; the printed density relation adds a dimensionless ratio to two densities. Ten of eleven references checked exist, no retraction, and eight sentences searched gave no matching text."
+    }
+  },
+  "evidence": [
+    {
+      "quote": "A comparison is set between nanofluids and hybrid nanofluids from which we observed variations in heat transfer rate in different regions due to the oscillatory nature of the waves.",
+      "where": "Abstract",
+      "note": "This comparison, reported in Table 3, is the paper's distinguishing claim and is what the title calls adverse effects."
+    },
+    {
+      "quote": "0.151389 ... 0.150757",
+      "where": "Table 3, hybrid and Al2O3 nanofluid, m = 3.7, z = 0.5",
+      "note": "Recomputing Z* = (dtheta/dr)(dr2/dz) from eqn (13) and the appendix constants in Python reproduces the whole table to 0.2% only when the printed relation for the hybrid conductivity is used: it gives a hybrid/Al2O3 ratio of 1.0018 against the reported 0.151389/0.150757 = 1.0042. With the usual two-step composition, in which the second Hamilton-Crosser step is referred to the first nanofluid rather than to the base fluid, the ratio stays between 0.67 and 0.99 for every Biot number from 0.001 to 100 and every inner radius from 0.005 to 0.9, so it can never exceed 1. The printed relation also returns conductivity equal to the base fluid when the second volume fraction is zero, which would remove the silver entirely. Equation read on the rendered equation image d0ra01134g-t8.jpg from the publisher's own copy."
+    },
+    {
+      "quote": "1063 ... 10 500 ... 3970",
+      "where": "Table 1, thermo-physical properties, density row",
+      "note": "Eqn (5), read on the rendered equation image, gives the hybrid density as rho_f(1-phi1)(1-phi2) + phi1(rho_s1/rho_f) + phi2 rho_s2; the middle term is a ratio of two densities and is dimensionless. With these values and phi1 = 0.2, phi2 = 0.05 it gives 807.88 + 1.98 + 198.50 = 1008.4 kg m-3, where the same relation written with phi1 rho_s1 (1-phi2), as the paper's own (rho beta) relation is written, gives 0.95(0.8 x 1063 + 0.2 x 10500) + 0.05 x 3970 = 3001.4 kg m-3. The density does not enter the lubrication equations, so this one does not move the results."
+    },
+    {
+      "quote": "Inspired by the above-mentioned debate, our objective is to study the peristaltic motion of two-dimensional incompressible hybrid nanofluids in a non-uniform annulus taking blood as a base nanofluid with Al2O3 and Ag as the nanoparticles.",
+      "where": "Introduction, last paragraph",
+      "note": "The same Ag-Al2O3/blood pair with brick, cylinder and platelet shape factors was published three years earlier and is not in the reference list; the cited Ijaz et al. paper (ref. 8) is the Cu-CuO/blood one.",
+      "source_url": "https://doi.org/10.1016/j.molliq.2017.10.112",
+      "source_quote": "Biomedical theoretical investigation of blood mediated nanoparticles (Ag-Al2O3/blood) impact on hemodynamics of overlapped stenotic artery"
+    },
+    {
+      "quote": "(4) As anticipated, the heat transfer rate Z* is oscillatory.",
+      "where": "Conclusions",
+      "note": "Z* = (dtheta/dr)(dr2/dz) and dr2/dz = 0.1133 + 0.6912 cos(2 pi z) for the stated parameters, so the oscillation and the sign changes in Table 3 follow from the wall shape alone."
+    },
+    {
+      "quote": "The exact solution of eqn (10) and (11) along with boundary conditions (12) is onward inscribed as",
+      "where": "Exact solution and flow analysis",
+      "note": "Checked: C1 and C2 in the appendix are exactly the solution of theta = -B e1 r^2/4 + C1 log r + C2 under theta(r1) = 1 and theta'(r2) + e1 bi theta(r2) = 0, term for term, and C3 and C4 give w(r1) = w(r2) = -1 to 2e-16 at random parameter values. Figure 2a's end points at r = 1, measured off the image, are 0.573, 0.582, 0.587 for B = 0.1 and 0.630, 0.635, 0.640 for B = 0.3, against 0.576, 0.585, 0.590 and 0.629, 0.637, 0.641 recomputed from the printed relations."
+    },
+    {
+      "quote": "Special cases of pure blood and the Al2O3 nanofluid of our model are derived.",
+      "where": "Abstract",
+      "note": "Table 4's special-case columns are headed Hybrid nanofluid (m = 3.7), Ag nanofluid (m = 3.7) and Pure blood, so the abstract names Al2O3 where the table gives Ag."
+    },
+    {
+      "quote": "Heat transfer rate z in contrast to Z* with the fixed parameters ε = 0.11, B = 0.1, λ = 0.08, k = 0.34, s = 0.24, φ2 = 0.1, φ2 = 0.05",
+      "where": "Table 3 caption",
+      "note": "phi2 is listed twice, and the caption gives neither the inner radius nor the Biot number, both of which Z* needs; the table is reproduced by r1 = 0.2 and a Biot number near 0.5, the values of Fig. 2."
+    }
+  ],
+  "looked_at": "Full text, all 15 equations, both property tables, the appendix and all 11 figures read from the publisher's JATS copy and its rendered equation and figure images. C1 to C4 re-derived by hand and checked in Python; Table 3 and Fig. 2 recomputed from the printed property relations and compared against pixel measurements of the figure. Eight distinctive sentences searched, which hit only this paper; Europe PMC holds open-access full text only, so that is not proof that a passage is original, and no general web search was used. Eleven references looked up in Crossref: ten found, one in a journal Crossref does not index whose site refused an automated request, so it is not counted against the paper. Retraction checked in Crossref and Europe PMC: none. No data, code or materials links exist in the paper, so there was nothing to try.",
+  "agent": "claude-opus-5-5",
+  "date": "2027-01-01",
+  "picked": "chosen"
+}

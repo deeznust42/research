@@ -1,0 +1,96 @@
+{
+  "paper": "W2162605417",
+  "check": "usefulness",
+  "result": "scored",
+  "summary": "Gives a force-directed layout that splits ontology nodes into a top-20% 'power' set and the rest, adds RDF/OWL filtering, and ships it as the NavigOWL Protege plugin, with timings on 13 ontologies up to 47,003 triples. The flagship timing disagrees between Table 2 (17.595 s) and Section 5.1 with Figure 10 (66.951 s) for the same dataset, the claimed linear complexity does not follow from a fixed 20% split, aesthetics are never measured, and the tool link is dead.",
+  "tests": {
+    "new": {
+      "answer": "partly",
+      "why": "Using degree structure to cut force-directed cost is established: Chan et al. [6] layer a power-law network by out-degree and run Fruchterman-Reingold per layer, Andersen, Chung and Lu split edges into local and global sets, and Boutin et al. [5] filter power-law networks. Added here: RDF/OWL filtering and a Protege plugin; the speedup from forcing a subset was predictable."
+    },
+    "matters": {
+      "answer": "yes",
+      "why": "Ontology engineers working in Protege are a named audience, and the need is documented, not asserted: the cited survey [18] and the tools walked through in Section 2.4 (rdfGravity, OntoGraf, SocNetV, Owl2Prefuse) clutter or stall well below the sizes they must handle, and the work is delivered as a Protege tab-widget plugin they can run."
+    },
+    "proven": {
+      "answer": "partly",
+      "why": "The speed claim is measured and the gaps are large, so taken as given it supports an improvement over the two baselines the authors implemented. But the abstract's 'aesthetically pleasant layouts' rests on side-by-side pictures with no crossing or overlap count against [25], the 'linear' complexity claim does not follow from a 20% split, and no multilevel method it cites is compared."
+    },
+    "open": {
+      "answer": "partly",
+      "why": "The tool homepage in footnote 2 does not resolve (curl: Could not resolve host), and the download on the Protege wiki entry now redirects to an unrelated institutional page, so nothing can be fetched today; no code repository and no ontology or Twitter datasets are posted. Algorithms 1 and 2 are given as full pseudocode with constants, so the method could be rebuilt with effort."
+    },
+    "clean": {
+      "answer": "no",
+      "why": "Section 5.1 and Figure 10 give 66.951 s to lay out the 47,003-triple ontology; Table 2 gives 17.595 s for the same 47,003 triples, 11,767 nodes and 23,490 edges, a 3.8x difference nothing reconciles. Table 1 also lists 16,229 triples against 16,629 unfiltered edges. Ten references exist, eight sentences matched nothing, no retraction."
+    }
+  },
+  "evidence": [
+    {
+      "quote": "Results show that our technique handles very large scale semantic nets with a substantial performance improvement while producing aesthetically pleasant layouts.",
+      "where": "Abstract, page 1",
+      "note": "The main claim: scale, speed and aesthetics."
+    },
+    {
+      "quote": "on 47,003 triples it took 732.456 seconds but our algorithm only took 66.951 seconds",
+      "where": "Section 5.1, page 9",
+      "note": "Figure 10's data row gives the same 66.951 s for NavigOwl at 47,003 triples (read on the rendered page at 400 dpi)."
+    },
+    {
+      "quote": "LOID OrdnanceSurvey 47,003 11,767 23,490 17.595",
+      "where": "Table 2, page 10",
+      "note": "Same dataset as Section 5.1 and Figure 10 (47,003 triples, 11,767 nodes, 23,490 edges) but 17.595 s against 66.951 s; 66.951 / 17.595 = 3.81. Both numbers were re-read from the pages rendered at 400 dpi, so this is not garbled text."
+    },
+    {
+      "quote": "TDWG Geography 7,303 1,052 2,149 3.807",
+      "where": "Table 2, page 10",
+      "note": "Figure 10 gives 3.288 s for NavigOwl at 7,303 triples and 3.065 s at 5,633, against 3.807 and 3.198 in Table 2, so the two sets of timings do not match anywhere they overlap."
+    },
+    {
+      "quote": "16,229 8,697 16,629 5,097 10,250",
+      "where": "Table 1, page 7",
+      "note": "In every other row the unfiltered edge count equals the triple count (1,515; 5,527; 7,330; 10,893; 47,003); here 16,229 triples are paired with 16,629 unfiltered edges. Figure 10 uses 16,229."
+    },
+    {
+      "quote": "Extract power nodes, i.e. top 20% nodes from the sorted distribution.",
+      "where": "Section 3.1.1, page 5",
+      "note": "With power nodes fixed at 20% of all nodes, |Vp| = 0.2|V|, so the claimed repulsion cost of 0.2|V| squared is 0.04|V| squared: for the largest graph, 2,353 squared = 5.5 million against 11,767 squared = 138 million, a constant-factor saving, not a change of order."
+    },
+    {
+      "quote": "the complexity of each function is almost linear therefore total complexity of power-law based algorithm is also linear",
+      "where": "Section 3.2, page 7",
+      "note": "Does not follow from the stated functions: the repulsion term is quadratic in the number of power nodes, and power nodes are a fixed 20% share, so the claim |Vp| much less than |V| is not met."
+    },
+    {
+      "quote": "for i ← 1 to N do",
+      "where": "Algorithm 2 line 2, page 6",
+      "note": "Read on the page rendered at 130 dpi. The published repulsion pseudocode loops over all nodes N in both loops, and Algorithm 1 loops over all |N| nodes, so neither restricts the work to power nodes as the complexity argument in Section 3.2 requires."
+    },
+    {
+      "quote": "Significant improvement in graph layout by expanding over canvas, symmetrical, minimum edge crossings and almost zero node cluttering as shown in Figure 11.",
+      "where": "Section 5.1, page 9",
+      "note": "Edge crossings, symmetry and node overlap are never counted; Figures 11 and 12 are side-by-side pictures only, although the aesthetics metrics of [25] are cited in Section 2.1."
+    },
+    {
+      "quote": "Our main challenge is to cope with scalability issue as large scale ontologies contains million of triples.",
+      "where": "Section 2.4, page 4",
+      "note": "The largest graph tested is 47,003 triples (11,767 nodes after filtering), about two orders of magnitude below the stated challenge."
+    },
+    {
+      "quote": "This paper proposes the first known solution to mitigate the scalability challenge and performance implications in ... visualizing large-scale semantic nets.",
+      "where": "Section 7, page 11",
+      "note": "The paper's own references already target this: [2] local/global decomposition for power-law graphs, [5] focus-based filtering of power-law networks, [6] out-degree layering, [28] and [29] multilevel force-directed drawing."
+    },
+    {
+      "quote": "http://klatif.seecs.nust.edu.pk/navigowl",
+      "where": "Footnote 2, page 8",
+      "note": "Host does not resolve today (curl: (6) Could not resolve host). The Protege wiki entry for the plugin loads, but its JAR link redirects to an unrelated institutional intranet page rather than a download.",
+      "source_url": "https://protegewiki.stanford.edu/wiki/NavigOWL",
+      "source_quote": "Download the latest release on this page or NavigOWL website and unzip the archive into your Protege4.1/plugins directory."
+    }
+  ],
+  "looked_at": "Full text, all tables and every figure, with Table 1, Table 2, Figure 10 and Algorithms 1 and 2 re-read from pages rendered at 130-400 dpi, plus a pdftotext -raw pass. Recalculated in Python: Table 1 row sums, the Table 2 against Figure 10 timing ratios, and the cost of a 20% power-node split. Eight distinctive sentences searched in Europe PMC full text and Crossref: no match anywhere, but Europe PMC indexes open-access full text only, so this is not proof of originality and no matching-text finding is claimed. Twelve references looked up in Crossref: ten found, and two (Eades 1984 in Congressus Numerantium, Wallner at ROGICS 2008) are not indexed there, which is normal for those venues. Crossref update-to checked: no retraction. Tried every link with curl: the tool homepage, the Protege wiki entry and its JAR link, Piccolo, Jena, linkeddata.org. Read about the three closest earlier papers (Chan et al. 2003, Andersen-Chung-Lu, Boutin et al. 2006); one web search was used to locate a free copy of the Andersen-Chung-Lu paper. No data or code archive exists to test.",
+  "agent": "claude-opus-5-5",
+  "date": "2027-01-01",
+  "picked": "chosen"
+}

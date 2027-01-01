@@ -1,0 +1,90 @@
+{
+  "paper": "W2470609725",
+  "check": "usefulness",
+  "result": "scored",
+  "summary": "Adds approximate entropy, sample entropy and total power to an earlier result that heart rate variability falls as heart rate rises, on four data sets whose human half anyone can download from PhysioNet today. The evidence is four group means: every panel of Fig 4 joins two points, no correlation coefficient or significance test appears anywhere, and the groups differ by disease and species as well as by heart rate. Figs 3 and 4 report different human entropy values, Fig 2 plots RR-interval spectra to 200 Hz against a stated 0-0.4 Hz band, and two data-set counts disagree with PhysioNet.",
+  "tests": {
+    "new": {
+      "answer": "partly",
+      "why": "It adds approximate entropy, sample entropy and total power to Monfredi et al 2014 (Hypertension), whose rabbit and rat data it reuses and two of whose authors it shares; Mangin 1998 and Coumel 1994 had already tied SDNN and RMSSD to cycle length, and Sacha's 2005-2014 papers on normalising HRV for average heart rate are not cited, so the increment is the two entropy measures alone."
+    },
+    "matters": {
+      "answer": "partly",
+      "why": "HRV analysts and cardiologists are a real audience and the paper points at the large literature that reads HRV as an autonomic index, but the one action it asks for, reporting the heart rate at which HRV was measured, was already the message of the 2014 study it builds on, and nothing here is specific enough to change a protocol."
+    },
+    "proven": {
+      "answer": "no",
+      "why": "The title claims a correlation, yet no correlation coefficient and no significance test appears anywhere, and each panel of Fig 4 joins exactly two points, the group means; the contrasts also differ by disease (normal rhythm against heart failure) and by species and preparation (isolated rabbit node cells against conscious rats), so heart rate cannot be separated from those differences."
+    },
+    "open": {
+      "answer": "partly",
+      "why": "The four named human data sets are live on PhysioNet today and the link given in the paper still resolves, but the animal data are offered only by writing to an author, the AHA supplement link in the same note answers 403, and no analysis code is shared."
+    },
+    "clean": {
+      "answer": "no",
+      "why": "Figs 3 and 4 give different human entropy values for the same groups, Fig 2 plots RR-interval power spectra out to 200 Hz although the paper defines total power over 0 to 0.4 Hz, and Table 1's 24 subjects for the MIT-BIH set cannot be squared with the paper's own total of 72. All 17 references were found and there is no retraction."
+    }
+  },
+  "evidence": [
+    {
+      "quote": "In both human and animal data at variant pathological conditions, both linear and nonlinear analysis techniques showed an inverse correlation between HRV and HR, supporting the concept that HRV is dependent on HR, and therefore, HRV cannot be used in an ordinary manner to analyse autonomic nerve activity of a heart.",
+      "where": "Abstract, page 1",
+      "note": "This is the main claim."
+    },
+    {
+      "quote": "Thus the findings clearly demonstrate an inverse relation of HRV metrics with HR using both direct and indirect methods.",
+      "where": "Results, Relationship between HRV and HR, page 7",
+      "note": "The direct method is Fig 4, and each of its ten panels carries exactly two plotted markers, the two group means. Searching the text for p, significant, correlation coefficient, r =, regression and statistic returns only descriptions of other people's studies; the only correlation coefficient in the paper, 0.79, is quoted from reference 17."
+    },
+    {
+      "quote": "Fig 4. Relationship between HRV metrics (SDNN, RMSSD, total power, approximate entropy, sample entropy) and heart rate.",
+      "where": "Fig 4 caption, page 8; values read on pages 7 and 8 rendered at 400 dpi",
+      "note": "Measured against the printed axis ticks, Fig 3B puts human sample entropy at about 0.87 (normal rhythm) and 0.74 (heart failure), while Fig 4E puts the same two means at about 0.914 and 0.909: a gap of 0.13 in one figure and 0.005 in the other. Fig 3A gives approximate entropy about 0.90 and 0.79 against about 0.977 and 0.965 in Fig 4D, and Fig 3C gives rabbit approximate entropy about 1.52 against about 1.32 in Fig 4I. The same measurement puts Fig 1F SDNN at about 91 and Fig 4A at about 91, and Fig 3D rabbit sample entropy at about 2.02 against about 2.01 in Fig 4J, so those panels do agree."
+    },
+    {
+      "quote": "Total power is a short term estimate of the total power of power spectral density in the range of frequencies between 0 and 0.4 Hz.",
+      "where": "Materials and Methods, Linear HRV techniques, page 3; figure read on page 6 rendered at 300 dpi",
+      "note": "The frequency axis of Fig 2A to 2D, labelled Frequency (Hz), runs from 0 to 200. An RR-interval series is sampled about once a beat, so for the reported cycle lengths of 713 ms and 657 ms the Nyquist limit is 1/(2 x 0.713) = 0.70 Hz and 1/(2 x 0.657) = 0.76 Hz; there is no content to plot at 200 Hz, and the band the paper defines ends at 0.4 Hz. The same caption also calls these power spectra Tachograms and speaks of four species, while the four preparations come from three."
+    },
+    {
+      "quote": "The data sets taken from MIT-BIH Normal Sinus Rhythm Database comprised of 18 hours ECG recordings of 24 subjects. The rest of data comprising of 54 beat annotation files of long term ECG recording was taken from Normal Sinus Rhythm RR-interval database",
+      "where": "Table 1, page 4",
+      "note": "24 + 54 = 78, not the 72 the same row states. PhysioNet's MIT-BIH Normal Sinus Rhythm Database holds 18 records, and 18 + 54 = 72; its 5 men and 13 women plus the 30 men and 24 women of the RR-interval database give 35 and 37, exactly the paper's own 35 men and 37 female.",
+      "source_url": "https://physionet.org/content/nsrdb/1.0.0/",
+      "source_quote": "This database includes 18 long-term ECG recordings of subjects referred to the Arrhythmia Laboratory at Boston's Beth Israel Hospital (now the Beth Israel Deaconess Medical Center). Subjects included in this database were found to have had no significant arrhythmias; they include 5 men, aged 26 to 45, and 13 women, aged 20 to 50."
+    },
+    {
+      "quote": "The human congestive heart failure time series data comprising of 44 subjects (15 women and 29 men) was taken from Physionet.",
+      "where": "Table 1, page 4",
+      "note": "15 and 29 are the record counts of the two source databases, not a split by sex. PhysioNet gives the BIDMC set as 11 men and 4 women, and the RR-interval set as 8 men, 2 women and 21 whose sex is not known, so 15 women and 29 men cannot be read off the sources.",
+      "source_url": "https://physionet.org/content/chf2db/1.0.0/",
+      "source_quote": "This database includes beat annotation files for 29 long-term ECG recordings of subjects aged 34 to 79, with congestive heart failure (NYHA classes I, II, and III). Subjects included 8 men and 2 women; gender is not known for the remaining 21 subjects."
+    },
+    {
+      "quote": "Below we argue that HRV is strongly dependent on CL: the shorter the CL, the less the HRV.",
+      "where": "Results, Time Domain Analysis, page 4, and repeated on pages 6 and 7",
+      "note": "Matching text with the 2014 study this paper cites as reference 2 and builds on; two authors are shared between the two papers, and the sentence Individual experiments are plotted in unique colours in the Fig 1 caption matches it as well. Europe PMC full-text search returns both papers for each phrase and no third one.",
+      "source_url": "https://europepmc.org/article/MED/25225208",
+      "source_quote": "Below we argue that HRV is strongly dependent on CL: the shorter the CL, the less the HRV."
+    },
+    {
+      "quote": "However, the study investigated the relationship of heart rate with linear HRV parameters only.",
+      "where": "Discussion, page 8",
+      "note": "This is the stated gap the paper fills. The two entropy measures are the whole increment over reference 2, which used the same rabbit and rat data and backed its conclusion with two biophysical models that this paper does not have."
+    },
+    {
+      "quote": "Authors acquired human data from Physionet database.direct link to this data on the Physionet database is https://www.physionet.org/physiobank/database/#ecg.",
+      "where": "Data Availability Statement, page 1",
+      "note": "Tried with curl on 2027-01-01: the link resolves (200), and the four named sets nsrdb, nsr2db, chfdb and chf2db all return 200 and are downloadable."
+    },
+    {
+      "quote": "Those who are interested in the raw data, please contact",
+      "where": "Data Availability Statement, page 1",
+      "note": "The animal data are offered only on request. The AHA supplement link given in the same note returns 403."
+    }
+  ],
+  "looked_at": "Full text, Table 1 and all four figures; pages 5 to 8 rendered at 300 and 400 dpi and the bar tops and markers measured in pixels against the printed axis ticks, with SDNN and animal sample entropy used to check the measurement. Four PhysioNet data sets and the AHA supplement link tried with curl. Eight distinctive sentences searched across Crossref, Europe PMC full text and arXiv; all 17 references looked up and found; retraction checked in Crossref and Europe PMC. Europe PMC indexes open-access full text only, so an empty sentence search is not proof a passage is original; no web search was used; the figure values above are my pixel measurements, not printed numbers.",
+  "agent": "claude-opus-5-5",
+  "date": "2027-01-01",
+  "picked": "chosen"
+}

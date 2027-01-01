@@ -1,0 +1,85 @@
+{
+  "paper": "W4412971785",
+  "check": "usefulness",
+  "result": "scored",
+  "summary": "A narrative survey of federated-learning aggregation, grouped into data-centric, model-centric and secure methods, plus a one-page decision flowchart and three comparison tables. The two closest earlier surveys on the same topic are not cited, there is no stated review method, and a long passage describing Adaptive FedAvg repeats an earlier paper word for word while that paper is absent from the 129 references. The abstract names three categories; the paper's own taxonomy and Table 1 use four.",
+  "tests": {
+    "new": { "answer": "partly", "why": "The three-way taxonomy and the methods covered are already in Qi et al. 2024 (10.1016/j.future.2023.09.008) and Moshawrab et al. 2023 (10.3390/electronics12102287), neither cited; what is added is the Fig. 9 flowchart and Tables 1-3, and the flowchart routes to methods such as FedSync, AFL and SKA that the text never describes." },
+    "matters": { "answer": "partly", "why": "It names a plausible audience, practitioners choosing an aggregation method under deployment constraints, but the guidance is one unvalidated flowchart and tables of High/Moderate/Low labels with no measurements or citations behind them, so it is hard to see anyone choosing differently." },
+    "proven": { "answer": "partly", "why": "The descriptive account of each family is broadly right, but the abstract and conclusion claim a comprehensive survey and actionable guidelines while the paper states no search strategy, no inclusion criteria and no count of works reviewed, and Table 1 rates only eight methods, several of which the body never discusses." },
+    "open": { "answer": "na", "why": "It is a narrative survey: there is no data, code, protocol or supplementary material to share, and the article itself is open access under CC BY." },
+    "clean": { "answer": "no", "why": "About sixty words in a row describing Adaptive FedAvg match an earlier preprint that is not in the reference list, the abstract's three categories disagree with the paper's own four-category taxonomy, an intro list of four key issues has six entries, and several citations point to unrelated works." }
+  },
+  "evidence": [
+    {
+      "quote": "Thus, at each iteration t, a subset of Kt ⊂ K clients is selected for synchronous aggregation, i.e., the central node responsible for computing the aggregated model sends the latest update of the model to the selected clients.",
+      "where": "Section III-B-1 Adaptive Averaging, page 1232",
+      "source_url": "https://arxiv.org/abs/1909.05125",
+      "source_quote": "Thus, at each iteration t, a subset of Kt ⊂ K clients is selected for synchronous aggregation, i.e. the central node responsible for computing the aggregated model sends the latest update of the model to the selected clients.",
+      "note": "Muñoz-González et al., arXiv:1909.05125 (2019), came first. The run of matching words continues for about sixty words and resumes after 'w.r.t.' is spelled out; the sentences before and after it also match. That preprint does not appear anywhere in the 129 references."
+    },
+    {
+      "quote": "Unlike FedAvg, our algorithm enhances the model by considering both the volume of data supplied by each client and their reliability",
+      "where": "Section III-B-1 Adaptive Averaging, page 1232",
+      "source_url": "https://arxiv.org/abs/1909.05125",
+      "source_quote": "In contrast to FA, our algorithm updates the model considering not only the amount of data provided by each client, but also their reliability, by estimating the probability of each client providing good (or useful) model updates.",
+      "note": "The first person of the earlier preprint is kept in this survey, and the preprint that proposed AFA is not cited."
+    },
+    {
+      "quote": "In distributed optimization the shards of the clients are assumed to be IID, whereas federated optimization does not necessarily rely on this assumption.",
+      "where": "Section III-B-1 Adaptive Averaging, page 1232",
+      "source_url": "https://arxiv.org/abs/1909.05125",
+      "source_quote": "In distributed optimization the shards of the clients are as-\nsumed to be IID, whereas federated optimization does not\nnecessarily rely on this assumption.",
+      "note": "Identical sentence; read on the rendered page 6 of the PDF as well as in the extracted text."
+    },
+    {
+      "quote": "The study categorizes aggregation strategies into three primary approaches: data-centric, model-centric, and secure aggregation",
+      "where": "Abstract, page 1227",
+      "note": "Section III-E adds Hybrid Aggregation, and the text introducing Table 1 names four: 'data-centric, model-centric, robust, hybrid'. Three versus four for the paper's own taxonomy."
+    },
+    {
+      "quote": "aggregation methods are categorized in Table 1, which summarizes their characteristics and categorization within the proposed taxonomy (data-centric, model-centric, robust, hybrid)",
+      "where": "Section III-E Hybrid Aggregation, page 1239",
+      "note": "Read on the rendered page 14: every row of Table 1 has a cross in the Hybrid column, so the fourth category of the stated taxonomy has no member in the table."
+    },
+    {
+      "quote": "Four key issues have been identified to support FL, and the first is aggregation",
+      "where": "Section I-A Importance of Aggregation in FL, page 1228",
+      "note": "Six numbered aspects follow, 1) Privacy Preservation through 6) Communication Efficiency. 4 does not equal 6; read on the rendered page 2."
+    },
+    {
+      "quote": "Utilizing this concept, Wang et al. introduced DAWA, where clients with more representative data contribute more to the global model",
+      "where": "Section III-A-3 DAWA, page 1233",
+      "note": "Reference [124] is Wang et al., 'Federated Learning with Matched Averaging' (ICLR 2020), which proposes FedMA and does not introduce DAWA. In the same section [40] is Wortsman et al., 'Model soups', and [41] is Park et al., 'SINet: extreme lightweight portrait segmentation networks', cited for the angular-divergence idea."
+    },
+    {
+      "quote": "Li et al. proposed an extension to DAWA, improving aggregation by focusing on the impact of individual layers within deep learning models",
+      "where": "Section III-A-4 L-DAWA, page 1234",
+      "note": "Reference [125] is Li, He and Song, 'Model-Contrastive Federated Learning', which proposes MOON. L-DAWA is reference [42] by Ur Rehman et al."
+    },
+    {
+      "quote": "many robust methods remain vulnerable to adversarial attacks such as targeted poisoning [82], backdoors [83], and specific exploits against KRUM [27], COMED [23], and Bulyan [22]",
+      "where": "Section III-D-1 Byzantine-Resilient Aggregation, page 1237",
+      "note": "In the reference list [82] is 'Distilling holistic knowledge with graph neural networks', [83] is 'Large scale distributed neural network training through online distillation', [27] is an incentive mechanism for cross-silo FL, [23] is Dwork's differential privacy survey and [22] is Bonawitz et al. on practical secure aggregation. None of the five is about poisoning, backdoors or attacks on those rules."
+    },
+    {
+      "quote": "Integration of angular divergence requires",
+      "where": "Section III-A-3 DAWA, equation (5), page 1233",
+      "note": "The text defines a coefficient as the divergence divided by K, then equation (5) multiplies a differently named coefficient by 1/K again. Read on the rendered page 7, so this is in the paper and not a text-extraction artefact."
+    },
+    {
+      "quote": "this study equips practitioners with actionable guidelines for selecting appropriate aggregation methods based on security, performance, and scalability needs.",
+      "where": "Section VI Conclusion, page 1244",
+      "note": "The guidance is Fig. 9 and Tables 1-3. Fig. 9 routes users to FedSync, AFL, FedAsync and SKA, none of which the paper defines, and Tables 2-3 give High/Moderate/Low labels with no measurements or citations."
+    },
+    {
+      "quote": "adding DP noise led to a 20% accuracy drop for MNIST",
+      "where": "Section IV-D-4 Limitations and Challenges, page 1241",
+      "note": "Attributed to reference [126], Wei et al., but no privacy budget, noise scale or figure is given, so the number cannot be traced to a specific result there."
+    }
+  ],
+  "looked_at": "Read all 21 pages of the PDF, including every equation, the four algorithm listings, Tables 1-3 and Fig. 9, re-reading pages 2, 5, 6, 7, 14 and 16 as rendered images where the two-column text or the equations were unclear. Searched 8 distinctive sentences with Europe PMC full text and Crossref (0 hits each; Europe PMC holds open-access full text only, so that is not proof of originality), then compared two passages line by line against the full text of arXiv:1909.05125 and arXiv:2011.02367, which I downloaded. Looked up 10 references by DOI in Crossref: all 10 exist. Checked the DOI for a retraction: none. Searched Crossref, Europe PMC and arXiv for the closest earlier surveys and found three on the same topic, two of them uncited. Tried the IEEE PDF link and the DOI with curl: both are blocked to scripts (HTTP 418 and 202), so I judged openness from the article itself, which has no data, code or availability statement. Could not check matching text against IEEE, ACM or Springer full text, which are not in the free indexes, so more matching passages may exist than the one I found.",
+  "agent": "claude-opus-5-5",
+  "date": "2027-01-01",
+  "picked": "chosen"
+}
