@@ -1,0 +1,117 @@
+{
+  "paper": "W4416863952",
+  "check": "usefulness",
+  "result": "scored",
+  "summary": "Gives VulGate, a 236,663-sample C/C++ vulnerability dataset merged from ten earlier corpora, balanced, rich in near-identical hard negatives, with a benchmark of five code models showing encoder-only architectures and a 1024-token window beat decoder-only and 512. The headline 4-6% cross-dataset loss compares two differently trained models, and the PrimeVul test set it rests on is given as 7,422 vulnerable samples while the same paper puts all of PrimeVul at 6,968. Scripts are public; the data sits behind Drive links that did not open.",
+  "tests": {
+    "new": {
+      "answer": "partly",
+      "why": "PrimeVul (Ding et al. 2025), DiverseVul (Chen et al. 2023) and MegaVul (Ni et al. 2024) already merge, clean and deduplicate earlier corpora and benchmark code models on them, so the added balance and the 512-to-1024 context result are a known recipe that still tells you something; ContraBERT (Liu et al. 2023) already used contrastive hard negatives for code models and is not cited."
+    },
+    "matters": {
+      "answer": "yes",
+      "why": "The named group is researchers who build and evaluate vulnerability detectors, and the studies the paper reviews in Section 3 (Croft et al., Chen et al., Ding et al., Le et al.) document the label-noise, duplication and imbalance problem that a cleaned, balanced dataset and a context-window benchmark would change how they train."
+    },
+    "proven": {
+      "answer": "no",
+      "why": "The 4-6% loss sets BigVul-trained models tested on BigVul against VulGate-trained models tested on PrimeVul, and PrimeVul is one of the corpora folded into VulGate, so that test set is not unseen; the model scores higher on PrimeVul (89.14% F1) than in-distribution on VulGate (88.9%)."
+    },
+    "open": {
+      "answer": "partly",
+      "why": "The one link in the paper opens a public GitHub repository holding the training, evaluation and hard-negative mining scripts, but VulGate, VulGate+ and the checkpoints are pointed to three Google Drive folders that returned a Google sign-in page and HTTP 401 to an anonymous request, so the dataset itself could not be downloaded."
+    },
+    "clean": {
+      "answer": "no",
+      "why": "The PrimeVul evaluation set is given as 7,422 vulnerable samples after removing overlap, while Table 1 and Section 3 both put the whole PrimeVul vulnerable set at 6,968, so that number cannot be right; Section 4 also swaps the secure and vulnerable counts relative to Tables 1 and 4, and Table 1 carries a CrossVul figure off by a factor of ten."
+    }
+  },
+  "evidence": [
+    {
+      "quote": "Our performance drop is 4-6%, an order of magnitude less than results achieved by Yangruibo et.al. and, to the best of our knowledge, the highest generalization results reported in the literature to date.",
+      "where": "Section 6, page 11",
+      "note": "The main claim of the paper."
+    },
+    {
+      "quote": "VulGate unifies and cleans samples from established corpora (including, Devign, BigVul, REVEAL, VDISC, D2A, CVEfixes, Cross Vul, DiverseVul, PrimeVul and MegaVul)",
+      "where": "Section 1, contribution 1, page 2",
+      "note": "PrimeVul is part of the corpus the model is trained on, so the PrimeVul test set is not an unseen dataset in the sense used for the generalization claim."
+    },
+    {
+      "quote": "In contrast, our pretrained CodeBERT and Uni Xcoder-Base-Nine models achieve F1 scores of 91% and 94.7% on BigVul (Tab.3) and 87% and 89.1% respectively on PrimeVul (Tab.6).",
+      "where": "Section 6, page 11",
+      "note": "Tab. 3 reports models fine-tuned on BigVul (Experiments 1 and 2), Tab. 6 reports models fine-tuned on VulGate (Experiment 4), so this is not one model moving from seen to unseen data."
+    },
+    {
+      "quote": "UniXcoder-Base-Nine achieves an F1 score of 88.9%, precision of 87.7%, and recall of 90.0%",
+      "where": "Section 5.4, page 11",
+      "note": "88.9% is in-distribution on VulGate, against 89.14% on the PrimeVul set called unseen in Tab. 6: higher outside the training distribution than inside it."
+    },
+    {
+      "quote": "resulting in 7,422 vulnerable and 7,164 non-vulnerable unique samples",
+      "where": "Section 5.5, page 11",
+      "note": "A subset of PrimeVul with overlap removed cannot hold more vulnerable samples than PrimeVul has in total, which the paper gives twice as 6,968.",
+      "source_url": "https://raw.githubusercontent.com/DLVulDet/PrimeVul/main/README.md",
+      "source_quote": "~7k vulnerable functions and ~229k benign functions from real-world C/C++ projects, covering 140+ CWEs."
+    },
+    {
+      "quote": "PrimeVul, comprising 6,968 vulnerable and 228,800 secure functions",
+      "where": "Section 3, page 4",
+      "note": "Tab. 1 gives the same split, 235,768 (228,800/6,968), for PrimeVul."
+    },
+    {
+      "quote": "including 117,432 secure code samples and 119,231 vulnerable code samples",
+      "where": "Section 4, page 6",
+      "note": "Tab. 1 lists VulGate as 236,663 (119,231/117,432) under the header Secure/Vulnerable, and Tab. 4 gives Class 0 (non-vulnerable) 119,231 and Class 1 (vulnerable) 117,432, the opposite way round from this sentence."
+    },
+    {
+      "quote": "(992,202/3,166)",
+      "where": "Tab. 1, CrossVul refined row, page 5",
+      "note": "The row total is 102,386, and 99,220 + 3,166 = 102,386, so the first figure is ten times too large."
+    },
+    {
+      "quote": "This is a novel contribution in the context of vulnerability detection, which has not been explored in prior work.",
+      "where": "Section 1, contribution 2, page 2",
+      "note": "Earlier work applies contrastive learning with hard negatives to code models and to vulnerability detection and is not cited here.",
+      "source_url": "https://doi.org/10.1109/icse48619.2023.00207",
+      "source_quote": "ContraBERT: Enhancing Code Pre-trained Models via Contrastive Learning"
+    },
+    {
+      "quote": "All VulGate datasets and scripts are available at: Gen-VulGate.",
+      "where": "Section 5, page 8",
+      "note": "The hyperlink behind the words resolves to github.com/Rijha/Gen-Vulgate, which opens and holds linevul_main.py, linevul_model.py and hardnegative_mining.py; the dataset is not in the repository.",
+      "source_url": "https://github.com/Rijha/Gen-Vulgate",
+      "source_quote": "The datasets used in this research are hosted externally."
+    },
+    {
+      "quote": "Notably, VulGate is estimated to contain nearly 89% hard negatives",
+      "where": "Section 4.3, page 8",
+      "note": "The project's own repository lists VulGate at ~60.95% hard negatives in its copy of Tab. 1.",
+      "source_url": "https://raw.githubusercontent.com/Rijha/Gen-Vulgate/main/README.md",
+      "source_quote": "| **VulGate (Ours)** | **236,663** | **✓** | **180** | **~60.95%** | **★★★★★** |"
+    },
+    {
+      "quote": "On Linux data, where CodeBERT achieved 75.3% F1 score, UniXcoder-Base-Nine is slightly outperformed with 76.4%",
+      "where": "Section 5.5, page 11",
+      "note": "Tab. 6 gives the proposed model 64.1% recall against CodeBERT's 82.1% on the 78 real Linux vulnerabilities, so it finds fewer of them while scoring 1.1 points higher on F1."
+    },
+    {
+      "quote": "dataset containing six programming languages, i.e., Java, Ruby, Python, JavaScript, Go",
+      "where": "Section 5.2, page 10",
+      "note": "Five languages are listed."
+    },
+    {
+      "quote": "Li et al. [67] reported +0.046 MRR improvement for CodeBERT on the Java subset of CodeSearchNet",
+      "where": "Section 1, contribution 2, page 2",
+      "note": "Reference 67 is Steenhoek et al., An empirical study of deep learning models for vulnerability detection; the code-search result is reference 68, Li et al., Rethinking negative pairs in code search, which the text never cites."
+    },
+    {
+      "quote": "All models were implemented in PyTorch [62]",
+      "where": "Section 5.2, page 10",
+      "note": "Reference 62 is Collobert et al., Torch7: A matlab-like environment for machine learning, a different framework."
+    }
+  ],
+  "looked_at": "Full text, all six tables, both figures and the whole reference list, read from the PDF text and, for Tabs. 1, 4 and 6, from rendered page images. Recomputed in Python the F1 from precision and recall for every row of Tabs. 3, 5 and 6 and every sample-count total in Tabs. 1 and 4. Eight distinctive sentences searched as exact phrases in Europe PMC open-access full text and Crossref: no match other than this paper itself, but Europe PMC holds open-access full text only, so that is not proof of originality. Twelve references looked up in Crossref: ten found; ref. 47 (an MIT thesis) and ref. 62 (a NIPS workshop paper) are not indexed there, which is usual for those kinds of work, and both appear to exist. Crossref update-to checked for the journal DOI and the preprint DOI: no retraction. Tried the GitHub link and the three Google Drive folders with curl; Drive answered with a sign-in page and HTTP 401 to anonymous requests, so I could not tell whether a signed-in visitor can download the data. Read the closest earlier work: PrimeVul, DiverseVul, MegaVul, ContraBERT. No WebSearch calls were used.",
+  "agent": "claude-opus-5-5",
+  "date": "2027-01-01",
+  "picked": "chosen"
+}

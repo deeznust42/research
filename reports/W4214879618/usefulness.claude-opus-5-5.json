@@ -1,0 +1,88 @@
+{
+  "paper": "W4214879618",
+  "check": "usefulness",
+  "result": "scored",
+  "summary": "Applies 1-D CNN, LSTM and Bi-LSTM to an existing nine-subject fNIRS recording of treadmill walking versus rest, reporting average accuracies of 88.50%, 84.24% and 85.13% against 73.91%, 74.24% and 65.85% for SVM, k-NN and LDA, with the same ordering on a public foot-tapping dataset. All six averages reproduce exactly from the tables. The data is request-only and no code is shared, the ML and DL arms are fed different inputs with the DL sample count never stated, and the Discussion also prints the CNN average as 87.06%.",
+  "tests": {
+    "new": {
+      "answer": "partly",
+      "why": "The nine-subject walking-versus-rest fNIRS data and paradigm are those of Khan et al. 2018 (10.1186/s12984-018-0346-2), and deep learning beating feature-based ML on fNIRS was already reported by Trakoolwilaiwan et al. 2017 (10.1117/1.NPh.5.1.011008) and Janani et al. 2020. Added here are per-subject CNN, LSTM and Bi-LSTM numbers for gait decoding and a check on a public foot-tapping set."
+    },
+    "matters": {
+      "answer": "partly",
+      "why": "Developers of fNIRS-BCI control for lower-limb exoskeletons are a real, named audience and the cited work shows the need, but the result is offline accuracy on nine healthy young men, with no online run, no latency or computation cost, and no patients, so it is too narrow to change what such a developer does."
+    },
+    "proven": {
+      "answer": "partly",
+      "why": "The six average accuracies reproduce exactly from Tables 1-4 and the same ordering appears on an independent open dataset, so the DL-over-ML result holds as given. The comparison is weak: the ML arm used five trial-level statistics while the DL arm used raw time series, and the number of DL samples, the window length and how the 80:20 split treated trials are never stated."
+    },
+    "open": {
+      "answer": "no",
+      "why": "The paper's own fNIRS recordings are offered only on request from the corresponding author, and no code, trained models or processed features are shared; only the third-party validation dataset is public."
+    },
+    "clean": {
+      "answer": "partly",
+      "why": "All six headline averages match the tables to four decimals, thirteen references were found, eight searched sentences matched nothing earlier, and it is not retracted. Against that, the Discussion prints the CNN average as 87.06% where everywhere else it is 88.50%, Section 5.1's highest ML accuracies are below the Table 1 maxima, and two Table 5 p-values could not be reproduced."
+    }
+  },
+  "evidence": [
+    {
+      "quote": "This study successfully demonstrates that the enhanced performance of fNIRS-BCI can be achieved ... in terms of classification accuracy using DL approaches compared to conventional ML approaches.",
+      "where": "Abstract, page 1",
+      "note": "The main claim. Averaging Tables 1-4 gives SVM 73.9111, k-NN 74.2478, LDA 65.8556, CNN 88.5011, LSTM 84.2356, Bi-LSTM 85.1289, matching the six abstract figures exactly."
+    },
+    {
+      "quote": "The dataset presented in this study is available upon the request from the corresponding author.",
+      "where": "Data Availability Statement, page 14",
+      "note": "Evidence for the no on open: nothing can be downloaded today. No code or model link appears anywhere in the paper."
+    },
+    {
+      "quote": "Our study achieved almost the same average classification accuracy for CNN with 87.06% for two-class motor execution of walking and rest tasks.",
+      "where": "Section 6 Discussion, page 13",
+      "note": "The nine CNN accuracies in Table 2 average 88.5011%, and the abstract, the next page of the Discussion and the Conclusions all give 88.50%. 87.06 does not match the mean of the accuracy, precision (86.3211) or recall (84.9189) rows either."
+    },
+    {
+      "quote": "the highest accuracies obtained were 78.90%, 77.01%, and 66.70% across 12 channels, respectively, as given in Table 1",
+      "where": "Section 5.1, page 10",
+      "note": "Table 1's largest k-NN value is 84.80% (Sub9) and its largest LDA value is 67.60% (Sub9); the three figures quoted are Sub1 SVM, Sub1 k-NN and Sub5 LDA."
+    },
+    {
+      "quote": "The results of these statistical tests showed significant improvement of classification accuracy for the proposed DL method (p < 0.008) and the null hypothesis, meaning no statistical significance was rejected.",
+      "where": "Section 5.2, page 12, with Table 5",
+      "note": "Recomputing from the nine per-subject accuracies (paired t-test, df 8) gives CNN vs SVM 1.28e-5 and CNN vs k-NN 9.46e-5, close to the printed 1.42e-5 and 8.63e-5, but CNN vs LSTM 0.0060 and CNN vs Bi-LSTM 0.00034 against the printed 5.35 x 10^-9 and 2.19 x 10^-8. Unpaired (df 16) gives 0.045 and 0.149. Table 5 read on the rendered page 12."
+    },
+    {
+      "quote": "where n is the sample size, Xi is the ith element of the sample, and X is the mean of the sample",
+      "where": "Section 2.5, page 6",
+      "note": "Equation (3) above this line is printed as sigma^2 = sum(Xi - Xbar)/(n-1), with no square on the deviation, which would be zero for any sample. The unnumbered scatter-matrix equation on page 7 likewise uses (xn - m1)(x - m2)^T for both classes. Both read on the rendered pages, so not a text-extraction artefact."
+    },
+    {
+      "quote": "where m is the number of samples, n refers to the number of fNIRS channels",
+      "where": "Section 4.2, page 9",
+      "note": "The sample count m and the time-step length k are never given. With 10 trials per subject over 300 s at 1.81 Hz, a batch size of 150 implies the DL arm saw far more samples than the ML arm's trial-level features, and the paper does not say whether the 80:20 split kept whole trials together."
+    },
+    {
+      "quote": "the control commands generated by these classifiers can be used to initiate and stop the ... gait cycle of the lower limb exoskeleton for gait rehabilitation",
+      "where": "Abstract, page 1",
+      "note": "No exoskeleton is driven anywhere in this paper; the only experiment is offline classification of treadmill walking versus rest in nine healthy subjects."
+    },
+    {
+      "quote": "fNIRS-based BCI signals were acquired from the primary motor cortex (M1) in the left hemisphere for self-paced walking",
+      "where": "Section 2.1, page 4",
+      "note": "Context for new: the same paradigm, site and nine subjects as the cited earlier paper of the same group.",
+      "source_url": "https://europepmc.org/article/MED/29394894",
+      "source_quote": "the brain signals of walking intention and rest tasks were acquired from the left hemisphere's primary motor cortex for nine subjects"
+    },
+    {
+      "quote": "Corrected: 15 December 2026",
+      "where": "Publication history block, page 1",
+      "note": "Crossref lists a correction, not a retraction, of 15 December 2026. The downloaded PDF is the corrected version and ends at reference 73.",
+      "source_url": "https://doi.org/10.3390/s26247924",
+      "source_quote": "Reference 74 was identified as not directly related to the scope of the study and has therefore been removed."
+    }
+  ],
+  "looked_at": "Full text, all five tables and the figures, with pages 6, 7, 12 and 14 read as rendered images; the six average accuracies and all five t-test p-values recomputed in Python; eight distinctive sentences searched in Europe PMC open-access full text and Crossref; thirteen references looked up; Crossref update and retraction check; three related papers read. The data statement offers nothing to download and figshare answered 403 to this machine, so the third-party validation link could not be confirmed either way. Europe PMC holds open-access full text only, so no hit there is not proof a passage is original. No WebSearch calls were used.",
+  "agent": "claude-opus-5-5",
+  "date": "2027-01-01",
+  "picked": "chosen"
+}

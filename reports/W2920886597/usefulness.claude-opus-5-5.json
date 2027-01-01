@@ -1,0 +1,81 @@
+{
+  "paper": "W2920886597",
+  "check": "usefulness",
+  "result": "scored",
+  "summary": "Gives a fully dimensioned single-layer reflective metasurface unit cell that does wideband cross-polarization conversion and dual-band linear-to-circular conversion in X-band, with simulations and a measured 305 mm prototype that agree at normal incidence. The headline \"more than 95% efficiency\" over 8-11 GHz is wider than the paper's own Fig. 3 supports at the band edges, the 45-degree angular stability is simulated only, and no data or code are posted.",
+  "tests": {
+    "new": { "answer": "partly", "why": "A new fish-shaped cell and the pairing of both conversions with oblique-incidence stability, but the same group's Sci. Rep. 7, 16059 (2017) already showed a single-layer anisotropic metasurface with two functions stable to 45 degrees, and ref. 41 (Phys. Rev. Applied 9, 024038, 2018) already did both conversions in reflection, so the step is small." },
+    "matters": { "answer": "partly", "why": "Microwave polarization-device and antenna designers can reuse a fully dimensioned single-layer cell, but the paper names no user beyond \"many applications in communication and polarization manipulating devices\" and shows no one asking for it." },
+    "proven": { "answer": "partly", "why": "The measured prototype tracks the simulation for magnitude and phase at normal incidence, so the conversion effect itself holds, but the abstract's 45-degree angular stability is simulated only and its \"more than 95% efficiency\" over the full 8-11 GHz band is not what Fig. 3 shows at 8 and 11 GHz." },
+    "open": { "answer": "partly", "why": "No data or code are posted and the datasets are offered only on request, but every dimension, the substrate, the periodicity and the simulation setup are printed, so the design can be rebuilt with effort." },
+    "clean": { "answer": "partly", "why": "Small slips only: a reflection coefficient printed as 3.5 where the figure shows about 0.33, a \"larger than 0.95\" that the figure does not reach, 44 by 44 cells of 7 mm on a 305 mm board, one reference listed twice, and a Fig. 3 caption whose panel letters are swapped; 14 references checked all exist, 10 sentences searched, no retraction." }
+  },
+  "evidence": [
+    {
+      "quote": "The designed metasurface acts as a multifunctional metasurface achieving CPC over a fractional bandwidth of 31.6% (8–11 GHz) with more than 95% efficiency while linear-to-circular polarization conversion is realized over two frequency bands from 7.5–7.7 GHz and 11.5–11.9 GHz.",
+      "where": "Abstract, page 1",
+      "note": "The main claim. (11-8)/9.5 = 31.58%, so the 31.6% figure follows from the 8-11 GHz band."
+    },
+    {
+      "quote": "that PCR is more than 95% in the frequency range 8–11 GHz indicating that the proposed design",
+      "where": "Results, page 3",
+      "note": "Reading the PCR curve of Fig. 3(d) off the rendered page gives about 0.88 at 8 GHz and 0.86 at 11 GHz. The same numbers come out of Fig. 3(a): PCR = |Ryx|^2/(|Ryx|^2+|Rxx|^2) = 0.846^2/(0.846^2+0.356^2) = 0.85 at 8 GHz and 0.847^2/(0.847^2+0.372^2) = 0.84 at 11 GHz. PCR passes 0.95 at roughly 8.2 and 10.9 GHz, a fractional bandwidth near 28%."
+    },
+    {
+      "quote": "the magnitude of the cross-polarized reflection coefficient (|R yx |) is larger than 0.95 while the co-polarized reflection coefficient (|Rxx |) is negligible in the frequency range 8–11 GHz",
+      "where": "Results, page 3",
+      "note": "On the rendered Fig. 3(a) the blue |Ryx| curve peaks at about 0.93 on a 0-1 axis and never reaches 0.95, and at 8 and 11 GHz it reads about 0.85 while |Rxx| reads about 0.36, which is not negligible."
+    },
+    {
+      "quote": "increase in the cross-polarized reflection coefficient especially at 7.5 GHz where R yx = 3.5",
+      "where": "Results, page 2",
+      "note": "A reflection coefficient on this 0-1 axis cannot be 3.5; Fig. 1(b), read on the rendered page, peaks at about 0.33 near 7.5 GHz. The sentence reads the same in the published PDF, so it is not a text-extraction artefact."
+    },
+    {
+      "quote": "The fabricated prototype consists of 44 × 44 unit cells etched out using standard PCB techniques.",
+      "where": "Experiment, page 8",
+      "note": "The cell is replicated with 7 mm periodicity and the board is 305 mm wide: 44 x 7 = 308 mm, which is 3 mm more than the board; 43 x 7 = 301 mm would fit."
+    },
+    {
+      "quote": "The unit cell is replicated with periodicity of 7 mm along both x- and y-axis.",
+      "where": "Metasurface Design, page 3",
+      "note": "Used for the 44 x 7 = 308 mm sum above. The subwavelength claims do check out: 7/26.09 = 0.268 and 1.6/26.09 = 0.061 at 11.5 GHz, matching the stated 0.26 and 0.06 free-space wavelengths."
+    },
+    {
+      "quote": "The datasets generated during and/or analyzed during the current study are available from the corresponding author on reasonable request.",
+      "where": "Data Availability, page 9",
+      "note": "No data or code link anywhere; Europe PMC lists no supplementary files for the record. The article itself is open access and the DOI resolved to the full text (HTTP 200)."
+    },
+    {
+      "quote": "the proposed design gives stable polarization transformation against changes in the incidence angle up to 45°",
+      "where": "Results, page 4",
+      "note": "This rests on Fig. 4, which the paper introduces with \"simulations were carried out\". The measurement section reports only normal-incidence, x-polarized magnitude and phase (Fig. 9), so the angular claim in the abstract is not measured."
+    },
+    {
+      "quote": "Zhao, Y. et al. Jigsaw puzzle metasurface for multiple functions: polarization conversion, anomalous reflection and diffusion. Opt.",
+      "where": "References 22, page 10",
+      "note": "The same paper is listed again as reference 37 (Zhao, Y., Cao, X., Gao, J., Liu, X. & Li, S., Optics express 24(10), 11208-11217, 2016). Crossref returns one record, 10.1364/oe.24.011208, for both entries."
+    },
+    {
+      "quote": "polarization conversion ratio (d) ratio of the co- and cross-polarized reflected fields (on the left axis) and",
+      "where": "Figure 3 caption, page 5",
+      "note": "On the rendered page the panel marked (d) is the one plotting PCR and ellipticity, and the ratio of co- and cross-polarized fields is the unmarked lower-left panel, so the caption's (c) and (d) descriptions are the other way round. The body text refers to the panels as drawn."
+    },
+    {
+      "quote": "Khan, M. I. & Tahir, F. A. Simultaneous quarter-wave plate and half-mirror operation through a highly flexible ingle layer anisotropic metasurface. Scientific reports 7(1), 16059 (2017).",
+      "where": "References 2, page 9",
+      "source_url": "https://www.ebi.ac.uk/europepmc/webservices/rest/search?query=DOI:%2210.1038/s41598-017-15279-8%22&resultType=core&format=json",
+      "source_quote": "A highly flexible single-layer metasurface manifesting quarter-wave plate as well as half-mirror (1:1 beam-splitter) operation in the microwave frequency regime is being presented in this research. ... Moreover, the response of the metasurface is quite stable against the variations in the incidence angle up to 45°.",
+      "note": "The closest earlier paper for the new test: same group, single-layer anisotropic metasurface, two functions at once, stable to 45 degrees, measured prototype. The 2019 paper changes which two functions and the unit-cell shape."
+    },
+    {
+      "quote": "in very recent literature41, a design has been proposed based on two-corner-cut square multi-ring unit cell achieving both CPC and LP-to-CP conversion",
+      "where": "Introduction, pages 1-2",
+      "note": "Reference 41 is Phys. Rev. Applied 9, 024038 (2018), which exists in Crossref. The paper's claim that it works only at normal incidence could not be confirmed: that article is not open access and the indexed abstract is cut off before the incidence angles."
+    }
+  ],
+  "looked_at": "Full text, all 11 pages, every equation, and Figs. 1, 3, 4 and 9 read off pages rendered at 130-300 dpi; PCR, ellipticity and both reflection coefficients measured pixel by pixel off Fig. 3 and recomputed from each other in Python, plus the 31.6% bandwidth, the 0.26 and 0.06 wavelength ratios and the 44 x 7 mm board sum; 10 distinctive sentences searched (Europe PMC open-access full text and Crossref), every hit being this paper itself; 14 references looked up in Crossref, all found; retraction check on the DOI, none; the DOI and the Europe PMC record tried with curl, and no data or code link exists to try. Limits: Europe PMC covers open-access full text only, so the sentence searches cannot show a passage is original; one web search for reference 41's incidence angles was inconclusive because that article is paywalled; the figure readings carry a frequency-axis error of about 0.1 GHz.",
+  "agent": "claude-opus-5-5",
+  "date": "2027-01-01",
+  "picked": "chosen"
+}

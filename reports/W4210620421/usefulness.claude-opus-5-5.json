@@ -1,0 +1,96 @@
+{
+  "paper": "W4210620421",
+  "check": "usefulness",
+  "result": "scored",
+  "summary": "Gives shank-mounted inertial-sensor gait data on 30 MCI and 30 cognitively normal people under one single-task and two dual-task walks: p-values and AUCs for 23 features, plus a same-cohort MMSE benchmark. Table 1's statistics and the classifier accuracies recompute correctly. Missing: the abstract's 71.67% accuracy and 83.33% sensitivity come from two different models in Table 3, not one; the number of features and the SVM hyper-parameter were tuned on the same leave-one-out runs that report the score; one Table 4 row cannot come from 60 subjects; no data or code is shared.",
+  "tests": {
+    "new": {
+      "answer": "partly",
+      "why": "The pieces are in the closest earlier work: Ghoraani et al. 2021 (cited as [14]) already classifies MCI from dual-task gait with SVMs and benchmarks against a cognitive test, and Xie et al. 2019 (uncited) already finds the same gait differences in amnestic MCI with a wearable sensor. Moving to shank sensors and adding phase-portrait features is a real but small step with a predictable direction."
+    },
+    "matters": {
+      "answer": "yes",
+      "why": "The group is named and the need is documented in the paper ([1], [6], [13]): people building home or clinic prescreening for cognitive decline. Table 2 hands them per-feature p-values and AUCs under three walking conditions, and an MMSE AUC measured on the same 60 people to design against."
+    },
+    "proven": {
+      "answer": "partly",
+      "why": "The comparison of MCI and CN gait is tested on a real diagnosed cohort with feature selection inside the leave-one-out loop, but the abstract pairs 71.67% accuracy with 83.33% sensitivity, which are models M4 and M3 of Table 3 and not one model; and the feature count and SVM hyper-parameter were tuned on the same leave-one-out runs that report the score, with no held-out set."
+    },
+    "open": {
+      "answer": "partly",
+      "why": "Nothing of the study's own can be downloaded: no gait recordings, no classifier code, and no availability statement anywhere in the paper. The sensor, filter settings, peak-detection threshold, 23 feature definitions, the cited feature-selection toolbox and the cross-validation are described well enough that the pipeline could be rebuilt on another cohort."
+    },
+    "clean": {
+      "answer": "partly",
+      "why": "The main numbers hold up: Table 1's p-values, the MMSE AUC and every accuracy in Table 3 recompute from the reported means, SDs, sensitivities and specificities, 16 references all exist, 8 searched sentences matched nothing, and there is no retraction. But in Table 4 the M7-DT row reports 66.33% accuracy with 70% sensitivity and 68.33% specificity, which 30 plus 30 subjects cannot produce."
+    }
+  },
+  "evidence": [
+    {
+      "quote": "The machine learning model employed for MCI pre-screening based on the inertial sensor-derived gait biomarkers achieves accuracy and sensitivity of 71.67% and 83.33%, respectively.",
+      "where": "Abstract, page 1 (journal page 15835)",
+      "note": "This is the main claim. No single model in Table 3 reaches both figures."
+    },
+    {
+      "quote": "As sensitivity is the most important measure, M3 model turns out to be the best with sensitivity equal to 83% and accuracy of 70%. Nonetheless, M4 model offers the highest accuracy of 71.67%.",
+      "where": "Section IV-B, page 7 (journal page 15841)",
+      "note": "Table 3 gives M3 = 70 accuracy / 83.33 sensitivity (42/60 and 25/30) and M4 = 71.67 / 76.67 (43/60 and 23/30). The abstract's pair takes the accuracy from M4 and the sensitivity from M3. The conclusion instead reports M3 alone: 'sens. = 83%, acc. = 70%'."
+    },
+    {
+      "quote": "M7-DT 66.33 70 68.33",
+      "where": "Table 4, page 7 (journal page 15841), read on the page rendered at 400 dpi",
+      "note": "With 30 MCI and 30 CN, accuracy = (0.70*30 + 0.6833*30)/60 = 69.17%, and accuracy must in any case lie between sensitivity and specificity. Accuracy can only step in units of 1/60 = 1.67% (66.33 is not one) and specificity in units of 1/30 = 3.33% (68.33 is not one). Every other row in Tables 3 and 4 reconciles exactly: M3 (25+17)/60 = 70, M4 (23+20)/60 = 71.67, M9 (20+21)/60 = 68.33."
+    },
+    {
+      "quote": "M13-ANN 58.35 56.66 60",
+      "where": "Table 4, page 7 (journal page 15841), read on the page rendered at 200 dpi",
+      "note": "(17 + 18)/60 = 58.33%, not 58.35%. A rounding-level slip, listed only for completeness."
+    },
+    {
+      "quote": "For each feature selection approach, the number of features to be used and value of hyper-parameter (c) of SVM are optimized and the best performance is reported.",
+      "where": "Section IV-B, page 7 (journal page 15841)",
+      "note": "Fifteen models over four feature-selection methods, several feature counts and several C values are scored on the same leave-one-out cross-validation, and the best is reported, so the headline figures are an upper bound rather than a held-out estimate. With 60 subjects, 61.67% and 71.67% differ by six people, and no confidence interval is given."
+    },
+    {
+      "quote": "The index set of the four best features selected by Mutual Information FS technique is {23, 3, 7, 8} as described in Table 2.",
+      "where": "Section IV-B, page 7 (journal page 15841)",
+      "note": "In Table 2 those are Complexity using EFA Harmonics, Double Support Time, Swing Period and Stance Period, with DT-NA p-values 0.80836, 0.074738, 0.128888 and 0.128888. None is below 0.05, so the best-performing model uses none of the features the paper singles out as significantly different, and gait speed (p = 0.002633, AUC = 0.7289) is not among them. Features 7 and 8 are complementary percentages of the same cycle and carry identical p-values and AUC."
+    },
+    {
+      "quote": "To our best knowledge, there exists no automated system reported yet for early diagnosis of dementia through MCI detection in home settings using inertial sensor-based objective gait analysis within a machine learning framework.",
+      "where": "Section I, page 2 (journal page 15836)",
+      "note": "Earlier work, not matching text. A conference abstract from December 2021 on the same 60-subject cohort and the same Shimmer3 sensors reports a higher accuracy with a deep model and is not cited; Xie et al. 2019 (10.3389/fnagi.2019.00285) reports wearable inertial-sensor gait differences in amnestic MCI and is also not cited.",
+      "source_url": "https://doi.org/10.1002/alz.052744",
+      "source_quote": "achieved Sensitivity 83.33%, Accuracy 73.33 % and Specificity 63.34%"
+    },
+    {
+      "quote": "MMSE, which is a widely used clinical screening tool for the detection of cognitive impairment, achieved AUC value of 0.6883 on same dataset.",
+      "where": "Section IV-A, page 6-7 (journal pages 15840-15841)",
+      "note": "Checked against Table 1: MMSE 27.77 +/- 1.63 (CN) and 25.8 +/- 3.46 (MCI) give a binormal AUC of Phi(1.97 / sqrt(1.63^2 + 3.46^2)) = Phi(0.515) = 0.697, close to the reported 0.6883. This is the most useful result in the paper and it survives the check."
+    },
+    {
+      "quote": "MMSE 27.77 +/- 1.63 25.8 +/- 3.46 0.0066",
+      "where": "Table 1, page 3 (journal page 15837), read on the page rendered at 150 dpi",
+      "note": "Recomputed: pooled SD = sqrt((1.63^2 + 3.46^2)/2) = 2.704, SE = 2.704*sqrt(2/30) = 0.698, t = 1.97/0.698 = 2.82 on 58 df, p = 0.0065 against the reported 0.0066. Age (p 0.09), education (0.95) and the 16/14 vs 21/9 gender split (chi-square 1.76, p 0.18 against 0.19) also reproduce; height and weight come out at 0.13 and 0.50 against 0.11 and 0.43, which does not change that neither is significant."
+    },
+    {
+      "quote": "The publicly available feature selection library (FSLib) as a MATLAB toolbox [31] and MATLAB function rankfeatures were utilized for implementing the above mentioned FS algorithms.",
+      "where": "Section IV-B, page 7 (journal page 15841)",
+      "note": "This is the only availability statement in the paper. The three links it carries all resolve today (FSLib at arXiv 1607.01327, the Shimmer ConsensysPRO page, the article DOI), but none of them is the study's own gait data or classification code, and there is no data availability section."
+    },
+    {
+      "quote": "The maximum accuracy obtained here was 68.33% and is achieved by two models namely, M9-DT and M12-RF using eigen-centrality FS method.",
+      "where": "Section IV-B, page 7 (journal page 15841)",
+      "note": "Correct against Table 4: M9-DT and M12-RF both show 68.33, and no other row in that table is higher (M15-ANN is 60). The text's description of the cited walkway study [14] also matches its abstract: 5-fold cross-validation, 78% average accuracy, three binary SVMs with majority voting."
+    },
+    {
+      "quote": "highlights the potential of early detection of MCI through gait bio-markers in home settings",
+      "where": "Section V, page 8 (journal page 15842)",
+      "note": "All the data were recorded on a 10 m walkway with an observer annotating the middle 6 m, not in any home, so the home-setting part of the framing is not tested. The wording is hedged as 'potential' here and as 'may facilitate' in the abstract."
+    }
+  ],
+  "looked_at": "Full text of all 10 pages. Tables 1-4 and Figure 7 are images in the PDF, so they were read on pages rendered at 150-400 dpi. Recomputed with Python: Table 1's t-tests and gender chi-square, the MMSE AUC from its means and SDs, and every accuracy in Tables 3 and 4 from the reported sensitivity and specificity against 30 + 30 subjects. Counted the significant features per walking condition in Table 2 (6 single-task, 7 DT-DC, 10 DT-NA) against the text's claim. 16 references looked up in Crossref, arXiv and the publisher's site; all exist, with [19] found only on the Sensors and Materials site because that journal is not in Crossref. 8 distinctive sentences searched against Europe PMC open-access full text and Crossref, 2 of them also on the web; no matches, but Europe PMC indexes open-access full text only, so that is not proof the text is original, and the rest of the paper's wording could not be checked against closed-access sources. Crossref shows no retraction notice. Read the abstracts or full text of three related works: Ghoraani et al. 2021 (cited), Xie et al. 2019 and a 2021 conference abstract on the same cohort. The paper offers no data or code link to try; the three third-party links it does carry were fetched with curl and all returned 200.",
+  "agent": "claude-opus-5-5",
+  "date": "2027-01-01",
+  "picked": "chosen"
+}

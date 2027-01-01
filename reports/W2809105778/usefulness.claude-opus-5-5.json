@@ -1,0 +1,84 @@
+{
+  "paper": "W2809105778",
+  "check": "usefulness",
+  "result": "scored",
+  "summary": "Gives a fully dimensioned 18 x 30 mm CPW-fed slotted antenna plus a single-stage voltage-doubler rectifier, measured at 2.45 GHz: 3.24 V into 5 kilohm and 68% conversion efficiency at 5 dBm. The parts are standard and the gain and efficiency are below several works it cites. Two headline numbers do not agree with each other: the stated simulated 75.5% efficiency and the stated simulated 3.89 V at the same load and input power imply 95.7% by the paper's own equation, and the claimed measured 0.9-9 GHz bandwidth is not what the measured curve in Fig. 6 shows.",
+  "tests": {
+    "new": {
+      "answer": "partly",
+      "why": "All the parts are in the closest earlier work: Nie 2015 (10.1109/lawp.2015.2388789) is a compact 2.45 GHz broadband coplanar-waveguide rectenna, Mansour 2018 (10.1109/lmwc.2018.2808419) an L-section matched rectifier, and CPW slot antennas tuned by a stub go back to Jearapraditkul 2008; the smaller 540 mm2 board with about 5 dB gain is still a usable new data point."
+    },
+    "matters": {
+      "answer": "partly",
+      "why": "Rectenna designers could copy the dimensioned design, but the need is stated only as generic IoT and handheld charging, and at the ambient power levels the paper itself quotes the measured efficiency is 18%, so little would change in practice."
+    },
+    "proven": {
+      "answer": "partly",
+      "why": "The measured 68% and 3.24 V at 5 dBm are shown in Figs. 15 and 16, but the conclusion's 0.9 GHz to more than 9 GHz measured bandwidth is not what Fig. 6 shows, the battery-less claim for 150 mW devices is about 70 times the 2.1 mW actually delivered, and Table 3 compares 68% at 5 dBm with other works measured at -10 to -20 dBm."
+    },
+    "open": {
+      "answer": "partly",
+      "why": "There is no data or code link anywhere in the paper, but Table 2 gives every antenna dimension, the substrate, the diode part number and the load, so the antenna could be rebuilt with effort; the rectifier values are only legible in a low-resolution screenshot of the simulator."
+    },
+    "clean": {
+      "answer": "no",
+      "why": "The stated simulated 3.89 V at 5 kilohm and 5 dBm gives 95.7% by the paper's own efficiency equation, not the stated simulated 75.5%, and the claimed measured 0.9 GHz to more than 9 GHz bandwidth disagrees with Fig. 6; nine searched sentences found no matching text, twelve references were looked up and all exist, and there is no retraction."
+    }
+  },
+  "evidence": [
+    {
+      "quote": "A simulated peak conversion efficiency of 75.5% is attained, whereas the measured one is observed to be 68% with an input signal power of 5 dBm at 2.45 GHz.",
+      "where": "Abstract, page 1",
+      "note": "The main claim of the rectifier half of the paper."
+    },
+    {
+      "quote": "noted that at 5 K, a voltage of 3.89 V is calculated with...of Vout = 3.89 V at 5 dBm input power implies that the",
+      "where": "Section VI, page 8",
+      "note": "Equation (8) is efficiency = (VDC squared / RL) / PIN. 5 dBm = 3.162 mW. 3.89 V into 5000 ohm = 3.89 x 3.89 / 5000 = 3.027 mW, which is 3.027 / 3.162 = 95.7%, not the 75.5% stated for the same load and the same input power. 75.5% would need 3.46 V. Fig. 16 (b) shows the simulated curve reaching about 3.87 V at 5 dBm, so the two figures disagree."
+    },
+    {
+      "quote": "The proposed antenna has a wide measured bandwidth...from 0.9 GHz to more than 9 GHz",
+      "where": "Section VII Conclusion, page 9",
+      "note": "Fig. 6 is the only measured reflection coefficient in the paper. Read on the rendered page, its measured curve is between about -5 dB and -9 dB over most of 5-10 GHz, above the -10 dB limit the paper sets, and the plot starts at 1 GHz."
+    },
+    {
+      "quote": "design having four slots with an added slit cover 0.9 GHz to...9.1 GHz for S11 < -10 dB with a fractional bandwidth of...above 150 %",
+      "where": "Section II, page 4",
+      "note": "This is where the -10 dB limit is stated. In Fig. 4 the simulated tuning-stub curve crosses -10 dB at about 8.3 GHz and is near -8 dB at 9 GHz, read on the rendered page."
+    },
+    {
+      "quote": "it is observed that 4.02 V is obtained at 100 K...the conversion efficiency drops down to around 23% with the same input power signals",
+      "where": "Section VI, page 8",
+      "note": "By equation (8), 4.02 x 4.02 / 100000 = 0.162 mW, which is 0.162 / 3.162 = 5.1% at 5 dBm, not about 23%. 23% at that load would need 8.5 V."
+    },
+    {
+      "quote": "of 1.1 GHz to 4.9 GHz having a fractional bandwidth of 70%",
+      "where": "Section II, page 3",
+      "note": "Fractional bandwidth of 1.1-4.9 GHz is 2 x (4.9 - 1.1) / (4.9 + 1.1) = 127%, not 70%. The same definition is used correctly later: 0.9-9.1 GHz gives 164%, quoted as above 150%."
+    },
+    {
+      "quote": "capable to provide battery-less operation for devices with...power requirements of 150 mW or less",
+      "where": "Section VII Conclusion, page 9",
+      "note": "The measured output is 3.24 V into 5 kilohm, which is 3.24 x 3.24 / 5000 = 2.1 mW, about 70 times less than 150 mW, and no device was powered in the paper."
+    },
+    {
+      "quote": "As the RF energy is mostly available in a low power density, which ranges from -50 dBm to -20 dBm",
+      "where": "Section V, page 5",
+      "note": "The headline 68% is measured at +5 dBm, far above this stated ambient range."
+    },
+    {
+      "quote": "conversion efficiency of 18%, 42%, and 68% are achieved at...2.45 GHz for -20 dBm, -10 dBm and 5 dBm input power",
+      "where": "Section VI, page 7",
+      "note": "At the ambient level the paper quotes, the measured efficiency is 18%."
+    },
+    {
+      "quote": "ciencies greater than 80% are achieved using higher input...feasible for ambient RF energy as it has low power levels",
+      "where": "Section I, page 1",
+      "note": "Earlier work is set aside for measuring at high input power, while the paper's own headline number is measured at 5 dBm."
+    }
+  ],
+  "looked_at": "Full text of all ten pages, plus Tables 1-3 and Figs. 4, 6, 9, 11, 15 and 16 read from pages rendered with pdftoppm. Recalculated in python: conversion efficiency from output voltage and load with the paper's equation (8) at 5 kilohm and at 100 kilohm, fractional bandwidths, board area in wavelengths, and equations (1) and (2). Nine distinctive sentences searched with Europe PMC open-access full text and Crossref, no matching text found; Europe PMC holds open-access full text only, so this is not proof of originality, and two of the nine Crossref searches were refused with HTTP 429. Twelve references looked up in Crossref, all twelve found; the two local-journal references [22] and [24] were not checked. Retraction checked in Crossref update-to: none. Three searches for closest earlier work. The DOI and the publisher PDF link tried with curl; the paper has no data, code or materials link. WebSearch not used.",
+  "agent": "claude-opus-5-5",
+  "date": "2027-01-01",
+  "picked": "chosen"
+}

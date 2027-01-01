@@ -1,0 +1,81 @@
+{
+  "paper": "W4313558727",
+  "check": "usefulness",
+  "result": "scored",
+  "summary": "Explains fileless malware and reports 93.33% accuracy (87.5% TPR, 0% FPR) from Random Forest on Volatility memory-dump features. The pipeline, the 33 features and 40 of the 45 samples come from the cited master's thesis [32], which already reported 96% with Random Forest; this work adds 5 samples and six stock classifiers. The test set is 15 samples, the data is 'available upon request', and the abstract names five sample sources where the paper lists three.",
+  "tests": {
+    "new": {
+      "answer": "no",
+      "why": "The closest earlier work is the paper's own source [32] (Abeydeera, TalTech 2020): same VM-snapshot-plus-Volatility pipeline, the same 33 features including the eight sandbox registry and network counts, random forest, 96% accuracy. This work reuses that dataset and adds 5 samples and six stock classifiers; the winner is the same. Carrier et al. 2022 is closer still on method and is not cited."
+    },
+    "matters": {
+      "answer": "partly",
+      "why": "Memory-forensics and endpoint analysts are a plausible audience and the cited work documents the threat, but the paper calls its own output 'Preliminary results', the evidence is one split of 45 samples, and no data or model is released, so nothing here would change what a practitioner does."
+    },
+    "proven": {
+      "answer": "partly",
+      "why": "The headline numbers are self-consistent (8 malware and 7 benign in the 15-sample test split give 14/15 = 93.33%), but they rest on one split of 45 samples where a single sample moves accuracy by 6.7 points, and the abstract claims more than the figures show: Figure 10d gives tuned SVM the same 93.33% with a higher TPR of 100%."
+    },
+    "open": {
+      "answer": "no",
+      "why": "The Data Availability Statement is 'Available upon request'. No dataset, feature CSV, code or sample hashes are linked anywhere in the paper; only the 40-row base dataset printed in the cited thesis's appendix can be obtained today."
+    },
+    "clean": {
+      "answer": "partly",
+      "why": "Sample counts add up (11+10+5 = 26 downloaded, 5 executed, 40+5 = 45, 33% test = 15), 13 references exist, 8 searched sentences match nothing elsewhere, no retraction. Secondary numbers slip: four accuracy values in Figure 10a,b cannot come from the TPR/FPR beside them, the abstract names two sample sources found nowhere else, and one sentence disagrees with its figure."
+    }
+  },
+  "evidence": [
+    {
+      "quote": "Experimental evaluation has shown that Random Forest outperforms other machine learning",
+      "where": "Abstract, page 1",
+      "note": "Main claim. In Figure 10d (tuned classifiers on scaled features, page 17) SVM is drawn at 100% TPR, 14.28% FPR and 93.33% accuracy, the same accuracy as RF with a higher TPR, so RF does not outperform every classifier in every setting."
+    },
+    {
+      "quote": "(VirusShare, AnyRun, PolySwarm, HatchingTriage, and JoESadbox).",
+      "where": "Abstract, page 1",
+      "note": "HatchingTriage and JoESadbox appear nowhere else in the paper (grep of the full text). Table 5, page 14, lists three sources only: VirusShare (11 samples), AnyRun (10) and PolySwarm (5)."
+    },
+    {
+      "quote": "downloaded from virus total, AnyRun, and PolySwarm websites",
+      "where": "Section 2, page 5",
+      "note": "A third list of sources: this one names Virus Total, which is not in Table 5 either, while the abstract names five sources and Table 5 names three."
+    },
+    {
+      "quote": "The creation of a dataset (though smaller but worth it) using memory forensic techniques.",
+      "where": "Section 1, contributions, page 2",
+      "note": "40 of the 45 rows come from reference [32], whose appendix prints the same 40-row dataset and whose abstract states the same 33-feature Volatility-plus-sandbox method with random forest.",
+      "source_url": "https://digikogu.taltech.ee/en/Item/87cb2a3a-7ef5-43f0-89a5-ef4cb588b0d5",
+      "source_quote": "Altogether, 33 features analyzed using machine learning model."
+    },
+    {
+      "quote": "Data Availability Statement: Available upon request.",
+      "where": "Back matter, page 19",
+      "note": "No data, code or sample hashes are published; the only link in the paper to any of the data is reference [32] to the thesis the base dataset came from."
+    },
+    {
+      "quote": "Our analysis is based on 45 samples while each of the samples has 33 dimensions.",
+      "where": "Section 5.1, page 15",
+      "note": "33% of 45 is 14.85, so the test set is 15. TPR steps of 12.5% mean 8 malware, FPR steps of 14.28% mean 7 benign, 8 + 7 = 15, and RF's 7/8 plus 7/7 = 14/15 = 93.33% checks out. But accuracy can then only be a multiple of 1/15 (6.67%). Figure 10a gives XGB and DT 75% TPR with 14.28% FPR and 85.71% accuracy; that combination is 6/8 + 6/7 = 12/15 = 80%. Figure 10b gives LR 62.5/14.28 with 85.71% (should be 11/15 = 73.33%) and SVM 75/14.28 with 85.71% (should be 80%). 85.71% is 12/14, not a possible accuracy on 15 samples."
+    },
+    {
+      "quote": "that SVM using optimized parameters, attained 87.5% TPR as RF however it has a higher",
+      "where": "Section 5.4, page 16",
+      "note": "Read on the rendered pages 16 and 17: tuned SVM is drawn at 75% TPR in Figure 10b and 100% TPR in Figure 10d. No tuned SVM bar shows 87.5% TPR."
+    },
+    {
+      "quote": "this study is collected from [32], which is an unbalanced dataset because the number",
+      "where": "Section 4.4, page 13",
+      "note": "The thesis appendix prints 40 labelled rows (24 benign, 16 malware), so 40 + 5 newly executed samples = the 45 analysed, which matches Section 5.1."
+    },
+    {
+      "quote": "the dataset. Among the new fileless malware samples, only five malware samples were",
+      "where": "Section 4.4, page 13",
+      "note": "Table 5 totals 11 + 10 + 5 = 26 downloaded samples, matching the 26 added; 26 - 21 dropped = 5 kept. These counts agree."
+    }
+  ],
+  "looked_at": "Full text, all tables and both result figure pages rendered at 150 dpi and read as images (pdftotext garbled the bar labels). Recalculated the test split, every TPR/FPR/accuracy triple in Figure 10a-d, and the sample counts in Tables 5 and Section 4.4 with python3. Downloaded and read the cited source thesis [32] and compared its method, 33-feature list, Volatility plugin list and 40-row appendix dataset against this paper, including an 8-word shingle comparison of the two full texts (no passage of 8 words or more in common). Searched 8 distinctive sentences with Crossref and Europe PMC full text: no match outside this paper. Looked up 13 references (1, 2, 3, 8, 10, 11, 16, 18, 21, 24, 26, 27, 28) and found all 13; checked 6 reference URLs with curl (all 200) and fetched [32] directly. Crossref update-to and Europe PMC show no retraction. One web search was used to confirm the method of Carrier et al. 2022. Limits: Europe PMC indexes open-access full text only, so the empty phrase searches are not proof that any passage is original, and the raw feature CSV could not be checked because it is not published.",
+  "agent": "claude-opus-5-5",
+  "date": "2027-01-01",
+  "picked": "chosen"
+}

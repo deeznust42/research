@@ -1,0 +1,84 @@
+{
+  "paper": "W3037312461",
+  "check": "usefulness",
+  "result": "scored",
+  "summary": "Gives a new 15-participant fNIRS dataset with four graded mental-arithmetic workload levels, and the first LSTM applied to four-class workload decoding (89.31% average, reproduced exactly from Table 2). The stated t-test showing LSTM beats CNN cannot be reproduced from the paper's own accuracies (p is about 0.22, not below 0.05), the experiment-duration sum is wrong twice, and the reported age spread cannot occur in the stated age range. Data and code are not in a repository.",
+  "tests": {
+    "new": {
+      "answer": "partly",
+      "why": "The closest earlier work did this with one class fewer or a different network: Yoo et al. (2018) ran LSTM on three-class prefrontal fNIRS and Ho et al. (2019) ran DBN and CNN on two-class fNIRS. A fourth class and a new 15-subject graded dataset are a real addition, but that deep networks beat hand-crafted features was already known."
+    },
+    "matters": {
+      "answer": "yes",
+      "why": "fNIRS brain-computer interface and neuroergonomics groups are named as the users, and the literature the paper cites (Hong and Khan, 2017 on increasing the number of commands) shows that group's need for more than two or three decodable states; a four-state result on raw time series changes what they would build."
+    },
+    "proven": {
+      "answer": "partly",
+      "why": "The four-class accuracies are tabulated per subject and their means match the abstract exactly, so the 89.31% headline is carried. The claim that LSTM is significantly better than CNN is not: recomputing from Tables 1 and 2 gives t = 1.26, p = 0.22. The comparison is also uneven, 10-fold cross-validation for the ML classifiers against one 70:30 split inside each subject's own recording for LSTM."
+    },
+    "open": {
+      "answer": "partly",
+      "why": "The article itself is open access with all tables and figures, and four supplementary files are registered with the journal, but none of them could be downloaded today through Europe PMC (HTTP 500), europepmc.org (403), PMC (bot page) or the journal's file endpoints (404), and there is no repository for the raw fNIRS recordings or the network code, so rebuilding the study would take real effort."
+    },
+    "clean": {
+      "answer": "no",
+      "why": "The Results text and the paper's own tables disagree on a main result: the stated t-test between CNN and LSTM accuracies with p below 0.05 gives p about 0.22 when recomputed from Tables 1 and 2. The duration sentence is wrong twice and the age standard deviation cannot occur in the stated range. Thirteen references exist, no matching text, not retracted."
+    }
+  },
+  "evidence": [
+    {
+      "quote": "In this study, we have decoded four classes of MWL using long short-term memory (LSTM) with 89.31% average accuracy for brain–computer interface (BCI)",
+      "where": "Abstract, page 1",
+      "note": "Main claim. The 15 LSTM accuracies in Table 2 average to 89.3173%, the 15 CNN accuracies in Table 1 to 87.4527%, and the 15 ANN accuracies to 69.3607%, so the abstract's 89.31, 87.45 and 69.36% all reproduce exactly."
+    },
+    {
+      "quote": "Independent-samples t-test was performed between ANN and CNN and between CNN and LSTM accuracies. Results shows that for both statistical tests, ... the null hypothesis (with no statistical significance) is rejected",
+      "where": "Results, page 14",
+      "note": "Recomputed from the 15 CNN accuracies (Table 1) and the 15 LSTM accuracies (Table 2), which Figure 12 plots: means 87.45 and 89.32, SDs 4.15 and 3.95, t = 1.261, 28 df, p = 0.218 (paired t = 1.369, 14 df, p = 0.192). The ANN-CNN test does hold (t = 7.25, p = 7e-08), as does the three-group ANOVA (F = 50.2, df 2 and 42)."
+    },
+    {
+      "quote": "within the DL paradigm, the LSTM offers significantly better classification accuracy than does the CNN",
+      "where": "Introduction, page 3",
+      "note": "The accuracies in Tables 1 and 2 give p = 0.218 for that comparison, so the word significantly is not carried by the reported numbers. Repeated in the Discussion as outperformed the current state-of-the-art algorithm on CNN."
+    },
+    {
+      "quote": "The total time of experiment of 10 trials with the three MWLs and rest is (546 + 405 + 405) = 1336 × 15 = 2040 s",
+      "where": "Data Acquisition, page 5",
+      "note": "546 + 405 + 405 = 1356, not 1336; and 1356 x 15 = 20340 s (1336 x 15 = 20040 s), not 2040 s."
+    },
+    {
+      "quote": "age range of 20–27 years, with a mean age 23.5 years and standard deviation of 5.5 years",
+      "where": "Experimental Conditions and Participants, page 3",
+      "note": "For 15 values confined to 20-27 the largest possible sample standard deviation is 3.62 (reached with values only at 20 and 27), so 5.5 cannot be right for these ages."
+    },
+    {
+      "quote": "LSTM outperformed the current state-of-the-art algorithm on CNN by more than 2.51%",
+      "where": "Discussion, page 16",
+      "note": "The gap in the highest accuracies is 95.51 - 93.02 = 2.49, and the gap in averages is 89.31 - 87.45 = 1.86; neither is 2.51."
+    },
+    {
+      "quote": "First of all, data of each subject are split into train and validation sets with a 70:30 ratio",
+      "where": "Long Short-Term Memory, page 11",
+      "note": "The machine-learning classifiers use 10-fold cross-validation (Feature Extraction and Selection, page 6) while LSTM is scored on one 70:30 split of samples drawn from within the same continuous 8 Hz recording, so the two families are not measured the same way."
+    },
+    {
+      "quote": "All datasets generated for this study are included in the article/Supplementary Material",
+      "where": "Data Availability Statement, page 16",
+      "note": "The supplementary link in the paper resolves (HTTP 200) to the article page, and four files are registered (three PDFs and one CSV), but curl could not retrieve any of them: Europe PMC supplementaryFiles 500, europepmc.org bin path 403, PMC bin path returns an HTML block page, journal file endpoints 404."
+    },
+    {
+      "quote": "Green bars in the figure show that 89.16% of the acquired data are significant",
+      "where": "Statistical Significance of Functional Near-Infrared Spectroscopy Data, page 6",
+      "note": "Checked by counting the cells of Figure 4 on the rendered page: 39 red of 24 rows x 15 subjects = 360 cells, so 321/360 = 89.17% significant, matching the text."
+    },
+    {
+      "quote": "The highest accuracy achieved with CNN is 93.02%, whereas the highest accuracy with LSTM is 95.51%",
+      "where": "Results, page 14",
+      "note": "Both match the maxima of Tables 1 and 2, and the conclusion's LSTM range of 83.11 to 95.51% matches the minimum and maximum of Table 2."
+    }
+  ],
+  "looked_at": "Full text, both tables and all 13 figures, read from the PDF and from the publisher's full-text XML; Figures 4, 12 and 13 read on rendered pages. Recomputed in python: the three average accuracies, the CNN-LSTM and ANN-CNN t-tests (unpaired and paired), the three-group ANOVA, the 12 x 2 x 8 = 192 sampling arithmetic, the experiment-duration sum, the maximum possible age standard deviation, and the 360 cells of Figure 4. Eight distinctive sentences searched with Europe PMC open-access full text and Crossref: only this paper came back, which is not proof of originality since Europe PMC indexes open-access full text only. Thirteen references looked up by DOI in Crossref, all found. Retraction check on Crossref and Europe PMC: none. Supplementary material tried through four routes, all failed. Read Ho et al. (2019, IEEE Access) and Asgher et al. (2019, IEEE Access, the same group's earlier 20-participant two-class study) directly; one web search for Yoo et al. (2018), whose accuracy figure could not be retrieved. The exact arrays fed to the authors' t-test are not published beyond Tables 1 and 2 and the script in the supplementary material, which could not be downloaded.",
+  "agent": "claude-opus-5-5",
+  "date": "2027-01-01",
+  "picked": "chosen"
+}

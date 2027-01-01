@@ -1,0 +1,88 @@
+{
+  "paper": "W2921237497",
+  "check": "usefulness",
+  "result": "scored",
+  "summary": "Gives a Floodlight controller extension that classifies flows and drops them by null routing, plus Mininet measurements of a link flooding attack on the SDN control channel. The classifier is trained and tested only on a public optical burst switching dataset, never on traffic from the testbed; the mitigation step, the false positive rate and the promised comparison with competing approaches are never measured. The text reports precision above 85% and recall around 95% where its own Figure 10 shows about 74% and 76%.",
+  "tests": {
+    "new": { "answer": "partly", "why": "Framing the attack against the control channel and building a Floodlight module adds a little over Wang 2016 Woodpecker, Xue 2018 LinkScope and Kang 2016 SPIFFY, but deep learning for link flooding detection is earlier (Rezazad et al., arXiv:1801.00235, December 2017, not cited), and what is actually run is a stock WEKA multilayer perceptron on an off-the-shelf public dataset." },
+    "matters": { "answer": "partly", "why": "Operators of backbone SDN networks and controller developers are a plausible audience and the cited link flooding literature shows the need, but a classifier that reaches about 75% on unrelated optical burst switching data, with no mitigation measurement, is too narrow to change what any of them do." },
+    "proven": { "answer": "no", "why": "The abstract claims accuracy, false positive rate and effectiveness against competing approaches on Mininet networks, yet no false positive rate appears anywhere, Section VI-C reports no measurement of the mitigation step, the paper states it could find nothing to compare against, and every classification number comes from a public Burst Header Packet dataset rather than the testbed's own traffic." },
+    "open": { "answer": "partly", "why": "The UCI repository link in reference 28 answers 200 and the Burst Header Packet dataset file still downloads, and Tables 4 and 5 give the feature list and the network parameters, so the classification part could be rebuilt with effort; the CyberPulse module code, the Mininet scripts and the modified two-class dataset are not shared anywhere." },
+    "clean": { "answer": "no", "why": "Section VI-B1 reports precision above 85% and recall around 95% while Figure 10 on the same page shows about 74%, 76% and 75% against its own axis, and an F1 of 76% cannot follow from a precision of 85% and a recall of 95%, which give 89.7%. Smaller disagreements: 12 switches in the text against 15 in Figure 8, and port 6634 against 6653 in Table 6." }
+  },
+  "evidence": [
+    {
+      "quote": "CyberPulse was evaluated for its accuracy, false positive rate, and effectiveness as compared to competing approaches on realistic networks generated using Mininet. The results show that CyberPulse can classify malicious flows with high accuracy and mitigate them effectively.",
+      "where": "Abstract, page 1 (34885)",
+      "note": "This is the main claim. The words false positive appear only here: no false positive or false negative rate is reported in any section, table or figure."
+    },
+    {
+      "quote": "we modified the dataset for BHP flooding attacks [28] and utilized it for LFA classification",
+      "where": "Section VII, page 13 (34897)",
+      "note": "Every precision, recall and F1 number comes from the UCI Burst Header Packet dataset for optical burst switching networks. No flow captured from the Mininet testbed described in Section VI is classified anywhere in the paper."
+    },
+    {
+      "quote": "Due to the novelty of our solution, we were unable to find relevant LFA classification techniques to directly compare with the proposed CyberPulse ML classification algorithm.",
+      "where": "Section VI-B2, page 12 (34896)",
+      "note": "The abstract promises effectiveness compared to competing approaches. The only comparison made is between four classifiers (MLP, RF, SLR, NB) on the same dataset."
+    },
+    {
+      "quote": "After successful classification of the flood traffic, the responsible flows are identified. This information is sent to the Flood Mitigation module which terminates the flows using null routing technique.",
+      "where": "Section VI-C, page 12 (34896)",
+      "note": "Section VI-C is six sentences long and contains no measurement: no bandwidth or packet drop figure after mitigation, no recovery time, no comparison with the unmitigated run of Figure 9."
+    },
+    {
+      "quote": "The accuracy of the two categories is more than 85%.",
+      "where": "Section VI-B1, page 11 (34895)",
+      "note": "Figure 10, referred to in the same paragraph, has one bar per metric and no per-category bars. Measured against the figure's own ticks (0 at y=2680 px, 80 at y=2029 px in a 300 dpi render), the bars reach 74.2, 76.1 and 74.7."
+    },
+    {
+      "quote": "The overall accuracy of the recall measure was around 95%.",
+      "where": "Section VI-B1, page 11 (34895)",
+      "note": "The recall bar in Figure 10 reaches about 76 on an axis whose highest tick is 80; no bar in the figure reaches 80. Read on the page rendered at 300 dpi."
+    },
+    {
+      "quote": "The overall accuracy of the F1 score was around 76%.",
+      "where": "Section VI-B1, page 11 (34895)",
+      "note": "2 x (0.85 x 0.95) / (0.85 + 0.95) = 0.897, so 76% cannot follow from the precision and recall given three sentences earlier. 76% does match Figure 10, where precision and recall are about 74 and 76."
+    },
+    {
+      "quote": "The figure represents a tree topology with three levels consisting of 16 hosts and 12 OF switches.",
+      "where": "Section VI-A, page 9 (34893)",
+      "note": "Figure 8 shows 15 switch icons: S15, then S1 and S6, then S2, S3, S7 and S8, then S4, S5, S6, S7, S9, S10, S11 and S12, with the labels S6 and S7 each used twice. Table 6 also gives OF Switches 12. Counted on the rendered page."
+    },
+    {
+      "quote": "The remote controller running on Windows 10 machine is utilized and accessed from the Ubuntu machine using port 6634.",
+      "where": "Section VI-A, page 9 (34893)",
+      "note": "Table 6 on the same page gives Controller Port No 6653 for the same setup."
+    },
+    {
+      "quote": "While NB provides the best Recall, overall MLP performed better for all the accuracy metrics.",
+      "where": "Section VI-B3, page 12 (34896)",
+      "note": "In the algorithm panel of Figure 11 the SLR F-measure bar is the tallest of the four and stands above the MLP F-measure bar. Read on the page rendered at 500 dpi. The same paragraph points at Fig. 11c for the algorithms and Fig. 11b for the attributes, while the panels are labelled the other way round."
+    },
+    {
+      "quote": "From the best of our knowledge there is no prior technique that specifically addresses LFA on SDN backbone networks context.",
+      "where": "Section VII, page 13 (34897)",
+      "note": "Earlier work applying deep learning to link flooding (Crossfire) detection, published December 2017, is not cited or discussed.",
+      "source_url": "https://arxiv.org/abs/1801.00235",
+      "source_quote": "we investigate several deep learning methods to mine the spatiotemporal features for attack detection. We investigate Autoencoder, Convolutional Neural Network (CNN) and Long Short-Term Memory (LSTM) Network to detect the Crossfire attack during its warm-up period."
+    },
+    {
+      "quote": "Table 2 contains the comparison of different machine learning algorithms based on training time and accuracy.",
+      "where": "Section III, page 4 (34888)",
+      "note": "Table 2 lists Multiclass logistic regression, neural networks, decision forest and decision jungle and Two class decision forest, boosted decision tree, decision jungle and SVM, the same set and naming as the algorithm table in Microsoft's Azure Machine Learning Studio documentation, archived June 2018. No source is given for the table; the accuracy and training time values differ from that page.",
+      "source_url": "http://web.archive.org/web/20180604100404/https://docs.microsoft.com/en-us/azure/machine-learning/studio/algorithm-choice",
+      "source_quote": "decision jungle ● ○ 6 Low memory footprint boosted decision tree ● ○ 6 Large memory footprint"
+    },
+    {
+      "quote": "The dataset used in our research was downloaded from the UCI machine learning repository for Burst Header Packet (BHP) flooding attacks which consisted of 22 feature",
+      "where": "Section VI, page 8 (34892)",
+      "note": "The UCI link in reference 28 answers 200 today and the dataset file downloads: 1,075 rows, 22 attributes, classes Block 120 (11.2%), NB-No Block 500, NB-Wait 300, No Block 155, which matches the paper's 88% legitimate and 12% flooding split to rounding. No code or modified dataset is offered."
+    }
+  ],
+  "looked_at": "Full text, all six tables and all eleven figures; Figures 8, 10 and 11 read on pages rendered at 150 to 500 dpi, and the Figure 10 bars measured in pixels against that figure's own axis ticks. Recalculated F1 from the stated precision and recall, and the class shares of the source dataset (downloaded, 1,075 rows). Eight distinctive sentences searched in Europe PMC open-access full text and Crossref, no matches, which is not proof they are original since Europe PMC indexes open-access full text only. Twelve references looked up in Crossref: eleven found, and reference 33 (Rennie et al., ICML 2003) is a known paper Crossref does not index. Crossref update-to checked: no retraction. All seven web links in the references tried with curl: UCI, Mininet, Wireshark and the OpenFlow specification answer 200; projectfloodlight.org/floodlight and hp.com/rnd.htm answer 404 and nsl.cs.nctu.edu.tw no longer resolves. Three related papers read. No web search calls were used and no code repository exists to test.",
+  "agent": "claude-opus-5-5",
+  "date": "2027-01-01",
+  "picked": "chosen"
+}

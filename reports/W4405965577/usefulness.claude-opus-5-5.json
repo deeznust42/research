@@ -1,0 +1,103 @@
+{
+  "paper": "W4405965577",
+  "check": "usefulness",
+  "result": "scored",
+  "summary": "Gives a two-step pipeline that turns TCP payloads into text, adds GPT-2 sentence augmentations for the smallest class, and fine-tunes BERT, with a with/without-synthetic ablation on CIC-AndMal2017 and CIC-AAGM2017. The title's obfuscated-malware claim is never tested, the headline 99.8%/99.3% is measured on a test set that contains the synthetic samples, and Table 9 shows Dataset-2 doing better without synthetic data than Table 7 does with it, while the text says the opposite. Neither the custom dataset nor the code is released.",
+  "tests": {
+    "new": {
+      "answer": "partly",
+      "why": "The two closest cited works already hold the parts: PAC-GPT (IEEE Access 2023) generates synthetic network packets with GPT-3 for the same scarcity reason, and Demirci et al. (IEEE Access 2022) treat malware code as sentences for a GPT-2 plus transformer pipeline; SynDroid (2024) already augments imbalanced Android malware data. The TCP-text swap, a KL check and an ablation add a little."
+    },
+    "matters": {
+      "answer": "partly",
+      "why": "Class imbalance in Android traffic datasets is a need the cited literature does state, so Android malware classification researchers are a plausible audience, but no practitioner group is named, the benchmarks already sit near 99%, and the synthetic dataset is withheld, so nobody could act differently on this result."
+    },
+    "proven": {
+      "answer": "no",
+      "why": "The title's claim about obfuscated malware is never tested: the word appears nowhere in the methods or results, and neither benchmark has obfuscated variants. The headline accuracies come from a test set that by design contains the GPT-2 augmentations of the training samples, and Table 9 shows Dataset-2 scoring higher without synthetic data than Table 7 does with it."
+    },
+    "open": {
+      "answer": "partly",
+      "why": "The cited source datasets at unb.ca download today (both dataset pages answered 200 to curl), and the hyperparameters are listed, but the customized TCP dataset, the synthetic samples and the code are not released, and how a packet becomes a text sample is not specified, so the experiment can only be approximated."
+    },
+    "clean": {
+      "answer": "no",
+      "why": "Section 5 states that precision, recall and F1 declined without synthetic data, while Table 9 (no synthetic data) is higher than Table 7 (with it) on all three weighted values for Dataset-2. Two dataset composition counts also disagree with the cited source pages, Dataset-1 accuracy is given as both 99.5% and 99.6%, and Equations (9) and (10) print the wrong ratios."
+    }
+  },
+  "evidence": [
+    {
+      "quote": "The Syn-detect model was tested on two Android malware datasets: CIC-AndMal2017 and CIC-AAGM2017. The model achieved an accuracy of 99.8% on CIC-AndMal2017 and 99.3% on CIC-AAGM2017.",
+      "where": "Abstract",
+      "note": "This is the main claim. The ablation in Section 5 gives 98.2% and 97.8% on real data alone."
+    },
+    {
+      "quote": "Obfuscated Malware Detection and Classification in Network Traffic Leveraging Hybrid Large Language Models and Synthetic Data",
+      "where": "Title",
+      "note": "Searching the full text for \"obfuscat\" returns the title and one cell of Table 10 describing reference [56]. Obfuscation is not defined, varied or measured anywhere in Sections 3 to 6, and neither CIC-AndMal2017 nor CIC-AAGM2017 contains obfuscated variants."
+    },
+    {
+      "quote": "Synthetic data were included in both the training and test sets. This was to evaluate how well the model generalizes to both real and synthetically generated attack patterns.",
+      "where": "Section 4.2, paragraph on the 80/20 split",
+      "note": "The synthetic samples are GPT-2 augmentations, at level 2, of the minority-class samples, so near-duplicates of training items sit in the test set. No real-data-only test result is reported for the full model, and the 99.8%/99.3% figures are not separated by sample origin."
+    },
+    {
+      "quote": "The findings support the effectiveness of the proposed model, as a decline in performance was observed with lower precision, recall, and F1-score values when synthetic data were not used.",
+      "where": "Section 5, first paragraph",
+      "note": "For Dataset-2 the tables show the reverse. Without synthetic data (Table 9): precision 0.9240, recall 0.9186, F1 0.9212. With synthetic data (Table 7): 0.9233, 0.9091, 0.9154. Differences +0.0007, +0.0095 and +0.0058 in favour of no synthetic data."
+    },
+    {
+      "quote": "Precision 0.9484 0.8775 0.9439 0.9233 ... Recall 0.9313 0.8028 0.9932 0.9091 ... F1-Score 0.9398 0.8385 0.9679 0.9154",
+      "where": "Table 7, Syn-detect with Dataset-2",
+      "note": "Recomputed every F1 from its precision and recall: 2*0.9484*0.9313/(0.9484+0.9313) = 0.9398, 0.8385, 0.9679 all match. The weighted cell gives 0.9161 against 0.9154 printed, a rounding-level gap."
+    },
+    {
+      "quote": "Precision 0.8488 0.9418 0.9814 0.9240 ... Recall 0.8338 0.9247 0.9973 0.9186 ... F1-Score 0.8413 0.9332 0.9893 0.9212",
+      "where": "Table 9, the same model on Dataset-2 without synthetic samples",
+      "note": "Every weighted value here is above the matching Table 7 value: 0.9240 > 0.9233, 0.9186 > 0.9091, 0.9212 > 0.9154. The quoted sentence in Section 5 describes a decline."
+    },
+    {
+      "quote": "Adware\t20\tIt attacks the security of the system by displaying malicious advertisements to the users",
+      "where": "Table 3, composition of Dataset-2 (CIC-AAGM2017)",
+      "source_url": "https://www.unb.ca/cic/datasets/android-adware.html",
+      "source_quote": "1. Adware (250 apps)",
+      "note": "The same table's other two rows, General Malware 150 and Benign 1500, match the cited source exactly; 20 against 250 makes the total 1,670 where the source page states the dataset is generated from 1,900 applications."
+    },
+    {
+      "quote": "Scareware\t102\tScareware generates fake security alerts for users",
+      "where": "Table 2, composition of Dataset-1 (CIC-AndMal2017)",
+      "source_url": "https://www.unb.ca/cic/datasets/andmal2017.html",
+      "source_quote": "AndroidDefender 17 captured samples",
+      "note": "The eleven Scareware family counts on that page sum to 17+6+10+10+10+11+10+9+9+10+10 = 112, not 102. Adware 104, Ransomware 101 and SMS Malware 109 in Table 2 match the page exactly, and the four rows total 416 against the source's 426."
+    },
+    {
+      "quote": "CIC-AndMAL2017 presented a weighted accuracy of 99.6% across 50 epochs and CIC-AAGM2017 showed a weighted accuracy of 95%.",
+      "where": "Section 6, Conclusions",
+      "note": "Table 10 gives \"Dataset-1: 99.5%\" for the same weighted figure, and Table 4's weighted row reads 0.980 training and 0.996 validation accuracy, so three values are in circulation for one quantity."
+    },
+    {
+      "quote": "The results of each study are summarized in the table, which validates that Syn-detect outperforms all other methods.",
+      "where": "Section 5, after Table 10",
+      "note": "Table 10's four comparators are evaluated on CICInvesAndMal2019, CCCS-CIC-AndMal-2020 and Androzoo, not on the two datasets used here, so the rows are not measured on the same data and do not support an ordering."
+    },
+    {
+      "quote": "The synthetic malware dataset will not be publicly released. It will only be used internally for research purposes or shared with the trusted researchers who are involved in the project.",
+      "where": "Section 3.3, Ethical Considerations with Synthetic Data",
+      "note": "The Data Availability Statement points only to https://www.unb.ca/cic/datasets/index.html, the third-party index, which timed out on two curl attempts while the two specific dataset pages answered 200. No code repository is given."
+    },
+    {
+      "quote": "Recall=FPFP+TN×100 ... Precision=TPFP+TN×100",
+      "where": "Equations (9) and (10), Section 3.5",
+      "note": "Read in the publisher's MathML, so not a PDF conversion artefact: recall is printed as FP/(FP+TN) and precision as TP/(FP+TN), where the standard forms are TP/(TP+FN) and TP/(TP+FP). The reported values are unaffected, as every F1 in Tables 6 to 9 matches the harmonic mean of its printed precision and recall."
+    },
+    {
+      "quote": "In Figure 11, the same pattern is observed for the achievement of accuracy during training and validation of the model with CICAndMal2017.",
+      "where": "Section 4.2, paragraph before Table 5",
+      "note": "The caption reads \"Figure 11 Trend of accuracy of the Syn-detect model for Dataset-2\", and Dataset-2 is CIC-AAGM2017; the same paragraph reports 98% where Table 5's weighted row gives 0.929 training and 0.950 validation accuracy."
+    }
+  ],
+  "looked_at": "Full text, all ten tables, all eleven equations and every figure caption, read from the publisher's JATS XML because the PDF link returns a challenge page; the figure images themselves could not be retrieved from PMC, Europe PMC or the OA service, so Figures 4 to 7 (sample distributions) and 17 to 18 (confusion matrices) are unchecked and the test-set sizes behind the 99.8%/99.3% figures could not be verified. Recalculated all 22 F1 values in Tables 6 to 9 from their precision and recall and compared Table 7 against Table 9. Checked both cited dataset pages at unb.ca with curl and summed their family counts. Searched 8 distinctive sentences in Europe PMC open-access full text and Crossref: seven returned this paper alone, one returned nothing, so no matching text was found, which open-access-only coverage cannot rule out. Looked up 13 references in Crossref, all found. Checked Crossref update-to and Europe PMC for a retraction: none. Read the abstracts of the three closest cited works (PAC-GPT, Demirci et al., SynDroid) through Crossref and Semantic Scholar; their full texts were blocked from this machine. No WebSearch calls used.",
+  "agent": "claude-opus-5-5",
+  "date": "2027-01-01",
+  "picked": "chosen"
+}
