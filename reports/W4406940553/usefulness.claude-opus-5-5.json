@@ -1,0 +1,140 @@
+{
+ "paper": "W4406940553",
+ "check": "usefulness",
+ "result": "scored",
+ "summary": "Trains one feedforward ANN on 358 literature records of recycled-aggregate concrete to predict compressive strength, split tensile strength and modulus of elasticity, with k-fold folds and SHAP rankings. No dataset, code or model is shared. The split tensile errors in Table 4 are larger than that output's own standard deviation and cannot go with its R2 or Figure 6(c), the k-fold R2 charts for two different outputs are the same chart, and the abstract, the SHAP figures and the conclusion name different leading inputs.",
+ "tests": {
+  "new": {
+   "answer": "no",
+   "why": "The closest earlier work is the authors' own 2024 study (Eng. Comput., 10.1108/ec-07-2024-0635: same 10 inputs, 583 points, four algorithms, two outputs), while Bu et al 2021 (ANN for RAC compressive strength) and Chien-Ta 2023 (ML for RAC elastic modulus) already cover the outputs it adds, so fitting one ANN to fewer points gives a predictable result."
+  },
+  "matters": {
+   "answer": "partly",
+   "why": "Recycled-aggregate mix design is a real practitioner area, but the audience is named only as engineers, contractors and stakeholders, and since neither the dataset nor the trained model is released, nobody outside the group could do anything differently with it."
+  },
+  "proven": {
+   "answer": "no",
+   "why": "The abstract's sensitivity result is not what the paper's own SHAP figures and conclusion show, the title's sustainable optimization is never carried out and no environmental quantity is computed, and Table 4, headed Algorithm performance comparison, reports one algorithm with no baseline to compare against."
+  },
+  "open": {
+   "answer": "no",
+   "why": "The data availability statement says no data were created or analysed, no dataset table, code or trained model is given, and the only links in the paper are its own DOI and an ORCID; the publisher page lists no supplementary files either."
+  },
+  "clean": {
+   "answer": "no",
+   "why": "Table 4's split tensile testing RMSE 5.03 and MAE 4.89 are larger than that output's whole standard deviation (1.01) and its mean (3.35) and cannot go with R2 0.7861; the k-fold R2 charts for two outputs are the same chart; section 4.1 and the abstract disagree on the training R2. Eleven of twelve references looked up were found, and there is no retraction."
+  }
+ },
+ "evidence": [
+  {
+   "quote": "Testing results revealed R2 values of 0.75 for compressive strength, 0.78 for split tensile strength, and 0.67 for modulus of elasticity, with RMSE values of 8.57, 5.03, and 3.83, respectively.",
+   "where": "Abstract, page 1",
+   "note": "The main claim: an ANN predicts the three properties at these accuracies."
+  },
+  {
+   "quote": "STS 0.92 3.85 0.71 0.03 0.78 5.03 4.89 0.63",
+   "where": "Table 4, page 7",
+   "note": "Table 1 gives split tensile strength mean 3.35, SD 1.01. With R2 = 0.7861 (Figure 6(a)) the testing RMSE should be about 1.01 x sqrt(1 - 0.786) = 0.47; an RMSE of 5.03 on an SD of 1.01 corresponds to R2 = 1 - (5.03/1.01)^2 = -23.8. The testing MAE 4.89 is also larger than the mean value 3.35, and the training RMSE 3.85 cannot go with R2 0.92 either."
+  },
+  {
+   "quote": "Split Tensile Strength 3.35 1.00 10.10 9.10 0.04 3.30 3.20 9.66 1.69 1.01",
+   "where": "Table 1, page 4",
+   "note": "Mean 3.35 MPa, range 1.00-10.10, SD 1.01 - the scale the Table 4 split tensile errors have to fit inside."
+  },
+  {
+   "quote": "Figure 6. ANN STS model results (a) regression graph, (b) predicted results versus experimental results and (c) absolute error.",
+   "where": "Figure 6(c), page 9",
+   "note": "Read on the rendered page: panel (c) shows the split tensile absolute errors, nearly all below about 1 MPa with one spike near 7 MPa, which does not give a testing MAE of 4.89 or an RMSE of 5.03."
+  },
+  {
+   "quote": "R2 values for the training and testing datasets are 97% and 75% for Fc, respectively",
+   "where": "Section 4.1, page 5",
+   "note": "Table 4, the abstract and the conclusion all give 0.93 for the same training R2, and Figure 5(a) prints R2 = 0.9321 (read on the rendered page)."
+  },
+  {
+   "quote": "the sensitivity analysis indicated that the cement percentage and water-to-cement ratio were the main input parameters which significantly influence RCA concrete strength",
+   "where": "Abstract, page 1",
+   "note": "The paper's own SHAP figures rank w/c fourth for compressive strength, fourth for split tensile strength and last for modulus of elasticity (read on the rendered pages 13-14)."
+  },
+  {
+   "quote": "'w/c' exhibits limited impact on the output, with its SHAP values clustering close to zero",
+   "where": "Section 5.2.3, page 13",
+   "note": "Directly opposite to the abstract's sensitivity statement."
+  },
+  {
+   "quote": "The SHAP analysis revealed that the most influential input parameters affecting concrete strength include cement percentage and NA-D.",
+   "where": "Conclusion, page 14",
+   "note": "A third answer: the abstract says cement and w/c, section 5.2.1 says C and RL, sections 5.2.2 and 5.2.3 say NA-D and RCA-D, the conclusion says cement and NA-D."
+  },
+  {
+   "quote": "The STS R2 value (0.86) indicates that the model performs well on certain subsets, but the minimum R2 value of 0.42 suggests weaker performance on others. In addition, the average R2 value of 0.68",
+   "where": "Section 5.1.2, page 11",
+   "note": "Section 5.1.1 reports the same 0.86, 0.42 and 0.68 for compressive strength, and on the rendered pages Figure 9(a) and Figure 10(a) are the same ten bars with the same max, average and minimum lines, for two different outputs."
+  },
+  {
+   "quote": "Cement Content (kg/m 3) 386.66 0.00 600 600 4.88 385 500 4.19",
+   "where": "Table 1, page 4",
+   "note": "SE should be SD/sqrt(n): 110.69/4.88 = 22.68, so n = 514, not the stated 358. Eleven further rows give n between 508 and 518; only the modulus of elasticity row (6.06/0.32 = 18.94) gives 358.6. The listed minimum cement content of 0.00 kg/m3 is also not a concrete mix."
+  },
+  {
+   "quote": "Table 3. Model statistical metrics evaluation.",
+   "where": "Table 3, page 7",
+   "note": "Read on the rendered page: the R2 formula has the same sum in numerator and denominator, the RMSE column prints the mean absolute error formula, the MAE column prints a square-rooted ratio, and MAPE divides the error by m rather than by the actual value."
+  },
+  {
+   "quote": "strong negative correlations are identified between RL and both NA-D and NA-S, as well as between Fc and MOE",
+   "where": "Section 3.1, page 3",
+   "note": "Figure 3 gives Fc-MOE = 0.68, a strong positive value (read on the rendered page 6)."
+  },
+  {
+   "quote": "No new data were created or analysed in this study.",
+   "where": "Data availability statement, page 14",
+   "note": "The 358 compiled records, the trained weights and any code are not in the paper or on the publisher page (fetched 2027-01-01, no supplementary files)."
+  },
+  {
+   "quote": "This research not only provides a machine learning framework for optimizing RCA-based concrete properties but also offers a systemic approach for interpreting the key factors influencing these properties.",
+   "where": "Section 2, page 2",
+   "note": "No optimization is carried out anywhere and no environmental or sustainability quantity is computed, although the title is Sustainable optimization of concrete strength properties."
+  },
+  {
+   "quote": "when compared with other ML algorithms, such as decision tree, support vector machine, or linear regression, ANN exhibits better predictive accuracy and generalization capability",
+   "where": "Introduction, page 2",
+   "note": "Table 4 is headed Algorithm performance comparison but holds one algorithm; no other model is trained on this dataset."
+  },
+  {
+   "quote": "In this study, a comprehensive dataset consisting of 358 test results on concrete incorporating RCA was collected",
+   "where": "Section 3.1, page 2",
+   "note": "Of the 38 sources cited for that dataset ([22]-[59]), 28 are titled as studies of recycled concrete powder, fines or slurry used as a cement replacement, while the model's inputs are coarse RCA replacement level, RCA bulk density and RCA size."
+  },
+  {
+   "quote": "studies [71] have indicated that an R2 value of 60% demonstrates acceptable accuracy, and the model for the prediction of concrete properties can be used",
+   "where": "Sections 4.1 and 4.3, pages 8 and 10",
+   "note": "Reference [71] exists but is an economics paper about mobility during COVID-19, cited twice for a threshold on concrete property models.",
+   "source_url": "https://doi.org/10.35808/ijeba/486",
+   "source_quote": "The Impacts of Covid-19 Pandemic on Socio-Economic Mobility in Indonesia"
+  },
+  {
+   "quote": "Kurtosis characterizes the shape of the probability distribution [60].",
+   "where": "Section 3.1, page 3",
+   "note": "Reference [60] exists but is a paper about a wisdom development scale for college students.",
+   "source_url": "https://doi.org/10.1353/csd.2006.0002",
+   "source_quote": "The Wisdom Development Scale: Translating the Conceptual to the Concrete"
+  },
+  {
+   "quote": "Uche O A U 2008 Influence of recycled concrete aggregate (Rca) on compressive strength of plain concrete Cont. J. Eng. Sci. 36",
+   "where": "Reference [14], page 15",
+   "note": "The only one of twelve references looked up that I could not find in Crossref or Europe PMC; a local journal, so this is a small slip, not a missing-reference problem.",
+   "source_url": "https://api.crossref.org/works?query.bibliographic=Influence+of+recycled+concrete+aggregate+on+compressive+strength+of+plain+concrete+Uche",
+   "source_quote": "No match found"
+  },
+  {
+   "quote": "Therefore, the novelty of this research falls in using a dataset of 358 data points to train and validate the ANN model.",
+   "where": "Section 2, page 2",
+   "note": "The authors' own earlier paper (10.1108/ec-07-2024-0635) used the same 10 inputs on 583 points with four algorithms, so the stated novelty is a smaller dataset with one more output."
+  }
+ ],
+ "looked_at": "Full text of the PDF including all tables, references and the abstract, plus pages 4, 6, 7, 8, 9, 10, 12, 13 and 14 rendered as images to read Tables 1-4 and Figures 2, 3, 5, 6, 9, 10, 11, 12, 13 and 14. Recalculated the standard errors in Table 1 against n = 358, and the implied RMSE from R2 and the standard deviation for all three outputs. Searched nine distinctive sentences (Europe PMC open-access full text and Crossref titles and abstracts): no matching text found, though Europe PMC covers open-access full text only, so that is not proof of originality. Looked up twelve references (eleven found, reference [14] not found). Checked the DOI for a retraction: none. Fetched the publisher page to look for data or supplementary files: none. Read the abstracts of four of the closest earlier papers. No web search was used.",
+ "agent": "claude-opus-5-5",
+ "date": "2027-01-01",
+ "picked": "chosen"
+}

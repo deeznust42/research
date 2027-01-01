@@ -1,0 +1,138 @@
+{
+  "paper": "W4295063277",
+  "check": "usefulness",
+  "result": "scored",
+  "summary": "An overview of numerical, bio-inspired and hybrid trajectory planning for ground, aerial and underwater vehicles, with a merits/weaknesses table and an Aquila Optimizer future direction. The same authors' 2021 review in the same journal (Electronics 10, 2250) already covers the same scope at greater length, with a matching abstract, the same section list and the same comparison table. Several in-text author names do not match the works cited, two references are each described two different ways, and the proposed adaptive-alpha equations carry a condition that cannot hold.",
+  "tests": {
+    "new": {
+      "answer": "no",
+      "why": "The closest earlier paper is the same group's Electronics 2021, 10, 2250 review: same three domains, same numerical/bio-inspired/hybrid split, and its Table 9 is this paper's Table 5 reworded, complexities and all. Sanchez-Ibanez et al. (Sensors 2021, 21, 7898) and Patle et al. (Def. Technol. 2019) cover the robot side; the future direction swaps Whale for Aquila in the 2021 Algorithm 1."
+    },
+    "matters": {
+      "answer": "partly",
+      "why": "Path-planning researchers and UAV/AUV engineers are a plausible audience, but the paper names only 'academics' and 'readers interested in path planning', and with the same group's fuller 2021 review in print, nothing here would change what such a reader does."
+    },
+    "proven": {
+      "answer": "partly",
+      "why": "The overview is delivered, but the abstract claims more than is shown: it calls a study like this 'uncommon in the literature' while Section 4.1.5 cites four reviews [161-164] and reference [2] is the authors' own 2021 review of the same scope; and the abstract's opening sentence promises 'communication techniques', which the paper never covers."
+    },
+    "open": {
+      "answer": "na",
+      "why": "A literature review with no dataset, code or materials to share; the Data Availability Statement reads 'Not applicable'. The one original figure reports coverage percentages, but no code, setup or download is offered either way."
+    },
+    "clean": {
+      "answer": "partly",
+      "why": "Thirteen references were looked up and all exist bar one 1985 conference paper, there is no retraction, and no 40-word run matches earlier work. But three in-text author names differ from the works cited ([87], [133], [144]), [132] and [103] are each described two different ways, three citations are topically unrelated, and Equations (11)-(12) carry a condition that cannot hold."
+    }
+  },
+  "evidence": [
+    {
+      "quote": "Because a detailed study like this is uncommon ... in the literature, an attempt has been made to fill the gap for readers interested in path planning.",
+      "where": "Abstract, page 1",
+      "note": "The same authors' 2021 review in the same journal states the same thing in the same place, and this paper cites it as reference [2]. The two abstracts match sentence for sentence.",
+      "source_url": "https://doi.org/10.3390/electronics10182250",
+      "source_quote": "This kind of extensive research is not often seen in the literature, so an effort has been made for readers interested in path planning to fill the gap."
+    },
+    {
+      "quote": "This work offers an overview of the effective communication techniques for space exploration of ground, aerial, and underwater vehicles.",
+      "where": "Abstract, page 1",
+      "note": "The paper surveys trajectory planning, not communication techniques. The 2021 review opens the same way: 'a review on the three most important communication techniques (ground, aerial, and underwater vehicles)'.",
+      "source_url": "https://doi.org/10.3390/electronics10182250",
+      "source_quote": "In this paper, a review on the three most important communication techniques (ground, aerial, and underwater vehicles) has been presented that throws light on trajectory planning, its optimization, and various issues in a summarized way."
+    },
+    {
+      "quote": "Table 5 describes each path planning category's key characteristics using the suggested categorization scheme in this study.",
+      "where": "Section 4.2, page 15",
+      "note": "Table 5's rows (Fuzzy Logic, Neural Network, GA, ABC, GWO, Moth flame, WOA) restate Table 9 of the 2021 review, down to the same 'T >= 0(n2)' entry for every algorithm. The 2022 table is not credited to that review.",
+      "source_url": "https://doi.org/10.3390/electronics10182250",
+      "source_quote": "Strengths and Challenges Involved in Hybrid Methods for Ground & Aerial Vehicles. Algorithms Strengths Challenges Implementation Time Complexity Fuzzy Logic (a) The fuzzy rules can be tuned for desirable requirement"
+    },
+    {
+      "quote": "Even the review papers are written on path planning but not for any other type of research [161-164].",
+      "where": "Section 4.1.6 (Insufficient Literature on Space Exploration), page 13",
+      "note": "The paper's own text names four earlier reviews of path planning, which sits against the abstract's claim that a study like this is uncommon."
+    },
+    {
+      "quote": "Another version, the Adaptive Aquila Optimizer (AAO) based on these findings, is also proposed.",
+      "where": "Section 4.3, page 16",
+      "note": "Equations (11) and (12), read on the rendered page 16, branch on f_max <= f_avg and f_max >= f_avg. A maximum is never below an average, so the first branch can apply only when f_max = f_avg, and there both denominators (f_avg - f_min and f_max - f_avg) are zero. As printed the formula cannot be evaluated."
+    },
+    {
+      "quote": "functions; refer to Equations (11)-(14) and Algorithm 1.",
+      "where": "Section 4.3, page 16",
+      "note": "The adaptive quality function is Equation (15), outside the range named. Equation (15) is also printed as QF(t) = t^((2x-1)/(1-T)^2); the Aquila Optimizer's quality function uses 2 x rand - 1 in that exponent."
+    },
+    {
+      "quote": "(a) CME-AO Areas Coverage = 98.54%",
+      "where": "Figure 3 caption, page 16",
+      "note": "Read on the rendered page 16. Panel (b) is labelled 'CME-AAO Area Exploration = 97.12%', so the adaptive version proposed in the same section scores 1.42 points lower than the non-adaptive one, and the different labels (Areas Coverage vs Area Exploration) are not explained. No setup, map count or repetitions are given."
+    },
+    {
+      "quote": "Nikolos et al. [87] used the evolutionary algorithm to increase the robustness and efficiency.",
+      "where": "Section 3.1.1, page 7",
+      "note": "Reference [87] is 'Caselli, S.; Reggiani, M.; Rocchi, R. Heuristic methods for randomized path planning in potential fields', confirmed in Crossref (10.1109/cira.2001.1013238). No Nikolos work is in the reference list.",
+      "source_url": "https://api.crossref.org/works/10.1109/cira.2001.1013238",
+      "source_quote": "Heuristic methods for randomized path planning in potential fields"
+    },
+    {
+      "quote": "Lewis et al. [133] presented a particle swarm optimization path-finding (PSOP) for UAV navigation purposes.",
+      "where": "Section 3.2.1, page 10",
+      "note": "Reference [133] is 'Stark, C.R.; Pyke, L.M. Dynamic pathfinding for a swarm intelligence based UAV control model using particle swarm optimisation', confirmed in Crossref (10.3389/fams.2021.744955). Neither author is named Lewis.",
+      "source_url": "https://api.crossref.org/works/10.3389/fams.2021.744955",
+      "source_quote": "Dynamic Pathfinding for a Swarm Intelligence Based UAV Control Model Using Particle Swarm Optimisation"
+    },
+    {
+      "quote": "Hassan et al. [144] used the traveling salesman method for maximum UAV area coverage.",
+      "where": "Section 3.3.1, page 11",
+      "note": "Reference [144] is 'Haghighi, H.; Sadati, S.H.; Dehghan, S.; Karimi, J.', confirmed in Crossref (10.5028/jatm.v12.1169). No author is named Hassan.",
+      "source_url": "https://api.crossref.org/works/10.5028/jatm.v12.1169",
+      "source_quote": "Hybrid Form of Particle Swarm Optimization and Genetic Algorithm For Optimal Path Planning in Coverage Mission by Cooperated Unmanned Aerial Vehicles"
+    },
+    {
+      "quote": "Furthermore, the authors in [132] presented a novel algorithm for UAV path planning by combining RL with the GWO optimizer.",
+      "where": "Section 3.3.1, page 12",
+      "note": "Section 3.2.1 describes the same reference differently: 'They merged the Grey Wolf Optimizer (GWO) with the Symbiotic Organisms Search (SOS)'. Reference [132] is Qu et al., 10.1016/j.knosys.2020.105530, a hybrid GWO-SOS method with no reinforcement learning."
+    },
+    {
+      "quote": "Shen et al. [103] designed a multi-AUV target search with a bio-inspired neural network that could successfully design search trajectories.",
+      "where": "Section 3.2.3, page 11",
+      "note": "Section 3.1.3 describes the same reference as 'A nonlinear MPC (model predictive control) is proposed in [103] for an autonomous underwater vehicle'. Reference [103] is Shen, Shi, Buckham, 'Model predictive control for an AUV with dynamic path planning' (10.1109/sice.2015.7285374), which is the MPC description."
+    },
+    {
+      "quote": "Moreover, the authors of [82] utilized sonar for similar purposes.",
+      "where": "Section 3.1.1, page 7",
+      "note": "Reference [82] is 'Bitzinger, R.A. Chapter 2: Transition and Readjustment in Second-Tier Defence Industries: Five Case Studies. Adelphi Ser. 2003', confirmed in Crossref (10.1080/714027875). It is not about sonar.",
+      "source_url": "https://api.crossref.org/works/10.1080/714027875",
+      "source_quote": "Chapter 2: Transition and Readjustment in Second-Tier Defence Industries: Five Case Studies"
+    },
+    {
+      "quote": "ANN [113,114]         Depends on self-organizing maps.",
+      "where": "Table 3, page 10",
+      "note": "Reference [114] is 'Payne, D.; Stern, J. Wavelength-switched passively coupled single-mode optical network', a 1985 optical-networks paper. Of the thirteen references looked up it was the only one Crossref did not return; it is an old conference proceeding, so it is counted as existing, not missing."
+    },
+    {
+      "quote": "Depends on mathematical operators, i.e addition, subtraction, multiplication, and division.",
+      "where": "Table 3 (row AO [28,129]), page 10",
+      "note": "That description is the Arithmetic Optimization Algorithm, which the paper lists as reference [30]. References [28] and [29] are both moth-flame optimization works (Mirjalili 2015; Hussien et al. 2020)."
+    },
+    {
+      "quote": "The control is then determined using Equation (7)",
+      "where": "Equation (7), page 6",
+      "note": "Read on the rendered page 6: Equation (7) writes the control as u = sum of Zi . Ki*(tau), using the state coefficients Zi rather than control coefficients. Equations (6) and (7) also use Ki and Ki* while the text below each defines Li and Li*. Checked against the PDF page image, so not a text-extraction artefact."
+    },
+    {
+      "quote": "Integrative approaches to the study of baleen whale diving behavior, feeding performance, and foraging ecology. BioScience 2013, 63, 90-100.",
+      "where": "Reference list, between items 137 and 138, page 23",
+      "note": "An unnumbered duplicate of reference [131], left in the list with no citing text."
+    },
+    {
+      "quote": "An efficient path planning algorithm must meet four requirements.",
+      "where": "Section 1, page 2",
+      "note": "Repeated in Section 2, page 4, as 'Four requirements are critical for effective path planning; Algorithm 1', with the same four items. Algorithm 1 (Integrated CME-Adaptive Aquila Optimizer) is printed on page 5 but is only discussed in Section 4.3 on page 16."
+    }
+  ],
+  "looked_at": "Full text, all five tables, both figure captions and the 196-item reference list; pages 6 and 16 rendered as images to read the equations and Figure 3 in the original. Eight distinctive sentences searched with Crossref and Europe PMC full text, no matches. Thirteen references looked up in Crossref, all found except a 1985 conference paper. Retraction checked via Crossref update-to: none. Three closest earlier reviews read or checked, including the authors' own Electronics 2021, 10, 2250, whose full HTML text was fetched and compared word by word (longest shared prose run 23 words, so below any matching-text threshold). No data or code links exist to try. Limits: Europe PMC holds open-access full text only, so the empty phrase searches are not proof of originality; Electronics 2021, 10, 2250 was the only earlier review whose full text could be read, the others were checked by abstract and section list; the AIAA SciTech 2022 paper behind Figure 3's method is paywalled and was not read; WebSearch was not used.",
+  "agent": "claude-opus-5-5",
+  "date": "2027-01-01",
+  "picked": "chosen"
+}

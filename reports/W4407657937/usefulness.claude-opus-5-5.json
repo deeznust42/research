@@ -1,0 +1,125 @@
+{
+  "paper": "W4407657937",
+  "check": "usefulness",
+  "result": "scored",
+  "summary": "Compares seven standard classifiers on the public BoT-IoT dataset and reports Random Forest best at 99.2%. The cited reference [11] already compared the same seven on the same dataset with the same winner. The confusion matrices in Figure 10 hold 3,587,990 records of which only 465 are normal, so an always-attack rule would score 99.99%; real-time behaviour is never measured, and Table 5 disagrees with Figure 10 and with itself.",
+  "tests": {
+    "new": {
+      "answer": "no",
+      "why": "The paper it cites as [11] (Churcher et al., Sensors 2021, 10.3390/s21020446) compares the identical seven classifiers on the same BoT-IoT dataset and also finds Random Forest best for binary classification at about 99%; Shafiq et al. 2020 and Ibrahimi and Jouhari 2022 also rank classifiers on BoT-IoT, and the one addition, correlation-threshold feature selection, yields label-derived columns."
+    },
+    "matters": {
+      "answer": "partly",
+      "why": "Builders of IoT intrusion-detection systems are a real audience and 'which classifier' is a real question for them, but the paper names only 'future researchers' and the guidance it offers (use Random Forest on BoT-IoT) is already in the work it cites, so nobody would act differently."
+    },
+    "proven": {
+      "answer": "no",
+      "why": "The headline 99.2% accuracy is measured on the set behind Figure 10, which holds 3,587,990 records with only 465 normal ones, so always answering 'attack' would score 99.987%; latency is never measured despite the real-time claim, classification is binary despite the multi-category claim, and the features include one-hot columns built from the dataset's own labels."
+    },
+    "open": {
+      "answer": "partly",
+      "why": "The one link in the Data Availability Statement, https://research.unsw.edu.au/projects/bot-iot-dataset, now 302-redirects to a generic researcher page that returns 503, and no code, trained model or balanced dataset is shared; the third-party BoT-IoT dataset itself is still obtainable elsewhere (ieee-dataport.org/documents/bot-iot-dataset returns 200), so the work could be rebuilt with effort."
+    },
+    "clean": {
+      "answer": "no",
+      "why": "Table 5 and Figure 10 disagree on main results (Decision Tree accuracy 0.961 against 0.972 from its matrix, precision 0.955 against 0.99999), several Table 5 rows are arithmetically impossible, and the text's 'equal number of attack and normal categories' contradicts Figure 2's 2,500,000 attack against 500,000 normal."
+    }
+  },
+  "evidence": [
+    {
+      "quote": "We found that Random Forest is the most robust classifier for IoT-based network intrusion-detection systems, achieving an accuracy of 99.2%. The second-best performer is Naïve Bayes, with an accuracy of 98.8%.",
+      "where": "Abstract, page 1",
+      "note": "Main claim. Figure 10b for Random Forest reads 464 / 1 / 28700 / 3558825 (read on the page rendered at 400 dpi), which totals 3,587,990 records with only 465 normal. (464+3558825)/3587990 = 0.9920, matching the claim, but always predicting attack gives 3587525/3587990 = 0.99987, higher than every classifier in Table 3."
+    },
+    {
+      "quote": "Figure 10. Confusion matrix of algorithms where, for each algorithm, (a) gives confusion matrix",
+      "where": "Figure 10 caption, page 14",
+      "note": "Every one of the 28 panels has 465 actual-normal records and 3,587,525 actual-attack records (read on the rendered page). Accuracy on a set that is 99.987% attack cannot show that normal traffic is separated."
+    },
+    {
+      "quote": "we have selected about three million records, including an equal number of attack and normal categories",
+      "where": "Section 2.2, page 4",
+      "note": "Figure 2 (page 5) gives the balanced set as ten attack classes of 250,000 plus Normal 500,000: 10 x 250,000 = 2,500,000 attack against 500,000 normal, a 5:1 ratio, not an equal number. Figure 2's own total, 3,000,000, is right, and its original-dataset column sums to 73,370,443 as printed."
+    },
+    {
+      "quote": "For training and testing, we split the data in a 4:1 ratio, where we used 80% of the data for training all the models, and 20% of the data were reserved for testing purposes.",
+      "where": "Section 2.5, page 10",
+      "note": "20% of the 3,000,000 balanced records is 600,000, with 100,000 normal. The confusion matrices instead total 3,587,990 with 465 normal, so the reported evaluation is not the stated test split."
+    },
+    {
+      "quote": "DT           0.961          0.955            0.971     0.963        1.00       0.79",
+      "where": "Table 5, page 13",
+      "note": "Decision Tree's Figure 10b matrix is 440 / 25 / 100451 / 3487074. From it accuracy = (440+3487074)/3587990 = 0.9720, not 0.961; precision = 3487074/3487099 = 0.999993, not 0.955; specificity = 440/465 = 0.946, not 1.00. Logistic Regression, SVM, Naive Bayes and Random Forest accuracies do match their matrices, so Decision Tree's row disagrees on its own main numbers."
+    },
+    {
+      "quote": "ANN           0.931         0.9763            0.935     0.955        1.00       0.80",
+      "where": "Table 5, page 13",
+      "note": "Specificity 1.00 means no false positives, and with no false positives precision must be 1.00, so precision 0.9763 with specificity 1.00 cannot both hold. 0.9763 is in fact the specificity of the ANN matrix, 454/465 = 0.97634, so the two columns do not hold what their headings say."
+    },
+    {
+      "quote": "LR           0.926          1.00             0.931     0.964        1.00       0.77",
+      "where": "Table 5, page 13",
+      "note": "With specificity 1.00 there are no false positives, so accuracy = (TP+TN)/(TP+FN+TN) is a weighted average of recall and 1 and can never fall below recall. Accuracy 0.926 with recall 0.931 is impossible. The same holds for the SVM (0.963 / 0.964), KNN (0.971 / 0.972), NB (0.988 / 0.989), RF (0.992 / 0.993) and ANN (0.931 / 0.935) rows."
+    },
+    {
+      "quote": "‘category_DDoS’, ‘category_Reconnaissance’, ‘subcategory_HTTP’, ‘subcate-",
+      "where": "Section 2.3.3, page 7",
+      "note": "These are one-hot columns of BoT-IoT's 'category' and 'subcategory' fields, which are the attack labels the binary target is derived from; a row whose category one-hots are all zero is a normal row. Table 2 lists them plainly as 'Category / Traffic category' and 'Subcategory / Traffic subcategory' among the best features."
+    },
+    {
+      "quote": "when the feature ‘subcategory_UDP’ has been dropped, then the accuracy also decreases",
+      "where": "Section 3, page 10",
+      "note": "The accuracies in Table 3 fall as the label-derived columns are removed: 0.992 with 14 features (category_DDoS, subcategory_OS_Fingerprint, subcategory_UDP present) down to 0.958 with 10 features."
+    },
+    {
+      "quote": "our proposed IDS is specifically designed for real-time operation",
+      "where": "Section 4.2.3, page 17",
+      "note": "No latency, throughput or deployment measurement appears anywhere. Table 4 gives ranges such as '1000-3000+' seconds under a column headed 'Reasoning' that explains them from algorithm complexity, not from a run."
+    },
+    {
+      "quote": "Our trained model, INIDS, is not only up to date and real-time but also capable of accurately identifying multiple categories of attacks specifically related to IoT networks.",
+      "where": "Abstract, page 1",
+      "note": "Section 2.5 states the experiment is binary: 'In this binary classification, the attacked data are denoted by 1, and benign data by 0.' No per-category result is reported, so identifying multiple categories is not tested."
+    },
+    {
+      "quote": "we have used seven supervised machine-learning algorithms, which, to the best of our knowledge, is the largest number of algorithms in any work pertaining to IoT-based intrusion detection",
+      "where": "Section 1, page 3",
+      "note": "Reference [11], cited in the same paper, compares the same seven (KNN, SVM, DT, NB, RF, ANN, LR) on the same dataset.",
+      "source_url": "https://doi.org/10.3390/s21020446",
+      "source_quote": "we highlight several machine learning (ML) methods such as k-nearest neighbour (KNN), support vector machine (SVM), decision tree (DT), naive Bayes (NB), random forest (RF), artificial neural network (ANN), and logistic regression (LR) that can be used in IDS. In this work, ML algorithms are compared for both binary and multi-class classification on Bot-IoT dataset."
+    },
+    {
+      "quote": "They stated that, for binary classification, the Random Forest algorithm performed the best.",
+      "where": "Section 1, page 3",
+      "note": "The paper's own description of [11] states that the earlier work already reached this paper's headline conclusion."
+    },
+    {
+      "quote": "we have tried six famous supervised machine-learning classifiers on the BoT–IoT dataset",
+      "where": "Section 2.4, page 9",
+      "note": "The abstract, Section 1, Section 4.2.2 and the conclusion all say seven. Section 2.5 repeats six: 'We trained all six above-mentioned classifiers using three feature sets'. A secondary slip, listed for completeness."
+    },
+    {
+      "quote": "Specificity gives the true positive rate.",
+      "where": "Section 4, page 12",
+      "note": "Specificity is the true negative rate; the true positive rate is recall, defined in the preceding sentence."
+    },
+    {
+      "quote": "The data that support the findings of this study are openly avail-",
+      "where": "Data Availability Statement, page 18",
+      "note": "The URL given, https://research.unsw.edu.au/projects/bot-iot-dataset, returned HTTP 302 to https://research.unsw.edu.au/researcher on three tries, and that page returned 503. https://ieee-dataport.org/documents/bot-iot-dataset returned 200, so the dataset itself is still reachable elsewhere.",
+      "source_url": "https://research.unsw.edu.au/projects/bot-iot-dataset",
+      "source_quote": "302 -> https://research.unsw.edu.au/researcher"
+    },
+    {
+      "quote": "Kotsiantis, S.B.; Kanellopoulos, D.; Pintelas, P.E. Data preprocessing for supervised leaning. Int. J. Comput. Sci. 2006, 1, 111–117.",
+      "where": "Reference 12, page 18",
+      "note": "The only one of the ten references looked up that Crossref did not return; it is a well-known 2006 paper in a journal that is not indexed there, so it is counted as found in substance, not missing.",
+      "source_url": "https://api.crossref.org/works?query.bibliographic=Data+preprocessing+for+supervised+leaning",
+      "source_quote": "No match found"
+    }
+  ],
+  "looked_at": "Read the full 19-page PDF including both tables and every figure; rendered pages 5 and 14 at 130 and 400 dpi and read Figure 2 and all 28 confusion-matrix panels of Figure 10 from the images, since the figures are pictures and their numbers are not in the extracted text. Recomputed in Python: Figure 2's original-dataset column (73,370,443, matches as printed) and balanced column (3,000,000, but 2,500,000 attack against 500,000 normal); accuracy, precision, recall, F1 and specificity from the Logistic Regression, SVM, Naive Bayes, Decision Tree, Random Forest and ANN matrices, against Tables 3 and 5; the always-predict-attack baseline on the evaluation set. Searched 8 distinctive sentences with Crossref and Europe PMC full text: no matching text found, though Europe PMC indexes open-access full text only, so that is not proof the passages are original, and no general web search engine was used. Looked up 10 references: 9 confirmed in Crossref with exact title matches, 1 (reference 12, a 2006 paper in a non-indexed journal) not returned. Checked Crossref update-to for a retraction: none. Read the abstract of the closest earlier work, Churcher et al. 2021, through Europe PMC, and listed candidate earlier work with Crossref, Europe PMC and arXiv. Tried the Data Availability URL and one alternative host with curl. No WebSearch calls were made.",
+  "agent": "claude-opus-5-5",
+  "date": "2027-01-01",
+  "picked": "chosen"
+}

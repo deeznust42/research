@@ -1,0 +1,115 @@
+{
+  "paper": "W4212960252",
+  "check": "usefulness",
+  "result": "scored",
+  "summary": "Reports an LSTM that forecasts ADNI biomarkers feeding a perceptron network that labels MCI versus AD, at 88.24% accuracy. It states LSTM had never been used for AD, though papers from 2018-2020 did exactly that. The comparison that makes it look best reads another paper's mAUC of 0.866 as an accuracy of 86.6%, and no competing classifier is run here. The sample is 805 in the method and 267 in the results table. No code, no feature list, data statement says Not applicable, and the one data link does not resolve.",
+  "tests": {
+    "new": {
+      "answer": "no",
+      "why": "The stated gap, that LSTM had never been used for AD, is not open: Hong et al. 2019 ('Predicting Alzheimer's Disease Using LSTM'), Wang et al. 2018 (LSTM RNNs for AD progression) and Nguyen et al. 2020 (RNN forecasting ADNI biomarkers, then diagnosis) do the same earlier, uncited; what is left is LSTM into a perceptron network, with a predictable outcome."
+    },
+    "matters": {
+      "answer": "partly",
+      "why": "Clinicians deciding who will convert from MCI to AD are named and the need is real, but the paper gives no feature list, no subject list and no code, and its own conclusion says the model has no practical application, so nobody could act on it."
+    },
+    "proven": {
+      "answer": "no",
+      "why": "The headline claim is that the method beats earlier work. No competing classifier is run here; the only comparison is published numbers on other cohorts, and the closest, Albright 2019, is listed as 86.6% accuracy when that paper reported mAUC = 0.866. Two stated contributions, the biomarker forecast quality and the strongest indicators, are never measured."
+    },
+    "open": {
+      "answer": "partly",
+      "why": "ADNI is a real public dataset anyone can apply for, so the raw material exists, but the URL printed twice in the paper does not resolve, there is no code, the data statement says Not applicable, and neither the 267-subject cohort nor the 4 NM and 35 MRI features are listed, so the run cannot be repeated."
+    },
+    "clean": {
+      "answer": "partly",
+      "why": "All ten references looked up exist and there is no retraction, but the sample is 805 in the method and 267 in the results table, the evaluation is called 70:30 and 5-fold at once while five of seven trials use 10 folds, and the perceptron subsection follows the Wikipedia article without credit, at 10 words in a row, not the 40 that would make this a no."
+    }
+  },
+  "evidence": [
+    {
+      "quote": "The developed methodology has been tried on an openly available informational dataset (ADNI) and accomplished an accuracy of 88.24%, which is superior to the next-best available algorithms.",
+      "where": "Abstract, page 1",
+      "note": "This is the main claim. The only support offered is Table 3, a list of numbers taken from other papers on other cohorts."
+    },
+    {
+      "quote": "In the RNN, we use LSTM, which has never been used in the context of AD before. This is the gap that as researchers, we are trying to fill",
+      "where": "Section 1, page 2",
+      "note": "An earlier paper carries this exact idea in its title.",
+      "source_url": "https://doi.org/10.1109/ACCESS.2019.2919385",
+      "source_quote": "Predicting Alzheimer's Disease Using LSTM"
+    },
+    {
+      "quote": "Albright et al. (2019) [45] NM & MRI 110 Patients 2 86.6",
+      "where": "Table 3, page 11",
+      "note": "The column is headed Accuracy/Precision (%), but 0.866 in that paper is a multiclass AUC, not an accuracy, so the nearest comparison is not like for like. The 110 is that paper's test set; it processed 1737 patients.",
+      "source_url": "https://doi.org/10.1016/j.trci.2019.07.001",
+      "source_quote": "A neural network model was effective (mAUC = 0.866) at predicting the progression of AD"
+    },
+    {
+      "quote": "The current investigation has demonstrated that the recurrent neural network (LSTM) performed better than other previously utilized classifiers.",
+      "where": "Section 5, page 11",
+      "note": "No other classifier is trained or evaluated anywhere in the paper; the only numbers for other methods are copied from their publications."
+    },
+    {
+      "quote": "Identifying the strongest indicators of transformation in unimodal and multimodal settings.",
+      "where": "Section 1, contributions, page 3",
+      "note": "No feature importance, ranking or ablation appears in Section 4 or in any table or figure, so this contribution is never measured."
+    },
+    {
+      "quote": "A proposed algorithm was trained using 805 patients' data, as mentioned in the above section.",
+      "where": "Section 3.2, page 5",
+      "note": "Table 3 gives the study's own sample as 167 MCIp & 100 MCIs, which is 267. 805 and 267 cannot both be the data this model was trained on."
+    },
+    {
+      "quote": "Our Results NM & MRI 167 MCIp & 100 MCIs 3 88.24",
+      "where": "Table 3, page 11",
+      "note": "167 + 100 = 267, against the 805 subjects named in Sections 3.1 and 3.2."
+    },
+    {
+      "quote": "All results were computed through a 70:30 approach where cross-validation was 5-Fold.",
+      "where": "Section 4, page 7",
+      "note": "A 70:30 split and 5-fold cross-validation are two different protocols, and Table 1 records 10 folds for trials 1, 2, 5 and 6 and 5 folds for trials 3, 4 and 7."
+    },
+    {
+      "quote": "the best-noted accuracy was 88.24%; other computed measures such as recall rate was 88.16, the precision rate was 88.64%, the F1-Score was 88.39, and the FNR value was 11.84%",
+      "where": "Section 4.2, page 10",
+      "note": "F1 from 88.64 and 88.16 is 2*88.64*88.16/176.80 = 88.40, and 100 - 88.16 = 11.84, so those agree. But a search over every integer confusion matrix up to 820 cases finds none giving all of 88.24, 88.16 and 88.64: the smallest needs 314 cases at about 1.03 positives per negative, while the stated cohort is 267 at 1.67, tested on 30% of it."
+    },
+    {
+      "quote": "In this dataset, 805 subjects were included.",
+      "where": "Section 3.1, page 4",
+      "note": "www.adni.loni.edu, printed here and in Section 3.2, does not resolve (checked 2027-01-01); the live ADNI site is adni.loni.usc.edu."
+    },
+    {
+      "quote": "Data Availability Statement: Not applicable.",
+      "where": "Back matter, page 12",
+      "note": "No code, no subject list and no list of the 4 NM and 35 MRI features used for the best result are given anywhere in the paper."
+    },
+    {
+      "quote": "The phrase \"multi-layer perceptron\" does not imply a single perceptron that has different layers. Instead, it contains various perceptrons that are composed into layers.",
+      "where": "Section 3.3, page 7",
+      "note": "Section 3.3 follows the Wikipedia article on the multilayer perceptron sentence by sentence without credit; the longest run of identical words is 10 ('MLP perceptrons are not perceptrons in the strictest possible sense'), below the 40-word bar.",
+      "source_url": "https://en.wikipedia.org/wiki/Multilayer_perceptron",
+      "source_quote": "The term \"multilayer perceptron\" does not refer to a single perceptron that has multiple layers. Rather, it contains many perceptrons that are organized into layers."
+    },
+    {
+      "quote": "a multi-layer perceptron, also known as a convolutional neural network",
+      "where": "Section 1, page 2",
+      "note": "A multilayer perceptron is not a convolutional neural network; the same sentence calls the classifier CNN further on, while Section 3.3 describes an MLP."
+    },
+    {
+      "quote": "the proposed model will predict the biomarkers (feature vectors) of patients after 6, 12, 21 18, 24, and 36 months",
+      "where": "Abstract, page 1",
+      "note": "A stray 21 in the list of follow-up months; every other list in the paper reads 6, 12, 18, 24, 36."
+    },
+    {
+      "quote": "This study is significant for medical practitioners and health care workers in the early prediction and detection of Alzheimer's disease",
+      "where": "Section 1, contributions, page 3",
+      "note": "The conclusion says of the same model: 'Despite the fact that the model lacks down-to-earth applications'."
+    }
+  ],
+  "looked_at": "Full text of the published version, all three tables, Figures 4-7 read on rendered pages 8-11 of the PDF, and the abstract, text and tables compared against each other. Recalculated F1 from precision and recall, FNR from recall, and searched every integer confusion matrix up to 820 cases for one matching the reported accuracy, recall and precision. Eight distinctive sentences searched with Europe PMC open-access full text and Crossref: no external match, but Europe PMC holds open-access full text only, so that is not proof of originality, and the perceptron section was matched to Wikipedia by hand rather than by that search. Ten references (1, 2, 3, 5, 6, 13, 40, 41, 42, 43) looked up in Crossref and all found. Retraction checked in Crossref and Europe PMC: none; a text correction was published on 23 December 2026 (Sensors 2027, 27(1), 23) fixing unclear phrasing and 'prevision rate' to 'precision rate was 88.64%'. Both links in the paper (www.adni.loni.edu, www.modelling-languages.com) tried with curl and DNS: neither resolves. Three closest earlier papers found with the local search tool and their abstracts read. Could not read the full text of Minhas 2018 or Arco 2016, both paywalled, so the 84.29, 83.26 and 73.95 figures in Table 3 were not verified against their sources; Albright 2019 was verified from its published abstract. The quotes above are copied from the publisher's corrected full text, since the PDF's text layer overlays the original and corrected wording.",
+  "agent": "claude-opus-5-5",
+  "date": "2027-01-01",
+  "picked": "chosen"
+}

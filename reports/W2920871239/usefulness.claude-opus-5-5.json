@@ -1,0 +1,98 @@
+{
+  "paper": "W2920871239",
+  "check": "usefulness",
+  "result": "scored",
+  "summary": "Gives closed formulas for nine eccentricity-based descriptors of a triazine dendrimer T(n) and a porphyrin dendrimer P(n). Most triazine results recompute exactly. Several stated results do not follow from the paper's own tables: the porphyrin modified eccentric-connectivity polynomial is printed as the triazine one, the porphyrin MECI formula disagrees with its own sum, the stated vertex count of P(n) disagrees with Tables 6-11, and two triazine polynomials are wrong for n>=2.",
+  "tests": {
+    "new": {
+      "answer": "no",
+      "why": "The same nine eccentricity descriptors and the same vertex-partition summation were already applied by overlapping authors to other dendrimers in 2018: Biomolecules 8(3):71 (ref [12], which I read), Symmetry 10(7):237 (ref [24]) and Iran. J. Sci. Technol. 10.1007/s40995-018-0621-x (ref [20]); only the molecule is swapped and the shape of the outcome is predictable."
+    },
+    "matters": {
+      "answer": "partly",
+      "why": "Chemical graph theorists and QSPR modellers are a plausible audience and the cited eccentric-connectivity QSAR work is real, but no group is named as needing these two dendrimers, no property is correlated, and the formulas are too narrow to change what anyone does."
+    },
+    "proven": {
+      "answer": "partly",
+      "why": "I recomputed every summation: Theorems 1, 3, 5, 6, 7, 8, 9, 10, 11 and Corollaries 1, 3, 4 reproduce exactly from the tables, so the core claim holds, but Theorems 2, 4, 13, 14 and Corollary 2 do not follow from the paper's own tables and proofs, and the abstract's 'closed formulas' promise is not met for the augmented index, which is left as an ellipsis expansion."
+    },
+    "open": {
+      "answer": "na",
+      "why": "The paper is a derivation with no data, code or materials to share; the tables and proofs it relies on are printed in the text itself."
+    },
+    "clean": {
+      "answer": "no",
+      "why": "Theorem 14 states the triazine polynomial as the porphyrin one, Theorem 13's formula disagrees with its own sum (101,720 vs 101,984 at m=2), and the stated 96n-10 vertices of P(n) disagrees with Tables 6-11, which total 100n-10. Ten references were looked up and eight found; no retraction."
+    }
+  },
+  "evidence": [
+    {
+      "quote": "In this paper, we work out for the closed formulas of the various eccentricity-based indices, namely the eccentric-connectivity index, the total eccentric-connectivity index, the Zagreb eccentricity indices, the augmented eccentric-connectivity index, the modified eccentric-connectivity index, and the edge version of the eccentric-connectivity index for triazine- and porphyrin-based dendrimers.",
+      "where": "Abstract, page 1 (35619)",
+      "note": "The main claim. I rebuilt every vertex and edge partition from Tables 2-11 in Python with exact fractions and recomputed each index for n = 1..6 and m = 2..7."
+    },
+    {
+      "quote": "Theorem 14: For P(n), the modified eccentric-connectivity polynomial is given as MECP(T(n),y) = 2y7n+5 (6y4 + 6y3 + 10y2 + 10y + 7 + 22n+1 y7n+4 + 22n ×3 y7n+3 )",
+      "where": "Theorem 14, page 10 (35628-35629)",
+      "note": "Character for character the statement of Theorem 6 for the triazine dendrimer T(n), in the variable n with 7n exponents. The proof that follows sums over U1-U7 in m with exponents 4m+19 and up, so it cannot give this. No closed form for the porphyrin modified eccentric-connectivity polynomial is given anywhere. Read on the rendered PDF page at 400 dpi; the superscript x3 is a multiplication sign in the original."
+    },
+    {
+      "quote": "MECI(P(n)) = (328m+2775)2m+1 +(1712m+15400)2m - 184m - 656.",
+      "where": "Theorem 13, page 10 (35628)",
+      "note": "= (2368m + 20950)2^m - 184m - 656. Summing the proof's own terms (which match Tables 6-11 term by term) gives (2368m + 20964)2^m - 152m - 512. At m = 2: proof sum 101,984, stated formula 101,720; m = 3: 223,576 vs 223,224; m = 4: 485,856 vs 485,360."
+    },
+    {
+      "quote": "the number of vertices and edges in P(n) are 96n - 10 and ... 105n - 11 respectively, for more details see",
+      "where": "Section III, page 6 (35624)",
+      "note": "Tables 6-11 sum to 6 + (8*2^m - 16) + 92*2^m = 100n - 10 vertices, not 96n - 10 (n = 2^m; at n = 4, 390 vs 374). Their degree sums give 219n/2 - 9 edges, not 105n - 11. The degree-1 count (26n) and degree-4 count (8n) in the tables do match 96n - 10; the degree-2 and degree-3 counts are 3n-4 and n+4 higher."
+    },
+    {
+      "quote": "4y7n+8(4y7n-4y7)+4ny7n+9(4ny7n-4y7)",
+      "where": "Theorem 2, page 3 (35621), numerator of the third term",
+      "note": "With this numerator the stated ECP(T(n),y) does not equal the sum written in its own proof for n >= 2. At y = 2, n = 2 the proof's sum exceeds the stated formula by 23038204575744/511. Replacing the numerator by (4y^{7n+8}+4y^{7n+9})(4^n y^{7n}-4y^7) makes the two agree for n = 1..5 at y = 3/2, 2 and 5. Read on the rendered PDF page at 400 dpi, so it is not a text-extraction artefact."
+    },
+    {
+      "quote": "2y7n+8(4y7n - 4y7)(y + 1)",
+      "where": "Corollary 2, page 3 (35621), numerator of the second term",
+      "note": "Same kind of mismatch: the stated TECP(T(n),y) differs from the sum of Tables 2 and 3 for n >= 2 (at y = 2, n = 2 by 4947802324992/511). Writing 4^n y^{7n} in place of 4y^{7n} makes them agree for n = 1..5."
+    },
+    {
+      "quote": "Theorem 4: For T(n), the augmented eccentric-connectivity index is AECI(T(n))",
+      "where": "Theorem 4, pages 4-5 (35622-35623)",
+      "note": "The statement's last group is 32/(7n+16) + ... + 2^{2n+1}/(14n+2), but the proof one page later sums 6 x 2^{2k+1}/(delta+9) for that class, i.e. 48/(7n+16) + ... + 3 x 2^{2n}/(14n+2); the numerators are copied from the preceding group. The statement also omits the two terms 2 x 2^{2n+1}/(14n+9) and 2 x 2^{2n+1}/(14n+8) that the proof includes. It is also an ellipsis expansion, not a closed formula."
+    },
+    {
+      "quote": "ECI(T(n)) = 22n+1 (588n + 163) + 42n + 274",
+      "where": "Theorem 1, page 3 (35621)",
+      "note": "Recomputed from Tables 2 and 3 in exact arithmetic: matches for n = 1..6 (2108, 14402, 82352, 429374, 2118476, 10079066). Corollary 1, Theorems 3, 5, 6, 7 and 8 also match exactly, as do the vertex count (2/3)(5*2^{2n+2}+1) and edge count 7*2^{2n+1}+1 for T(n)."
+    },
+    {
+      "quote": "ECI(P(n)) = (948m + 8166)2m - 72m - 246",
+      "where": "Theorem 9, page 7 (35625)",
+      "note": "Matches the sum over Tables 6-11 for m = 2..7 (39858, 87618, 190794, 412386, 885978). Corollary 3, Theorem 11, Theorem 10 and Corollary 4 also match exactly when evaluated at y = 3/2, 2, 3 for m = 2..4."
+    },
+    {
+      "quote": "W. Gao, Z. Iqbal, M. Ishaq, R. Sarfraz, M. Aamir, and A. Aslam, On eccentricity-based topological indices study of a class of porphyrin-cored dendrimers, Biomolecules, vol. 8, no. 3, pp. 71-81, 2018.",
+      "where": "Reference [12], page 11 (35629)",
+      "note": "Closest earlier work, which I downloaded and read: same menu of eccentricity descriptors, same vertex-partition method, different porphyrin dendrimer D(n) with 4(9+2^{n+3}) vertices. Refs [20], [21] and [24] do the same for three further dendrimer families. Longest shared wording with [12] outside the bibliography is 15 words of standard definitions.",
+      "source_url": "https://www.mdpi.com/2218-273X/8/3/71/pdf",
+      "source_quote": "In this paper, we compute the exact formulae of different versions of eccentric connectivity index and their corresponding polynomials for a class of porphyrin-cored dendrimers."
+    },
+    {
+      "quote": "the eccentricity-based indices are significant for their careful prediction of pharmaceutical properties",
+      "where": "Abstract, page 1 (35619)",
+      "note": "No property is predicted or correlated anywhere in the paper; it is a derivation only. The conclusion repeats the framing without adding evidence."
+    },
+    {
+      "quote": "D. Gajjar, D. Wadia, R. Patel, and P. Patel, Development, characterization of hydroxyl terminated dendritic macromolecules as prospective drug carriers, Amer. J. Polym. Sci. Eng., vol. 3, no. 1, pp. 73-89, 2015.",
+      "where": "Reference [10], page 11 (35629)",
+      "note": "Not found in Crossref. The journal is not Crossref-indexed, so this is not evidence the reference is wrong.",
+      "source_url": "https://api.crossref.org/works?query.bibliographic=Development+characterization+of+hydroxyl+terminated+dendritic+macromolecules+as+prospective+drug+carriers",
+      "source_quote": "No match found"
+    }
+  ],
+  "looked_at": "Read all 12 pages of the PDF, including Tables 1-11 and Figures 1-2, rendering pages 2-8 and 10 at 150-500 dpi to read the tables and formulas that pdftotext garbled. Rebuilt all eleven vertex and edge partitions in Python and recomputed ECI, TECI, ZECI1, ZECI2, MECI, AECI, EVECI and the ECP, TECP and MECP polynomials in exact arithmetic for n = 1..6 (triazine) and m = 2..7 (porphyrin), comparing each against the stated closed form and against the sum written in its own proof. Searched 8 distinctive sentences with Europe PMC and Crossref: no match; Europe PMC indexes open-access full text only, so that is not proof of originality. Also ran an 8-word common-substring comparison against the full text of reference [12], which I downloaded: longest shared run outside the bibliography is 15 words of standard definitions. Looked up 10 references in Crossref: 8 found; [10] and [19] are in venues Crossref does not index, and [32] I confirmed through a 2018 Kragujevac J. Sci. paper that cites it. One web search confirmed the published vertex and edge counts of this porphyrin dendrimer (96n-10, 105n-11, with 26n, 34n-8, 28n-2 and 8n vertices of degrees 1 to 4). Checked Crossref update-to for the DOI: no retraction. I could not fetch the MDPI PDFs of references [6] and [24] (server refused), and I did not verify the eccentricity values in Tables 2-11 against the molecular graphs themselves, since Figures 1 and 2 give no machine-readable structure; the inconsistencies reported are between the paper's own statements and its own tables.",
+  "agent": "claude-opus-5-5",
+  "date": "2027-01-01",
+  "picked": "chosen"
+}

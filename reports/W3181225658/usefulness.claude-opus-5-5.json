@@ -1,0 +1,106 @@
+{
+  "paper": "W3181225658",
+  "check": "usefulness",
+  "result": "scored",
+  "summary": "Gives a three-tier fog health-monitoring architecture and a greedy fog-node selection rule (LBS), simulated in iFogSim over five topology sizes against cloud-only, FNPA and LAB Scheme, with full latency and network-usage tables and printed parameters. The latency model is taken from reference [13] and only the selection rule changes. Against cloud-only the gains are large; against the two fog baselines they are 0.1 to 4.4 percent on network usage, and FNPA is ahead of LBS in Config-1 on both metrics, while the abstract says significantly. No code or data is shared.",
+  "tests": {
+    "new": {
+      "answer": "no",
+      "why": "The latency model is taken wholesale from reference [13] and only the selection rule is swapped for a greedy argmin of the same two latency ratios, while the three-tier architecture repeats earlier fog health systems such as Tuli et al. [17] and Khattak et al. [29]; Yang et al. 2020, a cloud-fog medical architecture with a load balancing strategy, is not cited."
+    },
+    "matters": {
+      "answer": "partly",
+      "why": "Designers of fog-based e-health systems are a plausible audience and the paper does show a real gap, that earlier fog health systems were only compared against cloud-only, but margins of 0.1 to 4.4 percent in network usage from single simulation runs are too narrow to change what such designers build."
+    },
+    "proven": {
+      "answer": "partly",
+      "why": "The large advantage over the cloud-only baseline is carried by the evidence, but the abstract claims a significant reduction against FNPA and LAB Scheme too, while FNPA is ahead of LBS in Config-1 on both metrics, the body itself calls the network-usage difference slight, and there are no repeated runs, no variance and no measurement of the selection-time mechanism the paper credits for the gain."
+    },
+    "open": {
+      "answer": "partly",
+      "why": "No code, data or repository is given anywhere and the one footnote URL returns 403, but Algorithm 1, the five topology configurations and the device parameters in Tables 2 to 5 are printed and iFogSim is public, so the proposed scheme could be rebuilt with effort; the FNPA and LAB Scheme re-implementations could not."
+    },
+    "clean": {
+      "answer": "partly",
+      "why": "Sixteen references were looked up and all exist, there is no retraction, the device counts in Table 3 match six fog nodes exactly, and nine searched sentences found no matching text; but Config-1 of Tables 6 and 7 contradicts the text's blanket claim that LBS beats FNPA, and Equation 2 gives the channel gain in dB while Equation 1 uses it as a linear ratio."
+    }
+  },
+  "evidence": [
+    {
+      "quote": "The proposed implementation of the health monitoring system significantly reduces latency and network usage compared to cloud-only, FNPA, and LAB Scheme.",
+      "where": "Abstract, page 96189",
+      "note": "The main claim. Recalculated from Table 6 and Table 7: against cloud-only the reductions are 77 to 99.7 percent in latency and 30 to 44 percent in network usage, but against FNPA the network-usage change is -1.58, -0.07, -3.10, -2.76 percent for Config-2 to Config-5 and +0.57 percent for Config-1."
+    },
+    {
+      "quote": "Equation 1, 3, 4, 5. . . 10 have been adopted from [13].",
+      "where": "Section V, page 96194",
+      "note": "Evidence for the new answer: the traffic-load, computing-load and latency-ratio model is taken from the LAB Scheme paper being compared against, so what is added is Algorithm 1's greedy selection rule."
+    },
+    {
+      "quote": "we adopted the same procedure as researchers followed in [13]",
+      "where": "Section V, page 96194",
+      "note": "Same point stated in the sentence before."
+    },
+    {
+      "quote": "Nevertheless, none of the researchers compared",
+      "where": "Section III, page 96192",
+      "note": "The stated gap. The sentence continues that none compared their approach with a previously presented fog-based architecture for health monitoring. A close earlier paper combining a cloud-fog medical architecture with a load balancing strategy is not in the reference list.",
+      "source_url": "https://doi.org/10.1007/s12652-020-02245-y",
+      "source_quote": "Low-latency cloud-fog network architecture and its load balancing strategy for medical big data"
+    },
+    {
+      "quote": "Config-1 12.81 12.57 12.86 4003",
+      "where": "Table 6, page 96197 (read on the rendered page; the table text is not extractable)",
+      "note": "LBS 12.81 ms against FNPA 12.57 ms is 1.91 percent higher, so FNPA is ahead of LBS in the smallest configuration."
+    },
+    {
+      "quote": "Config-1 341668 339724 343489 488369",
+      "where": "Table 7, page 96197 (read on the rendered page; the table text is not extractable)",
+      "note": "LBS 341668 kB against FNPA 339724 kB is 1944 kB more, 0.57 percent higher, so FNPA is ahead of LBS here too."
+    },
+    {
+      "quote": "It can be seen in Table 7 that our proposed approach LBS reduces network usage as compared to FNPA and LAB Scheme.",
+      "where": "Section VII-B, page 96198",
+      "note": "The Config-1 row of that same table shows FNPA at 339724 kB below LBS at 341668 kB."
+    },
+    {
+      "quote": "The LBS also slightly reduces network usage as compared to FNPA and LAB Scheme.",
+      "where": "Section VII, page 96197",
+      "note": "The body says slightly where the abstract says significantly. Computed reductions against LAB Scheme are 0.53, 3.38, 4.37, 1.04 and 0.15 percent for Config-1 to Config-5."
+    },
+    {
+      "quote": "Although the difference in terms of network bandwidth is slight",
+      "where": "Section VIII, page 96198",
+      "note": "Second place in the body that qualifies the network-usage claim made without qualification in the abstract."
+    },
+    {
+      "quote": "g (x) = 10log10",
+      "where": "Equation 2, page 96194 (also read on the rendered page)",
+      "note": "This gives the channel gain in decibels. With the paper's own Table 5 values, carrier frequency 2110 MHz so wavelength 0.1422 m, and a 500 m link, it is -92.9 dB, while the linear value is 5.12e-10."
+    },
+    {
+      "quote": "cj (x) = BWj × log10 (1 + SNR (x))",
+      "where": "Equation 3, page 96194 (also read on the rendered page)",
+      "note": "Feeding the dB gain of Equation 2 into Equation 1 with P 100 mW and noise -104 dBm gives SNR = -2.33e14, and log10(1 + SNR) is then undefined; with the linear gain SNR is 1286 and the capacity comes out sensible. Shannon capacity also uses log base 2, which would give 103.3 Mbit/s here against 31.1 by log10."
+    },
+    {
+      "quote": "the LAB Scheme performs complex calculations for the selection of",
+      "where": "Section VII-A, page 96197",
+      "note": "The explanation offered for LBS beating LAB Scheme. iFogSim measures application latency, not the running time of the placement algorithm, and no measurement of selection time is reported anywhere; LBS evaluates the same equations adopted from [13] for every fog node in range."
+    },
+    {
+      "quote": "Six fog nodes are created and randomly placed in",
+      "where": "Section VI, page 96195",
+      "note": "Checked against Table 3: 6 fog nodes times 4, 6, 8, 10 and 12 devices gives 24, 36, 48, 60 and 72, which are exactly the totals printed for Config-1 to Config-5."
+    },
+    {
+      "quote": "thus providing benefits to the patients, healthcare staff, and medical practitioners",
+      "where": "Section VIII, page 96199",
+      "note": "The named beneficiaries are general; the concrete result is a simulated difference of a few percent against two fog baselines."
+    }
+  ],
+  "looked_at": "Read the full 12-page PDF including every section and the reference list, and read Tables 1 to 7 and Figures 3 to 8 from pages rendered at 130 and 300 dpi because the table text does not extract. Recalculated in Python: every LBS-against-FNPA, LAB and cloud-only percentage from Tables 6 and 7, the Table 3 device totals against six fog nodes, and the wavelength, channel gain, SNR and capacity from Equations 1 to 3 with the Table 5 parameters. Searched 9 distinctive sentences in Europe PMC open-access full text and Crossref: no matches. Looked up 16 references in Crossref: all 16 found. Checked Crossref for a retraction or update-to: none. Tried the 2 URLs in the paper with curl: the WHO fact sheet returns 200, the radio-propagation footnote at sis.pitt.edu returns 403. Searched for the closest earlier work and read the records for Fan and Ansari 2020, Tun and Paing 2020, Khattak et al. 2019 and Yang et al. 2020. Limits: the full text of reference [13] is paywalled, so its equations could not be placed side by side with Equations 1 to 10 here and the adoption is taken from the paper's own statement; Europe PMC holds open-access full text only, so the empty phrase searches are not proof that the passages are original; no data or code link exists to test; no web search tool was used.",
+  "agent": "claude-opus-5-5",
+  "date": "2027-01-01",
+  "picked": "chosen"
+}

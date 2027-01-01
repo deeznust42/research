@@ -1,0 +1,115 @@
+{
+  "paper": "W2072087787",
+  "check": "usefulness",
+  "result": "scored",
+  "summary": "Gives a fully specified local-similarity model and two tables of benchmark numbers for stagnation-point flow of a Buongiorno-model nanofluid over an exponentially stretching sheet, solved by HAM and by bvp4c. Every value in Tables 1 and 2 reproduced to five decimals in an independent shooting solver written from the paper's equations. The claim that the problem was never reported is contradicted by two 2012 papers that are not cited. No code or data is offered, the one link in the paper is dead, and one cell of Table 2 disagrees with its own analytic column.",
+  "tests": {
+    "new": {
+      "answer": "partly",
+      "why": "Nadeem and Lee (2012) already solved nanofluid flow over an exponentially stretching surface with the same Brownian-thermophoresis model by the same HAM, and Bachok, Ishak and Pop (2012) already did the stagnation-point version; neither is cited, so the increment is a free stream added to a known recipe, which does yield new benchmark numbers."
+    },
+    "matters": {
+      "answer": "partly",
+      "why": "The intro points at metal and polymer sheet production, but no material property, process condition or measurement links the results to that industry; the usable audience is other modellers who can check a solver against the tabulated values, which I confirmed are correct."
+    },
+    "proven": {
+      "answer": "yes",
+      "why": "I re-derived Eqs (8)-(10) from Eqs (1)-(7) by hand and re-solved the boundary-value problem with my own RK4 shooting code: all six entries of Table 1 and all sixteen analytic entries of Table 2 come back to five decimals, so the reported solutions really do solve the stated equations, and the paper keeps its claims to a fixed location above the sheet."
+    },
+    "open": {
+      "answer": "partly",
+      "why": "No data, no code and no repository are offered, and the only web link in the paper (reference 37) now returns 404, but the equations, initial guesses, operators and solver are specified closely enough that I rebuilt both tables from the paper alone."
+    },
+    "clean": {
+      "answer": "partly",
+      "why": "Small slips only: one Table 2 cell disagrees with its own analytic column, references 27 and 28 are swapped between the text and the list, equation (3) is missing from the numbering, and of eleven references looked up ten were found and the eleventh is in a journal Crossref does not index; no matching text and no retraction."
+    }
+  },
+  "evidence": [
+    {
+      "quote": "This investigation is concerned with the stagnation-point flow of nanofluid past an exponentially stretching sheet.",
+      "where": "Abstract, page 1",
+      "note": "Main claim. I re-derived the reduced equations and re-solved them with an independent RK4 shooting solver; the reported solutions check out."
+    },
+    {
+      "quote": "It is noticed that flow of nanofluid over an exponentially stretching sheet is never reported in the literature.",
+      "where": "Introduction, page 2",
+      "source_url": "https://doi.org/10.1186/1556-276X-7-94",
+      "source_quote": "The steady boundary layer flow of nanofluid over an exponential stretching surface is investigated analytically. The transport equations include the effects of Brownian motion parameter and thermophoresis parameter.",
+      "note": "Nadeem and Lee, Nanoscale Research Letters 7:94, published online 30 January 2012 per Crossref, about eleven months before this paper was received. Same model, same HAM. Not in the reference list."
+    },
+    {
+      "quote": "The current analysis for the case of regular fluid, which is not yet reported can be obtained by setting",
+      "where": "Conclusions, page 8",
+      "source_url": "https://doi.org/10.1016/j.ijheatmasstransfer.2012.08.051",
+      "source_quote": "Boundary layer stagnation-point flow and heat transfer over an exponentially stretching/shrinking sheet in a nanofluid",
+      "note": "Bachok, Ishak and Pop, Int J Heat Mass Transfer, Crossref record created 21 September 2012, so also earlier. Not in the reference list, though three other papers by the same group are."
+    },
+    {
+      "quote": "1.25588            1.25590              0.79694                                                   0.76965",
+      "where": "Table 2, page 8 (row Pr = 1.0, Le = 1.2)",
+      "note": "The analytic and numerical Sherwood values differ by 3.4 per cent, while every other row of the table agrees to five decimals. My own solver gives Shr = 0.79694 for these parameters, so the analytic column is right and this one cell is off."
+    },
+    {
+      "quote": "Analytic and numerical solutions are found in excellent agreement for all the values of embedding parameters.",
+      "where": "Conclusions, page 8",
+      "note": "True for 15 of the 16 pairs in Table 2, which I reproduced; the Pr = 1.0, Le = 1.2 pair is the exception."
+    },
+    {
+      "quote": "Numerical values of skin friction coefficient f ’’(0) for different values of velocity ratio parameter",
+      "where": "Table 1 caption, page 7",
+      "note": "Recomputed by shooting on f''(0) for f'''+ff''-2f'^2+2L^2=0 with f(0)=0, f'(0)=1, f'(inf)=L: -1.281738, -1.253580, -1.195118, -0.879834, -0.397772, 0.451577 against the paper's -1.281809, -1.253580, -1.195118, -0.879833, -0.397767, 0.451568. Largest gap 9e-06, within my solver's accuracy. The minus signs print as 2 in the extracted text."
+    },
+    {
+      "quote": "Numerical values of Nur and Shr for different values of Pr and Le when",
+      "where": "Table 2 caption, page 8",
+      "note": "Recomputed the coupled system for lambda=0.2, Nb=Nt=0.1: Nur 0.75006, 1.03426, 1.26024, 1.39072, 1.28093, 1.26862, 1.25588, 1.25052 and Shr 0.97408, 0.77875, 0.61269, 0.51328, -0.11690, 0.29219, 0.79694, 1.04316. Every analytic entry matches to five decimals."
+    },
+    {
+      "quote": "A very good averaged residual error of about",
+      "where": "Conclusions, page 8",
+      "note": "Figures 4, 5 and 6 are the only support, and they are linear plots spanning about plus or minus 1e-06 (1e-05 for the third), read on the rendered page 5; they bound the residual but cannot show 1e-10. The five-decimal agreement with bvp4c is the stronger evidence of accuracy."
+    },
+    {
+      "quote": "Makinde and Aziz [28] discussed the effect of convective boundary conditions on the",
+      "where": "Introduction, page 1",
+      "note": "The list has Makinde and Aziz as 27 and Yacob et al. as 28, the reverse of the text on pages 1 and 2. Both works exist and both are found in Crossref."
+    },
+    {
+      "quote": "Inserting Eq. (7) into Eqs. (2)–(5) yield the following ordinary differential equations",
+      "where": "Mathematical Formulation, page 2",
+      "note": "The displayed governing equations on that page are numbered (1), (2), (4), (5); there is no equation (3). Checked on the rendered page, not just the extracted text."
+    },
+    {
+      "quote": "Available at http://www.mathworks.com/bvp_tutorial.",
+      "where": "Reference 37, page 9",
+      "note": "The only web link in the paper. A HEAD request redirects to mathworks.com/bvp_tutorial.html and returns 404."
+    },
+    {
+      "quote": "Elbashbeshy EMA (2001) Heat transfer over an exponentially stretching continuous surface with suction. Arch Mech 53: 643–651.",
+      "where": "Reference 14, page 9",
+      "source_url": "https://api.crossref.org/works?query.bibliographic=Heat+transfer+over+an+exponentially+stretching+continuous+surface+with+suction",
+      "source_quote": "No match found",
+      "note": "The one reference of eleven I could not confirm. Archives of Mechanics is not indexed in Crossref, so this is a gap in the index rather than evidence against the reference."
+    },
+    {
+      "quote": "It is clear that x{coordinate can not be eliminated from Eqs. (9) and (10) because Nb and Nt are functions of x.",
+      "where": "Mathematical Formulation, page 2",
+      "note": "The paper is open that these are local similarity solutions only, and confines its claims to a fixed location above the sheet. My own derivation confirms Nb and Nt carry a factor exp(x/L)."
+    },
+    {
+      "quote": "A variety of technical processes involve the production of sheeting material which includes both metal and polymer sheets.",
+      "where": "Introduction, page 1",
+      "note": "The only audience named. No sheet material, process temperature or nanoparticle loading appears anywhere in the results, and Nb and Nt are swept up to 2, far above values for real nanoparticle suspensions."
+    },
+    {
+      "quote": "Local similarity solutions are obtained by homotopy analysis method (HAM), which enables us to investigate the effects of parameters at a fixed location above the sheet.",
+      "where": "Abstract, page 1",
+      "note": "Nine distinctive sentences from the abstract, introduction, methods and discussion were searched in Europe PMC open-access full text and in Crossref; the only hits were this paper itself. A word-by-word comparison with the full text of Nadeem and Lee (2012) found no shared run longer than the Creative Commons licence sentence."
+    }
+  ],
+  "looked_at": "Full text, both tables and all eighteen figure captions, with pages 2, 4 and 5 rendered and read as images for the equations and the residual-error plots. Re-derived Eqs (8)-(10) from Eqs (1)-(7) by hand, then re-solved the boundary-value problem with my own RK4 shooting code and reproduced every entry of Table 1 and every analytic entry of Table 2 to five decimals. Nine sentences searched with Europe PMC full text and Crossref; eleven references looked up in Crossref, ten found; full text of the closest earlier paper downloaded and compared word by word; Crossref retraction check, none. The one URL in the paper tried with curl. Limits: Europe PMC indexes open-access full text only, so an empty sentence search is not proof that a passage is original; there is no data or code link to try; no web search was used.",
+  "agent": "claude-opus-5-5",
+  "date": "2027-01-01",
+  "picked": "chosen"
+}

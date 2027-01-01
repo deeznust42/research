@@ -1,0 +1,100 @@
+{
+  "paper": "W2910139928",
+  "check": "usefulness",
+  "result": "scored",
+  "summary": "Applies Beck et al. (2013)'s eleven bank indicators to 280 banks in 20 dual-banking countries, 1995-2014, adding GDP-quartile peak and trough dummies, and reports every coefficient with diagnostics. The headline comparison is not carried by the estimates: Tables 3 and 4 report separate Islamic and conventional dummies with no test that they differ, and with controls the two are almost identical, while Table 8 shows z-score, ROA and capital falling significantly more for Islamic banks in the trough, the opposite of the abstract's stability claim. Data are commercial; no data or code is shared.",
+  "tests": {
+    "new": {
+      "answer": "partly",
+      "why": "Variable set, models and estimator are taken from Beck, Demirguc-Kunt and Merrouche (2013), the phase dummies from Akhtar (2012). Splitting a 20-country dual-banking panel into GDP-quartile peak and trough phases is not in the closest papers (Beck et al. 2013, Alqahtani et al. 2016, Mirza et al. 2015), but closer cycle work (Aysan and Ozturk 2018, Soedarmono et al. 2017) is not engaged."
+    },
+    "matters": {
+      "answer": "partly",
+      "why": "Regulators of dual banking systems and Islamic bank managers are named as users, and the IFSB and IMF material cited shows live interest. The selling point, lessons for Baltic banks, is undercut by the paper's own sentence that Islamic banking there is 'currently very unlikely', and the lessons offered are generic rather than something a supervisor would act on."
+    },
+    "proven": {
+      "answer": "no",
+      "why": "The bank-type comparison rests on Tables 3 and 4, which report an Islamic and a conventional dummy separately and never test that they differ; with controls the two differ by under a fifth of either standard error on nine of eleven outcomes. Table 8 does test the trough, and shows z-score, ROA and capital moving significantly against Islamic banks, the opposite of the claim."
+    },
+    "open": {
+      "answer": "partly",
+      "why": "Bank data come from the subscription databases Datastream and Bankscope (Bankscope has since been withdrawn); there is no data link, no code and no availability statement, and the 280 banks are not named. A subscriber could attempt a rebuild because the variables, the per-country bank counts, the sample window and the estimator are all stated."
+    },
+    "clean": {
+      "answer": "partly",
+      "why": "Recomputed counts hold: the country list sums to exactly 62 Islamic and 218 conventional banks in 20 countries, and Table 2's means imply an Islamic share of 0.16-0.21 for twelve of thirteen variables. Twelve of thirteen references exist, no retraction. Slips: Table 4's LDR column shows 175 observations from 175 banks, and two sentences contradict themselves."
+    }
+  },
+  "evidence": [
+    {
+      "quote": "We find that Islamic banks are more involved in fee-based business, are less cost-efficient, have higher credit quality and better capitalization than conventional banks.",
+      "where": "Section 1, page 109",
+      "note": "Main claim, repeated in the abstract and the conclusions."
+    },
+    {
+      "quote": "we find that Islamic banks outperformed conventional banks with regard to their credit quality and stability during the trough phase of the business cycle",
+      "where": "Section 1, page 109",
+      "note": "Second half of the main claim; the abstract and Section 7 state it too."
+    },
+    {
+      "quote": "Although z-score for both types of banks decreases, the decrease is greater in the case of Islamic banks. ROA for Islamic banks decreases during the crisis and that of conventional banks increases.",
+      "where": "Section 5.2.2.2, page 127",
+      "note": "Three of the four stability indicators move against Islamic banks in the trough, so the evidence does not carry the stability half of the main claim."
+    },
+    {
+      "quote": "−4.817***        −0.221***     −2.492***",
+      "where": "Table 8, Trough x Islamic row (Z-SCORE, ROA, EAR), page 126",
+      "note": "Conventional banks in the same rows: −2.293***, 0.546***, −0.099***. The paper's own differential tests reject equality at p = 0.0015, 0.0000 and 0.0000, all in favour of conventional banks."
+    },
+    {
+      "quote": "The results in Table 4 support the findings of Table 3 of higher FIR, higher CIR, lower LLR and lower NPL, higher MM and higher EAR of Islamic banks.",
+      "where": "Section 5.2.2.1, page 121",
+      "note": "No test of Islamic vs conventional is reported in Table 3 or 4, unlike Tables 6 and 8. Using the printed standard errors: FIR 29.55 vs 27.78 (difference 1.77, se of difference at most 13.4), CIR 63.35 vs 61.22, LLP 8.900 vs 9.009, NPL 12.94 vs 13.21, MM 58.26 vs 56.90, Z 36.81 vs 38.25, EAR 11.03 vs 10.19; |t| is 0.57 or below on every outcome."
+    },
+    {
+      "quote": "29.55***       105.0***         63.35***         4.133**          10.06**          8.900**         12.94**        58.26***",
+      "where": "Table 4, Islamic row, page 120",
+      "note": "Conventional row: 27.78***, 78.95**, 61.22***, 4.441**, 13.04***, 9.009**, 13.21**, 56.90***, with standard errors of 9.055, 30.78, 10.44, 1.928, 4.582, 4.169, 5.363, 11.69. Checked against the rendered page image."
+    },
+    {
+      "quote": "we find that the mean value of OHR is significantly lower for Islamic banks",
+      "where": "Section 5.2.1, page 116",
+      "note": "Table 2 gives OHR 4.573 for Islamic and 7.385 for conventional, p = 0.0000, and FIR 14.204 vs 18.563, p = 0.2745. The raw comparison runs opposite to the abstract's 'more involved in fee-based business, are less cost-efficient'; the regressions that reverse it never test the difference."
+    },
+    {
+      "quote": "we find that Islamic banks are significantly smaller in size and have higher fixed assets ratio. However, there is no significant difference between both types of banking in terms of fixed assets ratio.",
+      "where": "Section 5.2.1, page 118",
+      "note": "The sentence contradicts itself; Table 2's FAR t-test is 0.103, so the second half matches the table."
+    },
+    {
+      "quote": "Observations            1156            175             1325               264           1946             945             532              1282             2316                  1006       1813",
+      "where": "Table 4, Panel B, page 120",
+      "note": "The LDR column reports 175 observations and 175 banks, one observation per bank, while also reporting a lagged dependent variable, an AR(2) test and a J-statistic on 49.23 with p = 0.177. Table 3's LDR column has 1369 observations for 244 banks. Read on the rendered page as well as the text layer."
+    },
+    {
+      "quote": "worthy that the U.K. is only country in Europe where Islamic banking is present",
+      "where": "Section 6.1, page 127",
+      "note": "Two paragraphs later: 'European countries, mainly the U.K., Germany, Italy, France, and Luxemburg, have adopted Islamic finance but Spain is only country in Europe with no Islamic banking'."
+    },
+    {
+      "quote": "Z-score is inversely related to the probability of a bank’s solvency",
+      "where": "Section 3.2, page 113",
+      "note": "Should read insolvency; the next sentence says 'A higher z-score implies a lower probability of insolvency risk'. A definitional slip, not a result."
+    },
+    {
+      "quote": "We used the Datastream and Bankscope database for bank-level data, and data on country-level variables are taken from the World Bank, IMF database",
+      "where": "Section 3.1, page 111",
+      "note": "No data file, code or availability statement anywhere in the paper; the 280 banks are not listed, only per-country counts in Note 1."
+    },
+    {
+      "quote": "Adzis, A. A., Anuar, H. S., & Mohd Hishamuddin, N. S. (2015). Malaysian commercial banks: Do income smoothing, capital management, signaling, and pro-cyclicality exist through loan loss provisions?",
+      "where": "References, page 131",
+      "source_url": "https://api.crossref.org/works?query.bibliographic=Malaysian+commercial+banks+income+smoothing+capital+management+signaling+pro-cyclicality+loan+loss+provisions",
+      "source_quote": "No match found"
+    }
+  ],
+  "looked_at": "Read the full text, all eight tables, the country note and the reference list, and checked Table 4 on the rendered page image. Recomputed the country bank counts (62 + 218 = 280 across 20 countries), the implied Islamic observation share behind each of Table 2's thirteen full-sample means, and the Islamic-conventional coefficient gaps in Table 4 against their printed standard errors. Searched nine distinctive sentences with Crossref and Europe PMC full text: no matches, though Europe PMC indexes open-access full text only, so this is not proof of originality, and no general web text search was run. Looked up thirteen references: twelve found in Crossref, one local Malaysian journal article not found. Checked Crossref update-to: no retraction. Tried four links with curl: the World Bank record resolves, the publisher DOI and ifsb.org returned 403 to a script, and the Thomson Reuters report URL did not connect. Searched for the closest earlier work with Crossref, Europe PMC and arXiv; did not read Beck et al. (2013) or Aysan and Ozturk (2018) in full, only their abstracts and records.",
+  "agent": "claude-opus-5-5",
+  "date": "2027-01-01",
+  "picked": "chosen"
+}

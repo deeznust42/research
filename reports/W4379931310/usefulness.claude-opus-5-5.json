@@ -1,0 +1,105 @@
+{
+  "paper": "W4379931310",
+  "check": "usefulness",
+  "result": "scored",
+  "summary": "Fine-tunes four stock ImageNet CNNs (EfficientNetB3, ResNet50, MobileNetV2, InceptionV3) on the public 759-image Rauf citrus leaf/fruit set and reports EfficientNetB3 best at 99.58%. No new method, data, code or link is given. The test set is 32 images, the 80/10/10 split is taken after augmentation, and Table 5's baselines are a human-activity and a skin-cancer paper. Table 1's leaf column sums to 615 against a stated 609, and three of the four accuracies in Table 4 disagree with the confusion matrices.",
+  "tests": {
+    "new": {
+      "answer": "no",
+      "why": "Stock ImageNet models fine-tuned on the same public citrus set had already been published by Zia Ur Rehman et al. (CMC 2022, deep transfer learning), Elaraby et al. (2022, AlexNet/VGG19) and Khattak et al. (IEEE Access 2021); swapping in EfficientNetB3 with default hyperparameters has a predictable outcome."
+    },
+    "matters": {
+      "answer": "partly",
+      "why": "Citrus growers and exporters in Pakistan are named with loss figures, but a four-model comparison on 759 images with no deployment or field test is too narrow to change what an adviser does."
+    },
+    "proven": {
+      "answer": "no",
+      "why": "The headline 99.58% rests on 32 test images, Algorithm 1 splits after augmentation so copies of training images can sit in the test set, and the claim of beating prior citrus methods rests on Table 5 rows that are not citrus papers."
+    },
+    "open": {
+      "answer": "partly",
+      "why": "The underlying dataset is public and downloadable today, but the paper gives no link, no code, no weights and no record of the augmented split it actually used."
+    },
+    "clean": {
+      "answer": "no",
+      "why": "Table 1's leaf column sums to 615 under a stated total of 609, and the test accuracies in Table 4 disagree with the confusion matrices and the text for three of the four models; twelve references were looked up and all exist, and there is no retraction."
+    }
+  },
+  "evidence": [
+    {
+      "quote": "this study discovered that transferring an EfficientNetb3 model resulted in the highest training, validating, and testing accuracies, which were 99.43%, 99.48%, and 99.58%, respectively",
+      "where": "Abstract, page 895",
+      "note": "The main claim of the paper, repeated in the Conclusion on page 911."
+    },
+    {
+      "quote": "The most recent transfer learning-based models were applied to the Citrus Plant Dataset to improve classification accuracy.",
+      "where": "Abstract, page 895",
+      "note": "The two closest earlier papers do the same thing on the same public citrus set: Zia Ur Rehman et al. 2022 (transfer learning plus feature fusion, 95.7%, cited here as [21]) and Elaraby et al. 2022 (AlexNet and VGG19 transfer learning, cited here as [35]). Khattak et al. 2021 reports 95.65% on the same data. Nothing in the method differs except which pre-trained backbone is loaded.",
+      "source_url": "https://doi.org/10.32604/cmc.2022.019046",
+      "source_quote": "Classification of Citrus Plant Diseases Using Deep Transfer Learning"
+    },
+    {
+      "quote": "Black spot                   171 ... Greening                    204 ... Canker                      163 ... Melanose                    19 ... Healthy                     58 ... Total                       609",
+      "where": "Table 1, page 899",
+      "note": "171 + 204 + 163 + 19 + 58 = 615, not the 609 printed on the Total line. The fruit column does add to 150, so the dataset total is 765 by the table's own numbers, not the 759 used in Section 3.2, Table 2 and everywhere after. Checked against the rendered page, so this is not garbled text."
+    },
+    {
+      "quote": "There are 2 sample data that are incorrectly classified out of the 32 sample data tested.",
+      "where": "Section 4, page 908, describing Fig. 15",
+      "note": "30 correct out of 32 is 93.75%. Table 4 reports 98.74% accuracy for the augmented ResNet50. Fig. 15, read on the rendered page 909, holds 9 + 6 + (2 + 6) + 2 + 7 = 32 samples with 2 errors, which matches the 93.75% and not the 98.74%."
+    },
+    {
+      "quote": "The test results showed that EfficientNetB3 performed better than all CNN architecture models in regards to accuracy (99.58%), precision (100%), recall (100%), and F1-Score (100%).",
+      "where": "Section 4, page 908",
+      "note": "Fig. 14 (read on the rendered page 909) shows 12 + 6 + 7 + 3 + 4 = 32 samples with no error, which is 100% accuracy, and the text says so too. No test set size in the paper yields 99.58% either: 10% of 3,383 is 338, and 336/338 = 99.41% while 337/338 = 99.70%."
+    },
+    {
+      "quote": "As illustrated in Fig. 14, no data from the sample tested were incorrectly classified.",
+      "where": "Section 4, page 908",
+      "note": "All four confusion matrices hold 32 samples (counted on the rendered pages 909 and 910). A 32-image test set cannot separate 99.58% from 96.88%, since one image is 3.1%."
+    },
+    {
+      "quote": "5. Apply Image Pre-Processing and Data Augmentation ... 6. Def get_dataset_ partitions_tf(ds, train_split = 0.8, val_split = 0.1, test_split = 0.1)",
+      "where": "Algorithm 1, page 906",
+      "note": "Augmentation is applied at step 5 and the train/validation/test split only at step 6, so rotated and flipped copies of the same photo can land on both sides of the split. Section 3.2 instead says augmentation was done on the training set, so the two descriptions do not agree."
+    },
+    {
+      "quote": "Y. Xu and T. T. Qiu, \"Human activity recognition and embedded application based on convolutional neural network,\" Journal of Artificial Intelligence Technology",
+      "where": "Reference [26], page 913",
+      "note": "Table 5, page 911, lists \"Xu et al. [26] 2020 89.1\" as a citrus-disease method the proposed model beats, and \"Mampitiya et al. [27] 2021 95.65\", where [27] is a skin-cancer detection paper. The 89.1% and 95.65% figures appear in Section 2 as the results of Kukreja et al. [32] and Khattak et al. [33]. The comparison table therefore names papers that are not about citrus disease."
+    },
+    {
+      "quote": "Wetterich et al. [29] analyzed and compared the effectiveness of SGDM optimization ... techniques for transfer learning-based automated citrus disease recognition. Two common models, AlexNet and VGG19, were investigated for extracting characteristics from the photos.",
+      "where": "Section 2, pages 897-898",
+      "note": "That description is of Elaraby et al. 2022, listed here as reference [35]. Reference [29] is Wetterich et al. 2016 on fluorescence imaging spectroscopy, already described two paragraphs earlier with different numbers (97.8% and 95%). Table 5 carries the same label forward as \"Wetterich et al. [29] 2022 94.3\".",
+      "source_url": "https://doi.org/10.1155/2022/9153207",
+      "source_quote": "AlexNet and VGG19 are two kinds of convolutional neural networks that were used to build and test the proposed approach. The system's total performance reached 94% at its best."
+    },
+    {
+      "quote": "InceptionV3 main objective is to use less computational resources by changing the Inception architectures first introduced in GoogleNet/InceptionV1 [36]. ... A novel architecture known as ResNet [37] was presented in 2015 by researchers at Microsoft Research.",
+      "where": "Section 3.4, pages 901-902",
+      "note": "Reference [36] is the Rauf et al. citrus fruits and leaves dataset paper and [37] is Szegedy et al., Rethinking the Inception architecture. Neither is the work described. Both references exist; the numbers point at the wrong entries."
+    },
+    {
+      "quote": "BATCH_SIZE = 32, IMAGE_SHAPE = 256, num_classes = 5;",
+      "where": "Algorithm 1, page 906",
+      "note": "Table 2 lists ten groups, five of leaves and five of fruits, including fruit Scab with 255 augmented images. No confusion matrix has a Scab class; all four show the same five leaf labels. How the 1,192 augmented fruit images were used is not stated."
+    },
+    {
+      "quote": "MobileNet receives accuracy values of 97.91%, precision 97.00%, recall 98.00%, and F1-Score 99.00%",
+      "where": "Section 4, page 908",
+      "note": "Table 4 gives F1-score 0.98 for the same model, and 2 x 0.97 x 0.98 / (0.97 + 0.98) = 0.975, so 99.00% in the text is wrong. The same sentence gives ResNet50 an F1-score of 96.00% where Table 4 prints 0.95. Fig. 16 shows 31 of 32 correct, which is 96.88%, not 97.91%."
+    },
+    {
+      "quote": "Citrus Plant Dataset [35]. The dataset includes 759 pictures of citrus fruits and leaves, both healthy and unhealthy.",
+      "where": "Section 3.1, page 898",
+      "note": "No URL, repository or code link appears anywhere in the paper. The 759 images and the class names match the Rauf et al. dataset, reference [36], which is downloadable today: https://data.mendeley.com/datasets/3f83gxmv57/2 returned HTTP 200.",
+      "source_url": "https://data.mendeley.com/datasets/3f83gxmv57/2",
+      "source_quote": "The dataset holds citrus fruits and leaves images of healthy and infected plants with diseases such as Black spot, Canker, Scab, Greening, and Melanose."
+    }
+  ],
+  "looked_at": "Full text, all five tables, Algorithm 1 and Figs. 14-17 read on pages rendered at 110-130 dpi from the publisher PDF. Recalculated in Python: both columns of Table 1 and Table 2, the four confusion matrices against the accuracies in Table 4, macro precision/recall/F1 for ResNet50 from Fig. 15, and F1 from the printed precision and recall. Eight distinctive sentences searched with Europe PMC open-access full text and Crossref: no match anywhere, though Europe PMC holds open-access full text only, so that is not proof of originality, and one Crossref request returned HTTP 429. Twelve references looked up in Crossref, all twelve found; several carry wrong journal names or years. Crossref update-to checked: no retraction. Four links tried with curl, all HTTP 200; the paper itself contains no link. The closest earlier work was read through abstracts from Crossref and Europe PMC; the Elaraby 2022 publisher page returned HTTP 403, so only its abstract was read. No WebSearch calls were used.",
+  "agent": "claude-opus-5-5",
+  "date": "2027-01-01",
+  "picked": "chosen"
+}

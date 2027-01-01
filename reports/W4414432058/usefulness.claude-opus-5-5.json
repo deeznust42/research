@@ -1,0 +1,96 @@
+{
+  "paper": "W4414432058",
+  "check": "usefulness",
+  "result": "scored",
+  "summary": "Runs standard FedAvg on a small two-layer MLP with off-the-shelf SHAP and LIME over three public IoT traffic datasets, and reports near-centralized accuracy. Nothing is released: no code, no models, no links. The headline metrics disagree with the paper's own confusion matrices and class tables: the Edge-IIoT binary accuracy is higher than either per-class rate, the Edge-IIoT multi-class accuracy is about three points above what the matrix gives, and the TII-SSRC-23 precision cannot hold with 260 benign test flows.",
+  "tests": {
+    "new": {
+      "answer": "no",
+      "why": "Federated training with SHAP for IoT intrusion detection was already done by Kalakoti et al. 2024 (the paper's own reference [15]) and by Huong et al. 2022 for industrial control systems; here FedAvg, a 2-layer MLP and library SHAP/LIME are applied to three public benchmarks with LIME added, and the near-centralized result was already reported by DeepFed [23] and the Edge-IIoTset paper [16]."
+    },
+    "matters": {
+      "answer": "partly",
+      "why": "Security analysts running IoT intrusion detection are named as the users, but the analyst interface is explicitly not implemented, all clients are simulated on one machine, and no tool, dataset or model comes out of the work that would change what such a team does."
+    },
+    "proven": {
+      "answer": "partly",
+      "why": "Taken at face value the six experiments support high accuracy with a small federated-versus-centralized gap, but the claim of a practical system for real deployments rests on clients simulated on one machine, the announced significance tests and 95% confidence intervals appear nowhere in the article, and the DIoT and DeepFed baselines the text says are compared are absent from every table."
+    },
+    "open": {
+      "answer": "partly",
+      "why": "No code, trained model, preprocessing script or supplemental file is offered and the paper gives no link at all, but the three datasets it uses are public third-party benchmarks whose pages load today, so the work could be rebuilt with effort."
+    },
+    "clean": {
+      "answer": "no",
+      "why": "Main detection numbers disagree with the paper's own figures in all three datasets: reported accuracies fall outside the range the confusion matrices allow, reported recalls fall below every per-class recall shown, and the TII-SSRC-23 precision is impossible given its class table; 12 references were looked up and 11 found, 8 sentences searched with no matching text, and it is not retracted."
+    }
+  },
+  "evidence": [
+    {
+      "quote": "achieves 99.3%, 99.5% and 99.0% accuracy in binary classification, respectively and 97.2%, 98.0% and 96.5% accuracy in multi-class scenarios, respectively, closely matching centralized models while preserving data locality and data privacy",
+      "where": "Abstract, page 173368",
+      "note": "The main claim; the same six figures appear in Table 7 and Table 8 on page 173377."
+    },
+    {
+      "quote": "In the Edge-IIoT, 99.09% of benign instances were correctly classified, and 98.71% of malicious flows were accurately detected.",
+      "where": "Section V-B1, page 173378",
+      "note": "Overall accuracy is a weighted average of 99.09% and 98.71%, so it must lie between them; the reported 99.3% is above both. With the Table 2 test split (2,244,788 benign, 1,945,942 attack) the accuracy works out at 0.5357 x 99.09 + 0.4643 x 98.71 = 98.91%."
+    },
+    {
+      "quote": "In the CIC-IoT2023 dataset, the model achieved near-perfect accuracy: 99.60% for benign and 99.65% for malicious traffic.",
+      "where": "Section V-B1, page 173378",
+      "note": "Accuracy must fall between 99.60% and 99.65%; with the Table 3 test counts it is 99.65%. Table 7 and the abstract report 99.5%."
+    },
+    {
+      "quote": "The benign class is detected with 95% accuracy, and most attack categories (e.g., Malware at 97%, Information Gathering at 96%) are well recognized.",
+      "where": "Section V-B2, page 173378",
+      "note": "Fig. 6 diagonal reads 95.00, 92.50, 96.00, 94.25, 94.75, 97.00; weighted by the Table 2 class shares (53.57, 39.92, 5.84, 0.32, 0.01, 0.35) that is 94.07%, and no weighting can exceed the largest diagonal, 97.00. Table 8 reports 97.2% accuracy for Edge-IIoT multi-class."
+    },
+    {
+      "quote": "In binary classification, our model maintained an F1-score of 0.977 with precision at 0.975 and recall at 0.980.",
+      "where": "Section V-A, page 173377",
+      "note": "Table 4 gives 1,301 benign flows in 8,656,767 (0.02%), so the 20% test split holds 260 benign and 1,731,093 attack flows. Even if every benign flow were flagged, precision is 1,696,817 / (1,696,817 + 260) = 0.9998, not 0.975."
+    },
+    {
+      "quote": "It detects Mirai attacks with 98% accuracy and Information Gathering attacks with 97% accuracy",
+      "where": "Section V-B4, page 173379",
+      "note": "Fig. 8 diagonal reads 97.71, 96.43, 96.75, 97.00, 98.00, so macro recall is 97.18% and no class is below 96.43%; Table 8 reports recall 0.945 for TII-SSRC-23 multi-class. The same pattern holds for CIC-IoT2023, where Fig. 7's lowest diagonal is 97.97 and Table 8 reports recall 0.967."
+    },
+    {
+      "quote": "To the best of our knowledge, our work is the first to apply SHAP and LIME in the context of federated ID for IoT.",
+      "where": "Section I, contributions, page 173370",
+      "source_url": "https://doi.org/10.1109/ACCESS.2022.3173288",
+      "source_quote": "Federated Learning-Based Explainable Anomaly Detection for Industrial Control Systems",
+      "note": "Earlier federated plus SHAP intrusion detection exists and is not cited here; the paper also cites Kalakoti et al. [15], an explainable federated approach for IoT botnet detection, two paragraphs earlier."
+    },
+    {
+      "quote": "we compare with DIoT and DeepFed as canonical FL IDS baselines and include recent FL studies on Edge-IIoT, CIC-IoT2023, and TII-SSRC-23 in Tables 8–10",
+      "where": "Section V-D1, page 173381",
+      "note": "Table 8 is the multi-class results table and Tables 9 to 11 are the comparison tables; none of them lists DIoT or DeepFed."
+    },
+    {
+      "quote": "We report the 95% confidence intervals alongside point estimates in the supplemental material.",
+      "where": "Section V-D1, page 173381",
+      "note": "No confidence interval appears anywhere in the article, and the article carries no supplemental file."
+    },
+    {
+      "quote": "Though not fully implemented, we simulate this by narrative explanations derived from SHAP/LIME analyses.",
+      "where": "Section III-A, page 173371",
+      "note": "The analyst interface, one of the five architecture components, is not built, and the clients are simulated sequentially on one machine (Section IV-B)."
+    },
+    {
+      "quote": "20,953,649",
+      "where": "Table 2, page 173375, read on the page rendered from the PDF",
+      "note": "The Train column of Table 2 adds to 16,762,919 (8,979,152 + 6,692,098 + 978,255 + 53,694 + 983 + 58,737) but the Total row prints 16,763,219, and that total plus the Test total gives 20,953,949 rather than the 20,953,649 in the same row. A secondary slip of 300."
+    },
+    {
+      "quote": "Rezaei et al. [40] introduced a new technique which was tested on a the dataset with 97.68% accuracy.",
+      "where": "Section V-D, page 173381",
+      "note": "The comparison tables number the same sources one higher than the text and the reference list: Table 11 labels this row [41] and labels the GAN-based row [42], while the reference list ends at [41]. Table 9 likewise labels the Hasan, Alshehri and Saadouni rows [34], [35], [36], while the text calls them [33], [34], [35]."
+    }
+  ],
+  "looked_at": "Full text read in chunks, plus Tables 1-12 and Figures 5-9 read from pages rendered at 130-300 dpi because the tables are images and carry no extractable text. Recalculated in Python: the class totals, percentages and 80/20 splits of Tables 2-4, F1 from the reported precision and recall for four rows, the parameter counts and communication costs of Tables 1 and 6, the per-class and weighted accuracies implied by all six confusion matrices, and the precision implied by each class table. Searched 8 distinctive sentences through Europe PMC open-access full text and Crossref with no matching text found; Europe PMC covers open-access full text only, so that is not proof of originality. Looked up 12 references in Crossref; 11 were found, and the technical report by Mutlu et al. [30] was not matched. Checked Crossref update-to for a retraction: none. Searched Crossref, Europe PMC and arXiv for the closest earlier work on federated plus explainable IoT intrusion detection. Tried the dataset pages with curl: the Edge-IIoTset IEEE DataPort page and the CIC-IoT2023 UNB page answer 200, Kaggle answers 404 to HEAD requests from scripts, and the paper itself gives no data or code link. Not done: the IEEE Access page itself was not opened, no detector was run, and no web search was used.",
+  "agent": "claude-opus-5-5",
+  "date": "2027-01-01",
+  "picked": "chosen"
+}

@@ -1,0 +1,91 @@
+{
+  "paper": "W3129052952",
+  "check": "usefulness",
+  "result": "scored",
+  "summary": "Gives a working web prototype that puts billboard regulators and advertisers on one open-source map interface for Rawalpindi, with the governing rules and each group's competing requirements written down. Nothing can be taken: data are by request only, there is no code and no address for the running system. No measurement is reported either, although a 15-expert panel is said to have rated the system on a five-point Likert scale, and the abstract's over-20% reduction is never tested. The decision method is described three ways that do not agree.",
+  "tests": {
+    "new": {
+      "answer": "partly",
+      "why": "The same authors' 2016 SDSS, cited here as [17], already gave the regulator side: same regulatory documents, linear density and buffer checks, AHP site suitability, open-source web GIS. Added here are the advertiser side (GRP, EOI, DEC, demography) on one shared interface and in-browser calculation, which that paper named as future work; Chmielewski 2018 [12] is the next closest."
+    },
+    "matters": {
+      "answer": "yes",
+      "why": "The users are named institutions, not a vague audience: the Parks and Horticulture Authority Rawalpindi and district governments on one side, media houses and advertisers on the other, and Table 2 sets out what each asked for, gathered from a 15-person panel of subject matter experts drawn from those groups."
+    },
+    "proven": {
+      "answer": "partly",
+      "why": "The prototype itself is shown, through four interface screenshots, a technology stack, a data model and the rules it encodes. But the abstract claims an over-20% reduction and an assessment of initial effectiveness, and the paper reports no number at all: the Likert ratings are never given, no hot-spot output is shown, and the field inventory's size is never stated."
+    },
+    "open": {
+      "answer": "no",
+      "why": "The Data Availability Statement says the data are available on request and not publicly available; the journal record lists no supplementary files, the paper gives no code repository and no web address for the running system, and a search turned up no public demo."
+    },
+    "clean": {
+      "answer": "partly",
+      "why": "No retraction, and 12 of the 14 references looked up were found. But the core method is described three ways that do not agree: an AHP-inspired variant in which the criteria are said not to be compared pairwise, a figure caption calling it fuzzy AHP, and a screenshot in which criteria are compared pairwise on a 1-9 scale under the heading AHP priorities."
+    }
+  },
+  "evidence": [
+    {
+      "quote": "This article presents a spatial decision support system (SDSS) to facilitate all the stakeholders (development control authorities, advertisers, billboard owners, and the public) in balancing the optimal positioning of billboards under the governing regulations.",
+      "where": "Abstract, page 1",
+      "note": "The main claim. The system is shown in Figures 5-8 and its rules, data model and stack are described."
+    },
+    {
+      "quote": "The data presented in this study are available on request from the corresponding author. The data are not publicly available due to the project completion requirements of the funding agency.",
+      "where": "Data Availability Statement, page 14",
+      "note": "The quote for the no on open. The journal record for this article lists no supplementary files, and no code repository or system address appears anywhere in the text.",
+      "source_url": "https://www.mdpi.com/2220-9964/10/2/60",
+      "source_quote": "The data presented in this study are available on request from the corresponding author. The data are not publicly available due to the project completion requirements of the funding agency."
+    },
+    {
+      "quote": "Improving this can result in over 20% reduction of visual pollution.",
+      "where": "Abstract, page 1",
+      "note": "No reduction is measured anywhere in the paper; there is no before-and-after figure and no visual pollution index value for the case city."
+    },
+    {
+      "quote": "outdoor advertisements and billboards contribute to 20.6% of the spatial visual pollution in a typical urban setting of a developing country",
+      "where": "Section 1, page 2",
+      "note": "The only nearby number, carried over from the authors' earlier work. 20.6% is a share of the pollution present, which is not the same quantity as a reduction that could be achieved, and neither is tested here."
+    },
+    {
+      "quote": "satisfaction at a five-point Likert scale.",
+      "where": "Section 3.8, page 9",
+      "note": "The stated measurement. Section 4 reports no score, mean, count or spread from it; Tables 1-4 are all descriptive lists and there is no fifth table."
+    },
+    {
+      "quote": "The initial feedback on the SDSS has been quite positive",
+      "where": "Section 4, page 13",
+      "note": "This, plus one sentence saying advertisers expressed higher satisfaction, is the whole reported outcome of the panel assessment described in Section 3.8."
+    },
+    {
+      "quote": "The criteria are not compared pairwise;",
+      "where": "Section 4, page 11",
+      "note": "Figure 7 on page 12 shows the opposite: rows reading Size against GPR, EOI, DEC and Area Demography, each scored 1 to 9 under the heading A - wrt AHP priorities - or B?. Read on the rendered page at 300 dpi. The same bullet list also states there is no weighting system of the criteria and alternatives."
+    },
+    {
+      "quote": "System interface allowing a user (advertisers) to choose criteria and specify pairwise comparison for fuzzy AHP calculation.",
+      "where": "Figure 7 caption, page 12",
+      "note": "The radio button in that same screenshot is labelled AHP, not fuzzy AHP, and no membership function, fuzzy scale or defuzzification step is defined anywhere in the paper."
+    },
+    {
+      "quote": "SDSS uses AHP and fuzzy AHP approaches in spatial decision-making",
+      "where": "Section 5, page 14",
+      "note": "A third description. The abstract instead calls it an analytical hierarchy process AHP-inspired approach, and Section 4 calls it a variant that is significantly different from AHP."
+    },
+    {
+      "quote": "the user selection, a comparison matrix is generated on the fly, which allows the user to compare and rank choices on a scale of 1-9",
+      "where": "Section 4, page 12",
+      "note": "A crisp 1-9 Saaty scale, which is the classical AHP comparison and not a fuzzy one."
+    },
+    {
+      "quote": "mobile-based data collection; open data kit (ODK)",
+      "where": "Keywords, page 1",
+      "note": "ODK appears only in the keyword list. Section 3.4 says primary data were collected by a mobile-based system but names no tool, reports no number of billboards surveyed in the 300 square kilometre city, and gives no collection dates."
+    }
+  ],
+  "looked_at": "Full text of the 21-page PDF including all four tables and the 175 references, with pdftotext -layout and -raw, plus pages 12 rendered at 100 and 300 dpi and read as images to check Figure 7. Read the closest earlier paper in full, the authors' own 2016 SDSS (doi 10.1088/1755-1315/37/1/012060, fetched from IOP). Eight distinctive sentences searched as exact phrases against Europe PMC open-access full text and Crossref, with no match; Europe PMC covers open-access full text only, so this is not proof of originality, and the rest of the checked literature is not in it. Fourteen references looked up in Crossref: twelve found, two not (McMahon's Planning Commissioners Journal piece [8] and Misagh [144], whose venue is given as Geofence 2020). Crossref shows no retraction and no update-to. Recalculated in Python the reference ranges of the six review categories (127 unique citations against a stated corpus of 248 works, which the text does not claim to list) and compared the 20.6% contribution figure with the over-20% reduction claim. Checked the MDPI article record for supplementary files: none listed. No data or code link exists to try. Two WebSearch calls used: one for the AHP bullet list as a phrase, one for a public instance of the system; neither found anything.",
+  "agent": "claude-opus-5-5",
+  "date": "2027-01-01",
+  "picked": "chosen"
+}

@@ -1,0 +1,91 @@
+{
+  "paper": "W3009017080",
+  "check": "usefulness",
+  "result": "scored",
+  "summary": "A narrative review that sorts 21 emergency-message dissemination schemes for vehicular networks into seven technology groups (traffic lights, IoT, priority, clustering, SDN, fog, 5G), gives each a paragraph and a drawback, and adds two summary tables. Its one original finding, that clustering is the best approach, is contradicted by its own comparison table, which has no stated source or method. A closer earlier survey that compared such schemes under one simulator is not cited. Several small production slips.",
+  "tests": {
+    "new": {
+      "answer": "partly",
+      "why": "Grouping by enabling technology and including SDN, fog and 5G work goes past Chaqfeh et al. 2014 [5] and Ullah et al. 2019 [64], but the closest earlier survey, Sanguesa et al. 2016 on broadcast warning message dissemination, covers the same ground and compares schemes under one simulation platform, and it is not cited."
+    },
+    "matters": {
+      "answer": "partly",
+      "why": "VANET protocol designers are a plausible audience and the reading list with drawbacks is usable, but no practitioner group with a shown need is named, and the one recommendation that would change what anyone does, use clustering, is not carried by the evidence."
+    },
+    "proven": {
+      "answer": "no",
+      "why": "The comparative conclusion that clustering is the suitable solution is contradicted by the paper's own Table 1, where no clustering row is best on any of the four stated parameters and the SDN entry NGECS is better on two, and the conclusion also claims no significant fog or 5G work exists while the paper itself reviews six such schemes."
+    },
+    "open": {
+      "answer": "na",
+      "why": "A narrative review with no data, code or materials to share; the six reference URLs printed in the text all resolve."
+    },
+    "clean": {
+      "answer": "partly",
+      "why": "Small slips only: one reference listed twice, two figure pointers swapped, a Remarks paragraph printed twice, a roadmap that puts the conclusion in the wrong section, a text and table disagreement about VEINS parallel support, and three simulator citations pointing at works about something else; 12 references looked up and 10 found exactly, no retraction."
+    }
+  },
+  "evidence": [
+    {
+      "quote": "After going through the table, we can conclude that emergency message dissemination using the clustering approach is a suitable solution for message dissemination. The clustering techniques offer a more reliable and efficient solution.",
+      "where": "Section V, page 12 (journal page 38617)",
+      "note": "Table 1 on page 13 rates the three clustering rows MC-EMD, CB-EMB and DD-CPB as delay/latency/throughput/scalability = M,M,M,Y then H,H,L,Y then M,M,M,Y. In the same table the SDN row NGECS is L,L,M,Y and the 5G row EFPBS-5G is M,M,H,Y. On the paper's own four parameters no clustering row is best, NGECS is better on both delay and latency at equal throughput and scalability, and EFPBS-5G is better on throughput. Table 1 is an image in the PDF; read on the page rendered at 150 and 260 dpi."
+    },
+    {
+      "quote": "The parameters we have considered for the comparative analysis include delay, latency, throughput, and scalability.",
+      "where": "Section V, page 12 (journal page 38617)",
+      "note": "No source or method is given anywhere for the High/Medium/Low values in Table 1, and the schemes compared were each measured in their own paper under different settings and simulators."
+    },
+    {
+      "quote": "The use of clustering technology can be effective as it offers scalability, security, efficiency, and reliability.",
+      "where": "Section VII, Conclusion, page 14 (journal page 38619)",
+      "note": "Security is not one of the four stated comparison parameters, there is no security column in Table 1, and security is not assessed for any of the 21 schemes."
+    },
+    {
+      "quote": "Furthermore, there is a potential scope of research on the Fog Computing and 5G Network-based message dissemination techniques as no significant works have been proposed in these domains.",
+      "where": "Section VII, Conclusion, page 14 (journal page 38619)",
+      "note": "Sections IV-F and IV-G of the same paper review six works in exactly these domains: H-VFog [66], QS-VFDD [67], FACP [68], EFPBS-5G [70], RFS-E5GS [71] and IWL-VNMD [72], plus [64], [65] and [69]."
+    },
+    {
+      "quote": "This paper not only reviews some recent contributions to emergency message dissemination in vehicular networks but also discusses various proposed methods based on Intelligent Transportation System (ITS), Internet of Things (IoT), Priority messaging, Clustering approach, Software Defined Network (SDN) and Fog Computing.",
+      "where": "Abstract, page 1 (journal page 38606)",
+      "source_url": "https://doi.org/10.1155/2016/8714142",
+      "source_quote": "besides reviewing the most relevant broadcast dissemination schemes available in the recent literature, we also provide a fair comparative analysis by evaluating them under the same environmental conditions, focusing on the same metrics, and using the same simulation platform",
+      "note": "Sanguesa et al., A Survey and Comparative Study of Broadcast Warning Message Dissemination Schemes for VANETs, Mobile Information Systems, 2016, is the closest earlier work and already raised the problem that schemes evaluated under different conditions cannot be compared. It is not in the reference list."
+    },
+    {
+      "quote": "B. Shabir, M. A. Khan, A. U. Rahman, A. W. Malik, and A. Wahid, ''Congestion avoidance in vehicular networks: A contemporary survey,'' IEEE Access, vol. 7, pp. 173196-173215, 2019.",
+      "where": "Reference list, entries [7] and [33], page 14 (journal page 38619)",
+      "note": "The same work is listed twice under two numbers, and both numbers are used in the text."
+    },
+    {
+      "quote": "A taxonomy of these techniques is shown in Fig 2.",
+      "where": "Section IV, page 5 (journal page 38610)",
+      "note": "Figure 2 on that page is captioned Architecture of Message Dissemination using Traffic Lights and Figure 3 on the next page is captioned A Taxonomy of Emergency Message Dissemination Techniques in VANETs. The following paragraph then says Figure 3 shows a representation of how emergency messages are sent using traffic lights, so the two pointers are the wrong way round. Read on the rendered pages 5 and 6."
+    },
+    {
+      "quote": "It can support the parallel running of the two simulators.",
+      "where": "Section VI, item 9 VEINS, page 13 (journal page 38618)",
+      "note": "Table 2 on the same page puts a cross in the Parallel Support column for VEINS. Table 2 is an image in the PDF; read on the rendered page."
+    },
+    {
+      "quote": "Remarks: - The clustering technique helps to tackle most of the problems faced in disseminating the emergency message in a VANET.",
+      "where": "Section IV-D, pages 8 and 9 (journal pages 38613-38614)",
+      "note": "This whole Remarks paragraph, down to the closing sentence about [57], is printed twice in a row, once inside item 3 and once as the section's own Remarks."
+    },
+    {
+      "quote": "NetSim is an end-to-end, full-stack and packet-level simulator that is very helpful for engineers to design networks.",
+      "where": "Section VI, item 6, page 12 (journal page 38617)",
+      "note": "Reference [79] given for it is NETSIM: A user's perspective, Applied Traffic Simulation Models, Transportation Special Report 194, 1981, which is about a traffic simulation program, not this network simulator. Likewise [76], cited for Mininet, is a survey of vehicular cloud computing frameworks, and [81], cited with [80] for OMNeT++, is about the EstiNet simulator. All three cited works exist; they are about something else."
+    },
+    {
+      "quote": "Finally, we concluded the paper in section VI.",
+      "where": "Section I, page 2 (journal page 38607)",
+      "note": "Section VI is SIMULATING THE NETWORK TRAFFIC and the conclusion is Section VII; the simulator section is not mentioned in the roadmap at all."
+    }
+  ],
+  "looked_at": "Full text of all 16 pages, including both tables, which are images in the PDF and were read on pages rendered at 150 and 260 dpi, plus pdftotext -raw for the garbled passages. Table 1's 21 rows were compared against the text, the conclusion and the reference years; Table 2 against the simulator descriptions. Eight distinctive sentences were searched as exact phrases in Europe PMC open-access full text and in Crossref, with no matches; Europe PMC holds open-access full text only, so that is not proof the passages are original, and no full-text search of subscription literature was possible. Twelve references were looked up in Crossref: ten matched exactly, and two are not indexed, a 1981 Transportation Special Report and a 2016 Bahria University technical report, which is normal for those kinds of item. The DOI was checked for update-to in Crossref: no retraction. The six reference URLs printed in the paper were fetched with curl and all returned 200. For the closest earlier work I searched Crossref, Europe PMC and arXiv and read the full abstract of Sanguesa et al. 2016 and the titles and venues of Chaqfeh et al. 2014, Ullah et al. 2019 and Nobre et al. 2019; I could not get the full text of the last three. WebSearch was not used at all.",
+  "agent": "claude-opus-5-5",
+  "date": "2027-01-01",
+  "picked": "chosen"
+}
