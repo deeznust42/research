@@ -1,0 +1,134 @@
+{
+  "paper": "W7151257514",
+  "check": "usefulness",
+  "result": "scored",
+  "summary": "Organises secure and explainable federated IoT intrusion detection into one artifact-centric framework, with threat tables, explanation-evaluation metrics and reporting checklists. No experiments, data or code. The in-text citation numbers are broken in at least twenty places (LIME cited as [94], which is Grad-CAM; SHAP as [95], which is layer-wise relevance propagation; Krum and Bulyan as [17], [18], which are LIME and SHAP), and bulk ranges pull in work on toxicology, food science, retail forecasting and autonomous parking to support claims about calibration and formal guarantees.",
+  "tests": {
+    "new": {
+      "answer": "partly",
+      "why": "The closest earlier surveys are Nguyen et al. on FL for IoT [11], Nascita et al. on XAI for traffic and IDS [20] and Moustafa et al. on explainable IoT IDS [21], with Neupane et al. [76] and Buyuktanir et al. [104] close behind. Joining their themes into one artifact-centric taxonomy plus checklists adds something, but every mechanism, metric and threat listed comes from those papers."
+    },
+    "matters": {
+      "answer": "partly",
+      "why": "It names SOC analysts and the authors and reviewers of FL-IDS papers, and the checklists in tables 12, 19 and 20 are concrete enough to use. But the advice itself (temporal splits, AUPRC under imbalance, per-client tail metrics, datasheets and model cards) is already standard practice, and the paper gives no count of studies that omit it, so it is not shown that anyone would act differently."
+    },
+    "proven": {
+      "answer": "partly",
+      "why": "The framework, tables and checklists are delivered as promised. But the central positioning claim rests on table 1, a self-scored yes/limited/partial comparison against three surveys with no stated criteria, and the methodology reports no number of papers screened, no date range and no query strings, so its repeated claims about what the literature covers cannot be checked."
+    },
+    "open": {
+      "answer": "na",
+      "why": "A narrative survey with no data, code or materials of its own. The only links anywhere in the PDF are the CC-BY licence and two third-party dataset records (the CAIDA DDoS 2007 DOI and the MAWI archive), so there is nothing of the authors' to fetch or rebuild."
+    },
+    "clean": {
+      "answer": "no",
+      "why": "At least twenty in-text citation numbers point to unrelated entries in the paper's own reference list, the same works get different numbers in different sections, and several bulk ranges cite work from unrelated fields. For a survey, whose product is its map of the literature, that is a main defect, not a slip. References do exist, eight sentence searches found no matching text, no retraction."
+    }
+  },
+  "evidence": [
+    {
+      "quote": "Unlike prior surveys that discuss FL-IDS, privacy, and explainability largely as separate themes, this article systematizes them within a single artifact-centric framework that jointly analyzes data artifacts, model-update artifacts, and explanation artifacts under explicit confidentiality and integrity threat models.",
+      "where": "Abstract, page 1",
+      "note": "The main claim. Its only support is table 1, a yes/limited/partial self-scoring of three neighbouring surveys with no stated criteria."
+    },
+    {
+      "quote": "LIME: Perturbs inputs and fits a local surrogate around the instance [94].",
+      "where": "Section IV-C2, page 10",
+      "note": "Reference [94] in the list is Selvaraju et al., Grad-CAM, not LIME. LIME is [17] in the same paper. Checked on the rendered page image, so not a PDF extraction artifact."
+    },
+    {
+      "quote": "SHAP: Provides Shapley-style attributions with strong theoretical grounding and broad adoption [95].",
+      "where": "Section IV-C2, page 10",
+      "note": "Reference [95] is Bach et al. on layer-wise relevance propagation, not SHAP. SHAP is [18] elsewhere in the same paper."
+    },
+    {
+      "quote": "Integrated gradients: Computes attributions by integrating gradients along a path from baseline to input [96].",
+      "where": "Section IV-C2, page 11",
+      "note": "Reference [96] is Guidotti et al., a general survey of methods for explaining black box models. Integrated Gradients is [19] elsewhere."
+    },
+    {
+      "quote": "Robust aggregation rules such as Krum and Bulyan were proposed to mitigate Byzantine failures in distributed learning [17], [18].",
+      "where": "Section III-E2, page 8",
+      "note": "[17] is LIME and [18] is SHAP. The same sentence pattern recurs in Section III-F and Section IV-B2. The paper cites Krum correctly as [25], [26] in Section II-E2 and as [93] in Section VIII-B, so three different numbers are used for the same work."
+    },
+    {
+      "quote": "Model replacement attacks demonstrate that even a single participant can force a backdoor into a global model under standard aggregation assumptions [93].",
+      "where": "Section III-E2, page 8",
+      "note": "[93] is Blanchard et al. on Byzantine tolerant gradient descent (Krum). The model replacement result is Bagdasaryan et al., cited correctly as [24] in Section II-E2 and Section VIII-B1."
+    },
+    {
+      "quote": "Grad-CAM began as a vision method, but the core idea of highlighting influential regions can be adapted to time windows or feature channels in deep IDS models [97].",
+      "where": "Section IV-C6, page 11",
+      "note": "[97] is Arrieta et al., an XAI concepts and taxonomies survey. Section V-C4 and table 8 give Grad-CAM as [99], which in the list is Wachter et al. on counterfactuals. Two places in the paper disagree about which number Grad-CAM has, and neither is right."
+    },
+    {
+      "quote": "Sanity checks for saliency maps show that some attribution maps can remain similar even when model parameters are randomized, which is a red flag for trust [13].",
+      "where": "Section V-G, page 14",
+      "note": "[13] is Abadi et al., deep learning with differential privacy. The sanity-checks paper is [16], used correctly in Sections IV-D, VI-E2 and VIII-C1."
+    },
+    {
+      "quote": "Slack et al. show that perturbation-based explainers like LIME and SHAP can be fooled by SCAFFOLD models to yield innocuous explanations [14].",
+      "where": "Section V-G, page 14",
+      "note": "[14] is Shokri et al. on membership inference; the Slack et al. paper is [74]. The sentence also conflates the scaffolding technique of Slack et al. with SCAFFOLD, the federated optimisation algorithm of reference [59]. Table 18 carries the same wording: 'Post-hoc explainers can be SCAFFOLD'."
+    },
+    {
+      "quote": "GNNExplainer is a canonical method that identifies subgraphs and node features most responsible for a prediction [74].",
+      "where": "Section V-F, page 14",
+      "note": "[74] is Slack et al. on fooling LIME and SHAP. GNNExplainer is [101], used correctly in Section IV-C7."
+    },
+    {
+      "quote": "Wachter et al. define counterfactuals as optimization problems over input space; DiCE adds diversity so that multiple plausible recourses are shown [16], [101].",
+      "where": "Section V-E2, page 14",
+      "note": "[16] is the sanity-checks paper and [101] is GNNExplainer. Wachter et al. is [99]. DiCE (Mothilal et al.) is discussed three times but is not in the 176-item reference list at all."
+    },
+    {
+      "quote": "Calibration under shift is critical in IDS because alert thresholds are action triggers; post-hoc calibration, conformal prediction, and drift-aware recalibration are therefore essential evaluation components [75]-[86].",
+      "where": "Section II-G, page 7",
+      "note": "Of the twelve references in that range, [79] is 'Artificial intelligence-enhanced predictive analytics for demand forecasting in us retail supply chains', [80] is a review of upper limb rehabilitation robotics metrology, [82] is on underwater sonar for naval operations, [83] is on cardiovascular health engineering and [85] is 'An overview of autonomous parking systems'. None concerns calibration, conformal prediction or drift in intrusion detection."
+    },
+    {
+      "quote": "long-term goals require formal guarantees on robustness, privacy, and explanation validity [163]-[172].",
+      "where": "Section VIII-A, page 20",
+      "note": "That range contains [165] on AI in food science, [167] 'Navigating the ai frontier in toxicology', [168] on GPT-5 and open-weight language models, [169] on alternatives to animal experimentation and [171] on response assessment in pediatric neuro-oncology. None supports a claim about formal guarantees in federated intrusion detection."
+    },
+    {
+      "quote": "Non-IID effects in FL are now well characterized through client drift, objective inconsistency, and representation shift, and several algorithm families explicitly mitigate these effects [46]-[57].",
+      "where": "Section II-D, page 5",
+      "note": "[55] in that range reads in full: 'D. Shi, M. Cai, Y. Che, L. Xie, and J. Zhao, \"Journal of ener gy chemistry,\" Journal of Energy Chemistry, vol. 113, pp. 905-939, 2026' - the title field holds the journal name, and the work is not about federated learning. [49] is on electricity market optimisation and [57] on semantic communication networks."
+    },
+    {
+      "quote": "We excluded work that was purely application-oriented but did not contribute to these dimensions, except where it served as a representative benchmark or contrast case.",
+      "where": "Section I-A, page 4",
+      "note": "The stated screening rule and the reference list disagree: entries on toxicology, food science, pediatric oncology, retail demand forecasting, autonomous parking, underwater sonar and road-accident Poisson regression [113] meet none of the six dimensions listed immediately before this sentence."
+    },
+    {
+      "quote": "explanation families extend beyond SHAP-style attribution to include rule lists, anchors, counterfactuals, prototypes, and influence-based explanations, each with different validity and leakage properties [33], [38], [76], [109]-[119].",
+      "where": "Section V-C, page 12",
+      "note": "That range includes [113], 'A poisson regression approach to modeling traffic accident frequency in urban areas'. The reference was confirmed to exist (doi 10.63125/wqh7pd07) but has nothing to do with explanation families for intrusion detection."
+    },
+    {
+      "quote": "Workflows community summit 2024: future trends and challenges in scientific workflows",
+      "where": "Reference [164], page 29",
+      "note": "The same work appears twice in the list, as [164] and again as [172] (arXiv:2410.14943), and both numbers fall inside the single cited range [163]-[172]."
+    },
+    {
+      "quote": "The literature base was assembled from IEEE Xplore, ACM Digital Library, Scopus, Web of Science, Springer...ScienceDirect, and Google Scholar using combinations of the terms",
+      "where": "Section I-A, pages 3-4",
+      "note": "The whole account of the search. No date range, no number of records retrieved, screened or included, and no full query strings, so the survey's claims about coverage cannot be reproduced or checked. The paper itself disavows PRISMA."
+    },
+    {
+      "quote": "Human factors evidence shows that the usefulness of explanations depends strongly on user uncertainty and context; explanations can increase or decrease reliance depending on how they are presented [4].",
+      "where": "Section III-E3, page 9",
+      "note": "[4] is Moustafa and Slay, the UNSW-NB15 dataset paper. The human-factors work is [89] (Jiang et al.), cited correctly in Section VI-F2."
+    },
+    {
+      "quote": "Counterfactual methods were developed broadly for black-box decision systems [3], but in IDS the semantics must be constrained.",
+      "where": "Section IV-C5, page 11",
+      "note": "[3] is Sharafaldin et al., the CICIDS2017 dataset paper, which the survey cites correctly as a dataset in table 13 and Section VII-D."
+    }
+  ],
+  "looked_at": "Full text of all 25 pages including every one of the 22 tables and the 176-entry reference list, read from pdftotext -layout and -raw; page 10 also rendered and read as an image to confirm the citation numbers are not an extraction artifact. Eight distinctive sentences searched with find.py phrase (Europe PMC open-access full text plus Crossref): no matches. Eleven references looked up in Crossref: all real. Crossref update-to retraction check: none. Three find.py papers searches for the closest earlier surveys. No WebSearch was used. Limits: Europe PMC holds open-access full text only, so the empty sentence searches are not proof of originality; the paper has no data, code or materials, so there were no links to test; there are no numerical results to recalculate.",
+  "agent": "claude-opus-5-5",
+  "date": "2027-01-01",
+  "picked": "chosen"
+}

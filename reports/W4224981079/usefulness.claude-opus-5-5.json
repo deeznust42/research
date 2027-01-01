@@ -1,0 +1,104 @@
+{
+  "paper": "W4224981079",
+  "check": "usefulness",
+  "result": "scored",
+  "summary": "Compiles 191 foamed-concrete mixes from seven published papers and reports that bagging, boosting and random forest beat a single SVM at predicting 28-day compressive strength (RF: R2 = 0.96, MAE = 1.84 MPa). The data are on request only and no model, code or settings are given, so nothing can be reused. The 10-fold validation numbers cannot all be right: the reported average MAE for SVR-Adaboost is larger than its average RMSE, which the paper's own Equations (7) and (8) do not allow. The individual SVR R2 is 0.78 in Table 5 and 0.81 in Section 4.2.",
+  "tests": {
+    "new": {
+      "answer": "no",
+      "why": "Abd and Abd (2017) already modelled lightweight foamed concrete strength with SVM and is one of this paper's own data sources, Dao et al. (2020) predicted foamed concrete strength with an ANN at a higher reported R2, and the same individual-versus-ensemble comparison was published for other concretes in 2021 (ref. [30]); the introduction states the outcome in advance."
+    },
+    "matters": {
+      "answer": "partly",
+      "why": "Foamed-concrete mix designers are a real audience and the paper argues lab trials are slow and costly, but no equation, code, settings or data are released, so a reader cannot use any model and nothing would change in practice."
+    },
+    "proven": {
+      "answer": "partly",
+      "why": "The ranking of the models on one random 80/20 split is supported, but the abstract's claim about robustness is not: the cross-validation omits the individual SVR entirely, and under cross-validation RF errors rise to MAE 4.2 MPa from the headline 1.84 MPa, which the abstract does not mention."
+    },
+    "open": {
+      "answer": "no",
+      "why": "The Data Availability Statement is 'The data will be available on request', the MDPI record lists no supplementary files, there is no code, no software is named for the models and no hyperparameters or kernel are reported."
+    },
+    "clean": {
+      "answer": "no",
+      "why": "The reported 10-fold averages for SVR-Adaboost are MAE 5.8 MPa and RMSE 5.6 MPa, and with the paper's own Equations (7) and (8) RMSE can never be below MAE; the individual SVR R2 is also 0.78 in Table 5 and Figure 4a but 0.81 in Section 4.2. Twelve references were looked up, eleven found, and there is no retraction."
+    }
+  },
+  "evidence": [
+    {
+      "quote": "The modified ensemble learner (RF) outperforms all models by yielding a strong correlation of R2 = 0.96 along with the lowest statistical error values of MAE = 1.84 MPa and RMSE = 2.52 MPa",
+      "where": "Abstract, page 1",
+      "note": "The main claim. It matches Table 5 and Figure 5a (R-Square COD 0.96777) on the 39-point hold-out split."
+    },
+    {
+      "quote": "The average value of MAE for SVR-bagging, SVR-Adaboost, and RF are 5.6 MPa, 5.8 MPa, and 4.2 MPa, respectively, as shown in Figure 6b.",
+      "where": "Section 4.3, page 14",
+      "note": "Read with the next quote: for SVR-Adaboost the average MAE (5.8) is above the average RMSE (5.6). With Equations (7) and (8), RMSE is at least MAE for any set of errors, fold by fold, so the fold average of RMSE cannot be below the fold average of MAE."
+    },
+    {
+      "quote": "Figure 6c shows the RMSE values of 10 K-fold validation and gives an average value of 5.7 MPa, 5.6 MPa, and 5.7 MPa for SVR-bagging, SVR-Adaboost, and RF, respectively.",
+      "where": "Section 4.3, page 14",
+      "note": "I read the bars off the rendered page 14 at 400 dpi and averaged them: MAE 5.62, 5.83, 4.23 and RMSE 5.79, 5.65, 5.73, which reproduces the printed averages. On those readings RMSE is below MAE in 10 of the 30 model-fold pairs, for example SVR-bagging fold 9 (MAE 9.55, RMSE 4.55) and SVR-Adaboost fold 1 (MAE 7.1, RMSE 4.9)."
+    },
+    {
+      "quote": "the coefficient of regression R2 is increased from 0.81 for SVR to 0.96 for the SVR-bagging model",
+      "where": "Section 4.2, page 13",
+      "note": "Table 5 gives 0.78 for the individual SVR and Figure 4a prints R-Square (COD) 0.78535; Table 4 gives R = 0.88, and 0.88^2 = 0.774. Conclusion (4) uses the 0.81 baseline (0.96/0.81 = 1.19, '20%') while conclusions (1) and (5) use 0.78 (0.96/0.78 = 1.23, '23%'; 0.91/0.78 = 1.17, '17%')."
+    },
+    {
+      "quote": "Data Availability Statement: The data will be available on request.",
+      "where": "End matter, page 15",
+      "note": "The MDPI article record lists no supplementary files, and the PDF contains no data or code link to try. Nothing could be downloaded.",
+      "source_url": "https://www.mdpi.com/1996-1944/15/9/3166",
+      "source_quote": "Data Availability Statement</h2><div class=\"html-p\">The data will be available on request."
+    },
+    {
+      "quote": "Studies suggest that the ensemble learning model results are more adamant and reliable than individual ML models [39].",
+      "where": "Section 1, page 3",
+      "note": "The paper states the finding it then reports as its result; see also 'The increasing popularity of the ensemble learning approach has been witnessed in the latest prediction modeling studies due to its accuracy in results as compared to individual standard learners' in the same paragraph."
+    },
+    {
+      "quote": "Abd, A.M.; Abd, S.M. Modelling the strength of lightweight foamed concrete using support vector machine (SVM). Case Stud. Constr. Mater. 2017, 6, 8-15.",
+      "where": "Reference [41], page 17",
+      "note": "The closest earlier paper: SVM for the same material, and it is also one of the seven sources of the 191 data points used here. I could not open its full text (publisher page redirects), so I compared titles and scope only.",
+      "source_url": "https://api.crossref.org/works/10.1016/j.cscm.2016.11.002",
+      "source_quote": "Modelling the strength of lightweight foamed concrete using support vector machine (SVM)"
+    },
+    {
+      "quote": "Dao, D.V.; Ly, H.-B.B.; Vu, H.-L.T.L.T.; Le, T.-T.T.; Pham, B.T. Investigation and optimization of the C-ANN structure in predicting the compressive strength of foamed concrete.",
+      "where": "Reference [55], page 17",
+      "note": "Second closest earlier paper, cited here in Table 3: an ANN on foamed concrete reporting a higher test R2 than the 0.96 reported in this paper.",
+      "source_url": "https://api.crossref.org/works/10.3390/ma13051072",
+      "source_quote": "achieving a maximum R2 value of 0.976 on the training part and an R2 of 0.972 on the testing part, using the optimized C-ANN-[3-4-5-1] structure"
+    },
+    {
+      "quote": "Farooq, F.; Ahmed, W.; Akbar, A.; Aslam, F.; Alyousef, R. Predictive modeling for sustainable high-performance concrete from industrial wastes: A comparison and optimization of models using ensemble learners.",
+      "where": "Reference [30], page 16",
+      "note": "Third closest earlier paper, with an overlapping author: the same individual-versus-bagging-and-boosting comparison for concrete strength, one year earlier.",
+      "source_url": "https://api.crossref.org/works/10.1016/j.jclepro.2021.126032",
+      "source_quote": "Predictive modeling for sustainable high-performance concrete from industrial wastes: A comparison and optimization of models using ensemble learners"
+    },
+    {
+      "quote": "the range of R2 values for SVR-Bagging, SVR-Boosting, and RF is 0.84-0.96, 0.82-0.96, and 0.86-0.95, respectively",
+      "where": "Section 4.3, page 14",
+      "note": "The individual SVR is absent from Figure 6 and from the whole cross-validation, so the claim that ensembles improve robustness is never tested against the baseline learner. RF cross-validation MAE (4.2 MPa) is more than twice the headline 1.84 MPa."
+    },
+    {
+      "quote": "The required data to develop the ML models was collected from the experimental results of seven different past published literature [2,13,41-45].",
+      "where": "Section 2.1, page 3",
+      "note": "191 points, split 152 training and 39 testing; 152 + 39 = 191, and 80% of 191 = 152.8, so the split is consistent. Table 1 ranges and Table 2 correlations agree with the signs described in Section 2.2."
+    },
+    {
+      "quote": "Aslam, F.; Farooq, F.; Amin, M.N.; Khan, K.; Waheed, A.; Akbar, A.; Javed, M.F.; Alyousef, R.; Alabdulijabbar, H. Applications of gene expression programming for estimating compressive strength of high-strength concrete. Adv. Civ. Eng. 2020, 2020, 4439-4460.",
+      "where": "Reference [56], page 17",
+      "note": "The paper exists (article 8850535), but the page range 4439-4460 belongs to reference [50], Arab. J. Sci. Eng. 2021, 46, 4439-4460. A small slip in one reference.",
+      "source_url": "https://api.crossref.org/works/10.1155/2020/8850535",
+      "source_quote": "Applications of Gene Expression Programming for Estimating Compressive Strength of High-Strength Concrete"
+    }
+  ],
+  "looked_at": "Full text, all six figures (pages 12, 13 and 14 rendered at 110-400 dpi and read as images), all five tables and the reference list; the fold-by-fold bars of Figure 6b and 6c measured and averaged in Python, and the percentage reductions, the 23/20/17% improvement figures, the 152/39 split and the R-MAE-RMSE relations recalculated; nine distinctive sentences searched with Europe PMC full text and Crossref, all of which returned only this paper (Europe PMC indexes open-access full text only, so this is not proof of originality); twelve references looked up in Crossref, eleven found (Kohavi 1995, an IJCAI conference paper, is not indexed there and was not counted missing); Crossref update-to and Europe PMC checked for a retraction, none found; the MDPI article page checked for supplementary files and the data statement, and the one prior SVM paper on this material could not be opened because the publisher page redirects. No WebSearch calls were used.",
+  "agent": "claude-opus-5-5",
+  "date": "2027-01-01",
+  "picked": "chosen"
+}

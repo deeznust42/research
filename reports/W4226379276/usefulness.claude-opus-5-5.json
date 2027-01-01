@@ -1,0 +1,98 @@
+{
+  "paper": "W4226379276",
+  "check": "usefulness",
+  "result": "scored",
+  "summary": "Gives a 10,000-app permission dataset and working code, and shows that three permissions plus smali size and permission rate reach about 90% accuracy; the released feature table reproduces that (my own 10-fold random forest run: 90.8%). The head-to-head with the baseline is not like-for-like: the baseline table is a 2,130-sample run, the proposed one 10,000 samples, and on rotation forest the proposed set is lower. The paper's own Table 11 shows the unreduced Google permission list scoring higher. The cited dataset link is dead; the code link works.",
+  "tests": {
+    "new": { "answer": "partly", "why": "The closest earlier work is Zhu et al.'s DroidDet (the cited baseline, 22 features) and Li et al.'s SIGPID (22 permissions, >90%); Mahindru and Sangal's 2021 'Identification of Significant Permissions for Efficient Android Malware Detection' (16 permissions, random forest, 97.7% AUC) is not cited. Cutting to three permissions plus two size metrics at the same accuracy is a small but real addition." },
+    "matters": { "answer": "partly", "why": "Section 4.4 names on-device anti-malware modules and app-store screening as users, but only as possibilities; at about 90% accuracy, and with the paper's own Table 11 showing the unreduced Google permission list scoring slightly higher, it is hard to see a practitioner changing what they do." },
+    "proven": { "answer": "partly", "why": "The ~90% accuracy on the authors' own 10,000 apps holds and I reproduced it from the released feature table, but the abstract's claim of outperforming existing techniques rests on Table 10 setting a 2,130-sample baseline run against a 10,000-sample run, and on rotation forest the proposed set is lower than the baseline (86.25% vs 88.26%)." },
+    "open": { "answer": "partly", "why": "The code link [27] works today and holds the 10,000-row feature table, a per-app permission dump for all 10,000 apps and the classifier code, but the dataset link [28] cited in the contributions and in the Data Availability Statement returns 404." },
+    "clean": { "answer": "partly", "why": "Every table average recomputes exactly, Equation (1) holds for all 10,000 released rows, twelve references exist and there is no retraction; but the stated 0.1 importance threshold does not produce the five features chosen, the plus-minus values in Table 10 do not match the per-fold tables, and Table 1 disagrees with the text on two other papers' accuracies." }
+  },
+  "evidence": [
+    {
+      "quote": "the proposed method successfully identifies the 5× most significant features to predict malicious ... The proposed method outperformed the existing techniques by achieving high accuracies of ... malware detection i.e., 89.7% with Support Vector Machine, 89.96% with Random Forest, 86.25% with",
+      "where": "Abstract, page 1",
+      "note": "The main claim. The accuracies themselves recompute exactly from Tables 6-9 (SVM 89.70, rotation forest 86.25, random forest 89.96, naive Bayes 89.52)."
+    },
+    {
+      "quote": "category. In experiments, we applied a similar training and testing strategy technique ... as Zhu et al. [9] to create uniformity.",
+      "where": "Section 3.4, page 9",
+      "note": "Every one of the 20 accuracy values in Table 5 (the baseline) is an exact multiple of 1/213: 85.91 = 183/213, 86.85 = 185/213, 91.55 = 195/213. A 10-fold split of 2,130 apps gives 213 per fold, and 2,130 is the baseline's own dataset size as listed in Table 1. Every accuracy in Tables 6-9 is a multiple of 1/1000, i.e. 10,000 apps. So the two sides of the comparison are different datasets."
+    },
+    {
+      "quote": "of detection accuracies. It is also notable that the proposed scheme achieves a similar set ... of accuracies on SVM and Rotation Forest models as compared to Zhu et al. [9] while",
+      "where": "Section 4.2, page 14",
+      "note": "On rotation forest the proposed feature set is lower than the baseline: 86.25% (Table 7) against 88.26% (Table 5)."
+    },
+    {
+      "quote": "It is also evident that the proposed parameters set has similar detection accuracies while",
+      "where": "Section 4.2, page 16",
+      "note": "Table 11, the unreduced Google dangerous-permission set on the same data, gives random forest 90.93% accuracy and SVM 89.72%, above the proposed set's 89.96% and 89.70%. Reducing the features did not improve accuracy on their own data."
+    },
+    {
+      "quote": "enlist the important permissions (Table 2). We have defined a threshold measure of 0.1 to ... select the most impactful ones by ignoring the permissions that show importance lower",
+      "where": "Section 3.3.1, page 8",
+      "note": "Table 2's 27 importances sum to exactly 1.00000, and only three are at or above 0.1 (READ_PHONE_STATE 0.31892, Smali Size 0.22674, Permission rate 0.20376). Table 3 nonetheless selects five, adding WRITE_EXTERNAL_STORAGE (0.06948) and ACCESS_COARSE_LOCATION (0.05323). Read on the rendered page 8 as well as in the text."
+    },
+    {
+      "quote": "set of features gives the best accuracy ratings of 89.7 ± 0.25%. From Table 10, it is also",
+      "where": "Section 4.2, page 15",
+      "note": "Table 10 gives 89.7 ± 0.9 for the same row. The sample standard deviation of Table 6's ten accuracies is 0.66, so neither figure matches the per-fold data."
+    },
+    {
+      "quote": "Rotation Forest 88.16 ± 1.80 88.4 ± 2.76 88.26 ± 1.73 86.25 ± 1.3 86.24 ± 1.4 86.25 ± 1.25",
+      "where": "Table 10, page 15",
+      "note": "All four proposed means recompute exactly from Tables 6-9 (89.70, 86.25, 89.96, 89.52), but the spreads do not: recomputed sample standard deviations of accuracy are 0.66 (SVM), 0.90 (rotation forest), 1.07 (random forest) and 0.61 (naive Bayes) against the 0.9, 1.25, 1.5 and 1.0 printed. The baseline column's spreads do match its own folds."
+    },
+    {
+      "quote": "features. Random forest classifier was able to achieve the highest accuracy of 91.76% among",
+      "where": "Section 2, page 3",
+      "note": "Table 1 lists 92.94% for the same reference [2]. A secondary number about another paper."
+    },
+    {
+      "quote": "As a result, the DroidSieve scheme achieved 99.44% detection accuracy with zero false",
+      "where": "Section 2, page 4",
+      "note": "Table 1 lists 99.82% for the same reference [11]. A secondary number about another paper."
+    },
+    {
+      "quote": "methodology for malware detection. Fatima et al.’s research is focused on the extraction ... of the application features such as permissions, App components, etc.",
+      "where": "Section 2, page 3",
+      "note": "Table 1's row for Fatima et al. [7] instead lists the features as 'Frequent sub-graphs', which is what the text attributes to Fan et al. [6]."
+    },
+    {
+      "quote": "Figure 4 for Random Forest-based classifier. Finally, the Naive Bayes classifier accuracy can ... be seen in Table 8, where the average detection rate is 89.52% with 89.53% precision and",
+      "where": "Section 4.2, page 12",
+      "note": "The naive Bayes results are in Table 9; Table 8 is random forest. A pointer slip."
+    },
+    {
+      "quote": "The proposed dataset consists of 10,000 samples made up of 5000 samples from each",
+      "where": "Section 3.4, page 9",
+      "source_url": "https://raw.githubusercontent.com/fahadakbar24/android-malware-detection/master/datasets/droid-det.csv",
+      "source_quote": "perm_write,perm_send_sms,perm_read_phone_stats,smali_size,perm_rate,class",
+      "note": "The released table has exactly 10,000 rows, 5,000 benign and 5,000 malicious, matching the paper. On it I ran my own 10-fold check: a 15-tree random forest gave 90.8% mean accuracy and a Gaussian/Bernoulli naive Bayes 87.0%, against the 89.96% and 89.52% reported. The released columns use SEND_SMS where Table 3 lists ACCESS_COARSE_LOCATION; the repository was last pushed in December 2021, before the paper."
+    },
+    {
+      "quote": "where pn is the total amount of permissions requested by the App and ss represents the",
+      "where": "Equation (1), Section 3.3.2, pages 8-9",
+      "note": "Checked against the released table: perm_rate multiplied by smali_size returns a whole number of permissions for all 10,000 rows, so the published formula matches the data."
+    },
+    {
+      "quote": "28.   Malware Dataset. Available online: https://github.com/fahadakbar24/android-malware-detection-dataset (accessed on 22",
+      "where": "Reference [28], page 18",
+      "source_url": "https://api.github.com/repos/fahadakbar24/android-malware-detection-dataset",
+      "source_quote": "{\"message\":\"Not Found\",\"documentation_url\":\"https://docs.github.com/rest/repos/repos#get-a-repository\",\"status\":\"404\"}",
+      "note": "The link cited for the dataset in the contributions list and in the Data Availability Statement returns 404, and no repository of that name is listed for that account. The code link [27] and the Google Play API link [32] both return 200."
+    },
+    {
+      "quote": "Manual collection of a new ~10,000 malware and benign APKs dataset, publicly available at GitHub [27].",
+      "where": "Section 1, page 3",
+      "note": "Link [27] does work, and besides the code it holds a 15 MB per-app record with the package name, category and full permission list for all 10,000 apps, so the dataset is largely rebuildable from it even though [28] is dead."
+    }
+  ],
+  "looked_at": "Full text, all eleven tables, the figures and the reference list; pages 8 and 9 rendered and read as images to confirm Tables 2, 3 and 4. Recomputed every mean and standard deviation in Tables 5-9, every F1 from precision and sensitivity, the 77.2% reduction and the 88%/20% feature-usage shares, and inferred each test-set size from the denominators. Downloaded the released 10,000-row feature table and ran my own 10-fold naive Bayes and random forest on it, and checked Equation (1) on all 10,000 rows. Tried all four data, code and tool links. Eight distinctive sentences searched, with no match found; Europe PMC covers open-access full text only and Crossref only titles and abstracts, so that is not proof the text is original. Twelve references looked up and all twelve found, Crossref retraction check (none), three related-work searches and one web search about the baseline's published numbers. The baseline paper itself is paywalled, so the 2,130-sample reading of Table 5 rests on the denominators plus the baseline's abstract and this paper's own Table 1.",
+  "agent": "claude-opus-5-5",
+  "date": "2027-01-01",
+  "picked": "chosen"
+}

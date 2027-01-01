@@ -1,0 +1,83 @@
+{
+  "paper": "W4317506512",
+  "check": "usefulness",
+  "result": "scored",
+  "summary": "Gives an EV-specific reference catalogue with 160 references: 17 sensors mapped to three sustainability goals, 12 threat classes illustrated with real incidents, and 35 named controls, drawn together in three taxonomy figures. Nothing is measured: the abstract's promise to measure the impact of threats on sustainability goals and to detail how far controls mitigate them yields no metric, score or scale anywhere in thirty pages. Several supporting facts do not match the source cited for them, including a US road-death count reported as a count of accidents.",
+  "tests": {
+    "new": {
+      "answer": "partly",
+      "why": "The sensor, threat and defence material restates earlier surveys (El-Rewini et al. 2020 on vehicular sensor attacks, Kim et al. 2021 on AV attacks and defence, and Pham and Xiong's 184-paper Computers and Security survey, which is not cited); the added sustainability layer collects EV-specific incidents, but it is joined to threats by a transitive step whose outcome was not in doubt."
+    },
+    "matters": {
+      "answer": "partly",
+      "why": "EV manufacturers are named and Section 1.2 gives them a concrete use, directing budget toward security-hardened sensors for a chosen goal, but the taxonomy carries no weights, ranks or severities, so it cannot say which sensor or control to fund first, and the closing audience is the generic industry professionals and academic institutions."
+    },
+    "proven": {
+      "answer": "partly",
+      "why": "The three taxonomies are in Figures 2, 5 and 6 and can be read off as described, but two of the abstract's three stated contributions, measuring the impact of threats and detailing the extent of mitigation, produce no metric, score or scale anywhere, and the one original finding, high-risk vulnerabilities in a charging app, comes with no method, tool or data."
+    },
+    "open": {
+      "answer": "na",
+      "why": "It is a literature survey with nothing to share: the Data Availability Statement reads Not applicable, no dataset, code or materials are promised anywhere, and the article itself is free to read under CC BY at the publisher link, which works."
+    },
+    "clean": {
+      "answer": "partly",
+      "why": "Eleven references looked up all exist, there is no retraction, the headline counts of 17 sensors, 12 threats and 35 controls match the figures, and eight distinctive sentences returned no matching text; but a US road-death count is given as a count of accidents, a CO2 saving is credited to a source concluding the opposite, and Table 1 contradicts this paper's own sentence about one study."
+    }
+  },
+  "evidence": [
+    {
+      "quote": "Second, this research measures the impact of cybersecurity threats on EVs and correspondingly to their sustainability goals. Third, it details the extent to which specific security controls can mitigate these threats",
+      "where": "Abstract, page 1",
+      "note": "Main claim. Searching the full text for severity, CVSS, risk score, quantif and metric returns nothing; there is no table of impacts, no ordinal high/medium/low scale and no number attached to any threat or control. Section 4 names 12 threats and Section 5 names 35 controls, each as prose plus a figure, with no measurement of either."
+    },
+    {
+      "quote": "The research proposes a novel sustainability-sensors-threats-controls taxonomy that firstly provides a benchmark for measuring the level of achievement in meeting sustainability goals by the types of sensors deployed in an EV. Second, it describes how much effort needs to be allocated for defending against cyber threats that a sensor presents.",
+      "where": "Section 1.4 Contribution, page 3",
+      "note": "The stated novelty is a benchmark and an effort allocation. Figure 2 is an unweighted list of 17 sensor names under eight subgoals, and Figure 6 an unweighted list of 35 control names; neither assigns a level, a weight or an amount of effort, so no benchmark exists in the paper. Read on the rendered page 3."
+    },
+    {
+      "quote": "In 2021, 42,915 road accidents occurred in the USA alone [33]. These accidents cause severe injury to not only vehicle passengers and drivers but also pedestrians passing by [34].",
+      "where": "Section 3.1.1, page 6",
+      "source_url": "https://crashstats.nhtsa.dot.gov/Api/Public/ViewPublication/813283",
+      "source_quote": "A statistical projection of traffic fatalities for 2021 shows that an estimated 42,915 people died in motor vehicle traffic crashes nationwide.",
+      "note": "42,915 is the NHTSA early estimate of people who died in US traffic crashes in 2021, not a count of accidents; the US records several million crashes a year, so the figure is off by more than two orders of magnitude for the quantity named. Reference [33] is Salman and Alzaatreh, Market Basket Analysis of Chicago Road Accidents (ASET, February 2022), a Chicago study published before the NHTSA estimate of April 2022, so it cannot be the source of this number."
+    },
+    {
+      "quote": "Just one electric car saves an average amount of 1.5 million grams of CO2 per year. This is approximately equivalent to four return flights from Barcelona to London. An increasing percentage of EVs can cause a significant drop in harmful emissions [56].",
+      "where": "Section 3.2.3, page 8",
+      "source_url": "https://www.mdpi.com/2032-6653/12/3/138",
+      "source_quote": "It is determined that grids, which use a high fraction of coal as their primary energy source, will actually increase the carbon dioxide emissions; while grids that use a high fraction of renewables",
+      "note": "Reference [56] is Michaelides, Primary Energy Use and Environmental Effects of Electric Vehicles. I downloaded its full text and searched it: it contains no occurrence of Barcelona, return flight, flights or 1.5 million, and its stated conclusion is that on coal-heavy grids EVs increase CO2 emissions, the opposite of the sentence it is cited for."
+    },
+    {
+      "quote": "Bathla et al. [23] surveyed smart vehicles and highlighted their practical applications, current challenges, and future opportunities.",
+      "where": "Section 2, page 4",
+      "note": "Table 1 on page 3 marks the same study, Bathla et al. [23], with a cross under both Applications and Open Issues, while this sentence says it covers practical applications, current challenges and future opportunities; reference [23] is itself titled Autonomous Vehicles and Intelligent Automation: Applications, Challenges, and Opportunities. Table 1 read on the rendered page 3, where the marks are ticks and crosses."
+    },
+    {
+      "quote": "For instance, EV-go is a charging application that utilizes multiple permissions including location, storage, and camera. On analyzing, we found that the application contains high-risk vulnerabilities that if exploited can lead to the disclosure of user's personal data.",
+      "where": "Section 6, page 22",
+      "note": "This is the only first-hand finding in the paper. No tool, version, date, method, vulnerability identifier or result table is given for it anywhere, and Section 1.3 Methodology describes only a survey of the literature."
+    },
+    {
+      "quote": "In April 2018, Tesla recalled over 123,000 vehicles due to a potential defect in the driver's side airbag inflator that could cause it to deploy unexpectedly [73].",
+      "where": "Section 4, page 11",
+      "note": "Reference [73] in the list is titled Tesla Voluntarily Recalls 123,000 Model S Cars over Faulty Steering Component, and is dated 2018 with a 29 March CNBC link, so the cited source names a steering component and an earlier month than the sentence it supports."
+    },
+    {
+      "quote": "To securely integrate these third-party applications, pre-penetration testing and vulnerability assessment is recommended [125].",
+      "where": "Section 5.3, page 19",
+      "note": "Reference [125] is Noori and Tatari, Development of an agent-based model for regional market penetration projections of electric vehicles in the USA (Energy, 2016), which is about market penetration of EVs, not penetration testing. Reference [123], Hossin and Sulaiman, A review on evaluation metrics for data classification evaluations, is likewise cited in Section 5.2 for sorting EV data into secret, confidential, sensitive and unclassified, which that paper does not cover."
+    },
+    {
+      "quote": "To the best of our knowledge, this is the first systematic analysis that addresses the limitations of current works.",
+      "where": "Section 2, page 4",
+      "note": "Section 1.3 Methodology is the only account of how the survey was done and reports no databases searched, no search strings, no inclusion or exclusion criteria and no count of papers screened. Pham and Xiong's Computers and Security survey of 184 CAV papers (2000-2020), which maps attacks to targeted components and to countermeasures, is not cited or compared in Table 1."
+    }
+  ],
+  "looked_at": "All 30 pages of the PDF including Table 1, all seven figures, the abbreviations and the full 160-item reference list, with pages 3 and 6 rendered and read as images to confirm Table 1's ticks and crosses and the text under Figure 2 (the PDF carries an invisible second text layer from an earlier draft, which is why pdftotext shows some paragraphs twice; the printed pages are clean). Recounted the headline totals against the figures: 17 sensors, 12 threat subsections, 35 control leaves, all matching. Eight distinctive sentences searched as exact phrases in Europe PMC open-access full text and Crossref: no match, which is not proof of originality since Europe PMC indexes open-access full text only and I had no general web index for this check. Eleven references looked up in Crossref, all found. Retraction checked in Crossref: none. Downloaded and searched the full text of reference [56] and checked reference [73]'s own title against the sentence citing it. Tried six cited links with curl: four answered 200, the McKinsey link failed on this machine and the IEA link returned 403, neither of which I can tell apart from blocking. Two WebSearch calls used, on the NHTSA 2021 figure and on the CO2 sentence; the second was inconclusive, so I report only that the cited source does not contain the claim, not where the wording came from.",
+  "agent": "claude-opus-5-5",
+  "date": "2027-01-01",
+  "picked": "chosen"
+}
