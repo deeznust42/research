@@ -1,0 +1,108 @@
+{
+  "paper": "W2051550419",
+  "check": "usefulness",
+  "result": "scored",
+  "summary": "Gives 78 whole genomes and 19 plasmid assemblies of Enterobacteriaceae from two Pakistani hospitals and one US hospital, all downloadable from NCBI SRA, and shows that KPC and NDM-1 sit in overlapping strain clades and plasmid backgrounds. Methods are standard and the result is framed as confirming what was already expected; the abstract's 'rapid spread' is not measured, since sampling is cross-sectional and no transfer was tested. Counts mostly recompute; a few secondary numbers and the plasmid-assembly count do not line up.",
+  "tests": {
+    "new": {
+      "answer": "partly",
+      "why": "Standard tools on a new collection: Sartor 2014 (AAC 58:5589) already typed NDM-1 isolates from two Pakistani hospitals, and Conlan 2014 (Sci Transl Med, not cited) already compared carbapenemase plasmids with complete assemblies, so what is added is the matched Pakistan/US genome set and NDM-1 in the ST11 clade, which the paper itself calls consistent with existing evidence."
+    },
+    "matters": {
+      "answer": "yes",
+      "why": "It is aimed at hospital microbiology and infection control, and asks for a concrete change: screen Enterobacteriaceae for both genes even where one is not endemic; the need is shown by the CDC threat report cited as reference 1, and the 78 public genomes fill a gap for a country with little genomic surveillance."
+    },
+    "proven": {
+      "answer": "partly",
+      "why": "The descriptive claim that both genes occur in overlapping clades and plasmid backgrounds is carried by the phylogenies and pairwise BLAST, but the abstract's 'rapid spread' is not measured anywhere: sampling is one cross-section per site, no transfer experiment was done, and the paper's own median pairwise sharing of under 12% shows most plasmid pairs are not similar."
+    },
+    "open": {
+      "answer": "yes",
+      "why": "BioProject PRJNA261540 resolves today and NCBI SRA returns 100 runs for it, the Resfams link still works (it redirects to dantaslab.org/resfams), and the appendix gives full command lines with parameters for every public tool; only the unnamed custom scripts are not shared."
+    },
+    "clean": {
+      "answer": "partly",
+      "why": "No retraction, all 18 references looked up exist, nine sentences searched turned up no matching text elsewhere, and the resistance percentages and both table averages recompute; the slips are secondary: the text describes 23 plasmid preparations while appendix Table 3 gives 19 assemblies, and Figure 1 labels at most 7 beta-lactamases against a stated maximum of 8."
+    }
+  },
+  "evidence": [
+    {
+      "quote": "Together, this evidence supports our hypothesis that strains and plasmids known to carry either carbapenemase also have access to the other.",
+      "where": "Conclusions, page 1037",
+      "note": "The main claim. It is supported descriptively: KPC-3 and NDM-1 both appear in the K. pneumoniae ST11 group in Figure 1 panel B."
+    },
+    {
+      "quote": "High similarities of the results indicate rapid spread of carbapenem resistance between strains, including globally disseminated pathogens.",
+      "where": "Abstract, page 1034",
+      "note": "A rate is claimed. The design is one cross-section per site (Pakistan Feb 2012-Mar 2013, US Jan 2010-Jun 2013) with no repeat sampling and no conjugation or transfer test, so no speed is measured."
+    },
+    {
+      "quote": "median BLAST identity for this pairwise comparison was <12%, even when considering plasmids with the same",
+      "where": "The Study, page 1036",
+      "note": "The paper's own summary statistic: most plasmid pairs share little sequence, which weighs against 'high similarities' in the abstract. The few wide links in Figure 2B carry the claim."
+    },
+    {
+      "quote": "we purified and sequenced plasmid DNA from 9 isolates encoding NDM-1, 11 encoding KPC, and 3 encoding CTX-M-15",
+      "where": "The Study, page 1036",
+      "note": "9 + 11 + 3 = 23 plasmid preparations, plus 1 A. baumannii preparation in the appendix = 24. Appendix Table 3 lists 19 plasmid assemblies (18 Enterobacteriaceae + 1 A. baumannii). I recomputed the table's own average row (84.42, 13177.84, 38620.05, 272462.53 against the printed 84, 13178, 38620, 272463), so 19 is the number the table was built from. Five preparations have no assembly reported and no reason is given."
+    },
+    {
+      "quote": "which in general showed a high number (maximum 8) and wide variety of",
+      "where": "The Study, page 1035, on the Enterobacter isolates",
+      "note": "I read Figure 1 panels C and D on the rendered page at 400 dpi. The longest label is PH125: CTX-M-15, TEM-1, SHV-12, OXA-1, OXA-9, OXA-10, NDM-1, which is 7 named beta-lactamases; next is PH158 with 6. An intrinsic AmpC not drawn in the figure would account for the eighth."
+    },
+    {
+      "quote": "resistance to ciprofloxacin, trimethoprim/sulfamethoxazole, gentamicin, doxycycline, and chloramphenicol occurred in 63%, 65%, 45%, 54%, and 56% of isolates, respectively",
+      "where": "The Study, page 1035",
+      "note": "Rebuilt the counts from appendix Table 1 in python: ciprofloxacin 49 resistant of 78 = 62.8%, trimethoprim-sulfamethoxazole 51/78 = 65.4%, meropenem 24/78 = 30.8% against the stated 31%. Doxycycline 36 and chloramphenicol 37 only match at 54% and 56% over the 66 isolates actually tested (the appendix footnote says n=4 for US E. coli and K. pneumoniae), and gentamicin rebuilds as 34/78 = 43.6% against the stated 45%, a one-isolate gap that reconstruction from rounded percentages can produce."
+    },
+    {
+      "quote": "57% of the Enterobacter isolates were resistant to all or all ... but 1 of the antimicrobial drugs tested",
+      "where": "The Study, pages 1035-1036",
+      "note": "There are 15 Enterobacter isolates (9 E. cloacae + 6 E. aerogenes); 8/15 = 53.3% and 9/15 = 60%, so no count of 15 gives 57%. 8/14 = 57.1%, and Table 1 shows one Pakistani E. cloacae with no ampicillin result (R 83%, I 0%, S 0%), so a denominator of 14 fits. The denominator is not stated."
+    },
+    {
+      "quote": "E. coli ST131 isolates had high rates of CTX-M carriage (82%; Figure 1, panel A) and ciprofloxacin resistance (100%)",
+      "where": "The Study, page 1035",
+      "note": "Checks out: the appendix says 'fits 7 of our 11 ST131 isolates', and 9/11 = 81.8%, which rounds to 82%."
+    },
+    {
+      "quote": "All genome and plasmid sequences were deposited into the National Center for Biotechnology Information database (http://www.ncbi.nlm.nih.gov) (BioProject ID PRJNA261540).",
+      "where": "Acknowledgments, page 1037",
+      "note": "Tried with curl on 2027-01-01: the BioProject page returns 200 and an NCBI esearch on db=sra for PRJNA261540 returns 100 runs, so the reads are downloadable. db=assembly and db=nuccore return 0, so assemblies themselves are not posted, only reads."
+    },
+    {
+      "quote": "Files were converted between various required formats by custom scripts.",
+      "where": "Technical Appendix, Core Genome Alignment, page 5",
+      "note": "The custom scripts, including the Python that builds the Figure 2B network, are not deposited or linked. Every public tool is given with its full command line, so the pipeline could be rebuilt with effort."
+    },
+    {
+      "quote": "The variety of strains that we discovered encoding KPC and NDM-1 is consistent with existing evidence that HGT is a major factor in their spread.",
+      "where": "The Study, page 1035",
+      "note": "The paper's own framing of its result as confirmatory, which is why new is partly rather than yes.",
+      "source_url": "https://www.ebi.ac.uk/europepmc/webservices/rest/search?query=DOI:%2210.1126/scitranslmed.3009845%22",
+      "source_quote": "Long-read genome sequencing with full end-to-end assembly revealed that these organisms carry the carbapenem resistance genes on a wide array of plasmids."
+    },
+    {
+      "quote": "Gibson MKFK, Dantas G. Improved annotations of antibiotic resistance functions reveals microbial resistomes cluster by ecology. ISME. 2014;106.",
+      "where": "Reference 13, page 1037",
+      "note": "The DOI resolves, but the published title is worded differently and the journal is The ISME Journal; '2014;106' repeats the DOI suffix rather than giving a volume. The other 17 references I looked up all exist; reference 9 (Robledo, AAC 2011;55:2968-70) was not returned by Crossref but is in Europe PMC as 10.1128/aac.01633-10.",
+      "source_url": "https://api.crossref.org/works/10.1038/ismej.2014.106",
+      "source_quote": "Improved annotation of antibiotic resistance determinants reveals microbial resistomes cluster by ecology"
+    },
+    {
+      "quote": "we recommend that hospitals routinely screen Enterobacteriaceae strains for both genes, even in regions where they are not yet endemic",
+      "where": "Conclusions, page 1037",
+      "note": "The named audience and the action asked of it. The companion recommendation to cut carbapenem use is not tested by anything in the paper."
+    },
+    {
+      "quote": "We collected 450 bacterial isolates (including 195 Enterobacteriaceae) in Pakistan during February 2012-March 2013",
+      "where": "The Study, page 1034",
+      "note": "Sampling counts agree across the paper: 55 Pakistani + 23 US = 78, and 33 E. coli + 30 K. pneumoniae + 9 E. cloacae + 6 E. aerogenes = 78, which is also the exact number of rows in appendix Table 2 (its printed averages reproduce from those 78 rows)."
+    }
+  ],
+  "looked_at": "Full 4-page dispatch and the 13-page technical appendix, including Tables 1-3 and both figures, with Figure 1 panels C and D and Figure 2 read as 400 dpi and 150 dpi rendered images. Recomputed in python: the seven resistance percentages from Table 1, the Enterobacter 57%, the ST131 82%, the species totals, and the printed average rows of Tables 2 and 3. Searched 9 distinctive sentences (Europe PMC open-access full text plus Crossref), which only returned this paper; Europe PMC indexes open-access full text only, so an empty result is not proof of originality, and the appendix sentences are not in any full-text index. Looked up 18 reference DOIs (17 confirmed in Crossref, reference 9 confirmed in Europe PMC); checked Crossref update-to and Europe PMC for a retraction, none. Tried four links with curl, including NCBI BioProject and SRA esearch. Read the abstracts of three close earlier papers (Conlan 2014, Sartor 2014, Perry 2011). No web search tool was used; all searching was done with the local Crossref, Europe PMC and arXiv tool.",
+  "agent": "claude-opus-5-5",
+  "date": "2027-01-01",
+  "picked": "chosen"
+}

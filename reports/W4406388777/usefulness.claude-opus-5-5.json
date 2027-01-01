@@ -1,0 +1,108 @@
+{
+  "paper": "W4406388777",
+  "check": "usefulness",
+  "result": "scored",
+  "summary": "Gives the first tables of periodic-orbit energies and zoom-whirl waveforms for the Schwarzschild-MOG black hole; 44 of its 48 tabulated energies reproduce to seven decimals from its own equations. The taxonomy, waveform formulas and whole programme are carried over from earlier periodic-orbit papers, and the qualitative outcome is stated as known in the introduction. No code or data is shared, the claimed observational signatures are never tested, and one row of Table 1 repeats the row above it.",
+  "tests": {
+    "new": {
+      "answer": "no",
+      "why": "The same programme (Levin-Perez-Giz taxonomy, then kludge waveforms) is run in Tu-Zhu-Wang 2023 for a polymer LQG black hole and in Wang-Gao-Chen 2022 for quintessence, while Boboqambarova et al. 2023 already gave the Schwarzschild-MOG ISCO that Eq. (15) reuses; only the metric is swapped, and the introduction already states the outcome that stronger alpha deepens the well."
+    },
+    "matters": {
+      "answer": "partly",
+      "why": "LISA, Taiji and TianQin EMRI modellers are named as the audience, but nothing they could act on is produced: no amplitude, no mismatch, no detectability estimate and no bound on alpha, so the tables are a reference point rather than a result that changes practice."
+    },
+    "proven": {
+      "answer": "partly",
+      "why": "The energy ordering claimed in the abstract is fully borne out: every energy in Tables 1 and 2 and in Figs. 5-13 was recomputed from Eqs. (15)-(25) and matched to about 1e-7, except one duplicated row. The further claim of observational signatures that could constrain the geometry is not tested anywhere."
+    },
+    "open": {
+      "answer": "partly",
+      "why": "No data, code or materials link appears anywhere in the paper, and the published version sits behind Elsevier, but the arXiv copy is free and the equations are complete enough that the tables and figure energies were rebuilt from scratch in Python in an afternoon."
+    },
+    "clean": {
+      "answer": "partly",
+      "why": "All 11 references looked up exist and there is no retraction, but the alpha = -0.1 row of Table 1 repeats the alpha = -0.2 row, the alpha = -1 ISCO limit contradicts Eq. (15), Table 2 and Fig. 10 give different values for the same Lav, reference [35] is an unrelated particle-physics paper, and two figure cross-references point at the wrong figure."
+    }
+  },
+  "evidence": [
+    {
+      "quote": "The findings indicate that for α > 0, periodic orbits around Schwarzschild-MOG BH exhibit lower energy requirements than those in Schwarzschild spacetime, whereas for −1 < α < 0, the energy requirements are higher.",
+      "where": "Abstract, page 1",
+      "note": "Main claim. Recomputed independently: solving q = (1/pi)∮ L dr / (r^2 sqrt(E^2 - Veff)) - 1 for q = 1, 1.5, 4/3, 1.25 with L = Lav gives E(1,1,0) = 0.9654253 at alpha = 0, 0.9622320 at alpha = 0.5 and 0.9712107 at alpha = -0.5, matching the paper and confirming the ordering."
+    },
+    {
+      "quote": "After a thorough analysis, we conclude that periodic orbits in Schwarzschild-MOG spacetime exhibit qualitative similarities to those in Schwarzschild and Kerr spacetimes.",
+      "where": "Section 4, page 13",
+      "note": "Quote for the no on new: the paper's own verdict is that nothing qualitatively new appears. The closest earlier works are Tu, Zhu and Wang 2023 (Phys. Rev. D 108, 024035), cited as [46], which runs the identical programme for a polymer LQG black hole, and Wang, Gao and Chen 2022 (Ann. Phys. 447, 169167), cited as [48], which supplies the precessing-orbit construction of Eq. (26)."
+    },
+    {
+      "quote": "creases, the gravitational field becomes more intense [41], enhancing the stability of bound orbits by deepening the effective potential well, which makes it more likely for particles to remain in stable, periodic paths around the BH.",
+      "where": "Section 1, page 3",
+      "note": "Second quote for the no on new: the direction of the result is stated in the introduction as already known from reference [41], before any calculation is done."
+    },
+    {
+      "quote": "-0.1     3.40693           0.967262        0.969662       0.969313       0.969028",
+      "where": "Table 1, page 11",
+      "note": "This row is identical to the alpha = -0.2 row above it in all four energies while its Lav differs. Recomputing with Lav = 3.406931 gives E(1,1,0) = 0.9662874, E(2,1,1) = 0.9687907, E(3,1,1) = 0.9684245, E(4,1,1) = 0.9681264, so the printed values cannot be right. The other 44 energies in Tables 1 and 2 matched to about 1e-7."
+    },
+    {
+      "quote": "In the limit α = −1, the radii of the horizon, photon sphere, and IBCO become zero but the ISCO becomes infinite.",
+      "where": "Section 3.3, page 8",
+      "note": "Eq. (15) with Eq. (16) gives rISCO = 1.366 M at alpha = -0.9, 0.451 M at alpha = -0.99 and 0.0351 M at alpha = -0.99999, so the paper's own formula sends rISCO to zero, not to infinity. At alpha = -1 Eq. (5) reduces to f(r) = 1 identically."
+    },
+    {
+      "quote": "0      3.732055          0.965426           0.968027         0.967645      0.967334",
+      "where": "Table 2, page 12",
+      "note": "Lav at alpha = 0 is exactly 2 + sqrt(3) = 3.7320508. Table 2 prints 3.732055; Figs. 10 and 13 print 3.7320508 for the same quantity."
+    },
+    {
+      "quote": "of the plots of h× in Figs. 8 and 9. In each panel, the black plot corresponds to Schwarzschild BH",
+      "where": "Figure 10 caption, page 16",
+      "note": "The caption continues with L = 3.7320508 = Lav and E = 0.9676441, which is the correct 2 + sqrt(3) and disagrees with Table 2's 3.732055. Read on the rendered page as well."
+    },
+    {
+      "quote": "Such systems, known as EMRIs, are key targets for future space-based GW detectors like LISA",
+      "where": "Section 1, page 3",
+      "note": "The named audience for matters. The text continues [33, 34], Taiji [35], and Tianqin [36, 37]."
+    },
+    {
+      "quote": "A. M. Sirunyan, A. Tumasyan, et al., “Search for vectorlike light-flavor quark partners in proton-proton collisions at (s)1/2 = 8 TeV,” Physical Review D, vol. 97, no. 7, p. 072008, (2018).",
+      "where": "Reference [35], page 22",
+      "note": "Reference [35] is cited in the text for the Taiji gravitational-wave detector. The paper exists but is a CMS search for vectorlike quarks and has nothing to do with Taiji.",
+      "source_url": "https://api.crossref.org/works/10.1103/PhysRevD.97.072008",
+      "source_quote": "Search for vectorlike light-flavor quark partners in proton-proton collisions at sqrt(s) = 8 TeV, Physical Review D, volume 97 (2018)"
+    },
+    {
+      "quote": "and we content ourselves of plotting the R.H.S’s of Eqs. (30) and (31) versus the coordinate time",
+      "where": "Section 6, page 16",
+      "note": "Evidence for the partly on proven: Eqs. (30) and (31) drop the amplitude prefactor 2ηM^2/DL entirely, so the waveform panels carry no amplitude information and no detectability or distinguishability is computed."
+    },
+    {
+      "quote": "signatures that could help constrain the Schwarzschild-MOG BH geometry through future GW de-",
+      "where": "Section 7, page 19",
+      "note": "This is the claim the evidence does not reach. There is no signal-to-noise ratio, no waveform mismatch against the Schwarzschild case and no bound on alpha anywhere in the paper."
+    },
+    {
+      "quote": "elliptical zooms, transitioning to louder glitches during the nearly circular whirls. The quiet phases correspond to the leaves of the orbits, while the louder glitches match the number of whirls.",
+      "where": "Section 7, page 19",
+      "note": "Matching-text check. The earlier paper cited as [46] describes the same figures in nearly the same words. The runs in common are about seven words each, well short of 40, and [46] is cited two paragraphs later, so this is noted rather than counted against the paper.",
+      "source_url": "https://arxiv.org/abs/2304.14160",
+      "source_quote": "show distinctly quiet phases during the highly elliptical zooms followed by louder glitches during the nearly circular whirls. The number of the quiet phases is the same as the number of the leaves of the orbits, while the number of the louder glitches is the same as the number of whirls of the orbits."
+    },
+    {
+      "quote": "boundary between the bound and unbound orbits. Figure 4 shows the plots of the effective potential",
+      "where": "Section 3.1, page 6",
+      "note": "The effective potential is plotted in Fig. 3; Fig. 4 is the q against E and L plot. The conclusions have the same kind of slip: a series of periodic orbits were obtained, as shown in Figs. 6 and 7, where the periodic orbits are Figs. 5 and 6 and Fig. 7 is the precessing orbits."
+    },
+    {
+      "quote": "Numerical methods are employed to compute periodic orbits in this spacetime, with a comparison",
+      "where": "Abstract, page 1",
+      "note": "Evidence for the partly on open: those numerical methods are never released. No data, code, repository or supplementary link appears anywhere in the text or references; a grep of the full text for github, zenodo, doi.org, http and data availability returns nothing. The DOI resolves to Elsevier and the arXiv copy is free."
+    }
+  ],
+  "looked_at": "Full text of the arXiv copy including all 13 figures, both tables and all 51 references, with pages 7 and 8 rendered as images to read Eqs. (15)-(20) and Fig. 2, since pdftotext garbled the cube roots. Re-derived the horizons and the photon sphere from Eq. (5), checked Eqs. (15), (16), (19) and (20) against a direct numerical solution of dV/dr = d2V/dr2 = 0 and of V = E^2 = 1, and recomputed in Python every energy in Tables 1 and 2 and in Figs. 5, 6, 7, 8, 9, 10, 11, 12 and 13 by solving Eq. (25) for q. Eight distinctive sentences searched against Europe PMC open-access full text and Crossref, with no hits; Europe PMC holds open-access full text only, so that is not proof the passages are original. Eleven references looked up in Crossref: all exist, one is an unrelated paper and one has an altered title. Crossref update-to retraction check on this paper and on reference [45]: none. The closest earlier paper, arXiv:2304.14160, was downloaded and compared passage by passage. The DOI and the arXiv link were tried with curl; the paper offers no data or code link to try. No WebSearch call was used.",
+  "agent": "claude-opus-5-5",
+  "date": "2027-01-01",
+  "picked": "chosen"
+}

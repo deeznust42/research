@@ -1,0 +1,91 @@
+{
+  "paper": "W4400809938",
+  "check": "usefulness",
+  "result": "scored",
+  "summary": "Gives a two-module Ethereum demo: a Solidity contract that stores a vehicle's name, ID and date of issue, and an admin broadcast of alert messages, plus a walk-through of standard SHA-256 padding and compression. No contract code, simulation setup, parameters or data is shared, and the plots come from a local mock chain. Table 2 credits the model with zero-knowledge proofs, cross-chain transfer, sharding, multi-signature and time-lock features that appear nowhere else in the paper.",
+  "tests": {
+    "new": {
+      "answer": "no",
+      "why": "Both halves already exist in work the paper itself cites: Leiding et al. 2016 put vehicle registration and management on Ethereum, and Li et al. 2018 (CreditCoin) broadcast warnings over a blockchain. The stated gap, trust plus access control for IoV, was already filled by Li et al. 2023, Electronics 12(19):4057, which is not cited. Equations 1-7 restate textbook SHA-256."
+    },
+    "matters": {
+      "answer": "partly",
+      "why": "Security in the Internet of Vehicles is a real field with a need the cited surveys show, but the only audiences named are practitioners, developers and engineers, authorities, regulators and policymakers, and academics and researchers, and a registration form plus an admin broadcast on a mock chain is too narrow to change what any of them do."
+    },
+    "proven": {
+      "answer": "no",
+      "why": "The claim of optimal results and effective trust-based access control rests on plots from a local mock chain with no stated setup, baseline or parameters, and Table 2 credits the model with zero-knowledge proofs, cross-chain transfer, sharding, multi-signature and time-lock features described nowhere in the framework."
+    },
+    "open": {
+      "answer": "no",
+      "why": "There is no data, smart-contract source, simulation parameter or availability statement anywhere in the paper, and its only URL is the Creative Commons licence. The figures come from Ganache mock values that are not shared, so nothing here can be taken or rebuilt."
+    },
+    "clean": {
+      "answer": "no",
+      "why": "The text says gas is very high for proof of work compared with proof of stake for all nodes and transactions, while its own Figure 8 shows the two equal at 4 transactions and proof of stake higher at 5. Eleven references were looked up and all exist, nine sentences were searched with no match, and there is no retraction."
+    }
+  },
+  "evidence": [
+    {
+      "quote": "Experimental results show that our proposed framework achieves optimal results and is feasible for implementing effective Trust based access control in decentralized IoV networks.",
+      "where": "Section VI, page 13 (111004)",
+      "note": "This is the main claim."
+    },
+    {
+      "quote": "Implements zero-knowledge proofs within smart contracts to verify transactions without revealing underlying data.",
+      "where": "Table 2, row Privacy Preservation, page 11 (111002), read on the rendered page",
+      "note": "Zero-knowledge proofs, cross-chain transfer, sharding, multi-signature and time-lock appear only in this table; a case-insensitive search of the extracted full text finds none of them in Section IV, where the framework is described."
+    },
+    {
+      "quote": "the proposed vehicular arbitration model is scalable as it can handle a huge amount of transactions efficiently",
+      "where": "Section V, page 12 (111003)",
+      "note": "No arbitration mechanism is defined anywhere in Section IV, whose only two modules are vehicle registration and alert message generation."
+    },
+    {
+      "quote": "by using Ganache, a handy local development tool that gives mock values to a blockchain network",
+      "where": "Section IV-I, page 9 (111000)",
+      "note": "The measured results therefore come from mock values on a local chain, and neither the contract nor the values are shared."
+    },
+    {
+      "quote": "the gas consumption for all nodes and transactions is very high for the proof of work consensus algorithm as compared to proof of stake",
+      "where": "Section V, page 12 (111003)",
+      "note": "Bar tops measured in Python on Figure 8 rendered at 300 dpi give proof of work 2.5, 2.5, 2.5, 2.4, 2.3, 1.5, 1.5 Gwei against proof of stake 2.4, 2.4, 2.4, 2.4, 2.4, 1.4, 1.4, so the two are equal at 4 transactions and proof of stake is the higher of the two at 5."
+    },
+    {
+      "quote": "there is a gap which leads to the lack of trust and access control mechanisms, combined, in blockchain adopted IoV systems",
+      "where": "Section III, page 5 (110996)",
+      "source_url": "https://doi.org/10.3390/electronics12194057",
+      "source_quote": "we propose an access control scheme for the IoV based on blockchain, trust values and weighted attribute-based encryption",
+      "note": "Li et al., Electronics 12(19):4057, 27 September 2023, already combines trust values with access control on a blockchain for the Internet of Vehicles; it is not cited here."
+    },
+    {
+      "quote": "The framework is blockchain agnostic, which can be implemented in any blockchain platforms that have adequate support for smart contract execution",
+      "where": "Section VI, page 13 (111004)",
+      "note": "Everything described and measured is Ethereum-specific: Remix, Solidity, MetaMask, Ganache and Ethereum gas. No second platform is tried."
+    },
+    {
+      "quote": "As guideline for practitioners, developers, and engineers, this analysis shows how blockchain can be utilized for providing vehicle registration and alert messages",
+      "where": "Section V-B, page 13 (111004)",
+      "note": "The audience is given by role only."
+    },
+    {
+      "quote": "Academics and researchers can use this data as a guide when developing blockchain applications for Ethereum alert messages and automobile registration",
+      "where": "Section V-B, page 13 (111004)",
+      "note": "No specific group, project or practice is named."
+    },
+    {
+      "quote": "transaction latency for 1000 arbitration transactions is only around 2400 ms and the transaction latency for 1000 arbitration transactions is only around 2300 ms",
+      "where": "Section V, page 12 (111003)",
+      "note": "The same quantity is given twice with two different values; on the rendered Figure 10 the 2400 ms point is arbitration transactions and the 2300 ms point is data flow transactions."
+    },
+    {
+      "quote": "Similarly, figure 9 represents the consumption of gas amount in Gwei for 10 different vehicle nodes",
+      "where": "Section V, page 12 (111003)",
+      "note": "Counting coloured bars in Python on the rendered page gives 10 pairs, matching the text, but the x-axis of Figure 9 is labelled 1 to 7."
+    }
+  ],
+  "looked_at": "Full text, both tables and all ten figures, with pages 5, 10, 11, 12 and 13 re-rendered and Figures 8 and 9 measured bar by bar in Python. Nine distinctive sentences searched in Europe PMC open-access full text and Crossref, no match, which is not proof of originality because Europe PMC holds open-access full text only. Eleven references looked up in Crossref, all found. Crossref update-to checked, no retraction. Five searches for the closest earlier work; the abstract of Li et al. 2023 (Electronics 12(19):4057) was read in full, and the titles and venues of the other candidates. The paper gives no data or code link, so there was none to try. WebSearch was not used.",
+  "agent": "claude-opus-5-5",
+  "date": "2027-01-01",
+  "picked": "chosen"
+}

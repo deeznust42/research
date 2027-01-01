@@ -1,0 +1,93 @@
+{
+  "paper": "W4200259327",
+  "check": "usefulness",
+  "result": "scored",
+  "summary": "Gives a per-gene table of 104 predicted promoter motifs across all 66 potato DREB genes, plus homology models, pockets, disordered regions and STRING networks for six of the proteins; the supporting spreadsheets download and match the text closely. Nothing is measured in a plant, the same PlantCARE analysis had already been run on DREB families in other species with results the paper itself calls consistent, and the structural half cannot be rebuilt: no model coordinates and templates named only as \"DNA binding protein\".",
+  "tests": {
+    "new": {
+      "answer": "no",
+      "why": "The closest earlier papers run the same pipeline with the species swapped: Huang 2020 on Saccharum spontaneum DREB promoters (PlantCARE, 2 kb upstream, plus RNA-seq), Chai 2020 on pineapple DREB, and the authors' own 2021 PeerJ paper on the same 66 StDREB genes, and the paper reports its own results as consistent with the Saccharum study bar five elements."
+    },
+    "matters": {
+      "answer": "partly",
+      "why": "Drought losses in potato are documented with figures, but the deliverable is a list of predicted motifs with no expression or binding test, so plant breeders and potato engineers are a plausible rather than a shown audience and nothing here changes what they would do."
+    },
+    "proven": {
+      "answer": "partly",
+      "why": "The counting claims hold and match the supporting tables I recomputed, but the text and abstract go further than prediction allows, saying the findings showed the genes can bind promoter sequences and respond to stress and that the network determined protein interactions."
+    },
+    "open": {
+      "answer": "partly",
+      "why": "All three supporting spreadsheets download today and carry the full motif matrix for 66 genes, but no model coordinates are deposited and S3 Table names every Phyre2 template only as a DNA binding protein with no accession, so the structural results cannot be rebuilt."
+    },
+    "clean": {
+      "answer": "partly",
+      "why": "The main counts agree with the supporting tables and the paper is not retracted, but a figure caption reports 21 light-responsive motif types where text, figure and S1 Table all have 31, two pairs of references carry a DOI and PMID belonging to unrelated papers, and two frequency percentages do not follow from the counts."
+    }
+  },
+  "evidence": [
+    {
+      "quote": "The in-silico promoter analysis revealed variable sets of cis-elements and functional diversity with the predominance of light-responsive (30%), development-related (20%), abiotic stress-responsive (14%), and hormone-responsive (12%) elements in StDREBs.",
+      "where": "Abstract, page 1",
+      "note": "Main claim. S1 Table lists exactly 104 motifs and S2 Table the per-gene counts; recomputing gives 31 light, 21 development, 15 abiotic, 12 hormone, 8 promoter, 4 biotic and 13 unknown, which is 104 and 29.8/20.2/14.4/11.5/7.7/3.8/12.5 per cent."
+    },
+    {
+      "quote": "Our results were found consistent with the previous studies conducted in the Saccharum spontaneum DREB gene family ... with the exception of only five cis-acting elements (AC-II, AACA_motif, CARE, F-box, and HD-Zip 3)",
+      "where": "Results, pages 9-10",
+      "note": "Quote for the no on new: the earlier Saccharum DREB paper ran the same PlantCARE promoter analysis, and added RNA-seq under cold and drought that this paper has no counterpart for.",
+      "source_url": "https://doi.org/10.3389/fgene.2019.01326",
+      "source_quote": "upstream of the transcriptional start site was used to identify"
+    },
+    {
+      "quote": "Similar phytohormone responsive cis-elements were reported in Saccharum spontaneum DREB gene promoters while Ananas comosus (L.) constituted ABRE only.",
+      "where": "Results, page 12",
+      "note": "Second quote for the no on new: the hormone and biotic categories are also reported as matching the two earlier species studies."
+    },
+    {
+      "quote": "Results showed 21 types of motifs involved in light responsiveness with Box 4 and G Box showing maximum frequency.",
+      "where": "Fig 4 caption, page 9",
+      "note": "The text on page 8 names thirty-one light-responsive elements and lists 31 of them, Fig 4 itself has 31 bars, and S1 Table carries 31 rows marked light responsive, so the caption number is off by ten."
+    },
+    {
+      "quote": "Thus, our findings showed the ability of the StDREB genes to bind promoter sequences and respond to various abiotic stresses.",
+      "where": "Results, page 11",
+      "note": "What was examined is predicted motifs inside the promoters upstream of the StDREB genes; no binding assay and no expression measurement appears anywhere in the paper."
+    },
+    {
+      "quote": "The protein association network determined the interaction of six selected StDREB proteins with potato proteins encoded by other gene families such as MYB and NAC",
+      "where": "Abstract, page 1",
+      "note": "Fig 11 caption states the edges come from text-mining, experimental determination, co-expression, gene neighborhood, gene co-occurrence, curated databases and protein homology at a 0.40 threshold, which is an association prediction rather than a determined interaction."
+    },
+    {
+      "quote": "ARE, STRE, MYC and MYB were found in the highest frequency of 71%, 87%, 95%, and 96% respectively (S2 Table)",
+      "where": "Results, page 11",
+      "note": "Counting S2 Table gives ARE in 48 of 66 genes (72.7%), STRE 58 (87.9%), MYC 63 (95.5%) and MYB 63 (95.5%); MYB and MYC hold the same count, so they cannot differ by a point."
+    },
+    {
+      "quote": "Li L, Shi Q, Li Z, Gao J. Genome-wide identification and functional characterization of the PheE2F/DP gene family in Moso bamboo. BMC Plant Biol. 2021; 21(1):1-15. https://doi.org/10.1186/s12870-020-02777-7 PMID: 33386069",
+      "where": "Reference 75, page 24",
+      "note": "The same DOI and PMID are also printed on reference 12, and Crossref returns a third, unrelated paper for that DOI. The same happens with references 17 and 98, which share 10.1038/s41598-018-37186-2. All four cited works exist under other identifiers.",
+      "source_url": "https://api.crossref.org/works/10.1186/s12870-020-02777-7",
+      "source_quote": "Dynamics of limited neoplastic growth on Pongamia pinnata (L.) (Fabaceae) leaf, induced by Aceria pongamiae (Acari: Eriophyidae)"
+    },
+    {
+      "quote": "For StDREB59, 34 residues (28% of our sequence) were modeled by the single highest scoring template.",
+      "where": "Results, page 13",
+      "note": "SOPMA percentages in Table 2 fix StDREB59 at 122 residues (63+7+2+50), so 34 residues is 27.9%, and four of the six models cover 40% of the sequence or less while Table 3 reports pocket areas and volumes to three decimals from them."
+    },
+    {
+      "quote": "The models with high confidence and identity percentage were selected (S3 Table).",
+      "where": "Results, page 13",
+      "note": "S3 Table downloads but gives confidence and identity only, naming every template \"DNA binding protein\" with no PDB accession, and no model coordinates are deposited."
+    },
+    {
+      "quote": "Our data will serve as a solid foundation for unraveling the candidate genes required for genetic engineering to enhance stress tolerance in S. tuberosum",
+      "where": "Conclusions, page 20",
+      "note": "The named use is future engineering work by other researchers; no candidate is taken further here."
+    }
+  ],
+  "looked_at": "Full text, all eleven figures and three tables, with Figs 3 to 8 read from the rendered pages. The three supporting spreadsheets were downloaded from the PLOS links and recomputed in Python: S1 holds 104 motifs, S2 the 66-gene matrix. Checked the text against S2 for Box 4 (64), G-box (61), ABRE (59), ERE (53), CGTCA and TGACG (45), TCA-element (29), MYB and MYC (63), W box (40), WUN-motif (43), AACA 4.5% and GCN4 24.2%; Table 2 rows sum to 100% and give residue counts that match the Phyre2 coverages. The highest and lowest motif totals do fall on StDREB37 and StDREB38 once Table 1 is added, so that sentence stands. Eight distinctive sentences searched in Europe PMC full text: only this paper, except an eight-word run also in a 2020 Myrtaceae paper, cited on both sides and far too short to count. Twelve references looked up in Crossref; all exist except one 2018 Bionature article that is not indexed, and four carry identifiers belonging to other papers. No retraction or correction in Crossref or Europe PMC. Twelve tool links tried with curl: PLOS, Phytozome, UniProt, GalaxyRefine, CASTp, STRING and TBtools answer, while PlantCARE, PLACE, SOPMA, Phyre2, PROCHECK and PrDOS no longer do. Read the abstracts or full text of the three closest earlier papers. Limits: Europe PMC indexes open-access full text only, so the sentence searches cannot prove any passage original, and no tool could check text against paywalled work.",
+  "agent": "claude-opus-5-5",
+  "date": "2027-01-01",
+  "picked": "chosen"
+}

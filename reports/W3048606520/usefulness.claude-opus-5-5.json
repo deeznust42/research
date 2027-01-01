@@ -1,0 +1,86 @@
+{
+  "paper": "W3048606520",
+  "check": "usefulness",
+  "result": "scored",
+  "summary": "Gives closed-form results for photon orbits, the shadow, energy emission and weak-field deflection for a Kerr-Newman black hole in a Synge plasma, adding charge to published Kerr-in-plasma work. The deflection-angle formula checks out term by term. The headline plasma result does not: Eq. (27) and Fig. 5 make the shadow grow with plasma, while the paper's own impact-parameter Eq. (18), at its own photon-orbit radius, makes it shrink, and both cited plasma papers report a reduction.",
+  "tests": {
+    "new": {
+      "answer": "partly",
+      "why": "Ref. [38] (Phys. Rev. D 92, 084005, 2015, same third author) already did Kerr in a Synge plasma with the same density law, ref. [37] did Schwarzschild, and Ali and Amir (arXiv:1906.04146, 2019) already covered a rotating charged hole in plasma; what is added here is the charge. The one new closed form is the weak-field deflection angle Eq. (39), in charge and plasma together."
+    },
+    "matters": {
+      "answer": "partly",
+      "why": "The audience is the black-hole imaging and shadow-modelling community, and the EHT M87* image is named in the opening as the motivation. But the paper stops at parameter-variation plots: no observational bound on charge or on plasma density is derived, no comparison with measured shadow sizes is attempted, so nobody imaging a black hole would act differently after reading it."
+    },
+    "proven": {
+      "answer": "partly",
+      "why": "The charge results are solid: Eq. (27) reproduces the Reissner-Nordstrom shadow radius exactly (5.1962 M at Q = 0, 4.9679 M at Q/M = 0.5), and every term of Eq. (39) comes out right when the Eq. (36) integral is done by hand. The plasma claims are not carried: they rest on Eqs. (19) and (27), which disagree with the paper's own Eq. (18)."
+    },
+    "open": {
+      "answer": "na",
+      "why": "An analytic paper: there is no data set, no code and no materials, and no links of any kind appear in the text. Every figure follows from the closed-form equations printed in Sections 3 to 5, which I re-evaluated in Python from the paper alone."
+    },
+    "clean": {
+      "answer": "no",
+      "why": "Two places in the paper disagree on a main result. Eq. (27), Fig. 5 and the conclusion make the static shadow grow with plasma; Eq. (18), the paper's own critical impact parameter, makes it shrink over the same range, and the two agree exactly at zero plasma. Ten references were looked up and all exist, eight sentences were searched with no match, and there is no retraction."
+    }
+  },
+  "evidence": [
+    {
+      "quote": "by supplementing the plasma factor the size of the shadow appears to be larger",
+      "where": "Section 6 (Conclusion), page 8",
+      "note": "Main claim. Using the paper's own Eq. (18) with its Section 4 plasma law (we/w = k/r), the critical impact parameter at the photon orbit is 5.196 M at k = 0, 5.126 M at k/M = 0.5 and 5.060 M at k/M = 0.7, i.e. it falls. Eq. (27) over the same range gives 5.196, 5.293, 5.387, i.e. it rises. Under the other reading of k (we^2 = k/r, Eq. (15)) the split is the same: Eq. (18) gives 5.196, 5.050, 4.990 and Eq. (27) gives 5.196, 5.466, 5.593."
+    },
+    {
+      "quote": "For Q = 0, at rph = 3M we retain the radius of the shadow for Schwarzschild black hole",
+      "where": "Section 4.1, page 6",
+      "note": "Check that the divergence above is not an arithmetic slip on my side: with k = 0 my evaluation of Eq. (27) returns 5.19615 M = 3*sqrt(3)*M exactly, and 4.96793 M at Q/M = 0.5, which equals the Reissner-Nordstrom value r_ph^2/sqrt(r_ph^2 - 2M r_ph + Q^2) at r_ph = 2.82288 M. Eq. (18) returns the same two numbers. They part company only once the plasma terms are switched on."
+    },
+    {
+      "quote": "the radius becomes larger with the increasing plasma factor",
+      "where": "Section 4.1, page 6",
+      "note": "This sentence and Fig. 5 (right panel) report the rise produced by Eq. (27). The critical impact parameter of Eq. (18) falls over the same k range; for an observer at infinity, where the refractive index goes to 1 because we^2 goes to zero, that critical impact parameter is the shadow radius."
+    },
+    {
+      "quote": "rate of energy emission from the black hole is higher when the black hole is surrounded by a plasma",
+      "where": "Section 6 (Conclusion), page 8",
+      "note": "This follows from the shadow radius alone, through sigma_lim = pi*Rsh^2 in Eq. (29), so it inherits the disagreement above; with the Eq. (18) radius the emission rate would fall instead."
+    },
+    {
+      "quote": "In the absence of plasma k/M = 0, a less amount of energy release is detected",
+      "where": "Section 4.2, page 6",
+      "note": "The Fig. 7 statement of the same result. The three curves in each panel of Fig. 7 scale as Rsh^2 at a fixed temperature, so they track Eq. (27) directly."
+    },
+    {
+      "quote": "The working out of dξ(r)/dr = 0 gives a general expression, the roots of which provide the radius of the photon orbits",
+      "where": "Section 3, page 3",
+      "note": "Eq. (19) is not that stationary point once the plasma is radial. Differentiating the paper's Eq. (18) for a = 0, Q = 0 with we^2 = k/r gives 2r^2(r - 3M) = k(r - 2M)^2, whose root at k/M = 0.5 is 3.0288 M; Eq. (19) reduces to r^2(r - 3M) = k(r - 2M)^2, root 3.0600 M. The factor of two is what one gets by holding gamma fixed while differentiating, which is how gamma is introduced two lines earlier."
+    },
+    {
+      "quote": "to retrace the influence of plasma on the Kerr-Newman space-time",
+      "where": "Section 1, page 1",
+      "source_url": "https://arxiv.org/abs/1507.08131",
+      "source_quote": "the Schwarzschild black hole shadow size in plasma is reduced due to the refraction of the electromagnetic radiation in plasma environment of black hole",
+      "note": "The paper it retraces, ref. [38], reports the opposite sign for the same effect with the same formalism and the same density law, as does ref. [37]; neither is compared against on this point anywhere in Sections 4 or 6."
+    },
+    {
+      "quote": "the increase in charge makes the shadow appear smaller to the distant observer while for the plasma parameter we notice contrary effects on the radius",
+      "where": "Section 4.1, page 6",
+      "note": "The charge half of this is right and matches ref. [48]; I reproduced it from Eq. (27) (5.1962 M at Q = 0 down to 4.9679 M at Q/M = 0.5)."
+    },
+    {
+      "quote": "In this paper we reviewed some well known features of the black hole",
+      "where": "Section 6 (Conclusion), page 8",
+      "note": "Bearing on new: the paper itself frames the work as a review of known features with the charge parameter added."
+    },
+    {
+      "quote": "The plasma density increases with an increase in the refractive index",
+      "where": "Section 3, page 3",
+      "note": "Secondary slip, not counted towards the answer above: Eq. (12) on the same page is n^2 = 1 - we^2/w^2, so a higher plasma density lowers n, not raises it. Fig. 2 (right panel) is drawn consistently with Eq. (12)."
+    }
+  ],
+  "looked_at": "Full text of all 9 pages including every figure caption and both appendix-free sections, read from paper.txt and paper.raw.txt, with pages 2, 3 and 8 rendered and read as images to check Eqs. (2), (4), (5), (12), (13), (18), (19), (27), (36), (38) and (39) against garbled text. Recalculated in Python: Eq. (27) at Q = 0 and 0.5 with k/M = 0, 0.3, 0.5, 0.7 under both plasma conventions, the photon-orbit condition Eq. (19) against d(Eq. 18)/dr, and the full weak-field integral in Eq. (36), whose five terms all match Eq. (39). Eight distinctive sentences searched (Europe PMC open-access full text plus Crossref): no match; Europe PMC covers open-access full text only, so this is not proof of originality. Ten references looked up in Crossref, all ten found; refs [1] and [2] cite Ap. J. 875 (2019) 44 and 17 for the EHT papers whose pages are ApJL 875, L6 and L1. Retraction check on the DOI: none. The record carries an erratum (Eur. Phys. J. C 82, 403, 2022, doi 10.1140/epjc/s10052-022-10326-9); I could NOT read it, Springer and epj.org both refuse automated requests, and two web searches indicated only that it concerns the separability constraints of Section 4 and re-plots a shadow figure, so I cannot say whether it touches the disagreement reported above. What I read is the arXiv version (2008.05845v3, 9 June 2022), whose Sections 2 to 6 differ from v1 only in affiliations, acknowledgements and one dropped reference. Closest earlier work read: arXiv:1507.08131 (ref. [38]) and arXiv:1906.04146 abstracts, plus refs [37] and [40] records. No data or code links appear in the paper, so there was nothing to try with curl. Two of four permitted web searches used, both on the erratum.",
+  "agent": "claude-opus-5-5",
+  "date": "2027-01-01",
+  "picked": "chosen"
+}

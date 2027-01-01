@@ -1,0 +1,94 @@
+{
+  "paper": "W2801545913",
+  "check": "usefulness",
+  "result": "scored",
+  "summary": "Shows that the accelerometer and gyroscope bias of identical Shimmer wearables differs enough to act as a device fingerprint, and posts the raw readings. Adds a group identifier and a PBKDF key, timed module by module. The security claim is never measured: no repeatability, uniqueness or attack test, and the group identifier formula given as Lagrange interpolation is not one. Reported times agree with the figures; some secondary numbers and figure references do not.",
+  "tests": {
+    "new": {
+      "answer": "partly",
+      "why": "The closest earlier work is the same group's cited Sensors 2015 paper (10.3390/s151026621), which already builds an ICMetric from the accelerometer bias of five Shimmer sensors with the same statistics; MEMS-bias fingerprinting is older still (AccelPrint 2014, Aysu 2013, both cited). Added here are the gyroscope axis and a group identifier plus PBKDF key, built from standard primitives."
+    },
+    "matters": {
+      "answer": "partly",
+      "why": "Wearable security is a documented need: the cited Fitbit study and Piwek et al. show shipped devices sending credentials in plaintext. But the scheme is run on a desktop, not a wearable, and the identifier can only be measured with the device at rest on a flat surface, which is not how a worn device is used, so no named group could act on it as it stands."
+    },
+    "proven": {
+      "answer": "no",
+      "why": "The abstract claims experiments prove high levels of security; only module run times and a two-device bias table were measured. The repeatability the whole scheme rests on is never tested and is left to future work, and the group identifier presented as Shamir secret sharing uses a formula that is not Lagrange interpolation over the share coordinates."
+    },
+    "open": {
+      "answer": "partly",
+      "why": "S1_File.xlsx downloads today from the PLOS link and holds 1552 real calibrated readings, which is enough to redo part of Table 1. But it covers one device's accelerometer only: no gyroscope readings, no second device, no readings for the other three sensors, and no code for the authentication, group or key modules that the timing results come from."
+    },
+    "clean": {
+      "answer": "partly",
+      "why": "Small slips only. Table 1's confidence intervals match 1552 readings, the row count of the posted data, not the 1500 stated; one sentence on key generation times contradicts the table above it; the Fig 6 and Fig 7 references are swapped; one sentence is printed twice. Ten references checked all exist, eight sentences searched found no outside match, not retracted."
+    }
+  },
+  "evidence": [
+    {
+      "quote": "Experiment and simulation results prove that the scheme offers high levels of security without compromising on resource demands.",
+      "where": "Abstract, page 1",
+      "note": "The main claim. Section 6.1 reports only run times (ICMetric 0.27512 s, authentication 5e-3 s, group 1.5e-3 s) and Table 1 compares two devices. No attack experiment, no entropy or uniqueness figure, no false-accept or false-reject rate appears anywhere in the paper."
+    },
+    {
+      "quote": "For the correct functioning of the proposed schemes it is essential that the same ICMetric is generated time and time again.",
+      "where": "Section 6.2, page 17",
+      "note": "The paper names reproducibility as essential and then does not measure it; the next sentences say drift compensation 'could be incorporated', so the precondition of every key in the scheme is untested."
+    },
+    {
+      "quote": "The secret group ICMetric is constructed by using Lagrage interpolation.",
+      "where": "Section 5.3, page 12",
+      "note": "Read on the rendered page 12. Eq (6) as printed takes a single product of ID_j outside a sum whose index exclusion i!=j refers to that bound j, and forms the denominators from differences of the ich values rather than the ID coordinates, with the factor (ich_j - ich_i) repeated inside the inner product. That is not the Lagrange reconstruction, and the ich values are independent hashes rather than points of one polynomial, so no fixed secret is defined."
+    },
+    {
+      "quote": "Thus to assemble the group ICMetric a predetermined set of group members do not have to be present.",
+      "where": "Section 7, page 19",
+      "note": "Separate claim that any subset can rebuild the group identifier. With independent hash values as shares there is no common polynomial, so different subsets give different results. No experiment in the paper varies the membership."
+    },
+    {
+      "quote": "To determine the accelerometer and gyroscope bias both devices must be put on a stable surface free from movement, rotation and vibration.",
+      "where": "Section 4.2, page 8",
+      "note": "The identifier must be regenerated whenever a key is needed, yet it can only be read from a device at rest on a flat surface, which a worn wearable is not. The paper does not reconcile the two."
+    },
+    {
+      "quote": "The statistical measures are obtained by processing 1500 sensor readings per axis.",
+      "where": "Section 4.2, page 10",
+      "note": "Eq (1) with the Table 1 standard deviation 0.069307 and n = 1500 gives 1.96*0.069307/sqrt(1500) = 0.003507, not the 0.003450 printed. With n = 1552 it gives 0.003448. The same holds for the other three columns (0.075711 -> 0.003767 vs 0.003769; 17.397349 -> 0.865552 vs 0.866212; 3.966596 -> 0.197346 vs 0.197496). 1552 is the number of reading rows in S1_File.xlsx."
+    },
+    {
+      "quote": "A time study of the keys generation module shows that the 256-bit key with 4000 iterations requires the most time to operate.",
+      "where": "Section 6.1, page 16",
+      "note": "Table 3 on the same page gives 0.166 s for 256 bits at 4000 iterations but 0.588 s for 1024 bits at 4000 iterations, and 0.328 s for 512 bits, both larger. The sentence holds only for Fig 7, which plots 128 and 256 bits alone."
+    },
+    {
+      "quote": "Given in Fig 7 is a graph showing the time taken by the individual encryption schemes and their variants.",
+      "where": "Section 6.1, page 16",
+      "note": "Read on rendered pages 17 and 18: Fig 6 is the cipher comparison (Rabbit 7.00E-06, AES 128 3.60E-06, AES 256 5.10E-05) and Fig 7 is the key generation chart, so the two in-text references are swapped. Fig 7's six bars, 1.90E-02 to 1.66E-01, do match Table 3."
+    },
+    {
+      "quote": "The responses obtained from the individual devices will be used to form the secret share points required for constructing the group ICMetric. The responses obtained from the individual devices will be used to form the secret share points required for constructing the group ICMetric.",
+      "where": "Section 5.3, page 12",
+      "note": "The same sentence is printed twice in succession; confirmed on the rendered page, so it is not a text extraction artifact."
+    },
+    {
+      "quote": "Statistical analysis of the normal distribution for two different devices embedded with an accelerometer and gyroscope.",
+      "where": "Table 1 caption, page 10",
+      "note": "Five sensors were used ('The experimental setup consists of 5 identical shimmer sensors') but only two devices and one axis each are reported, and the Inter Quartile Range is identical for both, 0.089109. The posted readings show that value is a quantisation step of the sensor (9 x 0.009901), so the match is expected rather than an error; it does leave three of the five statistics as the only separators shown."
+    },
+    {
+      "quote": "The simulation data are within the manuscript and Supporting Information files.",
+      "where": "Data Availability Statement, page 1",
+      "note": "The S1 link resolves and returns an 83,562 byte xlsx (HTTP 200, sheet 'ShimmerData', 1552 reading rows, columns Timestamp, Accelerometer X/Y/Z raw and calibrated). Its mean -0.602991 and standard deviation 0.064662 on the calibrated x-axis do not match either device in Table 1, and no gyroscope column is present."
+    },
+    {
+      "quote": "Securing health sensing using Integrated Circuit Metric",
+      "where": "Reference 15, page 20",
+      "note": "Closest earlier paper, by the same authors and cited. Its full text (PMC4634399) already derives an ICMetric from the accelerometer bias of five Shimmer sensors using the same statistics and a KGC. Comparing the two texts, the longest shared run of words is 21 and is the Essex address line; no passage approaches 40 words."
+    }
+  ],
+  "looked_at": "Full text of the 21-page PDF including all four tables, the reference list and the supporting file; pages 9, 10, 12 and 16 to 18 rendered as images to read Eq (1), Eq (6), Table 1 and Figs 6 and 7 where the extracted text was garbled. Recalculated all four Table 1 confidence intervals from Eq (1) in Python, checked Table 3 against Fig 7 bar by bar and against Table 4, and recomputed mean, standard deviation, interquartile range, skewness and confidence interval from the 1552 rows of the downloaded S1_File.xlsx. Downloaded the S1 link with curl (HTTP 200, 83,562 bytes); no code link is offered. Searched 8 distinctive sentences with Crossref and Europe PMC full text, each returning only this paper. Looked up 16 references in Crossref and arXiv, 14 by title and 2 by DOI; all were found except the 2007 IFAWC workshop paper (reference 6) and three items of grey literature (a vendor whitepaper, a Kent thesis and a US patent) that are not indexed. Checked Crossref update-to and Europe PMC for a retraction: none. Read the full text of the closest earlier paper (10.3390/s151026621) and ran a 10-word shingle comparison against it; also read the abstracts of the MEMS fingerprinting work it builds on. Limits: Europe PMC holds open-access full text only, so the sentence searches cannot rule out a match in closed-access work; the timing results could not be reproduced because no code is posted, and the gyroscope and second-device readings behind Table 1 are not in the supporting file.",
+  "agent": "claude-opus-5-5",
+  "date": "2027-01-01",
+  "picked": "chosen"
+}

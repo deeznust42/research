@@ -1,0 +1,113 @@
+{
+  "paper": "W4294281065",
+  "check": "usefulness",
+  "result": "scored",
+  "summary": "Gives a homotopy-analysis similarity solution for a water-based MgO-Cu-MWCNT ternary nanofluid on a stretching sheet with electric and magnetic fields, Joule heating, viscous dissipation and entropy generation, plus charts comparing one, two and three particle types. Equations and entropy framework come from cited earlier work with the trio swapped in. The headline thermal-conductivity conclusion is an input to the model, not a result; abstract and results section state opposite entropy trends; two charts give different values at the same parameter point.",
+  "tests": {
+    "new": {
+      "answer": "no",
+      "why": "Jakeer et al. 2020 (Phys. Scr.) already did EMHD hybrid-nanofluid flow over a stretching sheet with viscous dissipation, entropy, Bejan number and a homotopy solution, and is not cited; the equations come from cited refs 41 and 45 (Hayat et al. 2020) and the ternary property relations and conductivity conclusion from cited ref 43 (Manjunatha et al. 2022), so only the trio is swapped."
+    },
+    "matters": {
+      "answer": "partly",
+      "why": "Automobile coolant and industrial cooling are named as the setting, so thermal-management engineers are a plausible audience, but no practitioner need is documented and a dimensionless similarity solution with no validation against experiment or any published benchmark is too narrow to change what they do."
+    },
+    "proven": {
+      "answer": "no",
+      "why": "The headline claim is that the ternary fluid has the highest thermal conductivity, but the mixture thermal conductivity is an input set by the property relations of eqs 5 to 9 and only skin friction and Nusselt number are computed, and the second main claim, that the magnetic parameter opposes entropy production, is the opposite of what Section 6.3 reports for Figure 8a."
+    },
+    "open": {
+      "answer": "partly",
+      "why": "No data, code or supplementary files are offered and the nanoparticle property values, the HAM auxiliary parameter and the order of approximation are never printed, but the model equations and the dimensionless parameters are in the paper, so a specialist could rebuild it with effort using the standard property values from the cited sources."
+    },
+    "clean": {
+      "answer": "no",
+      "why": "The abstract and conclusions say the magnetic parameter opposes entropy production and raises the Bejan number while Section 6.3 says it generates more entropy and lowers the Bejan number, and Charts 1 and 2 report different skin-friction values at the same stated point E = M = 0.2, phi = 0.01; 15 references were looked up and all 15 exist."
+    }
+  },
+  "evidence": [
+    {
+      "quote": "Statistically, it has been established in this work that a ternary hybrid nanofluid has a higher thermal conductivity than hybrid or traditional nanofluids.",
+      "where": "Abstract",
+      "note": "Main claim. The mixture thermal conductivity is an input to the model, fixed by the ternary property relations of eqs 5 to 9 (credited to refs 42 and 43); the only quantities computed are skin friction and Nusselt number."
+    },
+    {
+      "quote": "Therefore, the ternary hybrid nanofluid has the highest thermal conductivity than hybrid or traditional nanofluids.",
+      "where": "Conclusions, bullet 7",
+      "note": "Quote for the no on proven: the same claim again, derived from Nusselt-number charts produced by a model that already assumes the higher conductivity."
+    },
+    {
+      "quote": "Boosting values of the electric field, magnetic parameters, and Eckert number support the Bejan number and oppose the production of entropy.",
+      "where": "Abstract",
+      "note": "Quote for the no on clean: for the magnetic parameter this is the reverse of what the results section reports."
+    },
+    {
+      "quote": "this resistance disturbs the order of flow pattern and generates more entropy as depicted in Figure 8a. A reverse impact of higher values of M upon Bejan number is observed as depicted in Figure 8b",
+      "where": "Section 6.3, Rate of Entropy Generation and Bejan Number",
+      "note": "Second half of the same disagreement: here M raises entropy and lowers the Bejan number, the opposite of the abstract and the conclusions."
+    },
+    {
+      "quote": "Augmenting values of the magnetic parameter, electric field factor, and Eckert number support the expansion in the Bejan number and oppose the production of entropy.",
+      "where": "Conclusions, bullet 5",
+      "note": "The conclusions repeat the abstract's version, so the disagreement with Section 6.3 is not a single slip. For E and Ec the two places agree; only the magnetic parameter is reversed."
+    },
+    {
+      "quote": "for a variation in the values of E from 0.2 to 0.6 the values of skin friction coefficient vary from 0.52416 to 0.90166 for MWCNTs nanoparticles",
+      "where": "Section 6.3, Chart 1",
+      "note": "Chart 1 is stated at phi1 = phi2 = phi3 = 0.01 and M = 0.2, so its first point is E = 0.2, M = 0.2, phi = 0.01."
+    },
+    {
+      "quote": "for variations in values of M from 0.2 to0.6 the values of skin friction coefficient varies from 0.27043 to 0.22012 for MWCNTs nanoparticles",
+      "where": "Section 6.3, Chart 2",
+      "note": "Quote for the no on clean: Chart 2 is stated at phi = 0.01 and E = 0.2, so its first point is the same E = M = 0.2, phi = 0.01 as Chart 1's. MWCNT 0.52416 against 0.27043 (0.52416/0.27043 = 1.94); Cu + MWCNT 0.62528 against 0.35223 (1.78); ternary 0.844944 against 0.37266 (2.27)."
+    },
+    {
+      "quote": "the values of skin friction coefficient vary from 0.02033 to 0.27043 for MWCNTs nanoparticles and from 0.19084 to 0.35223 for Cu + MWCNTs nanoparticles",
+      "where": "Section 6.3, Chart 3",
+      "note": "Chart 3 is stated at M = 0.4, E = 0.2, so its first point is M = 0.4, phi = 0.01, where it gives 0.02033. Chart 2 gives 0.27043 at M = 0.2 and 0.22012 at M = 0.6 for the same fluid and phi, a midpoint of (0.27043 + 0.22012)/2 = 0.24528, which is 0.24528/0.02033 = 12.1 times larger. Chart 3's two upper values, 0.27043 and 0.35223, are also exactly Chart 2's values at M = 0.2."
+    },
+    {
+      "quote": "The value of Nusselt number changes from 2.11613 to 2.19041 for MWCNT nanoparticles, when Ec varies from 0.3 to 0.7",
+      "where": "Section 6.3, Chart 6",
+      "note": "Chart 6 is stated at phi = 0.01, M = E = 0.2, Pr = 6.2, and rises with Ec at (2.19041 - 2.11613)/0.4 = 0.186 per unit Ec, so Ec = 1.0 extrapolates to 2.19041 + 0.186 x 0.3 = 2.246."
+    },
+    {
+      "quote": "The value of the Nusselt number changes from 0.75064 to 0.89446 for MWCNT nanoparticles, when ϕ1 = ϕ2 = ϕ3 varies from 0.01 to 0.03",
+      "where": "Section 6.3, Chart 7",
+      "note": "Chart 7 is stated at Ec = 1, M = E = 0.2, Pr = 6.2, so its first point is exactly the condition Chart 6 extrapolates to, and gives 0.75064 against about 2.25. Chart 4 (E = 0.3 to 0.7, M = 0.2, Ec = 1) likewise gives 0.98983 at E = 0.3 and rises with E, which extrapolates to 0.987 at E = 0.2, not 0.75064."
+    },
+    {
+      "quote": "Physically, for higher values of M there are much stronger resistive forces in the fluid motion that generate more energy dissipation and ultimately enhance the temperature.",
+      "where": "Section 6.2, Variations in Temperature",
+      "note": "Chart 5 reports the Nusselt number for the same fluid rising from 0.97542 to 1.10288 over the same range of M. With the wall condition theta(0) = 1 and theta going to 0 far away, a temperature profile lifted everywhere gives a smaller minus theta'(0), so the figure and the chart point opposite ways. Chart 5's text also names E as the swept parameter where M is meant."
+    },
+    {
+      "quote": "The new combination MgO-Cu-MWCNTs-H2O has been used for the first time in the current work.",
+      "where": "Section 1, novelty list",
+      "note": "The novelty claim. Supporting the no on new: the EMHD-plus-entropy-plus-stretching-sheet-plus-homotopy recipe is Jakeer et al. 2020, which the paper does not cite.",
+      "source_url": "https://doi.org/10.1088/1402-4896/abc03c",
+      "source_quote": "The intention of this article is to explore the entropy generation in EMHD hybrid nanofluid on a stagnation point in the presence of slips, heat generation and viscous dissipation."
+    },
+    {
+      "quote": "This new combination helps in environmental purification and other appliances that require cooling.",
+      "where": "Section 1, novelty list",
+      "note": "Eight words in a row are shared with the abstract of ref 43, which the paper cites twice for its property relations. Well under the 40-word mark, noted only because ref 43 is also the source of the thermal-conductivity conclusion.",
+      "source_url": "https://doi.org/10.22055/jacm.2021.37698.3067",
+      "source_quote": "This combination helps in decomposing harmful substances, environmental purification and other appliances that requires cooling."
+    },
+    {
+      "quote": "Mathematica software is used to fulfill this aim. This method requires some initial guesses and values of linear operators which are discussed in the following lines.",
+      "where": "Section 5, Method of Solution",
+      "note": "For open: the notebook is not shared, and no auxiliary-parameter value, order of approximation, residual or h-curve is given anywhere, so the solution's convergence cannot be checked. The paper contains no table at all, so the MgO, Cu, MWCNT and water property values behind every chart are never printed; Pr = 6.2 is the only fluid number given."
+    },
+    {
+      "quote": "used the finite difference method to solve the modeled problem for entropy generation and thermal flow analysis in the power-law fluid",
+      "where": "Section 1, Introduction",
+      "note": "Secondary slips, none of them a reason for the no: this sentence attributes ref 31 to Habib et al. while the list gives Ullah, Hayat, Ahmad and Alhodaly; refs 41 and 45 are the same Physica Scripta 2020 paper listed twice; ref 33 carries a DOI for International Journal of Heat and Mass Transfer but names International Communications in Heat and Mass Transfer; ref 10 is cited as Perveen where the list reads Parveen."
+    }
+  ],
+  "looked_at": "Full text read from the PMC JATS record (PMC9494684, fetched from Europe PMC): abstract, all seven sections, every figure and chart caption and all 47 reference entries. The publisher PDF is behind a Cloudflare check and PMC marks this article's images NEVER_LOAD, so the 34 numbered equations, the 11 figures and the 7 charts were not seen as pictures; every number judged here is one the paper's own prose states, and the equation contents could not be checked. The paper has no tables. Nine distinctive sentences searched with Europe PMC open-access full text and Crossref: only this paper came back each time, which is not proof of originality since Europe PMC covers open-access full text only. Fifteen references looked up: twelve confirmed by DOI in Crossref, Crane 1970 and Bhatti et al. 2022 by title, and ref 43 in DOAJ (10.22055/jacm.2021.37698.3067, J. Appl. Comput. Mech. 8, 1279-1286); none missing. Retraction checked via Crossref update-to and Europe PMC: none. All chart values recalculated and cross-compared in Python. Three closest earlier papers examined: Jakeer et al. 2020 and Manjunatha et al. 2022 through their abstracts, Nazir et al. 2021 through its record; ref 43's full text could not be opened because jacm.scu.ac.ir returned 502. The paper contains no data or code link to try, only licence and ORCID URLs. WebSearch was not used.",
+  "agent": "claude-opus-5-5",
+  "date": "2027-01-01",
+  "picked": "chosen"
+}

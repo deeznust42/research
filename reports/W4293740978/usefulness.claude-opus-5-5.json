@@ -1,0 +1,104 @@
+{
+  "paper": "W4293740978",
+  "check": "usefulness",
+  "result": "scored",
+  "summary": "Gives a worked pipeline that turns EEG and fNIRS into recurrence-plot images so a time-distributed CNN-LSTM can fuse them without matching their sampling rates, on the public Shin et al. (2018) n-back recordings: 78.44% fNIRS, 86.24% EEG and 88.41% hybrid over 26 subjects, and all 26 rows of Table 1 reproduce those averages. Missing is the comparison the paper says it proved: no downsampled-EEG run is reported, and both streams are in fact downsampled. The abstract's three maximum accuracies disagree with Table 1. No code or models are shared.",
+  "tests": {
+    "new": {
+      "answer": "partly",
+      "why": "The closest earlier papers already hold the pieces: Mughal et al. (2021) is the same recurrence plot plus CNN-LSTM on fNIRS alone, Gao et al. (2020) feeds EEG recurrence plots to a CNN, and Saadati et al. (2019) classifies this same hybrid dataset with a CNN at 87%; carrying the recipe to EEG and to the pair still shows recurrence plots can fuse two sampling rates, so it adds a little."
+    },
+    "matters": {
+      "answer": "partly",
+      "why": "Hybrid EEG-fNIRS BCI designers are a real named group and the sampling-rate mismatch they face is documented in the work cited here, but what is offered is one offline, subject-specific, 1.4-point gain on one public dataset from a pipeline the paper itself calls computationally costly and says has not been run in real time."
+    },
+    "proven": {
+      "answer": "no",
+      "why": "The stated hypothesis is that using whole signals through recurrence plots instead of downsampling EEG will significantly increase accuracy, and the Discussion says the results proved it, but no downsampled-EEG run is reported, no statistical test is reported, and the Methods downsample EEG to 200 Hz and fNIRS to 10 Hz."
+    },
+    "open": {
+      "answer": "partly",
+      "why": "The underlying recordings are the public Shin et al. (2018) set and its page answered today, but the paper links nothing of its own, sends further inquiries to the corresponding author, gives no code or trained model, and never states the embedding dimension and delay used to build the recurrence plots."
+    },
+    "clean": {
+      "answer": "partly",
+      "why": "The three average accuracies recompute exactly from the 26 rows of Table 1 and all thirteen references looked up exist, but the abstract's three maximum accuracies (85.9, 88.1, 92.4) disagree with Table 1 and with the paper's own Results (82.4, 89.75, 93.58), the Results give 86.44% where every other place gives 86.24%, and the F1 equation is labelled Precision."
+    }
+  },
+  "evidence": [
+    {
+      "quote": "The results of our study have proven the initial hypothesis that incorporating the entire EEG signal for hybrid EEG-fNIRS BCI instead of downsampling will significantly increase classification accuracy.",
+      "where": "Discussion, page 15",
+      "note": "This is the main claim. No run with downsampled EEG appears anywhere in the paper, so the comparison was not made. Tables 2 and 3 set the result beside other studies on other data, and Kwon et al. (2020) there is three classes, not four. The word significantly is used with no statistical test reported."
+    },
+    {
+      "quote": "Implementing whole EEG and fNIRS signals, without any information loss or downsampling, for Hybrid EEG-fNIRS BCI using recurrence plots.",
+      "where": "Introduction, contribution (i), page 4",
+      "note": "Stated as the first contribution, and echoed in the abstract and conclusion."
+    },
+    {
+      "quote": "The EEG data were downsampled to 200 Hz.",
+      "where": "Methodology, Data pre-processing and labeling, page 5",
+      "note": "The next paragraph adds that the fNIRS raw data were downsampled at 10 Hz, so both streams are downsampled from their recorded rates (1,000 Hz and 10.4 Hz) before the recurrence plots are built. What the paper avoids is downsampling EEG all the way to the fNIRS rate, which is narrower than what contribution (i) says."
+    },
+    {
+      "quote": "Moreover, the maximum accuracies achieved were 85.9, 88.1, and 92.4%, respectively.",
+      "where": "Abstract, page 2 (checked on the rendered page)",
+      "note": "The best values over the 26 rows of Table 1 are 82.44 for fNIRS, 89.75 for EEG and 93.58 for hybrid, which is what the Results section reports. None of the three abstract figures matches, and 85.9 for fNIRS is above every fNIRS entry in Table 1."
+    },
+    {
+      "quote": "The maximum accuracies achieved were 82.4, 89.75, and 93.58%, respectively.",
+      "where": "Results, page 13",
+      "note": "Agrees with Table 1 and so disagrees with the abstract."
+    },
+    {
+      "quote": "fNIRS-BCI              77.74         78.53           77.28          76.90          82.44      82.82            82.15           82.10",
+      "where": "Table 1, subjects S7 and S8, page 11",
+      "note": "82.44 is the largest fNIRS accuracy in all 26 rows; the abstract gives 85.9."
+    },
+    {
+      "quote": "The average accuracy achieved for the four-class classification was 78.4% for fNIRS, 86.44% for EEG, and 88.41% for hybrid EEG-fNIRS BCI.",
+      "where": "Results, page 13",
+      "note": "Averaging the 26 EEG accuracies of Table 1 gives 86.2342, that is 86.24 as printed in the abstract, the conclusion, Figure 8 and Table 2. The 86.44 here does not match any of them."
+    },
+    {
+      "quote": "The average accuracy levels were 78.44% for fNIRS, 86.24% for EEG, and 88.41% for hybrid EEG-fNIRS BCI when using the suggested model.",
+      "where": "Conclusion, page 15",
+      "note": "Recomputed from the 26 rows of Table 1 in Python: fNIRS mean 78.4412, EEG mean 86.2342, hybrid mean 88.4135. The three headline averages hold."
+    },
+    {
+      "quote": "Precision =                                                                      Precision−1 + Recall−1",
+      "where": "F1 score, page 7 (read on the rendered page)",
+      "note": "The sentence above it says the F1 score is the harmonic mean of precision and recall, and the equation below is the harmonic mean, but it is labelled Precision. Separately, each reported F1 sits a little below the harmonic mean of its own precision and recall (median gap 0.41 points), which is what macro-averaging over four classes gives, so those numbers are consistent."
+    },
+    {
+      "quote": "The original contributions presented in the study are included in the article, further inquiries can be directed to the corresponding author.",
+      "where": "Data availability statement, page 15",
+      "note": "No code, trained model or recurrence-plot set is linked. The underlying recordings are the public Shin et al. (2018) set, which the paper cites but does not link; its page at doc.ml.tu-berlin.de/simultaneous_EEG_NIRS/ returned HTTP 200 when tried on 2027-01-01, as did doi.org/10.1038/sdata.2018.3."
+    },
+    {
+      "quote": "After experimenting with different values for the parameters of the RPs, ε = 0.1 and step size = 10 were adopted.",
+      "where": "Recurrence plots, page 7",
+      "note": "The embedding dimension m and the delay d of Equation (1) are never given a value, and the paper does not say how the 30 EEG channels and 16 source-detector fNIRS positions become the single univariate series a recurrence plot needs. Epochs, batch size, optimizer and learning rate are not given either; Figures 5 to 7 give only 16 filters per convolutional layer and an LSTM of 512 cells."
+    },
+    {
+      "quote": "The classification accuracies achieved with our proposed methodology were the highest compared to other classification methods for four-class EEG-based BCI",
+      "where": "Discussion, page 15",
+      "note": "The comparators in Table 2 are different tasks on different recordings: Ge et al. (2014) and Naeem et al. (2006) are motor imagery and Wang et al. (2014) is emotion recognition, none of them the n-back workload task used here."
+    },
+    {
+      "quote": "the proposed algorithm has not yet been implemented for real-time BCI",
+      "where": "Discussion, limitations, page 15",
+      "note": "The same paragraph says the method is computationally costly, while the Discussion elsewhere says implementing the TD layers resulted in faster and easier computation; no timing, memory or command-rate figure is reported anywhere to support the speed claim."
+    },
+    {
+      "quote": "Each subject’s RP data were split into training and test datasets using 10-fold cross-validation before performing classification to avoid overfitting and provide better generalization.",
+      "where": "Methodology, page 7",
+      "note": "Windows overlap (a window size of 5 s with 20% overlap was used for all BCIs) and the paper does not say whether neighbouring windows are kept in the same fold, so the reported accuracies cannot be read as subject-independent or window-independent."
+    }
+  ],
+  "looked_at": "Full text, all 26 subject rows of Table 1, Tables 2 and 3, the equations and Figures 7 and 8 on pages rendered from the PDF at 110-150 dpi. Recomputed in Python the three average accuracies and the three maxima from Table 1, and checked all 78 reported F1 values against their precision and recall. Searched nine distinctive sentences with Crossref and Europe PMC open-access full text: the only hits were this paper itself, and since Europe PMC holds open-access full text only, that is not proof the passages are original. Looked up thirteen references by DOI or title, all found. Checked Crossref update-to and Europe PMC for a retraction, none. Tried the data availability statement and the Shin et al. (2018) dataset page with curl. No WebSearch calls were used. The code, trained models and recurrence-plot images are not distributed, so nothing could be rerun.",
+  "agent": "claude-opus-5-5",
+  "date": "2027-01-01",
+  "picked": "chosen"
+}

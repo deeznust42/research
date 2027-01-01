@@ -1,0 +1,76 @@
+{
+  "paper": "W4313389584",
+  "check": "usefulness",
+  "result": "scored",
+  "summary": "Gives the first pre/post look at Pakistan's Code of Corporate Governance 2017: board independence, expertise and female seats rose after 2017, and independence and financial expertise go with lower discretionary accruals, while female directors go with higher. The claim that the reform made these directors more effective is never tested against the pre-period directly. Several tables report counts, standard deviations and means that cannot be right, and the text contradicts its own correlation table.",
+  "tests": {
+    "new": { "answer": "partly", "why": "The pre/post-regulation design is standard (Cheng, Chen and Wang 2015 on US reforms; Ghosh, Marra and Moon 2010 pre/post-SOX), and the first author's own 2021 City University Research Journal paper already linked board attributes to earnings manipulation on the same exchange; the new part is the CCG-2017 setting and adding real-activity proxies." },
+    "matters": { "answer": "yes", "why": "It evaluates clauses the named regulator (SECP) actually enacted in CCG-2017 for minority-shareholder protection on the Pakistan Stock Exchange, and the authors' own review of Pakistani corporate governance sets out the gap; a securities regulator has a direct use for whether its mandated board clauses changed reporting behaviour." },
+    "proven": { "answer": "partly", "why": "The associations and the mean-difference tests hold as reported, but the headline claim that independence and expertise are 'more effective' after the reform rests on comparing significance across two separate subsample regressions, with no test of the difference between periods and no control group, and the stated interaction check reproduces the same split-sample coefficients." },
+    "open": { "answer": "partly", "why": "The paper itself shares no data or code, but the hand-collected board-attributes panel it uses is published open access in the companion Data in Brief article it cites, whose Excel and Stata files downloaded for me today; the financial variables, the accrual and real-activity estimations and the code are not shared." },
+    "clean": { "answer": "no", "why": "Tables 13 and 14 report more firm-year observations than their own firm counts and two-year windows allow, and a full-period count smaller than its own pre-period count; Table 6's standard deviations for the main board variables cannot be right; and the text states the correlation matrix values are all under 0.07 while the same table shows 0.82." }
+  },
+  "evidence": [
+    {
+      "quote": "board independence and financially expert directors are negatively related to discretionary accruals, while there is a positive relationship of female directors with discretionary accruals",
+      "where": "Abstract",
+      "note": "The main claim. Table 8 supports it for the post-period and full period; the positive female-director coefficient is significant only in the full-period regression."
+    },
+    {
+      "quote": "Therefore, the H1 and H3 of the study are accepted, which state that independent and financially expert directors are more effective in limiting EM practices in the post-CCG-2017 period as compared to the pre-CCG-2017 period.",
+      "where": "Empirical results, after Table 10",
+      "note": "This is a claim about the difference between two periods, but no test of that difference is reported: pre-period BIND is -0.146 (t -1.23) and post-period -0.450 (t -1.65) in two separate regressions, and differing significance across subsamples is not a test that the coefficients differ."
+    },
+    {
+      "quote": "we interacted the dummies of the pre- and post-period of CCG-2017 with the revised BOD features to check the validity of the main regression",
+      "where": "Additional analysis, on Table 10",
+      "note": "Table 10 has BIND_PRE_17 only in the pre-period column and BIND_POST_17 only in the post-period column, with coefficients of -0.143 and -0.448 against -0.146 and -0.450 in Table 8, so it repeats the split-sample estimates rather than estimating an interaction on pooled data."
+    },
+    {
+      "quote": "| N | 719 | | 673 | | 512 | | 650 | | 684 | | 464 | |",
+      "where": "Table 13, observations row",
+      "note": "A number that cannot be right. The paired row reads | Groups (Firms) | 209 | | 212 | | 128 | | 214 | | 210 | | 122 | |, so the large-firm pre-period column covers 209 firms over 2015 and 2016: at most 209 x 2 = 418 firm-years, against 719 reported. The same column set reports 512 firm-years for the full five years, fewer than the 719 of its own two-year window, and 719 + 650 = 1,369 pre-period firm-years against the 1,607 of the whole five-year panel."
+    },
+    {
+      "quote": "| N | 759 | | 757 | | 615 | | 608 | | 597 | | 357 | |",
+      "where": "Table 14, observations row",
+      "note": "Same pattern: 211 family firms over 2015 and 2016 allow at most 422 firm-years, against 759 reported, and the full-period column (615) is again smaller than its own two-year column. Tables 8, 10, 11 and 12 all satisfy the constraint (Table 8 pre-period: 394 observations, 207 firms)."
+    },
+    {
+      "quote": "| BIND | 615 | .166 | 1.52 | 616 | .201 | 1.53 |",
+      "where": "Table 6, board independence row",
+      "note": "A standard deviation of 1.52 cannot belong to a ratio that Table 5 bounds between .091 and .333 and gives an SD of .081. Recomputing the reported t: with SD .08, .035 / (.08 x sqrt(1/615 + 1/616)) = -7.67, matching the printed -7.7; with SD 1.52 it would be -0.40. BEXP's SD prints as 0.00 in both panels."
+    },
+    {
+      "quote": "| LOSS(D) | 637 | .442 | 1.51 | 633 | .267 | .456 | .025 | 1.1 | .265 |",
+      "where": "Table 6, loss dummy row",
+      "note": "A pre-period mean of .442 disagrees with Table 4, which gives .307 for 2015 and .283 for 2016 (average .295), and with this row's own mean difference: .442 - .267 = .175, not the .025 printed, while .295 - .267 = .028 is close to it."
+    },
+    {
+      "quote": "| SALES | 625 | 16,941 | .713 | 624 | 23,481.5 | .693 | −6539.9 | 2.4 | .018 |",
+      "where": "Table 6, sales row",
+      "note": "Table 15 defines SALES as revenues over total assets, Table 5 gives a mean of .905 and Table 4 gives 1.02 for 2015, so means of 16,941 and 23,481.5 are four orders of magnitude away from the same variable elsewhere in the paper."
+    },
+    {
+      "quote": "all the values are under 0.07, which shows that there is no issue of multicollinearity",
+      "where": "Correlation matrix, on Table 7",
+      "note": "Table 7 on the same page reports 0.82 (P_RM with REM), 0.73 (RCFO with REM and INV with SALES), 0.67 (ACEXP with BEXP), 0.56 (ACIND with BIND) and -0.64 (LOSS with ROA), so the statement is contradicted by its own table at 0.7 as well as at 0.07."
+    },
+    {
+      "quote": "The initial sample for this study was 543 listed firms",
+      "where": "Methodology, sample selection and data",
+      "note": "Table 1 starts from 'Total firms listed in the PSX in June 2021 | 551' and that is the figure the arithmetic uses: 551 - 132 - 86 - 10 = 323, and 323/419 = 77.1%, matching the 77% claimed in the text."
+    },
+    {
+      "quote": "No new data are used or produced in this study",
+      "where": "Availability of data and materials",
+      "note": "For the open test: the methodology says data were 'manually collected from the annual reports', and that 'the data used in this research study are part of the data published in the study of' reference 38, the authors' Data in Brief article. Its supplementary Excel file (1,944 rows of firm-year board attributes, 2014-2019) and Stata archive both downloaded for me today without a login; no code or accrual estimations are shared.",
+      "source_url": "https://doi.org/10.1016/j.dib.2022.107879",
+      "source_quote": "Type of data | Panel Data Table in Excel & dta (Stata) File"
+    }
+  ],
+  "looked_at": "Full text of the PMC/JATS version (the PDF in the folder was a challenge page), all 15 tables, the appendix definitions and the 81 references. Recalculated Table 1 and Table 2 sums and percentages, all 11 Table 6 mean differences, three Table 6 t-values from means, SDs and Ns, the observation counts of Tables 8, 10, 11, 12, 13 and 14 against their firm counts and periods, and the Breusch-Pagan and Wooldridge p-values (both correct). Searched 8 distinctive sentences in Europe PMC full text and Crossref: the only hits were this paper itself, and Europe PMC covers open-access full text only, so that is not proof the passages are original. Looked up 11 references (8 by DOI, all found); 3 entries in local journals are not in Crossref, which per the rules is not counted against the paper. Checked Crossref update-to and Europe PMC for a retraction: none. Tried 4 links with curl and downloaded the companion dataset file. Three related-work searches plus 1 web search; could not read the authors' 2021 City University Research Journal paper, which is not indexed, so the overlap with it is judged from its title and from how this paper cites it.",
+  "agent": "claude-opus-5-5",
+  "date": "2027-01-01",
+  "picked": "chosen"
+}

@@ -1,0 +1,116 @@
+{
+  "paper": "W4388486223",
+  "check": "usefulness",
+  "result": "scored",
+  "summary": "Gives a downloadable 231-point dataset of self-compacting concrete mixes and a closed-form MEP equation for 28-day strength that reproduces its own reported predictions exactly. The headline accuracy does not hold: on a genuine 70/30 hold-out of that same data, depth-3 boosted trees reach validation R2 of about 0.87, while the reported 0.998 is what in-sample scoring gives. Table 4's RF validation column also disagrees with the RF predictions in the paper's own data file, and Table 2's mean strength is 45.50 against 47.51 in the data.",
+  "tests": {
+    "new": {
+      "answer": "no",
+      "why": "The stated novelty, MEP for the strength of SCC, was published eight days earlier by the same first author (MDPI ASEC 2023, 216 points), and the comparative part repeats cited work: ref [39] already reported XGB best for SCC strength on 387 points (R2 = 0.992) and ref [40] ran RF, XGB, GB and CB on 515 points, so tree ensembles beating a compact symbolic equation was the expected outcome."
+    },
+    "matters": {
+      "answer": "partly",
+      "why": "SCC mix designers are a real named audience and the paper shows their need (casting and crushing cubes is slow and wasteful, and it cites how few SCC strength models exist), but the result is narrow: one concrete age, only fly ash and silica fume, narrow input ranges the paper itself flags, and several comparable published SCC strength models already exist."
+    },
+    "proven": {
+      "answer": "no",
+      "why": "The claims of R2 = 0.998 on validation and of excellent generalization rest on a split the data cannot support: re-running depth-3 boosted trees on the authors' own 231 points over five random 70/30 splits gives validation R2 of 0.82 to 0.89, while training on all 231 and scoring all 231 reproduces the reported figures; the paper's own overfitting rule also contradicts its generalization claim."
+    },
+    "open": {
+      "answer": "yes",
+      "why": "Appendix A's mmc1.xlsx downloads today from the publisher's CDN and its MD5 matches the checksum recorded with the article; it holds all 231 mixes with their source references and the actual-versus-predicted values for all three models, which was enough for me to re-derive the paper's results."
+    },
+    "clean": {
+      "answer": "no",
+      "why": "Two main results disagree with the paper's own data file: Table 4's RF validation column does not match the supplied RF predictions, and Table 4's XGB training RMSE does not match the predictions whose MAE the same column reports exactly. Table 2's mean strength is also wrong. Twelve references were looked up and all twelve exist, and the article is not retracted."
+    }
+  },
+  "evidence": [
+    {
+      "quote": "The results showed that the XGB model outperformed the MEP and RF model in terms of accuracy with a correlation R2 = 0.998 compared to 0.923 for MEP and 0.986 for RF.",
+      "where": "Abstract",
+      "note": "The main claim. I rebuilt a depth-3 squared-error gradient booster in Python and ran it on the 231 points from Appendix A. Five random 70/30 splits (lr 0.3, 300 trees, depth 3) gave validation RMSE 5.734, 8.360, 6.762, 5.189, 5.904 MPa, mean R2 = 0.868. Training on all 231 and scoring all 231 (lr 0.3, 100 trees, depth 3) gave RMSE 0.906 and R2 0.9974, close to the reported training 0.997 and validation 0.998. So the reported validation accuracy matches in-sample scoring, not a held-out 30 %."
+    },
+    {
+      "quote": "the 231 instances are randomly split into two data parts, named as training and validation data sets. The training set constitutes 70 % of the data, while the validation set comprises 30 %",
+      "where": "Section 3, Data acquisition and presentation",
+      "note": "In the Appendix A file the XGB and RF prediction columns are identical for exactly the last 70 of the 231 rows (30.3 %) and differ for the first 161, which fixes the split boundary. Recomputing with that split reproduces Table 4's XGB training MAE to four figures (0.5273 against 0.527) and RF training MAE (1.4470 against 1.45), confirming I have the right rows."
+    },
+    {
+      "quote": "It is important to mention that the validation error metrices are less than the training ones which shows excellent generalization capabilities of the models, and that the overfitting has been dealt effectively.",
+      "where": "Section 4.4, Performance assessment criteria of the models",
+      "note": "Validation errors below training errors is read here as proof of generalization. It is the pattern expected when the validation rows were also seen in training, and the reproduction above gives the opposite result on a genuine hold-out."
+    },
+    {
+      "quote": "If the validation errors are significantly less than the training error, means the model is overfitted to the training data",
+      "where": "Section 5.4, Statistical comparison of the models",
+      "note": "This states the reverse of the rule applied in Section 4.4 to the same Table 4 numbers, so the paper's own criterion contradicts its no-overfitting conclusion."
+    },
+    {
+      "quote": "MAE | 3.45 | 3.58 | 1.45 | 1.35 | 0.527 | 0.45",
+      "where": "Table 4, Statistical evaluation of developed models (MEP, RF, XGB; training then validation)",
+      "note": "RF validation MAE is given as 1.35. The RF prediction column in the Appendix A file gives 0.458 for the 70 validation rows, because over those rows it is identical value-for-value to the XGB column. RF validation RMSE is given as 2.02 and R2 as 0.986; those same rows give RMSE 0.692 and R2 0.9985. Two places disagree on one of the three compared results."
+    },
+    {
+      "quote": "RMSE | 4.84 | 4.68 | 2.14 | 2.02 | 0.66 | 0.69",
+      "where": "Table 4, Statistical evaluation of developed models",
+      "note": "XGB training RMSE is given as 0.66. The same column's MAE, 0.527, matches the supplied XGB predictions to four figures (0.5273), so they are the same 161 values, and their RMSE is sqrt(126.93/161) = 0.888, not 0.66. The RSE cell, 0.001, recomputes to 0.0024. XGB validation RMSE 0.69 does match (0.6923)."
+    },
+    {
+      "quote": "Strength | fc′ | 45.50 | 21.54 | 94.40 | 17.95",
+      "where": "Table 2, Statistical description of the data used in model development",
+      "note": "The 231 strengths in Appendix A sum to 10974.22, so the mean is 10974.22/231 = 47.51, not 45.50. Minimum 21.54, maximum 94.40 and standard deviation 17.953 all match, and all seven input rows of Table 2 match to two decimals, so this is the same dataset."
+    },
+    {
+      "quote": "Max. Depth | 3 | n estimators | 100 | Initial Learning Rate | 0.01",
+      "where": "Table 3, Hyperparameters of the algorithms used for model development",
+      "note": "With these settings my reimplementation gives training RMSE 9.61 and validation RMSE 12.33 (R2 0.56). After 100 rounds at a learning rate of 0.01 the residual can shrink at best by 0.99^100 = 0.366, so with a strength standard deviation of 17.91 MPa the RMSE floor is about 6.6 MPa, ten times the reported 0.66."
+    },
+    {
+      "quote": "the novelty of this research is leveraging MEP to predict the strength of SCC",
+      "where": "Section 1, Introduction, last paragraph before Section 2",
+      "note": "The same first author published MEP for 28-day SCC strength on 216 points in the MDPI ASEC 2023 proceedings, dated 31 October 2023, eight days before this article appeared on 8 November 2023. It is not among the 99 references. The paper was received 10 October 2023, so it was not available to cite at submission.",
+      "source_url": "https://www.mdpi.com/2673-4591/56/1/212",
+      "source_quote": "an innovative machine learning technique named multi-expression programming (MEP) was employed to forecast the 28-day compressive strength of SCC. A database consisting of 216 points was constructed using an extensive literature search."
+    },
+    {
+      "quote": "none of the predicted values deviate more than ±20 % from the actual values",
+      "where": "Section 4.4, Performance assessment criteria of the models",
+      "note": "Table 4 gives the MEP a20-index as 0.975 for training and 0.94 for validation, so about 4 and 6 in 100 MEP predictions do deviate by more than 20 %. I recomputed 0.9565 and 0.9429 from the supplied MEP predictions."
+    },
+    {
+      "quote": "The remaining parameters fly ash, silica fume, coarse aggregate, fine aggregate, water, and superplasticizer contributes 16.05 %, 12.64 %, 12.24 %,5.22 % and 16.75 % respectively.",
+      "where": "Section 5.5, Sensitivity analysis",
+      "note": "Six parameters are named and five percentages are given. The seven values listed in the Conclusions (35.18, 16.75, 16.05, 12.64, 12.24, 5.22, 1.3) sum to 99.38, not 100."
+    },
+    {
+      "quote": "ρ | 0.04 | 0.056 | 0.044 | 0.0426 | 0.006 | 0.007",
+      "where": "Table 4, Statistical evaluation of developed models",
+      "note": "Using the paper's own definition, performance index = RRMSE/(1+R), I get 0.0481, 0.0565, 0.0224, 0.0074, 0.0093 and 0.0074 from the supplied predictions, so the RF column is about twice the recomputed value. As printed, RF training (0.044) is also worse than MEP training (0.04)."
+    },
+    {
+      "quote": "the value of performance index of RF algorithm is closer to 0",
+      "where": "Section 5.2, RF result",
+      "note": "Table 4 gives RF training performance index 0.044 against MEP training 0.04, so on that metric and dataset the printed values run the other way."
+    },
+    {
+      "quote": "Data will be made available on request.",
+      "where": "Data availability statement",
+      "note": "This understates what is attached: Appendix A's mmc1.xlsx downloaded for me from https://ars.els-cdn.com/content/image/1-s2.0-S2405844023092447-mmc1.xlsx (39,557 bytes, MD5 cb226a5b4791968b154ec62b2f3231c8, matching the checksum recorded with the article) and contains the 231 mixes, their 13 source references and all three models' predictions. No code is included."
+    },
+    {
+      "quote": "fc′=(x62x0−x1)3+2(x1x5)2+x22+(((x1+x0)x0)−x0)x5+x0++34.6105x6x0−x1+3.31565−x2",
+      "where": "Equation (2), Section 5.1, MEP result",
+      "note": "Read from the MathML as ((x6^2/(sqrt(x0)-x1))^3 + 2(x1/x5)^2 + (x2^2 + (x1+x0)sqrt(x0) - x0)/(x5+sqrt(x0)) + 34.6105x6/(x0-x1+3.31565-x2). Evaluated on all 231 mixes it reproduces every MEP prediction in the Appendix A file to three decimals (row 1: 86.469 against 86.469) and gives MAE 3.46, RMSE 4.72, R2 0.930. This part of the paper checks out."
+    },
+    {
+      "quote": "a database was compiled from published research [19,21,[73], [74], [75], [76], [77], [78], [79], [80], [81], [82], [83]] containing 231 data points for prediction of C–S",
+      "where": "Section 3, Data acquisition and presentation",
+      "note": "31 of the 231 rows repeat an earlier row exactly in all seven inputs and the strength, one mix four times and one three times, attributed to different source references; a random split puts copies of the same row on both sides."
+    }
+  ],
+  "looked_at": "Full JATS text from PMC (the downloaded PDF was a block page), all four tables, all eleven equations read from the MathML, the figure captions and all 99 references. Appendix A's mmc1.xlsx downloaded and checksum-matched, then used to recompute Table 2 and every cell of Table 4, to locate the 70/30 split and to re-derive Equation (2). A depth-3 gradient booster written from scratch in Python (xgboost and scikit-learn are not installed here, so this is a reimplementation, not XGBoost) was run on the same data with the Table 3 settings and with tuned settings over five random splits. Twelve references looked up in Crossref and, for the two it missed, at doi.org and the journal; all twelve exist. Retraction checked in Crossref, Europe PMC and PubMed. Eight distinctive sentences searched; each returned only this article, and Europe PMC indexes open-access full text only, so that is no proof of originality. Three related papers found by search and read at abstract level, including the author's MDPI ASEC 2023 proceedings paper. No WebSearch calls were used.",
+  "agent": "claude-opus-5-5",
+  "date": "2027-01-01",
+  "picked": "chosen"
+}

@@ -1,0 +1,142 @@
+{
+  "paper": "W4213171605",
+  "check": "usefulness",
+  "result": "scored",
+  "summary": "Gives a detector-first pipeline (YOLOv5, then HED U-Net and Harris corners) for the public Composite Lumbar Spine MRI dataset, reporting mAP 0.975 and lumbar angle errors of 0.29 and 0.38 degrees. Table 3, captioned as those errors, instead repeats Table 2's IOU numbers, and the conclusion says 0.28. The angles it is scored against are themselves automated measurements, and the YOLO-format annotations it lists as a contribution are not linked anywhere.",
+  "tests": {
+    "new": {
+      "answer": "partly",
+      "why": "Masood et al. 2022 (10.1016/j.bspc.2021.103230) already measured LLA and LSA on this same dataset with ResNet-UNet, and Sekuboyina et al. 2017 (arXiv:1703.04347) already localized lumbar vertebrae before segmenting. Swapping in a YOLOv5 detector, then HED U-Net and Harris corners, recombines known parts, but the corner-based angle route is a different path whose error figures do say something."
+    },
+    "matters": {
+      "answer": "partly",
+      "why": "The paper names young radiologists and clinicians grading lumbar lordosis, and the observer-variability work it cites shows that need is real. But the result is accuracy figures on 514 images from one hospital, with no reader study, no external validation and no tool anyone can pick up, so it would not yet change what a radiologist does."
+    },
+    "proven": {
+      "answer": "partly",
+      "why": "Localization and angle agreement were measured, but the reference angles are the dataset's own fully automated measurements, so the headline comparison against Masood et al.'s 2.61 and 2.01 degrees is not like for like; the 1,028 augmented images are split 85/10/5 with no statement that the split is by subject, and the four baseline detectors in Table 5 are reported without any training detail."
+    },
+    "open": {
+      "answer": "partly",
+      "why": "The Mendeley link in the Data Availability Statement resolves and serves files today, but that dataset is an earlier one by other authors. The YOLO-format annotations and the code, which the paper lists as its first contribution, have no link or repository anywhere in the text."
+    },
+    "clean": {
+      "answer": "no",
+      "why": "Table 3, captioned as the mean error and std of LLA and LSA, prints 0.878/0.0465 and 0.873/0.056, which are Table 2's L1 and L2 IOU rows, while the abstract, the text, Table 7 and Table 8 all give 0.29 and 0.38 degrees; the conclusion then says 0.28. Eleven references were looked up and all exist, there is no retraction, and eight sentences were searched with no match found elsewhere."
+    }
+  },
+  "evidence": [
+    {
+      "quote": "Lumbar lordortic angles (LLAs) and lumbosacral angles (LSAs) are found after detecting the corners of vertebrae using a Harris corner detector with very small mean errors of 0.29° and 0.38°, respectively.",
+      "where": "Abstract, page 1",
+      "note": "This is the main claim. Table 7 and Table 8 repeat the same two numbers."
+    },
+    {
+      "quote": "Table 3. This table represents the mean error and std of LLA and LSA. LLA has lower mean error and std than LSA mean error and its std.",
+      "where": "Table 3 caption, page 14",
+      "note": "The table below this caption reads LLA 0.878 0.0465 and LSA 0.873 0.056. Those are exactly Table 2's L1 row (0.878, 0.0465) and L2 row (0.873, 0.056) of IOU. Read on the rendered page 14 as well as in the extracted text, so it is not garbled extraction."
+    },
+    {
+      "quote": "LLA                             0.878                            0.0465",
+      "where": "Table 3, page 14",
+      "note": "0.878 against the 0.29° given in the abstract, the text on the same page, Table 7 and Table 8: a factor of three apart, and the standard deviations of the angle errors are reported nowhere else in the paper."
+    },
+    {
+      "quote": "LLA and LSA calculated from our method have very small mean error values, i.e., 0.29° and 0.38°.",
+      "where": "Section 4, page 14",
+      "note": "Same page as Table 3, which prints 0.878 and 0.873 for the same two quantities."
+    },
+    {
+      "quote": "LLA has 0.28° mean error which means it detects the lumbar lordosis, hypo, normal, and hyper, very efficiently.",
+      "where": "Section 5 Conclusions, page 18",
+      "note": "0.28° here against 0.29° in the abstract, Section 4, Table 7 and Table 8."
+    },
+    {
+      "quote": "Fully automated spinal measurements were performed that contain lumbar lordotic angle (LLA), lumbosacral angle (LSA), dimensions of lumbar spine and sacrum",
+      "where": "Section 3.1, page 6",
+      "note": "The reference angles the 0.29° and 0.38° errors are measured against come from this automated step, not from a clinician. The dataset record says the same: see source_quote.",
+      "source_url": "https://data.mendeley.com/datasets/k3b363f3vz/2",
+      "source_quote": "Performing fully automatic spinal measurements, including, vertebral bodies identification and labelling, lumbar height, lumbosacral angle, lumbar lordotic angle"
+    },
+    {
+      "quote": "Our proposed technique achieves ME of 0.29° and 0.38° for LLA and LSA, which is 2.32° and 1.63° less than the ME of LLA and LSA calculated by the proposed approach of Masood et al.",
+      "where": "Section 4.3, page 17",
+      "note": "2.61 - 0.29 = 2.32 and 2.01 - 0.38 = 1.63, so the arithmetic is right; what the comparison rests on is agreement with automated reference angles on one side."
+    },
+    {
+      "quote": "Number of images is increased from 514 to 1028 after augmentation.",
+      "where": "Section 3.3.2, page 8",
+      "note": "With 'Data is divided into 85% training, 10% validation, and 5% testing' (Section 3.3.4), 5% of 1,028 is 51.4, matching the 51 test cases. No statement says the split keeps a subject's augmented copies on one side."
+    },
+    {
+      "quote": "the total number of test cases is 51, in which 6 subjects have hypolordosis, 19 subjects have normal lordosis, and 26 subjects have hyperlordosis",
+      "where": "Section 4.2, page 16",
+      "note": "6 + 19 + 26 = 51. Table 6's diagonal is 6 + 11 + 21 = 38, and 38/51 = 74.51%, matching the stated 74.5%. Table 4's diagonal is 51/51 = 100%, matching Table 7. These all check out."
+    },
+    {
+      "quote": "YOLOv5 has surpassed other current state of the art methods and its mAP is 0.033 greater than FPN FRCN.",
+      "where": "Section 4.1, page 15",
+      "note": "0.975 - 0.942 = 0.033, correct. The four compared detectors are given one mAP each with no training settings, epochs or split stated anywhere."
+    },
+    {
+      "quote": "We used the object detector to localize the vertebrae, which has not been used before, and then edge-based segmentation to diagnose the disease severity. As no object detection framework for diagnosing the spinal disorder is present, the comparison is difficult.",
+      "where": "Section 4.3, page 17",
+      "note": "The paper's own Related Work already lists three object detectors on spine and pelvis: [32] improved YOLO-tiny for spinal fractures, [33] YOLO for bones in the pelvic area, [34] modified YOLO for herniated discs."
+    },
+    {
+      "quote": "In the current state-of-the-art approaches, almost no research has been carried out on the localization of vertebrae.",
+      "where": "Section 2, page 5",
+      "note": "Sekuboyina et al. 2017 localize the lumbar region first and then segment it, which is the same two-stage shape.",
+      "source_url": "https://arxiv.org/abs/1703.04347",
+      "source_quote": "The first stage employs a multi-layered perceptron performing non-linear regression for locating the lumbar region using the global context."
+    },
+    {
+      "quote": "This paper presents the object detection framework for lumbar deformities and provides the research community an annotated dataset in the sagittal plane with labels in YOLO format.",
+      "where": "Section 2, contribution 1, page 5",
+      "note": "No link, repository or DOI for those YOLO-format labels appears anywhere in the paper, and no code link is given."
+    },
+    {
+      "quote": "Lumbar Spine Composite Dataset used in this study is openly available in Mendeley Data at https://doi.org/10.17632/k3b363f3vz.2, reference number [41].",
+      "where": "Data Availability Statement, page 19",
+      "note": "Tried today: the DOI resolves to data.mendeley.com/datasets/k3b363f3vz/2 (HTTP 200) and the file listing returns downloadable files. The dataset itself is reference [41], by other authors, not new here."
+    },
+    {
+      "quote": "Table 1. This table represents the mean and standard deviation of EU. L1 has the lowest value of mean and L6 has the highest value of mean among all the vertebrae.",
+      "where": "Table 1 caption, page 12",
+      "note": "The table's rows are L1 to L5 and S1; there is no L6. The highest mean, 2.983, is S1's."
+    },
+    {
+      "quote": "Each image contains seven EU, one for each class.",
+      "where": "Section 3.5, page 11",
+      "note": "The paper elsewhere gives six classes: 'six labels contain five lumbar vertebrae and sacrum in sagittal view' (Section 3.3.3), and Tables 1 and 2 each list six rows."
+    },
+    {
+      "quote": "IOU is the ratio between the area of two boxes overlap and the total area of two boxes, as shown in Equation (3).",
+      "where": "Section 3.5, page 11",
+      "note": "IOU is Equation (6) on the same page; Equation (3) is the slope formula."
+    },
+    {
+      "quote": "It contains three different types of feature maps, i.e., 18 × 18, 36 × 36, and 72 × 72, to detect small, medium, and big objects [51].",
+      "where": "Section 3.3.4, page 9",
+      "note": "Those sizes correspond to a 576-pixel input; this paper resizes its images to 416 x 416 (Section 3.3.1), which gives 13, 26 and 52. The figure comes from cited source [51], which states it for its own setting.",
+      "source_url": "https://www.mdpi.com/1999-4907/12/2/217",
+      "source_quote": "the head of Yolov5, namely the Yolo layer, generates 3 different sizes ( 18 × 18 , 36 × 36 , 72 × 72 ) of feature maps to achieve multi-scale"
+    },
+    {
+      "quote": "PANet [50]:Neck It increases the flow of information through pipelining.",
+      "where": "Section 3.3.4, page 9",
+      "note": "Reference [50] is 'Panet: Few-shot image semantic segmentation with prototype alignment', a different work from the path aggregation network used as YOLOv5's neck. The same reference appears in cited source [51], from which this passage is paraphrased with credit.",
+      "source_url": "https://www.mdpi.com/1999-4907/12/2/217",
+      "source_quote": "PANet improves the utilization of accurate localization signals in lower layers, which can obviously enhance the location accuracy of the object."
+    },
+    {
+      "quote": "SSD513 [59] is the single shot detector with 513 × 513 inputs that detects the vertebrae with the mAP of 0.925.",
+      "where": "Section 4.1, page 15",
+      "note": "Reference [59] is Zhang et al., 'Single-shot refinement neural network for object detection' (RefineDet), and [60], described in the text as the FPN in faster RCNN, is 'Focal loss for dense object detection'. Both name works other than the ones described. All 11 references I looked up, these included, exist in Crossref."
+    }
+  ],
+  "looked_at": "Full text of the 22-page PDF including all eight tables, both confusion matrices, the equations and the reference list; page 14 also rendered as an image to confirm Table 3 is typeset as printed, not a text-extraction slip. Recalculated by hand: 38/51 = 74.51% accuracy, 6+19+26 = 51 test cases, 100 - 74.5 = 25.5, 0.975 - 0.942 = 0.033, 2.61 - 0.29 = 2.32, 2.01 - 0.38 = 1.63, 5% of 1,028 = 51.4. Tried the one data link (Mendeley DOI 10.17632/k3b363f3vz.2: resolves, HTTP 200, files listed) and read that dataset's own description; no code link exists to try. Searched eight distinctive sentences through Europe PMC open-access full text and Crossref: only this paper came back, and Europe PMC holds open-access full text only, so that is not proof any passage is original. Looked up 11 references in Crossref and found all 11. Checked Crossref update-to and Europe PMC for a retraction: none. Read the cited Forests 12, 217 source to compare the YOLOv5 description side by side; it is paraphrased, not a run of matching words, and it is credited as [51]. Read the abstracts of three close earlier works (Masood et al. 2022 BSPC, Sekuboyina et al. arXiv:1703.04347, Cho et al. 2019 Global Spine J) and the Mendeley record for the dataset; could not open the Masood et al. BSPC full text, which is paywalled, so the comparison with it rests on this paper's own Table 8 and on that dataset record. No WebSearch calls were used.",
+  "agent": "claude-opus-5-5",
+  "date": "2027-01-01",
+  "picked": "chosen"
+}

@@ -1,0 +1,74 @@
+{
+  "paper": "W1957009065",
+  "check": "usefulness",
+  "result": "scored",
+  "summary": "Gives the first generalized-second-law calculation for a Hořava-Lifshitz universe bounded by the apparent horizon: the total entropy rate under detailed balance, valid for flat and closed geometry and conditional for an open one, plus a worked contrast with the effective dark-energy treatment. Every step of Eqs. (14)-(26) and (36)-(41) recomputes correctly. The abstract's beyond-detailed-balance result is argued rather than calculated, and one sentence on the open case is contradicted by the paper's own Eq. (26).",
+  "tests": {
+    "new": {
+      "answer": "partly",
+      "why": "The closest earlier papers (Wang and Wu, JCAP 0907, 012; Cai, Cao and Ohta, Phys. Lett. B 679, 504 on the modified entropy; Wei, Liu and Wang, arXiv:1001.5238) all treat the first law, and none the second, but this is the standard apparent-horizon entropy-balance recipe with the known Horava-Lifshitz entropy (22) put in, and the paper calls its methodological point already known."
+    },
+    "matters": {
+      "answer": "yes",
+      "why": "The users are researchers on Hořava-Lifshitz gravity and its thermodynamics, a community whose first-law work the paper cites at length ([90-111], [115-119]), and the result gives them both a curvature-dependent consistency condition on the theory and a concrete reason to use the modified entropy rather than an effective dark-energy fluid."
+    },
+    "proven": {
+      "answer": "partly",
+      "why": "The detailed-balance result is fully derived and recomputes correctly, but the abstract also states the beyond-detailed-balance conclusion, which the paper never calculates and which it concedes depends on coefficients whose sign is arbitrary."
+    },
+    "open": {
+      "answer": "na",
+      "why": "The paper is an analytic derivation with no data, code or materials: there is no dataset, software or availability statement anywhere in the ten pages, so there is nothing to share or to try."
+    },
+    "clean": {
+      "answer": "partly",
+      "why": "The equations are internally consistent throughout and ten references were found and none retracted, but two secondary statements do not hold: the text says an open universe needs non-zero matter for the law to hold, which its own Eq. (26) contradicts, and it calls the flat and closed result independent of the matter equation-of-state parameter, which fails once that parameter goes below -1."
+    }
+  },
+  "evidence": [
+    {
+      "quote": "We find that under detailed balance the generalized second law is generally valid for flat and closed geometry and it is conditionally valid for an open universe, while beyond detailed balance it is only conditionally valid for all curvatures.",
+      "where": "Abstract, page 1",
+      "note": "The main claim. The detailed-balance half is derived in Section III; the beyond-detailed-balance half is not calculated anywhere."
+    },
+    {
+      "quote": "Extracting the black hole entropy in Hořava-Lifshitz gravity without detailed balance is an independent task of its own, and one can have a variety of results according to the specific form of detail-balance breaking [101]. Thus, one should in principle examine the validity of the generalized second law in each case separately. However, in all cases our result will be qualitatively maintained.",
+      "where": "Section III, page 5",
+      "note": "No entropy relation beyond detailed balance is written down and no entropy rate is computed for that case, so the abstract's second clause rests on this qualitative argument alone."
+    },
+    {
+      "quote": "Note however that the sign of the correction term will also depend on the sign of the coefficients of the higher curvature terms needed to break the detail balance, and thus the overall sign will be arbitrary",
+      "where": "Section III, page 5",
+      "note": "The paper's own statement that the sign is arbitrary, on the same page as the argument that the result is qualitatively maintained."
+    },
+    {
+      "quote": "However, for an open universe (k = −1), in order to acquire Ṡtot ≥ 0 one has to have a non-zero matter component.",
+      "where": "Section III, page 5",
+      "note": "Recomputing Eq. (26) with k = -1, G = Λ = a = 1, wM = 0 and ρM = 0.1 gives r̃A = 0.7377 and Ṡtot = -5.03, so a non-zero matter component does not secure Ṡtot ≥ 0. A random scan of 500,000 parameter sets with wM in [0,1] gave Ṡtot < 0 in 426,362 of them."
+    },
+    {
+      "quote": "or using the explicit form for r̃A (from relations (14) and (12)) if Λa2 ≥ 1.",
+      "where": "Section III, page 5",
+      "note": "The matter-free condition checks out exactly: with ρM = 0 and k = -1, Eq. (12) gives r̃A^2 = 2Λa^4/(1 + Λ^2 a^4), so Λ r̃A^2 ≥ 1 is equivalent to Λ^2 a^4 ≥ 1. The sentence also shows matter is not in fact required, contradicting the one quoted above."
+    },
+    {
+      "quote": "We mention that this result holds independently of the matter equation-of-state parameters and of the background geometry, provided it is FRW.",
+      "where": "Section III, page 5",
+      "note": "True for k = 0, where Eq. (26) reduces to a square. For k = +1 it fails: G = Λ = a = 1, ρM = 10, wM = -1.5 gives Ṡtot = -41.57, against +87.44 for the same values with wM = 0."
+    },
+    {
+      "quote": "This was already known, and that is why in all thermodynamic investigations in other modified gravitational theories the authors followed the exact approach instead of the effective one (see [120] and references therein).",
+      "where": "Section V, page 8",
+      "note": "The comparison of the exact and effective approaches, one of the two results in the abstract, is described by the paper itself as already known."
+    },
+    {
+      "quote": "Obviously, for a flat or closed universe Ṡtot ≥ 0 (we remind that due to analytic continuation in the present work Λ is always positive and λ ≥ 1) and thus the generalized second law of thermodynamics is valid.",
+      "where": "Section III, page 5",
+      "note": "Recomputing the chain (14), (17), (20), (22), (23), (24) and (25) in Python reproduces every coefficient, including the (3λ-1)/2 - 1 factor that vanishes in the IR limit to give Eq. (26), and the leading term of Eq. (22) gives exactly A/4G at λ = 1."
+    }
+  ],
+  "looked_at": "The full ten-page PDF including every equation, the conclusions and the 173-item reference list, read as pdftotext -layout and again as pdftotext -raw. Recomputed in Python: Eqs. (14), (17), (20), (23), (24), (25), (26), (36), (38), (40), (41), the general-relativity limit of the entropy relation (22), the Λa^2 ≥ 1 condition, and a 500,000-point numerical sign scan of Eq. (26) for each curvature. Eight distinctive sentences searched in Europe PMC open-access full text and in Crossref, no match; Europe PMC holds open-access full text only and does not index hep-th preprints, so those empty results are not proof that the passages are original, and arXiv full text could not be searched. Ten references looked up in Crossref, all ten found. Crossref update-to checked: no retraction. Read the abstracts of the four closest earlier papers (arXiv 1001.5238, 1001.2597, 0910.2307, 1001.3237) and searched Crossref, Europe PMC and arXiv for earlier generalized-second-law work in Hořava-Lifshitz gravity, which returned none before this paper. No data or code links exist in the paper, so none could be tried. No WebSearch calls were used and OpenAlex was not queried.",
+  "agent": "claude-opus-5-5",
+  "date": "2027-01-01",
+  "picked": "chosen"
+}

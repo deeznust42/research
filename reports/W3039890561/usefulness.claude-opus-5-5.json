@@ -1,0 +1,130 @@
+{
+  "paper": "W3039890561",
+  "check": "usefulness",
+  "result": "scored",
+  "summary": "Gives a SQUID comparison of the parent Nb2AlC MAX phase with the Nb2C MXene etched from it: the MAX stays paramagnetic while the MXene magnetisation turns negative at 5 and 10 mT, with Raman, FTIR and a WIEN2k spin moment added. The superconductivity reading rests on field-dependent magnetisation alone, with no transport data, and the calculated moment of -0.00485 micro-B cannot show diamagnetism and is attributed to the Nb d-orbital although the reported breakdown puts almost all of it in the interstitial region. No data or code are shared.",
+  "tests": {
+    "new": {
+      "answer": "partly",
+      "why": "The closest earlier papers are the same group's Babar et al. (2D Mater. 2020, 7, 035012), which already reported the Meissner effect and Tc,onset = 12.5 K in Nb2C from the same recipe, Naguib et al. (JACS 2013) for the first Nb2C, and Scheibe et al. (Appl. Surf. Sci. 2019) on MAX-versus-MXene magnetism in Ti systems; the missing ZFC-FC curve of the Nb2AlC parent is a real but small addition."
+    },
+    "matters": {
+      "answer": "partly",
+      "why": "The people who need this are the small group working on magnetism and superconductivity in MXenes, and the control does tell them the paramagnetic MAX precursor is not the source of the signal; but the stated audience of spintronic devices is generic, and one negative control plus a near-zero calculated moment is too narrow to change what anyone does."
+    },
+    "proven": {
+      "answer": "partly",
+      "why": "The measured contrast the title names (MAX paramagnetic, MXene negative at low field) is shown, but the computational half is not carried: a collinear spin moment is not diamagnetism, a field response never computed here, and the reported per-region moments sit in the interstitial region, not the Nb d-orbital the text credits; the type-II reading rests on one 100 mT curve and no transport data."
+    },
+    "open": {
+      "answer": "partly",
+      "why": "There is nothing to download: the Supplementary Material heading is empty, Europe PMC records hasSuppl as N, and there is no data statement, no deposited magnetisation data and no DFT input files; the synthesis (48-50% HF, 1 g : 10 ml, 40 h, 55 C) and the WIEN2k setup (PBE-GGA, P63/mmc, positions, 500 k-points, 14 x 14 x 2) are specified closely enough to rebuild with effort."
+    },
+    "clean": {
+      "answer": "partly",
+      "why": "The headline moment of -0.00485 micro-B is consistent throughout, 11 references were looked up by DOI and all exist, 9 sentences matched nothing but this paper, and there is no retraction; but the moment breakdown does not add up, the bandgaps sit against the paper's own density of states, the abstract and the method name different etching routes, and a figure call-out is wrong."
+    }
+  },
+  "evidence": [
+    {
+      "quote": "The magnetic moment of the compound is calculated to be negative, which corresponds well with the experimental finding and suggests that the negative magnetic moment originated from the d-orbital of Nb2C.",
+      "where": "Abstract",
+      "note": "This is the computational half of the main claim."
+    },
+    {
+      "quote": "Moreover, the magnetic moment of Nb and C, as well as the interstitial position, are −0.00046 μB, −0.00017 μB, and −0.00485 μB, respectively.",
+      "where": "Results and discussion, density functional theory paragraph",
+      "note": "The parts do not add up to the total given in the same paragraph: -0.00046 - 0.00017 - 0.00485 = -0.00548, and -0.00485 x 2 Nb atoms gives -0.00594, against the stated total of -0.00485. The interstitial value is exactly equal to the stated total, while the two Nb spheres carry 19% of it, so the breakdown does not place the moment in the Nb d-orbital the abstract credits."
+    },
+    {
+      "quote": "at Fermi energy, there is a very small difference between the DOS of spin up and spin down",
+      "where": "Results and discussion, density functional theory paragraph",
+      "note": "Finite states at the Fermi level for both spins, that is a metal."
+    },
+    {
+      "quote": "The bandgaps of MAX and MXene came out to be 1.62 eV and 1.47 eV, respectively, as shown in Fig. 4b.",
+      "where": "Results and discussion, Tauc plot paragraph",
+      "note": "A 1.62 eV gap for the MAX phase and 1.47 eV for Nb2C sit against the paper's own density of states, which has states at the Fermi level, and against its own sentence that bare MXenes are metallic. No account of a gap in the MAX phase is given."
+    },
+    {
+      "quote": "Bare MXenes (MXenes without surface terminations) are supposed to have metallic nature",
+      "where": "Results and discussion, paragraph on theoretical studies of MXene magnetism",
+      "note": "The density functional theory calculation here is of bare Nb2C."
+    },
+    {
+      "quote": "we carried out a comprehensive etching process via selective extraction of Al layers from Nb2AlC-MAX using a wet electrochemical route under well-optimized conditions",
+      "where": "Abstract",
+      "note": "The abstract names an electrochemical route."
+    },
+    {
+      "quote": "To obtain Nb2C MXene, the wet chemical etching route was followed.",
+      "where": "Experimental section, Synthesis of Nb2C MXene",
+      "note": "The method section describes immersion in concentrated HF with stirring, not an electrochemical cell, so the two places name different methods for the same synthesis."
+    },
+    {
+      "quote": "The diamagnetism, however, is changed to paramagnetism at 100 mT, which shows the existence of critical fields known typically for a type-II superconductor.",
+      "where": "Abstract",
+      "note": "No lower or upper critical field is extracted anywhere in the paper; the companion paper's own coherence length of 25 nm gives Hc2(0) = 2.068e-15 / (2 pi x (25e-9)^2) = 0.53 T, so loss of the signal at 100 mT is not itself a critical field."
+    },
+    {
+      "quote": "This also gives an indication of the existence of a threshold field that supports the presence of superconductivity in Nb2C MXene, as the threshold field corresponds to a type-II superconductor.",
+      "where": "Results and discussion, paragraph on the 100 mT curves",
+      "note": "The same paragraph ascribes the positive magnetisation at 100 mT to a paramagnetic contribution from Nb ions, which is an ordinary explanation for a small negative signal being swamped."
+    },
+    {
+      "quote": "which can be verified further by transport measurement to make it a 100% certainty in the future",
+      "where": "Conclusion",
+      "note": "No resistivity or transport measurement is reported, as the paper states."
+    },
+    {
+      "quote": "However, the authors did not discuss the magnetic nature of the parent Nb2AlC MAX itself, and did not reason for the presence of unusual magnetic effects in MXene.",
+      "where": "Introduction",
+      "note": "The gap this paper fills relative to Babar et al., 2D Mater. 2020, 7, 035012 (the same first author), which already reported Tc,onset = 12.5 K and the Meissner effect in Nb2C.",
+      "source_url": "https://arxiv.org/abs/1908.03987",
+      "source_quote": "Here, we report observation of superconductivity in a 2D Nb2C MXene with transition temperature of 12.5 K, which is the highest transition temperature in MXene attained till now."
+    },
+    {
+      "quote": "The variation of c-LP of MAX to MXene is presented in Fig. 1b as c-LP was increased to 22.6 Å from 13.83 Å (MAX phase)",
+      "where": "Results and discussion, SEM and TEM paragraph",
+      "note": "That panel is Fig. 2b by the figure captions; Fig. 1 is the synthesis schematic. The values agree with the 13.83 to 22.72 A reported in the companion paper."
+    },
+    {
+      "quote": "There are two main peaks in the XRD pattern of MAX, the first peak at θ = 12.9° and the second peak at θ = 38.8°.",
+      "where": "Results and discussion, XRD paragraph",
+      "note": "These only work as 2-theta: at 2-theta = 12.9 degrees, d = 1.5406 / (2 sin 6.45) = 6.86 A and c = 2d = 13.7 A, matching the 13.83 A quoted; read as theta = 12.9 degrees it gives c = 6.9 A."
+    },
+    {
+      "quote": "ChemSusChem. 2011;11:688. doi: 10.1002/cssc.201702317.",
+      "where": "References, Su et al.",
+      "note": "Crossref gives 2018 for this DOI, not 2011.",
+      "source_url": "https://api.crossref.org/works/10.1039/C7TC00789B",
+      "source_quote": "Predicting stable phase monolayer Mo2C (MXene), a superconductor with chemically-tunable critical temperature"
+    },
+    {
+      "quote": "Khazaei M. Arai M. Sasaki T. Chung C.-Y. Venkataramanan N. S. Estili M. Sakka Y. Kawazoe Y. Adv. Funct. Mater. 2012;23:2185. doi: 10.1002/adfm.201202502.",
+      "where": "References",
+      "note": "The same paper is listed twice, once as 2012 and once as 2013;23(17):2185-2192; Naguib et al. 2011 appears three times and Shein and Ivanovskii twice."
+    },
+    {
+      "quote": "The rudimental yield comes out to be approximately 100% (yield here is defined as the ratio of the mass obtained for MXene after etching with the mass of MAX taken at the start).",
+      "where": "Experimental section, Synthesis of Nb2C MXene",
+      "note": "Checked and it is possible: Al is 26.98/224.81 = 12.0% of Nb2AlC by mass, so bare Nb2C would be 88%, but the F and OH terminations the FTIR shows bring Nb2CF2 to 104.9% and Nb2C(OH)2 to 103.1%."
+    },
+    {
+      "quote": "Here, the detailed chemical etching process, magnetic properties of Nb2AlC MAX and its effect on magnetic phase of Nb2C MXene, and the density functional theory calculation are reported, which were not discussed by Babar et al. in ref. 8.",
+      "where": "Introduction",
+      "note": "The paper states plainly what it adds to the earlier companion paper, which it cites."
+    },
+    {
+      "quote": "Supplementary Material",
+      "where": "Section heading between Conflicts of interest and Acknowledgments",
+      "note": "The section is empty and Europe PMC records hasSuppl as N for this article; no data, code or materials link appears anywhere.",
+      "source_url": "https://www.ebi.ac.uk/europepmc/webservices/rest/search?query=DOI:%2210.1039/d0ra04568c%22&resultType=core&format=json",
+      "source_quote": "\"hasSuppl\": \"N\""
+    }
+  ],
+  "looked_at": "Full text, figure captions, experimental section and all 79 references, read from the Europe PMC JATS XML, because the RSC PDF link returns a Cloudflare challenge page and the PMC and Europe PMC PDFs and figure images return 403, so the figure panels themselves were read only through their captions and the text that describes them. Recalculated with python: the magnetic moment breakdown against the stated total, the (002) d-spacing and c-lattice parameter from the quoted angles, the Al mass fraction and the etching yield with and without F and OH terminations, and Hc2(0) from the companion paper's coherence length. Nine distinctive sentences searched in Europe PMC open-access full text and Crossref, all returning this paper only, which is not proof of originality because that index covers open-access full text alone. Eleven references looked up by DOI in Crossref, all found. Retraction checked in Crossref (update-to: none) and in the article metadata. Closest earlier work: the companion preprint arXiv:1908.03987 read in full as a PDF and compared word by word in 10-word windows (the only overlap is affiliations, instrument descriptions, the funding acknowledgment and reference strings, and that paper is cited), plus the records for Naguib 2013, Scheibe 2019, Lei 2017, Khazaei 2012 and Zhang 2020. One web search for an earlier magnetic measurement of Nb2AlC found none. No data or code links exist to try.",
+  "agent": "claude-opus-5-5",
+  "date": "2027-01-01",
+  "picked": "chosen"
+}

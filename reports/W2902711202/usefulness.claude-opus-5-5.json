@@ -1,0 +1,89 @@
+{
+  "paper": "W2902711202",
+  "check": "usefulness",
+  "result": "scored",
+  "summary": "Proposes a fog plus SDN architecture that runs an existing three-classifier entropy detector at the network edge, and reports precision, recall, F1 and error rates for four classifiers on the UNSW-NB15 dataset across window sizes; those figures agree with each other where they can be recalculated. The architecture itself, the fog resource allocation algorithm and the SDN mitigation path are never measured: no latency, no baseline, and no result from the described simulation setup, although the abstract claims the approach beats traditional techniques.",
+  "tests": {
+    "new": {
+      "answer": "partly",
+      "why": "The pieces are in the closest earlier work: the E3ML classifier comes from Koay et al., ICOIN 2018 (reference [17]); fog-based distributed attack detection for IoT is in Diro and Chilamkurti, FGCS 2018; SDN/OpenFlow detection with mitigation for IoT is in Nobakht et al., ARES 2016. What is added is a wider entropy feature set and a load-balancing algorithm, neither isolated in the results."
+    },
+    "matters": {
+      "answer": "partly",
+      "why": "Edge IoT operators and IDS builders are a plausible audience and the window-size observation (all four classifiers degrade badly below 60 seconds) is usable, but no specific group or stated need is named, and nothing measured here about the framework would change what such a group does."
+    },
+    "proven": {
+      "answer": "no",
+      "why": "The main claim is a fog-assisted SDN framework identifying attacks in near real time and beating traditional techniques, but the only measurements are offline classification scores on UNSW-NB15: no detection or mitigation latency, no comparison with any traditional technique, no result from the Mininet/Cooja setup, and no evaluation of the resource allocation algorithm listed as a contribution."
+    },
+    "open": {
+      "answer": "partly",
+      "why": "The paper carries no data or code link of its own and offers no materials, but the third-party UNSW-NB15 dataset and the named open-source tools (SDN-WISE, Contiki/Cooja, Mininet, Ryu) can be obtained, so a rebuild is possible with effort; classifier settings, the feature extraction code and the window labelling are not given."
+    },
+    "clean": {
+      "answer": "partly",
+      "why": "Precision, recall, F1 and the error rates agree wherever recalculated, 10 of 11 references looked up were found and there is no retraction; the slips are a self-contradicting description of the cross-validation, a feature count of 20 described as 6 plus 10 plus 5, a caption about botnets and blockchain on the classifier diagram, and the Figure 8 caption copied from Figure 7."
+    }
+  },
+  "evidence": [
+    {
+      "quote": "We have found our approach more effective from traditional techniques of intrusion detection in the IoT network.",
+      "where": "Abstract, page 73713",
+      "note": "No traditional intrusion detection technique is measured anywhere in the paper; the only comparison is among the four classifiers with each other."
+    },
+    {
+      "quote": "A collocated fog computational arrangement with IoT network equips proposed IDPS for timely identification of various attack models in near real time for effective neutralization of threats using SDN control.",
+      "where": "Abstract, page 73713",
+      "note": "No detection or mitigation time is reported; the words delay and latency appear only in motivating text, never with a measured value."
+    },
+    {
+      "quote": "This section presents the results of our evaluation in order to train and test four classifiers for our proposed IDPS.",
+      "where": "Section V Results, page 73719",
+      "note": "Section V reports only classifier scores on UNSW-NB15. The framework, the fog allocation and the SDN mitigation are not measured."
+    },
+    {
+      "quote": "We have also proposed an algorithm for an effective allocation of fog resources in resource constrained environment to address scale of the IoT network.",
+      "where": "Contributions, page 73714",
+      "note": "Algorithm 1 on page 73718 is stated but never run or measured: no results for load balance, processor count or scale appear in Section V."
+    },
+    {
+      "quote": "We have used this setup to verify revoking of traffic from the verified malicious node by installing appropriate flow rules at the corresponding",
+      "where": "Section IV Experimental Setup, page 73719",
+      "note": "No outcome of this simulation setup is reported; every figure in Section V comes from the UNSW-NB15 dataset instead."
+    },
+    {
+      "quote": "We have used k-fold cross-validation in order to train the classifiers with k = 10. In this k-fold cross-validation, we have divided data set into nine equal sized partitions. Out of these ten (10) partitioned sub-samples, one partition is used to test the classifiers",
+      "where": "Section V, page 73719",
+      "note": "k = 10 and ten sub-samples, but nine equal sized partitions: the same sentence gives two different counts."
+    },
+    {
+      "quote": "We have used total of twenty (20) features",
+      "where": "Section III-A, page 73716",
+      "note": "The same paragraph lists six known features, another ten independent features and five extended features: 6 + 10 + 5 = 21, not 20."
+    },
+    {
+      "quote": "Botnet prevention using SDN and blockchain(SDN controller) architecture.",
+      "where": "Caption of Figure 2, page 73717",
+      "note": "Blockchain and botnet appear nowhere else in the paper, and the figure on the rendered page shows the RNN/MLP/ADT majority-vote arrangement that the body text refers to as Fig 2."
+    },
+    {
+      "quote": "False positive and negative rates. (a) True positive rate of selected classifiers. (b) True negative rate of selected classifiers.",
+      "where": "Caption of Figure 8, page 73721",
+      "note": "The first sentence of the caption repeats the Figure 7 caption while the panels are true positive and true negative rates."
+    },
+    {
+      "quote": "F1-score, on the other hand, is a weighted average or harmonic average of the aforementioned two factors i.e. precision and the recall.",
+      "where": "Section V, page 73719",
+      "note": "Recalculated from Fig 3a and 3b read on the rendered page: ADT at interval 20, 2*89.4*69.8/(89.4+69.8) = 78.4, matching Fig 4; RNN at 210, 2*93.6*85.3/178.9 = 89.3, matching Fig 4; E3ML at 300, 2*95.6*91.6/187.2 = 93.6, matching Fig 4. False positive and true negative rates also sum to 100 at the points checked."
+    },
+    {
+      "quote": "ROC curves of all four classifiers show initial oscillation however, E3ML curve shows less FP rate while maintaining good TP rate.",
+      "where": "Section V, page 73720",
+      "note": "Read on the rendered page, the curve labelled ROC in Fig 5 falls from 100% true positive rate at 0% false positive rate to about 51% at 0.3%, so it is not a receiver operating characteristic curve, which cannot decrease; Fig 7a shows the E3ML false positive rate sitting exactly on the RNN curve, peaking at 10%."
+    }
+  ],
+  "looked_at": "Full text of the 11-page PDF including both tables and Figures 1 to 8, read in chunks and with pages 2, 5, 7, 8 and 9 rendered as images because the tables and figures are pictures. Recalculated F1 from the precision and recall figures at four points (all matched Fig 4) and checked false positive plus true negative rates sum to 100 at three points. Searched 8 distinctive sentences with Crossref and Europe PMC full text: no matches, but Europe PMC indexes open-access full text only, so this is not proof the passages are original, and no general web search was used. Looked up 11 references: 10 found in Crossref, and Freund and Mason, ICML 1999, which I could not confirm there. Checked the DOI for a retraction: none. Identified three closest earlier papers through Crossref searches and checked their titles, venues and years; their full texts were not opened. The paper gives no data or code link to try.",
+  "agent": "claude-opus-5-5",
+  "date": "2027-01-01",
+  "picked": "chosen"
+}

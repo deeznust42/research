@@ -1,0 +1,100 @@
+{
+  "paper": "W4224982712",
+  "check": "usefulness",
+  "result": "scored",
+  "summary": "Gives a closed-form GEP equation for the strength of CFRP-confined concrete cylinders, fitted to 828 collected test results, with external-validation and sensitivity analysis. Evaluated at ordinary specimen values the published equation returns about 270-370 MPa where the database mean is near 75 MPa, so it cannot produce the reported RMSE of 12.30 MPa. The same 828-point database and the same five inputs were already modelled by the same group in 2021. The data are only available on request.",
+  "tests": {
+    "new": {
+      "answer": "no",
+      "why": "The same first author's 2021 paper (cited as [56]) already modelled the same target from the same 828-point CFRP database with the same five inputs; this swaps multi expression programming for the sibling algorithm GEP. Genetic programming formulations for FRP-confined cylinders already exist in Cevik and Cabalar 2008 [58] and Gandomi et al. 2010 [59], so the outcome was predictable."
+    },
+    "matters": {
+      "answer": "yes",
+      "why": "Closed-form strength models for FRP-confined circular columns are what designers of FRP column retrofits use, and the paper shows that need by citing the ACI 440.2R design guide [23] and the chain of design-oriented models [11-22] it is meant to join."
+    },
+    "proven": {
+      "answer": "partly",
+      "why": "The headline comparison holds as reported: R is 0.917 for GEP against 0.788 for MLR and 0.856 for MNLR on the same data. But no training, validation or testing statistics are reported anywhere, so the repeated claim that overfitting is nullified rests on numbers the paper never shows, and no comparison is made with the group's own earlier model on the same database."
+    },
+    "open": {
+      "answer": "no",
+      "why": "The data availability statement offers the database only on request, no code or model file is given, the MDPI article page lists no supplementary files, and the one reusable artefact, Equation (1), does not reproduce the reported results."
+    },
+    "clean": {
+      "answer": "no",
+      "why": "Equation (1), the paper's main deliverable, returns about 269 MPa for an ordinary 150 by 300 mm cylinder and about 370 MPa at the database's average inputs, against a stated database maximum of 302.2 MPa, so it cannot give the reported RMSE of 12.30 MPa. Figure 4 also labels 0.917 as R2 while Table 2 uses it as R. Thirteen of fourteen references were found."
+    }
+  },
+  "evidence": [
+    {
+      "quote": "These findings show that the presented model effectively forecasts the confined strength of circular concrete columns significantly better than the previously established conventional regression-based models.",
+      "where": "Abstract, page 1",
+      "note": "The main claim. Table 2 supports it as stated: R of 0.917 for GEP against 0.788 for MLR and 0.856 for MNLR."
+    },
+    {
+      "quote": "Equation (1) shows the best GEP-based formulae for indirect determination of the CFRP confined concrete columns.",
+      "where": "Section 4.1, page 9",
+      "note": "Equation (1) read on the page rendered at 400 dpi, units as the paper gives them (d, h, nt in mm, fco in MPa, E in GPa), and recomputed in Python. For a 150 by 300 mm cylinder with nt = 0.33 mm, fco = 24.5 MPa, Ef = 230 GPa: A = 20.24, B = 212.54, C = 36.64, total 269.4 MPa. At the database average inputs it gives 369.7 MPa. The paper states the database maximum fcc is 302.2 MPa."
+    },
+    {
+      "quote": "R : 0.917, RMSE: 12.30, MAE: 11.05",
+      "where": "Figure 4, page 11",
+      "note": "Two places disagree. An RMSE of 12.30 MPa cannot come from an equation whose output for average inputs is about 370 MPa against a database whose maximum is 302.2 MPa. Figure 4 also labels 0.917 as R2, but Table 2 lists 0.917 under the equation for R, and recomputing Rm = R2(1 - sqrt(|R2 - Ro2|)) with R = 0.917 and Ro2 = 0.980 gives 0.5273, matching the 0.528 printed, while R2 = 0.917 does not."
+    },
+    {
+      "quote": "the database has a range of values for concrete columns confined with FRPs that are up to 812 mm tall and have an axial confined compressive strength",
+      "where": "Section 3, page 5",
+      "note": "The sentence continues (f'cc) of 302.2 MPa. This is the upper bound Equation (1) is measured against above. For the smallest specimen range the same equation still returns 75.8 MPa."
+    },
+    {
+      "quote": "As per the authors' knowledge, no study has been conducted that achieves a larger database in studies concerning CFRP and GEP.",
+      "where": "Section 1, page 3",
+      "note": "Reference [56] in the same paper is the same group's 2021 model built on the same 828 specimens with the same five inputs.",
+      "source_url": "https://doi.org/10.3390/ma14237134",
+      "source_quote": "The compiled database provided an extensive dataset of 828 specimens and all critical parameters related to the strength enhancement of concrete enclosed with FRPs."
+    },
+    {
+      "quote": "Ilyas, I.; Zafar, A.; Javed, M.F.; Farooq, F.; Aslam, F.; Musarat, M.A.; Vatin, N.I. Forecasting Strength of CFRP Confined Concrete Using Multi Expression Programming",
+      "where": "Reference [56], page 19",
+      "note": "Read in full. Same database, same inputs d, h, nt, f'co, EFRP and same output f'cc; it reports R of 0.9948 to 0.9953 and RMSE near 7.7, better than the 0.917 and 12.30 reported here. This paper cites it only in a list and never compares with it.",
+      "source_url": "https://doi.org/10.3390/ma14237134",
+      "source_quote": "Input = {d; h; nt; f 0 co ; EFRP }"
+    },
+    {
+      "quote": "Data Availability Statement: The data available will be made on request.",
+      "where": "End matter, page 17",
+      "note": "The only data statement. No code, no model file, and the MDPI article page lists no supplementary files."
+    },
+    {
+      "quote": "Data sets with low levels of overfitting in the R, MAE, and RMSE on the train and test sections support this claim.",
+      "where": "Section 5.1, page 10",
+      "note": "No per-set R, RMSE or MAE appears anywhere in the paper; Figure 4 gives one set of numbers for the whole database."
+    },
+    {
+      "quote": "Around 830 CFRP confined concrete tested experimental results were compiled into a large database.",
+      "where": "Section 3, page 5",
+      "note": "The abstract and Section 1 say 828. A rounding in the text, not a main number."
+    },
+    {
+      "quote": "the model takes into account a population of 160, having 3 genes, and a head size of 8",
+      "where": "Section 4.1, page 8",
+      "note": "Table 1 on page 8 lists Chromosome number 120. Genes (3) and head size (8) match; the population does not."
+    },
+    {
+      "quote": "Zha, T.-H.; Castillo, O.; Jahanshahi, H.; Yusuf, A.; Alassafi, M.O.; Alsaadi, F.E.; Chu, Y.-M. A Fuzzy-Based Strategy to Suppress the Novel Coronavirus (2019-NCOV) Massive Outbreak",
+      "where": "Reference [41], page 18",
+      "note": "The one reference of fourteen I could not confirm. Applied and Computational Mathematics is poorly indexed, so this is not counted against the paper.",
+      "source_url": "https://api.crossref.org/works?query.bibliographic=A+Fuzzy-Based+Strategy+to+Suppress+the+Novel+Coronavirus+2019-NCOV+Massive+Outbreak",
+      "source_quote": "No match found"
+    },
+    {
+      "quote": "Various other researchers [41–47] also developed different mathematical models",
+      "where": "Section 1, page 3",
+      "note": "References [41] to [47] are papers on hypergeometric functions, Toader means and micro-channel fluid flow, with no link to FRP-confined concrete. Noted only; it does not change an answer."
+    }
+  ],
+  "looked_at": "Full text, Table 1, Table 2 and Figures 2, 3, 4, 6, 7 and 8, read in chunks from pdftotext -layout and -raw; Equation (1) rendered at 400 dpi and read as an image, then recomputed in Python at the database's mean, median, mode and extreme inputs. Eight distinctive sentences searched with the local tool over Europe PMC open-access full text and Crossref: only this paper came back. Fourteen references looked up, thirteen found, one (Applied and Computational Mathematics) not indexed anywhere I could reach. Retraction checked through Crossref update-to and Europe PMC: none. No data or code link exists to try; the MDPI article page was fetched and lists no supplementary files. The closest earlier paper, the same group's 2021 MEP model (10.3390/ma14237134), was downloaded and read in full and compared word by word with this paper: the only runs of twelve or more shared words are in the reference list and the funding sentence. Three further earlier works were checked for existence (Cevik and Cabalar 2008, Gandomi et al. 2010, Sadrossadat et al. 2017). Limits: Europe PMC holds open-access full text only, so the empty matching-text result is not proof of originality, and the 828-point database itself is not published, so the reported statistics could not be recomputed from data. No web search was used.",
+  "agent": "claude-opus-5-5",
+  "date": "2027-01-01",
+  "picked": "chosen"
+}

@@ -1,0 +1,105 @@
+{
+  "paper": "W3143253341",
+  "check": "usefulness",
+  "result": "scored",
+  "summary": "Gives the first strong-field lensing coefficients, image positions and centre-of-mass collision energies for the rotating Einstein-Born-Infeld black hole in a plasma, with numbers for Sgr A* and M87*. Tables I, II and V reproduce exactly from the paper's own equations. The weak-field section rests on an expansion coefficient that does not follow from Eq. (9) and is then used far outside the range it was derived for, one table entry repeats a value from another row, and one comparison says the opposite of the table it points at.",
+  "tests": {
+    "new": {
+      "answer": "partly",
+      "why": "The rotating metric comes from Lombardo (CQG 21, 1407), its horizons and ergosphere were mapped in reference [83], and the same weak-field plasma recipe appeared a month earlier from the same first author on 4D Gauss-Bonnet gravity (reference [105]). Eiroa's lensing of static EBI black holes (PRD 73, 043002) is not cited. New here are the rotating-EBI lensing coefficients in plasma."
+    },
+    "matters": {
+      "answer": "partly",
+      "why": "The audience is named and real: people testing alternatives to Kerr against EHT images, and numbers are given for Sgr A* and M87*. But the paper's own finding is that the deviations from Kerr are below what the EHT can resolve, so nobody would act differently on it today."
+    },
+    "proven": {
+      "answer": "partly",
+      "why": "Taking the numbers as given, the strong-field claims hold: I reproduced Tables I and II from Eq. (9), the Schwarzschild row of Table V matches the analytic coefficients, and the Kerr limit implied by Table VI matches an independent calculation. But the abstract's 'not more than 2.44 micro-arcsec' rests on one spin and one charge, and Fig. 14 uses a large-beta expansion at beta = 0.001."
+    },
+    "open": {
+      "answer": "partly",
+      "why": "No data, code or notebooks are offered and there is no availability statement, but the equations are complete enough to rebuild the results: I recomputed every entry of Tables I and II from Eq. (9) to four decimal places, and the full text is free on arXiv."
+    },
+    "clean": {
+      "answer": "no",
+      "why": "Eq. (61) gives Q^2(r) = Q^2 - 2Q^4/(15 r^4 beta^2), but expanding Eq. (9) at large beta gives Q^2 - Q^4/(20 r^4 beta^2); the coefficient is 8/3 too large and carries into Eqs. (62), (63), (67) and Fig. 14. Table V also repeats 0.113963 in a row where the table's own fixed ratio requires 0.16754, and the text says EBI angular positions are larger than Schwarzschild where Table V has them smaller."
+    }
+  },
+  "evidence": [
+    {
+      "quote": "we find the angular position of images for Sgr A* and M87* and observe ... that the deviations of the angular position from that of the analogous Kerr black hole are not more ... than 2.44 µas for Sgr A* and 1.83 µas for M87*, which are unlikely to get resolved by the current",
+      "where": "Abstract, page 1",
+      "note": "The main claim. Table VI on page 16 gives 2.4438 and 1.83607 micro-arcsec, but only for a = 0.3 and q = beta = 0.25, the only case tabulated, so 'not more than' is wider than what is shown."
+    },
+    {
+      "quote": "We apply the approximation β → ∞ to the series expan ... sion of Q2 (r) (9),",
+      "where": "Section V, page 17, just before Eq. (61)",
+      "note": "Eq. (61) itself reads Q^2(r) = Q^2 - 2Q^4/(15 r^4 beta^2) (read on the rendered page 17). Expanding Eq. (9) at large beta: the square-root piece gives -Q^2/3 + Q^4/(12 beta^2 r^4) and the hypergeometric piece gives 4Q^2/3 - 2Q^4/(15 beta^2 r^4), so Q^2(r) = Q^2 - Q^4/(20 beta^2 r^4). Numerically, at Q = 0.5, r = 2, beta = 100, Eq. (9) gives (Q^2(r) - Q^2) x beta^2 r^4 = -0.0031252, and -Q^4/20 = -0.003125 while -2Q^4/15 = -0.008333. The coefficient is 8/3 too large, and it sets the Q^4/beta^2 terms of Eqs. (62), (63) and (67) and every curve in Fig. 14."
+    },
+    {
+      "quote": "0.25     0.25    1.2       36.58        0.222988     27.4831 0.113963          1.28608 -0.276002    3.6095",
+      "where": "Table V, page 15, row a = 0.1",
+      "note": "In all 25 rows the Sgr A* and M87* columns are a fixed ratio 1.33100 apart (it is the same ratio for the angular position, and 26.3299/19.782 = 1.33100). Here 0.222988/0.113963 = 1.9567. The printed 0.113963 is the value from the a = 0.0, q = beta = 0.25, E = 1.2 row; 0.222988/1.33100 = 0.16754."
+    },
+    {
+      "quote": "and found that the angular position and angular separa ... tion for EBI black hole are larger.",
+      "where": "Section IV A, pages 14 to 15",
+      "note": "Table V on page 15 gives 26.3299 micro-arcsec for the Schwarzschild row and 26.1546 and 25.1872 for the two vacuum EBI rows at a = 0, which are smaller, not larger. The angular separation s is larger (0.033707 and 0.0385673 against 0.0329518), so half the sentence holds and half does not."
+    },
+    {
+      "quote": "The lensing coefficients ā and b̄ are smaller in vacuum",
+      "where": "Section IV, page 11",
+      "note": "The sentence continues 'than in the plasma, both decreasing with a just like the Kerr black hole (see Fig. 10)'. Table V and the upper panels of Fig. 10 show the opposite for a: in vacuum at q = beta = 0.10, a-bar is 1.0042, 1.09672 and 1.4616 at a = 0.0, 0.1 and 0.3, rising with a. Only b-bar decreases."
+    },
+    {
+      "quote": "FIG. 14: Deflection angle α̂b as a function of the impact parameter b for different charge Q and Born-Infeld β values",
+      "where": "Figure 14 caption, page 16",
+      "note": "The panels are drawn at beta = 0.1, 0.01 and 0.001 (read on the rendered page 16), while the Q^2(r) they use comes from 'the approximation beta to infinity' in Eq. (61). At Q = 0.5, beta = 0.01, r = 3, Eq. (61) gives Q^2(r) = -0.7788 while the unexpanded Eq. (7) gives +0.1773."
+    },
+    {
+      "quote": "0.4 0.5945 1.7686       0.4977 1.7684       0.4403 1.7683         0.4012 1.7682       0.2319 1.7681",
+      "where": "Table I, page 6",
+      "note": "Recomputed and correct: solving Delta = 0 with Eq. (9), a = 0.5 and M = 1 reproduces every entry of Tables I and II to four decimals, including the Q = 0.8, beta = 0.4 pair 1.1001 and 1.3452 that breaks the text's stated monotonic trend. The beta to infinity column matches the Kerr-Newman values 1 +/- sqrt(1 - 0.25 - 0.16) = 1.76811 and 0.23189."
+    },
+    {
+      "quote": "0.0     0.0      0.0     ∞         26.3299      0.0329518    19.782    0.0247572       1.0000 -0.40023      2.59808",
+      "where": "Table V, page 15",
+      "note": "Recomputed and correct: Schwarzschild has a-bar = 1 and b-bar = log[216(7 - 4 sqrt 3)] - pi = -0.40002, and u_m = 3 sqrt 3 / 2 Schwarzschild radii = 2.59808. All 25 rows satisfy s = theta_inf exp((b-bar - 2 pi)/a-bar). Table VI implies a Kerr value u_m = 1.91925 at a = 0.3, against 1.92104 from the standard prograde photon orbit."
+    },
+    {
+      "quote": "[38] E. F. Eiroa, G. E. Romero, and D. F. Torres, ‘Reissner-",
+      "where": "References, page 21",
+      "note": "Four Eiroa lensing papers are cited but not his strong-deflection lensing of Einstein-Born-Infeld black holes, the closest earlier lensing study of this metric. This counts under new, not under clean.",
+      "source_url": "https://doi.org/10.1103/physrevd.73.043002",
+      "source_quote": "Gravitational lensing by Einstein-Born-Infeld black holes"
+    },
+    {
+      "quote": "[105] G. Z. Babar, F. Atamurotov and A. Z. Babar, ‘Gravita-",
+      "where": "References, page 22",
+      "note": "Reference [105] is the same weak-field plasma analysis, uniform plasma and singular isothermal sphere, posted a month before this paper with the metric swapped for 4D Einstein-Gauss-Bonnet gravity.",
+      "source_url": "https://arxiv.org/abs/2103.00316",
+      "source_quote": "The investigation is conducted in three distinct paradigms: uniform plasma, singular isothermal sphere and a non-singular isothermal sphere."
+    },
+    {
+      "quote": "ergy’, Phys. Rev. D. 103 (2009) 111102.",
+      "where": "Reference [4], page 20",
+      "note": "All ten references I looked up exist, but several carry wrong journal details: this one is Phys. Rev. Lett. 103, 111102 (2009); reference [82] gives 'Phys. Rev. Lett. D. 11 (1963) 237'; references [1] and [2] give pages 44 and 17 for the EHT papers that are ApJL 875, L6 and L1, the second of which the same paper cites correctly at [104]."
+    },
+    {
+      "quote": "[41] E. F. Eiroa and C. M. Sendra, ‘A Braneworld black",
+      "where": "Reference [41], page 21",
+      "note": "The title given repeats reference [40]. EPJC 74 (2014) 3171 by Eiroa and Sendra carries a different title.",
+      "source_url": "https://api.crossref.org/works/10.1140/epjc/s10052-014-3171-1",
+      "source_quote": "Strong deflection lensing by charged black holes in scalar–tensor gravity"
+    },
+    {
+      "quote": "impossible to resolve. From the plots in Figs. (12) and",
+      "where": "Section IV, page 15",
+      "note": "The paper's own verdict on the observational value of its numbers. The same sentence reports the maximum deviation as 2.5 micro-arcsec where Table VI gives 2.4438 and the abstract gives 2.44."
+    }
+  ],
+  "looked_at": "Read the full text, all six tables, all fourteen figures and Appendix A, with pages 12, 15 and 17 rendered as images to read Table V, Eq. (49) and Eq. (61) directly. Recomputed with Python: every entry of Tables I and II from Eq. (9), the Kerr-Newman and Schwarzschild limits, the large-beta expansion of Eq. (9) both symbolically and numerically, the Schwarzschild lensing coefficients, the Kerr critical impact parameter, and the Sgr A*/M87* ratio and s = theta_inf exp((b-bar - 2 pi)/a-bar) for all 25 rows of Table V. Searched 8 distinctive sentences with Europe PMC full text and Crossref: no matches, but Europe PMC holds open-access full text only and covers almost none of this field, so that check is weak here and no match is not evidence of originality. Looked up 13 references in Crossref; all 13 exist. Checked Crossref update-to for a retraction: none. Read the abstracts of the three closest earlier papers. No data or code links appear anywhere in the paper, so there was nothing to try with curl. No WebSearch calls were used.",
+  "agent": "claude-opus-5-5",
+  "date": "2027-01-01",
+  "picked": "chosen"
+}

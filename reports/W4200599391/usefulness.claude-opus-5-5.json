@@ -1,0 +1,74 @@
+{
+  "paper": "W4200599391",
+  "check": "usefulness",
+  "result": "scored",
+  "summary": "Works out ISCO, accretion efficiency, QPO frequencies, photon sphere, shadow size and shadow-derived quasinormal modes for the Bardeen-Kiselev black hole, and the charges at which it reproduces a Kerr black hole of a given spin. The shadow/impact parameter comes out twice with different values: Figure 14 puts bc/M near 5.27 where Tables 2-3 imply 4.3055 for the same parameters, and three different forms of the same photon effective potential appear. Table 1's two columns are swapped. The charged-particle, magnetic-field study promised in the introduction is absent.",
+  "tests": {
+    "new": {
+      "answer": "partly",
+      "why": "The metric and its null geodesics are already in Ghaderi and Malakolkalami (Grav. Cosmol. 24, 61, 2018), its quasinormal modes in Saleh et al. (EPJC 78, 325, 2018), and the ISCO/QPO/Kerr-mimic template in Rayimbaev et al. (PRD 101, 104045, 2020); this is the first run of those recipes on this metric and the degeneracy charges are new, but the outcome was predictable."
+    },
+    "matters": {
+      "answer": "partly",
+      "why": "The audience is named and real: people fitting twin-peak QPOs in microquasars such as GRS 1915+105, XTE 1550-564 and GRO J1655-40, and people reading shadow sizes. But no measured QPO pair, mass or shadow is fitted anywhere, and the conclusion is a degeneracy, so nobody would act differently today."
+    },
+    "proven": {
+      "answer": "partly",
+      "why": "Taken as given, the numerical comparisons carry the degeneracy claims for ISCO, efficiency and QPO frequencies. But the introduction promises charged particles in an external magnetic field and no field or Lorentz force appears anywhere, and the quasinormal modes rest on an assumed shadow correspondence the paper itself says can fail for nonlinear electrodynamics."
+    },
+    "open": {
+      "answer": "na",
+      "why": "There is no data, code or material to share: the work is analytic plus numerics, and the metric and the Lagrangian in Eqs. (3) and (6) are enough to redo it, which is how Tables 2 and 3 were reproduced here in about twenty lines of Python."
+    },
+    "clean": {
+      "answer": "no",
+      "why": "Two places give different values for the same main quantity: Figure 14 reads bc/M about 5.27 at g = 0.1, c = 0.01, while Table 2's first entry implies 4.3055 for the same parameters through the paper's own Eq. (61), a 22 per cent gap. Eq. (30) gives a third, different expression, and Table 1's two columns are swapped. Twelve references were looked up and all exist; no retraction."
+    }
+  },
+  "evidence": [
+    {
+      "quote": "Finally, we have investigated the relationship between the shadow radius and the real part of the quasinormal mode (QNM) frequency.",
+      "where": "Abstract, page 1",
+      "note": "One of the two main claims; the other is the degeneracy between magnetic charge and Kerr spin."
+    },
+    {
+      "quote": "Table 2: Numerical values of the shadow radius and the real part of QNMs...1 0.23226 0.232938 0.234304 0.236319",
+      "where": "Table 2, page 14",
+      "note": "Eq. (61) sets the tabulated value to l divided by the impact parameter of Eq. (32), so the g = 0.1 column gives 1 / 0.23226 = 4.3055 M. Every entry is l times the l = 1 value, and all 16 entries of Tables 2 and 3 were reproduced to six digits from Eq. (3) with the factor LF/(LF+2F LFF) = 2(g2+r2)/(3r2-4g2)."
+    },
+    {
+      "quote": "Figure 14: The impact parameter for the circular orbits of photons verses g.",
+      "where": "Figure 14, page 10",
+      "note": "Read on the rendered page: the c = 0 curve starts at 5.196 and the c = 0.01 curve at about 5.27, ending near 5.09 and 5.16 at g = 0.77. Those are 4.3055 etc. times the square root of 3/2, the value Eq. (32) gives with 3 in place of 2 in the prefactor. So Figure 14 and Table 2 give 5.27 and 4.3055 for the same quantity at the same parameters."
+    },
+    {
+      "quote": "1 + 2 LFF LF F = 5 − 7g2 g2 + r2",
+      "where": "Equation (30), page 9",
+      "note": "Differentiating Eq. (3) numerically gives 1 + 2F LFF/LF = (3 - 7g2/(g2+r2))/2, e.g. 1.29927 at r = 1.5 M, g = 0.37 M, where the printed form gives 1.14963. Eq. (31) is exactly the r-derivative of the printed form, matching it to 6 digits at every r tested, so this is a third version of the same quantity, different from both Eq. (32) and Tables 2-3."
+    },
+    {
+      "quote": "Table 1: Minimal radius of the event horizon and the extreme value of magnetic...0.001 1.09074 0.77064 1.08975 0.77057",
+      "where": "Table 1, page 4",
+      "note": "For omega_q = -1/3 the lapse is (1-c) - 2Mr2/(r2+g2)^(3/2), so the extremal charge is exactly 4/(3*sqrt(3)*(1-c)): 0.77057, 0.77367, 0.77758, 0.81032, 0.85533, 0.87477, 0.88483 for c = 0.001 to 0.13, with r = sqrt(2) g. Those seven pairs are printed under omega_q = -2/3, and the omega_q = -1/3 column holds the omega_q = -2/3 values. The two column headers are swapped."
+    },
+    {
+      "quote": "It is observed that all these scalars are well-defined at the centre of the BH, so there is no curvature singularity, and as the values of c increase the scalar invariants at the origin of the BH also increase.",
+      "where": "Section 8 Conclusions, page 16",
+      "note": "Section 2.2.1 says the opposite: 'the Ricci scalar goes to infinity at r -> 0' once c is non-zero, and Figs. 4-6 plot the invariants reaching 10^20 and more as r falls. Eq. (7) agrees with Section 2.2.1: its second term goes as c / r^(3(omega_q+1))."
+    },
+    {
+      "quote": "for c = 0.05 and for non-zero values of g the ISCO becomes 7M",
+      "where": "Section 8 Conclusions, page 16",
+      "note": "Recomputed from L2 = r3 f'/(2f - r f'): for c = 0.05 and omega_q = -1/3 the ISCO is 6.316 M at g = 0, 6.064 M at g = 0.4 M and 5.192 M at g = 0.78 M, and Fig. 9's upper panel tops out at 6.5 M. The same sentence then says increasing g reduces the ISCO."
+    },
+    {
+      "quote": "In this work we will discuss the dynamics of both test neutral and electrically charged test particles around a regular Bardeen-Kiselev BH (BKBH) immersed in an asymptotically uniform external magnetic field",
+      "where": "Section 1 Introduction, page 1",
+      "note": "No external magnetic field, vector potential or Lorentz-force equation appears anywhere in the paper; Eqs. (11)-(14) are neutral geodesics, although Section 3.1 twice calls the particle charged and Figure 22's caption calls the object a magnetized BH."
+    }
+  ],
+  "looked_at": "All 18 pages of the arXiv copy, every table and figure. Pages 4, 9, 10, 11 and 14 were rendered as images to read Eqs. (30)-(32), Table 1, Table 2 and Figures 13-16. Recomputed in Python: the nonlinear-electrodynamics factor from Eq. (3), Eq. (31) against the derivative of Eq. (30), photon-sphere radii and impact parameters, all 16 entries of Tables 2 and 3, Table 1's extremal values analytically and numerically, the ISCO radii of Fig. 9, Eq. (17), the null-geodesic radii of Fig. 15 and the c = 0 limits quoted for the Ricci and Kretschmann scalars. Eight distinctive sentences searched in Europe PMC full text and Crossref, no matches, but Europe PMC holds open-access full text only and covers gravitational physics thinly, so that is not evidence of originality. Twelve references looked up in Crossref, all found with the right year and journal. Retraction checked on the DOI, none. Four searches for the closest earlier work. The paper has no data or code link to try. No WebSearch calls were used.",
+  "agent": "claude-opus-5-5",
+  "date": "2027-01-01",
+  "picked": "chosen"
+}

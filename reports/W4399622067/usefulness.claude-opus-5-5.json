@@ -1,0 +1,96 @@
+{
+  "paper": "W4399622067",
+  "check": "usefulness",
+  "result": "scored",
+  "summary": "Compares thirteen off-the-shelf regression models on a 200-row TiO2 photocatalytic air-degradation dataset taken from an earlier paper, with every hyperparameter tabulated and several evaluation plots. It adds no data or code of its own. The testing NSE column of Table 5 cannot be right: under the paper's own formula NSE must fall as RMSE rises, yet LR1 (RMSE 1.479) is given NSE 0.968 while AB (RMSE 0.550) is given 0.725. Lasso regression is also reported above unpenalized linear regression in training fit, and the Results text swaps the training and testing R2 of the three weakest models.",
+  "tests": {
+    "new": {
+      "answer": "no",
+      "why": "The dataset and the framing come from Schossler et al. (SSRN 4435749, 2023 and Sci Rep 10.1038/s41598-024-62450-z, 2024), who had already run XGBoost, CatBoost+AdaBoost, GBR and ANN on the same 200 rows with feature-importance analysis; this paper runs more standard regressors on the same data, drops the contaminant identity, and never compares its numbers with theirs."
+    },
+    "matters": {
+      "answer": "partly",
+      "why": "Photocatalytic air-treatment researchers are a plausible audience and the paper points to experimental humidity work, but no model, code or fitted equation is released and contaminant identity is not an input, so the result is too narrow to change what anyone does."
+    },
+    "proven": {
+      "answer": "partly",
+      "why": "Taken as given, the metrics do show XGB fitting this one random 75:25 split best, but 'most robust' rests on a single split with 50 test points, no repeated runs and no comparison with the earlier results on the same data, and the abstract names humidity as a leading factor where the feature-importance section names wavelength."
+    },
+    "open": {
+      "answer": "partly",
+      "why": "The article carries no data availability statement, code link or supplementary file, but the 200-row source dataset downloads today from the supplementary file of the cited earlier paper and Table 3 lists every hyperparameter, so the work could be rebuilt with effort."
+    },
+    "clean": {
+      "answer": "no",
+      "why": "Under the paper's own NSE formula the testing NSE must fall as the testing RMSE rises, and it does not; lasso regression is reported with a higher training R2 (0.927) than unpenalized linear regression (0.407), which a penalized fit cannot have; and the Results text gives ANN, RR and LR1 training and testing R2 the other way round from Table 5 and the abstract."
+    }
+  },
+  "evidence": [
+    {
+      "quote": "XGB, DT, LR2 models remained the highest performing models and XGB is the most robust and effective in predictions.",
+      "where": "Abstract, page 1",
+      "note": "The main claim. LR2 is lasso regression, named here as one of the three best models."
+    },
+    {
+      "quote": "Nash–Sutcliffe Efficiency (NSE) above 0.65 is required for a model to show good ­efficacy83.",
+      "where": "Statistical metrics for ML model evaluation, page 12",
+      "note": "Table 4 on page 15 (read on the rendered page) defines NSE as 1 minus the sum of squared errors over the sum of squared deviations of the measured values from their mean, so within one phase NSE is a strictly decreasing function of RMSE. In training it behaves that way: R2 and NSE are equal in all thirteen rows. In testing it does not."
+    },
+    {
+      "quote": "Testing 0.318 0.968 1.479 0.860 31.863 0.318 0.300 0.740 0.2628",
+      "where": "Table 5, LR1 row, page 17",
+      "note": "LR1 has the largest testing RMSE (1.479) and the third highest testing NSE (0.968), while AB (RMSE 0.550) is given NSE 0.725 and XGB (RMSE 0.450) 0.980. Using NSE = 1 - n*RMSE^2/SST, each testing row implies its own SST/n: 10.1 for XGB, 14.4 for DT, 1.1 for AB, 205 for VR and CB, 68.4 for LR1. One test set has one SST."
+    },
+    {
+      "quote": "Testing 0.937 0.980 0.450 0.263 93.738 0.066 0.820 0.920 0.1366",
+      "where": "Table 5, XGB row, page 17",
+      "note": "The same rows are consistent on R2: RMSE^2/(1-R2) gives 3.21 for all thirteen testing rows and 1.48 for all thirteen training rows, so the split variances are fixed and the testing NSE should equal the testing R2 (0.937 here, not 0.980), as it does in training."
+    },
+    {
+      "quote": "LR2 Training 0.927 0.927 0.329 0.228 92.695 0.053 0.760 0.940",
+      "where": "Table 5, LR2 row, page 17",
+      "note": "Lasso minimises the residual sum of squares plus a penalty, so its training fit cannot beat unpenalized linear regression on the same data and features; LR1 is given training R2 0.407 and RMSE 0.938 in the same table. The LR2 row is also identical to the DT row in all sixteen values, in both phases."
+    },
+    {
+      "quote": "Conversely, ANN, RR, and LR1 display lower ­R2 values of 0.62, 0.63, and 0.31 in the training phase, and 0.70, 0.56, and 0.40 in the test phase, respectively.",
+      "where": "Result and discussion, Regression analysis, page 15",
+      "note": "Table 5 gives ANN 0.710 training and 0.623 testing, RR 0.569 and 0.634, LR1 0.407 and 0.318; the abstract states them that way round too. The same swapped pair is repeated in the Conclusions."
+    },
+    {
+      "quote": "ANN, RF and LR1 showed lowest scores of 38, 26 and 16 in training and 35, 57 and 26 in testing phase.",
+      "where": "Conclusions, page 20",
+      "note": "Table 7 gives RF 53 in training and 48 in testing; 26 training and 37 testing belong to RR, and no model scores 57."
+    },
+    {
+      "quote": "XGB, DT model has the least AOC values of 0.037 and 0.041 in training and 0.04 and 0.051 in test phase.",
+      "where": "Conclusions, page 20",
+      "note": "Table 6 gives XGB 0.038 training and 0.048 testing; the body text quotes 0.038 and 0.048 as well."
+    },
+    {
+      "quote": "Dosage, humidity, UV light intensity remain important experimental factors.",
+      "where": "Abstract, page 1",
+      "note": "The Feature importance section instead reports: 'The significant influence of D, W and I on the photocatalytic degradation rate is seen in all the top-performing models', where W is wavelength, and gives wavelength 71% of the weight in XGB."
+    },
+    {
+      "quote": "The database utilized for ML model development contains 200 sets of experimental data derived from previous ­research77.",
+      "where": "Methodology, Source and features of literature data, page 10",
+      "note": "Reference 77 is Schossler et al., the earlier study whose published version reports the same 200-set database, eight design features including contaminant identity, and ML models on it.",
+      "source_url": "https://www.ncbi.nlm.nih.gov/pmc/articles/PMC11156991/",
+      "source_quote": "The database used for ML model development consists of 200 sets of experimental data which are obtained from published papers"
+    },
+    {
+      "quote": "On other hand, LR2, RF, RR and AB have low values for a10 and a20 indices showing higher errors.",
+      "where": "Statistical analysis of results, page 15",
+      "note": "LR2 is listed among the weakest models two sentences after being listed among the strongest, and Table 5 gives it a10 0.760 and a20 0.940 in training, among the highest."
+    },
+    {
+      "quote": "This study will impact positively in providing efficient models to estimate photocatalytic degradation rate of air contaminants using ­TiO2.",
+      "where": "Abstract, page 1",
+      "note": "No trained model, code, fitted equation or dataset file accompanies the article; the Additional information section lists only a correspondence address."
+    }
+  ],
+  "looked_at": "Full text, all seven tables and every figure caption, plus pages 15 and 17 rendered as images to confirm Tables 4 and 5. Recalculated: implied split variance from R2 and RMSE for all 26 rows of Table 5, NSE against RMSE, a10 and a20 against a 150/50 split, the score sums and totals of Table 7 (all correct), and the training/testing ratio check. Eight distinctive sentences searched through Europe PMC open-access full text and Crossref (no hit outside this article), and an 8-word overlap comparison against the full text of the closest earlier paper found no shared wording beyond licence boilerplate and shared reference entries; Europe PMC indexes open-access full text only, so that is not proof of originality. Eleven references looked up: nine found, two not indexed (a 2001 Polish Journal of Environmental Studies article and an O'Reilly book), and three of the found ones carry wrong volume or page details. Checked for retraction: none; there is a publisher correction, and it changes only the affiliations. Read the two closest earlier papers (Schossler et al., Sci Rep 2024 in full, and the SSRN 2023 record). Four links tried with curl. No WebSearch calls were used.",
+  "agent": "claude-opus-5-5",
+  "date": "2027-01-01",
+  "picked": "chosen"
+}

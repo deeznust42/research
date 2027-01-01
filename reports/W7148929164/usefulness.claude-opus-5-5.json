@@ -1,0 +1,105 @@
+{
+  "paper": "W7148929164",
+  "check": "usefulness",
+  "result": "scored",
+  "summary": "Gives a fully printed ERP security scoring instrument (five domains, criterion-level rubrics, AHP weights) plus maturity scores for ten named commercial products and two Pakistani incidents. Every number recomputes exactly and the radar figure matches the table. The scores themselves come from vendor documentation rated by the authors, the scoring matrices are request-only, one stated finding (cloud vs on-premise) has no data anywhere in the paper, and two products are scored above the paper's own published rubric.",
+  "tests": {
+    "new": {
+      "answer": "partly",
+      "why": "The method is off the shelf: Sulistyowati 2020 (10.30630/joiv.4.4.482) and Bashofi 2022 already build maturity assessments from NIST CSF plus ISO 27001, and Monev 2020 does ISO-based maturity scoring, but no earlier paper I found publishes criterion-level rubrics and maturity scores for named commercial ERP and SME inventory products, so the result still tells you something."
+    },
+    "matters": {
+      "answer": "yes",
+      "why": "It names ERP buyers in SMEs and developing economies and hands them something they can act on: a published rubric, per-product scores, an SMS floor of 4.0 for regulated industries, and named product picks, with the need evidenced by two documented Pakistani institutional failures and the cited ERP research synthesis."
+    },
+    "proven": {
+      "answer": "partly",
+      "why": "The enterprise-versus-SME gap is carried by the tables and recomputes exactly, but the abstract calls the framework empirically validated while the scoring matrices behind every score are unpublished, the Cronbach alpha and kappa rest on data that is not shown, and key finding 2 on cloud versus on-premise is stated with no deployment classification anywhere in the paper."
+    },
+    "open": {
+      "answer": "partly",
+      "why": "The instrument itself can be taken and reused today (criteria, five-level scale, criterion-level rubrics and AHP weights are all printed in Tables 2, 3, 4 and 6 of a CC-BY article), but the survey responses, the 847-review corpus and the scoring matrices are request-only and Europe PMC records no supplementary file for the article (hasSuppl N, hasData N)."
+    },
+    "clean": {
+      "answer": "partly",
+      "why": "Small slips only: all ten SMS values, both permutation p-values, the segment means, the 68% gap, the 1.3-point SOC 2 difference and all fourteen demographic percentages recompute exactly, and Fig. 5 matches Table 7 to the pixel; but one bullet says eleven systems were scored where ten were, two products sit above the paper's own D5 rubric, and a reference has a wrong issue number."
+    }
+  },
+  "evidence": [
+    {
+      "quote": "The proposed SMAF provides organizations with an evidence-based methodology for ERP security evaluation, addressing a critical gap in both academic literature and practitioner guidance.",
+      "where": "Abstract, page 1",
+      "note": "The main claim. The framework is fully printed, but the evidence behind every score it produces is not."
+    },
+    {
+      "quote": "Cloud vs. On-Premise: Cloud-native solutions exhibit superior security postures in D1 (Authentication) and D5 (Compliance) domains, attributed to centralized security management and vendor-maintained infrastructure.",
+      "where": "Discussion, Key findings item 2, page 13",
+      "note": "No table or figure in the paper classifies the ten scored systems as cloud-native, hybrid or on-premise, and no cloud-versus-on-premise numbers are given anywhere, so this stated finding rests on nothing the reader can check."
+    },
+    {
+      "quote": "Comprehensive security maturity scores for eleven ERP systems based on multi-source data triangulation",
+      "where": "Core innovation and contributions, page 2",
+      "source_url": "https://doi.org/10.1038/s41598-026-45550-w",
+      "source_quote": "yielding ten systems in the scored evaluation",
+      "note": "Table 7 lists ten systems, and the Methodology says ten: Custom Software Solutions is a reference category and is excluded from all scored evaluations. The contribution bullet and the abstract both say eleven."
+    },
+    {
+      "quote": "SOC 2 Type II; ISO 27001 certified; multiple regulatory compliance frameworks documented",
+      "where": "Table 4, D5 Comply level 4, page 7",
+      "note": "Epicor Prophet 21 and QT9 ERP are listed in Table 9 with SOC 2 Type I only and no ISO 27001, yet both are given D5 = 4 in Table 7, while SYSPRO, listed with SOC 2 Type II, is given D5 = 3. Scoring both at the rubric's level 3 would give Epicor 3.57 - 0.12 = 3.45 and QT9 3.12 - 0.12 = 3.00, putting Epicor below SYSPRO's 3.47."
+    },
+    {
+      "quote": "D5 score reflects additional compliance documentation beyond primary certification",
+      "where": "Table 9, footnote b, page 10",
+      "note": "Footnote acknowledging the departure from Table 4, but Table 4 is the part of the paper offered as making the scoring reproducible."
+    },
+    {
+      "quote": "All score adjustments and their justifications were documented in the scoring matrices (available from the corresponding author upon request).",
+      "where": "Methodology, Triangulation protocol, page 8",
+      "source_url": "https://www.ebi.ac.uk/europepmc/webservices/rest/search?query=DOI:%2210.1038/s41598-026-45550-w%22&resultType=core&format=json",
+      "source_quote": "\"hasSuppl\": \"N\"",
+      "note": "Europe PMC records no supplementary file and no linked data for the article; the Data availability statement puts the survey data and scoring matrices on the same request-only footing."
+    },
+    {
+      "quote": "The SMAF framework demonstrates strong internal consistency (Cronbach's α = 0.89) and inter-rater reliability (Cohen's κ = 0.82) based on independent assessments by three security professionals.",
+      "where": "Discussion, Framework validation, page 14",
+      "note": "Neither the item-level ratings behind the alpha nor the agreement table behind the kappa is shown, and Cohen's kappa is defined for two raters while three assessors are described here and in the Methodology, where the same 0.82 comes from a subset of three ERP systems."
+    },
+    {
+      "quote": "Oracle NetSuite OneWorld      5      5         5          4      5        4.82",
+      "where": "Table 7, page 9",
+      "note": "Recomputed with the Table 6 weights: 0.25x5 + 0.22x5 + 0.23x5 + 0.18x4 + 0.12x5 = 4.82. All ten rows of Table 7 and all four case rows of Table 13 reproduce to the stated two decimals, and the Table 5 counts sum to 47 in each of the four categories."
+    },
+    {
+      "quote": "Enterprise-grade    Oracle, SAP, MS Dynamics            4.63           0.17             4.48   4.82",
+      "where": "Table 8, page 9",
+      "note": "Mean 4.6300 and sample standard deviation 0.1735 both check out; the enterprise-versus-SME exact permutation p of 0.05 is 1/20 and the enterprise-versus-mid-market 0.029 is 1/35, exactly as the table note says."
+    },
+    {
+      "quote": "Prioritising organisational factors impacting cloud ERP adoption. Sensors 21(8), 8391 (2021)",
+      "where": "Reference 6, page 16",
+      "source_url": "https://api.crossref.org/works/10.3390/s21248391",
+      "source_quote": "Prioritising Organisational Factors Impacting Cloud ERP Adoption and the Critical Issues Related to Security, Usability, and Vendors: A Systematic Literature Review",
+      "note": "Article 8391 is in Sensors volume 21 issue 24, not issue 8. Twelve references were looked up in Crossref and all twelve exist."
+    },
+    {
+      "quote": "Our own review of 127 ERP security publications between 2018-2024 reveals that only 18% employed standardized security frameworks",
+      "where": "Introduction, page 1",
+      "note": "No search strategy, inclusion criteria or list of the 127 publications is given anywhere in the paper, so the figure motivating the study cannot be checked."
+    },
+    {
+      "quote": "see Section “3.4”",
+      "where": "Table 9 footnote b, page 10, and Limitations, page 14",
+      "note": "Cross-reference to a numbered section in a paper whose sections are named, in both places; Figure 6 likewise reports alignment scores of 4.5 and 2.5 on a scale Table 3 defines only at whole numbers, with no derivation given and no Recover domain in SMAF, and gives Oracle 5 but Microsoft Dynamics 4 on Recover although Table 9 lists the same RPO 1hr, RTO 4hr for both."
+    },
+    {
+      "quote": "assessments reflect capabilities as of Q3 2024",
+      "where": "Discussion, Limitations, Temporal Validity, page 14",
+      "note": "Acknowledged by the authors; it limits how long the per-product recommendations in the SME section stay usable."
+    }
+  ],
+  "looked_at": "Full text, all 16 tables and the 7 figures of the PDF, read in chunks, with pages 4, 10 and 11 rendered and read as images. Recomputed in Python: all ten Table 7 SMS values and the four case SMS values from the Table 6 weights, the Table 8 segment means, standard deviations, minima and maxima, both exact permutation p-values, the 68% enterprise-SME gap, the D4 and D5 segment averages, the 1.3-point SOC 2 difference, the 66% D1+D3+D4 weight share, the 58.8% response rate and all fourteen Table 5 percentages and their four category totals; the Spearman 0.87 reproduces under a ZTA present/absent coding. Measured the Fig. 5 radar vertices in pixels against Table 7 (all twenty agree) and the Fig. 6 bar heights. Twelve references looked up in Crossref (all found, one with a wrong issue number); four reference web links opened with curl (three 200, CISA 403 to an automated client). Ten distinctive sentences searched with the local phrase tool (Crossref plus Europe PMC open-access full text); the only hits were this article itself. Crossref update-to and Europe PMC checked for a retraction: none. Europe PMC core record checked for supplementary files and data: hasSuppl N, hasData N. Closest earlier work searched through Crossref, Europe PMC and arXiv. Limits: Europe PMC indexes open-access full text only, so an empty phrase search is not proof a passage is original, and nature.com blocked the automated request so the publisher's own page could not be read for supplementary material; the vendor security claims in Table 9 and the 127-publication review were not independently verified; no WebSearch calls were used.",
+  "agent": "claude-opus-5-5",
+  "date": "2027-01-01",
+  "picked": "chosen"
+}

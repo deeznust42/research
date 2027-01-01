@@ -1,0 +1,104 @@
+{
+  "paper": "W4308437198",
+  "check": "usefulness",
+  "result": "scored",
+  "summary": "Gives a working recipe for shrinking a colour image to a grayscale latent with a small convolutional autoencoder (6:1) and encrypting that latent with DNA coding, four chaotic maps and three s-boxes, with the usual histogram, entropy, correlation and NPCR/UACI figures. The paper's own motivation is speed, yet no encryption, decryption or compression time is measured anywhere. The 10^285 keyspace is never derived, and the architecture table disagrees with itself and with the text on image and layer sizes.",
+  "tests": {
+    "new": {
+      "answer": "partly",
+      "why": "Autoencoder compression followed by chaotic encryption is already the recipe in Hu 2016 (arXiv:1608.05001, cited) and in Ameen Suhail 2020, Sang 2022 and Gupta 2022, none cited, and the s-boxes are the authors' own [38]; packing a colour image into one grayscale latent is a real twist, but the security outcome is the predictable one."
+    },
+    "matters": {
+      "answer": "partly",
+      "why": "IoT edge devices and telemedicine are named as the users who need cheap image encryption, but nothing is run on an edge device (Colab K80 for training, a desktop i7 in MATLAB for encryption) and no practitioner need is documented, so the audience is plausible rather than shown."
+    },
+    "proven": {
+      "answer": "no",
+      "why": "The stated motivation and the conclusion both claim improved encryption/decryption speed and suitability for a low-bandwidth channel, and not one timing number appears in the 22 pages; the third stated contribution, a significantly higher keyspace of 10^285, is asserted without any derivation while the only key the paper describes is a SHA-256 hash of the image itself."
+    },
+    "open": {
+      "answer": "partly",
+      "why": "The one link, the third-party Kodak dataset, is live, but no code, trained autoencoder or s-box tables are shared, and the steps that would be needed to rebuild it (how SHA-256 becomes the map initial conditions, how the float latent becomes 0-255 pixels) are not given."
+    },
+    "clean": {
+      "answer": "partly",
+      "why": "Headline numbers agree (the 6:1 ratio, the 95,840 and 29,475 parameter totals and the 29 dB average all recompute exactly), but the input size is 512x786x3 in the text and 512x768x3 in Table 2, Table 2's pooling rows raise the channel count, conv2d_3's output is 64x92x32 in the text and 64x96x32 in the table, and the epoch and accuracy figures differ from Table 3."
+    }
+  },
+  "evidence": [
+    {
+      "quote": "Encrypting large-sized colour images in their original dimension generally results in low encryption/decryption speed along with exerting a burden on the limited bandwidth of the transmission channel. To address the aforementioned issues, a new encryption scheme for colour images employing convolutional autoencoder, DNA and chaos is presented in this paper.",
+      "where": "Abstract, page 1",
+      "note": "This is the main claim: the scheme is offered as the answer to low encryption/decryption speed and bandwidth cost."
+    },
+    {
+      "quote": "The proposed scheme can effectively be utilized for secure and fast transmission of large-size coloured images over a low bandwidth transmission channel.",
+      "where": "Section 6 Conclusion, page 20",
+      "note": "No encryption, decryption or compression time is reported anywhere. I searched the full text for second, millisecond, running/execution/encryption time, speed, throughput and fps: every hit is a qualitative sentence, and there is no timing table and no comparison against encrypting the 512x768x3 image directly."
+    },
+    {
+      "quote": "greatly helps to improve encryption and decryption speed as it is done in a lower dimension space",
+      "where": "Section 4.1, page 10",
+      "note": "The speed benefit is asserted, never measured."
+    },
+    {
+      "quote": "Due to the utilization of multi-chaotic maps, the proposed scheme has a significantly higher keyspace when compared with other schemes.",
+      "where": "Section 1 Introduction, contributions list, page 4",
+      "note": "Third stated contribution. Table 6 lists the proposed keyspace as 10285 (10^285) against 10^75, 10^96, 10^170 and 10^168 for four other schemes."
+    },
+    {
+      "quote": "precision, according to the IEEE standards, is roughly 1015 , due to which there are 10285 keys for the proposed encryption",
+      "where": "Section 5.3, page 19",
+      "note": "10^285 at 10^15 precision per value needs 285/15 = 19 independent real parameters. Section 3.1 names 17 (TD-ERCS mu, x0, alpha, m; Intertwining X0, Y0, Z0, lambda, A1, A2, A3; Chirikov A0, B0, eta; NCA C0, chi, xi), and m is an integer. The paper never says which values make up the secret key, so the figure cannot be reproduced from what is written."
+    },
+    {
+      "quote": "Hash of the image 𝐼 is then taken using SHA-256 to obtain a key 𝐾 that is sensitive to 𝐼 . Initial conditions are",
+      "where": "Section 4.2, step 2, page 13",
+      "note": "The only key described is computed from the plaintext image. The paper does not say how the receiver obtains it, nor which parameters stay secret. The NPCR, UACI and key-sensitivity figures in Table 5 are measured under this plaintext-derived key, so a one-pixel change also changes the whole key."
+    },
+    {
+      "quote": "The technique proposed in [11] has produced better results than [6] using the same database but the model was tested on the Kodak database yielding 13.7% BD-rate saving average on all 24 images. The PSNR of the reconstructed images for the same Kodak database is between 29-33 dB.",
+      "where": "Section 4.1, Autoencoder Performance, page 11",
+      "note": "The cited baseline is 29-33 dB on Kodak. Table 4 gives the proposed scheme 26, 30 and 31 dB, average (26+30+31)/3 = 29.0 dB, which is at or below that baseline, while Section 2 motivates the work by saying existing autoencoders' reconstructed quality is not very high."
+    },
+    {
+      "quote": "Coloured input images of size 512×786×3 are fed to the auto-encoder model.",
+      "where": "Section 4.1, page 10, and again in the Autoencoder Architecture paragraph, page 10",
+      "note": "Table 2 and Section 2 give 512x768x3. 512*768*3 = 1,179,648 and 384*512 = 196,608, which gives exactly the stated 6:1 ratio; 786 does not."
+    },
+    {
+      "quote": "Max Pooling 2D                 128           256×384×256       2x2x2        1",
+      "where": "Table 2, page 10",
+      "note": "The feature-map column says 128 but the size column says 256 channels, and the second pooling row goes from 64 maps to 128×192×128. The text's own totals confirm the feature-map column: 3->128->64->32 with 3x3 kernels gives 3584+73792+18464 = 95,840 encoder parameters and 32->32->64->3 gives 9248+18496+1731 = 29,475 decoder parameters, exactly the numbers printed. The stride of 1 listed for both pooling rows also cannot halve the dimensions."
+    },
+    {
+      "quote": "The output after conv2d_3 is 64 × 92 × 32 which contains 32 feature maps but to",
+      "where": "Section 4.1, page 10",
+      "note": "Table 2 gives 64×96×32 for the same layer. 64*96*32 = 196,608, which matches the stated latent length and the 384x512 reshape; 64*92*32 = 188,416 does not."
+    },
+    {
+      "quote": "The dataset was divided into a 60% training set and a 40% validation set.",
+      "where": "Section 4.1, Autoencoder Training, page 11",
+      "note": "The Kodak set has 24 images, and 60% of 24 is 14.4, so the split as stated is not a whole number of images."
+    },
+    {
+      "quote": "The model converged near 550 epochs at the maximum training accuracy of 97% and a loss of 0.0011, whereas the validation accuracy and loss were 95% and 0.0014, respectively",
+      "where": "Section 4.1, Autoencoder Training, page 11",
+      "note": "Table 3 lists the Adamax run that reached 95% validation accuracy at 600 epochs, and the Autoencoder Tuning paragraph repeats 600 epochs."
+    },
+    {
+      "quote": "The Kodak dataset1 has been used in this paper for both",
+      "where": "Section 4, page 8, with footnote 1 giving the dataset address",
+      "note": "This footnote is the only link in the paper. Requesting it from this machine returns a 401 that is a bot challenge page asking for JavaScript and cookies, not a dead link, so the dataset is reachable by a person. No code, trained model or s-box tables are offered anywhere, and there is no data-availability statement."
+    },
+    {
+      "quote": "These S-boxes are discussed in our previous work [38].",
+      "where": "Section 3.1, NCA Map, page 7",
+      "note": "The three substitution boxes are not printed in this paper; a reader has to go to reference [38] (10.1109/access.2020.3012912) to obtain them."
+    }
+  ],
+  "looked_at": "Full text of all 22 pages of the author version (arXiv:2211.03662v1; same title, authors and 52 references as the ACM TOMM record for 10.1145/3570165, whose Crossref entry gives 52 references and pages 1-21), including every table and all figures; page 15 rendered and viewed as an image to read Figure 10. Recalculated in Python the 6:1 compression ratio, the 196,608-element latent and 384x512 reshape, both parameter totals (95,840 and 29,475, exact), the 29 dB PSNR average, the 60/40 split of 24 images, and 285/15 against the number of named map parameters. 10 distinctive sentences searched with Crossref and Europe PMC full text: no matches. 14 references looked up; 13 found, only Xue 2010 in Neural Network World [48] not indexed in Crossref. Crossref update-to checked for the paper: no retraction. The single link (the Kodak dataset) tried with curl. Searched for closest earlier work on autoencoder-plus-chaos compression-encryption and on autoencoder-plus-DNA schemes. Limits: Europe PMC covers open-access full text only, so the empty phrase results are not proof of originality, and the Google Scholar and wider web were not searched; the publisher's final PDF could not be opened (the repository copy returned 403), so any text changed between the author version and the ACM version was not seen; I did not implement the scheme, so the reported security figures were checked for internal consistency only.",
+  "agent": "claude-opus-5-5",
+  "date": "2027-01-01",
+  "picked": "chosen"
+}
