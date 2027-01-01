@@ -1,0 +1,83 @@
+{
+  "paper": "W2086860466",
+  "check": "usefulness",
+  "result": "scored",
+  "summary": "Gives a two-tree path planner for robots that adds each random sample to whichever tree reaches it more cheaply, with code for the planner. The claimed large speed-up over RRT* and B-RRT* is not established: the RRT* runs leave an area near the goal empty, which the released software reproduces through a wrong distance formula. With that line corrected, RRT* did about as well as the new planner in our small test. The published B-RRT* was compared without its main speed-ups.",
+  "tests": {
+    "new": {
+      "answer": "partly",
+      "why": "Two-tree RRT* already existed (Jordan and Perez 2013, cited; Akgun and Stilman 2011, not cited). What is added is a rule for which tree takes each sample and joining the trees only inside the near-neighbour ball. That is a small but real change."
+    },
+    "matters": {
+      "answer": "yes",
+      "why": "People who build robot path planners need it: RRT* is widely used and slow to reach short paths in mazes and narrow passages, a problem the 2011 and 2013 papers also set out to fix. Tests cover only a point moving in 2D and 3D, not a robot arm or vehicle."
+    },
+    "proven": {
+      "answer": "no",
+      "why": "Theorem 1 has only a sketch. In Figure 3 RRT* never fills the area by the goal; the released code does the same because of a wrong distance term. With it fixed, RRT* matched IB-RRT* at equal samples in our runs of the released 2D maze. The B-RRT* tested drops the pruning and other speed-ups of the published one, and its code is not released."
+    },
+    "open": {
+      "answer": "partly",
+      "why": "The planner's C++ code is on GitHub under a BSD licence with one 2D maze. The RRT* and B-RRT* versions, the other mazes, run logs and the settings used for Table 1 are missing, and the code needed a missing return statement added before it ran here."
+    },
+    "clean": {
+      "answer": "partly",
+      "why": "Secondary numbers disagree: the text says 1.4 times the time of RRT* and Figure 10 levels off near 2.4, and Figure 8 reaches the best path in fewer steps than Table 1's minimum. Algorithm 9 has its comparison reversed. Fifteen references checked and found, no matching text found, not retracted."
+    }
+  },
+  "evidence": [
+    {
+      "quote": "IB-RRT* algorithm converges to optimal solution more quickly as compared to RRT* and B-RRT*.",
+      "where": "Theorem 1, Section 6.3, page 10",
+      "note": "The main claim. What follows is headed 'Sketch of Proof' and gives no rate or bound. It rests on near vertices being denser close to a tree's start, while Section 6.4 says the number of near vertices cannot exceed a constant."
+    },
+    {
+      "quote": "the RRT* algorithm is unable to fully sample the given configuration space and thus fails to converge to the optimal solution within the limit of 5 million iterations.",
+      "where": "Section 7, page 13",
+      "note": "Uniform sampling should fill a 2D area long before 3 million samples. Figure 3 shows an empty block beside the goal at every stage, although the path runs through it. That points to samples being discarded by the software, not to slow convergence of RRT*."
+    },
+    {
+      "quote": "unable to sample the area close to the goal region even after an extremely large number of iterations",
+      "where": "Section 7, page 13, about the 3D maze",
+      "note": "Line 410 of the released code (uploaded in 2017) estimates the distance left to the goal. Its second factor should use stateIn[i]. As written, the distance left to the goal is often far too large, so good samples near the goal are thrown away once a path exists. This affects a single tree aiming at the goal; the two joined trees did not trigger it in our runs. The code used for the 2015 tables may differ, but it gives the same empty block as Figure 3.",
+      "source_url": "https://github.com/ahq1993/ib-rrtstar/blob/master/rrtstar/src/system_single_integrator.cpp",
+      "source_quote": "dist += (stateIn[i] - regionGoal.center[i])*(stateIn[0] - regionGoal.center[i]);"
+    },
+    {
+      "quote": "i=3192640,t=510s,C=96.0",
+      "where": "Figure 3(d), page 11",
+      "note": "We ran the released 2D maze with a single-tree RRT* built from the same released functions, three seeds, cost measured to the goal centre. As released: 95.6 to 98.2 after 500,000 samples. With the one line fixed: 94.4 to 94.8 after 160,000 and 93.5 to 93.8 after 500,000. IB-RRT*, three seeds: 94.5 to 94.9 after 160,000. The shortest path in that maze is 92.5 by our calculation."
+    },
+    {
+      "quote": "B-RRT* presented in [11] is a simple bidirectional implementation of RRT*.",
+      "where": "Section 1, page 3",
+      "note": "The cited report also uses branch-and-bound pruning, a cost-to-go check, path shortcutting and a fast single-neighbour phase until the first path. Algorithm 5 in this paper has none of these, and the paper does not say they were left out.",
+      "source_url": "https://dspace.mit.edu/handle/1721.1/79884",
+      "source_quote": "In this section we present the resulting algorithm along with additional procedures, several heuristics, and modifications tailored to reduce its computational overhead and increase its convergence rate."
+    },
+    {
+      "quote": "The source code is available at :github.com/ahq1993",
+      "where": "Footnote 1, page 6",
+      "note": "The link works and leads to ib-rrtstar (BSD-2-Clause). It has the planner and one 2D maze only. The ball-radius constant is not given in the paper; the code sets it to 1.0 beside a comment that it should be larger than 1.5 for asymptotic optimality."
+    },
+    {
+      "quote": "barely four times that of BiRRT and 1.4 times that of RRT*.",
+      "where": "Section 7, page 15",
+      "note": "Figure 10 levels off at about 35 times BiRRT and about 2.4 times RRT*. The paragraph also says the cost stays lower than BiRRT before that, while the plotted ratio is above 1 almost from the start. The 1.4 does fit Table 1: 39.8/168,932 against 371/2,184,761 seconds per step is 1.39."
+    },
+    {
+      "quote": "i=186731,t=45.4s,C=81.9",
+      "where": "Figure 8(a), page 16",
+      "note": "Table 1 gives 193,593 steps and 45.8 s as the minimum IB-RRT* needed to reach cost 81.9 in this environment. Figure 6(b) likewise gives 376.4 s for RRT* against a maximum of 372 s in Table 1."
+    },
+    {
+      "quote": "if c(σf ) < c(σa |σb ) then",
+      "where": "Algorithm 9, line 1, page 8",
+      "note": "As printed, a new path replaces the old one only when it is longer, and starting from infinity it never would. The text beside it describes the right rule, and the released code uses it, so this is a slip in the listing."
+    }
+  ],
+  "looked_at": "Full text, Table 1, all figures and nine algorithm listings. Ran the released code on its 2D maze: IB-RRT* (4 seeds) and a single-tree RRT* built from its functions, with and without one line corrected (3 seeds each). Calculated the shortest path in that maze. Read most of the 2013 B-RRT* report and the 2011 Akgun and Stilman abstract. Eight sentences searched, fifteen references looked up, retraction status checked.",
+  "agent": "claude-opus-5-6",
+  "date": "2027-01-01",
+  "picked": "chosen"
+}

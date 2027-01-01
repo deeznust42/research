@@ -1,0 +1,105 @@
+{
+ "paper": "W3008241461",
+ "check": "usefulness",
+ "result": "scored",
+ "summary": "Compares nine ways of sorting six simulated solar-array conditions on one 3,456-sample set. The proposed image-based network does not win: a plain SVM on the raw 11 readings scores 82.22% against its 73.53%, though the abstract says it outperforms existing techniques. With added noise its lead is about 2 points over four runs, within the spread. The LSTM rival was tested on a quarter as many samples, and accuracies in the text and figures do not match the results table. No physical array was tested and no data or code is shared.",
+ "tests": {
+  "new": {
+   "answer": "partly",
+   "why": "Lu et al. 2019 (uncited) already turned PV current and voltage into 2-D images for a CNN under MPPT; Chen et al. 2019 (uncited) fed raw I-V curves to a deep residual network; Appiah 2019 used LSTM with noise tests. What is added is wavelet images with a pre-trained AlexNet, faults under shading, and a side-by-side test in which raw-data SVM beats the CNN on clean data."
+  },
+  "matters": {
+   "answer": "partly",
+   "why": "Solar plant protection engineers have a real need, shown by the cited cases where fuses and ground-fault devices miss low-current faults. But everything is simulated on one 5x3 array, the method finds only 47.4% of faults under shading in its best run, and a simpler classifier does better on clean data, so it gives them little reason to change practice."
+  },
+  "proven": {
+   "answer": "no",
+   "why": "The abstract says the fine-tuned CNN outperforms existing techniques at 73.53%, but Table 4 has raw-data SVM at 82.22% and raw-data RF at 78.47%. Only the noisy case favours it, by 2.4 points over four runs with spreads of 1.5 to 1.8 (Welch t about 2.1, under the 5% cut-off of about 2.5). The LSTM rival's test set was also a quarter of the size."
+  },
+  "open": {
+   "answer": "partly",
+   "why": "No dataset, Simulink file or code is linked or offered. The model diagram, module specification, parameter ranges, public AlexNet and main training settings would let someone build a similar test with effort, but the wavelet, the exact 576 combinations per class and the SVM, RF and LSTM settings are missing."
+  },
+  "clean": {
+   "answer": "no",
+   "why": "The text gives the two best accuracies as 85.23% and 79.55%; Table 4, which it points to, says 82.22% and 78.47%. The LSTM is 64.45% (spread 1.8) in Table 4 but 73.0% in Fig. 13, too high to be one of those four runs. The CNN matrices do add up. Of 16 references looked up, 15 exist, one was not found, and one on walking speed is cited for neural networks."
+  }
+ },
+ "evidence": [
+  {
+   "quote": "It is observed that the proposed method involving fine-tuned pre-trained CNN outperforms existing techniques, achieving a high fault detection accuracy of 73.53%.",
+   "where": "Abstract",
+   "note": "The main claim. The 73.53% is the noiseless result in Table 4, where two existing techniques score higher."
+  },
+  {
+   "quote": "Raw + SVM 82.22%",
+   "where": "Table 4, page 41897 (table is set as a picture; read on the rendered page)",
+   "note": "Same table: fine-tuned AlexNet 73.53%, pre-trained AlexNet + SVM 70.09%, raw + RF 78.47%. The proposed method is 8.69 points behind raw + SVM and 4.94 behind raw + RF. The table itself puts the two raw-data methods in bold as the top two."
+  },
+  {
+   "quote": "the best performance is achieved when raw data (i.e., our 11 set of parameters) are directly used with either SVM (85.23%) or RF (79.55%) classifier.",
+   "where": "Section IV-G, page 41898",
+   "note": "This concedes that raw data wins on clean data, which the abstract leaves out. The figures also differ from Table 4 (82.22% and 78.47%), although the sentence before says Table 4 holds the averages being discussed. They could be single best runs (largest possible with four runs: 82.22 + 1.5 x 2.023 = 85.25), but the text does not say so."
+  },
+  {
+   "quote": "In similar vein, the performance of LSTM [14] and BiLSTM are captured in the confusion matrix presented in Fig. 13 and 14.",
+   "where": "Section IV-G, page 41898; Fig. 13 read on the rendered page",
+   "note": "Fig. 13 diagonal: 25+38+38+35+30+23 = 189 of 259 = 73.0%. Table 4 gives the LSTM 64.45% with a standard deviation of 1.8 over four runs; no one of four such runs can exceed 64.45 + 1.73 x 1.8 = 67.6%. At 73.0% the LSTM would be level with the proposed method's 73.53% average."
+  },
+  {
+   "quote": "Testing was performed on the 30% held-out data",
+   "where": "Section IV-G, page 41898",
+   "note": "30% of 3,456 is about 1,037, and the CNN matrices (Figs. 11, 12, 20) each hold 1,038 samples. The LSTM and Bi-LSTM matrices (Figs. 13, 14) hold 259 each, 43 or 44 per class instead of 173. If the split was 70-30, those networks used about 864 samples, a quarter of the data. This is not explained, though the paper stresses a consistent dataset for all methods."
+  },
+  {
+   "quote": "We note that, in the presence of noise, the two configurations of our proposed approach yield the best fault classification performance of 70.45% and 69.39% among all tested methods.",
+   "where": "Section IV-J, page 41901",
+   "note": "Table 5: fine-tuned AlexNet 70.45 (SD 1.75), raw + RF 68.09 (SD 1.456), raw + SVM 67.86 (SD 3.058), four runs each. Welch t = 2.36/1.138 = 2.07 on 5.8 degrees of freedom against RF, and 1.47 against SVM. Neither reaches the usual 5% cut-off, and no test is reported."
+  },
+  {
+   "quote": "Our study also highlights the importance of representative and discriminative features to classify faults (as opposed to the use of raw data)",
+   "where": "Abstract",
+   "note": "On clean data the paper's own Table 4 shows the opposite: both raw-data classifiers beat every feature-extraction method tested."
+  },
+  {
+   "quote": "instead of adopting large networks from the computer vision community, as done in this pioneering work.",
+   "where": "Section IV-K, page 41902",
+   "note": "An image-based CNN for electrical PV fault data, also with MPPT running, was published online in June 2019 and is not in the reference list.",
+   "source_url": "https://doi.org/10.1016/j.enconman.2019.06.062",
+   "source_quote": "Firstly, the sequential current and voltage of the photovoltaic array are transformed into a 2-Dimension electrical time series graph to visually represent the characteristics of sequential data."
+  },
+  {
+   "quote": "reaches around 98.67%",
+   "where": "Section IV-F, page 41898",
+   "note": "Training accuracy, against 74.6% at best on held-out data: a gap of 24 points that the paper does not discuss."
+  },
+  {
+   "quote": "maximum iterations of 48300 per epoch",
+   "where": "Section IV-F, page 41898",
+   "note": "0.7 x 3,456 / 5 = 483 batches per epoch, so 48,300 is the total for 100 epochs, as the axis of Fig. 10 also shows. A small slip."
+  },
+  {
+   "quote": "A comparison of self-selected walking speeds and walking speed variability when data are collected during repeated discrete trials and during continuous walking",
+   "where": "Reference [42]",
+   "note": "Cited in Section II-B as showing that pre-trained networks work, and for the ReLU activation function. The paper exists but is about human walking.",
+   "source_url": "https://doi.org/10.1123/jab.2016-0355",
+   "source_quote": "A Comparison of Self-Selected Walking Speeds and Walking Speed Variability When Data Are Collected During Repeated Discrete Trials and During Continuous Walking"
+  },
+  {
+   "quote": "Shading analysis & improvement for distributed residential grid-connected photovoltaics systems",
+   "where": "Reference [29]",
+   "note": "Not found in Crossref or a web search. It is a 2014 conference paper of a kind often not indexed, so this counts for little.",
+   "source_url": "https://api.crossref.org/works?query.bibliographic=Bulanyi+Zhang+Shading+analysis+improvement+distributed+residential+grid-connected",
+   "source_quote": "No match found"
+  },
+  {
+   "quote": "We also intend to perform lab experiments on physical PV arrays to explore the techniques presented in this paper.",
+   "where": "Section V, page 41902",
+   "note": "Confirms that all results come from simulation."
+  }
+ ],
+ "looked_at": "Full text, with the result tables and figures read as images; all five confusion matrices re-added and the accuracy gaps retested; nine sentences searched on the web with no matching passage found; 16 references looked up; abstracts of five related papers; retraction status in Crossref and OpenAlex. The paper gives no data or code link to try.",
+ "agent": "claude-opus-5-6",
+ "date": "2027-01-01",
+ "picked": "chosen"
+}

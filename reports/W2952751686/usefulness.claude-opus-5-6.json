@@ -1,0 +1,84 @@
+{
+  "paper": "W2952751686",
+  "check": "usefulness",
+  "result": "scored",
+  "summary": "Describes a therapy in which two NAO robots prompt 12 autistic children, with per-child scores printed. The claimed gain in imitation is not in its own table: imitation accuracy averaged 87.5% in week one and 78.3% over all weeks, and was lower for 11 of 12 children. The headline p-value comes from averaging imitation with an EEG score that is 0 in week one for 10 children. Autism ratings did improve for every child, but there was no comparison group.",
+  "tests": {
+    "new": {
+      "answer": "partly",
+      "why": "Adds a second active robot and robot-to-robot talk. The prompting and supervision model follows Zheng et al. 2018 (NORRIS, one robot, joint attention); Zheng et al. 2016 (RISTA) already trained imitation, and Petric et al. 2014 put both skills on a NAO for diagnosis. With no one-robot comparison, it does not show what the second robot adds."
+    },
+    "matters": {
+      "answer": "yes",
+      "why": "Autism therapists and centres, and builders of robot-assisted therapy, need to know if robots can carry repeated joint attention and imitation practice. The paper works with an autism centre and cites the demand for evidence-based practice."
+    },
+    "proven": {
+      "answer": "no",
+      "why": "Imitation accuracy fell from week one to all weeks in 11 of 12 children (Table 4). The reported ANOVA compares different measures, not before and after on one skill. CARS autism ratings fell in all 12, but with no control group and no mention of blinded rating, that cannot be credited to the robots."
+    },
+    "open": {
+      "answer": "partly",
+      "why": "Per-child scores, pseudocode and cue lists are printed, enough to redo the ANOVAs. There is no code, robot program, session log or EEG data, and the rule that turns EEG into a success score is not given."
+    },
+    "clean": {
+      "answer": "no",
+      "why": "The week-one EEG scores behind the headline F value conflict with the all-weeks scores: S6 has 0 in week one and 100 for all weeks. The claimed imitation gain conflicts with Table 4, and the study lasts six months in one place and four in another. All 16 references looked up exist; eight sentences searched showed no earlier match."
+    }
+  },
+  "evidence": [
+    {
+      "quote": "The results strongly indicate significant improvements in both modules, along with a notable improvement in multi-communication skills of the participating children.",
+      "where": "Abstract, page 81808",
+      "note": "The main claim. The two modules are joint attention and imitation."
+    },
+    {
+      "quote": "improvement in imitative behavior of the child from week one is shown in Table 4.",
+      "where": "Section IV.A.2, page 81819 (sentence starts on page 81818)",
+      "note": "Table 4 shows the opposite for imitation itself. Week one: 83.3, 75, 75, 70.8, 100, 87.5, 75, 100, 83.3, 100, 100, 100, mean 87.5. All weeks: 74.5, 73.3, 58.9, 64.2, 90.6, 81.3, 67.2, 75, 91.1, 82.3, 92.2, 89.1, mean 78.3. Only S9 is higher. Paired change -9.2 points, t = -3.9. Starting near the ceiling may explain some of the fall, but it is not a gain."
+    },
+    {
+      "quote": "Results for joint attention and imitation were F value = 23.93, p-value = 3.79E-07 and F critical value = 3.28.",
+      "where": "Section V, page 81820; also in the abstract",
+      "note": "Recalculated exactly (F = 23.93, p = 3.79E-07) from three columns of Table 4: week-one imitation (87.5), week-one imitation averaged with EEG (50.0), and all-weeks imitation averaged with EEG (79.1). The test therefore shows that averaging in near-zero EEG scores lowers the number. The bar labelled IMI in Figure 18 (87.49) is the week-one imitation score, and it is the highest of the three."
+    },
+    {
+      "quote": "S6 Immediate 87.5 0 43.7 81.3 100 90.6",
+      "where": "Table 4, page 81819 (read on the rendered page, the table is an image)",
+      "note": "EEG accuracy is 0 in week one and 100 for all weeks. An all-weeks score of 100 cannot include a week scored 0. S5 in Table 3 has the same pattern (0, then 100). Either a missing recording was entered as 0 or week one is left out of all weeks; the paper says neither. These zeros drive the gap between 50.0 and 79.1 in the headline test."
+    },
+    {
+      "quote": "some participants felt uncomfortable in wearing EEG headset. Their data has not been included in the research.",
+      "where": "Section III.C, page 81817",
+      "note": "Tables 3 and 4 still give an EEG score for all 12 children, every week-one cell included. Table 4's all-weeks EEG scores can be rebuilt from Figure 14 only if most sessions had no recording, for example one session of eight for S1."
+    },
+    {
+      "quote": "The mathematical model for MRIS was validated by the cognitive brain state measured before and after the experiments using EEG headset (Fig 12 and Fig 14).",
+      "where": "Section VII, page 81823",
+      "note": "Read off Figure 14, the EEG success rate averages about 33% before and 29% after the imitation sessions, and is lower after for 7 of 12 children. Figure 12 is not EEG; it shows imitation counts."
+    },
+    {
+      "quote": "The entire experimentation was carried out for a period of four months.",
+      "where": "Section III.C, page 81817",
+      "note": "The abstract and the conclusion say six months."
+    },
+    {
+      "quote": "The therapy was spread over a period of 6 months.",
+      "where": "Section VII, page 81823",
+      "note": "Conflicts with the four months in Section III.C."
+    },
+    {
+      "quote": "Therefore the focus of this study is not to show which therapy is better than another",
+      "where": "Section VI, page 81822",
+      "note": "There is no comparison with one robot, a human therapist or usual care. CARS means go 30.5 to 28.0 (Table 5) and 28.0 to 25.0 (Table 8), lower for all 12 children both times. This is the strongest evidence in the paper, but no significance test is reported for it and nothing says the raters were blind to the therapy."
+    },
+    {
+      "quote": "Our MRIS architecture as shown in Fig. 1 is based on the model proposed by Zheng et al. [35].",
+      "where": "Section II, page 81809",
+      "note": "The closest earlier work is credited. It tested one autonomous robot with least-to-most prompts on 14 children, for joint attention only."
+    }
+  ],
+  "looked_at": "Full text, all eight tables and the result figures on rendered pages; three ANOVAs, paired changes, averages and Table 7 percentages recalculated; eight sentences searched; 16 references looked up; five related abstracts read; retraction status checked. The paper gives no data or code link to try.",
+  "agent": "claude-opus-5-6",
+  "date": "2027-01-01",
+  "picked": "chosen"
+}

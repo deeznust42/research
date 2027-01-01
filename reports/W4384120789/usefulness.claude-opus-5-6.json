@@ -1,0 +1,79 @@
+{
+  "paper": "W4384120789",
+  "check": "usefulness",
+  "result": "scored",
+  "summary": "Gives 822 sequenced bacterial genomes from ICU, home and office sinks in Pakistan and the USA, all downloadable, plus SNV-level evidence of strains and resistance plasmids persisting on ICU sinks for about two years. The abstract's mechanistic statement that horizontal transfer maintains resistance in Acinetobacter independent of colonization rests on strain persistence not being detected, which the Discussion says may be a sampling limit. The main totals add up; a few secondary numbers disagree.",
+  "tests": {
+    "new": { "answer": "yes", "why": "The closest earlier papers (D'Souza 2019 Nat Commun, same sites but all ICU surfaces; Sukhum 2022 Commun Med, one US hospital; Chng 2020 Nat Med, one hospital by metagenomics; Evans 2020 eLife, plasmid transfer among patient isolates) have no community comparator, and a search found no earlier study that sequenced matched ICU and home/office sink isolates in two countries." },
+    "matters": { "answer": "yes", "why": "Infection prevention teams are named as the audience and get concrete targets (sink drains, persistent Pseudomonas and Serratia strains, MOBP and IncN plasmids carrying blaNDM-1), and the 530 new genomes are a public collection from a region with little genomic sampling." },
+    "proven": { "answer": "partly", "why": "The persistence and plasmid-sharing results are carried by the SNV-level genome comparisons, but the abstract states that horizontal transfer maintains resistance in Acinetobacter and Enterobacterales independent of colonization, which follows from persistence not being detected, and the Discussion says those strains may simply have been below the detection limit." },
+    "open": { "answer": "yes", "why": "Every assembly and read set is live today under BioProject PRJNA868296 (NCBI returns 530 assemblies and 590 runs), and each analysis step lists the tool, version and filter thresholds, although no repository is given for the clustering pipeline the authors wrote." },
+    "clean": { "answer": "partly", "why": "The main totals reconcile exactly (213 + 31 + 148 + 138 = 530, 530 + 292 = 822, 67 + 37 = 104) and all 12 references checked exist with no retraction, but the sampling window is given as 27 months in the abstract and 28 months in the introduction, 81/292 is printed as 28.0%, and one plasmid pair reported as shared sits just outside the paper's own similarity threshold." }
+  },
+  "evidence": [
+    {
+      "quote": "Genomic analyses revealed long-term colonization by Pseudomonas spp. and Serratia marcescens strains across multiple rooms. Nanopore sequencing uncovered examples of long-term persistence of resistance-conferring plasmids in unrelated hosts.",
+      "where": "Abstract",
+      "note": "The main claim. It is supported by core-genome SNV counts against an in-group reference with a stated 99.9995% ANI cutoff, cross-checked with inStrain, and by circularized plasmids from nanopore sequencing."
+    },
+    {
+      "quote": "These data indicate that antibiotic resistance (AR) in Pseudomonas spp. is maintained both by strain colonization and horizontal gene transfer (HGT), while HGT maintains AR within Acinetobacter spp. and Enterobacterales, independent of colonization.",
+      "where": "Abstract",
+      "note": "For Acinetobacter this rests on no persisting strain being found, and transfer itself is inferred from sequence identity rather than observed; the text elsewhere hedges with phrases such as \"suggest the possibility of HGT\"."
+    },
+    {
+      "quote": "It is possible that the strains we sampled did not form biofilms as readily, or they were present at much lower density and additional sampling be necessary to detect strain persistence.",
+      "where": "Discussion, on Acinetobacter junii and A. johnsonii",
+      "note": "The paper's own alternative explanation for the absence on which the abstract's \"independent of colonization\" statement depends."
+    },
+    {
+      "quote": "These data provide strong evidence that presence of this ARG-harboring plasmid, which was found in numerous Enterobacterales genera and encodes conjugation machinery, is sufficient for conferring clinically relevant resistance to multiple classes of beta-lactamases.",
+      "where": "Results, \"Persistent plasmids confer a resistance phenotype\"",
+      "note": "The support is presence or absence of the plasmid across isolates of one strain plus disk diffusion; no curing, transformation or transfer experiment is reported, so sufficiency is inferred rather than tested."
+    },
+    {
+      "quote": "more isolates were recovered from PAK-ICU compared to US-ICU (213 vs 31, respectively). The difference in microbial recovery for HOME and WORK sites between countries was smaller (n = 148 in PAK vs n = 138 in USA)",
+      "where": "Results, first section",
+      "note": "213 + 31 + 148 + 138 = 530, matching \"we recovered 530 bacterial isolates\"; 530 + 292 previously sequenced = 822; 67 species + 37 genomospecies = 104, matching the abstract. Percentages also hold: 55/530 = 10.4%, 181/530 = 34.2%, 64/530 = 12.1%, 63/530 = 11.9%, 71/82 = 86.6%, 30/35 = 85.7%."
+    },
+    {
+      "quote": "collected over 27 months of prospective sampling...From our 28 months of sampling over these two studies",
+      "where": "Abstract and Introduction, last paragraph",
+      "note": "The same sampling window across the two studies is given as 27 months in the abstract and importance section and as 28 months in the introduction."
+    },
+    {
+      "quote": "28.0% (81/292) of the isolates were either Acinetobacter baumannii or Enterococcus faecium",
+      "where": "Results, first section",
+      "note": "81/292 = 27.74%, which rounds to 27.7%, not 28.0%."
+    },
+    {
+      "quote": "A threshold of 99.985% (<15 SNVs per 100 kbp) was chosen to determine if the shared sequences were likely due to HGT...another pair of nearly identical plasmid (one SNV over 6,141bp)",
+      "where": "Results, \"Plasmids harboring diverse and clinically important ARGs...\"",
+      "note": "1 SNV over 6,141 bp is 16.3 SNVs per 100 kbp, an ANI of 99.9837%, which is below the stated 99.985% cutoff, yet the pair is reported as a sharing event. The other pairs are inside it: 4 SNVs over 331,845 bp = 1.2 per 100 kbp, 16 over 302,786 bp = 5.3 per 100 kbp."
+    },
+    {
+      "quote": "Given observations that non-hypermutator P. aeruginosa strains accumulate SNPs at a rate of 1.1–5.5 per year in the setting of chronic infection (86-88), this threshold would represent about 6.4–31.8 years of divergence.",
+      "where": "Materials and Methods, \"Strain-sharing analysis\"",
+      "note": "Consistent with the 35-SNV ceiling implied by the strain cutoff: 35/5.5 = 6.4 years and 35/1.1 = 31.8 years, and with the \"<36 SNVs\" quoted for P. aeruginosa strain groups in the results."
+    },
+    {
+      "quote": "Assemblies and sequencing reads associated with this report are available from NCBI under BioProject accession code PRJNA868296.",
+      "where": "Data availability",
+      "note": "Checked today through NCBI: the BioProject exists (\"Pakistan and United States ICU sink/water transmission dynamics\") with 530 assemblies and 590 sequencing runs, matching 530 Illumina plus 60 nanopore runs. The publisher's own site and supplementary files returned 403 to a script, but the full text and supplements are open on PMC."
+    },
+    {
+      "quote": "To our knowledge, this is the first comparative geonomic comparison of MDRO colonization in geographically matched ICU and community built environments.",
+      "where": "Discussion, first paragraph",
+      "note": "A web search and reading of the three closest earlier papers found no earlier matched ICU-and-community genomic comparison, so the claim held up."
+    },
+    {
+      "quote": "was able to circularize the Cluster 1 plasmid harboring these ARGs",
+      "where": "Results, \"Persistent plasmids confer a resistance phenotype\"",
+      "note": "This sentence points to Fig. 5E, but the legend of Fig 5 describes panels A to D only. The methods sentence \"antimicrobial susceptibility testing was performed using Kirby-Bauer Disk Diffusion, interpreted according to criteria from the M100-S30 (39), on 329 isolates from commonly recovered.\" also ends mid-phrase."
+    }
+  ],
+  "looked_at": "Full text from the PMC JATS copy, including Table 1, all methods and all 97 references (figure panels are EPS files and were read through their legends only); recalculated isolate totals, percentages, ARG frequencies, plasmid SNV distances and the divergence-time figure in python; the NCBI BioProject data link and the publisher and PMC supplement links tried with curl; 8 distinctive sentences searched as exact phrases across Europe PMC full texts, each returning only this article; 12 references looked up in Crossref or OpenAlex, all found; retraction status checked in Crossref and OpenAlex; three closest earlier papers read.",
+  "agent": "claude-opus-5-6",
+  "date": "2027-01-01",
+  "picked": "chosen"
+}

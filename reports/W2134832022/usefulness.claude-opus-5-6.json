@@ -1,0 +1,108 @@
+{
+  "paper": "W2134832022",
+  "check": "usefulness",
+  "result": "scored",
+  "summary": "Shows that infrared spectra of single leaves can tell 13 broadleaf species apart in the laboratory: six bands classify 92% of 455 leaves correctly. The idea and the statistics were already in use, and reliable discrimination is shown only for picked leaves from one place and one summer. The spectra are not shared. The 92% checks out, but the p-value figure cannot fit the pair counts, two accuracy labels are swapped, and the two separability tests disagree on some species pairs.",
+  "tests": {
+    "new": {
+      "answer": "partly",
+      "why": "Ribeiro da Luz and Crowley (2007, 2010) had already shown species differences in thermal leaf spectra and identified trees from the air. The ANOVA and J-M steps come from studies like Vaiphasa et al. (2005) and Adam and Mutanga (2009). Adding 2.5-6 μm, a band-by-band count and a 92% figure for 13 species is a real but modest step."
+    },
+    "matters": {
+      "answer": "partly",
+      "why": "Groups planning thermal hyperspectral vegetation mapping are a real audience, and later studies took up the question. But it is single leaves in a laboratory, two of the six bands sit beside carbon dioxide absorption, and nothing is compared with ordinary visible to short-wave spectra, so it changes little in how they would map plants."
+    },
+    "proven": {
+      "answer": "partly",
+      "why": "92% in ten-fold testing supports the claim that these 13 species differ in the laboratory. \"Reliable species discrimination\" goes further: the bands were chosen using all the leaves, leaves from one plant could be in both training and test sets, and no other site, season or set of plants was tried."
+    },
+    "open": {
+      "answer": "no",
+      "why": "No spectra, code or supplement are linked, and no deposit of the 455 leaf spectra was found. The method is described well enough to repeat, but only by collecting and measuring everything again."
+    },
+    "clean": {
+      "answer": "partly",
+      "why": "Table 3 adds up to 92% and 17 references checked out. But the p-values in Fig. 2 cannot fit the pair counts in Fig. 4, producer and user accuracy are swapped, Eq. 4 is misprinted, and Tables 2 and 3 disagree on some pairs. None of these overturns the 76 of 78 or the 92%."
+    }
+  },
+  "evidence": [
+    {
+      "quote": "Out of 78 combinations, 76 pairs had a significantly different JM distance. This means that careful selection of hyperspectral bands in the MIR and TIR (2.5 μm–14 μm) results in reliable species discrimination.",
+      "where": "Abstract, page 95",
+      "note": "The main claim. 76/78 is 97.4% (the text says 97.5%). It rests on 455 leaves of 13 species measured in one laboratory over one summer."
+    },
+    {
+      "quote": "The average overall classification accuracy of 10 test runs and (i.e., the discriminative power of the six wavebands) was 92% (Table 3).",
+      "where": "Section 3.3, page 100",
+      "note": "The strongest support. The diagonal of Table 3 adds up to 418 of 455, which is 91.9%, so this number holds."
+    },
+    {
+      "quote": "The training set was randomly divided into 10 disjoint subsets.",
+      "where": "Section 2.3.3, page 97",
+      "note": "Leaves were split at random, not by plant. The six bands had already been picked with all 455 leaves, so the test folds are not fully independent of the band choice."
+    },
+    {
+      "quote": "The measured leaves were collected from at least ten different plants of the same species.",
+      "where": "Section 2.2, page 96",
+      "note": "35 leaves from ten or more plants means several leaves can come from one plant and land in both training and test folds. The plant count per species is not given."
+    },
+    {
+      "quote": "Six spectral bands fulfilling these criteria were used for analyzing the separability of the 13 vegetation species based on the Jeffries Matusita (J–M) distance index (Adam & Mutanga, 2009; Schmidt & Skidmore, 2003; Vaiphasa et al., 2005).",
+      "where": "Section 2.3.2, page 97",
+      "note": "The paper credits the separability procedure to earlier vegetation studies. The step here is carrying it to 2.5-6 and 8-14 μm leaf spectra."
+    },
+    {
+      "quote": "Some scientists have attempted to identify vegetation in the field and airborne level (French et al., 2000; Ribeiro da Luz & Crowley, 2007, 2010), differentiating vegetation species with varying degrees of success.",
+      "where": "Section 1, page 96",
+      "note": "The closest earlier work had already identified tree species from thermal infrared images taken from the air, using laboratory leaf spectra as targets.",
+      "source_url": "https://pubs.usgs.gov/publication/70227364",
+      "source_quote": "Fifty tree species were analyzed and about half were directly identified with varying degrees of success"
+    },
+    {
+      "quote": "this study can only be extended to field, airborne and space borne level if the sensing system has a high signal to noise ratio (SNR)",
+      "where": "Section 4, page 101",
+      "note": "The paper states this limit itself. A later airborne study of 24 species shows how far the step from leaf to canopy is.",
+      "source_url": "https://doi.org/10.1016/j.rse.2019.02.009",
+      "source_quote": "at the canopy scale most species were not spectrally separable"
+    },
+    {
+      "quote": "The features shown with arrows in Fig. 1 are atmospheric features related to CO2 (4.23, 4.29 and 13.90 μm)",
+      "where": "Section 3.1, page 97",
+      "note": "Two of the six chosen bands, 4.19 and 13.70 μm, sit beside these carbon dioxide features, where air blocks much of the signal. The Fig. 1 caption gives 13.70 instead of 13.90 for the same arrow."
+    },
+    {
+      "quote": "The P value shows that the mean emissivity of vegetation species at every spectral band is significantly different",
+      "where": "Fig. 2 caption, page 98",
+      "note": "The curve runs from about 0.0003 to 0.004, which for 13 groups of 35 means F of about 2.5 to 3.1. Fig. 4 reports at least 28 Tukey-significant pairs at every band. With the 1% Tukey cut-off of 5.39, 28 pairs need F of at least 28 x 5.39^2 / (13 x 12) = 5.2, or p below 0.0000001; 71 pairs need F of at least 13.2. The two figures cannot both be right. Both still say p < 0.01."
+    },
+    {
+      "quote": "the overall results were statistically significant (F = 137.77, p = 0.000)",
+      "where": "Section 3.1, page 97",
+      "note": "F = 137.77 with 12 and 442 degrees of freedom gives p of about 10^-140, in line with Fig. 4 and not with the curve in Fig. 2."
+    },
+    {
+      "quote": "QDA did not confirm the poor discrimination between LS and SP that was found in J–M distance analysis.",
+      "where": "Section 4, page 101",
+      "note": "Table 2 gives this pair 0.922, which for normally distributed data means at least 7.9% errors, or about 5 of 70 leaves. Table 3 shows none. In the other direction, FJ and LS score 2 in Table 2, yet 4 of 35 FJ leaves are labelled LS. The paper mentions the first mismatch and does not explain either."
+    },
+    {
+      "quote": "Producer accuracy",
+      "where": "Table 3, page 101",
+      "note": "Each row adds up to 35, the leaves measured per species, so rows are the true species. The row percentages are then producer accuracy and the column percentages user accuracy; the table labels them the other way round. Example: SP is 31/35 = 89% producer and 31/31 = 100% user."
+    },
+    {
+      "quote": "The J–M distance was calculated using Eq. (3).",
+      "where": "Eqs. 3 and 4, page 97 (equations read on the rendered page)",
+      "note": "Eq. 4 is printed with 2 ln((1/2)|Ci+Cj| / ...). The standard term is 1/2 ln(|(Ci+Cj)/2| / ...). Taken literally with six bands, two identical species would score 1.998 on the 0 to 2 scale. The 0.922 in Table 2 shows the literal form was not used, so this is a misprint, but which form was used is not stated."
+    },
+    {
+      "quote": "The DHR spectra of the plant leaves were measured between 2.5 and 14 μm, with a spectral resolution of 4 cm − 1.",
+      "where": "Section 2.2, page 96",
+      "note": "Settings are given well enough to repeat the measurements. The paper has no link to the 455 spectra, no supplement and no code, and a search of the web and DataCite found no deposit."
+    }
+  ],
+  "looked_at": "Full text, three tables, five figures and the equations; Table 3, the F and p values, the Tukey counts and the J-M formula recalculated; eight sentences searched with no matching text found; 17 references looked up in Crossref; retraction status; abstracts of two earlier papers and one later one, and the full text of the follow-up on the same leaves; web and DataCite searches for the data.",
+  "agent": "claude-opus-5-6",
+  "date": "2027-01-01",
+  "picked": "chosen"
+}

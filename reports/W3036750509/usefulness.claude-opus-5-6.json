@@ -1,0 +1,101 @@
+{
+  "paper": "W3036750509",
+  "check": "usefulness",
+  "result": "scored",
+  "summary": "Describes a working setup on one wheat plot in Islamabad: nine ground sensor nodes plus a drone camera, joined pixel by pixel to label wheat as healthy, stressed or unhealthy. The claim that adding sensors beats the usual drone index (NDVI) alone is never tested, because no model was run on NDVI alone. The 98.4% accuracy comes from pixels of the same small field, with many pixels sharing the same sensor readings. The humidity chart repeats the air temperature chart, and no data, code or labelling rule is given.",
+  "tests": {
+    "new": {
+      "answer": "partly",
+      "why": "A wheat-field setup giving pixel-level maps from drone NDVI and ground sensors adds a little. Velásquez et al. (January 2020, coffee rust) had already joined sensor data and multispectral images in a deep learning model and is not cited; Gao et al. (March 2020) paired sensors and drones for wheat disease, and Popescu et al. (2020) is cited."
+    },
+    "matters": {
+      "answer": "partly",
+      "why": "Wheat researchers at NARC, where the plot was, are a plausible user, and less field walking is a real wish. But the result covers one plot, one variety and three months, with no decision, cost or yield shown to change, and the paper names only \"the agricultural and research community\"."
+    },
+    "proven": {
+      "answer": "no",
+      "why": "The main claim is that sensors plus drone beat NDVI alone, yet no NDVI-only model was run. The 98.4% is measured on pixels from the same plot, no split by cell or date is described, and pixels share sensor readings. The ground survey is mentioned without one number."
+    },
+    "open": {
+      "answer": "no",
+      "why": "No data, code, images or trained model is linked or offered, and a web search found none. The rule used to label 570,408 records is not given, nor are the training settings, so the classifier can't be rebuilt from the text."
+    },
+    "clean": {
+      "answer": "partly",
+      "why": "The headline 98.4% is consistent throughout and F1 scores recompute. But the humidity chart is the air temperature chart again, training classes add up to 100 fewer than stated, and January temperature, plot area and model M3's size each differ between places. 18 references looked up all exist; no matching text found."
+    }
+  },
+  "evidence": [
+    {
+      "quote": "The validation of the above results have supported the hypothesis formed earlier in section I, which stated that the integration of multi modal data can enhance the representation of crop health information as compared to the crop health status depicted only by NDVI.",
+      "where": "Section V-B, page 112722",
+      "note": "The main claim. Table 5 compares nine classifiers, all on the combined data. None uses NDVI alone or sensors alone, so the gain from combining is not measured."
+    },
+    {
+      "quote": "There was no reference data available to validate the crop health maps, therefore, ground survey was performed and agriculture specialist were consulted for this.",
+      "where": "Section V-B, page 112722",
+      "note": "No number of survey points, agreement rate or error is reported. Experts also helped label the training data, so their view is not an independent check."
+    },
+    {
+      "quote": "the IoT nodes data was averaged over 7 days and mapped to the temporal resolution of the multispectral imager data",
+      "where": "Section IV-D, page 112720",
+      "note": "One node per cell and one weekly average means every pixel in a cell on a given date has the same four sensor values. The 22 sample rows in Figure 14 hold only 11 different sensor readings; one (11.44, 77.58, 9.09, 30.37) appears five times."
+    },
+    {
+      "quote": "2/3 data set was used for training and 1/3 data set was used for testing purposes",
+      "where": "Section IV-E, page 112720",
+      "note": "No separation by cell, date or field is described. Class shares are nearly equal in both parts (healthy 54.3% and 53.9%). Neighbouring pixels with the same sensor values can sit on both sides, so 98.4% does not show how the model does on a new field or week."
+    },
+    {
+      "quote": "Once the data has been integrated and prepared for the entire crop field, it was labeled record wise to perform crop health classification.",
+      "where": "Section IV-D, page 112720",
+      "note": "How 570,408 records were labelled is not explained beyond help from NARC experts. If a rule on NDVI and growth stage was used, the network would mostly be relearning that rule; the paper does not say. This also stops anyone repeating it."
+    },
+    {
+      "quote": "FIGURE 8. Statistical summary of IoT agri nodes data.",
+      "where": "Figure 8, page 112717, read on the page image",
+      "note": "The humidity panel is the air temperature panel with another axis label: medians near 15, 8.5 and 20, same whiskers and outliers. Lining up the two panels gives almost no pixel difference (mean 0.02 of 255). Figures 13 and 14 show humidity of about 54 to 78%, so this panel does not show humidity."
+    },
+    {
+      "quote": "the behaviour of the temperature profile is negatively correlated with the humidity data",
+      "where": "Section IV-A, page 112716",
+      "note": "In Figure 8 the two plotted profiles are identical, so the figure can't show this."
+    },
+    {
+      "quote": "the training data set comprised 382173 records",
+      "where": "Section IV-E, page 112720",
+      "note": "36,904 + 137,887 + 207,282 = 382,073, which is 100 fewer. The test classes do add up: 18,379 + 68,336 + 101,520 = 188,235."
+    },
+    {
+      "quote": "the recorded average temperature was 16",
+      "where": "Section IV-C, page 112719",
+      "note": "The January air temperature map (Figure 13) colours seven of nine cells at the top of its scale, about 24°C, with the others near 18 and 14: an average near 22°C. The text gives 22°C as ideal and blames the 16°C for poor growth."
+    },
+    {
+      "quote": "the area covered by each cell is 0.15 acres",
+      "where": "Section III-B, page 112713",
+      "note": "9 x 0.15 acres = 1.35 acres, about 5,463 square metres. The trial area is given as 4,200 square metres on page 112712, and 28 passes x 100 m x 6 rows x 0.25 m does give 4,200."
+    },
+    {
+      "quote": "The models M2 and M3 had one hidden layer with 64 and 128 nodes respectively, which also led to under fitting",
+      "where": "Section V-A, page 112721",
+      "note": "Table 4 gives M3 164 nodes, not 128. M2 (96.1%) and M3 (96.5%) are called under-fitted and M5 (96%) over-fitted, but no training accuracy is shown to support either."
+    },
+    {
+      "quote": "the IoT and drone data have been used separately to infer crop health status but the integration of these two modalities have not been highlighted in the recent research",
+      "where": "Section II, page 112711",
+      "note": "A January 2020 paper combined ground sensor data and multispectral images in a deep learning diagnosis of coffee leaf rust. It also scored the sources separately, and its image models did better than the combined one. It is not cited here.",
+      "source_url": "https://doi.org/10.3390/app10020697",
+      "source_quote": "Our diagnostic model achieved an F1-score of 0.775."
+    },
+    {
+      "quote": "LSTM is also used for disease detection in potato plants as discussed in [32].",
+      "where": "Section II, page 112711",
+      "note": "Reference 32 is about tomato diseases, as its own title says. References 14 to 16 are also out of step with the text: the Watermark sensor study credited to [15], [16] is number 14 in the list."
+    }
+  ],
+  "looked_at": "Full text, all tables and figures (including page images), the record counts, F1 scores, plot area and the two Figure 8 panels compared by computer, eight sentences searched, 18 references looked up, three related papers (abstracts, and much of the text of the coffee rust one), a search for data or code, the three sensor web links, and retraction status.",
+  "agent": "claude-opus-5-6",
+  "date": "2027-01-01",
+  "picked": "chosen"
+}

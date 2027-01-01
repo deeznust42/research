@@ -1,0 +1,91 @@
+{
+  "paper": "W3071094245",
+  "check": "usefulness",
+  "result": "scored",
+  "summary": "Gives a spinning version of a known regular magnetic black hole metric, with shadow sizes and ringing frequencies that could be recalculated from its formulas. The comparison with observations does not hold: two of the three microquasar fits use values of λ for which the metric has no horizon, so they are not black holes. The claim that shadows can tell this black hole from Kerr-Newman rests on a difference of at most 0.61 µas, against a measurement error of 3 µas. Ringing is computed only without spin.",
+  "tests": {
+    "new": {
+      "answer": "partly",
+      "why": "No earlier rotating version of this metric was found. The static one is Balakin, Lemos and Zayats (2016), and the steps follow known recipes: the 2014 rotation method, the team's rotating massive gravity (arXiv 1911.07520) and loop quantum (2003.00477) papers, and its Einstein-Æther QPO paper (2004.02602). The main trends were to be expected."
+    },
+    "matters": {
+      "answer": "partly",
+      "why": "Theorists working on black hole lensing and shadows can use the metric, and later papers did (arXiv 2207.10717, 2304.13263). For observers the λ effect is far below what can be measured, and the limits given on λ do not narrow the range in which a black hole exists."
+    },
+    "proven": {
+      "answer": "no",
+      "why": "The trends with charge hold, but the stated aim, testing the theory against observations, is not met. The fits for GRO J1655-40 and XTE J1550-564 need λ of 2.14 and 4.30, where the paper's own equation gives no horizon. The shadow claim rests on 0.11 to 0.61 µas against a 3 µas error. The rotating metric is called an exact solution by continuity, without a check."
+    },
+    "open": {
+      "answer": "partly",
+      "why": "The metric, shadow and QPO formulas are printed in full, and Tables I to III could be rebuilt from them. No code or data link is given. The Monte Carlo fit to M87 does not state its priors on charge or spin, and the time evolution plots do not state the charge."
+    },
+    "clean": {
+      "answer": "partly",
+      "why": "Tables I to III recalculate exactly and 13 references checked out. Smaller slips: three of five angles in Table I fall outside the range the text says they are in, damping in Table IV rises with charge up to 0.5 where the text says it falls, and Eqs. 28 and 58 have misprints. Some text matches the team's own earlier paper, which is in the reference list."
+    }
+  },
+  "evidence": [
+    {
+      "quote": "We argue that the rotating EYM black hole can be distinguished from the Kerr-Newman black hole with a magnetic charge based on the difference between the angular diameters of their shadows.",
+      "where": "Abstract, page 1",
+      "note": "One of the main claims. Table I gives differences of 0.11 to 0.61 µas at fixed mass, spin and charge. The M87 ring size used is 42 ± 3 µas, so the largest difference is about a fifth of the error, and mass, spin or charge could absorb it."
+    },
+    {
+      "quote": "black hole is hard to be distinguishable from the Kerr-Newman black hole based on their shadows",
+      "where": "Section V, page 10",
+      "note": "The text says here what the abstract and conclusion deny."
+    },
+    {
+      "quote": "microquasar GRO J1655-40 treated as a rotating EYM BH with",
+      "where": "Fig. 17 caption, page 19 (spin 0.70, λ = 2.14, Q = 0)",
+      "note": "A horizon needs Δ = 0 in Eq. 14. With Q = 0 and spin 0.70 that is possible only for λ up to 0.278 (units of M^4). Even with no spin the limit is 27/32 = 0.844. So λ = 2.14 is an object without a horizon. The same calculation gives back the paper's own limits of 0.6225 (Fig. 3) and 0.3752 (Fig. 10)."
+    },
+    {
+      "quote": "value of λ0 lies in an interval bounded below by 0 and above by 4.3",
+      "where": "Conclusion, page 21",
+      "note": "The 4.3 comes from XTE J1550-564 at spin 0.51, where a black hole needs λ below 0.503. Recalculated from Eq. 12 over the quoted spin ranges at the lowest allowed mass, with λ kept low enough for a horizon, the upper frequency at the 3/2 resonance reaches about 310 Hz for GRO J1655-40 (450 observed) and 166 Hz for XTE J1550-564 (276 observed). No uncharged black hole of this family, the case the paper fits, matches either."
+    },
+    {
+      "quote": "Note that λ = ξQ2, while M is the BH mass and Q is the magnetic charge.",
+      "where": "Section II, page 3",
+      "note": "The QPO fits set Q = 0 and keep λ above 0. By this definition Q = 0 makes λ = 0 for any finite ξ, which is the Kerr black hole."
+    },
+    {
+      "quote": "Thus, by continuity it is certainly an exact solution to the field equations",
+      "where": "Section II, page 3",
+      "note": "Being a solution at λ = 0 does not make the metric a solution at small λ. The rotating Yang-Mills field is not derived and the field equations are not checked; page 4 instead puts in an effective fluid that makes the metric work."
+    },
+    {
+      "quote": "in the rotating EYM BH are slower than that of the Schwarzschild BH",
+      "where": "Conclusion, page 21",
+      "note": "Section VIII sets the spin to zero before any ringing is computed, so nothing was shown for the rotating case."
+    },
+    {
+      "quote": "the angular diameter are in the range 42±3µas reported in [1, 2]",
+      "where": "Section V, page 11",
+      "note": "The range is 39 to 45. Table I lists 38.98, 38.85 and 38.72 for λ = 0.3, 0.4 and 0.5, which are below it."
+    },
+    {
+      "quote": "the absolute values of the imaginary part of QNMs decreases with the increase of the magnetic charge Q and λ",
+      "where": "Section VIII B, page 16",
+      "note": "In Table IV (l = 1) the value goes 0.0968, 0.0969, 0.0971, 0.0972, 0.0974, 0.0974 for Q from 0.1 to 0.6 and falls only after that. Table VI does the same. An independent third-order WKB calculation gives the same rise."
+    },
+    {
+      "quote": "from which we find that the strong energy condition (SEC) is not satisfied",
+      "where": "Section IV, page 5",
+      "note": "Eq. 28 starts the side pressure with p_r where ρ is needed: at λ = 0 it gives the wrong sign for Kerr-Newman and disagrees with Eq. 18. With Eq. 18, the condition fails only inside the outer horizon for the plotted cases, in line with page 3. Eq. 58 also prints r² + 2λ where r⁴ + 2λ is needed."
+    },
+    {
+      "quote": "The appearance of two peaks at 300 Hz and 450 Hz in the X-ray power density spectra of Galactic microquasars, representing possible occurrence of a lower QPO and of an upper QPO in a ratio of 3 to 2, has stimulated a lot of theoretical works to explain the value of the 3/2-ratio.",
+      "where": "Introduction, page 2",
+      "note": "Matching text with an earlier paper that shares authors with this one and is reference [84] here, though not cited at this passage. Reused own text, so not counted heavily.",
+      "source_url": "https://arxiv.org/abs/2004.02602",
+      "source_quote": "the appearance of two peaks at 300 Hz and 450 Hz in the X-ray power density spectra of Galactic microquasars, representing possible occurrence of a lower QPO and of an upper QPO in a ratio of 3 to 2, has stimulated a lot of theoretical works to explain the value of the 3/2-ratio."
+    }
+  ],
+  "looked_at": "Full text, tables, appendices and figures of the arXiv version (the only one posted; the journal's typeset version was not seen). Recalculated Tables I to III, parts of Tables IV to VII, horizon limits, the QPO fits, shadow perimeters and energy conditions. Eight sentences searched, text compared with five earlier related papers, 13 references looked up in Crossref, retraction status checked. No data or code links to try.",
+  "agent": "claude-opus-5-6",
+  "date": "2027-01-01",
+  "picked": "chosen"
+}

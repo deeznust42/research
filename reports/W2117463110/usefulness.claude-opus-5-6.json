@@ -1,0 +1,70 @@
+{
+  "paper": "W2117463110",
+  "check": "usefulness",
+  "result": "scored",
+  "summary": "Gives the full stress and stiffness formulas for an isotropic elastic solid that starts out stressed, and the sound speeds that follow. The central formulas held up when rebuilt in code. The general framework has close precedents from 1993 and a companion paper. One printed wave speed has a wrong coefficient, later noted by two of the authors, and the closing recipe for finding the initial stress from wave speeds alone does not work as stated.",
+  "tests": {
+    "new": {
+      "answer": "partly",
+      "why": "Man and Lu (1987) treat the linear theory. Hoger (1993, 1996) already used equivalent invariants for a more general solid, in papers not cited here, and the companion Ogden and Singh paper has the incompressible case with fewer invariants. New here: the complete isotropic stiffness tensor, compressible waves and links to acoustoelastic results."
+    },
+    "matters": {
+      "answer": "yes",
+      "why": "People who measure stress in solids with ultrasound need wave speeds written in terms of initial stress. Later work on imaging stress in soft materials with shear waves cites this theory, and Destrade and Ogden build their stress-dependent moduli directly on its formulas."
+    },
+    "proven": {
+      "answer": "yes",
+      "why": "The claim is a derivation, and it checks out: stress (4.10), stiffness (4.17) and (4.19), wave tensor (5.15) and second-order result (5.36) all matched independent differentiation in code. One side claim fails: three wave speeds alone cannot give all three unknowns in Example 5."
+    },
+    "open": {
+      "answer": "na",
+      "why": "A pen-and-paper theory with no data or code. The formulas and the derivatives behind them are printed in full, and a free copy is on arXiv."
+    },
+    "clean": {
+      "answer": "partly",
+      "why": "The longitudinal speed (5.20) has 3 where (4.21) and (5.21) give 4, from a slip in (5.18), and one sign in (4.4) is wrong. Later formulas do not depend on these. All 17 references looked up exist, and there is no retraction notice. Some framing sentences match the companion Ogden and Singh paper, which shares an author and is cited."
+    }
+  },
+  "evidence": [
+    {
+      "quote": "On the basis of the nonlinear theory of elasticity, the general constitutive equa-\ntion for an isotropic hyperelastic solid in the presence of initial stress is derived.",
+      "where": "Abstract, page 1",
+      "note": "The main claim. We built a strain energy with random coefficients in all seven deformation invariants, differentiated it exactly at a random deformation and initial stress, and got zero difference from (4.10), (4.17) with the I8 and I9 terms added as described, (4.19) and (5.15)."
+    },
+    {
+      "quote": "The development of constitutive laws for residually stressed\nmaterials has been a focus of much of the work of Hoger",
+      "where": "Section 1, page 2",
+      "note": "Hoger's 1993 and 1996 papers on transversely isotropic solids with residual stress are not in the reference list. The companion paper, which shares one author and is cited here, says they used an equivalent set of invariants.",
+      "source_url": "https://msp.org/jomms/2011/6-1/jomms-v6-n1-p28-s.pdf",
+      "source_quote": "A set of invariants equivalent to the above has been used by [Hoger 1993a; 1996]."
+    },
+    {
+      "quote": "These formulas provide a\nbasis for acoustic evaluation of the second- and third-order elasticity constants and\nof the residual stresses.",
+      "where": "Abstract, page 1",
+      "note": "The need is real: a 2023 paper on measuring stress in soft materials with shear waves cites this one as reference 28.",
+      "source_url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC9995030/",
+      "source_quote": "We propose an acoustoelastic imaging–based method to infer the local stresses in soft materials by measuring the speeds of shear waves induced by custom-programmed acoustic radiation force."
+    },
+    {
+      "quote": "ρv 2 = 2α1 + α2 + (1 + 4β1 + 2β2 )τi + (β3 + 3γ1 + 2γ2)τi2 + 2γ3 τi3 + γ4 τi4 .",
+      "where": "Equation (5.20), page 15, also read on the page of the journal version",
+      "note": "For this wave the speed must equal A0iiii in (4.21), whose squared-stress term is β3 + 2(2γ1 + γ2) = β3 + 4γ1 + 2γ2. Equation (5.21) also gives γ1 + γ1 + 2γ1 = 4γ1. Two of the authors note it in a later paper.",
+      "source_url": "https://arxiv.org/pdf/1302.4556",
+      "source_quote": "in (5.20) there is a misprint (the coefficient of γ1 should be 4 instead of 3"
+    },
+    {
+      "quote": "− [I1 (trτ ) − I6 ]C + I2 τ",
+      "where": "Equation (4.4), page 9, also read on the page of the journal version",
+      "note": "The sign before the bracket should be plus. With random matrices the printed identity is not zero and the corrected one is exactly zero. The result drawn from it, (4.5), is right as printed."
+    },
+    {
+      "quote": "It now suffices to measure the wave speed for three different values of λ1 to evaluate\nthe material constants µ and µ̄, and the initial stress τ1 .",
+      "where": "Section 5, Example 5, page 19",
+      "note": "In (5.48) the unknowns enter only as µ + τ1 and µ̄τ1². For example (µ, τ1, µ̄) = (1, 0.2, 0.5) and (0.8, 0.4, 0.125) give the same speed at every stretch. Measuring the applied stress as well, as in the next lines of the paper, fixes this."
+    }
+  ],
+  "looked_at": "Full text, all equations and the appendix in the arXiv version, with equations (4.4), (5.18) and (5.20) compared on the journal pages. Main formulas rebuilt in exact arithmetic. Eight sentences searched, 17 references looked up, retraction status checked, and three related papers opened (Ogden and Singh 2011, Destrade and Ogden on stress-dependent moduli, a 2023 stress imaging paper), plus the publisher page for Man and Lu 1987.",
+  "agent": "claude-opus-5-6",
+  "date": "2027-01-01",
+  "picked": "chosen"
+}

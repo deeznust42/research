@@ -1,0 +1,93 @@
+{
+  "paper": "W2916639378",
+  "check": "usefulness",
+  "result": "scored",
+  "summary": "Gives two graph-network layers, GravNet and GarNet, for separating overlapping particle showers in calorimeters. On 250,000 simulated test events GravNet matches or beats the heavier DGCNN with under half the memory. A plain CNN is still cheaper than both and only slightly less accurate, and the test detector is nearly regular, so the expected gain on truly irregular detectors is not shown. One sentence about the CNN contradicts its own table, and the simulated data is not shared.",
+  "tests": {
+    "new": {
+      "answer": "yes",
+      "why": "DGCNN (2018) finds neighbours in its full feature space, and MoNet (2016) puts Gaussian weights on coordinates of a given graph. GravNet learns a separate 4-dimensional space for neighbours and weights, and GarNet swaps neighbours for a few aggregators. The measured saving over DGCNN was not obvious beforehand. ParticleNet appeared a day later and is acknowledged."
+    },
+    "matters": {
+      "answer": "yes",
+      "why": "Teams building reconstruction for fine-grained calorimeters, such as the CMS endcap upgrade named here, need methods that handle uneven sensors within tight memory and time limits. Later work, partly by the same authors, uses this kind of network for FPGA triggers (arXiv 2008.03601) and for CMS-like events with 200 pileup (arXiv 2204.01681)."
+    },
+    "proven": {
+      "answer": "yes",
+      "why": "The abstract's modest claim holds: at about 100,000 parameters each, GravNet equals DGCNN at far lower cost, and both new layers beat the CNN on loss. Limits: each model has one reported result with no spread over repeat trainings, the CNN is cheapest, and the detector fits a regular grid, so the larger gain on irregular detectors is only expected, as the paper says."
+    },
+    "open": {
+      "answer": "partly",
+      "why": "The GitHub link works and has both layers and both models. The 16 million simulated events, the CNN and DGCNN baselines and the training scripts are not there. The posted GravNet model uses 42 outputs and 18 features where the paper says 48 and 22, and its current distance weighting differs from the paper's formula."
+    },
+    "clean": {
+      "answer": "partly",
+      "why": "The text says the CNN beats DGCNN on response, but Table 2 has DGCNN ahead on all five response columns. Two sentences about Figure 4 are too strong, and reference 37 is a recommender-system paper that does not fit its sentence. The headline numbers agree, 15 references looked up all exist, and eight searched sentences matched no earlier text."
+    }
+  },
+  "evidence": [
+    {
+      "quote": "offering equally performing or less resource-demanding solutions with less underlying assumptions on the detector geometry",
+      "where": "Abstract, page 1",
+      "note": "Main claim. Inclusive accuracy in Table 2: GravNet 0.886, DGCNN 0.881, GarNet 0.872, CNN 0.867. With 250,000 test events the sampling error is about 0.0007; variation between trainings is not given."
+    },
+    {
+      "quote": "The DGCNN model requires the largest amount of memory, while the model using the GravNet layers requires about 50% less.",
+      "where": "Section 8, page 7",
+      "note": "Agrees with Figure 5: about 93 against 39 MiB at batch size 1. At batch size 100 on a GPU, GravNet takes about 8 against 50 on the plotted time scale."
+    },
+    {
+      "quote": "The binning approach outperforms all other models, because of the highly optimized CNN implementations.",
+      "where": "Section 8, page 7",
+      "note": "The paper states plainly that the CNN is cheapest. In Figure 5 GarNet uses about twice the CNN's memory and CPU time."
+    },
+    {
+      "quote": "the simulated calorimeter in the benchmark study is only slightly irregular and can still be represented by an almost regular array",
+      "where": "Section 9, page 8",
+      "note": "The finest cells are 10 by 10 over a 15 cm quadrant, or 1.5 cm, the same as the CNN's 20 by 20 grid over 30 cm. The setting where a grid would struggle is not tested."
+    },
+    {
+      "quote": "in characteristics related to clustering response, the binning model outperforms the GarNet and DGCNN model slightly",
+      "where": "Section 7, page 7",
+      "note": "Table 2, inclusive, CNN against DGCNN: mean 1.083 / 1.082, variance 0.183 / 0.179, core mean 1.046 / 1.045, core variance 0.057 / 0.052, accuracy 0.867 / 0.881. DGCNN is better on all five. Against GarNet the CNN wins three of five."
+    },
+    {
+      "quote": "The Figures confirm that the graph-based models outperform the binning method at all test shower energies.",
+      "where": "Section 7, page 7",
+      "note": "True for the variance in Figure 4d. For the mean in Figure 4c, the CNN is closer to 1 than DGCNN and GarNet at 10 GeV (about 1.011 against 1.027 and 1.025) and at 70 GeV."
+    },
+    {
+      "quote": "the GarNet model shows the worst performance, albeit in a comparable range",
+      "where": "Section 7, page 7",
+      "note": "Figure 4b shows the CNN, not GarNet, with the largest inclusive variance from 30 GeV upward."
+    },
+    {
+      "quote": "A novel adaptive genetic neural network (agnn) model for recommender systems using modified k-means clustering approach",
+      "where": "Reference 37, page 10",
+      "note": "Cited for graph networks that work out attention weights for neighbours. The paper exists (10.1007/s11042-018-6790-y), but its title is about genetic algorithms and recommender systems. An attention-based graph network with the same short name, AGNN, is arXiv 1803.03735."
+    },
+    {
+      "quote": "22 features to propagate, and FOUT = 48 output nodes per vertex",
+      "where": "Section 6, page 5",
+      "note": "The posted model has other widths. Rebuilt by hand, the paper's version has about 106,000 parameters and the posted one about 95,000, so both fit the stated 100,000.",
+      "source_url": "https://raw.githubusercontent.com/jkiesele/caloGraphNN/master/tensorflow_models.py",
+      "source_quote": "n_filters=42,\n                          n_propagate=18)"
+    },
+    {
+      "quote": "In this study, we use a Gaussian potential",
+      "where": "Section 3, page 3",
+      "note": "The paper gives exp(-d^2). The code from February 2019 applied exp(-10 d^2), the same shape with another scale. After a 2023 edit, the function receives the squared distance times 10 and squares it again, giving exp(-100 d^4).",
+      "source_url": "https://raw.githubusercontent.com/jkiesele/caloGraphNN/master/caloGraphNN.py",
+      "source_quote": "edges = gauss(distance)[:,:,1:,:]"
+    },
+    {
+      "quote": "In total 16 000 000 events are generated.",
+      "where": "Section 4, page 5",
+      "note": "No download link is given in the paper or the repository, and a web search found none for this set. The cell layout in Table 1 is enough to simulate something similar."
+    }
+  ],
+  "looked_at": "Full text of the 10-page arXiv version marked as the published version, all tables and figures; the journal's own page could not be opened. Cell counts, parameter counts and table comparisons redone. The code repository, now and as of February 2019. Eight sentences searched, 15 references looked up, retraction status checked, and abstracts or text of four related earlier papers plus ParticleNet.",
+  "agent": "claude-opus-5-6",
+  "date": "2027-01-01",
+  "picked": "chosen"
+}

@@ -1,0 +1,94 @@
+{
+  "paper": "W4282965679",
+  "check": "usefulness",
+  "result": "scored",
+  "summary": "Tries an existing geographically weighted random forest on county corn yields in 12 US states, 2006-2020, and finds it scores best of six models (R2 0.901). Its lead over the runner-up, SVR, is only 0.012, while the text says at least 0.04. No unseen year is shown separately, and the model's key setting, the neighbourhood size, is never given. Several figures and tables do not fit together.",
+  "tests": {
+    "new": {
+      "answer": "partly",
+      "why": "The method is Georganos et al. (Geographical random forests), run with their R package. Feng et al. 2021 had already made a location-weighted neural network for winter wheat, and Imran et al. 2013 used GWR on West African crops. No earlier use on corn was found, and the comparison across five feature sets adds a little."
+    },
+    "matters": {
+      "answer": "partly",
+      "why": "County corn forecasts are a real need and much studied, but the paper names only farm managers, crop specialists and governments in general. Inputs run through September and no accuracy is shown for an unseen year or earlier in the season, so a forecaster can't tell if it would help them."
+    },
+    "proven": {
+      "answer": "partly",
+      "why": "The model has the best score on all five feature sets, so the ranking holds on this test data. The comparison is weak: a 0.012 lead over SVR, no uncertainty, no per-year results, and a split that is not explained. Its errors still cluster in space (Moran's I 0.139, p 0.00). Prediction before harvest is not tested."
+    },
+    "open": {
+      "answer": "partly",
+      "why": "The inputs are public US datasets and the SpatialML package is on CRAN. The assembled 12,372-record table and the code are not shared, and the bandwidth, tree count, tuned settings and exact split are missing, so it could only be rebuilt with guesswork."
+    },
+    "clean": {
+      "answer": "partly",
+      "why": "The headline 0.901 and 0.764 agree everywhere. Secondary numbers do not: the stated lead of 0.04-0.11 is 0.012-0.158 in Figure 5, Table 2's yield range is narrower than Figure 3's, and Figure 1's corn areas are impossibly large. Thirteen references were found, eight sentences had no match, no retraction."
+    }
+  },
+  "evidence": [
+    {
+      "quote": "show that the GWRFR with full length features (R2 = 0.90 and RMSE = 0.764 MT/ha) outperforms other machine learning algorithms",
+      "where": "Abstract, page 1",
+      "note": "The main claim. Figure 5f shows the same values, 0.901 and 0.764."
+    },
+    {
+      "quote": "The results also illustrate that GWRFR outperforms other five models by 0.04–0.11 in terms of R2",
+      "where": "Section 3.2.1, page 11",
+      "note": "Figure 5 prints R2 of 0.792, 0.791, 0.889, 0.743 and 0.828 for the other five. 0.901 minus each gives 0.109, 0.110, 0.012, 0.158 and 0.073, so the real range is 0.012 to 0.158. The RMSE gain over SVR is 0.811 to 0.764, about 6%."
+    },
+    {
+      "quote": "The derived R2 ranges from 0.791 to 0.901.",
+      "where": "Section 3.2.1, page 11",
+      "note": "Two sentences later the same paragraph gives the decision tree an R2 of 0.743, below this range."
+    },
+    {
+      "quote": "the best fit model is applied to each test year to predict corn yield in that specific year",
+      "where": "Section 2.4, page 6",
+      "note": "Figure 2 instead shows a 70%/30% split, and no test year is named. No per-year score appears, although the next sentence says they are reported. If records were split at random, the same county in other years, and its neighbours in the same year, can be in the training data, which would favour a location-weighted model."
+    },
+    {
+      "quote": "To implement GWRFR, the SpatialML package in R was used",
+      "where": "Section 2.4.6, page 9",
+      "note": "The full text never gives the bandwidth (how many neighbouring records each local forest uses), the number of trees or the weight given to the local model. The five other models were run in Python instead."
+    },
+    {
+      "quote": "GWRFR 0.139 10.68 0.00",
+      "where": "Table 3, page 15",
+      "note": "Lower than the other models (0.269 to 0.295), which supports the claim of less clustering. The errors are still significantly clustered. The table does not say which feature set it is for."
+    },
+    {
+      "quote": "The corn yield data for all counties in the study area (2006–2020) range from 3.698 to 14.048 MT/ha",
+      "where": "Section 3.1, page 9",
+      "note": "Figure 3 shows yields from about 1.2 to 16.6 MT/ha for the same data. The stated SD is 1.971, but RMSE divided by the square root of (1 - R2) gives about 2.43 in Figures 5 to 9. Table 2 may hold county averages over years, but it does not say so."
+    },
+    {
+      "quote": "4,429,094 - 5,618,983",
+      "where": "Figure 1 legend, page 4, read on the rendered page",
+      "note": "Labelled as corn hectares per county. Whole counties in these states are far smaller, mostly under 0.5 million hectares, so the values or units can't be right. This map is not used in the models."
+    },
+    {
+      "quote": "The NDVI values during the research period range from 0.23 to 0.54 with a mean of 0.39.",
+      "where": "Section 3.1, page 9",
+      "note": "Table 2 gives EVI a higher mean, 0.53. Over crops NDVI normally runs higher than EVI, so the two columns look swapped. Small point."
+    },
+    {
+      "quote": "(R2 = 0.685 and RMSE = 1.341 MT/ha)",
+      "where": "Section 3.2.3, page 13",
+      "note": "Figure 7e prints 0.695 for the same model. With RMSE 1.341 and the spread implied by the other panels, 0.695 is right, so the lead in R2 is 0.144 as the text says."
+    },
+    {
+      "quote": "Crop yield prediction before the harvest is crucial for food security, grain trade, and policy making.",
+      "where": "Abstract, page 1",
+      "note": "Section 2.3 says the inputs cover April to September. No run stops earlier in the season, so how early the forecast works is not shown."
+    },
+    {
+      "quote": "The data used in this study were mainly obtained from publicly available sources.",
+      "where": "Data Availability Statement, page 18",
+      "note": "No code or assembled dataset is linked. The PRISM, Earth Engine (MODIS, cropland layer) and CRAN pages open. The USDA yield site refused our automated request and the soil survey links gave no answer, which may only be blocking of scripts."
+    }
+  ],
+  "looked_at": "Full text and all tables, with Figures 1 to 10 viewed on the rendered pages. Recalculated the R2 gaps, the spread implied by R2 and RMSE, and the Moran's I z-scores. Searched eight sentences, looked up 13 references by DOI in Crossref, checked retraction status, read abstracts or summaries of four earlier papers, and tried the data and package links.",
+  "agent": "claude-opus-5-6",
+  "date": "2027-01-01",
+  "picked": "chosen"
+}

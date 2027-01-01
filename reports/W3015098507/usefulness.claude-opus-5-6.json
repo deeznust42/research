@@ -1,0 +1,113 @@
+{
+  "paper": "W3015098507",
+  "check": "usefulness",
+  "result": "scored",
+  "summary": "Simulates mixing slow, medium and fast car chargers on a real campus grid, and gives arrival and distance curves fitted to a survey of 300. The large savings over fast chargers alone are not supported: the tables show the mix serving more cars with at least as many fast-charger sites, yet with lower losses, and nothing explains it. The fast-only comparison also looks far larger than needed. The number of cars, the fast-charger power used and the grid data are not given.",
+  "tests": {
+    "new": {
+      "answer": "partly",
+      "why": "Luo et al. (2018) already planned stations with several charger types on a 31-bus grid, and Xi et al. (2013) showed a level 1 and 2 mix beats level 2 alone. Neither is cited, though the paper says the mix had little attention. All three levels on a real Pakistani campus grid, with local survey curves, is a modest addition."
+    },
+    "matters": {
+      "answer": "partly",
+      "why": "Campus and housing-colony grid planners could plausibly use a rule on mixing chargers, but no planner or utility is shown asking for it. Chosen sites are specific to one network, and without car numbers a reader cannot scale the result to their own."
+    },
+    "proven": {
+      "answer": "no",
+      "why": "The headline is lower cost, losses and transformer loading than fast chargers alone. In Table 3 the mix at 20% has 11 fast-charger sites and loses 286 kWh; fast-only at 5% has 9 sites and loses 407. Table 4 shows the same pattern. The fast-only case also swaps at most 131 kW of slow chargers for 9 more fast sites, so it does not look like a true optimum."
+    },
+    "open": {
+      "answer": "no",
+      "why": "No code, survey data or grid model is shared. Line and load data, transformer ratings, number of cars, fast-charger power and swarm settings are all missing, so the results cannot be rebuilt. The solar link opens only a general map, and the tariff link returns 404."
+    },
+    "clean": {
+      "answer": "partly",
+      "why": "Most percentages recompute. But the abstract gives $2.52 million where Table 4 and Figure 7 give 2.50, the conclusion pairs a 75% cost cut from the 10% case with an 82% loss cut from the 20% case, and Table 4 has six chargers at a site where the limit is three. Twelve references exist, eight sentences had no match, and it is not retracted."
+    }
+  },
+  "evidence": [
+    {
+      "quote": "Results show that an optimized combination of chargers placed",
+      "where": "Abstract, page 68124",
+      "note": "The main claim: cost falls from $3.55 to $1.99 million, daily losses from 787 to 286 kWh and transformer loading from 58% to 22% against fast chargers alone, at 20% penetration in the commercial feeders."
+    },
+    {
+      "quote": "Level 3: 13, 17, 19, 22, 25, 26, 29, 32, 35, 39, 41",
+      "where": "Table 3, page 68129, read on the rendered page (the table is an image)",
+      "note": "Mix at 20% penetration: 11 level 3 sites plus slow chargers, 286 kWh lost, 22% peak transformer use. Level 3 only at 5% penetration: 9 sites (8, 12, 16, 23, 26, 29, 32, 35, 38), 407 kWh, 58%. Four sites (26, 29, 32, 35) are in both lists. More cars and more fast-charger sites give 30% lower losses, and the text does not say why."
+    },
+    {
+      "quote": "Level 3: 43, 47, 53, 58",
+      "where": "Table 4, page 68130, read on the rendered page (the table is an image)",
+      "note": "Mix at 20%: 4 level 3 sites plus slow chargers, 398 kWh, 14%. Level 3 only at 5%: also 4 sites (42, 47, 53, 57), 682 kWh, 34%. Peak transformer use in the mix equals the level 2 only case (14%), as if its fast chargers added no peak load."
+    },
+    {
+      "quote": "It is clearly depicted in Table 3",
+      "where": "Section III, page 68129",
+      "note": "The sentence goes on to say slow chargers everywhere cannot meet even 5% penetration. So in the 20% mix, with slow chargers at only some sites, the fast chargers must carry most of the demand. That makes the low losses and transformer loading harder to explain."
+    },
+    {
+      "quote": "Constraint 8 is based on the physical limits of allowable",
+      "where": "Equation 8, page 68127",
+      "note": "At most 3 chargers of each type per site. In the 20% commercial mix, slow chargers therefore total at most 10 x 3 x 4 kW + 2 x 3 x 1.9 kW = 131.4 kW. Level 3 only uses 20 fast sites against 11 in the mix. Nine extra sites of chargers of up to 100 kW each replace 131 kW of slow ones, so a cheaper level 3 only layout should exist and the saving looks overstated."
+    },
+    {
+      "quote": "Daily voltage profile of residential feeder node 58 for level 3",
+      "where": "Figure 10, page 68132",
+      "note": "With level 3 only at 20%, voltage stays pushed down from hour 19 to about hour 12. From Table 2 the mean trip is about 17.8 (unit not given); if miles, that is 6.5 kWh of the 29.07 kWh battery, minutes of fast charging. The mix has level 3 chargers at node 58 itself and shows almost no dip."
+    },
+    {
+      "quote": "Nevertheless, none of the reviewed papers has considered",
+      "where": "Section I, page 68125",
+      "note": "The stated gap is using more than one charger type. Luo et al., Applied Energy 2018, did this on a 31-bus distribution system and is not cited.",
+      "source_url": "https://doi.org/10.1016/j.apenergy.2018.06.014",
+      "source_quote": "this paper indicates that EVCSs should be regarded to comprise multi-types of charging facilities during the planning stage"
+    },
+    {
+      "quote": "sufficient attention in the past.",
+      "where": "Section I, page 68125, on meeting demand with a mix of charger types",
+      "note": "Xi, Sioshansi and Marano (2013) had already optimised a mix of two charger levels. It is not in the reference list.",
+      "source_url": "https://www.osti.gov/servlets/purl/1353218",
+      "source_quote": "we demonstrate that a combination of level-one and -two chargers is preferable to level-two chargers only."
+    },
+    {
+      "quote": "Optimizer code based on PSO is devel-",
+      "where": "Section II.D, page 68128",
+      "note": "For the open test: the code is described but not shared, and there is no data or code statement. Swarm size, number of runs, feeder impedances, loads and number of cars are not stated anywhere."
+    },
+    {
+      "quote": "A survey is conducted with a 300 sample size to",
+      "where": "Section II.A, page 68126",
+      "note": "Only the fitted curves in Table 2 are given, not the responses. These curves are the part others can reuse."
+    },
+    {
+      "quote": "feeder, these statistics are improved from $2.52 to $0.81 million, from 2167kWh to 398kWh and from 106%",
+      "where": "Abstract, page 68124",
+      "note": "Table 4 and Figure 7 give 2.50, not 2.52."
+    },
+    {
+      "quote": "75% and distribution system losses by 82% as compared",
+      "where": "Section IV, page 68132",
+      "note": "Residential cost cut: 1 - 0.29/1.15 = 74.8% at 10%, but 1 - 0.81/2.50 = 67.6% at 20%. Loss cut: 1 - 398/2167 = 81.6% at 20%, but 61.2% at 10%. The two figures come from different cases and this is not said. The commercial cost cut at 20% is 43.9%."
+    },
+    {
+      "quote": "42 (6), 43, 47 (6), 48 (6), 49, 53 (6), 57 (6), 58",
+      "where": "Table 4, page 68130, read on the rendered page (the table is an image)",
+      "note": "Six chargers at five sites, in the level 3 only case, against the limit of 3 in Equation 8. The text does not mention relaxing the limit."
+    },
+    {
+      "quote": "PSO was originally developed by",
+      "where": "Section II.D, page 68128",
+      "note": "The sentence cites reference 24 for the 1995 swarm method, but reference 24 is a 2019 report on charging costs. Equation 2 also multiplies solar output by (Tm - 25), which would give zero output at 25 degrees."
+    },
+    {
+      "quote": "and its value is $0.092/kWh [25] while M represents total",
+      "where": "Section II.C, page 68127",
+      "note": "One day of losses at 20% costs about 787 x 0.092 = $72, or $26 for the mix, against millions for chargers. If losses are summed over the one day shown, they have almost no weight in the optimisation. The simulated period is not stated."
+    }
+  ],
+  "looked_at": "Full text, all equations, tables and figures (the image tables read on rendered pages). Recalculated the cost and loss percentages, charger capacity limits and mean trip energy. Searched eight sentences, looked up twelve references in Crossref, checked retraction status, and tried both data links. Of the closest earlier work, opened the full text of Xi et al. 2013 and read the abstract only of Luo et al. 2018.",
+  "agent": "claude-opus-5-6",
+  "date": "2027-01-01",
+  "picked": "chosen"
+}

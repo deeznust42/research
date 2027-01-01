@@ -1,0 +1,89 @@
+{
+  "paper": "W2051868728",
+  "check": "usefulness",
+  "result": "scored",
+  "summary": "Gives formulas for how a changing gravitational constant shifts holographic dark energy, in flat and curved universes. The algebra checks out on recalculation. The flat-case equation was already in a 2008 paper it cites. The one number taken from observations is ten times too small for the inputs printed beside it: 4.10e-11 divided by 6e-11 is 0.68, not 0.07. Both numerical results use it.",
+  "tests": {
+    "new": {
+      "answer": "partly",
+      "why": "Xu, Li and Lu (2008, arXiv:0804.2925), which the paper cites, already has the flat equation and w with G varying as a power of a; Guberina et al. (2005) already used holographic dark energy with changing G. The w1 terms and the curved-universe formulas are added here, by extending Li's 2004 derivation."
+    },
+    "matters": {
+      "answer": "partly",
+      "why": "The audience is people who build and fit holographic dark energy models. A 2010 follow-up sharing two authors fitted these formulas to data, and a 2017 review repeats the flat equation. The paper itself names no need, and that fit finds the G term consistent with zero, so it changes little for them."
+    },
+    "proven": {
+      "answer": "partly",
+      "why": "The equations follow from the stated assumptions. Calling the result the equation of state needs dark energy to dilute on its own while G changes. The framework it points to ([43]) instead ties the two in one continuity equation; done that way, the G term in w0 changes sign. This choice is not discussed."
+    },
+    "open": {
+      "answer": "na",
+      "why": "A pen-and-paper derivation with no data, code or materials. Every step needed to repeat it is printed."
+    },
+    "clean": {
+      "answer": "no",
+      "why": "The bound on the G term should be 0.68 from the printed inputs, not 0.07, so the spreads in both numerical results (Eqs. 25 and 32) are ten times too small. The cited source's own bound is ten times larger again (4.10e-10). The 14 references looked up exist, one under a different journal. No retraction found."
+    }
+  },
+  "evidence": [
+    {
+      "quote": "We extract the exact differential equations determining the evolution of the dark energy density-parameter, which include G-variation correction terms.",
+      "where": "Abstract, page 1",
+      "note": "The main claim. Equations 6 to 9 and 15 to 19 were re-derived by hand and hold. Equation 10 was compared with numerical integration for three settings and agrees. Equations 30 and 31 match a numerical derivative for two settings."
+    },
+    {
+      "quote": "serting an average estimation for the Hubble parameter H ≈ hHi ≈ 6 × 10−11 yr−1 [45], we obtain that 0 < |∆G | . 0.07.",
+      "where": "Section III, page 3 (⟨H⟩ and the 'less than about' sign are garbled in the extracted text; read on the rendered page)",
+      "note": "The sentence before sets the limit on the yearly change of G at 4.10e-11. 4.10e-11 / 6e-11 = 0.68. A value of 0.07 would need 4.1e-12, close to the binary pulsar figure the paper also lists, but it says it uses 4.10e-11."
+    },
+    {
+      "quote": "imposing Ω0Λ ≈ 0.73 and c = 1, and using 0 < |∆G | < 0.07 we obtain:",
+      "where": "Section III A, before Eq. 25, page 4",
+      "note": "Central values recalculate correctly (-0.903 and 0.104). The spread in w0 is the G term divided by 3: 0.07 gives 0.023, as printed, but 0.68 gives 0.23. That would take w0 from about -1.13 to -0.68. The curved case (Eq. 32) has the same problem."
+    },
+    {
+      "quote": "data from the pulsating white dwarf star G117-B15A lead",
+      "where": "Section III, page 3",
+      "note": "The paper gives this bound as 4.10e-11 per year, citing [29]. The open arXiv copy of [29] gives 4.10e-10 in its abstract and in its Eq. 17, which would make the G term about 6.8.",
+      "source_url": "https://arxiv.org/abs/astro-ph/0303489",
+      "source_quote": "|{\\frac {\\dot G}{G}}| \\leq 4.10 \\times 10^{-10} yr^{-1}"
+    },
+    {
+      "quote": "L. Xu and J. Lu, Eur. Phys. J. C 60, 135 (2009); L. Xu,",
+      "where": "Reference [48], page 6",
+      "note": "The published form of arXiv:0804.2925 (April 2008). It sets 1/(8πG) proportional to a^α, so G'/G = -α. Its w = -(1/3)(1 + α + (2/c)√Ω) is then the same as Eq. 23 here. It also turns a limit of 1e-11 per year into α ≤ 0.136, so 4.10e-11 would give about 0.56, not 0.07.",
+      "source_url": "https://arxiv.org/abs/0804.2925",
+      "source_quote": "Considering the current value of Hubble constant"
+    },
+    {
+      "quote": "Until now, in all the investigated holographic dark energy models a constant Newton’s “constant” G has been considered.",
+      "where": "Introduction, page 1",
+      "note": "Its own references [43], [46] and [48] let G change in holographic dark energy models. The conclusions do mention going beyond the scenarios of [46].",
+      "source_url": "https://arxiv.org/abs/astro-ph/0507666",
+      "source_quote": "We consider a holographic dark energy model, in which both the cosmological-constant (CC) energy density"
+    },
+    {
+      "quote": "considering just the Hilbert-Einstein action in an affective level, as it arises from gravitational holography [42, 43].",
+      "where": "Introduction, page 2",
+      "note": "Reference [43] requires Ġ(ρΛ + ρm) + G·dρΛ/dt = 0 with w = -1. Keeping matter conserved and adding pressure to that equation gives a G term in w0 of (ΔG/3)(1 - 1/ΩΛ), about -0.12 ΔG at ΩΛ = 0.73, against +0.33 ΔG here.",
+      "source_url": "https://arxiv.org/abs/astro-ph/0507666",
+      "source_quote": "The scaling of ρΛ is then induced by the scaling of"
+    },
+    {
+      "quote": "As expected, the variation of the gravitational constant increases the variation of w(z).",
+      "where": "Conclusions, page 5",
+      "note": "The stated lesson for cosmology. The 2010 follow-up fits the G term at about -0.0016 ± 0.0049 in the flat case, as quoted in the 2017 review, so the effect found is very small."
+    },
+    {
+      "quote": "D.B. Guenther, Phys. Lett. B 498, 871 (1998).",
+      "where": "Reference [27], page 6",
+      "note": "The paper exists, but in The Astrophysical Journal 498, 871. A small slip.",
+      "source_url": "https://doi.org/10.1086/305567",
+      "source_quote": "Testing the Constancy of the Gravitational Constant Using Helioseismology"
+    }
+  ],
+  "looked_at": "Full text of the open arXiv copy marked as the version to appear in the journal (the journal's own copy refused access, so it was not compared). Equations re-derived and numbers recalculated, nine sentences searched, 14 references looked up in Crossref, retraction status checked, text compared with 17 related papers, and the closest earlier papers (2004, 2005 and 2008) plus the 2010 follow-up and 2017 review opened. Shared wording with earlier papers was almost all the authors' own.",
+  "agent": "claude-opus-5-6",
+  "date": "2027-01-01",
+  "picked": "chosen"
+}
