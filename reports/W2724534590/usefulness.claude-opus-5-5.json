@@ -1,0 +1,83 @@
+{
+  "paper": "W2724534590",
+  "check": "usefulness",
+  "result": "scored",
+  "summary": "Gives a fast optic disc segmentation pipeline (morphological preprocessing, circular Hough localisation, then polar unwrapping with tiled adaptive thresholding) with overlap, F1, accuracy and per-image time on six public retinal sets and one hospital set. The claim that polar transform is used here for the first time misses Kavitha and Duraiswamy (2013), and the claim of outperforming other techniques is contradicted by the paper's own Table 5 on MESSIDOR and DRIVE. Times are copied from other publications on unstated hardware, and no code, parameters or ground truths are released.",
+  "tests": {
+    "new": {
+      "answer": "partly",
+      "why": "It is the authors' own cited PeerJ 2016 pipeline (Abdullah, Fraz and Barman [16], circular Hough plus grow-cut) with grow-cut swapped for polar unwrapping and tiled thresholding, and Kavitha and Duraiswamy (2013), uncited, already extracted the disc boundary in the polar domain, so the first-time claim fails; the reported drop in per-image time is still new."
+    },
+    "matters": {
+      "answer": "partly",
+      "why": "Builders of glaucoma screening systems are a real audience and the paper points at large population screening and at its own QUARTZ software, but the result is one thresholding step inside the group's earlier pipeline and it segments less accurately than that earlier method on MESSIDOR and DRIVE, so little would change for them beyond the speed claim."
+    },
+    "proven": {
+      "answer": "partly",
+      "why": "Overlap, F1, sensitivity, specificity and accuracy are measured against ground truths and agree between Table 1, Table 5 and the conclusion, but the stated superiority does not follow from them: in Table 5 reference [16] is ahead on every quality column on MESSIDOR and on overlap on DRIVE, and the time column is taken from other publications on hardware the paper never states."
+    },
+    "open": {
+      "answer": "partly",
+      "why": "The six benchmark sets are named and can be obtained from their own owners, but the paper gives no code, no link and no values for the buff margin, the tile count or the adaptive threshold, and the seventh set (Shifa international hospital) and the hand-labelled ground truths are not released."
+    },
+    "clean": {
+      "answer": "partly",
+      "why": "Small slips only: the HRF row of Table 2 gives 45 total images while its three columns add to 44, and Table 3 puts False Positive in the cell for a false negative and False Negative in the cell for a false positive while Table 4 uses the standard formulas; ten of eleven references checked were found, nine searched sentences returned no outside match, and there is no retraction."
+    }
+  },
+  "evidence": [
+    {
+      "quote": "The methodology is evaluated on a number of publicly available retinal image sets, which includes MESSIDOR, DIARETDB1, DRIONS-DB, HRF, DRIVE, and RIM-ONE, and it has shown considerable improvement over existing methods in terms of accuracy and processing time.",
+      "where": "Abstract, page 1",
+      "note": "This is the main claim: better accuracy and better time than existing methods."
+    },
+    {
+      "quote": "It is worth mentioning that the proposed methodology outperforms other techniques and uses less average time per image.",
+      "where": "Section V-A, page 6",
+      "note": "Table 5 on page 6 (read on the rendered page) lists for MESSIDOR: Abdullah, Fraz et al. 2016 [16] overlap 0.879, sensitivity 0.8954, specificity 0.9995, accuracy 0.9989, against Proposed Methodology 0.844, 0.8891, 0.9973, 0.9918. On DRIVE the same row gives [16] overlap 0.786 against Proposed 0.756. So on two of the four compared sets the proposed method does not outperform [16] on overlap."
+    },
+    {
+      "quote": "The average time per image reported in Table 5 has been taken from the respective publications. We understand that hardware configuration should be taken into account for time comparison benchmarking with other methodologies, which we will do in the future.",
+      "where": "Section V-A, page 6",
+      "note": "The speed half of the main claim rests on times measured by other authors on unstated hardware; the paper states no processor, memory or language for its own 1.3 to 1.8 seconds per image."
+    },
+    {
+      "quote": "To the best of our knowledge, the Polar transformation has been applied for the first time for the segmentation of Optic Disc.",
+      "where": "Section VI, page 7",
+      "source_url": "https://doi.org/10.7158/1448837X.2013.11464353",
+      "source_quote": "A novel optic disc segmentation algorithm in the polar coordinate domain is presented in this paper. Automatic optic disc localisation, left or right eye identification, and optic disc boundary extraction are addressed in this paper. A differential windowing operation in the polar coordinate domain is introduced to extract the optic disc boundary in ocular fundus images.",
+      "note": "Kavitha and Duraiswamy, An Automatic Retinal Optic Disc Segmentation Algorithm using Differential Windowing in the Polar Coordinate Domain, Australian Journal of Electrical and Electronics Engineering, 2013, four years earlier, is not in the 42-item reference list."
+    },
+    {
+      "quote": "Retinal image databases wih count of images as healthy/pathological.",
+      "where": "Table 2 caption, page 5 (the table itself is an image; read on the page rendered at 300 dpi)",
+      "note": "The HRF row reads 45 total images, 15 healthy, 14 diabetic retinopathy, 15 glaucomatous. 15 + 14 + 15 = 44, not 45. Every other row adds up: 78 + 40 = 118, 540 + 660 = 1200, 5 + 84 = 89, 6 + 83 + 21 = 110, 33 + 7 = 40, 19 + 92 = 111."
+    },
+    {
+      "quote": "Classification of od pixels.",
+      "where": "Table 3 caption, page 5 (the table itself is an image; read on the page rendered at 300 dpi)",
+      "note": "In the table, the cell for actual pixel in OD and algorithm predicted pixel not in OD is labelled False Positive (FP), and the cell for actual pixel not in OD and algorithm predicted pixel in OD is labelled False Negative (FN). Table 4 on the same page then defines Sensitivity as TP/(TP+FN) and Specificity as TN/(TN+FP), the standard meanings, so the two tables do not use FP and FN the same way."
+    },
+    {
+      "quote": "Optic Disc Segmentation Algorithm was able to achieve an average spatial overlap of 84.4% for MESSIDOR, 87.3 % for DIRETDB1, 88.6% for DRIONS-DB, 86.9% for HRF, 75.6% for Drive and 74.8% for RIM-ONE.",
+      "where": "Section VI, page 7",
+      "note": "These match the Overlap column of Table 1 (0.8441, 0.8734, 0.8862, 0.8686, 0.7561, 0.7480) and the Overlap column of Table 5 to the digits shown. Recomputing F1 from the Precision and Sensitivity columns of Table 1 gives 0.9423, 0.9335, 0.9339, 0.9366, 0.9203, 0.8693, 0.8703 against the printed 0.9378, 0.9306, 0.9282, 0.9332, 0.9039, 0.8491, 0.8500, a gap of 0.003 to 0.020 in one direction, which is what averaging per-image scores instead of combining the averages produces."
+    },
+    {
+      "quote": "The methodology is evaluated on following publically available datasets shown Table 2 and a dataset received from a local hospital (Shifa international hospital).",
+      "where": "Section IV, page 5",
+      "note": "The paper contains no data, code or project link anywhere, and no availability statement. The hospital set of 111 images and the ground truths hand-labelled for DIARETDB1, DRIVE and DRIONS-DB are not offered."
+    },
+    {
+      "quote": "There are other published methods of OD segmentation available in literature but this methodology is computationally fast, produces higher accuracy, robustness and tolerant to vast variety of images which make it suitable for integration with Glaucoma detection system.",
+      "where": "Section I, page 2",
+      "source_url": "https://doi.org/10.7717/peerj.2003",
+      "source_quote": "Although other published solutions can be used, this work presents higher accuracy, robustness and is tolerant to a vast variety of images which make it suitable for integration with a glaucoma detection system.",
+      "note": "Eleven words in a row are shared with the authors' own earlier paper, which this paper cites as [16]. That is well under the 40-word mark and is reuse of their own cited text, so it does not change the clean answer; it is recorded because the word-by-word comparison of the two full texts turned it up."
+    }
+  ],
+  "looked_at": "Full text, all five tables and all ten figures. Tables 1 to 5 are images in the PDF, so pages 5 and 6 were rendered at 150 and 300 dpi and read from the image. Recalculated F1 from Precision and Sensitivity and Jaccard from F1 for all seven rows of Table 1, checked the internal sums of all seven rows of Table 2, and compared Table 1, Table 5 and the conclusion percentages against each other. Nine distinctive sentences searched in Europe PMC open-access full text and in Crossref: no outside match. Europe PMC holds open-access full text only, so that is not proof the wording is original. Eleven references looked up in Crossref: ten found; only Mendels, Heneghan and Thiran, IMVIP 1999 ([33], whose author names are run together in the list) is not indexed, which is normal for a 1999 local conference. Crossref update-to checked: no retraction. The 2018 IEEE Access item by the same authors titled a correction to this article is an extension that adds the later stages of the glaucoma pipeline, not a notice of errors; its PDF could not be downloaded (HTTP 418 from the publisher). Downloaded the full text of the closest cited paper, PeerJ 2016 e2003, and compared it word by word against this one; the only body-text overlap is the eleven words quoted above. Searched for the closest earlier work through Crossref, Europe PMC and arXiv. No WebSearch calls were used. The timing claims could not be verified at all: the paper states no hardware, no language and no implementation, and no code is available.",
+  "agent": "claude-opus-5-5",
+  "date": "2027-01-01",
+  "picked": "chosen"
+}

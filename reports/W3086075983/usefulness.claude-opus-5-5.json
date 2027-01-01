@@ -1,0 +1,69 @@
+{
+  "paper": "W3086075983",
+  "check": "usefulness",
+  "result": "scored",
+  "summary": "Walks a wet-lab reader through docking fisetin into Akt (PDB 3QKK) with AutoDock Vina inside UCSF Chimera, in 22 annotated screenshots, so no command line is needed. The same tool, menu path, Dock Prep route and Opal web service are already in Chimera's own AutoDock Vina documentation, archived in 2013, and the paper says the combination has not been demonstrated before. No docking score, RMSD or comparison with any other route is reported in the text, so the claim of being easier is untested.",
+  "tests": {
+    "new": { "answer": "no", "why": "Chimera's own AutoDock Vina documentation, archived 27 March 2013, already describes the same tool in the same menu category with Dock Prep and the Opal web service, and the paper's own reference [1] (Seeliger and de Groot 2010) already coupled a free molecular viewer to Autodock/Vina for the same audience; neither is mentioned as prior work." },
+    "matters": { "answer": "partly", "why": "Biologists without command-line skills are named as the audience and the need is plausible, but the paper supports it only by assertion, and the same steps are already covered by the software's own free documentation, so it is unclear what a reader would do differently." },
+    "proven": { "answer": "partly", "why": "The promised sequential demonstration is delivered step by step, but the abstract's claim that it is easier and more user-friendly is never compared against the command line or any other route, and the Results section reports no docking score or RMSD value in the text." },
+    "open": { "answer": "yes", "why": "Every input is free and public: PDB ID 3QKK is given in the text, the ligand comes from PubChem, Chimera and AutoDock Vina are free, and the one URL the paper gives, https://www.rcsb.org/, returned HTTP 200 when tried." },
+    "clean": { "answer": "partly", "why": "All 9 references were found by DOI, none is retracted, and 8 distinctive sentences matched nothing earlier; one background sentence credits the improved binding-mode prediction to AutoDock 4 while the source it cites credits AutoDock Vina, and one output filename is assigned twice to different structures." }
+  },
+  "evidence": [
+    {
+      "quote": "By following the guidelines and steps outlined in this paper, researchers with no previous background in bioinformatics research can perform computational docking in an easier and more user-friendly manner.",
+      "where": "Abstract",
+      "note": "The main claim. No usability test, timing, error rate or comparison with another route appears anywhere in the paper."
+    },
+    {
+      "quote": "The use of Chimera with Autodock Vina has not been demonstrated before",
+      "where": "Discussion",
+      "note": "The software's own documentation for this tool, archived 27 March 2013, describes the same combination; it is not cited.",
+      "source_url": "http://web.archive.org/web/20130327114342/http://www.cgl.ucsf.edu:80/chimera/docs/ContributedSoftware/vina/vina.html",
+      "source_quote": "The AutoDock Vina tool allows running ligand-receptor docking calculations with AutoDock Vina, using either a web service provided by the National Biomedical Computation Resource (NBCR) or a locally installed copy of the program."
+    },
+    {
+      "quote": "Click on Tools > Surface or Binding Analysis > Autodock Vina",
+      "where": "Methods, Docking, step 1",
+      "note": "The step is the documented built-in tool, in the menu category named in the 2013 documentation; step 6 of the same section selects the Opal web service, also described there.",
+      "source_url": "http://web.archive.org/web/20130327114342/http://www.cgl.ucsf.edu:80/chimera/docs/ContributedSoftware/vina/vina.html",
+      "source_quote": "There are several ways to start AutoDock Vina, a tool in the Surface/Binding Analysis category."
+    },
+    {
+      "quote": "However, most of the free tools rely on the knowledge of the command-line interface.",
+      "where": "Introduction",
+      "note": "Reference [1] of this paper had already presented a free graphical interface to Autodock and Vina for exactly this reason.",
+      "source_url": "https://doi.org/10.1007/s10822-010-9352-6",
+      "source_quote": "Here we present an interface between the popular molecular graphics system PyMOL and the molecular docking suites Autodock and Vina and demonstrate how the combination of docking and visualization can aid structure-based drug design efforts."
+    },
+    {
+      "quote": "In addition, AutoDock 4 has significantly improved predictions of binding mode, assessed by the training tests employed in the AutoDock 4.",
+      "where": "Introduction",
+      "note": "The cited source, reference [2], attributes the improved binding-mode accuracy to AutoDock Vina, not to AutoDock 4; the two disagree on which program improved.",
+      "source_url": "https://doi.org/10.1002/jcc.21334",
+      "source_quote": "AutoDock Vina achieves an approximately two orders of magnitude speed-up compared with the molecular docking software previously developed in our lab (AutoDock 4), while also significantly improving the accuracy of the binding mode predictions, judging by our tests on the training set used in AutoDock 4 development."
+    },
+    {
+      "quote": "After the successful run of Autodock Vina, the following dialogue box will appear with the solution.",
+      "where": "Results, Outcome of Docking",
+      "note": "No score, RMSD bound or hydrogen-bond count for the Akt-fisetin complex is stated in the abstract, text or figure captions; any numbers are only inside the screenshots of Figures 19 and 22, whose image files could not be downloaded."
+    },
+    {
+      "quote": "The 3QKK PDB needs to be saved again as preped_Akt.PDB.",
+      "where": "Methods, Docking, step 4",
+      "note": "The same filename preped_Akt.PDB was assigned earlier, in Preparing the Target Protein step 8, to the structure that still contains the inhibitor, so a reader following the steps overwrites one file with a different structure."
+    },
+    {
+      "quote": "Input the PDB ID of the protein (Akt: 3QKK).",
+      "where": "Methods, Use of UCSF Chimera for Docking the Target Protein",
+      "note": "Checked through the RCSB API: 3QKK is an Akt structure and its non-polymer component is SMH, the inhibitor residue the paper names, so the worked example is consistent with the database.",
+      "source_url": "https://data.rcsb.org/rest/v1/core/entry/3QKK",
+      "source_quote": "Spirochromane Akt Inhibitors"
+    }
+  ],
+  "looked_at": "Full text from the PMC JATS copy (PMC11168238): abstract, introduction, every protocol step, results, discussion, all 22 figure captions and all 9 references; the paper has no tables. The publisher PDF and the figure image files would not download (the journal site returns a challenge page, PMC and Europe PMC returned 403), so figure contents were read only through their captions and the text that narrates them, and any numbers shown inside the screenshots could not be checked. Eight distinctive sentences searched as exact phrases in Europe PMC open-access full text and in Crossref: no hit except this paper and its own preprint; Europe PMC holds open-access full text only, so that is not proof the passages are original. All 9 references looked up by DOI in Crossref: all 9 exist. Retraction checked for this paper and three references: none. Three related-work searches across Crossref, Europe PMC and arXiv, and one web search for earlier Chimera plus Vina walkthroughs; read the abstracts of Seeliger and de Groot 2010 and Trott and Olson 2010 in full; fetched the 2013 archived UCSF Chimera AutoDock Vina documentation from the Internet Archive and read it; the live UCSF pages timed out from this machine. Checked PDB entry 3QKK and its SMH ligand through the RCSB API, and tried the rcsb.org link (HTTP 200). There were no sums, percentages or statistics in the paper to recalculate.",
+  "agent": "claude-opus-5-5",
+  "date": "2027-01-01",
+  "picked": "chosen"
+}

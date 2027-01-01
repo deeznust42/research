@@ -1,0 +1,84 @@
+{
+  "paper": "W7127132131",
+  "check": "usefulness",
+  "result": "scored",
+  "summary": "Gives a blockchain IoT identity design joining decentralised IDs, a discrete-log zero-knowledge proof, Krum aggregation and Manticore checks, and prints the full Solidity source of both contracts in an open-access article. The abstract's headline number, a 48% cut in false acceptance rate over previous frameworks, appears nowhere in the body and no previous framework is measured. The text says the contract checks the proof equation while the printed contract only stores the values. Simulation scripts are on request only.",
+  "tests": {
+    "new": {
+      "answer": "partly",
+      "why": "No single earlier paper joins all four layers, but each part is used unmodified: Dieye et al. (IEEE Access 2023) already build self-sovereign identity on discrete-log zero-knowledge proofs and blockchain, and Kasyap and Tripathy (ESWA 2024) already pair a blockchain with Byzantine-robust federated learning; neither is cited, and no test shows what the integration adds."
+    },
+    "matters": {
+      "answer": "partly",
+      "why": "IoT identity engineers could lift the two contract listings, which are printed in full. But the audience named is 'critical infrastructure' in general, no practitioner group is shown asking for this, and a local Ganache proof of concept measured against four thresholds the authors set themselves, with no baseline system, would not change what anyone does."
+    },
+    "proven": {
+      "answer": "no",
+      "why": "The abstract's main claim, a 48% reduction in false acceptance rate over previous frameworks, is never tested: no previous framework is run anywhere in the paper, and the results are four numbers compared only with thresholds the authors chose. The paper also states the smart contract verifies the proof equation, while the contract printed in Listing 1 stores the proof values and checks nothing."
+    },
+    "open": {
+      "answer": "partly",
+      "why": "The article is open access under CC BY and prints the full Solidity source of the DeviceID and UserID contracts, so that layer can be reused today. There is no data or code link anywhere in the paper to try, and the scripts behind every reported number are available from the corresponding author on request only."
+    },
+    "clean": {
+      "answer": "no",
+      "why": "The abstract's 48% figure appears nowhere else; the body reports a 50% drop from adding heart rate to the authors' own setup and no comparison with any previous framework. Equation 10 sets the score to 1 minus cosine similarity, yet access is blocked when that score falls below the threshold, which is the wrong direction. Eleven references were looked up and none is missing; no retraction."
+    }
+  },
+  "evidence": [
+    {
+      "quote": "Experimental results show that this method shows significant improvements over previous frameworks, including a 48% reduction in false acceptance rate during GAN-based spoofing and speedup the ZKP verification.",
+      "where": "Abstract, page 1",
+      "note": "The string '48' appears only here in the 21-page article. No previous framework's false acceptance rate is measured anywhere, so there is nothing for a 48% reduction to be measured against."
+    },
+    {
+      "quote": "After adding heart rate monitoring, the FAR improved from 0.07% to 0.035% with 50% reduction.",
+      "where": "Empirical validation process, page 19",
+      "note": "0.035 / 0.07 = 0.5, so this internal change is exactly 50%, and it compares the system with itself, not with a previous framework. It is the only FAR reduction reported in the body, and it is not the abstract's 48%."
+    },
+    {
+      "quote": "To ensure decentralized integrity, the smart contract performs two critical verifications:",
+      "where": "On-chain integration, page 13",
+      "note": "The two listed checks are the proof consistency equation and the hash binding. In the contract printed as Listing 1 (read on the rendered page 7), submitZKP only assigns zkpCommitment = _R and zkpResponse = _s and emits an event; neither check is performed on-chain. Algorithm 2 is titled 'Verifier's Algorithm (Smart Contract)'."
+    },
+    {
+      "quote": "Simulated adversarial scenarios, such as GAN-based biometric spoofing, ZKP replay attacks, and validator equivocation, failed to advance the system beyond the Registration state",
+      "where": "Testing and adversarial evaluation, page 12",
+      "note": "No dataset, sample count or attack-run count is given for any of these scenarios, and Table 4 reports one number per scenario with no variance except a 5 ms figure for latency."
+    },
+    {
+      "quote": "Score = 1 − CosineSim(U, Ugenuine)",
+      "where": "Decentralized user interface (UI), Equation 10, page 5",
+      "note": "With this definition the score is near 0 for behaviour that matches the stored profile and near 1 for behaviour that does not, so the rule in the next sentence triggers on the genuine user, not the impostor."
+    },
+    {
+      "quote": "The system enables Multi-Factor Authentication (MFA) or completely block the access, in case if this score falls below a predefined threshold by indicating potential impersonation or cloning of the user interface.",
+      "where": "Decentralized user interface (UI), page 5",
+      "note": "Read with Equation 10, a score below the threshold means high similarity to the genuine profile. The condition is inverted."
+    },
+    {
+      "quote": "This tells us that the greater the difference between the real and fake signals, the lower the FAR will be and the more likely the spoofing will be successful.",
+      "where": "Formal analysis and theoretical bound, page 16",
+      "note": "A lower false acceptance rate means spoofing succeeds less often, not more; the sentence contradicts the bound FAR <= e^-delta that it is explaining."
+    },
+    {
+      "quote": "Later, Dorri et al.9 presented a lightweight blockchain architecture for IoT systems to reduce computational burden.",
+      "where": "Decentralized identity in IoT, page 2",
+      "note": "Reference 9 is 'Lundkvist, C., Heck, R., Torstensson, J., Mitton, Z. & Sena, M. uPort: A platform for self-sovereign identity', not a Dorri et al. work, and no Dorri et al. entry appears in the reference list."
+    },
+    {
+      "quote": "Additional simulation scripts are available from the corresponding author on reasonable request.",
+      "where": "Data availability, page 19",
+      "note": "The preceding sentence says all data are in the article; the article contains no dataset and no link, only the two contract listings."
+    },
+    {
+      "quote": "most of these methods operate in isolation",
+      "where": "Synthesis and gaps, page 3",
+      "note": "The stated contribution is the integration itself. Searches found no single earlier paper joining all four layers, but also no ablation or comparison showing what the integration adds over Dieye et al. 2023, Yang and Li 2020 or Kasyap and Tripathy 2024."
+    }
+  ],
+  "looked_at": "Full text of the 21-page PDF including all tables, all eight algorithm boxes and both Solidity listings, which are images and were read on pages rendered at 150-220 dpi; recalculated 0.07 to 0.035 (50%) and 1.5 to 1.05 (30%) and searched the whole text for the abstract's 48%; eight distinctive sentences searched through Crossref and Europe PMC full text, which returned only this article itself, noting that Europe PMC holds open-access full text only so this cannot prove a passage original; eleven references looked up, ten confirmed in Crossref by DOI or title and the Blanchard NeurIPS 2017 Krum paper confirmed by title since Crossref does not index those proceedings, so none is missing; retraction checked through Crossref update-to and Europe PMC, none; three related-work searches plus two web searches for the closest earlier work; no data or code link exists in the paper to try, and the nature.com PDF URL redirects to a sign-in page for command-line clients although the article itself is open access.",
+  "agent": "claude-opus-5-5",
+  "date": "2027-01-01",
+  "picked": "chosen"
+}

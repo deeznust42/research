@@ -1,0 +1,93 @@
+{
+  "paper": "W3011013290",
+  "check": "usefulness",
+  "result": "scored",
+  "summary": "Gives a worked design of a supertwisting sliding mode controller and an integral backstepping sliding mode controller for a normalised three-state MagLev model, with circuit values, most gains and a seven-controller comparison table. The evidence is MATLAB/Simulink only, the rival controllers' numbers are copied from reference [19], the step that declares the supertwisting Lyapunov derivative negative definite does not follow, and the text and Table 3 disagree on IBS-SMC's settling time and overshoot.",
+  "tests": {
+    "new": {
+      "answer": "no",
+      "why": "Supertwisting SMC for MagLev was already published before this paper (Pati and Negi 2019, Int. J. Automation and Control, on a real-time rig) and integral backstepping SMC for MagLev in 2010 (Lin and Chen, IJCNN); neither is cited. The model, circuit values and baselines come from the same group's [19], with the controller swapped for one whose chattering reduction [21] already predicts."
+    },
+    "matters": {
+      "answer": "partly",
+      "why": "MagLev control engineers are a plausible audience and applications (trains, bearingless motors, blood pumps, conveyors) are cited in the introduction, but no named group's need is shown, and the result is a simulation comparison on a normalised benchmark model with no hardware, so it is too narrow to change what anyone does."
+    },
+    "proven": {
+      "answer": "partly",
+      "why": "The simulations do support the narrower claim that ST-SMC settles fastest with least chattering among the controllers run here. But the abstract claims proved global asymptotic stability, while Eq. (45) moves sigma inside the integral of sign(sigma) and drops the c3 factor and the first two terms of Eq. (43), and V = sigma^2/2 addresses only the sliding surface."
+    },
+    "open": {
+      "answer": "partly",
+      "why": "There is no data or code link and no availability statement, but the model equations, Table 1 circuit values and most gains are printed, so the work could be rebuilt with effort. Table 2 gives only k1 and k2 for ST-SMC and not the sliding surface coefficients c1, c2 and c3 that Eq. (26) needs, nor the flux and momentum references."
+    },
+    "clean": {
+      "answer": "partly",
+      "why": "References hold up (17 of the 18 looked up were found, the 2001 conference paper [1] is not indexed) and there is no retraction, but one citation prints unresolved as [?], Table 2 credits the compared controllers to [20] (a textbook) while the text takes their values from [19], and the text gives IBS-SMC 0.3292 s and 0.0987 cm where Table 3 gives 0.3540 and 0.0714."
+    }
+  },
+  "evidence": [
+    {
+      "quote": "The results show that the dynamic behavior of supertwisting sliding mode controller is best among analyzed controllers.",
+      "where": "Abstract, page 1",
+      "note": "This is the main claim. It rests on MATLAB/Simulink runs only; no hardware appears anywhere in the paper."
+    },
+    {
+      "quote": "stability analysis of the proposed controllers has been presented using Lyapunov theory which proves the global asymptotic stability of the system",
+      "where": "Abstract, page 1",
+      "note": "The supertwisting proof uses V = sigma^2/2, which concerns the sliding surface, and its final step does not follow (see next item)."
+    },
+    {
+      "quote": "Eq. (45) shows that V̇ is negative definite which means that",
+      "where": "Section IV-A, page 5",
+      "note": "Eq. (44) reads V̇ = sigma(-k1|s|^0.5 sign(sigma) - k2 INT sign(sigma)d(tau)) and Eq. (45) reads V̇ = -k1|sigma|^0.5|sigma| - k2 INT |sigma|d(tau). sigma(t) sits outside the integral over tau, so sigma times INT sign(sigma)d(tau) is not INT |sigma|d(tau) and its sign is not fixed. Eq. (43) also carries a factor c3 and the terms c1e1dot + c2e2dot, which are gone in Eq. (44) without a step; the cross-reference to 'equations (34) and (35)' points at the switching law, not the gain conditions (35) and (36)."
+    },
+    {
+      "quote": "Therefore the main contribution of this research is the designing of a nonlinear robust controller using supertwisting which can enhance the dynamic performance, can reduce chattering and make the system robust against external disturbances and noises.",
+      "where": "Section I, page 3",
+      "note": "Supertwisting sliding mode control of a MagLev system was published in 2019, before this paper was received (February 2020), and is not cited or compared against.",
+      "source_url": "https://api.crossref.org/works/10.1504/ijaac.2019.102673",
+      "source_quote": "Super-twisting algorithm-based integral sliding mode control with composite nonlinear feedback control for magnetic levitation system"
+    },
+    {
+      "quote": "The paper proposed another robust controller based on integral backstepping sliding mode technique.",
+      "where": "Section I, page 3",
+      "note": "Integral backstepping sliding mode control of a magnetic levitation system was published in 2010 and is not cited.",
+      "source_url": "https://api.crossref.org/works/10.1109/ijcnn.2010.5596898",
+      "source_quote": "Intelligent integral backstepping sliding mode control using recurrent neural network for magnetic levitation system"
+    },
+    {
+      "quote": "The dynamic response values of the existing controllers are obtained from [19].",
+      "where": "Section VI, page 9",
+      "note": "The PI, synergetic, BS and IBS columns of Table 3 are taken from reference [19] rather than re-simulated here, so the comparison is between this paper's runs and another paper's reported numbers."
+    },
+    {
+      "quote": "The values are selected same as in [?], in order",
+      "where": "Section V, page 7",
+      "note": "The citation prints unresolved as [?] in the published PDF, so the source of the circuit values in Table 1 is not stated."
+    },
+    {
+      "quote": "a settling time of 0.3292s compared to 0.2279s in case of",
+      "where": "Section VI, page 10",
+      "note": "The sentence is about IBS-SMC, but Table 3 gives IBS-SMC a settling time of 0.3540 s; 0.3292 s is the BS-SMC entry. Section V also states 0.3540s for IBS-SMC."
+    },
+    {
+      "quote": "an overshoot of 0.0987 cm is present in IBS-SMC.",
+      "where": "Section VI, page 10",
+      "note": "Table 3 gives IBS-SMC an overshoot of 0.0714 and a peak value of 2.0014 cm; 0.0987 is the BS-SMC entry. With a 2 cm reference, 2 + 0.0987 = 2.0987 and 2 + 0.0714 = 2.0714, neither of which is the listed peak value of 2.0014 or 2.0020."
+    },
+    {
+      "quote": "overshoot of 0.0714 is observed...which corresponds to the peak value...of 2.0014.",
+      "where": "Section V, page 7",
+      "note": "The two numbers agree only if 0.0714 is a percentage: 0.0714 per cent of 2 cm is 0.001428, which rounds to the listed 0.0014. Table 3 heads that column 'Overshoot (cm)', and its PI entry is in cm (2 + 0.3736 = 2.3736, the listed peak value), so the column mixes the two."
+    },
+    {
+      "quote": "where domain of L is restricted to −∞ < θ < 1...The air-gap reference is set at 2 cm which is to be tracked",
+      "where": "Section III, page 4 and Section V, page 7",
+      "note": "With theta driven to 2, the inductance L = k/(1 - theta) used throughout is negative (k = 1 in Table 1 gives -1 H), while Table 1 lists L as 0.01 H, and the factor (1 - x1) in Eq. (22) changes sign. The simulated operating point sits outside the stated domain of the model."
+    }
+  ],
+  "looked_at": "Full text, every equation and Tables 1-3 and Figures 3-10 read, the tables and Eqs. (23)-(49) on rendered PDF pages 5, 7 and 9; recalculated overshoot against peak value and steady state error for all seven controllers in Table 3 and checked the text against it; worked through both Lyapunov derivations by hand. Eight distinctive sentences searched for matching text (Europe PMC open-access full text plus Crossref titles and abstracts, which cover neither this venue's nor most control papers' full text, so no hit there is not proof of originality); no match found. Eighteen references looked up in Crossref, seventeen found, the 2001 conference paper [1] not indexed there. Retraction checked in Crossref (update-to: none). Four earlier papers compared: Pati and Negi 2019, Lin and Chen 2010, Banza et al. 2017 (ASCC) and Malik et al. 2019 [19]. The full texts of [19] and of Pati and Negi could not be read (IEEE Xplore answered the tool with HTTP 418 and the IJAAC article is paywalled), so those comparisons rest on titles, abstracts and what this paper itself reports about [19]. The paper offers no data or code links to try.",
+  "agent": "claude-opus-5-5",
+  "date": "2027-01-01",
+  "picked": "chosen"
+}

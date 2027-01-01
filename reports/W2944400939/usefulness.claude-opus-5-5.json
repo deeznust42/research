@@ -1,0 +1,101 @@
+{
+  "paper": "W2944400939",
+  "check": "usefulness",
+  "result": "scored",
+  "summary": "Gives a Matlab/Simulink comparison of fuzzy-PI and fuzzy-sliding-mode DC-link controllers against a fixed PI in one 3 kW single-phase transformerless grid-connected PV model, with ISE, IAE and THD numbers for runs with and without a PV-power feedforward loop. No model, code or data is shared, several fuzzy design values are missing, the conclusion claims fault tolerance and global stability that are never tested, and one sentence says every Table 4 value beats Table 3 when three of them are larger.",
+  "tests": {
+    "new": {
+      "answer": "partly",
+      "why": "The PR+RHC current loop and the same 3 kW test system are already in the group's Electronics 2018, 7, 451; fuzzy-PI DC-link control of a grid-connected PV inverter is in Sefa 2015 (IET RPG 9, 729) and Li 2016 (10.1109/appeec.2016.7779691, not cited); what is added is the side-by-side F-PI/F-SMC numbers and the feedforward pair."
+    },
+    "matters": {
+      "answer": "partly",
+      "why": "Designers of single-phase transformerless PV inverters are a real audience and the paper ties the need to grid codes, but a simulation-only ranking of three DC-link controllers on one model, with the fuzzy membership centres, widths and SMC gains left out, is too narrow to change how they design."
+    },
+    "proven": {
+      "answer": "partly",
+      "why": "The simulated ISE and IAE do back the narrow claim that F-PI and F-SMC beat this PI on the DC-link and current loops, but the conclusion also claims fault tolerance and a global stability guarantee, and no grid fault and no stability analysis appear anywhere in the paper, while the baseline PI's tuning procedure is never given."
+    },
+    "open": {
+      "answer": "partly",
+      "why": "There is no Simulink model, code, data link or availability statement, and Table A1 does not give the number of parallel strings it is said to give, nor do the tables give the fuzzy membership centres and widths, the defuzzification method, the SOGI gain k, the SMC gain U or lambda, so rebuilding it means guessing those."
+    },
+    "clean": {
+      "answer": "partly",
+      "why": "Secondary numbers and labels slip in several places: the text says every Table 4 value is lower than Table 3 when three are higher, the harmonics removed are called sixth in one place and seventh elsewhere, and Figure 4's caption and the sentence describing it disagree on which case uses feedforward; twelve references exist and there is no retraction."
+    }
+  },
+  "evidence": [
+    {
+      "quote": "The designed controllers improve the steady-state and dynamic performance of the grid-connected PV system.",
+      "where": "Abstract, page 1",
+      "note": "The main claim. It is supported only by Matlab/Simulink runs; the paper lists hardware validation as future work."
+    },
+    {
+      "quote": "In comparison to Table 3, these values are minimum for PI, F-PI, and FSMC controllers, and this means the dynamics of the control loop are improved to a large extent.",
+      "where": "Section 5.2, page 11",
+      "note": "Three of the eighteen cells go the other way. PI grid-voltage THD 4.8970 (Table 3) -> 10.570 (Table 4), a factor of 2.16; PI current-controller IAE 1.0305 -> 1.0330; F-PI grid-voltage THD 2.6230 -> 3.1980. Read on the rendered pages 11 and 13."
+    },
+    {
+      "quote": "PI             0.000445     0.01923     3.4570       1.0330         10.570            3.3882",
+      "where": "Table 4, page 13",
+      "note": "With the stated grid impedance (0.5 mH, 0.2 ohm) a 10.570% voltage THD beside a 3.3882% current THD needs a harmonic impedance of 34.4 V / 0.625 A = 55 ohm, i.e. about 17.5 kHz, above the 10 kHz inverter switching frequency: 0.1057*325.3 V = 34.4 V, 0.033882*18.45 A = 0.625 A."
+    },
+    {
+      "quote": "measure analysis, and total harmonic distortion validate the robustness, fault tolerance, fastness, and effectiveness of the designed controllers, related to former works.",
+      "where": "Section 6, page 15",
+      "note": "No grid fault, voltage sag or ride-through test appears anywhere in the paper; the only disturbance is a solar irradiance step at 1 s and 1.2 s. No former work's numbers are compared either."
+    },
+    {
+      "quote": "control loop guarantees globally stable, faster, and less sensitive to parameter variation response.",
+      "where": "Section 6, page 15",
+      "note": "No Lyapunov function, reaching condition or other stability analysis is given anywhere; the sliding surface is stated in Equation (11) and never analysed."
+    },
+    {
+      "quote": "This controller effectively ... removes the third, fifth, and sixth harmonics.",
+      "where": "Section 5.1, page 11",
+      "note": "Section 3.1 and Table A2 both say third, fifth and seventh, and Section 5.2 says 3rd, 5th and 7th. Read on the rendered page 11."
+    },
+    {
+      "quote": "Figure 9a presents the DC-link voltage of the designed controllers with the feedforward loop of PV power.",
+      "where": "Section 5.1, page 10",
+      "note": "The section is headed Case I: Without Feedforward Loop of PV Power and Table 3 is captioned without the feed-forward loop."
+    },
+    {
+      "quote": "In the first case, the feed-forward PV power Ppv is not used whereas, in second it is employed.",
+      "where": "Section 3.1, page 6",
+      "note": "Figure 4's caption reads the proportional control loop (a) with and (b) without feed-forward PV power, and the Ppv multiplier is drawn in (a), so the order is reversed."
+    },
+    {
+      "quote": "There are 15 PV modules in the string, and strings ... connected in parallel and are presented in Table A1.",
+      "where": "Section 5, page 10",
+      "note": "Table A1 lists only one module's Pmpp, Isc, Voc, Impp and Vmpp; the number of parallel strings is not in it or anywhere else. 15 x 65 W = 975 W per string, so about three strings are needed for 3 kW, but the paper never says."
+    },
+    {
+      "quote": "Nominal power (1000 kW/m2 , 25 ◦ C)              Pmpp = 65 W",
+      "where": "Table A1, page 15",
+      "note": "Irradiance is 1000 W/m2, not 1000 kW/m2; the same table also labels Voc = 21.7 V as short circuit voltage."
+    },
+    {
+      "quote": "these controllers lack the comparative analysis of Fuzz PI, Fuzzy-SMC, and PR with RHC for the STGT PV inverter with and without a feedforward PV power loop.",
+      "where": "Section 1, page 2",
+      "note": "The stated gap is a missing comparison rather than a new method, which is what the closest earlier papers leave open."
+    },
+    {
+      "quote": "Islam, S.U.; Zeb, K.; Din, W.U.; Khan, I.; Ishfaq, M.; Busarello, T.D.C.; Kim, H.J. Design of a Proportional\n      Resonant Controller with Resonant Harmonic Compensator and Fault Ride Trough Strategies for a\n      Grid-Connected Photovoltaic System. Electronics 2018, 7, 451.",
+      "where": "Reference [41], page 18",
+      "source_url": "https://www.mdpi.com/2079-9292/7/12/451/pdf",
+      "source_quote": "Design of a Proportional Resonant Controller with Resonant Harmonic Compensator and Fault Ride Trough Strategies for a Grid-Connected Photovoltaic System",
+      "note": "Closest earlier work, by the same group and cited. Its full text was downloaded and compared: the longest shared run of words outside affiliations, the MDPI licence block and the reference list is 12 words, so the prose here is not carried over."
+    },
+    {
+      "quote": "The design controllers give less value in comparison to the PI controller as presented in ... Table 3 for both the DC-link voltage and current control loop.",
+      "where": "Section 5.1, page 10",
+      "note": "Checked against Table 3: F-PI and F-SMC are lower than PI in all six columns there, so this sentence holds. The comparable sentence for Table 4 does not."
+    }
+  ],
+  "looked_at": "Full text of the 19-page PDF including both tables, both appendix tables, all 58 references and every panel of Figures 9 and 10, with pages 11, 12, 13 and 14 rendered and read as images. Recalculated Table 3 against Table 4 cell by cell in Python and checked the reported THD pair against the stated grid impedance. Searched 8 distinctive sentences (Europe PMC open-access full text plus Crossref titles and abstracts) with no matches; Europe PMC holds open-access full text only, so that is not proof of originality, and no general web search was run. Looked up 12 references, all of which exist, and checked the two cited web links (both resolve). Checked Crossref for a retraction: none. Downloaded the full text of the two closest earlier papers by the same group (Electronics 2018, 7, 451 and Electronics 2019, 8, 429) and ran a 12-word shared-phrase comparison against both. Searched for closest earlier work twice and read abstracts of three other candidates. No data or code link exists to try.",
+  "agent": "claude-opus-5-5",
+  "date": "2027-01-01",
+  "picked": "chosen"
+}

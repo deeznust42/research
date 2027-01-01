@@ -1,0 +1,84 @@
+{
+  "paper": "W2887983676",
+  "check": "usefulness",
+  "result": "scored",
+  "summary": "Gives a seven-day recording from ten able-bodied and six transradial amputees with surface and indwelling intramuscular EMG, and compares six classifiers within and between days: ANN best, then LDA, with the two EMG types combined best of all. The claim that the last day beat the first for everyone holds only in the amputees; the paper's own able-bodied surface numbers get worse from day one to day seven, and the able-bodied day effect is reported as 7-9 percentage points. No data or code are shared.",
+  "tests": {
+    "new": {
+      "answer": "yes",
+      "why": "The closest earlier multiday classifier comparisons are Kaufmann, Englehart and Platzner 2010 (21 days, one able-bodied subject, surface only) and Phinyomark et al. 2013 on that same recording, plus Bellingegni et al. 2017, which has amputees but one session. None keeps wire electrodes inside the muscles for a week, and none measures amputees across days with both EMG types."
+    },
+    "matters": {
+      "answer": "yes",
+      "why": "Groups building pattern-recognition myoelectric prostheses are the named users, and the paper backs the need with the long-term work it cites (references 31 and 32) and with only one such controller being sold. Picking a classifier on single-session accuracy is something they would stop doing."
+    },
+    "proven": {
+      "answer": "partly",
+      "why": "The ordering of classifiers (ANN best, LDA second, TREE worst) is carried consistently by Table 1 and all six figures, and the two group contrasts I recomputed from Table 1 land inside the reported intervals. But abstract and conclusion go further than the data: improvement 'for all classifiers and EMG types', and a 'classifier having deep architecture' for a net given 2 to 15 hidden neurons."
+    },
+    "open": {
+      "answer": "partly",
+      "why": "No data, no code and no availability statement for this study. The two links in the paper (the BioPatRec wiki and Coapt) both load but are other people's software. The protocol, features, window sizes, PCA cut-off and validation scheme are described well enough to rebuild the pipeline, but not the recordings."
+    },
+    "clean": {
+      "answer": "no",
+      "why": "The abstract says the last day beat the first for all classifiers and EMG types, while the Results report able-bodied Decision Tree surface error rising from 17.83% on day one to 20.71% on day seven. The able-bodied Day 7 versus Day 1 interval of 7.22 to 9.19 cannot be got from Figures 2b, 3b and 4b, which give about 13.0% on day one and 12.8% on day seven."
+    }
+  },
+  "evidence": [
+    {
+      "quote": "Comparative analysis showed that the ANN attained highest classification accuracy followed by LDA.",
+      "where": "Abstract, page 1",
+      "note": "The main claim. Table 1 supports it: ANN is lowest and TREE highest in all six columns."
+    },
+    {
+      "quote": "Performance on last day was significantly better (P<0.05) than the first day for all classifiers and EMG types.",
+      "where": "Abstract, page 1",
+      "note": "Disagrees with the able-bodied surface numbers reported in Section III-B-1, quoted next."
+    },
+    {
+      "quote": "amputees and able-bodied (WCE (40.76 ± 4.01%, 17.83 ± 3.22%) on the first day, (32.03 ± 5.74 %, 20.71 ± 4.78 %) on the seventh day) respectively.",
+      "where": "Section III-B-1 Surface EMG, page 5",
+      "note": "For able-bodied Decision Tree with surface EMG the error is higher on the last day: 17.83% on day one, 20.71% on day seven. The seven day-means I read off Figure 2b (17.8, 21.8, 18.9, 18.4, 19.9, 19.2, 20.7) average 19.53, matching Table 1's 19.55, so the figure and these numbers agree with each other and both disagree with the abstract."
+    },
+    {
+      "quote": "Day 7 was significantly better than Day 1 (95% of CI [7.22 9.19], P ≤ 0.01)",
+      "where": "Section III-B Within-Day Comparison, page 5 (able-bodied)",
+      "note": "Averaging the six classifier bars in each able-bodied panel gives day one 10.4 (Fig 2b surface), 18.7 (Fig 3b intramuscular), 10.0 (Fig 4b combined), mean 13.0; day seven 12.6, 16.7, 9.1, mean 12.8. That is a gap of 0.2 points, not 7.22 to 9.19. The same convention reproduces the classifier contrasts from Table 1: able-bodied TREE minus ANN = (19.55+26.36+18.60)/3 - (5.55+8.578+3.95)/3 = 21.50 - 6.03 = 15.47 against the reported 14.90 to 16.05, and amputees 35.52 - 14.04 = 21.48 against 20.60 to 22.35."
+    },
+    {
+      "quote": "Figure 6 represents all possible combinations of BCE for surface and intramuscular EMG for seven functional motions in amputees and able-bodied.",
+      "where": "Section III-B-1 Surface EMG (between days), page 7",
+      "note": "Figure 6 is a bar chart of six classifiers by three EMG types, not day-by-day combinations. Section II-C describes 11 classes (10 active motions plus rest), not seven motions."
+    },
+    {
+      "quote": "Results indicated that performance continuously improved for the system trained on the previous day and tested on the next day, indicated by the outlined cells.",
+      "where": "Section III-B-1 Surface EMG (between days), page 7",
+      "note": "There are no cells and no outlining in Figure 6 or anywhere else in the paper, and the 23.8% and 14.4% day-pair values quoted just before this sentence do not appear in any figure or table."
+    },
+    {
+      "quote": "TREE was the worst classifier with average classification error of 19.55% (Figure 4)",
+      "where": "Section IV Discussion, page 8",
+      "note": "19.55 is Table 1's able-bodied surface value. Figure 4 is combined EMG, where Table 1 gives 18.60 for able-bodied and 31.44 for amputees. TREE over both groups and all three types averages (19.55+26.36+18.60+36.27+38.86+31.44)/6 = 28.5%."
+    },
+    {
+      "quote": "(ANN), Support Vector Machine (SVM), K-Nearest Neighbour (KNN) and Decision Trees (TREE) were compared.",
+      "where": "Abstract, page 1",
+      "note": "Naive Bayes is missing from the abstract's list but is one of six classifiers in Table 1 and in Figures 2, 3, 4 and 6. Section I says 'five classifiers' and then names six."
+    },
+    {
+      "quote": "age range: 20-56 yrs., mean age 26.56 yrs.",
+      "where": "Section II-A Subjects, page 3",
+      "note": "Secondary number. With eight amputees and ages in whole years the mean has to be a multiple of 0.125: 212/8 = 26.5 or 213/8 = 26.625, so 26.56 cannot be the mean of eight whole-year ages."
+    },
+    {
+      "quote": "Paul Kaufmann, Kevin Englehart and Marco Platzner Fluctuating EMG Signals: Investigating Long-term Effects of Pattern Matching Algorithms",
+      "where": "Reference 28, page 9",
+      "note": "The same work is also reference 13. References 16 and 27, 17 and 25, and 20 and 29 are likewise the same work listed twice."
+    }
+  ],
+  "looked_at": "Full text, Table 1 and Figures 1 to 6, read from the PDF text and from pages rendered at 150 and 400 dpi because the figures carry numbers the text does not. Recomputed the abstract's three WCE values from Table 1 weighted by subject count (9.124, 11.87, 6.106) and its three BCE values as the unweighted mean of the two group means (21.885, 14.37), and recomputed the two classifier contrast intervals from Table 1. Averaged the six classifier bars per day in Figures 2b, 3b and 4b to test the able-bodied day interval. Nine distinctive sentences searched with Europe PMC full text and Crossref, no match. Twelve references looked up in Crossref, eleven found; the 2017 MEC symposium abstract (reference 38) is not indexed, which is normal for that venue. Retraction checked in Crossref and Europe PMC, none. Both web links in the paper tried with curl, both return 200. Limits: Europe PMC holds open-access full text only, so no hit there does not show a passage is original; figure values were read off rendered bars, not from data; no data or code link exists to test; no WebSearch calls were used.",
+  "agent": "claude-opus-5-5",
+  "date": "2027-01-01",
+  "picked": "chosen"
+}

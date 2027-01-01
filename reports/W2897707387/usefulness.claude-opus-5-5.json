@@ -1,0 +1,91 @@
+{
+  "paper": "W2897707387",
+  "check": "usefulness",
+  "result": "scored",
+  "summary": "Gives a movie recommender that attaches a conformal p-value to each fuzzy-predicted rating, with both datasets and the Java code downloadable from the supporting files, and shows the conformal step helps on dense data and hurts on very sparse data. Missing: the comparison with published systems uses the single best of five folds of 10-15 users against other papers' full-dataset means, the claimed gain in reliability is never measured, and one reported F-measure is 1.49, a value Eq 10 cannot produce.",
+  "tests": {
+    "new": {
+      "answer": "partly",
+      "why": "The pieces already exist: Kagita et al., Conformal recommender system (2017, in the reference list as [49] but never compared against), Himabindu et al., Conformal matrix factorization based recommender system (2018, as [41]), and Siddiquee et al. (IJFSA, 2015, not cited), which also predicts MovieLens ratings with an FIS over genre similarity; the assembly is new, each part is standard."
+    },
+    "matters": {
+      "answer": "partly",
+      "why": "Confidence-aware recommendation is a live concern for recommender-system researchers, and the paper points at e-commerce sites, but it names no group that asked for this and shows no evidence of the need; results from folds of 10-15 users are too narrow to change what anyone does."
+    },
+    "proven": {
+      "answer": "partly",
+      "why": "The internal result holds: the conformal step improves MAE and precision in all five MovieLens folds (Fig 7A vs 7B). But the comparison with published systems takes the best single fold (MAE 0.5; the five folds average 0.648) and sets it against their dataset-wide means, with no significance test, and the claim that reliability is enhanced is never measured."
+    },
+    "open": {
+      "answer": "yes",
+      "why": "All six supporting files download today from the PLOS article: both MovieLens files, both Movie Tweetings files and two DOCX files of Java source holding the working code (class ConformalRS, jFuzzyLogic calls, the p-value loop, the 0.45 threshold). The features.fcl file the code loads is not included, but Table 1 and Figs 4 and 5 give the rules and membership functions."
+    },
+    "clean": {
+      "answer": "no",
+      "why": "Table 3 and Fig 8A report an F-measure of 1.49 with precision 0.74 and recall 0.71; Eq 10 gives 0.725, and a harmonic mean of two numbers in [0,1] cannot exceed 1. The text states 1.4 for the same quantity. Eq 2 and the supplied code also disagree with the paper's worked example of dissimilarity. Twelve references exist; no retraction."
+    }
+  },
+  "evidence": [
+    {
+      "quote": "results confirm that the proposed algorithms perform better than the traditional ones.",
+      "where": "Abstract, page 1",
+      "note": "Main claim. The accompanying abstract sentence also says the reliability and the accuracy of the system is considerably enhanced; accuracy is measured, reliability (the validity of the confidence levels) is not."
+    },
+    {
+      "quote": "Content based Fuzzy 0.57 0.74 0.71 1.49",
+      "where": "Table 3, page 23",
+      "note": "Recomputed with Eq 10: 2 x (0.74 x 0.71) / (0.74 + 0.71) = 1.0508 / 1.45 = 0.725. An F-measure is a harmonic mean of two values in [0,1] and cannot be 1.49. The same bar reaches 1.49 in Fig 8A, read on the rendered page 22."
+    },
+    {
+      "quote": "the fold 1 of users is giving us good results with 0.57 MAE, 0.74 precision, 0.71 recall and 1.4 f-measure",
+      "where": "Experimental results, page 20",
+      "note": "The text gives 1.4 for the quantity Table 3 and Fig 8A give as 1.49, so the two places disagree as well; both are above the maximum possible value of 1."
+    },
+    {
+      "quote": "is the harmonic mean of precision and recall and one of the most commonly used measures in machine learning and information retrieval",
+      "where": "Evaluation metrics, F-measure, page 18",
+      "note": "The paper's own definition, with Eq 10, is what the 1.49 value contradicts."
+    },
+    {
+      "quote": "The 'similarity' feature computed here is 1 and the 'dissimilarity' feature is also 1.",
+      "where": "Fuzzy model, page 9",
+      "note": "The worked example has a user profile of three genres and a movie with two genres. Eq 2, Dissim = sum of genres minus 2 x Simm, gives 3 + 2 - 2 = 3, not 1. The supporting Java code (S5 File) implements Eq 2 as int dissimilarity = denominator-(similarity*2), so the example and the prose definition disagree with the equation and the code."
+    },
+    {
+      "quote": "The reliability of the system is enhanced with the confidence being associated with each recommended item",
+      "where": "Conclusion, page 27",
+      "note": "No measurement of reliability appears anywhere: the usual conformal check, error rate or coverage against the significance level, is not reported in any figure or table. Only MAE, precision, recall and F-measure are measured."
+    },
+    {
+      "quote": "Each fold contains 10-15 users which we have selected randomly from the dataset.",
+      "where": "Experimental design, page 19",
+      "note": "The MovieLens 1M dataset has 6,040 users; the evaluation uses five folds of 10-15 users each, so at most about 75 users in total."
+    },
+    {
+      "quote": "We can use the best mean we have obtained for the comparison of our HCF-CRS framework.",
+      "where": "Experimental results, page 20",
+      "note": "The value carried into Table 3 and Fig 9 is the best fold (MAE 0.5), not the average. Read from Fig 7B on the rendered page 21 the five folds are 0.68, 0.70, 0.69, 0.50 and 0.67, mean 0.648, which is above the 0.54 shown for [31] and close to the 0.68 shown for [39]."
+    },
+    {
+      "quote": "It is observed that the proposed HCF-CRS framework outperforms all other RSs with improved accuracy.",
+      "where": "Comparison with state of the art RS's, page 24",
+      "note": "This compares the best fold of 10-15 users with dataset-wide means of the other systems, for example 'The mean MAE recorded is 0.78' for [40]."
+    },
+    {
+      "quote": "There is not much work observed in the field of a conformal recommender system but the results guarantee its advantages in prediction used in recommender systems.",
+      "where": "Introduction, page 3",
+      "note": "Kagita et al., Conformal recommender system, Information Sciences 405 (2017) 157-174, is in the reference list as [49] but is used only for a KNN illustration and is not compared against.",
+      "source_url": "https://doi.org/10.1016/j.ins.2017.04.005",
+      "source_quote": "Conformal recommender system"
+    },
+    {
+      "quote": "S5 File. Java code for recommendation of MovieLens movies.",
+      "where": "Supporting information, page 26",
+      "note": "Downloaded today together with S1-S4 and S6: the ZIP and CSV data files return HTTP 206 with the right content types and the DOCX holds readable Java source."
+    }
+  ],
+  "looked_at": "All 30 pages of the PDF text including both tables, the equations and the reference list, plus pages 12, 21, 22, 23, 25 and 26 rendered as images to read Figs 4, 7, 8, 9, 10, 11 and Table 3. Recomputed every F-measure from its precision and recall, and the mean MAE over the five MovieLens folds, in Python. All six supporting files fetched with curl and the S5 Java source read in full. Eight distinctive sentences searched in Europe PMC full text and Crossref: only this paper came back, which is not proof of originality, since Europe PMC indexes open-access full text only. Twelve references looked up in Crossref, all found. Crossref and Europe PMC checked for a retraction: none. Three closest earlier papers found and their records read; their full texts are paywalled, so they were judged from title, venue and abstract. WebSearch was not used.",
+  "agent": "claude-opus-5-5",
+  "date": "2027-01-01",
+  "picked": "chosen"
+}

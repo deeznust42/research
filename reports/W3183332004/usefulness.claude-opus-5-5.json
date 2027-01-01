@@ -1,0 +1,103 @@
+{
+  "paper": "W3183332004",
+  "check": "usefulness",
+  "result": "scored",
+  "summary": "Gives a worked Matlab/Simulink microgrid on a modified IEEE 13-bus feeder in which droop plus averaging secondary control runs over a real MQTT cloud link, and measures what that link costs: 42 ms latency and total harmonic distortion at the PCC rising from 1.21% to 2.36%. The two contributions the abstract names are not measured: no traffic figure for the edge filter, and no detection accuracy, dataset size or test split for the islanding network. No data, code or controller gains are shared, and the text states the opposite voltage and frequency trends to the figures it cites.",
+  "tests": {
+    "new": {
+      "answer": "partly",
+      "why": "Every piece exists already: droop with a virtual impedance loop, averaging-based decentralised secondary control (Simpson-Porco et al. 2015, cited here as [16]) and an ANN on PMU differences for islanding detection (Gayathry and Sujith 2020, cited as [31]; Behera 2020 on ANN islanding detection, not cited); what is added is running them over a real MQTT cloud link and measuring what that costs."
+    },
+    "matters": {
+      "answer": "partly",
+      "why": "Microgrid control and inverter protection engineers do need to know what a cloud communication link costs a secondary layer, and the paper anchors that in IEEE 1547's two-second detection requirement, but with no traffic figure and no detection accuracy the result is too narrow for any of them to act on."
+    },
+    "proven": {
+      "answer": "partly",
+      "why": "Stability within two seconds of islanding is shown in Figs. 20 and 21 and the latency and THD numbers are measured, but the 'less data traffic' contribution is never quantified for this system and the islanding network is reported only by a training accuracy and loss curve, with Table 2's 'None' non-detection zone and '<100ms' detection time taken from a 2014 review rather than measured here."
+    },
+    "open": {
+      "answer": "no",
+      "why": "The paper offers no data, code or model link at all (the only URL in the PDF is the Creative Commons licence), and the droop coefficients, virtual impedance values, PI gains and the size of the ANN training set are never given, so none of the figures can be rebuilt."
+    },
+    "clean": {
+      "answer": "partly",
+      "why": "Numbers that are stated agree and no reference proved missing, but the text reverses the voltage and frequency trends shown in the figures it cites, Fig. 19's caption is copied from Fig. 17, two in-text claims cite references that do not contain them, the nomenclature swaps HAN and NAN, and the d-q equations as printed cannot produce a d-q transform."
+    }
+  },
+  "evidence": [
+    {
+      "quote": "The successful implementation of MG hierarchical control using an IoT feedback network with less data traffic along with cloud-based islanding detection using machine learning are the main contributions in this work.",
+      "where": "Abstract, page 1",
+      "note": "The main claim. Neither 'less data traffic' nor the accuracy of the islanding detection is measured anywhere in the paper."
+    },
+    {
+      "quote": "These scenarios were simulated in Matlab/Simulink to get data.",
+      "where": "Section II-C, page 6",
+      "note": "For open. The training data, the Simulink model and the ANN code are not shared; grepping the whole PDF for URLs returns only https://creativecommons.org/licenses/by/4.0/. Droop coefficients, virtual impedance values and PI gains are defined symbolically in (11), (12) and (14) but never given numerically, so Figs. 8 to 12 cannot be reproduced."
+    },
+    {
+      "quote": "When DG capacity is less than connected load, voltage decreases whereas frequency increases as shown in Fig. 17.",
+      "where": "Section IV, page 9",
+      "note": "Fig. 17, captioned 'MG capacity is less than load', shows the opposite on both axes: frequency falling from 60 Hz to about 48 Hz and voltage magnitude rising from about 3300 V to about 3800 V. Fig. 18 ('MG capacity is greater than load') likewise shows frequency rising to about 72 Hz and voltage falling to about 1900 V, while the next sentence of the text says voltage increases and frequency decreases there. Read on the rendered page 10."
+    },
+    {
+      "quote": "Fig. 19 shows the training accuracy and loss data of ANN trained model.",
+      "where": "Section IV, page 9",
+      "note": "Fig. 19's printed caption is 'MG capacity is less than load', the same caption as Fig. 17, while the plot itself is accuracy and loss against about 100 epochs. Read on the rendered page 10."
+    },
+    {
+      "quote": "Similarly in [30] vessel monitoring system (VSM) was used which reduces traffic up to 70%-90%.",
+      "where": "Section III, page 6",
+      "note": "Reference [30] is Ghadimi, 'An adaptive neuro-fuzzy inference system for islanding detection in wind turbine as distributed generation', Complexity (DOI 10.1002/cplx.21537), which is about islanding detection and not about vessel monitoring or traffic reduction.",
+      "source_url": "https://api.crossref.org/works/10.1002/cplx.21537",
+      "source_quote": "An adaptive neuro-fuzzy inference system for islanding detection in wind turbine as distributed generation"
+    },
+    {
+      "quote": "According to IEC 61850 standard for communication between devices in power automation systems, the maximum latency for control is 16-100 ms [29].",
+      "where": "Section III, page 6",
+      "note": "Reference [29] is Faqhruldin et al., 'Naive Bayesian islanding detection technique for distributed generation in modern distribution system' (DOI 10.1109/epec.2012.6474982), which is not a source for IEC 61850 latency classes.",
+      "source_url": "https://api.crossref.org/works/10.1109/epec.2012.6474982",
+      "source_quote": "Naive Bayesian islanding detection technique for distributed generation in modern distribution system"
+    },
+    {
+      "quote": "In steady state, Vd is zero so reference current is derived as (5) and (6).",
+      "where": "Section II-A, page 4",
+      "note": "Equations (5) and (6) are Idref = 2Pref/(3Vd) and Iqref = -2Qref/(3Vd), which divide by the quantity the sentence says is zero. With P = (3/2)(VdId + VqIq) from (3), those two expressions follow from Vq being zero, not Vd. Read on the rendered page 4, so this is not a text-extraction artefact."
+    },
+    {
+      "quote": "Ud = Ua sin(ωt)+Ub sin(ωt+2π/3)+Uc sin(ωt+2π/3)",
+      "where": "Equation (1), Section II-A, page 4",
+      "note": "The b and c terms carry the same phase shift, +2pi/3, in both (1) and (2). Recomputed in Python for a balanced set ua=sin(wt), ub=sin(wt-2pi/3), uc=sin(wt+2pi/3) at 60 Hz: as printed, Ud takes 0.000, 0.271, 1.440, 1.316, 0.131 at t = 0, 2, 4, 6, 8 ms, while the usual form with -2pi/3 on the b term and the 2/3 factor gives a constant 1.000. Read on the rendered page 4."
+    },
+    {
+      "quote": "the comparison of the ML model with other techniques in [19] in terms of NDZ, detection time, power quality, and effect in the case of multiple DGs.",
+      "where": "Section IV, page 10",
+      "note": "For proven. Table 2's machine-learning row gives NDZ 'None' and detection time '<100ms'. Reference [19] is a 2014 review (DOI 10.1016/j.rser.2014.04.026), so it cannot be the source of those two entries, and no sweep of power mismatch or repeated timing runs is reported in this paper that would establish them. Read on the rendered page 10."
+    },
+    {
+      "quote": "The cloud based ML with the help of IoT provides an efficient method for islanding detection without any NDZ and power quality issues.",
+      "where": "Section V, page 11",
+      "note": "For proven. A single islanding event at t = 0.5 s is shown. No test set, no number of training samples, no class balance and no detection accuracy, precision or recall appear anywhere in the paper; Fig. 19 gives training accuracy and loss only."
+    },
+    {
+      "quote": "Role of Edge device was introduced by applying CAP policy to send only effective data over IoT network, which reduces the overall traffic of the network.",
+      "where": "Section I, contributions list, page 3",
+      "note": "For proven. No before-and-after traffic measurement, message count or bandwidth figure for this system appears in the paper; the only traffic reduction number given is attributed to another work."
+    },
+    {
+      "quote": "Data was only transmitted if the current value differs from the previous value by factor d which is 0.01% as given in (18).",
+      "where": "Section III, page 6",
+      "note": "For proven. The threshold in (18) is a relative change of 0.0001, which would pass almost every sample of a continuously varying voltage or frequency signal, so the stated setting does not on its face support the traffic reduction claim; no measurement is given either way."
+    },
+    {
+      "quote": "HAN Neighborhood Area Network",
+      "where": "Nomenclature, page 2",
+      "note": "The nomenclature lists HAN twice, once as 'Home Area Network' and once as 'Neighborhood Area Network', and lists NAN as 'Home Area Network'. Section I, page 2 uses them the other way round: HAN for home area networks and NAN for neighborhood area networks."
+    }
+  ],
+  "looked_at": "Full text of all 13 pages plus tables and figures; pages 4, 7 and 10 rendered at 110-130 dpi and read as images for the d-q equations and for Tables 1 and 2, which are images in the PDF. Recalculated in Python: the printed d-q transform of (1) against the usual form for a balanced 60 Hz set, the DG capacity ratios in Table 1 (591:1183:1774:2366 = 1:2.002:3.002:4.003), and P = 0.6, Q = 0.8 p.u. giving unit apparent power. Nine distinctive sentences searched through Crossref and Europe PMC full text: no match found for any, but Europe PMC indexes open-access full text only and this venue's full texts are not in it, so that is not proof of originality. Fourteen references looked up in Crossref: thirteen found, the CIRED Ljubljana 2018 workshop paper [11] is not indexed there, which is normal for workshop proceedings. Retraction checked through Crossref update-to: none. Four related-work searches for the closest earlier papers, whose abstracts I read. Searched the whole PDF for data or code URLs: the only one is the Creative Commons licence. WebSearch was not used.",
+  "agent": "claude-opus-5-5",
+  "date": "2027-01-01",
+  "picked": "chosen"
+}

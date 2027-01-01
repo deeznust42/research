@@ -1,0 +1,109 @@
+{
+  "paper": "W2899475240",
+  "check": "usefulness",
+  "result": "scored",
+  "summary": "Gives a fully dimensioned, built and measured 8-port 25 GHz MIMO antenna on a 31.2 x 31.2 mm Rogers board with an EBG ground, with measured S-parameters, gain, efficiency, MEG, ECC and diversity gain. The ingredients (H-shaped patch, slotted EBG ground, ~0.9 lambda spacing) are standard, and the headline gain and efficiency figures in the abstract are the simulated antenna-1 values only: measured gain falls to 5.38 dB and measured efficiency to 51.3%. No on-body or in-device test backs the smart-watch claim, and no model or measurement files are shared.",
+  "tests": {
+    "new": {
+      "answer": "partly",
+      "why": "The closest earlier work is four-port 28 GHz MIMO (Yu et al., 2017), eight-element MIMO at WLAN bands (Khan and Sharawi, 2013) and 5G wearable MIMO (Zhu et al., 2017); eight ports on a watch-sized mm-wave board with a measured prototype is not covered by those, but the H-patch plus EBG ground recipe is standard and at ~0.9 lambda spacing the isolation result is the expected one."
+    },
+    "matters": {
+      "answer": "partly",
+      "why": "Millimetre-wave antenna designers can reuse the design, since Figure 3 gives every dimension and Tables I-IV give measured gain, efficiency and MEG, but the named users (smart watches and dongles) are only asserted, with no cited demand and no test in a device or near a body."
+    },
+    "proven": {
+      "answer": "partly",
+      "why": "The measured prototype does support an eight-port antenna covering 24.25-27.5 GHz with isolation better than 15 dB, but the abstract's gain and efficiency figures hold only for simulated antenna 1 while measured values fall to 5.38 dB and 51.3%, only 2 of 8 elements were characterised, and Table II compares bandwidth in GHz against sub-6 GHz designs."
+    },
+    "open": {
+      "answer": "partly",
+      "why": "There is no data or code link and no simulation model, but the article PDF downloads freely and the complete geometry, substrate and EBG dimensions in Figure 3 let someone rebuild the design in a simulator with effort."
+    },
+    "clean": {
+      "answer": "partly",
+      "why": "The MEG tables recompute exactly from the Table I efficiencies and the stated average differences check out, but the abstract's 15.6% bandwidth matches neither reported bandwidth, one average difference recomputes to 1.09 dB rather than 1.05 dB, and the text calls the measured isolation better than simulated while its own numbers say otherwise; 15 references all exist, no retraction."
+    }
+  },
+  "evidence": [
+    {
+      "quote": "The simulation and measurement results have substantiated a good performance of the MIMO antennas, thus making them suitable for compact 5G devices.",
+      "where": "Abstract, page 1",
+      "note": "The main claim. Measurements cover S-parameters, patterns, gain, efficiency and MEG for antennas 1 and 5 only; nothing is measured in a device or near a body."
+    },
+    {
+      "quote": "The gain attained by the antennas in the entire bandwidth is above 7.2 dB with maximum value of 8.732 dB at the resonant frequency.",
+      "where": "Abstract, page 1",
+      "note": "Table I: the only column whose minimum is 7.21 dB is simulated antenna 1. Simulated antenna 5 is 6.45 dB at 23 GHz and measured values run 5.38-7.17 dB, so the abstract states more than the measurements show."
+    },
+    {
+      "quote": "Likewise, the value of efficiency attained by the antennas in the entire bandwidth is above 65% with maximum of 92.7% at the resonant frequency.",
+      "where": "Abstract, page 1",
+      "note": "Table I measured efficiencies are 51.3, 65.8, 78.3, 71.9, 57.1 (antenna 1) and 61.3, 72.3, 77.1, 65.2, 56.7 (antenna 5); five of those ten are below 65%."
+    },
+    {
+      "quote": "The MIMO antennas resonate at 25.2 GHz with a 6 dB percentage bandwidth of 15.6%.",
+      "where": "Abstract, page 1",
+      "note": "Neither reported bandwidth gives 15.6%: simulated 4.1 GHz / 25.2 GHz = 16.3%, measured 5.68 GHz / 25.4 GHz = 22.4%. The nearest is the conclusion's rounded 4 GHz / 25.2 GHz = 15.9%."
+    },
+    {
+      "quote": "7.21 6.45 5.85 5.45 65.4 74.6 51.3 61.3",
+      "where": "Table I, 23 GHz row, page 4",
+      "note": "Simulated gain Ant.1/Ant.5 then measured gain Ant.1/Ant.5, then the same for efficiency. 7.21 - 5.85 = 1.36 dB, and averaging the five rows gives 1.414 dB, matching the stated 1.41 dB for antenna 1."
+    },
+    {
+      "quote": "The average difference between the simulated and measured gain of Antenna # 5 is 1.05 dB whereas, that for efficiency is 12.9 %.",
+      "where": "Section III.C, page 4",
+      "note": "From Table I the five antenna-5 gain differences are 1.00, 1.20, 1.02, 1.11 and 1.14 dB; their mean is 5.47 / 5 = 1.094 dB, not 1.05 dB. The efficiency figure recomputes to 64.8 / 5 = 12.96, which rounds to 13.0."
+    },
+    {
+      "quote": "The simulated minimum value of SXY is 16.21 dB, whereas, the measured minimum is 16.19 dB.",
+      "where": "Section III.A, page 3",
+      "note": "Both values match the worst curves read on the rendered Figure 5 (simulated S71 near 23 GHz, measured S51 near 23.8 GHz)."
+    },
+    {
+      "quote": "From figure 5, it is obvious that the measured SXY is better than simulated SXY which means that the measured correlation coefficients will be better than the simulation ones.",
+      "where": "Section IV.A, page 5",
+      "note": "The paper's own figures in the line above give 16.19 dB measured against 16.21 dB simulated, so the measured worst-case isolation is 0.02 dB lower, not better."
+    },
+    {
+      "quote": "The diversity gain thus calculated ranges from 13.05 dB to 18.54 dB with an average value of 15.8 dB.",
+      "where": "Section IV.C, page 5",
+      "note": "Consistent: (13.05 + 18.54) / 2 = 15.795, and for eight Rayleigh branches with selection combining the diversity gain at 1% outage is about 19 dB, so this range is not out of reach."
+    },
+    {
+      "quote": "the ratios of MEG of different elements are approximately equal to 1",
+      "where": "Section IV.B, page 5",
+      "note": "Tables III and IV recompute exactly from Table I as MEG = efficiency / 2: 92.7% gives -3.34 dB (table 3.34), 65.4% gives -4.85 dB (table 4.85), measured 51.3% gives -5.91 dB (table 5.91)."
+    },
+    {
+      "quote": "The horizontal edge-to-edge spacing between the antennas is 11.1 mm which is approximately 0.93λ at 25 GHz. Likewise, the vertical edge-to-edge spacing is 10.1 mm which is approximately 0.84λ at 25 GHz.",
+      "where": "Section II, page 2",
+      "note": "At 25 GHz the free-space wavelength is 12.0 mm, so 11.1 / 12 = 0.925 and 10.1 / 12 = 0.842; both check out. At close to one wavelength the isolation is expected without any decoupling structure."
+    },
+    {
+      "quote": "Proposed Design                                        08         5.68        6.4 dB",
+      "where": "Table II, page 4",
+      "note": "The average of the five measured antenna-1 gains, 6.434 dB, rounds to 6.4 dB, so the row is consistent with Table I. The bandwidth column compares this design's 6 dB bandwidth in GHz at 25 GHz with designs at 3.5 GHz and 28 GHz, where absolute bandwidth is not a like-for-like measure."
+    },
+    {
+      "quote": "The dimensions the proposed H-shaped patch antenna are smaller than most of the designs from the literature.",
+      "where": "Section II, page 3",
+      "note": "Figure 3 gives L1 = 3.0 mm, L2 = 1.5 mm, 0.3, 0.4, 0.5, 0.8, 1.0 and 0.25 mm and a 0.5 mm via, which add up to the stated 3 x 4 mm footprint; no table compares element size with the cited designs."
+    },
+    {
+      "quote": "The results of only antenna # 1 and antenna # 5 are presented as the other antennas are similar to these.",
+      "where": "Section II, page 2",
+      "note": "Gain and efficiency are reported for two of eight elements; Tables III and IV extend MEG to all eight, but measured gain and efficiency for elements 2, 3, 4, 6, 7 and 8 are not shown."
+    },
+    {
+      "quote": "The ECC values have been approximated using the S-parameters method [35].",
+      "where": "Section IV.A, page 5",
+      "note": "The S-parameter route to ECC assumes lossless antennas, while the paper's own measured efficiencies fall to 51.3%, so the reported 0.03 peak is a weak bound."
+    }
+  ],
+  "looked_at": "Full text of all 8 PDF pages including every table and the reference list, with Figures 1, 3, 4 and 5 rendered at 110-400 dpi and read as images. Recalculated in Python: the five average simulation-measurement differences, the measured average gain in Table II, all sampled MEG entries in Tables III and IV against Table I efficiencies, the percentage bandwidth, the spacing in wavelengths and an 8-branch Rayleigh diversity-gain bound. Eight distinctive sentences searched with Crossref and Europe PMC full text: no match, though Europe PMC indexes open-access full text only, so that is not proof of originality. Fifteen references looked up in Crossref and all fifteen exist. Crossref shows no retraction notice. Four related-work searches; the closest earlier papers were found through Crossref and judged from titles, venues and abstracts, as the IEEE full texts are paywalled. Seven links tried with curl, including the open-access PDF and the thesis in reference 38, which both work.",
+  "agent": "claude-opus-5-5",
+  "date": "2027-01-01",
+  "picked": "chosen"
+}

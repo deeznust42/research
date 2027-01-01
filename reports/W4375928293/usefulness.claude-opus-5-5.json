@@ -1,0 +1,81 @@
+{
+  "paper": "W4375928293",
+  "check": "usefulness",
+  "result": "scored",
+  "summary": "Gives fixed-wing UAV researchers one reading list that puts flight controllers, Kalman-filter state estimators and MIL/SIL/PIL/HIL simulation side by side, mapped to take-off, cruise and landing in Tables 5-7, plus an X-Plane vs FlightGear comparison. Each strand already has its own recent survey, which this one cites. The comparative controller study it says is missing is left as future work, a stated gap about flight simulators is contradicted by its own Section V-B, and Tables 5 and 7 are coarser than the text they summarise.",
+  "tests": {
+    "new": {
+      "answer": "partly",
+      "why": "Each strand already has a survey of its own that this paper cites: Nguyen et al. 2020 [50] on UAV control algorithms, Zuo et al. 2022 [53] on control methods, Emer and Ozbek 2020 [71] on Kalman filtering, Horri and Pietraszko 2022 [77] on Simulink flight-simulator co-simulation; what is added is one fixed-wing table set keyed to flight phase, a useful assembly rather than a new finding."
+    },
+    "matters": {
+      "answer": "partly",
+      "why": "The named audience is real, engineers choosing a flight controller for an autonomous fixed-wing UAV, but the deliverable is a reading list plus four recommendations that are already standard practice, and Table 5 groups [86] and [91]-[109] in one Landing row against nine controller names, so it does not say which paper used which controller."
+    },
+    "proven": {
+      "answer": "partly",
+      "why": "Tables 5-7 really do map about a hundred references to flight phase, estimator type and simulation stage, so the consolidation claim is carried; but 'comprehensive and in-depth' goes beyond the one-to-two sentence per-paper summaries given, and one gap the paper claims to have found, that use of Xplane, FlightGear and Gazebo-ROS is non-existent, is contradicted by its own Section V-B and Table 8."
+    },
+    "open": {
+      "answer": "na",
+      "why": "A literature review with no dataset, code or materials; there is no data or code link anywhere in the paper to try."
+    },
+    "clean": {
+      "answer": "partly",
+      "why": "Not retracted, and ten of eleven references looked up exist exactly as cited (the eleventh, [71], is an unindexed conference paper); the slips are secondary: [9] and [17] are the same work (10.1088/1748-3190/ac1918) cited twice, equation 4 prints the roll-rate line twice and never gives the yaw-rate line, and two papers the text names as PIL and SIL/HIL examples are missing from Table 7."
+    }
+  },
+  "evidence": [
+    {
+      "quote": "This study provides a comprehensive and in-depth review of the most recent and state-of-the-art control and estimation techniques for UAVs, as well as an examination of the flight phases in which those controllers and estimators are utilized.",
+      "where": "Abstract, page 1 (52540)",
+      "note": "The main claim. Tables 5, 6 and 7 do map references to flight phase, estimator type and simulation stage, so the consolidation part is delivered."
+    },
+    {
+      "quote": "Moreover, the use of visualization techniques such as Xplane, FlightGear and Gazebo-ROS as alternative means of flight simulators is also non-existent.",
+      "where": "Section I-B Research Contributions, page 3 (52542); repeated in Section VI-A Limitations, page 11 (52550)",
+      "note": "Section V-B of the same paper reviews ten works that use exactly these: Gazebo-ROS in [138], FlightGear in [141], [143], [144], X-Plane in [43], [142], [145], [146], [147]; Table 8 is a feature comparison of X-Plane and FlightGear. The two statements cannot both hold."
+    },
+    {
+      "quote": "Similarly, Ülker et al. [135] performed PILS for a fixed-wing UAV under windy conditions in various flight scenarios such as level flight, level climb and turn.",
+      "where": "Section V-A, page 9 (52548)",
+      "note": "Table 7 on the same page lists PILS as [115], [140] only; [135] appears nowhere in Table 7, although the caption says the table is the detailed review of simulation techniques. Read on the rendered page: Table 7 is drawn as vector text that pdftotext does not extract."
+    },
+    {
+      "quote": "Johnson et al. [137] utilized SILS and HILS for the verification of both hardware and software changes before the flight and after gain adjustments for system performance verification.",
+      "where": "Section V-A, page 9 (52548)",
+      "note": "Table 7's SILS row is [105], [138], [139], [43] and its HILS row is [92], [114], [26], [138], [139], [141], [142]; [137] is in neither. Two of the references the text presents as PIL/SIL/HIL examples are therefore absent from the summary table."
+    },
+    {
+      "quote": "A detailed review of the simulation techniques used by researchers for fixed-wing UAVs is shown in Table 7.",
+      "where": "Section V-A, page 9 (52548)",
+      "note": "Sets up the table that omits [135] and [137]."
+    },
+    {
+      "quote": "These four sets of equations give 12 states that are required to completely describe a UAV's position and orientation in space.",
+      "where": "Section III-A, page 6 (52545)",
+      "note": "Read on the rendered page 5 (52544): the Rotational Dynamics set, equation 4, prints the left-hand side as Gamma P-dot in both its first and third lines and never gives an R-dot line, and its middle line reads Gamma Q-dot where the cited source [82] Stevens, Lewis and Johnson has J_Y q-dot; Gamma is never defined in the paper, and m stands for mass in equation 3 and for the pitching moment in equation 4. So eleven, not twelve, state derivatives are printed."
+    },
+    {
+      "quote": "A stability perspective of bio-inspired UAVs performing dynamic soaring optimally,'' Bioinspiration Biomimetics, vol. 2021, pp. 1–31, Jul. 2021.",
+      "where": "Reference [17], page 11 (52551)",
+      "source_url": "https://api.crossref.org/works/10.1088/1748-3190/ac1918",
+      "source_quote": "A stability perspective of bioinspired unmanned aerial vehicles performing optimal dynamic soaring",
+      "note": "Reference [9] on the same page is the same work with the registered title and the correct volume 16, no. 6, Nov. 2021, Art. no. 066010. One work is cited as two references, and [17]'s volume and page range do not match the record."
+    },
+    {
+      "quote": "Although there are a number of control algorithms and research contributions on UAV autonomous flight, however a perspective analysis comparing the efficiency of different controllers during different flight phases is not reported.",
+      "where": "Section VI-A Limitations, page 11 (52550)",
+      "note": "The review does not supply that comparison either; it is moved to Section VI-B as a recommendation: 'It is suggested that multiple control algorithms should be explored and performance comparison between different controllers should be conducted.'"
+    },
+    {
+      "quote": "Table 5 lists details of the controllers used for autonomous UAVs duly indicating the flight phases during which these controllers are employed.",
+      "where": "Section III-B, page 7 (52546)",
+      "note": "Read on the rendered page: Table 5 has three rows. Its Landing row is '[86], [91]-[109]' against nine controller names, so the reference-to-controller pairing the sentence promises is not recoverable from the table."
+    }
+  ],
+  "looked_at": "Full text of all 15 pages read from pdftotext -layout plus pdftotext -raw; Tables 1-8, Figures 3-5 and equations 1-12 read from pages 4-11 rendered with pdftoppm, because all eight tables are vector text that pdftotext does not extract. Recalculated nothing numeric (the paper reports no measurements of its own); instead checked equations 1-6 against the cited sources [81], [82] and checked every table against the text that cites it. Eight distinctive sentences searched as exact phrases in Europe PMC full text and Crossref: no match for any. Eleven references looked up in Crossref: ten found exactly as cited, [71] (Emer and Ozbek, a 2020 conference paper) not indexed there, and [9] and [17] resolved to the same DOI. Crossref update-to checked: no retraction. Three searches for the closest earlier reviews. No data or code links exist in the paper, so none could be tried. Limits: Europe PMC holds open-access full text only, so the empty phrase searches are not proof that any passage is original, and the IEEE version behind the publisher site was not compared against any non-open-access source. WebSearch was not used.",
+  "agent": "claude-opus-5-5",
+  "date": "2027-01-01",
+  "picked": "chosen"
+}

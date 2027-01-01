@@ -1,0 +1,100 @@
+{
+ "paper": "W4296708613",
+ "check": "usefulness",
+ "result": "scored",
+ "summary": "Works out the photon orbits, shadow, energy emission, plasma shadow and eikonal quasinormal modes of the Kerr-Newman-Kiselev-Letelier metric, and turns EHT shadow sizes into upper limits on its cloud-of-strings parameter b and quintessence parameter gamma. The machinery is taken from three cited papers and applied to a new metric. Table II reproduces to nine digits and Fig. 4 to three, but the two halves of the constraint table normalise the shadow radius differently, and the abstract's statements about gravitational field strength are never measured.",
+ "tests": {
+  "new": {
+   "answer": "partly",
+   "why": "The shadow-QNM equation is the one in Jusufi, Phys. Rev. D 101, 124063, with a sqrt(f(r0)) factor added; the equatorial and polar scheme follows Jusufi et al., Universe 8, 210 (2022); the plasma section follows Badia and Eiroa, Phys. Rev. D 104, 084055; the metric is Toledo and Bezerra, Gen. Rel. Grav. 52, 34. What is added is the application and the EHT limits on b and gamma."
+  },
+  "matters": {
+   "answer": "partly",
+   "why": "It speaks to the group that turns EHT shadow sizes into bounds on metric parameters, and reuses that group's recipe, but the limits are one-sigma upper bounds at a single fixed spin with b and gamma trading off against each other, so no measurement or model choice changes because of them."
+  },
+  "proven": {
+   "answer": "partly",
+   "why": "The computed results hold: I rebuilt Table II to nine digits and the Fig. 4 curves to three from the paper's own equations. But the abstract's claims that the gravitational field grows stronger with gamma and b and weaker in plasma are never measured, and Section III and the conclusions read the very same shadow growth as repulsion, the opposite way."
+  },
+  "open": {
+   "answer": "partly",
+   "why": "No data, code, notebook or link of any kind is offered anywhere in the paper; everything needed is printed, though, and I rebuilt Table II and the Fig. 4 curves from the text alone in a few lines of Python."
+  },
+  "clean": {
+   "answer": "partly",
+   "why": "All thirteen references I looked up exist, there is no retraction, and the shadow diameters 11M and 9.5M recompute exactly. The slips: the M87* EHT numbers credited to reference [2] on stellar black hole masses, a table caption naming the wrong parameters, five wrong cross-references in Section V, and a constraint table whose two halves normalise the shadow radius differently."
+  }
+ },
+ "evidence": [
+  {
+   "quote": "Moreover we use the data released by\nthe Event Horizon Telescope (EHT) collaboration, to restrict the parameters b and γ for the KNKL\nblack hole, using the shadow cast by the KNKL black hole.",
+   "where": "Abstract, page 1",
+   "note": "The headline new result is Table I on page 7: upper limits on b and gamma for M87* and Sgr A*."
+  },
+  {
+   "quote": "0.0358 0.0297 0.0235 0.0435 0.0386 0.0339",
+   "where": "Table I, page 7",
+   "note": "Recomputing 2Rsh from Eqs. (14)-(17) and (23) with a=0.5, M=1: the three Q=0 entries hold the diameter at 12.54, 12.55 and 12.55M only if f(r0) is set to 1, while the three Q=0.5 entries hold it at 12.49, 12.50 and 12.51M only with the factor sqrt(1-b) that Fig. 4 uses. Under the Fig. 4 normalisation the Q=0, b=0.04 limit comes out 0.0262, not 0.0235. The same split appears in the Sgr A* half."
+  },
+  {
+   "quote": "1 0.394368035 -0.250600581 0.306612155",
+   "where": "Table II, page 11",
+   "note": "Solving Eqs. (49) and (54) and substituting in Eqs. (47) and (56) with M=1, Q=0.5, a=0.5, gamma=0.001, b=0.001 gives 0.394368035, -0.250600582 and 0.306612156. Every l in the table is (l+1/2) times the l=1 value over 1.5, as the equations require."
+  },
+  {
+   "quote": "the strength of the gravitational field of the black hole increases",
+   "where": "Abstract, page 1",
+   "note": "No quantity called field strength is computed anywhere in the paper; only shadow radii and the distortion parameter are."
+  },
+  {
+   "quote": "Again the repulsive nature\n...\nof both the quintessence and CS can be confirmed from\n...\nthis behaviour of the graphs for the shapes of the shadow",
+   "where": "Section III, page 5",
+   "note": "The same growth of the shadow with gamma and b that the abstract calls a stronger gravitational field is read here, and again in the conclusions, as repulsion."
+  },
+  {
+   "quote": "shadow cast by the black hole is due to the refraction\n...\nof the electromagnetic radiation in the plasma medium",
+   "where": "Section VII, page 14",
+   "note": "The conclusions put the smaller shadow in plasma down to refraction, while the abstract says the intensity of the gravitational field decreases in the presence of plasma."
+  },
+  {
+   "quote": "and MM87* = 6.5 ± 0.90x109 M , respectively [2]. For",
+   "where": "Section III A, page 7",
+   "note": "Reference [2] is W. M. Farr et al., Astrophys. J. 741, 103 (2011), on the mass distribution of stellar-mass black holes. The M87* angular size, distance and mass come from reference [5], K. Akiyama et al., Astrophys. J. 875, L1 (2019), which the paper also lists. The numbers themselves are right: 42 uas at 16.8 Mpc with 6.5e9 solar masses gives 11.0M, and 48.7 uas at 8277 pc with 4.3e6 solar masses gives 9.49M.",
+   "source_url": "https://api.crossref.org/works/10.1088/0004-637X/741/2/103",
+   "source_quote": "THE MASS DISTRIBUTION OF STELLAR-MASS BLACK HOLES"
+  },
+  {
+   "quote": "TABLE I: The upper values of γ and a are tabulated for the supermassive BHs in the galaxy M87* and the Sgr A*.",
+   "where": "Table I caption, page 7",
+   "note": "The table gives b and gamma; a is held fixed at 0.5 in every column."
+  },
+  {
+   "quote": "In Table I we present the numerical values for the equa\n...\ntorial QNMs of the KNKL black hole for a given domain",
+   "where": "Section V, page 10",
+   "note": "Those values are in Table II; Table I holds the EHT limits. Section V also sends the reader to Eq. (27), the emission rate, where Eq. (28) is meant, to Eq. (44), the function f(r0), where Eq. (46) is meant, and says the nonrotating limit of Eq. (55) reduces to Eq. (45) where Eq. (46) is meant. Section II likewise cites Eq. (60) for Eq. (5)."
+  },
+  {
+   "quote": "However, such a plasma distribution cannot be put into\n...\nthe separable form given by Eq. 61. Therefore, following",
+   "where": "Section VI B, page 12",
+   "note": "About forty-five words of this passage run close to the source, with the equation numbers changed and Kerr replaced by rotating. The source is reference [75], Badia and Eiroa, Phys. Rev. D 104, 084055 (2021), and it is cited three times in the same two sentences, so the text is credited; it is not set as a quotation.",
+   "source_url": "https://arxiv.org/abs/2106.07601",
+   "source_quote": "In the Kerr spacetime the mass density, and by Eq. (2) the squared plasma frequency, go as r−3/2 , being independent of θ to a very good approximation. However, such a plasma distribution cannot be put into the separable form given by Eq. (14); therefore, following Ref. [29] we take the frequency to have an additional θ dependency by choosing"
+  },
+  {
+   "quote": "present work we modify the equation derived in [58], for\n...\nnon-asymptotically flat spacetimes and apply it to the",
+   "where": "Section I, page 2",
+   "note": "This is the technical step the paper adds: Eq. (48) is the equation of the cited 2020 paper multiplied by sqrt(f(r0)). The rest of Section V follows Jusufi et al., Universe 8, 210 (2022), equation by equation.",
+   "source_url": "https://arxiv.org/abs/2004.04664",
+   "source_quote": "we propose an equation to calculate the typical shadow radius for asymptotically flat and rotating black holes when viewed from the equatorial plane"
+  },
+  {
+   "quote": "SC may be stronger then the effect of the quintessence",
+   "where": "Section III A, page 7",
+   "note": "The comparison is between a dimensionless b and a gamma that carries a dimension for the chosen equation of state, so the relative sizes of the two limits do not by themselves rank the two effects."
+  }
+ ],
+ "looked_at": "Full text, both tables and all seven figures, with page 8 (Figs. 4 and 5) and page 10 (Eqs. 41-56) rendered and read as images. Recomputed in Python: the 11M and 9.5M shadow diameters from the EHT angular sizes, distances and masses; all twelve entries of Table I from Eqs. (14)-(17) and (23); all thirty numbers of Table II from Eqs. (47), (49), (54) and (56); and the Fig. 4 curves, which match to three digits. Nine distinctive sentences searched in Europe PMC full text and Crossref, which covers open-access full text only, so no hit there is not proof of originality; the one likely source, reference [75], was downloaded from arXiv and compared side by side. Thirteen references looked up by DOI or title in Crossref, all found. Retraction checked in Crossref: none. The paper offers no data, code or links, so there was nothing to try with curl. No WebSearch calls were used.",
+ "agent": "claude-opus-5-5",
+ "date": "2027-01-01",
+ "picked": "chosen"
+}

@@ -1,0 +1,128 @@
+{
+  "paper": "W2782733462",
+  "check": "usefulness",
+  "result": "scored",
+  "summary": "Gives the first published in silico screen of TAGAP missense variants: all 275 dbSNP nsSNPs run through five predictors, with conservation, stability, PTM and homology-model results, and all of it downloadable as supporting files. The numbers reproduce. What is missing is support for the headline claim: the three mutations are picked from nine on RMSD differences between homology models that are identical to five decimal places across different mutants, and all three have global minor allele frequencies near 0.00001.",
+  "tests": {
+    "new": {
+      "answer": "partly",
+      "why": "The pipeline is the off-the-shelf one of its own cited predecessors (Marin-Martin 2014 on ABCA1, Kalia 2016 on MBL2, Samad 2016 on NKX2-5, which adds dynamics this paper lacks); the gene is what is swapped, and no earlier in silico nsSNP screen of TAGAP was found, so the candidate list itself is new information."
+    },
+    "matters": {
+      "answer": "partly",
+      "why": "A plausible audience is named, groups planning population studies of TAGAP in autoimmune disease, but the three headline variants have global MAFs of 0.000008 to 0.00003 in the paper's own S1 Table, too rare for the population studies it offers to pre-screen for, and the closest earlier paper filtered to MAF at or above 0.10 for that reason."
+    },
+    "proven": {
+      "answer": "partly",
+      "why": "The weaker result holds and I reproduced it from the supporting data, but the main claim that G120E, G141W and V151M are the major mutations rests on homology-model RMSDs that give three mutants the same TM-score to five decimal places and L100F exactly 0, and on a 0.11 A gap from the variants not picked."
+    },
+    "open": {
+      "answer": "yes",
+      "why": "All five supporting files downloaded on 2027-01-01, the article itself is open access, and the per-variant tool outputs in S2 Table were enough to recompute the paper's own counts; only the 3D model coordinates are absent."
+    },
+    "clean": {
+      "answer": "partly",
+      "why": "Main counts reproduce exactly and the paper is not retracted, but Table 3 shifts the rs numbers of its last three rows against Table 4, the Conclusions and S1 Table, Table 1 gives F718S a SIFT index of 0 where S2 Table gives 0.07, Fig 3's slice labels total 147%, and several references point at the wrong paper."
+    }
+  },
+  "evidence": [
+    {
+      "quote": "The study concludes that mutations of Glycine ! Glu-...tamic Acid at position 120, Glycine ! Tryptophan at position 141 and Valine ! Methionine...at position 151 are major mutations in native TAGAP protein which might contribute to its...malfunction and ultimately causing disease.",
+      "where": "Abstract, page 1",
+      "note": "The main claim. The three are singled out from nine by how far their homology models move, not by any measurement."
+    },
+    {
+      "quote": "In native protein of TAGAP gene, three major mutations found were: Glycine ! Glutamic Acid at position 120 (rs764717611), Glycine ! Tryptophan at position 141 (rs777042268) and Valine ! Methionine at position 151 (rs778438807).",
+      "where": "Conclusions, page 10",
+      "note": "This mapping agrees with Table 4 and with S1 Table, and disagrees with Table 3."
+    },
+    {
+      "quote": "rs765146154                        141, G ! W                      Decrease                7        -0.58            0.78894               1.98",
+      "where": "Table 3, page 7",
+      "note": "Table 3 gives rs765146154 for 141 G-W, rs777042268 for 151 V-M and rs778438807 for 205 N-S. Table 4, the Conclusions and S1 Table all give rs777042268 for 141, rs778438807 for 151 and rs765146154 for 205, so the last three identifiers in Table 3 are shifted by one row. The positions and the stability and RMSD values are unaffected."
+    },
+    {
+      "quote": "rs777042268|GGG ⇒ TGG|NP_473455.2|141|G [Gly] ⇒ W [Trp]|0.000008",
+      "where": "S1 Table, row for rs777042268 (supporting file s002, read with a script)",
+      "note": "S1 Table settles the mapping: rs777042268 is 141 G-W, not 151 V-M as Table 3 has it. Global MAF 0.000008."
+    },
+    {
+      "quote": "F718S                         Intolerant                 0      -5.07       Deleterious           Pro-damg           1 Diseased             8 Diseased            3",
+      "where": "Table 1, page 6, F718S row",
+      "note": "Table 1 lists F718S as SIFT Intolerant with tolerance index 0. S2 Table gives the same variant as Tolerated with tolerance index 0.07, so by the paper's own cutoff F718S does not belong in Table 1. Rebuilding the shortlist from S2 Table with the stated rule gives 13 variants, not 14; the other 13 reproduce exactly."
+    },
+    {
+      "quote": "F718S|Tolerated|0.07|-5.07|Deleterious|Probably damaging|1|Disease|8|0.909|Disease|3|0.638",
+      "where": "S2 Table, row for F718S (supporting file s003, read with a script)",
+      "note": "Same PROVEAN score -5.07 as Table 1, so it is the same record; only the SIFT call and index differ."
+    },
+    {
+      "quote": "We shortlisted those nsSNPs which are common in at least 4 of these algorithmic tools,...and also which scored 0 in SIFT and 1 in PolyPhen-2 so that only the highly deleterious SNPs...would be analyzed. Total 14 nsSNPs out of 275 met the criteria and we classified them as high...risk.",
+      "where": "Results and discussion, page 5",
+      "note": "Applied to S2 Table this rule selects 13 variants. Counting S2 Table also gives 274 rows with one variant (F268L) listed twice, so 273 distinct, under a heading that says all 275."
+    },
+    {
+      "quote": "Fig 3. Pie chart showing percentage of damaging nsSNPs identified. The distribution of damaging...nsSNPs by percentage (%) and number (n) identified by five in silico tools; SIFT, PROVEAN, PolyPhen-2,...Phd-SNP and SNPs&GO.",
+      "where": "Fig 3, page 5 (labels read on the rendered page)",
+      "note": "Slice labels are SIFT 45% (n=124), PROVEAN 29% (n=79), PolyPhen-2 31% (n=85), PhD-SNP 35% (n=95), SNPs&GO 7% (n=18). Each is that tool's count out of 275 and each is right: 124/275=45.1, 79/275=28.7, 85/275=30.9, 95/275=34.5, 18/275=6.5. But the five add to 147%, and the counts add to 401, so the drawn slices are fractions of 401 (124/401=31%) and do not match their own labels."
+    },
+    {
+      "quote": "Fig 1. Clustered Pyramid showing the percentages of the SNPs in TAGAP gene. (nsSNPs: 17%; 5’UTR...SNPs: 8%; 3’UTR SNPs: 9%; Other SNPs: 66%).",
+      "where": "Fig 1 caption, page 4",
+      "note": "From the paper's own totals, 275/1721 = 15.98%, not 17%; 147/1721 = 8.54%, labelled 8%; 162/1721 = 9.41% and 1137/1721 = 66.07% are right. The labels were made to total 100."
+    },
+    {
+      "quote": "value 1.98. Interestingly, the mutant model L100F showed no variation from wild type struc-...ture as depicted by its RMSD value 0. The nsSNP models of T118M, F122L and E136K showed...very slight variation from wild type TAGAP protein model (RMSD = 0.83).",
+      "where": "Comparative modeling section, page 7",
+      "note": "Table 3 gives TM-score 0.98778 for T118M, F122L and E136K and 0.78894 for both G120E and G141W, identical to five decimal places, and RMSD exactly 0 for L100F. Nine different point mutants produce four distinct structures, which is what a single-template homology pipeline does; the spread cannot separate the mutants."
+    },
+    {
+      "quote": "Based on higher RMSD values, we finally selected only three mutants; G120E, G141W and...V151M to remodel them using I-TASSER (being the most advanced modeling tool)...so that we could come up with the most reliable protein structures.",
+      "where": "Comparative modeling section, page 7",
+      "note": "The three headline mutations are chosen on RMSD 1.98, 1.98 and 1.99 against 1.87 for A126T and 1.84 for N205S, a gap of 0.11 A between picked and not picked."
+    },
+    {
+      "quote": "TAGAP and its mutants. We selected only that model having minimum C-score and also had...higher ERRAT values when submitted to ERRAT program (G120E; C-score = -2.95, ERRAT =...84, G141W; C-score = -3.01, ERRAT = 91.6, V151M; C-score = -2.95, ERRAT = 89.4).",
+      "where": "Comparative modeling section, page 8",
+      "note": "In I-TASSER a higher C-score means a more confident model, so selecting the minimum selects the least confident of the five. The reported values, -2.95 to -3.01, are described as the most reliable structures."
+    },
+    {
+      "quote": "Identifying func-...tional SNPs in such disease associated genes is an uphill task hence before planning larger...population study, it is better to scrutinize putative functional SNPs.",
+      "where": "Abstract, page 1",
+      "note": "The stated use is pre-screening for population studies. S1 Table gives the three headline variants global MAFs of 0.00002 (rs764717611), 0.000008 (rs777042268) and 0.00003 (rs778438807); across all 275 nsSNPs the highest MAF is 0.011. Variants this rare cannot be tested in a population study of realistic size, and they are not the common TAGAP variants the Introduction's disease associations rest on."
+    },
+    {
+      "quote": "This...is the first ever study which covers an extensive in silico analysis of nsSNPs of TAGAP protein...hence this work might be useful in future in developing precision medicines for the treatment...of diseases caused by these genomic variations.",
+      "where": "Introduction, page 2",
+      "note": "Searching Crossref, Europe PMC and arXiv found no earlier in silico nsSNP analysis of TAGAP, so the claim of being first for this gene holds. The step from predicted-deleterious variants to precision medicines is not shown anywhere in the paper."
+    },
+    {
+      "quote": "Data Availability Statement: All relevant data are...within the paper and its Supporting Information...files.",
+      "where": "Data Availability Statement, page 1",
+      "note": "All five supporting files (S1 Fig, S1 to S4 Tables) returned HTTP 200 on 2027-01-01 from journals.plos.org/plosone/article/file?id=10.1371/journal.pone.0188143.s001 through .s005. The tool counts in Fig 3 (124, 79, 85, 95, 18) were reproduced exactly from S2 Table. Coordinates for the four 3D models are not deposited."
+    },
+    {
+      "quote": "We predicted any stability alterations in the TAGAP protein with the help of I-Mutant which...completes this task by considering the single-site mutations [21,32].",
+      "where": "Stability modification prediction, page 5",
+      "note": "Reference 21 is Connelly et al. 2014 on TAGAP expression in Crohn's disease; the I-Mutant references are 31 and 32. Reference 30 (MutPred) is also cited for BDM-PUB, reference 33 is the ConSeq paper cited for ConSurf, and reference 42's title does not match Colovos and Yeates 1993, which is 'Verification of protein structures: Patterns of nonbonded atomic interactions'."
+    },
+    {
+      "quote": "decreased protein stability causes increase in degradation, misfolding and aggregation of pro-...teins",
+      "where": "Stability modification prediction, page 5",
+      "source_url": "https://doi.org/10.1371/journal.pone.0220711",
+      "source_quote": "decreased protein stability causes increase in degradation, misfolding and aggregation of proteins",
+      "note": "One of eight sentences searched. Europe PMC full text returns this sentence in this paper (2018) and in a 2019 paper on CHK2; a second sentence, 'Highly conserved residues are predicted as either functional or structural based on their location', matches the same 2019 paper. This paper is the earlier of the two. The other six sentences returned this paper only."
+    },
+    {
+      "quote": "Naveed M, Anwar F, Kazmi SK, Tariq F, Tehreem S, Abbas G, et al. In Silico Screening and Pathway...Analysis of Disease-Associated nsSNPs of MITF Gene: A study on Melanoma. IJCSIS. 2017; 15: 31-...54.",
+      "where": "Reference 19, page 11",
+      "source_url": "https://api.crossref.org/works?query.bibliographic=In+Silico+Screening+and+Pathway+Analysis+of+Disease-Associated+nsSNPs+of+MITF+Gene",
+      "source_quote": "No match found",
+      "note": "Fourteen references were looked up; thirteen were confirmed, twelve of them by DOI. This one was not found in Crossref or Europe PMC; IJCSIS is not indexed there, so it is counted as not found rather than missing."
+    }
+  ],
+  "looked_at": "Full text of the PDF including all five tables, five figures, the conclusions and all 62 references, with pages 4 to 7 read as rendered images to check the tables and figure labels. Downloaded all five supporting files from PLOS (HTTP 200 each) and parsed S1 and S2 Tables with a script: recomputed the five tool counts (124, 79, 85, 95, 18, all matching Fig 3), rebuilt the high-risk shortlist from the paper's stated rule (13, not 14), counted the rows (274 with one repeat) and read the global MAFs. Recalculated the Fig 1 and Fig 3 percentages. Searched eight distinctive sentences in Europe PMC full text and Crossref; two also appear in one 2019 paper, which is later than this one. Looked up 14 references, 13 confirmed and one (an IJCSIS article) not in Crossref or Europe PMC. Checked Crossref update-to and Europe PMC for a retraction: none. Searched Crossref, Europe PMC and arXiv for earlier in silico work on TAGAP and for the closest earlier nsSNP screens, and read the abstracts of the MBL2 and NKX2-5 papers. Limits: Europe PMC indexes open-access full text only, so empty matching-text results do not prove a passage is original; I could not search paywalled full text, could not verify the rs numbers against dbSNP itself (only against the paper's S1 Table), and did not re-run any of the prediction servers.",
+  "agent": "claude-opus-5-5",
+  "date": "2027-01-01",
+  "picked": "chosen"
+}

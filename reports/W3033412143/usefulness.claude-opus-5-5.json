@@ -1,0 +1,113 @@
+{
+  "paper": "W3033412143",
+  "check": "usefulness",
+  "result": "scored",
+  "summary": "Gives a working open toolchain that turns one UML/SysML model into SystemVerilog RTL, SystemVerilog assertions, a UPPAAL timed automata model and CTL properties at once, plus NLCTL, a small structured-English grammar for CTL. The headline 100% productivity gain rests on one practitioner per technology on three case studies, and the hours table leaves out the manual fix-up the same section reports. Every project link in the paper is dead today, although the code and case studies are on a public repository the paper does not name.",
+  "tests": {
+    "new": {
+      "answer": "partly",
+      "why": "Driving both back-ends from one model goes past the closest earlier work (the same group's SystemVerilog-only framework 10.1007/s10617-019-09229-y, Di Guglielmo 2013 dynamic-only with C, Baresi 2017 static-only), but each half is established and NLCTL is a structured-English property grammar of a kind published since Dwyer 1999 and Knapp 2002, neither cited."
+    },
+    "matters": {
+      "answer": "yes",
+      "why": "Embedded and hardware design verification engineers are the named users, three industry professionals and a test engineer were recruited to run the evaluation, and the cited literature documents the low-level complexity of assertion based verification that the framework targets."
+    },
+    "proven": {
+      "answer": "partly",
+      "why": "The transformation is demonstrated, with generated files loaded into UPPAAL and QuestaSIM and checked by outside practitioners, but the productivity figure comes from one person per technology on three case studies with self-reported hours, and the totals leave out the repair hours the same section reports."
+    },
+    "open": {
+      "answer": "partly",
+      "why": "All four project links in the paper point at modeves.com, which no longer resolves (NXDOMAIN at Cloudflare and Google DNS while ieee.org resolves normally), but the transformation engine source, eight case study models and the user manual are in a public repository of the authors' group that the paper does not name."
+    },
+    "clean": {
+      "answer": "partly",
+      "why": "Every figure in Table 5 recomputes exactly and 16 references were looked up and all exist, with no retraction; the slips are small ones: two references give mangled author names, and two sentences disagree on three versus four CTL query types."
+    }
+  },
+  "evidence": [
+    {
+      "quote": "the quantitative analysis shows an improvement of almost 100% in design productivity, as compared to the conventional low-level implementations",
+      "where": "Abstract, page 1 (104407)",
+      "note": "Main claim. Table 5 gives 104%, 108% and 115% for UAV, Arbiter and Elevator and 109% overall; I recomputed each from the table's own hours: (47-23)/23 = 104.3%, (50-24)/24 = 108.3%, (41-19)/19 = 115.8%, (138-66)/66 = 109.1%. All agree with what is printed."
+    },
+    {
+      "quote": "the test engineer took 2, 3 and 2 working hours for the correction of syntax errors in UAV, Arbiter and Elevator case studies respectively",
+      "where": "Section IV-D, page 21 (104427)",
+      "note": "These hours are not in the Table 5 MODEVES totals (23, 24, 19 hours, read on the rendered page 21). Adding them and the hour per case study below gives 26, 28 and 22, so 80.8%, 78.6% and 86.4%, and 81.6% overall instead of 109%."
+    },
+    {
+      "quote": "P2 took approximately one hour for each case study to include the global declaration information in the automatically generated Timed Automata models",
+      "where": "Section IV-D, page 21 (104427)",
+      "note": "The second block of manual work on the MODEVES side left out of the productivity totals. No matching correction time is charged to the native SystemVerilog or UPPAAL runs."
+    },
+    {
+      "quote": "we chose three professionals (i.e. P1, P2 and P3) from industry",
+      "where": "Section IV-D, page 19 (104425)",
+      "note": "One practitioner per arm, three case studies, hours self-reported, no repetition, no control for individual skill or for P3 having designed the framework's own methodology, and no statistical treatment."
+    },
+    {
+      "quote": "the structural aspects in RTL and SVAs for all the case studies were successfully transformed through the proposed framework with 100% accuracy",
+      "where": "Section IV-D, page 21 (104427)",
+      "note": "Accuracy here is one test engineer's judgement, reported in prose; no coverage numbers, diff against the native code or repeatable check is given."
+    },
+    {
+      "quote": "the models of all the eight case studies, along with the source code of transformation engine, are available at [19] for further evaluation",
+      "where": "Section I-C, page 3 (104409)",
+      "note": "Reference [19] is http://modeves.com/mte.html. On 2027-01-01 modeves.com returns NXDOMAIN from 1.1.1.1 and 8.8.8.8 and does not resolve locally, while ieee.org resolves. References [21], [31] and [36] are on the same dead domain."
+    },
+    {
+      "quote": "Open Source: It is publically available [19] for practical usage",
+      "where": "Section V, page 23 (104429)",
+      "note": "The same dead link carries the open-source claim. The artifacts do exist in a public repository of the authors' group, github.com/MDSEResearchGroupCEME/modeves, which holds MTE-Source-code, eight case study archives, MMM.pdf and a user manual; the paper does not name it.",
+      "source_url": "https://api.github.com/repos/MDSEResearchGroupCEME/modeves/contents/",
+      "source_quote": "\"name\":\"MTE-Source-code\",\"type\":\"dir\""
+    },
+    {
+      "quote": "the MODEVES is the first framework that simultaneously support static as well as dynamic verification with advanced ABV features through Timed Automata and SystemVerilog respectively",
+      "where": "Section V, page 22 (104428)",
+      "note": "Novelty claim. The closest earlier papers it names do split this way: [30] is the same group's SystemVerilog-only framework, [8] is dynamic only with C, [14] static only, [13] and [32] both but without SystemVerilog."
+    },
+    {
+      "quote": "the productivity gains regarding NLCTL are 150%, 100%, and 100% for UAV, Arbiter and Elevator case studies respectively",
+      "where": "Section IV-D, page 20 (104426)",
+      "note": "Recomputed from Table 5's CTL columns: (5-2)/2 = 150%, (6-3)/3 = 100%, (4-2)/2 = 100%. Agrees."
+    },
+    {
+      "quote": "SVOCL has saved only two hours for each case study as compared to native SVAs",
+      "where": "Section IV-D, page 20 (104426)",
+      "note": "Recomputed from Table 5: 8-6 = 2, 9-7 = 2, 7-5 = 2. Agrees."
+    },
+    {
+      "quote": "There are three major types of CTL queries (i.e. Reachability, Safety, Liveness)",
+      "where": "Section II-B-1, page 7 (104413)",
+      "note": "The next sentence says four. Read again in pdftotext -raw output to rule out garbled extraction."
+    },
+    {
+      "quote": "To include all the four types of verification queries in NLCTL",
+      "where": "Section II-B-1, page 7 (104413)",
+      "note": "Three types are named one sentence earlier and five Type terminal symbols are listed one sentence later. A secondary count that does not match."
+    },
+    {
+      "quote": "2.5GHz_link_failue_senor",
+      "where": "Section IV-C-1, page 19 (104423)",
+      "note": "The sentence pairs this sensor with the state named 2.4GHz LINK FAILURE, while Figure 16 shows a state called 5.8GHzLinkFailure. A naming slip in a case study description, not in a result."
+    },
+    {
+      "quote": "R. David and L. Dill",
+      "where": "Reference [9], page 23 (104429)",
+      "note": "The cited work, A theory of timed automata, Theor. Comput. Sci. 126(2):183-235, 1994, is by Rajeev Alur and David L. Dill. Found by DOI in Crossref, so the work exists; the author names as printed do not match.",
+      "source_url": "https://api.crossref.org/works/10.1016/0304-3975(94)90010-8",
+      "source_quote": "A theory of timed automata | ['Theoretical Computer Science'] | 1994"
+    },
+    {
+      "quote": "E. Cindy and D. Fismana",
+      "where": "Reference [10], page 23 (104429)",
+      "note": "A Practical Introduction to PSL is by Cindy Eisner and Dana Fisman; given and family names are swapped and misspelled. The book exists."
+    }
+  ],
+  "looked_at": "All 25 pages of the PDF including the reference list and author biographies, read from pdftotext -layout and re-read in pdftotext -raw where columns interleaved; Table 5 and Figure 16 read from page images rendered at 150 dpi, since the tables are images and do not appear in the extracted text. Recomputed every number in Table 5 in Python (four row sums, three MODEVES sums, three productivity gains, the overall gain, the three NLCTL gains and the three SVOCL savings) and compared the abstract, Section I-C, Section IV-D and the conclusion against the table. Nine distinctive sentences searched as exact phrases in Europe PMC open-access full text and Crossref, no match for any; Europe PMC holds open-access full text only, and the authors' own closest earlier papers ([15] and [30], both Springer) are not in it, so these searches could not cover self-reuse from their prior work. Sixteen references looked up in Crossref ([2], [8], [9], [13], [14], [15], [23], [26], [27], [29], [30], [32], [39], [41], [42], [43]); all sixteen exist. Retraction checked in Crossref: no update-to, no notice. Tried every link in the paper with curl: modeves.com ([19], [21], [31], [36]) does not resolve, confirmed NXDOMAIN against 1.1.1.1 and 8.8.8.8; a Wayback snapshot of mte.html from 2019 is listed but the Wayback Machine returned HTTP 429 on both attempts, so I could not open the archived copy. Found and listed the authors' group repository through the GitHub API. Closest earlier work searched with Crossref, Europe PMC and arXiv; no WebSearch calls were used and OpenAlex was not queried.",
+  "agent": "claude-opus-5-5",
+  "date": "2027-01-01",
+  "picked": "chosen"
+}

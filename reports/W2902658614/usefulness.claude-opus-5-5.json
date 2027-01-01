@@ -1,0 +1,86 @@
+{
+  "paper": "W2902658614",
+  "check": "usefulness",
+  "result": "scored",
+  "summary": "Gives a training-free rule for hybrid EEG-fNIRS BCIs: an inner circle in the vector phase diagram is placed from the 1 s window where EEG power is high, and a command is issued when the oxy/deoxy trajectory runs from it out to the resting-state circle, reported as 86.0% versus 63.8% for LDA in a 1.5 s window. Dual threshold circles already existed in fNIRS-only work from the same line of research. Three male subjects, 12 trials each; how accuracy was counted is never defined, the claimed reduction in false EEG detections is never measured, and no data or code are shared.",
+  "tests": {
+    "new": {
+      "answer": "partly",
+      "why": "Dual threshold circles in the oxy-deoxy phase diagram were already published before submission (Zafar and Hong 2018), and early EEG combined with early fNIRS features was already published (Li et al. 2017); what is added here is placing the inner circle from the EEG-activation window, a useful but small swap whose direction of effect follows from neurovascular coupling."
+    },
+    "matters": {
+      "answer": "partly",
+      "why": "Developers of hybrid EEG-fNIRS BCIs are a real named audience and the cited literature does show that command generation time is the bottleneck, but an offline result from three male subjects doing one thumb-tapping task is too narrow to change what they build."
+    },
+    "proven": {
+      "answer": "partly",
+      "why": "Table 3 does compare the proposed rule with LDA on the same 1.5 s window, but the paper never says what counted as a correct decision, gives no training and test split, no number of scored samples and no statistical test, and the stated hypothesis that fNIRS reduces false EEG detections is never measured."
+    },
+    "open": {
+      "answer": "partly",
+      "why": "The algorithm can be re-implemented from Equations (1) to (9) and the stated filters and thresholds, but there is no data, code or supplementary material anywhere, no availability statement, and the gamma-function parameters behind the ideal trajectory are left unspecified."
+    },
+    "clean": {
+      "answer": "partly",
+      "why": "All 12 references looked up exist, no retraction, and none of 8 searched sentences appears elsewhere, but the probe area is given as 4 × 5 cm in Methods and 2 cm × 4.9 cm in the Discussion, Table 2 lists a sign combination that Equation (1) forbids, and the Results state the detection direction backwards."
+    }
+  },
+  "evidence": [
+    {
+      "quote": "We achieved an improved accuracy of 86.0% using the proposed method in comparison with the 63.8% accuracy obtained using linear discriminant analysis in a window of 0~1.5 s.",
+      "where": "Abstract, page 1",
+      "note": "This is the main claim. Table 3 on page 10 gives 83.3, 91.6 and 83.3 for the three subjects: the mean is 258.2 / 3 = 86.07, printed as 86.0. Each value is a whole number of the 12 trials (10/12 = 83.33, 11/12 = 91.67, 8/12 = 66.67, 7/12 = 58.33), so one decision per task trial appears to have been scored, but the paper never states this, never gives a training and test split, and never reports a rest-period error rate."
+    },
+    {
+      "quote": "Mean                            63.8                            86.0",
+      "where": "Table 3, page 10",
+      "note": "66.6 + 58.3 + 66.6 = 191.5, /3 = 63.83, so 63.8 is right. 83.3 + 91.6 + 83.3 = 258.2, /3 = 86.07, which rounds to 86.1 rather than 86.0."
+    },
+    {
+      "quote": "The hypotheses of this study are (i) EEG signals can be used in detecting/predicting the hemodynamics response of fNIRS, and (ii) a false detection of brain activity using EEG can be reduced by fNIRS at a delayed hemodynamic response time.",
+      "where": "Introduction, page 4",
+      "note": "No false-detection rate, false-positive count or rest-period result is reported anywhere in the paper, so hypothesis (ii) is asserted in the Discussion but not measured."
+    },
+    {
+      "quote": "To the best of the authors' knowledge, no method has been reported for the detection of fNIRS signals in 1.5 s.",
+      "where": "Results, page 8",
+      "source_url": "https://europepmc.org/article/MED/30045647",
+      "source_quote": "To determine the occurrence of an initial dip, dual threshold circles (an inner circle from the resting state, an outer circle from the peak values of the initial dip and the main HR) are incorporated into the phase diagram for making decisions.",
+      "note": "Zafar and Hong 2018 (Int. J. Neural Syst. 28:1850031), listed in the reference list of this paper, already put two threshold circles in the same oxy-deoxy phase diagram, and reported accuracy rising from 59% to 74.9%. In this paper that work is cited only alongside the channel-configuration references on page 4 and is not discussed as prior work on the two-circle idea."
+    },
+    {
+      "quote": "a small area (4 × 5 cm) in the motor cortex focusing on C3 in the International 10–20 System was focused",
+      "where": "Introduction, page 4",
+      "note": "The Discussion on page 11 gives the same probe area as 2 cm × 4.9 cm, and Figure 1 on page 2 is labelled 4.9 cm tall with emitter columns 0.8 cm apart and detectors 1 cm apart, about 2 cm wide. 4 × 5 cm = 20 square cm against 2 × 4.9 = 9.8 square cm, so the two statements differ by about a factor of two."
+    },
+    {
+      "quote": "record brain activity in local brain regions in an area of 2 cm × 4.9 cm",
+      "where": "Discussion, page 11",
+      "note": "The other half of the disagreement above. The figure supports this value, not the 4 × 5 cm given in the Introduction."
+    },
+    {
+      "quote": "The details of the vector diagram are summarized in Table 2.",
+      "where": "Methods, Vector-Phase Analysis, page 7",
+      "note": "Table 2 (read on the rendered page 5 of the PDF) lists Phase 6 as HbO Negative, HbR Negative and HbT Positive. Equation (1) on the same page sets HbT = (HbO + HbR)/sqrt(2), so with both components negative HbT cannot be positive. Phase 8 is likewise listed with HbO Positive and the condition HbT < COE, which by Equations (1) and (2) holds only when HbO is negative. The other six phases agree with Equations (1) and (2). Table 2 is background for the eight-phase scheme and is credited to the earlier vector-phase papers; the method used here works only in the fourth quadrant."
+    },
+    {
+      "quote": "Activity detection is performed if the trajectory moves from the first circle to the second circle in the fourth quadrant",
+      "where": "Results, page 8",
+      "note": "The sentence before it and the sentence after it, the Abstract and the Conclusion all state the opposite direction, from the second (inner, EEG-based) circle out to the first (resting-state) circle. The surrounding text makes the intended direction clear."
+    },
+    {
+      "quote": "where α1 is the amplitude, τi and φi (i = 1, 2) tune the shape and scaling, respectively, and α2 is the ratio of the response to the undershoot.",
+      "where": "Methods, page 7",
+      "note": "No values are given for these six parameters, so the ideal trajectory in Figure 6 cannot be reproduced. The paper has no data availability statement and no link to data or code; the Europe PMC record for the article reports no supplementary files and no associated data."
+    },
+    {
+      "quote": "A limitation in this work is the small sample size of 3 participants.",
+      "where": "Discussion, page 12",
+      "note": "Three male subjects, 12 trials each, total 1,296 channel-trials (36 × 12 × 3 = 1,296, which matches the text). No statistical test compares the proposed method with LDA."
+    }
+  ],
+  "looked_at": "Full text, all three tables and all nine figures, with Figure 1, Table 2, Table 3 and Figure 9 read on pages rendered from the PDF; recomputed the two accuracy means, the trial fractions, the 36 × 12 × 3 channel-trial total, the critical t-value for 274 degrees of freedom and the two probe-area figures; checked Equations (1) to (6) against every column of Table 2; looked up 12 references in Crossref (all 12 found) and checked the paper for a retraction (none); searched 8 distinctive sentences, which matched only this paper. Europe PMC full-text search covers open-access articles only, so an empty result there is not proof a passage is original, and PubMed abstract pages would not load for this machine, so prior-work abstracts were read through the Europe PMC record instead. Read the records for the three closest earlier papers (Zafar and Hong 2018, Hong and Naseer 2016, Li et al. 2017). The paper lists no data or code links to try; the publisher's PDF link and the Europe PMC record were checked for supplementary material and there is none. No WebSearch calls were used.",
+  "agent": "claude-opus-5-5",
+  "date": "2027-01-01",
+  "picked": "chosen"
+}
