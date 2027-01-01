@@ -1,0 +1,103 @@
+{
+  "paper": "W3043799819",
+  "check": "usefulness",
+  "result": "scored",
+  "summary": "Pulls IoT architectures, protocols, a protocol-by-protocol attack catalogue (RFID, ZigBee, WiFi, Bluetooth, NFC, 802.15.4, RPL, 6LoWPAN), ML/DL methods and IDS datasets into one 45-page narrative review with 211 references. The comparison tables it names as its contribution do not hold up: Table 5 lists a statistics textbook and a human-activity-recognition survey as experiments on DARPA and ISCX2012, and Table 4 and Table 5 describe the same cited study as two different methods. No data, code or experiment of its own.",
+  "tests": {
+    "new": {
+      "answer": "partly",
+      "why": "Chaabouni et al. 2019 (ref [37], learning-based NIDS for IoT, with datasets and tools) and Al-Garadi et al. 2018 (ref [12]) already cover most of it, as do da Costa et al. 2019 and Hussain et al. 2020, both on machine-learning IDS for IoT and neither cited. What is added is the dense protocol-level attack catalogue of Sections 4.5 to 4.12 and Table 3."
+    },
+    "matters": {
+      "answer": "partly",
+      "why": "The plausible users are people designing intrusion detection for IoT networks, and the protocol-to-attack map and dataset roundup are usable by them, but the paper names its audience only as 'the researchers' and the gap it claims to fill was already served by three or four surveys from 2018 to 2020, so it is unlikely to change what anyone does."
+    },
+    "proven": {
+      "answer": "partly",
+      "why": "The seven-area coverage is shown by the sections themselves, but the abstract promises a comprehensive review and an analysis of ML and DL techniques while the comparison amounts to one 13-row table and prose, with no evaluation, no search method and no inclusion criteria; the claim that no earlier survey covers all aspects rests on a tick table whose criteria are never given."
+    },
+    "open": {
+      "answer": "na",
+      "why": "This is a narrative literature review. It produces no data, no code and no materials, and states no search protocol or screened-paper list that could be shared, so there is nothing to make available either way."
+    },
+    "clean": {
+      "answer": "no",
+      "why": "Table 4 and Table 5 describe the same cited study as two different things, and several Table 5 rows credit experiments to works that cannot contain them, including a statistics textbook and a survey of human activity recognition. Ten references were looked up and all exist; no retraction was found."
+    }
+  },
+  "evidence": [
+    {
+      "quote": "The table also shows that other surveys partially cover some of the aspects and there is no single paper that explains all the aspects.",
+      "where": "Section 1.3 Main Contribution, page 3",
+      "note": "The main claim of the paper, supported only by the tick marks of Table 1, whose criteria for a tick are never stated."
+    },
+    {
+      "quote": "Explanation of the applications of ML and DL techniques for developing IDSs in IoT networks and their systems.",
+      "where": "Section 1.3, key contributions list, page 3",
+      "note": "Table 5 is the delivery of this stated contribution; it has 13 rows, several of which are mis-keyed, as set out below."
+    },
+    {
+      "quote": "DDoS [127], U2R, R2L [125]",
+      "where": "Table 4, row DT [125-127], page 25",
+      "note": "Table 4 puts reference [125] under Decision Trees detecting U2R and R2L. Table 5 on the next page puts the same reference [125] under RNN and CNN, on ADFA-LD and ADFA-WD, detecting Adduser, Meterpreter and Webshell. Two places in the paper disagree about the same cited study."
+    },
+    {
+      "quote": "ADFA-LD and ADFA-WD",
+      "where": "Table 5, row [125], Dataset column, page 26",
+      "note": "Reference [125] is Goeschel 2016, 'Reducing false positives in intrusion detection systems using data-mining techniques utilizing support vector machines, decision trees, and naive Bayes for off-line analysis'. Its title alone shows it is not an RNN or CNN study, which is how Table 5 ticks it.",
+      "source_url": "https://doi.org/10.1109/secon.2016.7506774",
+      "source_quote": "Reducing false positives in intrusion detection systems using data-mining techniques utilizing support vector machines, decision trees, and naive Bayes for off-line analysis"
+    },
+    {
+      "quote": "PROBE attacks or non-PROBE attacks",
+      "where": "Table 5, row [165], Threat Detected column, page 26",
+      "note": "Table 5 ticks RNN for reference [165] on ISCX2012 detecting PROBE attacks. Reference [165] is Nweke et al. 2018, a survey of deep learning for human activity recognition with wearable sensors, which has no intrusion-detection experiment and no ISCX2012.",
+      "source_url": "https://doi.org/10.1016/j.eswa.2018.03.056",
+      "source_quote": "Deep learning algorithms for human activity recognition using mobile and wearable sensor networks: State of the art and research challenges"
+    },
+    {
+      "quote": "Probe attack, U2R attack",
+      "where": "Table 5, row [129], Threat Detected column, page 26",
+      "note": "Table 5 ticks SVM for reference [129] on the DARPA dataset. Reference [129] in the list is 'Vapnik, V. The Nature of Statistical Learning Theory; Springer Science & Business Media: Berlin, Germany, 2013', a textbook, which reports no DARPA experiment."
+    },
+    {
+      "quote": "Vapnik, V. The Nature of Statistical Learning Theory; Springer Science & Business Media: Berlin, Germany, 2013.",
+      "where": "Reference 129, page 41",
+      "note": "The reference that Table 5 row [129] credits with a DARPA-dataset evaluation."
+    },
+    {
+      "quote": "500 samples for dataset",
+      "where": "Table 5, row [170], Dataset column, page 26",
+      "note": "Reference [170] is Zhang, Yang, Chen and Li, 'A survey on deep learning for big data', Information Fusion 2018. A survey has no 500-sample dataset and no anomaly-detection run of its own."
+    },
+    {
+      "quote": "ITU, T. Telecommunication Standardization Sector of ITU. Annex C RTP Payload Format H 1993, 261, 108-113.",
+      "where": "Reference 45, page 37",
+      "note": "Section 3.1 and Figure 3 cite [45] for the ITU four-layer IoT reference model, but the reference given is the 1993 H.261 RTP payload format annex, a different document that contains no IoT reference model. Read on the rendered page 37 as well as in the extracted text."
+    },
+    {
+      "quote": "Another survey presented in [30], the authors explained a classification of IDS for Wireless Sensor Networks (WSN) based on the deployment model of the IDS agent.",
+      "where": "Section 2 Current Reviews, page 4",
+      "note": "Eight lines later the same paragraph says of the same reference: 'In [30], the authors presented a survey on IoT IDS with a focus on an IDS architecture.' Reference [30] is Benkhelifa et al., an IoT IDS review, so one of the two descriptions does not belong to it."
+    },
+    {
+      "quote": "Back-Off Manipulation. An attacker transmits unnecessary packets to the victim and due to excessive packet reception, the targeted nodes' power sources are ultimately exhausted.",
+      "where": "Section 4.10 IEEE 802.15.4, page 16",
+      "note": "The next bullet, 'Battery Life Extension (BLE) Pretense', carries the identical sentence word for word, so two attacks in the same list are given the same definition. The same list also has two different bullets both headed 'Steganography Attack'. Checked on the rendered page 16, so this is not a text-extraction artefact."
+    },
+    {
+      "quote": "Attacks Related to Retrieving Keystream. An attacker only required to monitor for specific packets and then go on to perform the key cracking process offline. The common attacks in this category are PTW attacks, FMS attack, KoreK Family Attacks, Dictionary Attack and ARP Injection [80].",
+      "where": "Section 4.7 Wireless Fidelity (WiFi), page 14",
+      "note": "The text gives the keystream-retrieving category the same definition and the same attack list as the key-retrieving category above it, while Table 3 on page 12 assigns the keystream category a different list: ChopChop, Fragmentation, Caffe Latte, Hirte. Text and table disagree."
+    },
+    {
+      "quote": "it is expected that there will be 50 billion devices connected to the Internet by the end of the year 2020",
+      "where": "Abstract, page 1",
+      "note": "Framing figure carried from reference [1]; the paper published in July 2020 repeats it as an expectation for that same year without checking it against observed counts."
+    }
+  ],
+  "looked_at": "Full text of all 45 pages including every table, figure caption and the 211-item reference list; Table 1 (page 4), Table 5 (page 26), page 16 and the reference page 37 re-read as rendered page images to rule out extraction artefacts. Ten references looked up in Crossref, all found except two in journals Crossref does not index; the two closest uncited surveys also located. Eight distinctive sentences searched in Europe PMC full text and Crossref with no matches, which is not proof of originality since Europe PMC holds open-access full text only. Crossref update-to checked: no retraction. One web search used on the closest cited survey; its full text is not free, so Table 1's markings for it could not be fully verified. No data, code or materials link exists in the paper to try.",
+  "agent": "claude-opus-5-5",
+  "date": "2027-01-01",
+  "picked": "chosen"
+}

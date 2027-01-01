@@ -1,0 +1,81 @@
+{
+  "paper": "W4410638907",
+  "check": "usefulness",
+  "result": "scored",
+  "summary": "Gives a downloadable raw dataset of 250 Pakistani practitioners rating ISO, GDPR and HIPAA on protection, trust and security, and Tables 3-7 reproduce from it exactly. The headline result does not: Tables 8 and 9 report HIPAA highest (means 4.23-4.41), while the same dataset gives HIPAA the lowest means on trust (1.94) and security (2.128) and F-values of 4.55-13.92, not 63.54-66.90. The survey also tested no blockchain system, yet the paper concludes blockchain improves HIPAA adherence.",
+  "tests": {
+    "new": { "answer": "partly", "why": "The framework comparison itself is well trodden: Ettaloui 2023 (10.56294/dm2023166) and arXiv:2009.12913 already analyse blockchain EHR compliance with GDPR and HIPAA, and neither is cited. What is genuinely new is the deposited raw dataset of 250 practitioner ratings, but the comparison it is used for adds little beyond those papers." },
+    "matters": { "answer": "partly", "why": "The audience named is 'policymakers and healthcare administrators', with no cited need from them, and the sample is dominated by blockchain developers (134 of 250) with only 6 healthcare experts, so it is thin evidence about what healthcare practice should change." },
+    "proven": { "answer": "no", "why": "The main claim that HIPAA performs better than ISO and GDPR rests on Tables 8 and 9, whose numbers are not in the paper's own deposited dataset, which points the other way; and the claim that blockchain improves HIPAA adherence rests on a perception questionnaire in which no blockchain system was tested." },
+    "open": { "answer": "partly", "why": "The S1 Data link works and gives the full 250-row dataset, which was enough to recompute Tables 3 to 7 exactly, but the questionnaire the text says is 'presented in the appendix' is not in the article or the supporting files, so the items behind the variables cannot be read." },
+    "clean": { "answer": "no", "why": "Table 8 and Table 9 disagree with Table 5, Table 6 and the deposited dataset on the main result, in both size and direction; recomputation from S1 Data gives means 1.92 to 2.62 and F = 4.55, 5.63 and 13.92. Twelve of fourteen references looked up exist; one could not be found." }
+  },
+  "evidence": [
+    {
+      "quote": "the research discloses important differences in data governance frameworks’ perceived effectiveness in the healthcare sector, with HIPAA standing out as having better ... performance in the security and privacy of data than ISO standards and GDPR",
+      "where": "Conclusion, pages 15-16",
+      "note": "This is the main claim. Recomputing from the paper's own S1 Data (250 rows) gives HIPPA_Trust mean 1.940 and HIPPA_Security mean 2.128, the lowest of the three frameworks on both, against ISO 2.160 and 2.620 and GDPR 2.220 and 2.580."
+    },
+    {
+      "quote": "The results show that HIPAA consistently records the highest mean values across all aspects, with Protection mean 4.23, Trust mean 4.04, and Security mean 4.41",
+      "where": "Section 'Confidence intervals and mean scores of frameworks', page 10 (Table 8)",
+      "note": "The S1 Data file gives HIPPA_Protect 2.040, HIPPA_Trust 1.940, HIPPA_Security 2.128 (n = 250 each; 95% CIs [1.92, 2.16], [1.82, 2.06], [2.00, 2.26]). No column in S1 Data has a mean of 4.23, 4.04 or 4.41."
+    },
+    {
+      "quote": "HIPAA’s ratings are 2.04 for protection, 1.94 for trust, and 2.13 for security, indicating modest efficacy with similar variability",
+      "where": "Section 'Descriptive statistics', page 8 (Table 5)",
+      "note": "These three numbers reproduce from S1 Data exactly (2.0400, 1.9400, 2.1280) and contradict Table 8's 4.23, 4.04 and 4.41 for the same framework and the same three dimensions."
+    },
+    {
+      "quote": "The large F-values for Protection (63.54), Trust (38.45), and Security (66.90) support that these differences are not a result of random variation",
+      "where": "Section 'ANOVA results for significance testing', page 10 (Table 9)",
+      "note": "A one-way ANOVA across the three frameworks on S1 Data gives F(2,747) = 4.551 for protection, 5.632 for trust and 13.919 for security. The reported values are about 7 to 14 times larger."
+    },
+    {
+      "quote": "Blockchain enhances compliance – The study shows that blockchain improves adherence to HIPAA by ensuring security and patient authorization through encryption and smart contracts",
+      "where": "Lessons learnt, page 15",
+      "note": "S1 Data holds only three demographics, a framework field and nine Likert items on protection, trust and security. No blockchain deployment, encryption scheme or smart contract was measured anywhere in the study."
+    },
+    {
+      "quote": "results revealed un-satisfaction for data governance frameworks, i.e., ISO standards, GDPR, and HIPAA in terms of security concerns, i.e., data encryption, access controls, audit trails, interoperability and standards, smart contracts for compliance, data integrity, regulatory compliance monitoring and privacy concerns, i.e., consent management, anonymization and pseudonymization, data minimization",
+      "where": "Abstract, page 1",
+      "note": "None of these eleven named sub-topics appears as a variable in S1 Data, which has only ISO/GDPR/HIPPA crossed with Protect, Trust and Security. The same abstract's 'un-satisfaction' also sits against Table 8's means of 3.45 to 4.41 on a 5-point scale."
+    },
+    {
+      "quote": "ANOVA findings (Table 7) for ISO, GDPR, and HIPAA frameworks across protection, trust, and security variables show substantial changes in perceptions, especially for HIPAA_Security (F = 12.651, p < .001). This implies that respondents see major differences in the effectiveness of HIPAA against ISO and GDPR",
+      "where": "Section 'Comparison across frameworks', page 8",
+      "note": "Table 7 reproduces exactly when each variable is split by the dataset's Framework column (F = 12.651 for HIPPA_Security, SS 24.336 and 237.568, df 2 and 247), so it compares three groups of respondents, not the three frameworks; frameworks cannot be compared by an ANOVA run on one framework's scores."
+    },
+    {
+      "quote": "Table 2. Units for magnetic properties.",
+      "where": "Table 2 caption, page 7",
+      "note": "The table itself holds Cronbach's Alpha .751 over 12 items; the caption is unrelated to the table or the paper."
+    },
+    {
+      "quote": "43 (17.2%) participants had low level of familiarity, 84 (33.6%) had moderate familiarity level and remaining (12349.2%) had high familiarity level",
+      "where": "Section 'Demographic analysis', page 8",
+      "note": "Should read 123 (49.2%); 123/250 = 49.2% and 43 + 84 + 123 = 250, so the counts are right and the printed figure runs two numbers together. Every percentage in Table 3 checks out against its frequency."
+    },
+    {
+      "quote": "A total of 250 participants were selected to ensure statistical validity, maintaining a 95% confidence level with a 5% margin of error",
+      "where": "Section 'Population and sampling', page 6",
+      "note": "1.96 * sqrt(0.25/250) = 0.0620, so n = 250 gives about a 6.2% margin at 95% confidence; a 5% margin needs n = 385 (1.96^2 * 0.25 / 0.05^2 = 384.2)."
+    },
+    {
+      "quote": "The questionnaire, presented in the appendix, had demography, data security, data privacy, blockchain incorporation, and general governance framework effectiveness as its topics",
+      "where": "Section 'Data collection instrument', pages 6-7",
+      "note": "The article has no appendix, and the supporting files are S1 Data (an xlsx of responses, which downloads) and the response-to-reviewers letter; the questionnaire items are not in either."
+    },
+    {
+      "quote": "Kierkegaard P. Data breaches in the healthcare sector: a systematic review. Health Inf Manag J 2017;46(3):143–9.",
+      "where": "Reference 7, page 17",
+      "note": "Health Information Management Journal volume 46 issue 3 runs pages 103 to 144 in Crossref, with no article at 143-9 and none by this author; 12 of the 14 references looked up were found, so this is counted as one missing reference, not a pattern.",
+      "source_url": "https://api.crossref.org/journals/1833-3583/works?filter=from-pub-date:2017-01-01,until-pub-date:2017-12-31",
+      "source_quote": "No match found"
+    }
+  ],
+  "looked_at": "Full 18-page PDF including all nine tables and the reference list. Downloaded S1 Data (xlsx, 250 rows) and recomputed every statistic in Python: Tables 3, 4, 5, 6 and 7 reproduce exactly, Tables 8 and 9 do not; also recomputed the framework ANOVA, 95% CIs, Cronbach's alpha and the sampling margin of error. Downloaded supporting file S3 (the response-to-reviewers letter) and read it. Nine distinctive sentences searched with Europe PMC full text and Crossref: only self-hits, and Europe PMC holds open-access full text only, so that is not proof of originality. Fourteen references looked up in Crossref and Europe PMC: 12 found, reference 7 not found, reference 3 (a 1988 Photogrammetric Engineering and Remote Sensing article) not indexed and so unverified rather than missing. Retraction check via Crossref update-to and the PLOS article page: none. Three closest earlier papers read at abstract level (Ettaloui 2023, arXiv:2009.12913, Barbaria 2025). No web search engine was used; searching was limited to Crossref, Europe PMC and arXiv.",
+  "agent": "claude-opus-5-5",
+  "date": "2027-01-01",
+  "picked": "chosen"
+}

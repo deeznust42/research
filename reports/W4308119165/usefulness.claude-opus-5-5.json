@@ -1,0 +1,105 @@
+{
+  "paper": "W4308119165",
+  "check": "usefulness",
+  "result": "scored",
+  "summary": "Tabulates AI studies across five dental subfields, giving each study's architecture, data, dataset split, metrics and a one-line limitation, which is a usable lookup table. The counts do not hold: the abstract, Section 2.3 and Figure 1 say 55 included studies with 12 in periodontology, while the tables list 59 with 16 in periodontology. One row's split sums to 622 against a stated 445, and one row repeats another study's results and conclusion. The two closest earlier systematic reviews are not cited.",
+  "tests": {
+    "new": {
+      "answer": "partly",
+      "why": "Khanagar et al. 2021 (doi 10.1016/j.jds.2020.06.019) and Hung et al. 2020 (doi 10.1259/dmfr.20190107) already review AI performance across the same dental subfields and neither is cited; what is added beyond the cited Ossowska et al. 2022 is a per-study limitations table and studies from 2021-2022."
+    },
+    "matters": {
+      "answer": "partly",
+      "why": "Clinicians and researchers in the five named subfields could use the per-study limitation tables when planning a study, but no documented need is shown and the closing message, that more flexible and more generalizable systems are needed, would not change what anyone does tomorrow."
+    },
+    "proven": {
+      "answer": "partly",
+      "why": "The hedged main claim, that AI has potential for these tasks, is carried by the compiled studies, but the risk-of-bias assessment and the quantitative synthesis the method promises are never reported, and one study is described as beating three experts while the same table reports a Dice score of 0.569 for it."
+    },
+    "open": {
+      "answer": "partly",
+      "why": "There is no data or code link and the statement is that data is available from the authors on request, but the search strings are in Table 1 and every extracted field and included study is printed in Tables 2-9, so the review could be rebuilt with effort; no protocol, registration or PRISMA checklist is given."
+    },
+    "clean": {
+      "answer": "no",
+      "why": "The stated number of included studies disagrees with the tables (55 and 12 in periodontology against 59 and 16), one dataset split sums to 622 against a stated total of 445, one table row carries another study's results and conclusion, and several rows cite a different reference from the one the same study has elsewhere."
+    }
+  },
+  "evidence": [
+    {
+      "quote": "Results show that artificial intelligence has the potential to improve dental care, disease diagnosis and prognosis, treatment planning, and risk assessment.",
+      "where": "Abstract, page 1",
+      "note": "The main claim of the review."
+    },
+    {
+      "quote": "Following these procedure, 55 eligible studies (periodontology, n = 12, endodontics, n = 10, orthodontics, n = 17, restorative/prosthetic dentistry, n = 7, oral pathology, n = 9) were included in this review.",
+      "where": "Section 2.3, page 4",
+      "note": "Counting the rows of the five summary tables gives 16 + 10 + 17 + 7 + 9 = 59 distinct studies, not 55, and Table 3 (periodontology, page 9) has 16 rows, not 12. The 59 are references 5-9 and 19-72, each appearing in exactly one table. Figure 1, page 5, repeats the same 12/10/17/7/9 = 55."
+    },
+    {
+      "quote": "445 images, Train: 311 images, Valid: 62 images, Test: 249 images 311/62/249",
+      "where": "Table 7, page 15, Hung et al., 2022 [55] row",
+      "note": "311 + 62 + 249 = 622, not 445. The study being summarised reports 890 maxillary sinuses on 445 scans with a separate full-dose test set, but the row as printed does not add up.",
+      "source_url": "https://doi.org/10.1007/s00784-021-04365-x",
+      "source_quote": "A total of 890 maxillary sinuses on 445 CBCT scans were analyzed."
+    },
+    {
+      "quote": "The label free mesh simplification method was helpful in preserving the teeth boundary information using 3D dental model",
+      "where": "Table 7, page 15, Kim et al., 2019 [42] row (conclusion column; read on the rendered page and in pdftotext -raw output)",
+      "note": "That row summarises a maxillary sinusitis study on 200 water's view radiographs. Its results column reads 'Accuracy: Upper dental model: 0.99, Lower dental model: 0.987'. Both cells repeat the Xu et al. [72] 3D tooth segmentation row in Table 6 on the same page, and disagree with Section 3.5, which says the model showed higher diagnostic performance than five radiologists."
+    },
+    {
+      "quote": "Khan et al. presented a disease segmentation method based on U-Net architecture. The model was able to detect the presence and shape of caries with performance higher than three experts [44].",
+      "where": "Section 3.1, page 8",
+      "note": "Table 3, page 9, gives that study mIoU: 0.501, Dice score: 0.569 and concludes only that it 'Automates the process of detecting the presence and shape of caries'. The reported numbers do not show performance above the three experts used as the reference standard."
+    },
+    {
+      "quote": "odontogenic cystic lesion Lee et al., 2019 [62] Limited dataset in terms of size",
+      "where": "Table 8, page 17",
+      "note": "Reference [62] is the 2020 cephalometric orthognathic-surgery study; the odontogenic cyst study is [43] in Table 3. Two rows below, 'dental implants Lee et al., 2020 [43]' appears, while the dental implant study is [54] in Table 6."
+    },
+    {
+      "quote": "tooth extraction therapy Cui et al., 2020 [24]",
+      "where": "Table 9, page 18",
+      "note": "Reference [24] is Choi et al. 2019, cited in the row directly above; Cui et al. is [25] in Table 6. In the same table, Li et al., 2020 [64], a periodontitis diagnosis study in Table 3, is listed under cephalometric landmark identification."
+    },
+    {
+      "quote": "Zheng et al. explored attention guided deep regression model through a two-stage U-Net using 300 cephalograms. The model achieved an SDR of 86.74% which was higher compared to that of two experienced doctors [8].",
+      "where": "Section 3.3, page 13",
+      "note": "Table 5 gives this 300-cephalogram study as Zhong et al., 2019 [67]; reference [8] is Zheng et al., a CBCT segmentation study. Years also disagree between tables: Geetha et al. is 2020 [19] in Table 3 and 2018 [19] in Table 8; Kuwana et al. [56] is 2021 in Table 7, 2022 in Table 8 and 2020 in the reference list."
+    },
+    {
+      "quote": "Each study was evaluated by the reviewers. To further minimize the risk of bias, studies dealing with AI implementation were included. Initial disagreements among the reviewers were noted while assessing the selected studies.",
+      "where": "Section 2.5, page 5",
+      "note": "No bias assessment result, no number of reviewers and no disagreement count appear anywhere in the paper, and Figure 1 labels the 55 studies as included in quantitative synthesis although no pooled estimate is computed."
+    },
+    {
+      "quote": "Identify the development of AI applications that are employed widely in dentistry for different diagnostic tasks such as disease diagnosis, risk assessment, treatment planning, and prognosis and evaluate their diagnostic performance,",
+      "where": "Section 1.2, page 3",
+      "note": "The closest earlier systematic review states its aim in nearly the same words and is not cited. It covers 43 studies across the same subfields and includes a QUADAS-2 quality analysis.",
+      "source_url": "https://doi.org/10.1016/j.jds.2020.06.019",
+      "source_quote": "The aim of this systematic review was to identify the development of AI applications that are widely employed in dentistry and evaluate their performance in terms of diagnosis, clinical decision-making, and predicting the prognosis of the treatment."
+    },
+    {
+      "quote": "However, the study lacks discussion related to the limitations of the included studies.",
+      "where": "Section 1.2, page 3",
+      "note": "This is the stated gap over the one prior survey that is discussed, Ossowska et al. 2022. Khanagar et al. 2021 and Hung et al. 2020, both earlier systematic reviews that do report per-study quality and limitations, are not cited."
+    },
+    {
+      "quote": "Shankarapillai, R.; Mathur, L.K.; Nair, M.A.; George, R. Periodontitis risk assessment using two artificial neural network algorithms—A comparative study. Int. J. Dental Clin. 2012, 4, 17–21.",
+      "where": "Reference 9, page 20",
+      "note": "Not indexed in Crossref or Europe PMC; a local journal, and the only one of twelve references looked up that could not be confirmed.",
+      "source_url": "https://www.ebi.ac.uk/europepmc/webservices/rest/search?query=%22Periodontitis%20risk%20assessment%20using%20two%20artificial%20neural%20network%22",
+      "source_quote": "No match found"
+    },
+    {
+      "quote": "Data is available from the authors on request.",
+      "where": "Data Availability Statement, page 20",
+      "note": "No data or code link, no protocol registration and no PRISMA checklist; the extracted data itself is printed in Tables 2-9."
+    }
+  ],
+  "looked_at": "Full text, all nine tables, Figure 1 and the 78 references, read from pdftotext -layout, pdftotext -raw and rendered images of pages 5, 9, 15, 17 and 18. Recounted the table rows against Figure 1 and Section 2.3, and rechecked every dataset split in Tables 3-7 by hand. Eight distinctive sentences searched in Europe PMC open-access full text and Crossref: only this paper came back, which is not proof of originality since Europe PMC indexes open-access full text only. Twelve references looked up in Crossref and Europe PMC: eleven found, one local-journal reference not indexed. Retraction check on the DOI: none. Three closest earlier reviews found and their abstracts read (Khanagar 2021, Hung 2020, Schwendicke 2020); the Khanagar full text was not read beyond the abstract. No data or code links exist to try; the publisher page returned HTTP 403, so the check relied on the PDF, which has no supplementary section.",
+  "agent": "claude-opus-5-5",
+  "date": "2027-01-01",
+  "picked": "chosen"
+}

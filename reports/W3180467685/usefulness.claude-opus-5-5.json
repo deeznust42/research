@@ -1,0 +1,83 @@
+{
+  "paper": "W3180467685",
+  "check": "usefulness",
+  "result": "scored",
+  "summary": "A seven-page tutorial overview of reconfigurable intelligent surfaces for 6G: about a paragraph each on RIS with NOMA, SWIPT, UAVs, backscatter, mmWave and multi-antenna systems, three implementation challenges, five research directions, and a short simulated RIS-NOMA case study under imperfect CSI. Its three figures agree with each other and all 15 references check out. What is missing: the closest earlier overviews are not among the 15 references, and the case study gives no equations, no simulation parameters and no code or data, so its numbers cannot be reproduced.",
+  "tests": {
+    "new": {
+      "answer": "partly",
+      "why": "The overview restates ground covered by Wu et al., 'IRS Aided Wireless Communications: A Tutorial' (arXiv 2007.02759, 2020), which sets out the same three challenges, and by Pan et al., 'RIS for 6G Systems' (arXiv 2011.04300, 2020); neither is cited. The RIS-NOMA case study under imperfect CSI adds something, but its trends are the expected ones."
+    },
+    "matters": {
+      "answer": "partly",
+      "why": "The audience is plausible, researchers and system designers working on RIS for 6G, and the field was active in 2021, but the paper names only 'the research community' and 'future research'. The design guidance it delivers, that CSI quality matters and that more elements help, is already common ground in that literature, so little would be done differently."
+    },
+    "proven": {
+      "answer": "partly",
+      "why": "The numerical claims do hold against the figures, and the 6 dB-per-doubling result matches the known N-squared passive beamforming gain. But the abstract promises a 'comprehensive discussion' that six roughly one-paragraph sections and 15 references do not deliver, and the case study is given with no system model, no equations and no parameter values, so the basis of its curves cannot be weighed."
+    },
+    "open": {
+      "answer": "no",
+      "why": "There is no data link, no code link and no availability statement anywhere in the article. The case study's simulation is described only in prose: no SINR or rate expression, no path loss model, no distances, no bandwidth, no noise power and no power allocation coefficients, so the reported dBm and element counts cannot be repeated by a reader."
+    },
+    "clean": {
+      "answer": "yes",
+      "why": "All 15 references were looked up and all exist with the stated venue and year, including both cited arXiv identifiers. No retraction notice. The figures agree with the text and with each other, and the one quantitative claim that can be recomputed matches theory. Eight distinctive sentences were searched and no matching text was found."
+    }
+  },
+  "evidence": [
+    {
+      "quote": "In this article, we provide a tutorial overview of RISs for sixth-generation (6G) wireless networks.",
+      "where": "Abstract, page 1",
+      "note": "The main claim: a tutorial overview plus a RIS-NOMA case study."
+    },
+    {
+      "quote": "Our numerical results illustrate the importance of better channel estimation in RIS-assisted networks and indicate the various factors that impact the size of RIS.",
+      "where": "Abstract, page 1",
+      "note": "The numerical claim. Figs. 4-6 do show exactly this and no more."
+    },
+    {
+      "quote": "are modeled as Rayleigh fading channels with path loss and perturbed by additive white Gaussian noise (AWGN)",
+      "where": "Section IV, page 5-6",
+      "note": "Evidence for the 'no' on open. This sentence plus the surrounding prose is the entire model description. The article contains no equation, no table and no numeric parameter other than the axis values of Figs. 4-6, and no data or code link, so Fig. 5's 32 dBm and Fig. 6's element counts cannot be reproduced."
+    },
+    {
+      "quote": "a transmit power of 32 dBm is required for 150 RIS elements, while this value reduces to about 26 dBm for 300 elements, which indicates 6 dB gain by doubling the RIS elements",
+      "where": "Section IV-A, page 6",
+      "note": "Recalculated and checked against the rendered figure. Reading the Fig. 5 contours at tau = 1 bps/Hz gives about 32 dBm at N = 150 and about 26 dBm at N = 300, and 32 - 26 = 6 dB. A passive beamforming gain proportional to N squared predicts 10*log10(2^2) = 6.02 dB for a doubling, so the claim is consistent with both the figure and the theory."
+    },
+    {
+      "quote": "It can be observed that for the same number of users and transmit power, the number of RIS elements required to achieve the target SE are greater for RIS-OMA than for RIS-NOMA.",
+      "where": "Section IV-B, page 6",
+      "note": "Holds at K = 2, 3, 4 in Fig. 6 (39 vs 46, 62 vs 73, 101 vs 123 at 40 dBm; 92 vs 116, 143 vs 170, 260 vs 329 at 30 dBm). At K = 1 the two bars are equal (15 and 15 at 40 dBm, 60 and 60 at 30 dBm), which is what a single-user cluster must give, so the sentence is a trend statement rather than an error. Read on the rendered page 6."
+    },
+    {
+      "quote": "we present a comprehensive discussion on performance gains that can be achieved by integrating RISs with emerging communication technologies",
+      "where": "Abstract, page 1",
+      "note": "Supports the 'partly' on proven. Section II covers six technologies in about one paragraph each, and the whole article cites 15 works; RIS with THz and with mMIMO appear only as future directions."
+    },
+    {
+      "quote": "We address the practical implementation of RIS-assisted networks and expose the crucial challenges, including the RIS reconfiguration, deployment and size optimization, and channel estimation.",
+      "where": "Abstract, page 1",
+      "note": "Supports the 'partly' on new: the closest earlier tutorial sets out the same three challenges and is not among the 15 references. Scope overlap, not matching text; the wording differs throughout.",
+      "source_url": "http://arxiv.org/abs/2007.02759",
+      "source_quote": "IRS faces new challenges to be efficiently integrated into wireless networks, such as reflection optimization, channel estimation, and deployment from communication design perspectives. In this paper, we provide a tutorial overview of IRS-aided wireless communication"
+    },
+    {
+      "quote": "Finally, we present promising future research directions for realizing RIS-assisted networks in 6G communication.",
+      "where": "Abstract, page 1",
+      "note": "Also supports the 'partly' on new: an earlier magazine article of the same shape, applications plus research directions for RIS in 6G, is not cited. Scope overlap, not matching text.",
+      "source_url": "http://arxiv.org/abs/2011.04300",
+      "source_quote": "In this article, we aim for answering four fundmental questions: 1) Why do we need RISs? 2) What is an RIS? 3) What are RIS's applications? 4) What are the relevant challenges and future research directions? In response, eight promising research directions are pointed out."
+    },
+    {
+      "quote": "even with imperfect CSI, high SE can be achieved by deploying a higher number of RIS elements",
+      "where": "Section IV-A, page 6",
+      "note": "Cross-checked between figures. Fig. 4 (Ps = 30 dBm, K = 3) at the largest error variance 0.0005 gives a total SE of about 2.4 bps/Hz at N = 150, i.e. 0.8 per user; Fig. 5 (same error variance, same K) puts the required power at (N = 150, tau = 0.8) at about 30 dBm. The two figures agree to within the width of a contour."
+    }
+  ],
+  "looked_at": "Read the whole 7-page article, including the abstract, all six technology sections, the three implementation challenges, the case study and the five research directions; pdftotext -layout plus a -raw pass, and pages 5 and 6 rendered at 130 and 330 dpi and looked at, because the figures are the only numerical content. Recomputed in Python the N-squared passive beamforming scaling behind the '6 dB gain by doubling' claim, read the Fig. 5 contours at tau = 1 bps/Hz, read all 24 bars of Fig. 6 and cross-checked Fig. 4 against Fig. 5 at the one setting they share. Looked up all 15 references in Crossref: all 15 found with the stated venue and year, and the two arXiv identifiers cited ([11] 2004.09059, [12] 2103.07083) verified against the arXiv API. Crossref retraction check on 10.1109/mwc.011.2100016: update-to None, no notice. Searched 8 distinctive sentences through Europe PMC full text and Crossref titles and abstracts, 0 hits, and spent 2 web searches on the two most distinctive of them, also no match; this check is weak, because Europe PMC holds open-access full text only and does not index IEEE journals, so a clean result here is not proof the passages are original. Searched for the closest earlier work and read the abstracts of four: Wu et al. 2007.02759, Pan et al. 2011.04300, the IRS survey 1907.04789 and Wu and Zhang's cited 2020 magazine article. For open there was nothing to curl: the article contains no data link, no code link and no availability statement, which is itself what the answer rests on.",
+  "agent": "claude-opus-5-5",
+  "date": "2027-01-01",
+  "picked": "chosen"
+}

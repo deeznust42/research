@@ -1,0 +1,71 @@
+{
+  "paper": "W2732922352",
+  "check": "usefulness",
+  "result": "scored",
+  "summary": "Gives a stakeholder onion model of smart city roles and a layered design (SSServProv) that names where authentication, XACML authorisation, anonymisation and confidentiality would sit, plus printable Scyther models of two protocols. The abstract's end-to-end guarantees are not tested: only two protocols are model-checked in isolation, the paper states that chaining the components is an assumption, no authorisation test appears, and in the published models the values whose secrecy is claimed are generated inside the role that claims them.",
+  "tests": {
+    "new": {
+      "answer": "partly",
+      "why": "Against the closest earlier work it cites and that I read (Martinez-Balleste 2013 5D privacy model, Elmaghraby 2014 interaction model, the SMARTIE and IoT-A architectures), the fresh part is the stakeholder onion model and the victim-and-attacker framing; the mechanisms are standard XACML RBAC, SAML and a certificate protocol the paper calls an extension of FIPS-196."
+    },
+    "matters": {
+      "answer": "partly",
+      "why": "It names real users (city councils running open data platforms, registered service providers, and the Smarticipate and IES Cities pilots) but offers a component diagram and two verified protocols, which is too thin to change what those teams build."
+    },
+    "proven": {
+      "answer": "no",
+      "why": "The abstract promises end-to-end security and privacy and says authorisation was tested, while Section 5 verifies only two protocols, shows no authorisation test, and Section 5.4 says chaining the components into a workflow is an assumption."
+    },
+    "open": {
+      "answer": "partly",
+      "why": "Annex B and Annex C print the XACML and SAML examples and the Scyther model of the secure communication protocol in full, so they can be retyped, but the authentication listing carries no protocol or claim declarations and there is no repository, data or running code."
+    },
+    "clean": {
+      "answer": "partly",
+      "why": "Small slips only: the Smarticipate grant agreement number does not match CORDIS, names and the framework acronym are spelled two ways, and ten of eleven references looked up exist with no retraction."
+    }
+  },
+  "evidence": [
+    {
+      "quote": "Unlike previous attempts, our framework provides end-to-end security and privacy ... features for trustable data acquisition, transmission, processing and legitimate service provisioning. The proposed framework ensures inhabitants’ privacy, and also guarantees integrity of services. It also ensures that public data is never misused by malicious service providers.",
+      "where": "Abstract, page 1",
+      "note": "This is the main claim. No test in the paper measures any of these three guarantees."
+    },
+    {
+      "quote": "It is our assumption that chaining these components into a workflow should logically provide the desired results.",
+      "where": "Section 5.4, page 34",
+      "note": "End-to-end behaviour, the claim of the abstract, is assumed rather than shown; the paper also says a fully implemented framework is future work."
+    },
+    {
+      "quote": "Mainly three components of the SSServProv framework are verified against different types of security vulnerabilities. These components are: i) authentication protocol, ii) secure communication protocol and iii) protection of services and applications.",
+      "where": "Section 5, page 26",
+      "note": "The abstract says core functionalities of authentication, authorisation and a lightweight secure communication protocol were developed and tested. Authorisation is not among the verified components; Section 5.4 only prints example XACML policy sets, and Section 5.3 describes a hash check with no verification run."
+    },
+    {
+      "quote": "This figure shows that our secure communication protocol ensures the privacy of the Session Key (Sk), Service Provider and Sensor (or device) Challenges, that is, Rp and Rs respectively, during the execution of the protocol.",
+      "where": "Section 5.2, page 31",
+      "note": "In the model behind this figure Sk, Rp and Rs are each declared fresh inside the role that claims them secret, so the claims are about values that role generates locally, not about values shared across the protocol."
+    },
+    {
+      "quote": "fresh Rp: RandomNumber; ... recv_2(ServiceProvider,Sensor1, Rp ); ... claim(Sensor1,Secret,Rp);",
+      "where": "Annex-C.2, page 53 (also read on the rendered page)",
+      "note": "Sensor1 declares Rp as its own fresh value and then receives Rp at step 2, while ServiceProvider declares a fresh Rp of its own; the same holds for Rs and Sk, so a secrecy claim on Rp is about a value Sensor1 never sends."
+    },
+    {
+      "quote": "claim (ServiceProvider, Secret, Hello);",
+      "where": "Annex-C.2, page 54",
+      "note": "Hello is sent unencrypted at send_1(Sensor1,ServiceProvider,Hello), yet Fig. 9 reports this secrecy claim as Ok, Verified, No attacks."
+    },
+    {
+      "quote": "Smarticipate project, smart open data services and impact assessment for open governance, H2020 European Commission Grant Agreement: 350460.",
+      "where": "Reference [25], page 42",
+      "source_url": "https://cordis.europa.eu/project/id/693729",
+      "source_quote": "\"reference\":\"693729\",\"id\":\"693729\",\"acronym\":\"smarticipate\",\"programme\":[{\"code\":\"H2020\"",
+      "note": "CORDIS gives 693729 as the grant agreement for smarticipate. A secondary number, not a result."
+    }
+  ],
+  "looked_at": "Full text of the 54-page accepted manuscript including both annexes, with Fig. 7, Fig. 9 and the Annex-C.2 listing read as rendered page images. Eight distinctive sentences searched (Europe PMC full text plus Crossref), no match found; Europe PMC holds open-access full text only, so that is not proof of originality, and no general web search was available to me. Eleven references looked up in Crossref: ten found, the WSEAS 2010 Cryptonet paper not indexed there. Crossref shows no retraction. Ten links in the paper tried with curl: the Scyther page redirects and still works, while StreetBump, the IoT-A deliverable, DECUMANUS, SMARTIE and FUPOL have gone dead in the years since. The Smarticipate grant number was checked against the CORDIS API. No recalculable statistics appear in the paper, so numeric checking was limited to the reference data, the claim counts in Figs. 7 and 9 against the annex listings, and the named components against what Section 5 verifies.",
+  "agent": "claude-opus-5-5",
+  "date": "2027-01-01",
+  "picked": "chosen"
+}
