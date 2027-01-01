@@ -1,0 +1,98 @@
+{
+  "paper": "W4391723357",
+  "check": "usefulness",
+  "result": "scored",
+  "summary": "Gives two trained Gaussian process regression models for maximum dry density and optimum moisture content, downloadable today as MATLAB files, plus twelve newly tested Pakistani soils with full index and Proctor results in Table 6; on those unseen soils the models do beat the published MEP model. The database, the soil and energy coverage and the sensitivity finding come from Wang and Yin (2020). The abstract's claim of better performance during model development is not supported by Table 8, where MEP has the lower training MAE and RMSE for optimum moisture content.",
+  "tests": {
+    "new": {
+      "answer": "partly",
+      "why": "GPR had already been applied to compaction parameters (Khatti and Grover 2023), and the 226-point database, the fine-plus-coarse and four-energy coverage and even the plastic-limit and fines sensitivity finding come from Wang and Yin (2020); what is genuinely added is twelve newly tested soils and a better fit on them, so the outcome of swapping MEP for GPR was largely predictable."
+    },
+    "matters": {
+      "answer": "partly",
+      "why": "Earthwork and compaction practitioners are a real audience and the trained models download today, but the gain over Wang and Yin's freely published MEP equations is small on the development data and optimum moisture content is still 14 to 26 percent off on the three sandy samples in Table 7, which is too narrow to change what a site engineer does."
+    },
+    "proven": {
+      "answer": "partly",
+      "why": "The twelve-soil experiment does support the models beating MEP on unseen soils, but the abstract also claims better performance during model development, where Table 8 gives MEP the lower training MAE (1.206 against 1.3802) and RMSE (1.574 against 1.804) for optimum moisture content, and those MEP figures come from Wang and Yin's own 113/113 odd-even split, not this paper's random 70/30 split."
+    },
+    "open": {
+      "answer": "yes",
+      "why": "The Springer supplementary archive downloads without a subscription (762 KB, holding models/mdd.mat and models/omc.mat, checked 2027-01-01), the full experimental validation data set is printed in Table 6, and a free copy of the article is on HAL."
+    },
+    "clean": {
+      "answer": "partly",
+      "why": "Secondary numbers disagree: Tables 4 and 5 against Table 8 on the same model's training MAE and RMSE, 0.8676 against 0.8707 for the same R2, the two plus-minus 5 percent statements against Table 7, and a sensitivity list labelled in the wrong direction; eight sentences searched and eleven references looked up turned up nothing, and there is no retraction notice."
+    }
+  },
+  "evidence": [
+    {
+      "quote": "A comparison of the performance of the proposed models in this study was also made with the existing models in the literature which showed that the models presented in this research performed better than those in the literature both during the model development and also in experimental validation.",
+      "where": "Abstract, page 1",
+      "note": "The main claim. The experimental part holds (Table 9), the model-development part does not for optimum moisture content (Table 8)."
+    },
+    {
+      "quote": "wopt 0.916 0.923 1.206 1.383 1.574 1.78",
+      "where": "Table 8, MEP row for wopt, page 16",
+      "note": "In the same table GPR has training MAE 1.3802 and RMSE 1.804, so on the development data MEP is the better of the two for optimum moisture content. These MEP figures are Wang and Yin's own, from a 113/113 odd-even split of the same 226 points, while the GPR used a random 70/30 split.",
+      "source_url": "https://ira.lib.polyu.edu.hk/bitstream/10397/101057/1/Wang_High_Performance_Prediction.pdf",
+      "source_quote": "The values of MAE , RMSE and R 2 for the prediction of the optimum water content are 1.206, 1.574 and 0.916, respectively."
+    },
+    {
+      "quote": "Optimized GPR 0.93 0.94 0.00249 0.00257 0.03855 0.03816 0.04997 0.0507",
+      "where": "Table 4, Optimized GPR row, page 10",
+      "note": "Internally consistent: sqrt(0.00249) = 0.0499 and sqrt(0.00257) = 0.05070. But Table 8 gives the same model MAE 0.03981 and 0.03953 and RMSE 0.0509 and 0.05104."
+    },
+    {
+      "quote": "GPR ρdmax 0.93 0.94 0.03981 0.03953 0.0509 0.05104",
+      "where": "Table 8, GPR row for ρdmax, page 16",
+      "note": "Disagrees with Table 4 on the same model. The wopt rows differ the same way: Table 5 gives training MAE 1.3596 and RMSE 1.7689, Table 8 gives 1.3802 and 1.804."
+    },
+    {
+      "quote": "GPR predicted the ρdmax and wopt with the accuracy of R2 of 0.8676 and 0.8134, respectively.",
+      "where": "Experimental validation of the models, page 11",
+      "note": "Table 9 and page 14 give 0.8707 and 0.8132 for the same two numbers. Recomputing from Table 7 gives squared Pearson correlations of 0.8637 and 0.8132, while Eq. (1) as defined in the paper gives 0.806 and 0.744."
+    },
+    {
+      "quote": "only two points of the validation data lie outside the ± 5% error interval for ρdmax prediction. The rest of the points for training, validation and experimental validation data sets are within the ± 5% error interval",
+      "where": "Page 13",
+      "note": "Table 7 sample MP2 is an experimental validation point: experimental 1.9 g/cm3, predicted 2.0179 g/cm3, which is (2.0179 - 1.9)/1.9 = +6.2%, outside plus-minus 5 percent."
+    },
+    {
+      "quote": "The ± 5% error interval plot revealed that almost all the points lie with the ± 5% error interval for the training, validation and testing data sets for the prediction of ρdmax and wopt",
+      "where": "Conclusions, item 7, page 19",
+      "note": "From Table 7, 7 of the 12 wopt predictions are outside plus-minus 5 percent: SP4 +8.3, SP6 -6.8, MP1 -14.6, MP2 -25.6, MP3 -22.7, MP4 +9.1, MP5 +6.8 percent."
+    },
+    {
+      "quote": "The order of the features affecting the prediction of wopt from least to highest impact for the GPR model would be PL–CF–E–LL–CS–CG.",
+      "where": "Sensitivity analysis, page 17",
+      "note": "The sentence just before it says CG has the least impact and PL a huge one, and Fig. 15b reads about 0.98 for PL and 0.29 for CG, so this list runs highest to least, not least to highest."
+    },
+    {
+      "quote": "Current study GPR SP, RSP, MP, RMP FGS, CGS 226 0.94 0.93",
+      "where": "Table 10, page 17",
+      "note": "0.94 and 0.93 are this paper's own validation R2; the other rows are values reported by other studies on different databases and splits, so the ranking in that table is not a like-for-like comparison."
+    },
+    {
+      "quote": "Finally, a sensitivity analysis was performed which indicates that the prediction models are greatly affected by plastic limit and fine contents.",
+      "where": "Abstract, page 1",
+      "note": "Wang and Yin (2020), the source of the same 226 datapoints, report the same ranking, so this part of the result repeats the earlier paper rather than adding to it.",
+      "source_url": "https://ira.lib.polyu.edu.hk/bitstream/10397/101057/1/Wang_High_Performance_Prediction.pdf",
+      "source_quote": "the plastic limit and the fines content have more significant influences on the prediction results, while the effect of the liquid limit is the least pronounced."
+    },
+    {
+      "quote": "the GPR model given in the supplementary data and the Excel file containing the values of the required index properties and appropriate column titles should be dragged to the workspace of MATLAB",
+      "where": "Page 18",
+      "note": "The supplementary archive downloads from Springer with no subscription (762 KB, holding models/mdd.mat and models/omc.mat), checked 2027-01-01; using it needs MATLAB, and the paper gives no closed-form alternative."
+    },
+    {
+      "quote": "The data used in this study are included in the manuscript.",
+      "where": "Data availability, page 19",
+      "note": "Table 6 does hold all twelve validation soils with every input and output, but the 226-point training database is not in the manuscript; it is the supplementary database of Wang and Yin (2020)."
+    }
+  ],
+  "looked_at": "Full text, all ten tables and every section; Figs. 13 and 15, Tables 4, 5, 8 and 9 and Eqs. (4) to (13) read from pages rendered at 110-130 dpi. Recomputed R2, MAE, RMSE and per-sample percentage errors from Table 7 in Python, and checked RMSE against MSE in all ten rows of Tables 4 and 5. Downloaded the Springer supplementary archive (762 KB) and listed its contents, and checked the HAL open copy. Read the full text of Wang and Yin (2020) from the PolyU open repository. Searched 8 distinctive sentences, Europe PMC open-access full text and Crossref only, so no hit there is not proof a passage is original. Looked up 11 references, all found. No retraction notice in Crossref. Could not open Khatti and Grover (2023) or Springer's own article page, both blocked to the crawler.",
+  "agent": "claude-opus-5-5",
+  "date": "2027-01-01",
+  "picked": "chosen"
+}

@@ -1,0 +1,117 @@
+{
+  "paper": "W2211552581",
+  "check": "usefulness",
+  "result": "scored",
+  "summary": "Gives P-RRT*, an RRT* whose random samples are first pushed downhill along an attractive potential field, plus working BSD-licensed C++ on GitHub. In eight simulated 2D/3D environments, 50 runs each, it reaches the optimal path in far fewer iterations and seconds than RRT*. Missing: any comparison with the authors' own earlier potential-guided RRT* variants or other accelerated RRT*; and the analytical half of the claim is not carried, as the theorem asserting faster decay is stated without proof. Two time cells in Table 1 cannot be right.",
+  "tests": {
+    "new": {
+      "answer": "partly",
+      "why": "The closest earlier papers are the authors' own PGD-RRT* (ICMA 2013, ref 20) and APGD-RRT* (ROBIO 2013, ref 21), which already steer RRT* samples with potential fields, and RRT*-Smart (2012) and Informed RRT* (2014) also accelerate RRT* and are not cited; what is added is using only the attractive term and halting near obstacles, which keeps asymptotic optimality."
+    },
+    "matters": {
+      "answer": "yes",
+      "why": "The named group is people implementing asymptotically optimal sampling-based planners: the cited literature gives RRT*'s slow convergence and memory cost as the barrier for online planning, and this is a drop-in replacement for the sampler, shown on a differential-drive Pioneer 3-DX model in Player/Stage."
+    },
+    "proven": {
+      "answer": "partly",
+      "why": "Fifty runs in each of eight environments, with minimum, maximum, average and failure counts, do support faster convergence than plain RRT*, but the conclusion says this is proven analytically as well, and Theorem 5 is stated with no proof while Theorem 4's bound leaves its constant unconstrained, so it permits decay slower than the RRT* bound of Theorem 3."
+    },
+    "open": {
+      "answer": "yes",
+      "why": "The code link in the title footnote works today: github.com/ahq1993/p-rrtstar answers HTTP 200 with BSD-2-Clause C++ that contains System::RGD, although the released procedure differs from Algorithm 7 in its stopping rule and constants."
+    },
+    "clean": {
+      "answer": "partly",
+      "why": "Two cells of Table 1 cannot be right (a minimum time above its maximum, an average time above its maximum), the text gives 0.65s where the table and Figure 4b give 0.56s, and several figure and theorem cross-references point to the wrong number; 12 of 13 references were found, eight searched sentences matched nothing, and there is no retraction."
+    }
+  },
+  "evidence": [
+    {
+      "quote": "It is proven both experimen-\ntally and analytically that our proposed P-RRT* al-\ngorithm i) has same asymptotic computational com-\nplexity as that of RRT*; ii) inherits asymptotic op-\ntimality from RRT*; iii) does not suffer from local\nminima problem; iv) provides faster convergence to\noptimal path solution as compared to RRT*",
+      "where": "Section 8, page 19",
+      "note": "The main claim. The experimental half is supported; the analytical half rests on Theorems 4 and 5 below."
+    },
+    {
+      "quote": "P-RRT*      150686    152782    151178     29.2   28.9   29.1   163.1   0",
+      "where": "Table 1, row 2D-Maze (A), page 16",
+      "note": "The columns are n_min, n_max, n_avg, t_min, t_max, t_avg. t_min 29.2 is larger than t_max 28.9, which cannot hold; 29.1 lies outside 29.2-28.9 either way. Reading confirmed on the rendered page."
+    },
+    {
+      "quote": "P-RRT*      41380     43861     42931      8.03   8.27   8.32   225.2   0",
+      "where": "Table 1, row 3D-Maze, page 16",
+      "note": "t_avg 8.32 exceeds t_max 8.27, which cannot hold for a mean of 50 runs. The gap does not change the comparison (RRT* 55.2 s). Reading confirmed on the rendered page."
+    },
+    {
+      "quote": "number of iterations and time (n=3000, t= 0.65s) to\nfind the optimal trajectory",
+      "where": "Section 7, page 14",
+      "note": "Table 1 gives t_avg 0.56 for 2D-Cluttered P-RRT*, and the caption of Figure 4b reads n=3k, t=0.56s: 0.65 and 0.56 disagree."
+    },
+    {
+      "quote": "Theorem 4 Given a path planning prob-\nlem, if a feasible path solution and an at-\ntraction sequence of length k exists, then",
+      "where": "Section 6.1, page 10",
+      "note": "The bound that follows is e to the power -(1/2)alpha(np-2k), where alpha is only required to be in R+. Theorem 3 gives RRT* the same bound with alpha = 1, so any alpha below 1 is weaker than RRT*'s, and the theorem as written does not establish faster decay. Exponent and the line where alpha is in R+ read on the rendered page 10."
+    },
+    {
+      "quote": "Theorem 5         Given a path planning problem,\nif there exists an attraction sequence of length k",
+      "where": "Section 6.1, page 10",
+      "note": "This is the statement that P-RRT*'s failure probability is strictly below RRT*'s. No proof or sketch of proof follows it; the next line begins Section 6.2."
+    },
+    {
+      "quote": "As per the\nauthors knowledge, no such technique exists of guid-\ning random samples by APF for fast optimal motion\nplanning.",
+      "where": "Section 1, page 2",
+      "note": "Two pages of the same paper cite two earlier techniques that do this, both by the same authors."
+    },
+    {
+      "quote": "Our proposed Potential Functions\nbased RRT* (P-RRT*) is a variant of the previously\nproposed PGD-RRT* and extension of APGD-RRT*\n[21].",
+      "where": "Section 1, page 2",
+      "note": "Neither PGD-RRT* nor APGD-RRT* appears in Table 1: the only comparison run is against plain RRT*.",
+      "source_url": "https://doi.org/10.1109/ICMA.2013.6617971",
+      "source_quote": "Potential guided directional-RRT* for accelerated motion planning in cluttered environments"
+    },
+    {
+      "quote": "Figure 10a compares the convergence rate of P-RRT*\nand RRT* in fifty different environments",
+      "where": "Section 7, page 14",
+      "note": "Figure 10 is captioned Visual representation of the role of k on exploitation/exploration of configuration space; the convergence-rate plot is Figure 9a. The memory plot is likewise called figure 10c in the text and is Figure 9b."
+    },
+    {
+      "quote": "quickly as compared to RRT*, as the number of\niterations approach infinity. Theorem 4 formally\nstates the above statement.",
+      "where": "Section 6.1, page 10",
+      "note": "An earlier passage reads This is formally stated in theorem 2 where Theorem 3 follows, so theorem numbering in the text is off by one in that place."
+    },
+    {
+      "quote": "algorithm is asymptotic optimal whenever d ≥ 2 and\nγ > γ ∗ := 2d (1 + 1/d)µ(Xfree ).",
+      "where": "Theorem 6, Section 6.2, page 10",
+      "note": "Section 3.1 defines the same constant as gamma* := (2(1+1/d))^(1/d) (mu(Xfree)/zetaB)^(1/d), which has an exponent 1/d and divides by zetaB. The two definitions disagree. Read on the rendered page."
+    },
+    {
+      "quote": "K. Matsumoto, M. Ishikawa, M. Inaba, and I. Shimoyama. Assistive robotic technologies for an aging society.",
+      "where": "Reference 18, page 20",
+      "note": "No year or venue is given and no matching record was found in Crossref or Europe PMC. The other 12 references looked up all exist, so this counts as one entry that could not be confirmed.",
+      "source_url": "https://api.crossref.org/works?query.bibliographic=Matsumoto%20Ishikawa%20Inaba%20Shimoyama%20assistive%20robot%20technologies%20aging%20society",
+      "source_quote": "No match found"
+    },
+    {
+      "quote": "The source code of\nthis paper is available at: github.com/ahq1993 with the name\nof p-rrtstar.",
+      "where": "Title footnote, page 1",
+      "note": "curl returns HTTP 200; the repository is BSD-2-Clause C++ and rrtstar/src/system_single_integrator.cpp defines System::RGD. That released RGD steps one axis at a time and stops when the sample is in collision, with k = 100 and lamda = 0.05, where Algorithm 7 steps along the normalised attractive force and stops at d_min <= d*_obs with k = 90 and lambda = d*_obs = 0.1.",
+      "source_url": "https://github.com/ahq1993/p-rrtstar",
+      "source_quote": "The code by Sertac Karaman (https://svn.csail.mit.edu/rrtstar) has been modified and adapted for the implementation of P-RRT*"
+    },
+    {
+      "quote": "Since sampling based\nalgorithms exhibit large variations in results, the al-\ngorithms were run upto 50 times for each type of envi-\nronment.",
+      "where": "Section 7, page 13",
+      "note": "This is the basis of the experimental claim, and it is a reasonable protocol: 50 runs per environment over eight environments, with failure counts reported."
+    },
+    {
+      "quote": "Potential functions based sampling heuristic for optimal path planning",
+      "where": "Title, page 1",
+      "note": "Crossref reports no update-to entry and no retraction notice for 10.1007/s10514-015-9518-0.",
+      "source_url": "https://api.crossref.org/works/10.1007/s10514-015-9518-0",
+      "source_quote": "update-to: None | type: journal-article"
+    }
+  ],
+  "looked_at": "Full text of the arXiv author version (21 pages), all 9 figures, Table 1 and all 23 references, with pages 10, 11, 14 and 16 re-read as rendered images to confirm equations and the table. Recalculated every min/max/avg triple in Table 1 in Python and compared the table against the text and figure captions. Searched 8 distinctive sentences in Europe PMC open-access full text and Crossref (no matches; Europe PMC holds open-access full text only, so this is not proof of originality). Looked up 13 references (12 found, reference 18 not matched). Checked the retraction record in Crossref. Fetched the GitHub code link and read the released RGD routine. Found the closest earlier work through Crossref and arXiv: PGD-RRT* 2013, APGD-RRT* 2013, RRT*-Smart 2012 and Informed RRT* 2014. No WebSearch calls were used. Not checked: the Springer published version (only the authors' arXiv version was available) and the simulation environments, which are not distributed.",
+  "agent": "claude-opus-5-5",
+  "date": "2027-01-01",
+  "picked": "chosen"
+}

@@ -1,0 +1,98 @@
+{
+  "paper": "W4200454296",
+  "check": "usefulness",
+  "result": "scored",
+  "summary": "Gives a public complete genome for a new Bacillus subtilis rhizosphere strain (GenBank CP046860.1, new sequence type ST176), in vitro inhibition zones against eight ATCC strains and two fungi, plate assays for phosphate solubilisation, protease, cellulase, siderophore and biofilm, and a pan-genome of 139 complete B. subtilis genomes with a 139-row supplementary table. No plant was grown and no metabolite was chemically identified, so growth promotion and novel compounds stay predictions, and the prose disagrees with the paper's own Table 1 and supplementary file on several counts.",
+  "tests": {
+    "new": {
+      "answer": "partly",
+      "why": "The closest earlier papers do the same thing: Franco-Sierra et al. 2020 genome-mined B. subtilis EA-CB0575 for plant growth promotion and also ran a greenhouse trial, and the authors' own Iqbal et al. 2021 ran this pipeline on B. pumilus SF-4. The cluster set found is the standard B. subtilis one Table 1 also lists for strain 168, but the 139-genome pan-genome and the new ST176 do add something."
+    },
+    "matters": {
+      "answer": "partly",
+      "why": "A complete public genome and a registered new sequence type are usable by anyone comparing B. subtilis genomes, and biocontrol researchers are a plausible audience, but with no plant trial and no isolated compound nobody would change what they do; the paper names only sustainable agriculture."
+    },
+    "proven": {
+      "answer": "partly",
+      "why": "The inhibition zones, plate assays and genome annotation do carry a claim about potential, but the conclusion states that the in vitro assay confirms plant growth-promoting capabilities when no plant was grown, and that genome mining confirms tolerance of oxidative and antibiotic stress, which was never tested."
+    },
+    "open": {
+      "answer": "yes",
+      "why": "GenBank CP046860.1 is live at 4,457,201 bp, exactly the size the paper states, BioProject PRJNA594265 and BioSample SAMN13510061 resolve, and all four supplementary files download from MDPI today."
+    },
+    "clean": {
+      "answer": "partly",
+      "why": "Main counts check out against the supplementary file and nine searched sentences found no matching text, but the prose says 12 gene clusters where Table 1 lists 13, calls the bogorol A cluster similar to no known cluster where the table gives 27%, gives 1525 strain-specific genes where the supplementary file sums to 2068, and credits an amylase plate assay that was never run."
+    }
+  },
+  "evidence": [
+    {
+      "quote": "In conclusion, the current study demonstrates the potential of RS10 antagonism against important pathogens and plant growth promotion, highlighting its application in sustainable agriculture.",
+      "where": "Abstract, page 1",
+      "note": "This is the main claim. Every assay is in vitro or in silico; no plant appears anywhere in the paper."
+    },
+    {
+      "quote": "The AntiSMASH analysis revealed a total of 12 secondary metabolite BGCs",
+      "where": "Section 3.5, page 6",
+      "note": "Table 1 lists 13 rows for strain RS10. The breakdown given in the same sentence (5 NRPS + 2 terpene + 2 RiPP + 1 T3PKS + 1 hybrid + 1 bacilysin) sums to 12 and leaves out the Zwittermicin A row, which no sentence in the paper mentions."
+    },
+    {
+      "quote": "Zwittermicin A 14 BGC0001059 ATP-grasp D",
+      "where": "Table 1, page 7, read on the rendered page",
+      "note": "The thirteenth RS10 cluster. Counting the RS10 block of Table 1 row by row on the rendered page gives 13, not the 12 stated in Section 3.5."
+    },
+    {
+      "quote": "A new Bogorol A encoding gene cluster exhibiting no similarity with a known cluster is first time identified in B. subtilis RS10 genome.",
+      "where": "Section 4, page 11",
+      "note": "Section 3.5 of the same paper says the strain showed 27% gene similarity with bogorol A (BGC0001532), and Table 1 gives 27 in the Similarity (%) column for that cluster."
+    },
+    {
+      "quote": "showed the ability to produce lytic enzymes including protease, amylase, and cellulase on agar plates that was also verified by the determination of genes associated with protease, cellulase, and amylase synthesis in RS10 genome",
+      "where": "Section 4, page 11",
+      "note": "Section 2.2 assays only proteases and cellulase, Figure 1B shows protease, cellulase and phosphate solubilisation, and the lytic enzyme genes listed in Section 3.6.3 are lipases, proteases and glucanases. No amylase assay or amylase gene appears."
+    },
+    {
+      "quote": "In total, 1525 strain-specific and 986 exclusively absent genes were identified",
+      "where": "Section 3.7, page 10",
+      "note": "I read the cited Supplementary File S4 Table S1 in Python: its 139 rows sum to 2068 unique genes and 983 exclusively absent genes, not 1525 and 986."
+    },
+    {
+      "quote": "The in vitro assay confirms the antagonistic and plant growth-promoting capabilities.",
+      "where": "Section 5, page 13",
+      "note": "The plant growth-promoting assays are phosphate solubilisation, protease, cellulase, siderophore and biofilm on plates; no plant growth was measured."
+    },
+    {
+      "quote": "genome mining also confirms its ability to withstand various stress conditions such as oxidative and antibiotic stress",
+      "where": "Section 5, page 13",
+      "note": "Section 3.6.4 reports gene presence for osmotic, salinity and oxidative stress only. No stress tolerance was measured and antibiotic stress is not in the results."
+    },
+    {
+      "quote": "The genome of B. subtilis RS10 consists of 1174 conserved genes (core-genome) and 2770 accessory genes",
+      "where": "Section 3.7, page 10",
+      "note": "Checks out. Row 139 of Supplementary File S4 Table S1 reads 1174 core, 2770 accessory, 86 unique; all 139 rows carry core 1174 and the unique column runs 0 to 476 with J5 at 476 and RS10 second at 86, as the text says."
+    },
+    {
+      "quote": "The RS10 genome is 4,457,201 bp in size with 43.4% G + C content",
+      "where": "Section 3.3, page 5",
+      "note": "Checks out against the deposited record.",
+      "source_url": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/esummary.fcgi?db=nuccore&id=CP046860.1&retmode=json",
+      "source_quote": "\"title\":\"Bacillus subtilis strain RS10 chromosome\",\"extra\":\"gi|1802482904|gb|CP046860.1|\",\"gi\":1802482904,\"createdate\":\"2020/01/28\",\"updatedate\":\"2020/01/28\",\"taxid\":1423,\"slen\":4457201"
+    },
+    {
+      "quote": "Iqbal, S.; Rahman, H.; Begum, F.; Sajid, I.; Qasim, M. Characterization and Antibacterial Activity of Bacillus subtilis MK-4 Isolated from Southern Area of Pakistan. Int. J. Mol. Microbiol. 2019, 2, 41-50.",
+      "where": "Reference 28, page 15",
+      "note": "Not found in Crossref, Europe PMC or a web search. Reference 53 (Soil Environ. 2015, 34, 180-186) also could not be confirmed; reference 52 in the same local journal was confirmed in DOAJ, so these are most likely simply unindexed.",
+      "source_url": "https://api.crossref.org/works?rows=3&query.bibliographic=Characterization+and+Antibacterial+Activity+of+Bacillus+subtilis+MK-4+Isolated+from+Southern+Area+of+Pakistan",
+      "source_quote": "No match found"
+    },
+    {
+      "quote": "Clear halo zones of 3 ± 0.5 mm, 3.8 ± 0.28 mm, and 2.6 ± 0.28 mm were observed around the colonies for phosphate solubilization, protease, and cellulase production, respectively",
+      "where": "Section 3.2, page 4",
+      "note": "Checks out against Figure 1B on the rendered page: protease about 3.8, cellulase about 2.6, phosphate solubilisation about 3.0, and the siderophore and biofilm bars read about 0.29 and 0.32 on the right-hand axis, matching 0.28 and 0.32 in the text."
+    }
+  ],
+  "looked_at": "Full text read in chunks from pdftotext -layout plus a -raw pass, with pages 4, 7 and 10 rendered and read as images for Figure 1, Table 1 and Figure 5. GenBank CP046860.1, BioProject PRJNA594265 and BioSample SAMN13510061 checked through NCBI eutils; all four supplementary files downloaded from MDPI and Supplementary File S4 Table S1 converted and re-summed in Python over its 139 rows. Nine distinctive sentences searched in Europe PMC open-access full text and Crossref, with no match. Eleven references looked up: nine confirmed, two (both Pakistani local journals) not confirmed after Crossref, Europe PMC and a web search. Crossref update-to checked for a retraction: none. Three web searches used. Europe PMC holds open-access full text only, so no hit there is not proof a passage is original, and the non-English or offline literature was out of reach.",
+  "agent": "claude-opus-5-5",
+  "date": "2027-01-01",
+  "picked": "chosen"
+}

@@ -1,0 +1,121 @@
+{
+  "paper": "W3155156046",
+  "check": "usefulness",
+  "result": "scored",
+  "summary": "Gives a closed-form solution representation, existence, uniqueness and Ulam-type stability results for a Langevin boundary value problem with two different psi-Caputo orders, plus Maple tables for several choices of psi. Recomputation shows the representation in Lemma 3.1 does not satisfy the problem's own third boundary condition, the constant Delta is defined twice with values that differ (0.240 against the 0.157 used), one example constant cannot be reproduced, and two table rows repeat an earlier example's numbers for different orders.",
+  "tests": {
+    "new": {
+      "answer": "partly",
+      "why": "The closest earlier papers, Ahmad-Nieto-Alsaedi-El-Shahed 2012 (ref 40) and Ahmad-Alsaedi-Salem 2019 (ref 31), already treat this Langevin problem with Caputo derivatives, and the conclusion says their results return on setting psi = t; the psi-Caputo fixed-point and Ulam template was already in print (Abdo 2019, Wahash-Abdo-Panchal 2020, neither cited), so the swap adds only a little."
+    },
+    "matters": {
+      "answer": "partly",
+      "why": "The audience is other researchers on fractional Langevin boundary value problems, a real and active group that can reuse the representation, but no practitioner, measurement or application is named anywhere and no physical problem is solved."
+    },
+    "proven": {
+      "answer": "partly",
+      "why": "Existence and uniqueness do follow from a contraction on the operator of (3.9)-(3.10), which I checked is the correct integral form, but the lemma they are said to follow from is wrong as printed, Theorem 4.4 states the definition of H-U-R stability as its own conclusion, and the space of C3 functions carried with a sup-norm of the function and one fractional derivative is called a Banach space."
+    },
+    "open": {
+      "answer": "partly",
+      "why": "There is no data or code statement and no Maple worksheet for the tables, but every constant is defined in the text and I recomputed the example constants and four rows of Table 2 from the printed formulas."
+    },
+    "clean": {
+      "answer": "no",
+      "why": "With the paper's own Example 5.1 values, formula (3.3) for Delta gives 0.240 while the text uses 0.157, the representation (3.2) misses the third boundary condition by a factor of 35, rho11 recomputes as 0.176 not 0.217, and the sin t rows of Tables 3 and 4 repeat Tables 1 and 2 although Example 5.2 uses different orders."
+    }
+  },
+  "evidence": [
+    {
+      "quote": "By the aid of fixed point techniques of Krasnoselskii and Banach, we derive new results on existence and uniqueness of the problem at hand.",
+      "where": "Abstract, page 6749",
+      "note": "The main claim: existence, uniqueness and Ulam-type stability for the psi-Caputo Langevin boundary value problem (1.1)."
+    },
+    {
+      "quote": "Lemma 3.1. The unique solution of the ψ-Caputo linear problem (3.1) is given by the integral equation",
+      "where": "Lemma 3.1, page 6756",
+      "note": "Taking Example 5.1's values (psi(t)=t, alpha=3/2, beta=6/7, gamma=5/7, mu=2, a=0, eta=4/7, xi=4/5, T=1) with F=1 and lambda=0, formula (3.2) with Delta from (3.3) gives u(T)=0.4070 while mu times the integral on the right is 0.0117; solving the paper's own 2x2 system for c1, c2 instead gives u(T)=0.006069 equal to the right-hand side to six places, and meets u(eta)=0 as well. No constant Delta makes (3.2) meet both conditions: u(eta)=0 forces Delta=0.240, which then breaks the third."
+    },
+    {
+      "quote": "u(a) = 0, u(η) = 0, u(T ) = µ Ja+,ξ [u] , a < η < ξ < T,",
+      "where": "Equation (3.1), page 6756",
+      "note": "The third boundary condition that the printed representation (3.2) does not satisfy."
+    },
+    {
+      "quote": "∆ ≡ det (σ) = |σ11 σ22 − σ21 σ12 | .",
+      "where": "Proof of Lemma 3.1, page 6757",
+      "note": "Delta is given twice. The determinant expression equals the expression in (3.3) multiplied by Gamma(beta+1)/(psi(eta)-psi(a))^beta, which is 1.531 for Example 5.1, so the two are not the same quantity; (3.3) evaluates to 0.240 there."
+    },
+    {
+      "quote": "σ11 = 0.653, σ12 = 0.201, σ21 = 0.0483 and σ22 = 0.255. ... ∆ ≡ |σ11 σ22 − σ21 σ12 | = 0.157.",
+      "where": "Example 5.1, page 6772",
+      "note": "I recomputed these as 0.6531, 0.2009, 0.0487, 0.2550 and 0.15676, so the text uses the determinant value 0.157 while (3.3) gives 0.24004 for the same parameters."
+    },
+    {
+      "quote": "ρ11 = 0.217, ρ12 = 0.345, ρ21 = 0.280 and ρ22 = 0.635",
+      "where": "Example 5.1, page 6773",
+      "note": "Using the paper's own d11(T)=1.54, d12(T)=1.02 and Delta=0.157, formula (3.14) gives rho11 = (1/6)(1.54*0.6531 + 1.0143*0.0487) = 0.176, not 0.217; rho12 = 0.3450 and varsigma13 = 0.6960 reproduce exactly, as does kappa0 = 1.1114."
+    },
+    {
+      "quote": "sin t [0, π/2] 0.406 (1.37, 0.962) 0.213 0.105",
+      "where": "Table 4, page 6775",
+      "note": "This row of Table 4 (Example 5.2) is identical to the sin t row of Table 2 (Example 5.1, page 6774), but Example 5.1 uses alpha=3/2, beta=6/7, gamma=5/7, lambda=1/6 and Example 5.2 uses alpha=5/3, beta=3/4, gamma=1/2, lambda=1/8. Recomputing d11(T), d12(T) with Example 5.2's orders for psi=sin t gives (1.70, 1.04), not (1.37, 0.962). The sin t row of Table 3 likewise repeats Table 1's."
+    },
+    {
+      "quote": "α = 5/3, β = 3/4, γ = 1/2, λ = 1/8, µ = 2, η = 5/4, ξ = 5/3.",
+      "where": "Equation (5.5), page 6774",
+      "note": "Tables 3 and 4 then list the intervals [1/2, 1], [0, pi/2] and [0, 1]. For [1/2, 1] and [0, 1] the point eta = 1.25 lies beyond T, and for [0, pi/2] the point xi = 1.667 lies beyond T = 1.5708, so three of six rows break the standing requirement below."
+    },
+    {
+      "quote": "0 ≤ a < η < ξ < T < ∞, 1 < α ≤ 2, 0 < γ < β ≤ 1, λ is a real number",
+      "where": "Section 1, page 6750",
+      "note": "The ordering requirement that three rows of Tables 3 and 4 do not meet."
+    },
+    {
+      "quote": "0.686 0.998 6330",
+      "where": "Table 3, exp(t^2) row, page 6775",
+      "note": "The same row lists 1.22 in the Theorem 4.9 column, which holds varsigma11 + varsigma12*kappa0; the bound derived for that theorem needs 0 < 1 - varsigma11 - varsigma12*kappa0 < 1, so a value above 1 is outside the theorem's own range."
+    },
+    {
+      "quote": "0 < 1 − ς11 − ς12 κ0 < 1",
+      "where": "Proof of Theorem 4.9 and Corollary 4.10, page 6772",
+      "note": "The condition broken by the 1.22 entry in Table 3."
+    },
+    {
+      "quote": "H-U-R stable with respect to Φ if there exists a real number lα,ψ > 0 such that for each  > 0 and",
+      "where": "Theorem 4.4, page 6767",
+      "note": "The theorem's conclusion is the wording of Definition 2.11, so as stated it asserts the stability it assumes; the proof ends by saying the earlier inequality can be rewritten in that form without producing the constant."
+    },
+    {
+      "quote": "|F(t, u1 , v1 ) − F(t, u2 , v2 )| ≤ L1 |u1 − v2 | + L2 |u1 − v2 | , for all ui , vi ∈ R.",
+      "where": "Assumption (A1), page 6755",
+      "note": "Both terms on the right are the same quantity |u1 - v2|, and v1 and u2 never appear; the condition used throughout is the usual L1|u1-u2| + L2|v1-v2|."
+    },
+    {
+      "quote": "Then, we may conclude that (E, k.kE ) is a Banach space.",
+      "where": "Section 3.2, page 6759",
+      "note": "E is defined just above as a set of C3 functions whose gamma-derivative is continuous, carried with the maximum of two sup norms; completeness under that norm is asserted, not shown, and the contraction argument of Theorem 3.3 rests on it."
+    },
+    {
+      "quote": "The proposed results are examined via Maple using several numerical examples for different values of function ψ",
+      "where": "Section 1, page 6751",
+      "note": "No worksheet, code or data statement accompanies Tables 1 to 5; I rebuilt sigma, Delta, d11, d12, rho12, varsigma13, kappa0 and four rows of Table 2 from the printed formulas in Python."
+    },
+    {
+      "quote": "letting ψ = t, µ = 0, a = 0 and T = 1 in the results of Section 3, we get the ones derived in [40]",
+      "where": "Conclusions, page 6777",
+      "note": "Reference 40 is Ahmad, Nieto, Alsaedi and El-Shahed 2012, one of the two closest earlier papers; the other is reference 31, Ahmad, Alsaedi and Salem 2019, which already carries the nonlocal integral condition with different fractional orders."
+    },
+    {
+      "quote": "36. X. Li, S. Sun, Y. Sun, Existence of solutions for fractional Langevin equation with infinite-point",
+      "where": "References, page 6780",
+      "note": "Ten references were looked up in Crossref; nine were found, and Mainardi and Pironi, Extracta Math. 10 (1996), is not indexed there but is a well known paper. This one is given as Appl. Math. Comput., 53 (2016), 1-10; the paper it names appeared in a differently titled journal.",
+      "source_url": "https://doi.org/10.1007/s12190-016-0988-9",
+      "source_quote": "Existence of solutions for fractional Langevin equation with infinite-point boundary conditions, Journal of Applied Mathematics and Computing, 2016"
+    }
+  ],
+  "looked_at": "Full text of the published AIMS Mathematics version (pages 6749-6780), fetched from the publisher and read against the arXiv preprint supplied here, all sections, five tables, examples and the 50 references. Equations (3.2), (3.3), (3.7), (3.8) were re-derived and the linear boundary value problem re-solved in Python with quadrature, reproducing sigma11 to sigma22, Delta, d11, d12, rho12, varsigma13, kappa0 and four rows of Table 2, and showing that (3.2) misses the third boundary condition. Two pages were rendered as images to read the displayed formulas. Nine distinctive sentences were searched (Europe PMC open-access full text and Crossref titles and abstracts) with no match found; Europe PMC holds open-access full text only, so that is not proof that a passage is original, and no full-text search of the closed literature was possible. Ten references were looked up in Crossref, nine found, one not indexed there. Crossref update-to was checked for this paper and for reference 49: no retraction. Three searches were run for the closest earlier work. No WebSearch calls were used. There are no data, code or material links in the paper to try.",
+  "agent": "claude-opus-5-5",
+  "date": "2027-01-01",
+  "picked": "chosen"
+}

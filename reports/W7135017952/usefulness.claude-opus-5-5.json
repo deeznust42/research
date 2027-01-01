@@ -1,0 +1,121 @@
+{
+  "paper": "W7135017952",
+  "check": "usefulness",
+  "result": "scored",
+  "summary": "Gives one analytical model for a UAV relay that couples an FSO backhaul (Beer-Lambert extinction, Gamma-Gamma turbulence, Gaussian pointing jitter) to a Lambertian VLC access branch, with downloadable numbers behind three of its curves. The path-loss and alignment figures check out. The abstract's VLC result reads 15.7 dB in the authors' own data file, not the 30 dB claimed; the panel described as VLC SNR versus field of view plots FSO availability versus distance; and the altitude window and baseline comparison the paper announces are never reported.",
+  "tests": {
+    "new": {
+      "answer": "partly",
+      "why": "Every ingredient is a standard component from earlier work (Beer-Lambert, Gamma-Gamma, Lambertian DC gain, Gaussian jitter), and the closest papers cover most of the combination: Najafi 2020 (UAV FSO with turbulence and pointing), Deka and Anees 2023 (FSO cascaded with VLC), Pesek 2019 (hybrid FSO/VLC demo); the one added step, the shared-jitter availability integral (19), is never evaluated."
+    },
+    "matters": {
+      "answer": "partly",
+      "why": "UAV optical payload and emergency-backhaul designers are a real audience and Table 6 is written for them, but the two thresholds they would act on (FOV <= 20 degrees for SNR > 30 dB, jitter <= 10 microrad for alignment > 90%) do not hold in the paper's own supporting data."
+    },
+    "proven": {
+      "answer": "no",
+      "why": "The altitude window that maximizes hybrid availability and the pure-FSO/VLC/RF baseline comparison are both announced, but no result for either appears in any of the eight figures or six tables, the sensitivity study reports its swept settings and no outcome, and the VLC SNR claim disagrees with the supporting data."
+    },
+    "open": {
+      "answer": "partly",
+      "why": "The S1 Data ZIP downloads today and holds usable numbers for received power, alignment probability and VLC SNR versus field of view, but no code is shared and the BER, divergence and heatmap figures have no data behind them."
+    },
+    "clean": {
+      "answer": "no",
+      "why": "The abstract's 30 dB VLC figure reads 15.66 dB in the authors' own data file, Fig 6(b) plots FSO availability versus distance while the caption and text describe it as VLC SNR versus field of view, and three jitter thresholds read off Fig 5 are about 40% higher than Eq (12) and that same data file give."
+    }
+  },
+  "evidence": [
+    {
+      "quote": "The VLC branch maintains a signal- ... to-noise ratio (SNR) of at least 30 dB when FOV ≤ 20◦ for altitudes below 150 m.",
+      "where": "Abstract, page 1",
+      "source_url": "https://doi.org/10.1371/journal.pone.0343564.s001",
+      "source_quote": "FOV_deg, SNR_dB_h_50m, SNR_dB_h_150m, SNR_dB_h_300m ... 20.084033613445381, 34.727098754153531, 15.65878611695015, 3.6191399193485458",
+      "note": "In the paper's own S1 Data (VLC_data.xlsx, sheet SNR_vs_FOV_altitudes) the h = 150 m column reads 15.66 dB at FOV = 20.08 degrees, and its largest value over the whole sweep is 27.70 dB at FOV = 10 degrees, so it never reaches 30 dB at that altitude."
+    },
+    {
+      "quote": "larger path loss: at h = 150 m , SNR ≥ 30 dB is maintained only for FOV ≲ 25◦ , while at h = 300 m the SNR drops into the low-20 dB range as the FOV approaches 60◦.",
+      "where": "Section 4.3, page 14",
+      "source_url": "https://doi.org/10.1371/journal.pone.0343564.s001",
+      "source_quote": "25.133613445378151, 30.885880156325819, 11.816257891800531, -0.21827457127804459 ... 60, 16.442680261580039, -2.6365334857349178, -14.67995580241021",
+      "note": "Same data file: at h = 150 m and FOV = 25.13 degrees the value is 11.82 dB, and at h = 300 m and FOV = 60 degrees it is -14.68 dB, not the low-20 dB range. The published Fig 6(a) is different again, reading about 105 dB at 10 degrees for h = 150 m (read on the rendered page 14)."
+    },
+    {
+      "quote": "For the nominal altitude in Fig 6(b), the curve indicates an SNR of approximately 30 dB at FOV = 20◦, decreasing to about 20 dB at FOV = 60◦.",
+      "where": "Section 4.3, page 14",
+      "note": "The published Fig 6(b) is not an SNR-versus-FOV curve: its axes are FSO availability (0 to 1) against distance (0 to 2 km), with three curves for jitter of 5, 10 and 15 microrad. Read on page 14 rendered from the PDF at 300 dpi. Its caption also calls it VLC SNR versus receiver field of view."
+    },
+    {
+      "quote": "tance angle (Θc = 10 µrad), Palign falls sharply, dropping below 50% at around 12 µrad jitter. ... above 0.5 until approximately 18 µrad ... maintains Palign above 0.5 until nearly 24 µrad",
+      "where": "Section 4.3, page 13",
+      "source_url": "https://doi.org/10.1371/journal.pone.0343564.s001",
+      "source_quote": "sigma_theta_urad, P_align_Theta_c_10_urad, P_align_Theta_c_15_urad, P_align_Theta_c_20_urad",
+      "note": "Eq (12) gives Palign = 0.5 at sigma = Theta_c / sqrt(2 ln 2), that is 8.49, 12.74 and 16.99 microrad for Theta_c = 10, 15 and 20 microrad. Interpolating the paper's own P_align_vs_jitter sheet gives the same three values to two decimals, against the 12, 18 and 24 microrad stated in the text."
+    },
+    {
+      "quote": "Pointing jitter σθ ≤ 10 µrad Alignment probability > 90%",
+      "where": "Table 6, page 17",
+      "note": "From Eq (12) and the P_align_vs_jitter sheet, at sigma = 10 microrad the alignment probability is 0.864 for Theta_c = 20 microrad, 0.674 for 15 microrad and 0.393 for 10 microrad; 90% needs sigma <= 9.32 microrad even at the widest capture angle shown."
+    },
+    {
+      "quote": "Beam divergence θdiv ≤ 0.8 mrad Keeps BER < 10–5 at 1 km ... the FSO link maintains a BER below 10–3 up to approximately 300 m, but turbulence-induced fading drives the BER up to 10–2 by 1.5–2 km",
+      "where": "Table 6, page 17, and Section 4.3, page 12",
+      "note": "Table 2 fixes the nominal divergence at 0.8 mrad and Fig 8 is titled r = 1 km, alpha = 0.35 per km, the same operating point as Fig 4, so the two parts of the paper put the BER at 1 km about three orders of magnitude apart. Neither figure has data in S1, so they could only be compared by eye on the rendered pages."
+    },
+    {
+      "quote": "we identify an altitude window (for a fixed ground offset D) that maximizes hybrid availability via range–altitude geometry r(h, D)",
+      "where": "Section 1.1, contributions, page 4",
+      "note": "No figure or table reports availability against altitude. The paper has eight figures (architecture, system model, received power versus distance, BER versus distance, alignment versus jitter, SNR versus FOV, SNR heatmap, BER versus divergence); the altitude row of Table 6 (100-180 m) is stated with no result behind it."
+    },
+    {
+      "quote": "The hybrid system is declared available when either FSO (BER target met) or VLC (SNR target met) is available, consistent with the visibility-aware switching principle described earlier.",
+      "where": "Section 4.3, baseline comparison, page 16",
+      "note": "Table 3 defines the pure FSO, pure VLC and RF baselines, but no number, curve or table comparing the hybrid relay with any of them is reported anywhere in the paper, so the claim that the hybrid increases availability over a standalone link is not tested."
+    },
+    {
+      "quote": "we performed a parametric sensitivity study over (i) the extinction coefficient κ , (ii) the FSO beam divergence θdiv (denoted θ0 in some literature), and (iii) the VLC LED semi-angle at half power Φ1/2 .",
+      "where": "Section 4.3, page 16",
+      "note": "Table 5 lists the swept values only. No outcome of the sweep is given, so the robustness it is said to quantify cannot be read from the paper."
+    },
+    {
+      "quote": "To the best of our knowl-edge, only a limited number of studies provide a unified analytical treatment that simultaneously incorporates Beer–Lambert atmospheric extinction (κ ), Gamma–Gamma scintillation and Gaussian LOS-jitter alignment",
+      "where": "Section 1.1, page 3",
+      "source_url": "https://doi.org/10.1109/tcomm.2020.2981560",
+      "source_quote": "Statistical Modeling of the FSO Fronthaul Channel for UAV-Based Communications",
+      "note": "For the new test: Najafi 2020 already models UAV FSO with turbulence and pointing statistics, Deka and Anees 2023 cascades FSO with a VLC link, Wu 2023 treats a UAV hybrid link under weather, and Pesek 2019 demonstrates hybrid FSO/VLC; Eqs (1) to (17) are all cited to earlier sources."
+    },
+    {
+      "quote": "Deka and Anees Dual-hop NOMA (no UAV) Extinction + turbulence/scintillation",
+      "where": "Table 1, page 3",
+      "source_url": "https://doi.org/10.1109/wpmc63271.2024.10863642",
+      "source_quote": "Dual-Hop NOMA Relaying System For FSO/RF Channels",
+      "note": "The row is numbered [32], but reference 32 is by Mittal, Yadav and Dwivedi; Deka and Anees are references 29 and 47."
+    },
+    {
+      "quote": "Johst A, Nölle M, Molle L, Perlot N, Rohde M, Freund R. In: 2024. 1–3.",
+      "where": "Reference 34, page 21",
+      "source_url": "https://doi.org/10.1364/ofc.2024.w2a.31",
+      "source_quote": "Experimental demonstration of robust spatial-diversity combining for coherent free-space optical links",
+      "note": "The entry carries no title, venue or DOI although it is cited three times in the text; a matching 2024 work by those authors does exist, so this is an incomplete entry rather than a missing one. Twelve references were looked up by DOI and all twelve were found."
+    },
+    {
+      "quote": "Walsh SM, Karpathakis SFE, McCann AS, Dix-Matthews BP, Frost AM, Gozzard DR, et al. Demonstration of 100 Gbps coherent free-space optical communications at LEO tracking rates. Scientific Reports. 2022;12(1):18345.",
+      "where": "References 12 and 16, page 20",
+      "note": "Four works are listed twice under different numbers: 12 and 16 (Walsh), 20 and 45 (Guo), 29 and 47 (Deka and Anees), 4 and 46 (Jovicic), and both numbers of each pair are cited in the text."
+    },
+    {
+      "quote": "≈ 81.9% and ≈ 67.0% in clear visibility (κ = 0.2 km–1)",
+      "where": "Abstract, page 1",
+      "note": "exp(-0.2) = 0.8187 and exp(-0.4) = 0.6703, so the arithmetic is right, but the clear-visibility case plotted in Fig 3 and tabulated in S1 is alpha = 0.1, which gives 90.5% at 1 km; the abstract's clear case is not the one shown. The light-dust and haze numbers (70.5, 49.7, 24.7%) match exp(-kappa r) and the data file exactly."
+    },
+    {
+      "quote": "The stabilized case σθ = 5 µrad yields Palign ≈ 99.97% , whereas",
+      "where": "Section 4.3, page 13",
+      "note": "This one checks out: 1 - exp(-400/50) = 0.99966, and the 58.9% quoted for 15 microrad equals 1 - exp(-400/450) = 0.5889; the footprint radius 120 tan(15 degrees) = 32.1 m in Table 2 also checks out."
+    }
+  ],
+  "looked_at": "Full text, all six tables and the nomenclature; four pages rendered from the PDF and read as images to check Figs 3 to 8 against the text; the S1 Data ZIP downloaded and both spreadsheets parsed and recomputed in Python against Eqs (1), (12) and (15); nine distinctive sentences searched through Crossref and Europe PMC open-access full text, no match outside this paper, which is not proof of originality since that index holds open-access text only; twelve references looked up by DOI and all found; Crossref retraction check, none; three related-work searches. No web search was used, and Figs 4 and 8 have no shared data, so they could only be compared by eye.",
+  "agent": "claude-opus-5-5",
+  "date": "2027-01-01",
+  "picked": "chosen"
+}

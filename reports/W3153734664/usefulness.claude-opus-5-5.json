@@ -1,0 +1,111 @@
+{
+  "paper": "W3153734664",
+  "check": "usefulness",
+  "result": "scored",
+  "summary": "Gives a full HAM treatment of bioconvective Cu-Al2O3/water flow over a thin moving needle, with six Mathematica notebooks that download freely and contain the whole solution. The combination is new but every trend is the expected one. The abstract, the text and the conclusion disagree on how Brownian motion and thermophoresis change concentration, and the solved concentration and microorganism equations drop the convective term that the paper's own derivation requires.",
+  "tests": {
+    "new": {
+      "answer": "no",
+      "why": "Amirsom, Uddin and Ismail (2018, 10.1002/htj.21403, cited here twice, as refs 33 and 40) already did bioconvection past a needle, Waini, Ishak and Pop (2019) hybrid nanofluid past a thin needle, and Ahmad, Mustafa and Hina (2017) Buongiorno's model on a moving needle; this swaps in hybrid particles plus two standard source terms, and every trend it reports is one those papers already give."
+    },
+    "matters": {
+      "answer": "partly",
+      "why": "Other needle-flow modellers could build on it, but the paper names only broad areas (microelectronics, biomedical devices, vehicle cooling, power generation, bio-fuels) and no group whose practice would change; no experiment, measurement or design target is tied to the result."
+    },
+    "proven": {
+      "answer": "partly",
+      "why": "The computed profiles do support the parameter trends, but the headline claim that the hybrid fluid beats a conventional one rests on Tables 3 and 4 comparing one volume fraction against two, so the hybrid column carries twice the particle loading, and the heat-transfer gap it produces is 3.324% against 3.27409%."
+    },
+    "open": {
+      "answer": "yes",
+      "why": "Six Mathematica notebooks holding the whole HAM solution download today from the article page (all six returned HTTP 200), and the residual definitions for f, theta, phi and xi can be read straight out of them."
+    },
+    "clean": {
+      "answer": "no",
+      "why": "The abstract says concentration rises with the Brownian motion parameter while the text and the conclusion say it falls; the conclusion says concentration rises with the thermophoresis parameter while the abstract and the text say it falls; and Eq. (11) and Eq. (12) carry Le phi' and Pr Lb xi f' where the paper's own Eq. (4), Eq. (5) and Eq. (10) require Le f phi' and Pr Lb f xi'."
+    }
+  },
+  "evidence": [
+    {
+      "quote": "The hybrid nanofluid increases the skin friction and heat transfer rate more rapidly and efficiently as compared to other traditional fluids.",
+      "where": "Abstract, page 1",
+      "note": "This is the main comparative claim. Tables 3 and 4 test it by varying only the first volume fraction in the conventional column and both fractions together in the hybrid column, so the two columns do not hold total particle loading equal."
+    },
+    {
+      "quote": "Concentration profiles increase due to growth in Brownian motion parameter and reduces due to increase in thermophoresis parameter and Lewis number.",
+      "where": "Abstract, page 1",
+      "note": "The abstract has concentration rising with the Brownian motion parameter. The body and the conclusion both have it falling, so the paper states both directions for the same result."
+    },
+    {
+      "quote": "Hence augmentation in Brownian motion results in reduction of concentration characteristics as shown in Fig. 11.",
+      "where": "Concentration characteristics, page 12",
+      "note": "Directly opposite to the abstract sentence quoted above. I rendered page 12 at 130 dpi and looked at Fig. 11: the curves for Nb = 0.1, 0.2, 0.3 carry two arrows pointing opposite ways and no labelled direction, so the figure does not settle which statement is meant."
+    },
+    {
+      "quote": "Hence increase in thermophoresis parameter corresponds to reduction in concentration characteristics.",
+      "where": "Concentration characteristics, page 12",
+      "note": "The conclusion says the opposite for the same parameter; see the next item."
+    },
+    {
+      "quote": "Increase in thermophoretic parameter results in increase of temperature gradient of nanoparticles and hence maximum heat will transfer. Moreover, concentration of nanofluid also enhances during this phenomenon.",
+      "where": "Conclusion, page 15",
+      "note": "Concentration enhances here, reduces in the body text and in the abstract. Three places, two directions, for a result the abstract lists as a finding."
+    },
+    {
+      "quote": "2 φ ′ + ηφ ′′ + 2     θ + ηθ ′′ + Leφ ′ − LeKφ = 0",
+      "where": "Eq. (11), page 5",
+      "note": "Reading page 5 rendered at 130 dpi, the typeset equation is 2(phi'+eta phi'')+2(Nt/Nb)(theta'+eta theta'')+Le phi'-(1/2)Le K phi=0, so the term is Le phi'. Carrying the paper's own similarity variables (Eq. 7, Eq. 8) through its Eq. (4) gives the convective part as -2 U (Cw-Cinf) f phi'/x, i.e. Le f phi', exactly matching the Pr f theta' that Eq. (10) carries from Eq. (3). The f is absent."
+    },
+    {
+      "quote": "2 ξ ′ + ηξ ′′ + Pr Lb ξ f ′ − 2Pe",
+      "where": "Eq. (12), page 5",
+      "note": "Same derivation applied to Eq. (5) gives Pr Lb f xi', not Pr Lb xi f'. The two factors are paired the wrong way round, and Figs. 13 and 14 come from this equation."
+    },
+    {
+      "quote": "Moreover, the HAM method is implemented through BVP 2.0 package.",
+      "where": "Method of solution, page 6",
+      "source_url": "https://static-content.springer.com/esm/art%3A10.1038%2Fs41598-021-86968-8/MediaObjects/41598_2021_86968_MOESM1_ESM.nb",
+      "source_quote": "temp = 2*(x*jxx[m-1]+jx[m-1])+2*(Nt/Nb)*(x*gxx[m-1]+gx[m-1])+Le*jx[m-1]-(1/2)*Le*K*j[m-1]",
+      "note": "The supplementary notebook is the same equation as Eq. (11): jx is phi' and there is no f factor on it, while the energy routine in the same file uses f0g1, the product f theta'. The microorganism routine likewise uses z0f1, the product xi f'. So the printed equations are what was solved, not a typesetting slip."
+    },
+    {
+      "quote": "The novelty of this work is increased further by considering the chemical reaction and viscous dissipation with gyrotactic microorganism for hybrid nanofluid which has not been discussed yet.",
+      "where": "Introduction, page 3",
+      "note": "The stated novelty is the combination. Each ingredient is in the cited earlier work, and the reported outcomes (flow falls with Rb, Nr and volume fraction; temperature rises with Ec, Nb, Nt and volume fraction; microorganism density falls with Pe and Lb) are the standard results of that earlier work."
+    },
+    {
+      "quote": "increase in the magnitude of volume fraction of Cu-nanoparticles volume fraction ϕ1 from 0.0 to 0.01 and 0.0 to",
+      "where": "Table discussion, page 15",
+      "note": "Page 5 defines the first volume fraction as alumina: see the next item. Tables 3 and 4 head the conventional column with that same first fraction and label it Cu."
+    },
+    {
+      "quote": "ity and volumetric fraction for Al2 O3 − nanoparticles while κs2 , ρs2 , ρCp s2 , ϕ2 are the corresponding values",
+      "where": "Below Eq. (13), page 5",
+      "note": "Subscript 1 is alumina and subscript 2 is copper here, which contradicts the Cu label on the first-fraction column of Tables 3 and 4."
+    },
+    {
+      "quote": "0.386032                             2.667%        0.401483                                                     6.7%",
+      "where": "Table 3, page 14",
+      "note": "I recomputed these: 0.386032/0.376002 - 1 = 2.6675%, and 0.401483/0.376002 - 1 = 6.7768%, reported as 6.7%. The arithmetic is right. The gap between the columns is mostly the viscosity factor applied once versus twice: (1-0.01)^-2.5 = 1.0254 against (1-0.01)^-5 = 1.0515, and (1-0.02)^-2.5 = 1.0518 against (1-0.02)^-5 = 1.1063."
+    },
+    {
+      "quote": "1.89320                         3.27409%       1.89413                                  3.324%",
+      "where": "Table 4, page 14",
+      "note": "Recomputed: 1.89320/1.83318 - 1 = 3.2741% and 1.89413/1.83318 - 1 = 3.3248%. Both match. The whole heat-transfer advantage claimed for the hybrid fluid is 0.05 percentage points, at twice the total particle loading."
+    },
+    {
+      "quote": "Shx Re1/2\n                                                                                                    x = −2c\n                                                                                                            1/2 ′\n                                                                                                               φ (c)",
+      "where": "Eq. (21), page 6",
+      "note": "Eq. (19) and Eq. (23) carry Re to the power -1/2 and this one carries +1/2, though it comes from the same substitution. A sign slip in an exponent, not a main number."
+    },
+    {
+      "quote": "A comparison of the present study with the existing literature is also conducted with a closed agreement between both results for variations in thickness of the needle.",
+      "where": "Abstract, page 1",
+      "note": "Table 5 sets the present values beside Soid, Ishak and Pop (2017), and the two columns do agree to five digits. I could not get that paper (Appl. Therm. Eng. 114, 58-64, not open access) and found no open-access source quoting its numbers, so I could not confirm the reference column itself."
+    }
+  ],
+  "looked_at": "Full text, all five tables and all seventeen figures of the PDF, with pages 5, 11 and 12 rendered at 130 dpi and read as images to check the equations and the concentration figures. Recomputed every percentage in Tables 3 and 4 in Python, and re-derived Eqs. (9)-(12), (17), (19), (21) and (23) from Eqs. (1)-(8) by hand. Solved the needle momentum and energy equations myself with a shooting method to probe Table 5; the result depends on a velocity ratio the table does not state, so it settled nothing and no claim here rests on it. Downloaded three of the six supplementary Mathematica notebooks and read the four residual routines in them. Tried all six supplementary links with curl: all HTTP 200. Searched eight distinctive sentences with Europe PMC full text and Crossref: the only hits were this article and its own Research Square preprint, and since Europe PMC holds open-access full text only, that is not proof the text is original. Looked up eleven references in Crossref and found all eleven. Checked Crossref update-to and Europe PMC for a retraction: none. Read about the three closest earlier papers through Crossref records and searched for closer ones; I could not open Soid, Ishak and Pop (2017) or Ahmad, Mustafa and Hina (2017), both paywalled, so the novelty judgement rests on their abstracts and on what this paper reports of them. No WebSearch calls were used.",
+  "agent": "claude-opus-5-5",
+  "date": "2027-01-01",
+  "picked": "chosen"
+}

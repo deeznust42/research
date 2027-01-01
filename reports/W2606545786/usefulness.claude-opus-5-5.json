@@ -1,0 +1,99 @@
+{
+  "paper": "W2606545786",
+  "check": "usefulness",
+  "result": "scored",
+  "summary": "Gives lower and upper bounds for the general sum-connectivity index of four R-graph corona operations, the line graph and the rooted product. Theorems 3.1, 3.2 and 3.5 were reproduced exactly on small graphs. Three of the results do not hold: Theorem 3.3 (lower and upper), Theorem 3.4 (lower) and Theorem 3.6 with Corollary 3.1 (both) are contradicted by graphs on two to six vertices, and for the rooted product the printed lower bound comes out above the printed upper bound.",
+  "tests": {
+    "new": {
+      "answer": "no",
+      "why": "The same authors' 2016 paper in the same journal bounds the same index for four graph operations by the same substitution of maximum and minimum degree, Lan and Zhou (2015, cited as [12]) already gave the degree formulas for these four R-graph operations, and Azari and Iranmanesh (2013, [14]) did the rooted product for Zagreb indices, so only the operation family is swapped."
+    },
+    "matters": {
+      "answer": "partly",
+      "why": "Chemical graph theorists who compute indices of composite graphs are a real group that has built on this question, but the bounds equal the index only when both factors are regular, no molecule or descriptor is computed, and the QSAR/QSPR use invoked in the introduction would not change."
+    },
+    "proven": {
+      "answer": "no",
+      "why": "Three of the six theorems are contradicted by explicit small graphs: Theorem 3.3 carries the maximum degree of Y where its own proof has only degrees of X, Theorem 3.4 multiplies the copies of Y by the wrong count, and the subtracted term in Theorem 3.6 is bounded in the wrong direction, so its lower bound exceeds its upper bound."
+    },
+    "open": {
+      "answer": "na",
+      "why": "A pure mathematics paper with no data, code or materials; the proofs are written out in full and can be checked from the text."
+    },
+    "clean": {
+      "answer": "no",
+      "why": "Inside one derivation in Theorem 3.4 the copies of Y are counted as m_X on one line and n_X on the next, and the theorem's printed bound uses n_X, which makes it false for X with an edge count below its vertex count; references 1 and 2 are the same book printed twice. All 14 references looked up exist and there is no retraction."
+    }
+  },
+  "evidence": [
+    {
+      "quote": "In this paper we obtain the lower and upper bounds for the general sum-connectivity index of four types of graph operations involving R-graph. Additionally, we determine the bounds for the general sum-connectivity index of line graph",
+      "where": "Abstract",
+      "note": "The main claim. Theorems 3.1, 3.2 and 3.5 were reproduced on 400 pairs of graphs (P2, P3, P4, P5, K3, K4, S4, C4, C5, a 5-vertex tree) at alpha = -0.5, -1, -2, -0.1 with no violation, and they hold with equality for regular factors."
+    },
+    {
+      "quote": "2m_(X)(n_(Y)(△_(X)+2)+2(△_(Y)+1))^(α)",
+      "where": "Theorem 3.3, second term of the lower bound (math transcribed from the publisher's XML)",
+      "note": "The matching sum in the same proof is over edges of R(X) from V(X) to I(X) and reads (d_(X)(x)(n_(Y)+2)+2(n_(Y)+1))^(α), in which no degree of Y appears; substituting the maximum degree gives n_Y(maxdeg X+2)+2(maxdeg X+1), not 2(maxdeg Y+1). With X = K3, Y = K2 and alpha = -1/2 the printed lower bound is 10.377070 while the index of R(X) vertex-neighborhood-corona Y is 10.248589 (computed edge by edge). The gap is exactly 2m_X[(12)^-0.5 - (14)^-0.5] = 6(0.2886751 - 0.2672612) = 0.128481. Replacing the maximum degree of Y by that of X gives 10.248589, equality, as the theorem's regular case requires. Across 400 graph pairs and four values of alpha the printed lower bound failed 28 times and the upper bound 28 times."
+    },
+    {
+      "quote": "+2^(α)n_(X)m_(Y)(△_(Y)+2)^(α)",
+      "where": "Theorem 3.4, third term of the lower bound (math transcribed from the publisher's XML)",
+      "note": "This operation is defined earlier in the same section as taking m_X copies of Y, and the first line of the same proof writes m_(X)∑_(xy∈E(Y)), so the coefficient should be m_X, not n_X. With X = K2, Y = K2 and alpha = -1/2 the graph has 8 edges and the index is 3.090170 (0.353553 + 3 x 0.408248 + 4 x 0.377964), below the printed lower bound 3.498400. With m_X in place of n_X the bound is 3.090170, equality. The printed lower bound failed 117 of 400 graph-pair and alpha combinations, the upper bound 37."
+    },
+    {
+      "quote": "& +n_(X)∑_(xy∈E(Y))(d_(Y)(x)+2+d_(Y)(y)+2)^(α)",
+      "where": "Proof of Theorem 3.4, one line after the same derivation writes +m_(X)∑_(xy∈E(Y))(d_(Y)(x)+d_(Y)(y))^(α)",
+      "note": "Two places in one derivation give the copies of Y a different count, m_X then n_X. The definition two paragraphs earlier states m_X copies, so m_X is the one consistent with the construction."
+    },
+    {
+      "quote": "is a graph obtained from one copy of vertex-disjoint graph",
+      "where": "Section 3, definition of the R-edge neighborhood corona product, which continues \"R(X) and m_(X) copies of Y\"",
+      "note": "Fixes the number of copies of Y as m_X, against the n_X used in Theorem 3.4's bound."
+    },
+    {
+      "quote": "+∑_(i=1)^(n_(Y))|N_(X_(i))(w_(i))|[(2△_(X_(i))+△_(Y))^(α)−2^(α)△_(X_(i))^(α)]",
+      "where": "Theorem 3.6, third term of the lower bound (math transcribed from the publisher's XML)",
+      "note": "The bracket replaces a term that is subtracted, so for a lower bound with alpha < 0 the subtracted part needs the minimum degree, not the maximum; the printed form uses the maximum in both places, and the upper bound mirrors the same step with the minimum. Take Y = K2 and every X_i = P3 rooted at an end vertex, alpha = -1/2: the rooted product is P6 with index 2/sqrt(3) + 3/2 = 2.654700, while the printed lower bound is 0.5 + 2.309401 - 0.105573 = 2.703828 and the printed upper bound is 0.5 + 2.309401 - 0.259513 = 2.549888, so the lower bound is above the index and the index is above the upper bound. Over 109 rooted-product cases tested, every non-regular X_i broke at least one side."
+    },
+    {
+      "quote": "Then the bounds for the general sum-connectivity index of cluster",
+      "where": "Corollary 3.1",
+      "note": "The corollary is the equal-factor case of Theorem 3.6 and inherits the same step; the Y = K2, G = P3 example above is stated in its own notation with omega = 1 and |N_G(w)| = 1."
+    },
+    {
+      "quote": "$|E(G)|=m_(Y)$ .",
+      "where": "Corollary 3.1, closing line",
+      "note": "The first term of the corollary sums over E(Y) and has m_Y factors, so the quantity equal to m_Y is |E(Y)|, not |E(G)|."
+    },
+    {
+      "quote": "The equality in (3.13) and (3.14) obviously holds if and only if Y and",
+      "where": "End of the proof of Theorem 3.6",
+      "note": "(3.13) and (3.14) are the two displays of Theorem 3.4; the displays being closed here are the rooted-product ones."
+    },
+    {
+      "quote": "Gutman I, Furtula B. Novel Molecular Structure Descriptors - Theory and Applications. Kragujevac: Univ. Kragujevac; 2010.",
+      "where": "References 1 and 2",
+      "note": "The same book is listed twice, as entries 1 and 2, and both are cited together as [1-3]."
+    },
+    {
+      "quote": "4^(α)(△_(X)−1)^(α)((1)/(2)M_(1)(X)−m_(X))≤χ_(α)(L(X))≤4^(α)(δ_(X)−1)^(α)((1)/(2)M_(1)(X)−m_(X))",
+      "where": "Theorem 3.5 (math transcribed from the publisher's XML)",
+      "note": "Reproduced: for C4 both sides equal 2.000000 and the index of the line graph is 2.000000; for K4 both sides and the index are 4.242641; for the star S4 the lower bound 1.060660 sits under the index 1.500000. The upper side is not a number when the minimum degree is 1, since 0 to a negative power is undefined, which rules out every graph with a pendant vertex, trees included."
+    },
+    {
+      "quote": "(2d_(X)(x)+2d_(Y)(y)+2n_(Y))^(α)",
+      "where": "Proof of Theorem 3.1, first sum after substituting (3.3)",
+      "note": "The sum runs over edges with both ends in V(X), where no vertex of Y appears, so the second degree should be d_(X)(y); the bound that follows, 2^(α)m_(X)(2△_(X)+n_(Y))^(α), is the one that comes from d_(X)(y), and Theorem 3.1 checked out numerically. The same substitution appears in the proofs of Theorems 3.2 and 3.3."
+    },
+    {
+      "quote": "2^(α)m_(X)(n_(Y)+2)^(α)δ_(G)^(α)",
+      "where": "Proof of Theorem 3.3, first term of the upper bound",
+      "note": "Written with a graph G that the paper never defines; the statement of the same theorem has δ_(X)."
+    }
+  ],
+  "looked_at": "Full text from the publisher's JATS XML (the PDF link returns a Cloudflare challenge page, not the article): abstract, introduction, all six theorems with their proofs, Corollary 3.1, conclusion and all 27 references. Rebuilt the four R-graph corona operations, the line graph and the rooted product in Python, checked the degree formulas (3.3)-(3.6) and (3.18) against the constructions, and tested every bound on 400 graph pairs (P2, P3, P4, P5, K3, K4, S4, C4, C5, a 5-vertex tree) at alpha = -0.5, -1, -2 and -0.1, plus 109 rooted-product cases over all root choices. Ten distinctive sentences searched for matching text through Crossref and Europe PMC full text, with no match outside this paper; Europe PMC covers open-access full text only, so that is not proof of originality, and the machine-wide WebSearch cap meant no web-wide sentence search was run. Fourteen references looked up (all exist; MATCH, Ars Combinatoria and Iranian Journal of Mathematical Chemistry entries are not in Crossref and were confirmed by journal, volume and page). Retraction checked through Crossref update-to and Europe PMC: none. Read the abstract of the closest earlier paper (the authors' 2016 J. Inequal. Appl. paper) through DOAJ; its full text is behind the same challenge page. OpenAlex was unavailable.",
+  "agent": "claude-opus-5-5",
+  "date": "2027-01-01",
+  "picked": "chosen"
+}

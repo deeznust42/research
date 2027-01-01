@@ -1,0 +1,104 @@
+{
+  "paper": "W2055582342",
+  "check": "usefulness",
+  "result": "scored",
+  "summary": "Gives a Keller-box solution for three-dimensional nanofluid flow over a bi-directional exponentially stretching sheet, checked against two earlier studies; rebuilding it from the printed equations reproduces both tables and Figs. 10-11. But every result is an exact rescaling of the already published two-dimensional case, so the third dimension adds no new information, and the title's solar-energy application is never modelled: the energy equation carries no radiation or absorption term.",
+  "tests": {
+    "new": {
+      "answer": "no",
+      "why": "Solving the printed equations shows the whole problem collapses onto the published two-dimensional nanofluid case: f'(eta) equals the 2D profile at sqrt(1+lambda)eta, g' = lambda f', and theta'(0) = sqrt(1+lambda) times the 2D value, matched to 14 digits, so Liu-Wang-Peng (2013) and Mustafa-Hayat-Obaidat (2013) together already fix every curve shown."
+    },
+    "matters": {
+      "answer": "partly",
+      "why": "Polymer extrusion and nanofluid solar collectors are named in the introduction, but no need of theirs is documented and the output is a local-similarity profile at one point above an idealised sheet, so the plausible audience is other workers in this same modelling line rather than any practitioner who would act differently."
+    },
+    "proven": {
+      "answer": "partly",
+      "why": "The numerical claims hold up: I rebuilt the solver and reproduced all 12 comparison values of Table 2 to 5-6 digits, all 18 of Table 3 to within 0.3 percent, and the readable points of Figs. 10 and 11; but the solar-energy application promised in the title is never tested, since no radiation or absorption term appears anywhere in the model."
+    },
+    "open": {
+      "answer": "partly",
+      "why": "No code, data file or supporting information is provided, only the statement that all relevant data are within the paper; the equations, boundary conditions and parameter values are complete enough that I rebuilt the Keller-box problem from scratch and matched both tables and two figures."
+    },
+    "clean": {
+      "answer": "partly",
+      "why": "Every number I could recompute agrees, 12 references were looked up and all exist, 9 distinctive sentences returned no outside match, and there is no retraction; what is left is typographic, including a column head reading A = -2A, body text reading A = -1A and increase in Nur nd, and two figure cross-references that point at the wrong figure."
+    }
+  },
+  "evidence": [
+    {
+      "quote": "To the best of our knowledge the three-dimensional flow of nanofluid over an exponentially stretching sheet is not considered by the researchers.",
+      "where": "Introduction, page 3",
+      "note": "Deriving the reduction from Eqs. (8)-(12): adding (8) and (9) gives F''' - 2F'^2 + F F'' = 0 for F = f+g with F'(0) = 1+lambda, whose solution is F(eta) = c H(c eta) with c = sqrt(1+lambda) and H the lambda = 0 solution; Eqs. (10) and (11) involve f and g only through F, so theta and phi are the 2D solutions at c eta. Integrating Eqs. (8)-(12) by RK4 with 12000 steps confirms it: at lambda = 0.5 the computed f'(eta) equals the lambda = 0 f'(c eta) to 1e-14 relative, g'/f' = 0.5000000 at every point, and for Pr = Sc = 5, A = 3, Nb = 0.1, Nt = 0.3 the computed theta'(0) is -2.4848633, -3.0433236, -3.5141274 at lambda = 0, 0.5, 1.0, in ratios 1 : 1.2247449 : 1.4142136 = 1 : sqrt(1.5) : sqrt(2)."
+    },
+    {
+      "quote": "This work deals with the three-dimensional flow of nanofluid over a bi-directional exponentially stretching sheet.",
+      "where": "Abstract, page 1",
+      "note": "Main claim."
+    },
+    {
+      "quote": "Three-Dimensional Flow of Nanofluid Induced by an Exponentially Stretching Sheet: An Application to Solar Energy",
+      "where": "Title, page 1",
+      "note": "Solar energy appears nowhere in the model. Eqs. (4) and (5) contain only conduction, Brownian and thermophoretic terms, with no radiative flux or absorption coefficient, and the words solar energy occur in the body only in two introduction sentences that cite other authors, and in no result or conclusion."
+    },
+    {
+      "quote": "Researchers also suggested the use nanofluid based solar collectors for optimal absorption of solar radiations",
+      "where": "Introduction, page 2",
+      "note": "This citation of refs. 26-28 is the whole of the solar content; the conclusions list four points, none about solar energy."
+    },
+    {
+      "quote": "The numerical values are in decent agreement as can be seen from tables 2 and 3.",
+      "where": "Numerical Results and Discussion, page 7",
+      "note": "Confirmed. Recomputing Table 2 by RK4 shooting gives 0.377333, -0.549657, -0.954787, -1.560295 at Pr = 1 and 2.200026, -2.257423, -3.660372, -5.628196 at Pr = 10, against the paper's 0.377393, -0.549641, -0.954763, -1.560175, 2.200456, -2.259142, -3.662782, -5.630445: agreement to 4-5 significant figures throughout."
+    },
+    {
+      "quote": "Numerical values of wall temperature gradient",
+      "where": "Table 3 caption, page 6",
+      "note": "All 18 entries check out against the exact relation theta'(0; lambda) = sqrt(1+lambda) theta'(0; 0). Largest deviation is at lambda = 1, Pr = 7, A = -2: exact 8.4017595 against the paper's 8.3764364, 0.30 percent; smallest is lambda = 0.5, Pr = 7, A = 5, 0.005 percent. The figures are quoted to 8 significant digits but only about 3 are converged."
+    },
+    {
+      "quote": "A = −2A",
+      "where": "Table 3 column head, page 6",
+      "note": "Read on the rendered page 6. Should be A = -2; the neighbouring heads read A = 0 and A = 5."
+    },
+    {
+      "quote": "A = −1A does not correspond to the adiabatic case",
+      "where": "Numerical Results and Discussion, page 9",
+      "note": "Read on the rendered page 9. The same sentence continues with the correct form, for A = -1, two lines later."
+    },
+    {
+      "quote": "earlier seen in Fig. 4",
+      "where": "Numerical Results and Discussion, page 10",
+      "note": "The sentence is about the effect of Pr on the temperature profile, which is Fig. 5 (Effect of Pr and Sc on theta); Fig. 4 is Effect of Nb and Nt on theta."
+    },
+    {
+      "quote": "It is quite obvious from Fig. 5 that reduced Sherwood number escalates when Sc is increased for positive values of A",
+      "where": "Numerical Results and Discussion, page 10",
+      "note": "Fig. 5 plots theta against eta, not the Sherwood number; the reduced Sherwood number against Sc is Fig. 15."
+    },
+    {
+      "quote": "As a result Shr decreases with an increase in Nur nd this reduction becomes significant",
+      "where": "Numerical Results and Discussion, page 10",
+      "note": "Read on the rendered page 10. The surrounding sentences are about Nt, not Nur, and a word is missing."
+    },
+    {
+      "quote": "All relevant data are ... within the paper.",
+      "where": "Data Availability Statement, page 1",
+      "note": "No supporting information, dataset or solver code is attached; the PDF link at journals.plos.org answers HTTP 200 but only serves the article itself."
+    },
+    {
+      "quote": "the solutions are locally similar",
+      "where": "Introduction, page 3",
+      "note": "Stated plainly: Nb and Nt as defined in Eq. (12) both carry a factor exp(A(x+y)/2L), so each pair of values fixes one position on the sheet. The paper does not overstate this."
+    },
+    {
+      "quote": "Thus currentwork is undertaken to extend the flow analysis of Liu et al. [23] for nanofluid",
+      "where": "Introduction, page 3",
+      "note": "Ref. 23 is Liu, Wang and Peng 2013, Chem Eng Comm 200, 253, the three-dimensional regular-fluid version of the same geometry, confirmed in Crossref at 10.1080/00986445.2012.703148. The nanofluid half comes from refs. 36 and 37 by four of the same authors. Eight-word overlap with the open-access ref. 36 (PLoS ONE 8, e61859) is confined to the reference list."
+    }
+  ],
+  "looked_at": "Full text of all 18 pages, both tables, all 15 figure captions and all 62 references, with pages 4, 6, 9, 10 and 13 rendered as images to check equations, table heads and figure values that the text layer garbled. Derived Eqs. (8)-(11) from Eqs. (1)-(7) by hand, then wrote an RK4 shooting solver in plain Python and reproduced all 12 comparison values of Table 2, all 18 values of Table 3, and values read off Figs. 10 and 11 for the coupled nanofluid system. Searched 9 distinctive sentences for matching text (Europe PMC full text plus Crossref titles and abstracts); only the paper itself came back. Europe PMC indexes open-access full text only, so this is not proof the passages are original, and the two closest earlier papers, Liu-Wang-Peng 2013 and Khan et al. 2014 in J Mol Liq, are paywalled and could not be read in full; I checked them through their metadata and an abstract. Looked up 12 references in Crossref by title or DOI and found all 12. Checked for a retraction through Crossref update-to and Europe PMC: none. Downloaded the one closest earlier paper that is open access (Mustafa et al. 2013, PLoS ONE 8 e61859) and ran an 8-gram comparison against the full text: the only overlaps are shared reference-list entries. Tried the article and one reference link with curl; the paper offers no data or code link to try. One web search was used, to confirm the scope of the J Mol Liq reference.",
+  "agent": "claude-opus-5-5",
+  "date": "2027-01-01",
+  "picked": "chosen"
+}

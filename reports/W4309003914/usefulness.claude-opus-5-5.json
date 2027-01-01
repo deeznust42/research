@@ -1,0 +1,106 @@
+{
+  "paper": "W4309003914",
+  "check": "usefulness",
+  "result": "scored",
+  "summary": "Gives a small 2D CNN specified layer by layer, and LULC maps of three semi-arid Pakistani sites; all six confusion matrices reproduce their own OA, kappa, UA and PA, and the 4-band 10 m composite beats the 10-band one at every site. Missing: EuroSAT already found an RGB combination beat a SWIR one with a CNN; each model was scored on its own set of 850 Google Earth points, one run, no baseline and no confidence intervals; the maps are available on request and no code or labelled patches are shared.",
+  "tests": {
+    "new": {
+      "answer": "partly",
+      "why": "EuroSAT (reference 19) already benchmarked Sentinel-2 band combinations with a CNN and found the RGB combination beat the shortwave-infrared one, and Zheng et al. (reference 48) already compared downscaling schemes for Sentinel-2 LULC. What is added is the semi-arid Punjab setting and the transfer of one fixed CNN to two unseen cities; the architecture is standard."
+    },
+    "matters": {
+      "answer": "partly",
+      "why": "Mappers of semi-arid land cover from free medium-resolution imagery are a real audience and the paper documents the gap, but the beneficiaries it names are generic and the actionable finding, drop the resampled 20 m bands, is tied to one sensor, one nearest-neighbour resampling and one architecture, which the discussion itself says image fusion might reverse."
+    },
+    "proven": {
+      "answer": "partly",
+      "why": "The 4-band model does beat the 10-band model at all three sites by 2 to 6 points, which the matrices support, but the comparison is weak: each model was scored on its own separate set of 850 points read from Google Earth by the authors, one run each, with no confidence interval and no baseline classifier, while the abstract says the results corroborate the architecture."
+    },
+    "open": {
+      "answer": "partly",
+      "why": "Sentinel-2 imagery is free and the acquisition dates, band list and every hyperparameter are given, so the work could be rebuilt with effort, but the Copernicus link in the data statement no longer resolves, the LULC maps are offered only on request, and neither the code nor the 12,000 labelled patches are shared."
+    },
+    "clean": {
+      "answer": "partly",
+      "why": "All six confusion matrices reproduce their own OA, kappa, UA and PA, the text percentages match the tables, fourteen references were found and there is no retraction. The slips are secondary: Table 1 labels micrometre values as nm and gives blue as 0.409, band 9 is listed among the resampled bands after being excluded, and two text percentages are off by a tenth of a point."
+    }
+  },
+  "evidence": [
+    {
+      "quote": "In training sites, our experimental results showed that a 4-band CNN model (blue, green, red, and near-infrared bands) with the proposed CNN architecture achieved an overall classification accuracy of 97.7% (kappa coefficient = 0.97), outperforming the 10-band CNN model (overall accuracy = 95.8%, kappa coefficient = 0.94).",
+      "where": "Section 5 Conclusions, page 18",
+      "note": "The main claim. Recomputed from Table 5: the diagonal is 116+193+197+200+125 = 831, and 831/850 = 97.76%, kappa 0.972. Table 6 gives 815/850 = 95.88%, kappa 0.948. Both agree with the text."
+    },
+    {
+      "quote": "Experimental results corroborate the validity of the proposed [CNN architecture].",
+      "where": "Abstract, page 1",
+      "note": "No alternative architecture, and no RF, SVM or other baseline classifier, is run anywhere in the paper, so there is nothing the architecture is validated against. The text layer of the PDF interleaves the margin column here, so the sentence is split in paper.txt."
+    },
+    {
+      "quote": "we randomly generated 850 points in each of the training and testing sites based on the classified LULC maps",
+      "where": "Section 2.2.6, page 9",
+      "note": "The points are drawn from each classified map, so the two models are not scored on the same reference sample. For Lahore the column totals are 115, 227, 145, 260, 103 in Table 8 and 113, 224, 149, 261, 103 in Table 9; for Faisalabad 75, 322, 92, 249, 112 in Table 10 and 69, 319, 90, 267, 105 in Table 11."
+    },
+    {
+      "quote": "These training patches were manually labeled through visual interpretation using high-resolution Google Earth imagery.",
+      "where": "Section 2.2.3, page 7",
+      "note": "Training labels and the reference points for accuracy both come from the same visual reading of Google Earth, with no independent or field reference, and the training-site accuracy is measured on the site the model was trained on."
+    },
+    {
+      "quote": "none that we are aware of have compared the use of different Sentinel-2 image band combinations for mapping LULC in semi-arid landscapes with deep Convolutional Neural Network (CNN) models",
+      "where": "Abstract, page 1",
+      "note": "EuroSAT, this paper's reference 19, had already compared Sentinel-2 band combinations with a CNN and reported the same direction of result, though on a global benchmark rather than a semi-arid map.",
+      "source_url": "https://arxiv.org/abs/1709.00029",
+      "source_quote": "As a result of this evaluation, the RGB band combination with an overall classification accuracy of 98.57% outperformed the shortwave-infrared and the color-infrared band combination and leads to a better classification accuracy than all single-band evaluations."
+    },
+    {
+      "quote": "The satellite images used in this study are freely available from the European Space Agency’s (ESA) website (https://scihub.copernicus.eu/), and the LULC maps of study sites are available upon request.",
+      "where": "Data Availability Statement, page 18",
+      "note": "Tried today with curl: scihub.copernicus.eu does not connect (the hub was retired; Sentinel-2 is still free at dataspace.copernicus.eu, which returns 200). The maps are on request, and no code or labelled patches are offered."
+    },
+    {
+      "quote": "Detailed Land-Use and Land-Cover (LULC) information is of pivotal importance in, e.g., urban/rural planning, disaster management, and climate change adaptation.",
+      "where": "Abstract, page 1",
+      "note": "The stated beneficiaries are generic; no specific group of mappers or planners is named as needing the band-combination result."
+    },
+    {
+      "quote": "The remaining three bands (i.e., bands 1, 9, and 10) were not used",
+      "where": "Section 2.2.2, page 5",
+      "note": "Two sentences later the paper says bands 5, 6, 7, 9, 11 and 12 were resampled, although band 9 was just excluded; Table 1 lists band 8A, not band 9, among the ten bands used."
+    },
+    {
+      "quote": "Bands 5, 6, 7, 9, 11, and 12 were resampled from 20 m spatial resolution to 10 m spatial resolution using nearest-neighbor interpolation",
+      "where": "Section 2.2.2, page 5",
+      "note": "The companion to the line above: band 9 appears here after being excluded, so one band number does not agree between the text and Table 1."
+    },
+    {
+      "quote": "Band 2: Blue",
+      "where": "Table 1, page 6",
+      "note": "Read on the rendered page, since the text layer garbles this table. The column is headed Central Wavelength (nm) but the values are micrometres (0.56, 0.665, 0.842), and blue is given as 0.409 where Sentinel-2 band 2 is centred near 0.49. The value is not used in any calculation."
+    },
+    {
+      "quote": "For barren land, 20.2% and 33.43% of pixels were misclassified as settlement and fallow land classes, respectively",
+      "where": "Section 3.3, page 14",
+      "note": "From Table 11 the barren land column totals 69, of which 14 fall in the settlement row and 23 in the fallow land row: 14/69 = 20.29% and 23/69 = 33.33%, not 33.43%."
+    },
+    {
+      "quote": "For water bodies, 25.71%, 3.8%, and 1.99% of pixels were misclassified as barren land, settlement, and vegetation classes, respectively",
+      "where": "Section 3.3, page 14",
+      "note": "From Table 11 the water bodies column totals 105, with 27, 4 and 2 in the barren, settlement and vegetation rows: 25.71%, 3.81% and 1.90%, so the last figure is off by about a tenth of a point."
+    },
+    {
+      "quote": "3: Testing site 1: Faisalabad city (4-band composite CNN model)",
+      "where": "Figure A1 caption, Appendix A, page 19",
+      "note": "Section 3.3 and Table 7 present Lahore as the first testing site and Faisalabad as the second; the appendix caption reverses them."
+    },
+    {
+      "quote": "The highest OA, 97.7%, is achieved by the 4-band CNN model (kappa coefficient = 0.97)",
+      "where": "Section 3.2, page 13",
+      "note": "Every reported UA, PA, OA and kappa in Tables 4 to 11 was recomputed from the matrices in Python and matches to the displayed digits (values are truncated, not rounded, e.g. Lahore 10-band water bodies PA 86/103 = 83.50% printed as 83.4)."
+    }
+  ],
+  "looked_at": "Full text, all eleven tables, the figures and the appendix, with Table 1 and Figure 2 read on the page rendered at 110 dpi because the text layer garbles them. All six confusion matrices recomputed in Python (UA, PA, OA, kappa) and checked against the abstract, text and conclusions, plus the fourteen misclassification percentages quoted in Sections 3.2 and 3.3. Nine distinctive sentences searched with Europe PMC open-access full text and Crossref: each returned only this paper, and Europe PMC holds open-access full text only, so that is not proof the wording is original. Fourteen references checked in Crossref (twelve by DOI, three by title) and all were found, so no reference is reported missing; page numbers and volume details were not verified. Crossref update-to and Europe PMC show no retraction. The data and three government climate links tried with curl: scihub.copernicus.eu does not connect, the three punjab.gov.pk pages time out from this machine, which may be a network block rather than link rot, and dataspace.copernicus.eu returns 200. Closest earlier work found with Crossref, Europe PMC and arXiv, and the EuroSAT paper read in full at ar5iv. WebSearch was not used.",
+  "agent": "claude-opus-5-5",
+  "date": "2027-01-01",
+  "picked": "chosen"
+}

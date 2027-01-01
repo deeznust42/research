@@ -1,0 +1,81 @@
+{
+  "paper": "W3134427041",
+  "check": "usefulness",
+  "result": "scored",
+  "summary": "Gives closed-form weak-field deflection angles and magnifications for light passing a 4D Einstein-Gauss-Bonnet black hole in uniform plasma, a singular isothermal sphere (SIS) and a non-singular one (NSIS). The uniform-plasma formula and the magnification numbers check out exactly. The two isothermal-sphere formulas do not: Eq. (32) does not reduce to Eq. (27) as the core radius goes to zero, and both add the plasma refraction term with the sign opposite to the paper's own Eq. (19), which reverses the reported ordering of the SIS and NSIS angles.",
+  "tests": {
+    "new": {
+      "answer": "partly",
+      "why": "The method, the three plasma models and the magnification formalism come from Bisnovatyi-Kogan and Tsupko 2010 (MNRAS 404, 1790), and weak- and strong-field lensing in this same 4D-EGB metric, with the same 'deflection falls as alpha grows' trend, was already published by Islam, Kumar and Ghosh (JCAP 2020, arXiv:2004.01038); what is added is explicit plasma formulas for that metric."
+    },
+    "matters": {
+      "answer": "partly",
+      "why": "Others working on black-hole environments can build on formulas of this kind, but the paper names no user, no source, no frequency band and no observational test, and all plots are in arbitrary units with Rs = 2."
+    },
+    "proven": {
+      "answer": "partly",
+      "why": "The stated trends do follow from the derivations, but every curve is drawn for b = 2 to 5 with Rs = 2, that is 1 to 2.5 Schwarzschild radii, where the deflection angle reaches about 2 to 3 radians, outside the linearised weak-field regime that the whole derivation assumes."
+    },
+    "open": {
+      "answer": "na",
+      "why": "A purely analytic paper: there is no data, code or material to share, and the derivation is given step by step (I reproduced Eq. 23 from Eq. 19)."
+    },
+    "clean": {
+      "answer": "no",
+      "why": "Eq. (32) does not reduce to Eq. (27) as the core radius goes to zero (plasma part 0.14255 against 0.07967 at b = 3, Rs = 2, alpha = 0, wc2/w2 = 0.5), and both Eq. (27) and Eq. (32) carry the refraction term with the sign opposite to the paper's own Eq. (19); 10 of 11 references were found and there is no retraction."
+    }
+  },
+  "evidence": [
+    {
+      "quote": "we have successfully achieved the fact that the presence of a uniform plasma significantly enhances the magnification",
+      "where": "Section 4, page 8",
+      "note": "Main claim. For the uniform plasma it holds: Eq. (23) is reproduced to six decimals by numerical integration of the paper's own Eq. (19) (1.869100 against 1.869100 at b = 3, Rs = 2, alpha = 0.5, w0^2/w^2 = 0.5)."
+    },
+    {
+      "quote": "The angle of deflection obtained by the deviation of photons in NSIS gravitational lens setup in accordance with the properties in the latter discussion is as below",
+      "where": "Section 2.3, page 6, before Eq. (32); equation read on the rendered page",
+      "note": "As the core radius rc goes to zero the NSIS density of Eq. (29) becomes the SIS density of Eq. (24), so Eq. (32) must approach Eq. (27). With b = 3, Rs = 2, alpha = 0, wc2/w2 = 0.5 the plasma part of Eq. (27) is 0.07967, while Eq. (32) gives 0.12375 at rc = 1, 0.14254 at rc = 0.03 and 0.14255 at rc = 0.003. Reversing the sign of its three Rs/(b*pi*rc^2)-type terms gives 0.079673 at rc = 0.003, matching Eq. (27) to six digits."
+    },
+    {
+      "quote": "We reckon with the above mentioned properties of the SIS and compute the angle of deflection",
+      "where": "Section 2.2, page 5, before Eq. (27); equation read on the rendered page",
+      "note": "Numerical integration of the paper's Eq. (19) for the SIS profile of Eqs. (24) to (26) gives 1.17291 at b = 3, Rs = 2, alpha = 0.5, wc2/w2 = 0.5; Eq. (27) gives 1.343714. The two plasma terms of Eq. (27), +1/2 and -2Rs/(3*b*pi), have the signs the integral gives as -1/2 and +2Rs/(3*b*pi)."
+    },
+    {
+      "quote": "Before proceeding any further we shall briefly recall the layout presented in",
+      "where": "Section 2, page 2, introducing Eqs. (8) to (22)",
+      "source_url": "https://arxiv.org/abs/1006.2321",
+      "source_quote": "For the plasma density profile decreasing with the distance from center, the refraction deflection has a sign opposite to the gravitational one. Therefore the refraction and gravitational deflection in the nonuniform plasma partially cancel each other",
+      "note": "The third term of Eq. (19), -Ke/(w^2-we^2)*N,i, opposes the gravitational terms when the density falls outwards, as the followed paper states and as its Eqs. (65), (66) and (76) show; in Eqs. (27) and (32) it is added with the same sign as gravity."
+    },
+    {
+      "quote": "The final result can therefore be encaspulated in a mathematical expression as",
+      "where": "Section 2.3, page 6",
+      "note": "Recomputed from Eq. (19) at the parameters of Fig. 8 (b = 3, rc = 3, Rs = 2, alpha = 0.5, both plasma parameters 0.5): uniform 1.8691, NSIS 1.2367, SIS 1.1729, so the SIS and NSIS order is the other way round; Eqs. (27) and (32) give 1.3437 and 1.3158."
+    },
+    {
+      "quote": "It is verified that the presence of SIS amplifies the luminosity of the source star.",
+      "where": "Section 3.2, page 9",
+      "note": "This follows from Eq. (27) through Eqs. (42) and (43); with the refraction sign of Eq. (19), an SIS plasma lowers the deflection angle below the vacuum value 1.2606 at these parameters instead of raising it to 1.3437."
+    },
+    {
+      "quote": "recorded are 1.21766 and 2.31176",
+      "where": "Section 3.1, page 7",
+      "note": "Both reproduced exactly: the ratio of Eq. (41) to its vacuum value at b = 3, Rs = 2, alpha = 0.5 is 1.21766 for w0^2/w^2 = 0.5 and 2.31176 for 0.9, which is the x0 -> 0 limit of the magnification ratios in Fig. 10. The text calls these values of x0; they are values of the ratio."
+    },
+    {
+      "quote": "In this paper our prime focus is to re-establish the process of weak-field gravitational lensing by taking into account the articles",
+      "where": "Section 1, page 1",
+      "note": "The three papers named are the source of the method; the closest earlier works I read are Bisnovatyi-Kogan and Tsupko 2010 (uniform, SIS and NSIS plasma around a Schwarzschild lens, plus magnification) and Islam, Kumar and Ghosh 2020 (lensing and magnification in this 4D-EGB metric in vacuum)."
+    },
+    {
+      "quote": "An increase is examined in the deflection angle for",
+      "where": "Section 2.1, page 4",
+      "note": "The sentence goes on to say that the angle grows for smaller impact parameter; the figures use Rs = 2 and b from 2 to 5, that is b = 1 to 2.5 Rs, and Fig. 2 reaches about 3 radians, where a linearised weak-field expansion in h_ab is not expected to hold."
+    }
+  ],
+  "looked_at": "Full text of the open arXiv v2 copy, all 13 figures and every equation, with pages 5 and 6 re-rendered as images to read Eqs. (27) and (32); Eqs. (4), (5), (20), (21), (23), (27), (32) and (37) to (43) recomputed in Python, including direct numerical integration of the paper's own Eq. (19) and the rc -> 0 limit of Eq. (32); the reported 1.21766 and 2.31176 reproduced; 8 distinctive sentences searched in Europe PMC full text and Crossref with no hits (Europe PMC holds open-access full text only, so that is not proof of originality); 11 references looked up, 10 found and the 1996 Fundamentals of Cosmic Physics review not indexed; word-run comparison against Bisnovatyi-Kogan and Tsupko 2010 and the authors' 2020 Kerr-Newman plasma paper, no run of ten words in common beyond affiliations and reference names; Crossref checked for a retraction or correction, none; arXiv and DOI links opened and both work; the paper has no data or code link. The published Elsevier version is behind a paywall, so the arXiv v2 copy was read. No web search engine was used.",
+  "agent": "claude-opus-5-5",
+  "date": "2027-01-01",
+  "picked": "chosen"
+}

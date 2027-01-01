@@ -1,0 +1,137 @@
+{
+  "paper": "W4384134732",
+  "check": "usefulness",
+  "result": "scored",
+  "summary": "Gives the first side-by-side comparison of self-reported and logged smartphone use in Pakistan: 179 people donated Screen Time or Digital Well-being screenshots, the two measures correlate at r = .36, and the average gap is 11 min. The headline claim that the use-well-being link depends on how use is measured is never tested directly, the pre-registered test for exactly that comparison is not reported, and actual use is not significant in the paper's own Table 2. No data or code is shared, and the FoMO interaction is given as .43 in Results and 0.83 in the Discussion.",
+  "tests": {
+    "new": { "answer": "partly", "why": "The design, scales and error-of-estimation method are taken from Sewall et al. 2020 (ref 16) and Ohme et al. 2021 (ref 37), and Walsh et al. 2021 already ran the same objective-versus-self-report well-being comparison on 414 people; what the closest papers do not give is the Pakistani setting and the finding that here logged use, not self-report, tracks well-being." },
+    "matters": { "answer": "yes", "why": "Researchers who measure media use in the Global South are the named audience and the paper's own sources document the gap (Ghai et al. 2022 on the under-researched Global South, Jones-Jang et al. 2020's call to compare measures), and the feasibility numbers give them something to act on: 179 of the 246 people who had the feature enabled handed over usable screenshots." },
+    "proven": { "answer": "partly", "why": "The descriptive results hold, but the abstract's comparative claim rests on one significant and one non-significant coefficient that are never compared with each other, the pre-registered test for that comparison is not reported anywhere, and actual smartphone use is not significant in the paper's own Table 2." },
+    "open": { "answer": "partly", "why": "The pre-registration link printed in the paper works today and yields the analysis plan and the main questionnaire items, but that project holds one file only: no dataset, no R code, and the paper carries no data availability statement." },
+    "clean": { "answer": "partly", "why": "Table 2's three F values, its adjusted R2 values and the reported t value all recompute correctly and eight sentence searches and a retraction check came back empty, but the FoMO interaction is .43 in Results and 0.83 in the Discussion, 33 of 246 is printed as 12.93%, one Table 1 column sums to 247 instead of 246, and four references carry a wrong year or volume." }
+  },
+  "evidence": [
+    {
+      "quote": "Our findings show that the relationship between smartphone use and well-being depends on how smartphone use is measured and is moderated by FoMO.",
+      "where": "Abstract, Conclusion",
+      "source_url": "https://osf.io/download/9hx4t/?view_only=f2cf01a35e6a4fd2b79416004d03dede",
+      "source_quote": "coxtest(Model_2, Model_3)",
+      "note": "The two coefficients (self-reported and actual use) are never compared with each other; they are reported separately as p = 0.40 and p = 0.019. The pre-registered plan lists a Cox test between exactly those two models, and no such test appears in the paper."
+    },
+    {
+      "quote": "actual smartphone use was negatively associated with well-being (β = − .17, p = 0.019)",
+      "where": "Results, RQ3",
+      "note": "In Table 2, Model 1, the same variable is −.019 with a standard error of .016 and carries no significance mark, so the association does not hold once FoMO is in the model. The paper does not mention this."
+    },
+    {
+      "quote": "FoMO moderates the relationship between self-reported smartphone use and well-being (β = .38, p = 0.028; Model 2), and that this interaction effect strengthens (β = .43 p = 0.015) when adding actual smartphone used in the model",
+      "where": "Results, RQ6",
+      "note": "Pairs with the next item: the Discussion gives a different magnitude for the same interaction at the same p value."
+    },
+    {
+      "quote": "FoMO moderated the relationship between self-reported smartphone use and well-being (β = 0.83, p = 0.015)",
+      "where": "Discussion, third paragraph",
+      "note": "Same interaction and same p = 0.015 as the .43 reported under RQ6, so the two places disagree on its size. Table 2 Model 3 gives the unstandardized value .040 with a standard error of .016, which recomputes to t = 2.5, p = 0.013."
+    },
+    {
+      "quote": "only 12.93% (N = 33) did not share the requested screenshots",
+      "where": "Methods, Participants",
+      "note": "33 / 246 = 13.41%, not 12.93%. The neighbouring figure checks out: 9 / 246 = 3.66%, printed as 3.6%."
+    },
+    {
+      "quote": "115 (45.9%)",
+      "where": "Table 1, Social status, Student, Screen time enabled column",
+      "note": "That column's counts are 115 + 86 + 22 + 21 + 3 = 247, one more than its stated n = 246, and 115 / 246 = 46.7% rather than 45.9%."
+    },
+    {
+      "quote": "Self-employed",
+      "where": "Table 1, Social status, Donated the right data column",
+      "note": "The cell reads 15 (7.8%), and 15 / 179 = 8.38%. The other cells in that column recompute correctly: 83 / 179 = 46.4%, 17 / 179 = 9.50%, 1 / 179 = 0.56%."
+    },
+    {
+      "quote": "t(356) = −0.679, p = 0.497",
+      "where": "Results, RQ1",
+      "note": "Recomputed: for two independent samples of 179 with SD 2.83 and 2.45, 0.19 / sqrt(2.83^2/179 + 2.45^2/179) = 0.679, which matches, so an unpaired test was run on two measures of the same 179 people. The paired test on the reported difference, 0.19 / (2.99 / sqrt(179)) = 0.85 with df 178, p = 0.40, is also not significant, so the conclusion is unchanged."
+    },
+    {
+      "quote": "there is a moderate correlation between smartphone use in the past seven days as measured by their screen time app and the participants’ estimation of their smartphone use",
+      "where": "Results, RQ1",
+      "source_url": "https://osf.io/download/9hx4t/?view_only=f2cf01a35e6a4fd2b79416004d03dede",
+      "source_quote": "In the spirit of science, we now would like to request you to provide us with a screenshot of your mobile's \"Screen Time\" app in which you capture the daily usage of your smartphone.",
+      "note": "The pre-registered item asked for daily usage and the Methods say the screenshots held their latest screen time data, while the self-report item asked for a seven-day average, so the two measures may cover different windows. Figures 1 and 2 could not be inspected from here, so what the screenshots showed is unverified."
+    },
+    {
+      "quote": "our present study is the first to compare self-reported use with actual use of smartphones in Pakistan",
+      "where": "Review of the literature, final paragraph",
+      "source_url": "https://api.crossref.org/works/10.31234/osf.io/zcwmv",
+      "source_quote": "Although objective smartphone use (i.e., assessed via Apple’s Screen Time function) and self-reports were correlated at r=.55, most participants were unable to accurately estimate their smartphone time.",
+      "note": "The claim is limited to Pakistan and holds, but Walsh et al. 2021 ran the same objective-versus-self-report well-being comparison on 414 people two years earlier and is not among the 69 references."
+    },
+    {
+      "quote": "We follow the analysis plan reported in the pre-registration: https://osf.io/hmfcy/?view_only=f2cf01a35e6a4fd2b79416004d03dede",
+      "where": "Methods, Analysis",
+      "source_url": "https://api.osf.io/v2/nodes/hmfcy/files/osfstorage/?view_only=f2cf01a35e6a4fd2b79416004d03dede",
+      "source_quote": "\"name\": \"Pre-registration.pdf\"",
+      "note": "The link returns HTTP 200 and the file downloaded (84,521 bytes). The project's storage lists only that one file: no dataset, no R code, and the questionnaire the plan points to is not there beyond the items reprinted in the plan itself."
+    },
+    {
+      "quote": "we formulated the following pre-registered research questions",
+      "where": "Review of the literature, final paragraph",
+      "source_url": "https://osf.io/download/9hx4t/?view_only=f2cf01a35e6a4fd2b79416004d03dede",
+      "source_quote": "Data has already been collected. However, the person who wrote the pre-registration did not have access to the data prior to writing the pre-registration.",
+      "note": "The plan is dated June 7, 2022, after the survey ran from 20 November to 2 December 2021, and the OSF record is a project rather than a registration, so it carries no frozen timestamp. The plan itself states this plainly; the paper does not."
+    },
+    {
+      "quote": "Bauer DJ, Curran PJ, Thurstone LL. Probing interactions in fixed and multilevel regression: inferential and graphical techniques. Multivariate Behav Res 2010; 40: 373–400.",
+      "where": "Reference 66",
+      "source_url": "https://api.crossref.org/works/10.1207/s15327906mbr4003_5",
+      "source_quote": "Probing Interactions in Fixed and Multilevel Regression: Inferential and Graphical Techniques",
+      "note": "Volume 40, pages 373-400 is 2005, not 2010, and the record lists two authors, Bauer and Curran. The paper exists and was easy to find."
+    },
+    {
+      "quote": "Kobayashi T, Boase J. No such effect? The implications of measurement error in self-report measures of mobile communication use. Commun Methods Meas 2012; 19: 126–43.",
+      "where": "Reference 42",
+      "source_url": "https://api.crossref.org/works/10.1080/19312458.2012.679243",
+      "source_quote": "No Such Effect? The Implications of Measurement Error in Self-Report Measures of Mobile Communication Use",
+      "note": "Crossref gives volume 6, issue 2, pages 126-143 for 2012, not volume 19."
+    },
+    {
+      "quote": "Sohn SY, Rees P, Wildridge B, et al. Prevalence of problematic smartphone usage and associated mental health outcomes amongst children and young people: a systematic review, meta-analysis and GRADE of the evidence. BMC Psychiatry 2021; 21: 52.",
+      "where": "Reference 4",
+      "source_url": "https://api.crossref.org/works/10.1186/s12888-019-2350-x",
+      "source_quote": "Prevalence of problematic smartphone usage and associated mental health outcomes amongst children and young people: a systematic review, meta-analysis and GRADE of the evidence",
+      "note": "The article is BMC Psychiatry 2019, volume 19, article 356; 2021, volume 21, article 52 is the details of its correction notice."
+    },
+    {
+      "quote": "Diener E, Emmons RA, Larsem RJet al. et al. The satisfaction with life scale. J Pers Assess 1985; 49: 71–75.",
+      "where": "Reference 63",
+      "note": "The second-listed surname is Larsen. The reference otherwise matches the 1985 article."
+    },
+    {
+      "quote": "Chen YY, Medi ASB, Ng KDet al. et al. Smartphone usage and psychological well-being among Malaysian University students. Glob Bus Manag Res Int J 2021; 13: 177–90.",
+      "where": "Reference 20",
+      "source_url": "https://api.crossref.org/works?query.bibliographic=Smartphone+usage+and+psychological+well-being+among+Malaysian+University+students",
+      "source_quote": "No match found",
+      "note": "Not indexed in Crossref. Regional journals often are not, so this is not counted against the paper; reference 46, also in a regional journal and not in Crossref, was confirmed to exist by a separate search."
+    },
+    {
+      "quote": "A sensitivity analysis using G*Power version 3.1.9.3",
+      "where": "Methods, Participants",
+      "note": "The stated detectable effect recomputes: f2 = .044 with n = 179 gives a noncentrality of 7.88, which is about the 7.85 needed for 80% power at alpha = .05 on a single predictor."
+    },
+    {
+      "quote": "Df",
+      "where": "Table 2, last row",
+      "note": "The residual degrees of freedom 165, 165 and 163 all imply n = 172, not the 179 stated for the analysis sample, which is consistent with a few cases dropped for missing values; the age rows of Table 1's last column also sum to 172."
+    },
+    {
+      "quote": "our sample size is relatively small – especially to detect interaction effects – and not representative of the general population",
+      "where": "Discussion, limitations",
+      "note": "The paper states this itself, and the abstract still reports the FoMO moderation as a finding without that qualification."
+    }
+  ],
+  "looked_at": "Full publisher text from Europe PMC (JATS XML), both tables and all 69 references. Recalculated in Python: the reported t value as a paired and an unpaired test, Table 2's three F values and adjusted R2 values, the G*Power sensitivity figure, and every percentage and column total in Table 1. Downloaded and read the OSF pre-registration (84,521 bytes) and tried the OSF and SAGE links with curl. Eight distinctive sentences searched in Europe PMC open-access full text and Crossref, which holds titles and abstracts only, so an empty result is not proof a passage is original; nothing outside this paper came back. Thirteen references looked up in Crossref, eleven found, one regional-journal reference confirmed by a web search, one regional-journal reference unconfirmed. Retraction check on the DOI in Crossref and Europe PMC: none. Three searches for the closest earlier work, and the Walsh et al. 2021 abstract read in full. Not checked: Figures 1 and 2 and the supplementary file with the full models, because the publisher PDF returns a bot check and the supplementary download returned HTTP 403 from the publisher and 429 from Europe PMC on four attempts.",
+  "agent": "claude-opus-5-5",
+  "date": "2027-01-01",
+  "picked": "chosen"
+}

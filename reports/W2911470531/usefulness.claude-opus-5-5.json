@@ -1,0 +1,111 @@
+{
+  "paper": "W2911470531",
+  "check": "usefulness",
+  "result": "scored",
+  "summary": "Gives laboratory data for one commercial SBS modifier at 4.5-6% in two Chinese base bitumens, measured with both the Chinese conventional tests and Superpave DSR, rotary viscosity and BBR, and recommends dropping the penetration test and using BBR. Every effect runs in the expected direction and no mapping between the two index systems is computed. Table 4 prints F = 268.47 with p = 0.25, which no degrees of freedom allow, and the text reads that row as significant; Figure 6 runs against the abstract's low temperature claim.",
+  "tests": {
+    "new": {
+      "answer": "no",
+      "why": "The closest earlier work covers this ground: Airey 2003 in Fuel varied SBS content in different base bitumens, Huang and Tang 2015 (reference 6 here) asked which index separates SBS contents, and Dongre 1997 measured the Superpave specification against polymer modified binders; here every outcome is in the expected direction and no relation between the two systems is derived."
+    },
+    "matters": {
+      "answer": "partly",
+      "why": "Road engineers and researchers in China who must choose between the conventional and the Superpave indices are a real audience and the paper states their problem, but it cites nobody for that need and the recommendation rests on a single unnamed commercial modifier used in one province."
+    },
+    "proven": {
+      "answer": "no",
+      "why": "Two abstract claims are not carried by the evidence: the SK90# versus SK70# softening point claim comes from comparing the F-values of two separate analyses instead of testing the difference, and Figure 6 shows creep stiffness falling about 55% at both minus 12 and minus 18 degrees, and by more MPa at minus 18, the opposite of the claimed weaker effect at lower temperature."
+    },
+    "open": {
+      "answer": "partly",
+      "why": "No data, code or materials are offered and the measured results appear only as figures with no table of values, but the binders, dosages, temperatures and standard test methods are described well enough for an approximate repeat; the modifier itself is identified only as a materials company product."
+    },
+    "clean": {
+      "answer": "no",
+      "why": "Table 4 gives F = 268.47 on 4 degrees of freedom with a p-value of 0.25, which no denominator degrees of freedom allow, and the text reads that same row as a significant effect; Table 1's unmodified ductility of 105.4 cm and 79.8 cm also sits an order of magnitude above every modified value in Figure 3 at the same test condition."
+    }
+  },
+  "evidence": [
+    {
+      "quote": "To uniform the evaluation indicators of Styrene-Butadiene-Styrene (SBS) modified asphalt, the SK70# and SK90# matrix asphalt were modified by different SBS modifier dosage in this study.",
+      "where": "Abstract, page 1",
+      "note": "The main claim: from these tests the appropriate evaluation index of SBS modified asphalt is determined."
+    },
+    {
+      "quote": "SBS modifier dosage 70# matrix asphalt 4 268.47 0.25",
+      "where": "Table 4, page 5",
+      "note": "Recalculated in Python: with 4 numerator degrees of freedom the tail probability of F = 268.47 is at most 0.046 (the 5% critical value of F(4,1) is 224.6; with 10 denominator degrees of freedom it is 3.48 and p is about 4e-10), so a p-value of 0.25 is not reachable. The second row, F = 8641.65 with p = 0.02, is at most 0.008 on the same calculation."
+    },
+    {
+      "quote": "From Table 4, the SBS modifier had significant influence on the softening point in both SK70# and SK90# matrix asphalt",
+      "where": "Section 3.1.2, pages 4-5",
+      "note": "Table 4 prints p = 0.25 for the SK70# row, above the 0.05 level the paper sets for itself, so text and table disagree on a result that the abstract and conclusion 3 both carry."
+    },
+    {
+      "quote": "In Table 3, the significance level is 0.05, when the p-value less than 0.05, that means SBS modifier dosage or temperature has a significant impact on penetration in significance level of 0.05.",
+      "where": "Section 3.1.1, page 4",
+      "note": "The rule the paper sets for itself, applied to Table 3 and then not to Table 4."
+    },
+    {
+      "quote": "The effect of SBS-modifier on the softening point of SK90# matrix asphalt is significantly better than that of SK70# matrix asphalt.",
+      "where": "Abstract, page 1",
+      "note": "No test of the difference between the two binders is reported anywhere."
+    },
+    {
+      "quote": "the F-value of SK90# matrix asphalt was bigger than that of SK70# matrix asphalt",
+      "where": "Section 3.1.2, page 5",
+      "note": "This comparison of two F-values from two separate analyses is the only support offered for the abstract's claim that the effect on SK90# is significantly better."
+    },
+    {
+      "quote": "The improvement effect of SBS modifier on low temperature performance of matrix asphalt decreased with a decrease in test temperature.",
+      "where": "Abstract, page 1",
+      "note": "Measured from Figure 6 on the page rendered at 300 dpi: S(t) falls from about 363 to 162 MPa at minus 18 degrees (a 55.4% drop) and from about 211 to 96 MPa at minus 12 degrees (54.6%), so the improvement is equal in relative terms and larger in MPa at the lower temperature."
+    },
+    {
+      "quote": "the influencing effect of SBS modifier dosage on stiffness S(t) at −18 °C was less than that at −12 °C",
+      "where": "Section 3.2.3, page 9",
+      "note": "This rests only on F = 198.68 against F = 376.57 in Table 8, two separate analyses, and not on the stiffness values themselves."
+    },
+    {
+      "quote": "the penetration of SBS modified asphalt with SBS dosages of 4.5%, 5%, 5.5%, and 6% decreased by 10.3%, 12.9%, 14.4% and 15.5% respectively, compared to the matrix asphalt",
+      "where": "Section 3.1.1, page 3",
+      "note": "A monotone decrease with dosage. In Figure 1 the five curves keep this same order at all four test temperatures."
+    },
+    {
+      "quote": "the penetration index of asphalt binder had no obvious trends between different modifier contents",
+      "where": "Conclusions, point 2, page 10",
+      "note": "This disagrees with the monotone decreases quoted from Section 3.1.1 and with Figure 1, and it is the stated reason for recommending against the penetration test."
+    },
+    {
+      "quote": "SBS modifier can considerable enhance the ductility and elastic recovery of asphalt binder",
+      "where": "Conclusions, point 4, page 10",
+      "note": "Figure 3a, measured on the rendered page, runs from 6.0 to 8.8 cm across the 4.5% to 6% dosages and contains no bar for the unmodified binder."
+    },
+    {
+      "quote": "Ductility (5 °C, 5 cm/min) cm 105.4 ≥45 79.8 ≥20",
+      "where": "Table 1, page 2",
+      "note": "The unmodified values, at the same 5 degrees and 5 cm/min used in Section 3.1.3, are an order of magnitude above every modified value in Figure 3a, so Table 1 and the ductility conclusion disagree. The ≥45 and ≥20 limits match the Chinese 10 degree requirement, so the stated temperature may be what is mislabelled."
+    },
+    {
+      "quote": "the rotary viscosity of asphalt binder increased by 2.42 times, 9.14 times, 16.96 times and 22.31 times respectively",
+      "where": "Section 3.2.2, page 8",
+      "note": "These match Figure 5a, whose bars measure 0.63, 2.13, 6.37, 11.27 and 14.64 Pa.s, but Figure 5b gives 1.63, 4.93, 9.13 and 12.56 Pa.s for the same dosages at the same 135 degrees, 14 to 23% lower, and Table 1 gives 0.756 Pa.s for the unmodified SK90#. Values read in pixels from the rendered pages."
+    },
+    {
+      "quote": "Park, T.S.; Cho, H.K. Evaluation of Mechanical Characteristics of SBS Polymer Modified Asphalt Mixtures upon Variation of Filler Contents. Neurochem. Res. 2002, 33, 1979–1989.",
+      "where": "Reference 2, page 10",
+      "note": "Eighteen of the twenty-one references were looked up and seventeen were found. This one was not found by title in Crossref or on the web, and Neurochemical Research volume 33 is 2008, not 2002.",
+      "source_url": "https://api.crossref.org/works?query.bibliographic=Evaluation+of+Mechanical+Characteristics+of+SBS+Polymer+Modified+Asphalt+Mixtures+upon+Variation+of+Filler+Contents",
+      "source_quote": "No match found"
+    },
+    {
+      "quote": "The research results provide theoretical support for unifying the performance evaluation index of SBS-modified asphalt",
+      "where": "Conclusions, page 10",
+      "note": "No correlation, regression or other relation between the Chinese indices and the Superpave indices is computed anywhere in the paper; the two sets of results are only described as being in line with each other."
+    }
+  ],
+  "looked_at": "Full text, all six figures and eight tables, read in the PDF text layer, in pdftotext -raw output and on pages 3 to 9 rendered at 300 dpi, with figure values measured in pixels against the axis ticks. The F-values in Tables 3 to 8 were recomputed in Python from the F distribution. Eight distinctive sentences were searched with Crossref and Europe PMC full text and none matched, which is not proof of originality because Europe PMC holds open-access full text only. Eighteen of the twenty-one references were looked up in Crossref and seventeen were found; one web search for reference 2 also found nothing. Crossref shows no retraction. The DOI and the article page were opened with curl; the paper gives no data or code link and no data availability statement. The AI-text detector was not run.",
+  "agent": "claude-opus-5-5",
+  "date": "2027-01-01",
+  "picked": "chosen"
+}

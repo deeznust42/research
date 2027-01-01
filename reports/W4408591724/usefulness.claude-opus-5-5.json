@@ -1,0 +1,101 @@
+{
+  "paper": "W4408591724",
+  "check": "usefulness",
+  "result": "scored",
+  "summary": "Gives a pipeline that uses TabNet feature importance to cut 79 lexical URL features to 50, then a stacking ensemble of RF, LR and SVM, reaching 97.80% accuracy on the public ISCX-URL-2016 five-class set. Table 3 and the accuracy recompute exactly from the confusion matrix in Fig. 5. The data link works; no code or the derived 50-feature dataset is shared. Every part of the method was already published separately, and the paper's own ablation puts the gain from the new component at about 0.4 F1 points. Several secondary numbers disagree with the tables and figures they come from.",
+  "tests": {
+    "new": {
+      "answer": "no",
+      "why": "Each piece is already in print: Okey et al. 2023 (PLOS ONE, uncited) builds TabNet attentive automatic feature selection with explainable output for tabular security data, and cited reference 21 (Poddar et al. 2022) is a stacked ensemble with XAI for multi-class malicious URLs at 97%. Swapping one feature-selection method for another gave the predictable 97.8%."
+    },
+    "matters": {
+      "answer": "partly",
+      "why": "Researchers working the ISCX-URL-2016 benchmark could reuse the reported 50-feature subset, but no practitioner group is named with a shown need, no deployment, latency or live-URL test is reported, and a gain of well under one point over the paper's own random forest would not change what a detection team does."
+    },
+    "proven": {
+      "answer": "partly",
+      "why": "The headline 97.80% and every precision, recall and F1 in Table 3 recompute from the confusion matrix in Fig. 5, so the main measurement holds; but nothing is tested on obfuscated or unseen URLs, Table 8 ranks the model above five studies run on other datasets, and the ablation uses a test set of 5,873 rows against 7,342 for the main run."
+    },
+    "open": {
+      "answer": "partly",
+      "why": "The data statement's link returned HTTP 200 on 2027-01-01 and reaches the CIC download directory, so the underlying benchmark can be had today; but no code, notebook or the derived 50-feature dataset is shared anywhere, and the paper gives the number of selected features as both 20 and 50."
+    },
+    "clean": {
+      "answer": "partly",
+      "why": "Main numbers hold: Table 3, the 97.8% accuracy, the Kappa and the class totals recompute, 14 references were looked up and all exist, no retraction. The slips are secondary: the feature count is 20 in one place and 50 in four, the SVM and LR Kappa values do not fit their own recalls, the stated interval does not contain its own mean, and Table 9 swaps two class labels."
+    }
+  },
+  "evidence": [
+    {
+      "quote": "Accuracy of 97.8%, precision of 0.978, recall of 0.976, and F1-score of 0.978 reflect the outperforming results of the proposed model while classifying the five URL classes.",
+      "where": "Abstract",
+      "note": "Main claim. Recomputed from the confusion matrix in Fig. 5 (read on the rendered page 9 of the publisher PDF): the five rows sum to 7,342, which is 20% of the 36,707 in Table 2, and 1599+1501+1302+1435+1336 = 7,173 correct, i.e. 97.70%. Every precision, recall and F1 in Table 3 matches that matrix to two decimals, and its Kappa is 0.971 against the 0.968 in the abstract."
+    },
+    {
+      "quote": "This study presents an attention-based feature selection method that fine-tunes the TabNet deep neural network model to extract the most significant features of URLs based on their attention scores.",
+      "where": "Contributions of the current study",
+      "source_url": "https://doi.org/10.1371/journal.pone.0286652",
+      "source_quote": "we propose a model for IDS that uses attentive mechanisms to automatically select salient features from a dataset to train the IDS model and provide explainable results, the TabNet-IDS",
+      "note": "Okey et al., PLOS ONE, October 2023, did the same attention-based automatic feature selection with TabNet on tabular security data. It is not cited here."
+    },
+    {
+      "quote": "The model achieved an accuracy of 97%. Then XAI has been used to demonstrate the insights of the model.",
+      "where": "Related work, Explainable phishing detection systems (describing reference 21)",
+      "note": "Reference 21 (Poddar et al. 2022) is the closest cited work and already pairs a stacked ensemble with XAI for multi-class malicious URLs. Reference 44 (Sankaranarayanan et al. 2024) is a stacking ensemble for multi-class URLs at 96.8%. The step here is the feature-selection method."
+    },
+    {
+      "quote": "We extract the custom data using the top 20 features.",
+      "where": "URL identification system with explainable TabNet ensemble model, page 3",
+      "note": "Four other places say 50: the Fig. 4 caption, the Results, the LIME section and the Conclusion."
+    },
+    {
+      "quote": "The stacking ensemble generates customized data with the top 50 significant features, which it then uses for URL classification. The dataset now contains 50 features instead of 79 features.",
+      "where": "Results and discussion, page 8",
+      "note": "Disagrees with the top 20 stated on page 3 for the same step."
+    },
+    {
+      "quote": "| SVM | 0.68",
+      "where": "Table 7, page 13",
+      "note": "Table 4's SVM recalls (0.89, 0.96, 0.79, 0.88, 0.92) with the Table 2 class shares give accuracy 0.890. Chance agreement is pinned between 0.182 and 0.216 by those shares, so Kappa = (0.890 - pe)/(1 - pe) is between 0.86 and 0.87, not 0.68; LR works out at about 0.75 against the 0.65 printed. RF, Gradient Boosting, Voting and the proposed model all agree within 0.015."
+    },
+    {
+      "quote": "The confidence interval achieved based on the cross-validation lies in the range of 0.973 to 0.978 with the confidence level set at 95%. The interval is narrow with the attained value of 0.004",
+      "where": "Cross validation, page 13",
+      "note": "0.978 - 0.973 = 0.005, not 0.004. Fig. 9 prints the mean as 0.9727, which falls below the lower bound of the stated interval, and no fold in that figure reaches 0.978; from the ten fold values read off Fig. 9 the 95% interval for the mean is about 0.9705 to 0.9749."
+    },
+    {
+      "quote": "The study highlights the importance of feature selection, signifying that focusing on the most relevant features can considerably improve the model’s performance in detecting malicious URLs.",
+      "where": "Ablation study, page 13",
+      "note": "Table 9's proposed-model row averages to macro F1 (0.98+0.98+0.98+0.95+0.98)/5 = 0.974 without feature selection, against 0.978 with it in Table 3; Fig. 13 gives 97.19% accuracy against 97.70% in Fig. 5."
+    },
+    {
+      "quote": "| TabNet-Ensemble | Defacement | 0.98 | 0.97 | 0.98 \n | Benign | 0.97 | 0.98 | 0.98 \n | Phishing | 0.99 | 0.98 | 0.98 \n | Malware | 0.94 | 0.96 | 0.95",
+      "where": "Table 9, page 14",
+      "note": "Recomputed from Fig. 13, the matching confusion matrix (read on the rendered page 18): malware is 0.986/0.979 and phishing 0.936/0.957, so the two class labels are the other way round in the table. Fig. 13 also totals 5,873 rows, while the main run in Fig. 5 totals 7,342, so the with and without comparison is not on the same test set."
+    },
+    {
+      "quote": "However, TabNet Ensemble outperforms with the highest value of attained accuracy with attention-based feature selection.",
+      "where": "Comparison with recent studies, page 13",
+      "note": "The five studies in Table 8 are run on their own datasets, and reference 46's two figures are for a different task, so the ranking does not compare like with like."
+    },
+    {
+      "quote": "an ensemble model with Logistic regression and SVM as base models and LR as meta model",
+      "where": "Results and discussion, page 8",
+      "note": "The methods section and Table 8 both give RF, LR and SVM as the base classifiers; RF is dropped here."
+    },
+    {
+      "quote": "The results are promising with the imbalanced strategies applied to the spam class.",
+      "where": "Results and discussion, page 12",
+      "note": "Table 6 gives the same values for mild, moderate and severe imbalance (phishing 0.94/0.96/0.95 in all three, benign 0.98/0.98/0.98 in all three), and spam stays at F1 0.98 or 0.99 while its training samples fall from 5,339 to 2,135."
+    },
+    {
+      "quote": "The datasets analyzed during the current study are publicly available at https://www.unb.ca/cic/datasets/url-2016.html.",
+      "where": "Data availability",
+      "note": "Tried with curl on 2027-01-01: HTTP 200, and the page links to the ISCX-URL-2016 download directory at cicresearch.ca, which also answers. No code, notebook or repository link appears anywhere in the paper; only library versions are given."
+    }
+  ],
+  "looked_at": "Full text, all nine tables and the reference list, read from the PMC JATS XML; the publisher PDF fetched from nature.com, and pages 9, 12, 13 and 18 rendered and read as images for Figs. 5, 8, 9 and 13. Recalculated in Python: the Table 2 class totals, the Table 3 precision, recall and F1 and the 97.8% accuracy and Kappa from the Fig. 5 confusion matrix, the Table 9 row against the Fig. 13 confusion matrix, the Kappa implied by each model's Table 4 recalls, the macro averages in the abstract, and the cross-validation interval. Eight distinctive sentences searched with Crossref and Europe PMC full text: every hit was this paper itself. Fourteen references looked up in Crossref, all fourteen found; reference 40 is printed garbled but the item behind it exists. Retraction checked through Crossref update-to and Europe PMC: none. Three related papers read at abstract level, one of them uncited. The data link tried with curl. Limits: no web search was used at all, so the sentence searches rest on Crossref and on Europe PMC, which holds open-access full text only, and an empty result there is no proof a passage is original; Figs. 1 to 4, 6, 7, 10, 11 and 12 were not opened, so the feature-importance and LIME plots and the three baseline confusion matrices are unchecked.",
+  "agent": "claude-opus-5-5",
+  "date": "2027-01-01",
+  "picked": "chosen"
+}

@@ -1,0 +1,99 @@
+{
+  "paper": "W3115191593",
+  "check": "usefulness",
+  "result": "scored",
+  "summary": "Shows on daily data from 34 countries (23 January to 12 June 2020) that Google searches for “coronavirus” go with lower stock returns, and that the link is stronger where Hofstede uncertainty avoidance is higher. Nothing is shared: data are offered only on request and there is no code. The closest earlier paper runs the same design with COVID case counts in place of searches. Secondary numbers do not line up: the country table adds to 2,705 observations against the 2,684 used, and the two tables disagree on the sign of the mean change in search volume.",
+  "tests": {
+    "new": {
+      "answer": "partly",
+      "why": "Ashraf (2020c, Finance Research Letters 101857) already ran a 34-country daily panel with uncertainty avoidance as moderator, using case growth where this paper puts Google searches, and Smales (SSRN 3623915) already linked Google attention to global returns and is not cited; the interaction of the two is added, and is not foregone, since the attention effect itself then turns insignificant."
+    },
+    "matters": {
+      "answer": "partly",
+      "why": "The audience is the attention-theory and COVID-finance literature, which can build on a cross-country moderator result, but no practitioner group with a shown need is named, and a five-month panel with a time-invariant cultural index would not change what anyone does."
+    },
+    "proven": {
+      "answer": "partly",
+      "why": "The regressions do carry a negative attention-return association and a negative interaction term (p = 0.043, and 0.076 and 0.038 in the robustness tables), but the abstract's claim that these cultural values promote financial market instability is never measured, since only returns are modelled, and the estimator is pooled OLS without country fixed effects."
+    },
+    "open": {
+      "answer": "no",
+      "why": "The Data Availability Statement offers the data only on request from the corresponding author, no code or assembled dataset is posted, and the stock index series come from DataStream and the governance index from ICRG, both paid subscriptions."
+    },
+    "clean": {
+      "answer": "partly",
+      "why": "Ten references all exist, eight sentences searched match nothing outside the authors' own preprint, and there is no retraction; but secondary numbers are off: the country counts in Table A5 add to 2,705 against the 2,684 used everywhere, the two tables disagree on the sign of the mean change in search volume, and Table 3 reports country fixed effects the text says cannot be used."
+    }
+  },
+  "evidence": [
+    {
+      "quote": "we find that investors’ enhanced attention to the COVID-19 pandemic results in negative stock market returns",
+      "where": "Abstract, page 1",
+      "note": "The main claim. Supported by Model (2) of Table 3, where the coefficient on the change in search volume is -1.655 with p = 0.000."
+    },
+    {
+      "quote": "Our findings imply that uncertainty avoidance cultural values of investors promote financial market instability amid the crisis.",
+      "where": "Abstract, page 1",
+      "note": "Instability is never measured: the only dependent variable anywhere in the paper is the daily return RSE, and no volatility or dispersion measure is estimated."
+    },
+    {
+      "quote": "The data presented in this study are available on request from the corresponding author.",
+      "where": "Data Availability Statement, page 10",
+      "note": "Quote for the no on open. No repository, no code and no assembled panel; stock indexes come from DataStream and democratic accountability from ICRG, both paid."
+    },
+    {
+      "quote": "United States               101                 0.019                  0.007                  14.377",
+      "where": "Table A5, page 13",
+      "note": "The 34 country counts in Table A5 add to 2,705 (77+93+77+66+72+101+64+72+74+76+68+99+98+69+74+65+70+74+95+69+66+97+69+91+69+73+72+94+69+68+94+94+95+101 = 2,705), while every model reports 2,684 observations, a gap of 21."
+    },
+    {
+      "quote": "Observations                                      2684                   2684                2684",
+      "where": "Table 3, page 8",
+      "note": "The 2,684 figure used in Tables 1, 2 and 3 against the 2,705 that Table A5 adds up to."
+    },
+    {
+      "quote": "∆GSV                            2684          −0.020         0.248         −1.715           2.862",
+      "where": "Table 1, page 7",
+      "note": "Recomputing the pooled mean from the country means in Table A5 gives +0.0043 weighted by the country counts (+0.0044 unweighted), not -0.020. The same recomputation reproduces the other two rows: RSE -0.0629 against -0.064, cases growth 11.228 against 11.275."
+    },
+    {
+      "quote": "We cannot use a fixed-effect panel estimator because our model also includes time-invariant variables",
+      "where": "Section 3.2, page 6",
+      "note": "Read together with the next quote: Model (1) of Table 3 nonetheless reports country fixed effects."
+    },
+    {
+      "quote": "Country fixed-effects                             YES",
+      "where": "Table 3, Model (1), page 8",
+      "note": "Marked YES for Model (1) only, which the method section says is not possible; the baseline model is the one used to justify the rest."
+    },
+    {
+      "quote": "Table A4 in Appendix A presents results after controlling for these global factors.",
+      "where": "Section 4, page 10",
+      "note": "Those results are in Table A3; Table A4 holds the random-effects results, which the next sentence in turn calls Table A5, while Table A5 is the country summary statistics."
+    },
+    {
+      "quote": "Cases growth                  −0.277 ***       0.454 **        0.036 **              1",
+      "where": "Table 2, page 8",
+      "note": "With N = 2,684, r = 0.454 gives t = 26.4 (p far below 0.001) yet carries two stars, while r = 0.036 gives t = 1.87 (p = 0.062) and carries the same two stars; smaller correlations such as 0.075 and 0.096 carry three."
+    },
+    {
+      "quote": "∆GSV* uncertainty avoidance                                                                      −0.024 **",
+      "where": "Table 3, Model (3), page 8",
+      "note": "The moderation result, p = 0.043. In the same column the attention term itself is -0.178 with p = 0.822, so the attention effect of Model (2) does not survive the interaction."
+    },
+    {
+      "quote": "Tests of these results are reported in Appendix",
+      "where": "Section 3.2, page 6",
+      "note": "Read on the rendered page as part of the sentence pointing to Appendix A Tables A1 and A2; the Breusch-Pagan result there (probability 1.0000) means the random-effects estimator collapses to pooled OLS, which explains why Tables A3 and A4 report identical coefficients."
+    },
+    {
+      "quote": "One limitation of this study is that our proxy of GSV just considers the term “coron-",
+      "where": "Section 5, page 10",
+      "note": "The attention proxy is a single keyword, which the paper states plainly."
+    }
+  ],
+  "looked_at": "Full text, all five appendix tables and both figures, read from the PDF text and from rendered pages 7, 8, 10, 12 and 13 for the tables. Recomputed the country observation counts and the country-weighted means of RSE, the change in search volume and case growth from Table A5 against Table 1, and the significance stars in Table 2 from the reported correlations and N. Searched 8 distinctive sentences for matching text (Europe PMC open-access full text and Crossref); the only hits were the authors' own SSRN preprint of this paper. Looked up 10 references, all found in Crossref. Checked Crossref for a retraction: none. Tried the four data-source links in the paper with curl (Our World in Data 200, PRS Group 200, Google Trends 200, Heritage Foundation 403 to an automated request). Searched for the closest earlier work with Crossref, Europe PMC and arXiv. Limits: Europe PMC covers open-access full text only, so no match there is not proof a passage is original; DataStream and ICRG are paid, so the underlying panel could not be rebuilt to re-run the regressions; no WebSearch calls were used.",
+  "agent": "claude-opus-5-5",
+  "date": "2027-01-01",
+  "picked": "chosen"
+}

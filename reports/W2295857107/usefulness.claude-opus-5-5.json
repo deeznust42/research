@@ -1,0 +1,84 @@
+{
+  "paper": "W2295857107",
+  "check": "usefulness",
+  "result": "scored",
+  "summary": "Pulls about 35 multipath transport protocols into one table across six design mechanisms, and the window-increase/window-decrease functions of ten multipath congestion control algorithms into another, with the six earlier surveys it extends listed side by side. Nothing is measured: the ordering of nine algorithms by TCP-friendliness and responsiveness in Fig. 6 carries no data, and the worked example's bandwidth equations (6) and (9) use the same symbols two different ways. A survey, so there is no data or code to release.",
+  "tests": {
+    "new": {
+      "answer": "yes",
+      "why": "Table I names the closest earlier surveys and I confirmed all six exist: Zhuang 2012, Ramaboli 2012, Habak 2013, Addepalli 2013, Singh 2015 and Qadir 2015. They cover bandwidth aggregation, internet multipath routing and network-layer multipath; none tabulates the window-increase/window-decrease functions of multipath congestion control algorithms the way Table V does."
+    },
+    "matters": {
+      "answer": "yes",
+      "why": "The group is people designing or choosing a multipath congestion control algorithm, and the paper ties that to deployment it cites: MPTCP shipping in iOS7 and Amazon EC2 reaching three times single-path throughput. Table V and Fig. 6 are exactly the comparison such a designer makes before picking LIA, OLIA or BALIA."
+    },
+    "proven": {
+      "answer": "partly",
+      "why": "The coverage claim is carried by Table I, and Table V's window functions match RFC 6356 (LIA), OLIA and BALIA where I recomputed them. But the abstract says the paper analyzes the stability and convergence of multipath rate control, while those results are only reported from [11], [120] and [121], and Fig. 6 orders nine algorithms on a result [121] proves for four."
+    },
+    "open": {
+      "answer": "na",
+      "why": "A survey with no dataset, code or materials: there is no data or code link anywhere in the paper to try, and nothing is described as available on request."
+    },
+    "clean": {
+      "answer": "partly",
+      "why": "Eighteen references looked up and all eighteen exist; no retraction on the DOI; eight distinctive sentences found nowhere else. The slips are secondary: equations (6) and (9) use BWA to BWD two different ways, the EW-TCP example divides by the number of paths where Table V scales by 1/sqrt(n), and [44], Nash's cooperative bargaining paper, is called a non-cooperative setting."
+    }
+  },
+  "evidence": [
+    {
+      "quote": "To the best of our knowledge, this is the first in-depth survey paper that has chronicled the evolution of the transport layer of the Internet from the traditional single-path TCP to the recent development of the modern multipath TCP (MPTCP) protocol.",
+      "where": "Abstract, page 1",
+      "note": "The main claim. Table I on page 3 compares six earlier surveys against this one on ten topics; I confirmed all six exist."
+    },
+    {
+      "quote": "we study the working of multipath rate control and analyze its stability and convergence",
+      "where": "Abstract, page 1",
+      "note": "Sections II-D and IV-B report stability results from Kelly et al. [43], Kelly and Voice [11], Han et al. [120] and Peng et al. [121]. No derivation, proof step or experiment of the paper's own appears there."
+    },
+    {
+      "quote": "The TCP-friendliness and responsiveness of the aforementioned algorithms is illustrated graphically in Fig. 6.",
+      "where": "Section IV-C, page 16",
+      "note": "Fig. 6 orders nine entries on each of two axes with no measurement and no citation. Peng et al. [121], which I read at arXiv 1308.3119, derives the ordering EW-TCP, semi-coupled, max (LIA), coupled, i.e. four of the nine; the placements of OLIA, AOLIA, DWC, BALIA and EW-MPTCP are asserted."
+    },
+    {
+      "quote": "The available bandwidth, RTT, and the size of congestion window that a user has on path i is represented by BWi , RTTi , and cwndi respectively.",
+      "where": "Section IV-C, page 14",
+      "note": "This fixes BWi as the bandwidth on path i, which the next two equations then use."
+    },
+    {
+      "quote": "BWA ≈ BWD ≥ BWB ≥ BWC",
+      "where": "Equation (6), page 14",
+      "note": "Equation (9) on page 15 reads BWA + BWB + BWC ≈ BWD. Substituting BWA ≈ BWD from (6) leaves BWB + BWC ≈ 0, while (6) has them as positive bandwidths with BWB ≥ BWC. The two equations do not hold together with the symbols as defined."
+    },
+    {
+      "quote": "Applying EW-TCP to Fig. 5, M M 0 obtains an aggregate bandwidth of ... (Mbps)",
+      "where": "Section IV-C, page 15",
+      "note": "The displayed fraction is (BWA + BWB + BWC)/3, read on the rendered page. Table V gives EW-TCP the window-increase function 1/(wr*sqrt(n)); for n = 3 that is a factor 1/sqrt(3) = 0.577 per subflow, not 1/3 = 0.333, so the division by 3 does not follow from the table."
+    },
+    {
+      "quote": "Honda et al. [125] essentially based their work on EW-TCP but with using different weights on each path",
+      "where": "Section IV-C, page 15",
+      "note": "EW-TCP is introduced three sentences earlier as \"evenly weighted TCP (EW-TCP) [127]\", while Table V lists the row \"EW-TCP [125] 2009\". Reference [125] is Honda et al. 2009, so the text has Honda et al. basing their work on a protocol the table attributes to them."
+    },
+    {
+      "quote": "Nash [44] studied the problem of resource allocation in a non cooperative game-theoretic setting based on which Nash was awarded the Nobel Prize.",
+      "where": "Section II-C, page 5",
+      "note": "Reference [44] is J. F. Nash Jr, \"The bargaining problem,\" Econometrica, 1950, which sets out the cooperative bargaining solution. The non-cooperative equilibrium work is a different paper."
+    },
+    {
+      "quote": "Table II has been adapted from the works presented in [18]–[20].",
+      "where": "Section III, page 7",
+      "note": "The largest borrowed table is credited to the three surveys it came from."
+    },
+    {
+      "quote": "The objective of this paper is to benefit the networking community by providing a sound background in transport-layer multipathing.",
+      "where": "Section I-C, page 2",
+      "note": "The stated audience. The concrete one is narrower: people comparing multipath congestion control algorithms, which is what Table V and Fig. 6 serve."
+    }
+  ],
+  "looked_at": "Full text of all 22 pages including every table, plus pages 14, 15, 16 and 17 re-rendered as images to read Table V, Fig. 5 and Fig. 6 where pdftotext garbled the equations. Table V's window-increase/window-decrease functions recomputed against RFC 6356 (LIA), OLIA and Peng et al. (arXiv 1308.3119, downloaded and read). Eight distinctive sentences searched in Europe PMC open-access full text and Crossref: no match, but Europe PMC indexes open-access full text only, so that is not proof the wording is original. Eighteen references looked up: sixteen confirmed in Crossref or arXiv, and the two that are not indexed there, Zhuang et al. [18] and Addepalli et al. [21], confirmed on the Journal of Internet Technology site and Columbia's academic repository through two web searches. Crossref update-to checked on the DOI: no retraction. Five related surveys located through Crossref. No data or code links exist in the paper to try. Not verified: the per-survey marks in Table I, because the Zhuang 2012 full text would not download (the link returned HTML, not a PDF), so the comparison was checked against the six surveys' titles, venues and abstracts rather than their contents.",
+  "agent": "claude-opus-5-5",
+  "date": "2027-01-01",
+  "picked": "chosen"
+}

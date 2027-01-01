@@ -1,0 +1,78 @@
+{
+  "paper": "W2071610235",
+  "check": "usefulness",
+  "result": "scored",
+  "summary": "Gives a dynamical-system treatment of dark energy interacting with matter in f(T) gravity, and one result that holds for any f(T): the critical points sit on the sheet u* = (c-1)v*, which re-derives correctly. The perfect-fluid half is a two-fluid special case of the same authors' earlier f(T) attractor paper, and the bound c in (-2,0) comes from assuming -1 < w* < -1/3. The critical points in Tables I and II do not solve the paper's own equations (11)-(12), the tabulated second eigenvalue at B is not an eigenvalue of its Jacobian, and Table I's q column contradicts its own w_tot column.",
+  "tests": {
+    "new": { "answer": "partly", "why": "The perfect-fluid half repeats the authors' own 'Attractor Solutions in f(T) Cosmology' (arXiv:1202.4926), whose f(T) = 2C1*sqrt(-T) + aT + C2 contains this paper's beta*sqrt(-T), with the same method and the same three dark energy cases; what it adds is the short model-independent result that the critical points sit on u* = (c-1)v* for any f(T)." },
+    "matters": { "answer": "partly", "why": "The audience, the f(T) dynamical-systems group behind references [28] and [29], is plausible and could use a form-independent critical sheet, but the paper names no one, and its headline bound on the coupling restates a range it says is already in reference [36]." },
+    "proven": { "answer": "partly", "why": "The sheet u* = (c-1)v* does follow from the paper's equations, which I re-derived, but the abstract presents c in (-2,0) as a conclusion when it comes from assuming -1 < w* < -1/3, and the conclusion's claim that energy flows from matter to dark energy fails for the phantom case the paper itself plots." },
+    "open": { "answer": "na", "why": "There is no data, code or material to share: the paper is analytic and its equations are printed in full, though the interaction strength c used for Figures 1 and 2 is never given." },
+    "clean": { "answer": "no", "why": "Table II's critical points do not solve the paper's own equations (11) and (12) with Omega_T = 0 (point A gives du/dx = 9c - 6); the tabulated second eigenvalue at B, 3(delta - w), is not an eigenvalue of the Jacobian (15), which gives 3(2delta - w); and Table I's deceleration column contradicts the total equation of state in the same table." }
+  },
+  "evidence": [
+    {
+      "quote": "We assume dark energy as a perfect fluid and choose a specific cosmologically viable form f (T ) = β T . We show that there is one attractor solution to the dynamical equation of f (T ) Friedmann equations.",
+      "where": "Abstract, page 1",
+      "note": "The main claim. On the rendered page the form is f(T) = beta*sqrt(T), while Section III, page 6 chooses f(T) = beta*sqrt(-T)."
+    },
+    {
+      "quote": "We find two critical points A and B for system (11) and (12) given in Table-I.",
+      "where": "Section III, page 7",
+      "note": "Table II lists A as (u*, v*) = (2(1-c), -2). The paper states Omega_T = 0 for its f(T), and with that the denominator of (11) and (12) is 1. Substituting A then gives du/dx = -3(u+v+c) + 3u(1+v) = 9c - 6 and dv/dx = 3wc + 6, which vanish only at c = 2/3 and c = -2/w. The fixed point of the paper's own equations is (1-c, -1), half of the tabulated pair; B is doubled in the same way. Checked for (w,c) = (-1,-0.5), (-1.2,-0.3), (-0.33,-1) and (-1,-1.5)."
+    },
+    {
+      "quote": "we show that the critical points lie on the sheet u∗ = (c − 1)v ∗ in the phase space",
+      "where": "Abstract, page 1",
+      "note": "This one re-derives correctly: equations (16) to (19) vanish when 1 - Omega_T + v* = 0, which with (16) gives u* = (c-1)v*. But the same condition fixes v* = Omega_T - 1 = -1 for the perfect-fluid model, so Section IV disagrees with Table II's v* = -2 for that model."
+    },
+    {
+      "quote": "We find the eigenvalues λ1,2 of the Jacobian matrix for the two critical points given in Table-I.",
+      "where": "Section III, page 7",
+      "note": "At B the Jacobian (15) has eigenvalues 3(1 + delta) and 3(2delta - w) = -3*sqrt(w^2 + 4wc). Table II's second entry, 3(delta - w), is an eigenvalue only when c = 0: for (w,c) = (-1,-0.5) the matrix gives (-1.098, -5.196) and the table gives (-1.098, -1.098). The eigenvalues listed for A are correct, and the stability condition for B still follows from the first eigenvalue."
+    },
+    {
+      "quote": "We observe that A is an unstable critical point and B is conditionally stable.",
+      "where": "Section III, page 7",
+      "note": "With the paper's own eigenvalues for A, at w = -0.33 (the quintessence value used in Figures 1 and 2) and c = -1 both are negative, -0.71 and -4.30, so A is stable there. A has a positive eigenvalue exactly when c < (w+1)/w, the same condition Table II lists for B, and the table gives A no condition at all."
+    },
+    {
+      "quote": "In Table-I, we write down the values of relevant cosmological parameters including the total equation of state and the deceleration parameter.",
+      "where": "Section III, page 7",
+      "note": "Table I prints w_tot = v* and q = -1 - (3/2)(u* + v*) side by side. For a flat universe q = (1 + 3w_tot)/2, so row A with w_tot = -2 requires q = -2.5 for every c, not 3c - 1. The printed formula also returns q = -1 for u = v = 0, a matter-only universe, where q = +1/2. Row B prints q = 1 - 3delta(1 + 1/w) where the same header formula gives -1 - 3delta(1 + 1/w)."
+    },
+    {
+      "quote": "is another dimensionless density parameter constructed for torsion scalar",
+      "where": "Section II B, page 5",
+      "note": "Omega_T is defined there as f/T - 2f_T. Differentiating that and using dT/dx from (19) gives dOmega_T/dx = -3(1 - Omega_T + v)(T f_T - f - 2T^2 f_TT) / [T(1 + f_T + 2T f_TT)]; equation (18) on page 9 carries a factor T where 1/T belongs. The critical sheet of Section IV does not depend on it."
+    },
+    {
+      "quote": "For phantom energy, q starts decreasing from x = −1.3 but gets stable to value q = −0.7.",
+      "where": "Section III, page 8",
+      "note": "On the rendered Figure 2 the green phantom curve flattens at about q = -0.84 from x = 0 out to x = 5, not -0.7 (read on the rendered page at 300 dpi)."
+    },
+    {
+      "quote": "must be in the range c ∈ (−2, 0), which is also reported in an earlier work [36]. This is a new constraint on the coupling constant c from the phase analysis approach.",
+      "where": "Section IV, page 10",
+      "note": "The range follows from putting -1 < w* < -1/3 into w* = 1/(c-1), which I reproduced; the sentence itself says the range is already in reference [36]. The closest earlier paper is the authors' own, five months earlier, on interacting dark energy and attractors in f(T) with an f(T) that contains this one.",
+      "source_url": "https://arxiv.org/abs/1202.4926",
+      "source_quote": "In this paper, we explore the cosmological implications of interacting dark energy model in a torsion based gravity namely"
+    },
+    {
+      "quote": "It is a new constraint on c in the context of the f (T ) gravity which shows that energy is being transferred from matter to dark energy.",
+      "where": "Conclusion, page 11",
+      "note": "For phantom dark energy, w = -1.2, one of the three cases plotted, the bound c < (w+1)/w reads c < 0.167, so it allows positive c, and Q = 3Hc(rho_d + rho_m) then moves energy from dark energy to matter, the other way round."
+    },
+    {
+      "quote": "G. M. Phys. Rev. D 68 (2003) 123507",
+      "where": "Reference [12], page 12",
+      "note": "The entry resolves to G. M. Kremer, Phys. Rev. D 68, 123507 (2003); only the initials are printed. The other ten references I looked up were all found in Crossref.",
+      "source_url": "https://api.crossref.org/works/10.1103/physrevd.68.123507",
+      "source_quote": "Cosmological models described by a mixture of van der Waals fluid and dark energy"
+    }
+  ],
+  "looked_at": "Full text of the arXiv copy (1207.2735v1, 13 pages), both tables, both figures and all 36 references, with pages 1, 5 to 9 re-read as rendered images because the equations and tables come out garbled in the extracted text. Re-derived equations (11), (12), (18) and (19) from (2) to (9) by hand, and recomputed the critical points, the Jacobian, its eigenvalues and q in Python for four parameter pairs. Nine distinctive sentences searched in Europe PMC full text and Crossref: no matches, but Europe PMC holds open-access full text only, so that is not proof the wording is original. Eleven references looked up in Crossref, all found. Crossref update-to checked: no retraction. Downloaded the closest earlier paper (arXiv:1202.4926) and compared the two word by word: longest shared run of prose is 22 words, and it is the authors' own paper, cited here as [29]. The published de Gruyter copy is behind a paywall, so the rating is of the arXiv version. The paper has no data or code links to try.",
+  "agent": "claude-opus-5-5",
+  "date": "2027-01-01",
+  "picked": "chosen"
+}

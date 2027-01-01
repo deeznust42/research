@@ -1,0 +1,116 @@
+{
+  "paper": "W4415024190",
+  "check": "usefulness",
+  "result": "scored",
+  "summary": "Gives a VISSIM plus SSAM microsimulation of four corridor configurations with 16 tables of conflicts, TTC, PET, delay and throughput. The corridor is never located, no model files or data are offered, and the abstract's headline result (35% fewer severe conflicts, IRR = 0.65) appears nowhere in the findings, which report 70%. Person throughput is said to rise 12% where the table gives 2.5%, and the Smart Corridor Safety Index claimed as a contribution is never defined or computed.",
+  "tests": {
+    "new": {
+      "answer": "no",
+      "why": "The closest earlier papers already run this pipeline: Huang et al. 2013 (10.1016/j.aap.2012.08.018) and Wu et al. 2017 (10.1080/19439962.2017.1333181) on VISSIM-SSAM pedestrian-vehicle conflicts, and Hasanpour 2022 (10.55329/lilh3720) on leading pedestrian intervals, none of them cited; the one claimed novelty, the SCSI index, is never defined, and the outcome was predictable."
+    },
+    "matters": {
+      "answer": "partly",
+      "why": "Urban traffic engineers and Vision Zero programmes are named as users and the pedestrian-injury need is documented, but the modelled corridor is never located, the model files are not offered, and the numbers a planner would act on disagree with each other, so nothing here would change a design decision."
+    },
+    "proven": {
+      "answer": "no",
+      "why": "The abstract's primary result, a 35% severe-conflict reduction with IRR = 0.65 from NB-GLMM, is never reported in the findings, which give only ANOVA and Tukey tests; the promised rates per 1,000 crossings, FDR correction and plus-or-minus 20% sensitivity analysis are absent; and the SCSI index is scored above 1.3 without being defined."
+    },
+    "open": {
+      "answer": "no",
+      "why": "There is no data or code availability statement, no link to the VISSIM network, the signal plans, the trajectory files or the field counts, and no study location from which the inputs could be rebuilt; the only mention of storage is that the runs were kept as CSV or Parquet files."
+    },
+    "clean": {
+      "answer": "no",
+      "why": "Main numbers disagree with their own tables: person throughput is reported as plus 12% where 1,970 to 2,020 is plus 2.5%, and as plus 7% for SPP where the table falls from 1,970 to 1,960; severe conflicts falling 5 to 1 are printed as minus 70% not minus 80%; the same result is 35%, 63% and 70% in three places."
+    }
+  },
+  "evidence": [
+    {
+      "quote": "Preliminary results indicate that smart-corridor configurations integrating adaptive pedestrian detection and traffic-calming geometry achieved up to a 35% reduction in severe conflicts (IRR = 0.65, p < 0.05) while maintaining acceptable vehicle delay increases below 10%.",
+      "where": "Abstract, page 33",
+      "note": "This is the paper's main claim. No incidence rate ratio appears anywhere in the Findings, and the severe-conflict reduction reported there is 70% at medium demand, not 35%."
+    },
+    {
+      "quote": "Results were analyzed using negative binomial generalized linear mixed models (NB-GLMM) to estimate incidence rate ratios (IRRs) for both total and severe conflicts.",
+      "where": "Abstract, page 33",
+      "note": "The Findings report only two-way ANOVA, Tukey HSD, Cohen's d and linear regression. No NB-GLMM output, IRR or confidence interval from such a model is given in any of the 16 tables."
+    },
+    {
+      "quote": "Additionally, the Smart Corridor Safety Index (SCSI) we introduced synthesizes multiple surrogate metrics, confirming ISC as the only scenario consistently achieving scores >1.3 across demand levels, a novel decision-support tool absent in earlier corridor studies.",
+      "where": "Discussions, page 63",
+      "note": "SCSI is named as a contribution here, in the Conclusion and in the Recommendations, and given a numerical threshold, but it is never defined, weighted or tabulated in the Methods or Findings."
+    },
+    {
+      "quote": "Sensitivity analyses were performed by varying key behavioral parameters and thresholds for time-to-collision (TTC) and post-encroachment time (PET) by ±20%, testing the robustness of the results.",
+      "where": "Statistical Analysis Plan, page 54",
+      "note": "No threshold or behavioural sensitivity result is reported. The only variability check shown is the random-seed coefficient of variation in Table 4."
+    },
+    {
+      "quote": "Person Throughput/hr 1,970 1,960 1,905 2,020 +12% +3% +6%",
+      "where": "Table 14, page 61",
+      "note": "Recalculated: (2020 - 1970) / 1970 = +2.5%, not +12%. The same row's other two figures do follow from the table: (2020 - 1960) / 1960 = +3.1% and (2020 - 1905) / 1905 = +6.0%."
+    },
+    {
+      "quote": "At medium demand, SPP caused a small throughput decrease for vehicles (−3%) but increased person throughput overall by +7% due to faster pedestrian clearing.",
+      "where": "Throughput and Capacity Impact, page 57",
+      "note": "Table 7 gives total persons per hour at medium demand as 1,970 for baseline and 1,960 for SPP: (1960 - 1970) / 1970 = -0.5%, a small decrease, not +7%."
+    },
+    {
+      "quote": "ISC maintained near-baseline vehicle throughput while increasing total corridor person throughput by 12% at MD and 9% at HD.",
+      "where": "Throughput and Capacity Impact, page 57",
+      "note": "From Table 7, medium demand 1,970 to 2,020 is +2.5% and high demand 2,910 to 2,920 is +0.3%."
+    },
+    {
+      "quote": "High-Severity Conflicts/hr 5 3 2 1 −70% −67% −50%",
+      "where": "Table 14, page 61",
+      "note": "Recalculated: 5 to 1 is (1 - 5) / 5 = -80%, not -70%. The other two in the row are right: 3 to 1 is -67% and 2 to 1 is -50%."
+    },
+    {
+      "quote": "High-Severity Conflicts: Decline of 60% at LD but ~56% at MD (5 → 2/h).",
+      "where": "Baseline vs Intelligent Vehicle Speed Control, page 60",
+      "note": "5 to 2 is -60%, not -56%; Table 13 prints -56% for the same pair. At low demand Table 8 gives 2 to 1, which is -50%, not -60%."
+    },
+    {
+      "quote": "ISC achieved the largest safety gain: total conflicts reduced by 52%, severe conflicts reduced by 63%, median TTC improved by 0.9 s, PET improved by 0.7 s, and pedestrian average delay decreased by 31% compared to baseline.",
+      "where": "Table 1, page 55",
+      "note": "The same severe-conflict result is 35% in the Abstract, 63% here and 70% in Table 14 and the Discussion."
+    },
+    {
+      "quote": "ISC MD 1,520 500 2,020",
+      "where": "Table 7, page 58",
+      "note": "Pedestrian throughput of 500 per hour at medium demand exceeds the pedestrian demand input for that level, which Table 2 gives as 420 pedestrians per hour; the same gap appears at low demand (200 against 180) and high demand (780 against 710)."
+    },
+    {
+      "quote": "A 2.0-km urban corridor featuring multiple signalized and unsignalized crossings was modeled and calibrated with empirical traffic and pedestrian data collected from typical weekday and weekend conditions.",
+      "where": "Abstract, page 33",
+      "note": "The Methods give the corridor as 1.5 to 2.0 km and the Findings as a 1.8 km arterial with four signalized intersections and six midblock crosswalks. No city, road or date of collection is named anywhere in the paper."
+    },
+    {
+      "quote": "Five simulation scenarios were constructed, including a baseline case and four smart-corridor configurations representing various technology integrations.",
+      "where": "Abstract, page 33",
+      "note": "The Findings compare a baseline with three configurations (SPP, IVSC, ISC), and every ANOVA is reported with 3 numerator degrees of freedom, which corresponds to four groups, not five."
+    },
+    {
+      "quote": "Conflicts are defined as interactions with Time-to-Collision (TTC) ≤ 3.0 seconds, and severe conflicts as TTC ≤ 1.5 seconds or Post-Encroachment Time (PET) ≤ 1.0 second.",
+      "where": "Data Collection and Measures, page 52",
+      "note": "Table 8 instead classifies severity as low above TTC 2.0 s, medium 1.0 to 2.0 s and high below 1.0 s, and reports conflicts per hour rather than the per 1,000 pedestrian crossings the Methods and Abstract specify."
+    },
+    {
+      "quote": "the WHO reports ~1.19 million road deaths annually",
+      "where": "Introduction, page 34",
+      "note": "WHO published the 1.19 million figure in its Global status report on road safety 2023 on 13 December 2023; the article is paginated and dated December 2021, and its Crossref record gives an issued date of 1 June 2021.",
+      "source_url": "https://www.who.int/news/item/13-12-2023-despite-notable-progress-road-safety-remains-urgent-global-issue",
+      "source_quote": "1.19 million"
+    },
+    {
+      "quote": "All simulation data are stored in structured formats (CSV or Parquet) and analyzed in R or Python.",
+      "where": "Data Collection and Measures, page 52",
+      "note": "This is the only statement about the data. There is no repository, no supplementary material, no VISSIM network or signal plan, and no availability statement anywhere in the paper."
+    }
+  ],
+  "looked_at": "Full text of all 37 pages including every one of the 16 tables and the 102-item reference list, read from paper.txt and re-checked against pdftotext -raw for the tables. Confirmed the PDF against the Crossref record and the publisher download link (HTTP 200, 948,434 bytes, same file). Recalculated in Python the percentage changes in Tables 5 to 16, the conflict-severity sums in Table 8 (all twelve rows add up), the partial eta-squared values against the reported F and df (all consistent), and the Cohen's d to eta-squared relation. Searched 8 distinctive sentences with Europe PMC full text and Crossref: no matches, but Europe PMC holds open-access full text only, so that is not proof the passages are original. Looked up 12 references in Crossref: all 12 exist, with a few year slips. Retraction check on the DOI: no notice, no update-to. Searched Crossref, Europe PMC and arXiv for the closest earlier work and compared three VISSIM-SSAM pedestrian-conflict papers. One web search, for the publication date of the WHO road-death figure. Could not test any data or code because none is linked, and could not verify the field counts because no study location, date or source is given.",
+  "agent": "claude-opus-5-5",
+  "date": "2027-01-01",
+  "picked": "chosen"
+}

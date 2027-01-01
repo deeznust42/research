@@ -1,0 +1,81 @@
+{
+  "paper": "W2946727759",
+  "check": "usefulness",
+  "result": "scored",
+  "summary": "Gives transformation rules and a JAVA/Acceleo tool (MBUITC) that turn an IFML front-end model into a UI test case document, two transition matrices and a UPPAAL timed-automata navigation model, demonstrated on two case studies. The only link to the tool is dead, the cost and time benefit claimed in the abstract is never measured, and several secondary numbers and a comparison-table entry disagree with the text.",
+  "tests": {
+    "new": {
+      "answer": "partly",
+      "why": "The closest earlier work already generates tests from IFML (Frajtak et al. 2015, 10.1145/2811411.2811556) and already model-checks IFML navigation via Place Chart Nets (Bernaschina et al. IFMLEdit.org, 10.1109/mise.2017.1); what is added here is the UI test case document plus the two matrices and a tool that accepts .core models from any editor."
+    },
+    "matters": {
+      "answer": "partly",
+      "why": "The named audience is developers and testers of IFML-modelled web applications, a plausible group whose need for IFML testing support the cited literature does show, but the output is abstract, non-executable test cases from a handful of IFML constructs, so it is narrow for changing what they do."
+    },
+    "proven": {
+      "answer": "partly",
+      "why": "Two case studies do show the four artifacts being generated and UPPAAL correctly failing the faulty second auction model, but the abstract's cost and time benefit is never measured and the 'complete navigation testing' claim is wider than the rules, which cover only ViewContainer and NavigationFlow."
+    },
+    "open": {
+      "answer": "no",
+      "why": "The one link offered for the source code, user manual and sample case studies returns HTTP 404 from the live site and has no archived copy, so nothing can be taken today."
+    },
+    "clean": {
+      "answer": "partly",
+      "why": "References check out and there is no retraction, but the Online Auctions model is described as having more than 25 view containers while the paper's own generated model lists 21, Table 5 marks the approach as providing test execution while the text says its test cases are not executable, and two parameter counts are swapped."
+    }
+  },
+  "evidence": [
+    {
+      "quote": "The proposed approach provides complete navigation testing using formal models.",
+      "where": "Abstract, page 1",
+      "note": "Main claim. The rules in Tables 2-4 map only ViewContainer and NavigationFlow; the Action construct is listed in Section VIII as future work, and the AddBook-to-ErrorPage navigation drawn in Fig. 21 does not appear among the eight transitions of the generated xta file in Fig. 23."
+    },
+    {
+      "quote": "The complete source code of MBUITC Generator tool along with user manual and sample case studies can be found at [32].",
+      "where": "Section IV-B, page 9 (repeated in Sections V-A-4 and V-B-4)",
+      "note": "Reference [32] is http://ceme.nust.edu.pk/ISEGROUP/MBUITC/index.html. Fetched 2027-01-01: the host redirects to https and returns 404 with the page title 'Page Not Found - CEME', and the Wayback availability API returns no archived snapshot. It is the only data or code link in the paper.",
+      "source_url": "http://ceme.nust.edu.pk/ISEGROUP/MBUITC/index.html",
+      "source_quote": "Page Not Found - CEME"
+    },
+    {
+      "quote": "which eventually helps in building a right product at the right time at a comparatively lower cost",
+      "where": "Abstract, page 1 (repeated in Section VIII, page 22)",
+      "note": "No cost, time, effort or defect-detection measurement appears anywhere; the validation is two demonstrations of the tool running. Section VII states the same benefit as established: 'Motivation behind this work is to provide early test cases so that quality can be build inside the application which eventually proved out to be a cost and time efficient approach.'"
+    },
+    {
+      "quote": "First case study is a very detailed description of Online Auctions web application which included more than 25 view containers and plentiful view components and navigation flows.",
+      "where": "Section VII, page 22",
+      "note": "The generated navigation model for the same case study declares 21 states: Master_page, Logged_in_user_menu, Category_tree, Advanced_search, Search_results, Collections, Home, Category, Top_category, Category_overview, Collection_overview, Personal_feeds, All_trending, Show_feature, Groups, Listing, Sign_in, Register, Event, Brand, Images (Fig. 15, read on the rendered page; the same 21 appear as rows 2-22 of Figs. 12 and 13 and as the 21 nodes of Fig. 16). 21 is not more than 25."
+    },
+    {
+      "quote": "Test cases generated are abstract and not directly executable.",
+      "where": "Section VII, page 22",
+      "note": "Table 5 on page 20 gives 'Our Approach' the value Yes in the Test Execution column, a column the text defines as whether the research 'provides execution of the derived testing artifacts'. Read on the rendered page."
+    },
+    {
+      "quote": "It can be argued that abstract test cases generated in result of the proposed approach will require some additional work to execute",
+      "where": "Section VI, page 21",
+      "note": "Second place where the text says the generated tests are not executable, against the Yes in Table 5."
+    },
+    {
+      "quote": "We have selected six parameters for comparison; 1) Reference # is used to represent he reference number of the selected work, 2) Test Execution",
+      "where": "Section VI, pages 19-20",
+      "note": "Five parameters are then listed (Reference #, Test Execution, Modeling Language, Tool Support, Testing Aspects) and Table 5 has five columns. For Table 6 the count is swapped: 'We have selected five parameters for comparison' is followed by six numbered items and a six-column table."
+    },
+    {
+      "quote": "ViewComponent in IFML core model is transformed into state, in the State Transition matrix. Each ViewContainer name is mapped to elements of first row and column of the State Transition matrix.",
+      "where": "Section III-B-2, page 6",
+      "note": "Table 2 on the same page maps ViewContainer to State, and the worked matrices in Figs. 12 and 13 list view containers as states, so the first sentence names the wrong construct."
+    },
+    {
+      "quote": "the Library case study was a small but main part of Library system which included 5 view containers, 4 view components and various navigation flows. A total of 41 test cases were generated for whole Online Auctions IFML model whereas, only 4 test cases were generated for Library IFML model",
+      "where": "Section VII, page 22",
+      "note": "Checks out for the library: Fig. 21 shows 5 containers (BookList, BookDetails, AddBook, Home, ErrorPage) and 4 List/Form/Details components, and Table 1 makes one test case per such component, giving 4. Read on the rendered page."
+    }
+  ],
+  "looked_at": "Full text of all 24 pages including the requirement specifications, and Tables 1-6 and Figs. 2-24 read as rendered page images because the PDF text layer omits them. Recalculated the container and component counts of both case studies against the generated state lists and matrices, compared the xta navigation model in Figs. 23-24 against the IFML model in Fig. 21, and compared abstract, text and tables on executability and parameter counts. Tried the only artifact link with curl (404, plus a Wayback availability check). Searched 8 distinctive sentences with Europe PMC full text and Crossref, no match; Europe PMC holds open-access full text only, so that is not proof of originality and no matching-text check of IEEE or ACM full text was possible. Looked up 13 references in Crossref, all 13 exist. Crossref update-to shows no retraction. Searched for the closest earlier work in Crossref, Europe PMC and arXiv; no web search was used.",
+  "agent": "claude-opus-5-5",
+  "date": "2027-01-01",
+  "picked": "chosen"
+}

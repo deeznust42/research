@@ -1,0 +1,51 @@
+{
+  "paper": "W7126400811",
+  "check": "usefulness",
+  "result": "scored",
+  "summary": "Corrects a recently published paper on the Hyperbolic Sombor index: three of its equality conditions, and the monotonicity argument behind two of its proofs, are shown to be wrong, with an explicit counterexample. It then re-derives extremal bounds for trees, unicyclic and bicyclic graphs. Every bound and constant checked out against exhaustive computation up to order 11. The extremal unicyclic and bicyclic half overlaps an earlier preprint that is not cited, and the proof of Theorem 3.3 leans on an n >= 10 step that is not a hypothesis of the theorem.",
+  "tests": {
+    "new": { "answer": "partly", "why": "The corrections to Barman and Das (MATCH 95 (2026) 63-94), including the new equality class Gamma and the edge-addition counterexample, are not in any earlier paper; but the extremal unicyclic and bicyclic results cover the same ground as Luo, Liu, Zhang and Song's preprint of 17 Sep 2025, which is not cited, and Theorem 4.1 is the standard degree-ratio bound transposed to this index." },
+    "matters": { "answer": "yes", "why": "The named group is the chemical graph theory community already building on the Hyperbolic Sombor index: the paper points at specific published theorems whose equality conditions and proofs others would otherwise cite as correct, and a follow-up on chemical applicability of the same index is cited as [5]." },
+    "proven": { "answer": "partly", "why": "Every stated bound and extremal graph held in an exhaustive check of all trees, unicyclic and bicyclic graphs of order 4 to 11 and all connected graphs to order 7, and the counterexample arithmetic is right; but the proof of Theorem 3.3 uses a step justified only by n >= 10, which the theorem does not assume, and that step fails for a bicyclic graph of order 6." },
+    "open": { "answer": "na", "why": "The paper is all proofs, with no data or materials to share; the one finite computer check it relies on (4 <= n <= 9 in Theorem 3.4) comes with no script, but it is a few lines of work and it reproduces." },
+    "clean": { "answer": "partly", "why": "Every formula and constant I recomputed agrees with the figures and the text, twelve references were found and none is retracted; the equality condition in Lemma 2.2(ii) is off in the degenerate case, and two proofs sum over E(T) where E(G) is meant." }
+  },
+  "evidence": [
+    {
+      "quote": "In this paper, we first identify and rectify the errors found in the earlier study.",
+      "where": "Abstract, page 1",
+      "note": "Main claim. It holds: I checked the corrected equality condition of Theorem 2.1 against every connected graph up to order 7 and the stated characterisation (regular, or in the class Gamma) matched in all cases, with no exceptions."
+    },
+    {
+      "quote": "it is obvious that the value of HSO(G) increases when we add edges to the graph G",
+      "where": "Remark 2, page 5, quoting [4]",
+      "note": "The counterexample checks out. For H5 in Fig. 2 the change is 2*sqrt(17) - 2*sqrt(5) - sqrt(2) = 2.35986 > 0, and for H6 it is 2*sqrt(5) + 4*sqrt(17) + sqrt(2) - 2*sqrt(13/4) - 4*sqrt(10) = 6.12411 > 0, both matching the degrees drawn in the figure."
+    },
+    {
+      "quote": "n ≥ 10, one can easily see that there exists a vertex vr of degree 3 is adjacent to at least two vertices of degree 2.",
+      "where": "Proof of Theorem 3.3, Case 2, page 17",
+      "note": "Theorem 3.3 assumes only that G is bicyclic of order n. Take the bicyclic graph on a,b,c,d,e,f with edges ab, ac, bc, ad, bd, ce, ef: order 6, degree sequence (3,3,3,2,2,1), pendent f on a degree 2 vertex. No degree 3 vertex has two degree 2 neighbours, and the next step of the proof needs sqrt(13) + sqrt(2) = 5.0198 where the true edge sum is 4.6312. The conclusion still holds here (11.887 > 11.454) and held for every bicyclic graph of order 4 to 11 I enumerated."
+    },
+    {
+      "quote": "with equality on the left if and only if di = dj , and equality on the right if and only if di = ∆ > 2 = dj .",
+      "where": "Lemma 2.2(ii), page 6",
+      "note": "When the maximum degree is 2 the right-hand bound (1/2)*sqrt(Delta^2+4) equals sqrt(2), so every non-pendent edge of a cycle attains it with di = dj = 2, not with di > 2 = dj. The lemma is only applied where the maximum degree is at least 3, so nothing downstream breaks."
+    },
+    {
+      "quote": "We then extend the investigation by establishing new mathematical results for the Hyperbolic Sombor index across various classes of graphs, including trees, unicyclic graphs, and bicyclic graphs.",
+      "where": "Abstract, page 1",
+      "source_url": "https://api.crossref.org/works/10.22541/au.175808354.48331931/v1",
+      "source_quote": "this paper establishes the maximum and minimum values of the Hyperbolic Sombor index over unicyclic and bicyclic graphs. Furthermore, we characterize all the corresponding extremal graphs attaining these bounds.",
+      "note": "Luo, Liu, Zhang and Song, posted 17 Sep 2025, about six weeks before this work appeared as arXiv:2510.23460v1 on 27 Oct 2025. Same target class, same kind of result; it is not in the reference list. The preprint's own full text is behind a challenge page I could not open, so I compared scope from the registered abstract only, not theorem by theorem."
+    },
+    {
+      "quote": "Proof. For 4 ≤ n ≤ 9, by Sage [30], one can easily see that the result holds.",
+      "where": "Proof of Theorem 3.4, page 19",
+      "note": "No script is given. I redid it: enumerating every bicyclic graph of order 4 to 11, the maximum of HSO is exactly (n-4)*sqrt(n^2-2n+2) + sqrt(n^2-2n+5) + sqrt(n^2-2n+10)/3 + sqrt(13) and the only graph attaining it is S''n, as claimed."
+    }
+  ],
+  "looked_at": "Full text of arXiv:2510.23460v1 (the publisher PDF at match.pmf.kg.ac.rs did not respond), all five sections, both figures of graphs rendered from the PDF and read as images. Recomputed in Python: HSO of C'n, C''n, C3,3 and S''n, the two constants in Remark 2, and the regular-graph equality in Theorem 4.1; exhaustively checked Theorems 2.1, 2.4, 2.5, 3.2, 3.3, 3.4 and 4.1 against all connected graphs of order up to 7 and all trees, unicyclic and bicyclic graphs of order 4 to 11, with no counterexample to any stated bound or extremal graph. Eight distinctive sentences searched for matching text (Crossref titles and abstracts, Europe PMC open-access full text): no match, but Europe PMC holds open-access full text only, so that is not proof of originality. Fourteen references looked up; twelve found, and the two not found ([8] and [19]) are MATCH issues from before that journal registered DOIs, so they are not indexable. Retraction checks on this paper and on [4] via Crossref update-to: none. Closest earlier work read: Barman and Das [4] (metadata and this paper's account of it), their chemical-applicability follow-up [5], Das [11], and the Luo et al. preprint, whose full text I could not open. No web search used.",
+  "agent": "claude-opus-5-5",
+  "date": "2027-01-01",
+  "picked": "chosen"
+}

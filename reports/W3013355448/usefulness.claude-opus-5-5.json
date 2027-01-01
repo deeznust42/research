@@ -1,0 +1,74 @@
+{
+  "paper": "W3013355448",
+  "check": "usefulness",
+  "result": "scored",
+  "summary": "Gives a vehicular fog offloading framework that keeps each vehicle's repute score on an RSU-held consortium blockchain, with the complete AnyLogic model downloadable from GitHub, plus a useful negative finding that selecting by repute alone overloads the reputed vehicles. The abstract claims gains in queuing time and end-to-end delay over the queuing baseline, but Figures 5 and 7 and the paper's own text give the baseline the best on both; only task completion rate under malicious vehicles improves. Text and Figure 4 also disagree on compute time.",
+  "tests": {
+    "new": {
+      "answer": "partly",
+      "why": "The closest earlier papers, Yang et al. 2019 (10.1109/jiot.2018.2836144) and Chai et al. 2019 (10.1109/access.2019.2956955), already hold vehicle reputation on an RSU-maintained consortium blockchain and neither is cited; what is added is using that score to pick a fog vehicle for compute offloading and measuring the queuing, energy and ledger cost of doing so."
+    },
+    "matters": {
+      "answer": "partly",
+      "why": "Designers of vehicular fog offloading schemes can act on the finding that repute-only selection concentrates load on a few vehicles, but no particular group of practitioners is shown to need this, and one AnyLogic scenario with a single traffic setting is too narrow to change what anyone does."
+    },
+    "proven": {
+      "answer": "partly",
+      "why": "The completion-rate gain under malicious vehicles is really tested and is large (Figure 10, 50 percent malicious: about 0.51 for S+Q against about 0.15 for the baseline Q), but the abstract claims gains on two further metrics that the experiments do not show, and only five runs are reported with no spread."
+    },
+    "open": {
+      "answer": "yes",
+      "why": "The GitHub link given in Section VIII still answers today and serves an archive holding the whole AnyLogic project, and the simulator it needs, AnyLogic 8 PLE, is free and its version is named in Table 2."
+    },
+    "clean": {
+      "answer": "no",
+      "why": "The abstract and Section V-C disagree on a main result: the abstract reports a significant gain in queuing time and end-to-end delay over the baseline, while the text and Figures 5 and 7 give the baseline the lowest of both. Twelve references were looked up and all twelve exist, and there is no retraction notice."
+    }
+  },
+  "evidence": [
+    {
+      "quote": "The experimental results demonstrate a significant performance gain in terms of queuing time, end-to-end delay, and task completion rate when compared to the baseline queuing-based task offloading scheme.",
+      "where": "Abstract, page 1",
+      "note": "The main claim. Q, the queuing-time scheme, is named as the baseline in Section V-B: the comparison is against it."
+    },
+    {
+      "quote": "However, we observe that Q and Q + S offer ... the least average queuing times.",
+      "where": "Section V-C, pages 9 and 10",
+      "note": "Disagrees with the abstract on queuing time. Read on the rendered page, Figure 5 puts Q only at about 0.5 s flat across 100 to 500 vehicles per hour, Q+S on top of it, S+Q rising to about 3.2 s and S only to about 9.7 s: the baseline is the best, not the proposed schemes."
+    },
+    {
+      "quote": "that Q performs the best followed by S + Q and Q + S.",
+      "where": "Section V-C, page 10",
+      "note": "Disagrees with the abstract on end-to-end delay. Figure 7, read on the rendered page, puts Q only lowest at about 2 s at every arrival rate, with S+Q reaching about 5.5 s and S only about 11.5 s at 500 vehicles per hour."
+    },
+    {
+      "quote": "the average compute time is around 0.6s as shown in Figure 4.",
+      "where": "Section V-C, page 9",
+      "note": "Figure 4, read on the rendered page at 300 dpi, has a y axis from 0 to 1.5 s and every one of the four curves sits between about 1.05 and 1.4 s at all five arrival rates; nothing is near 0.6 s. A secondary number, about double."
+    },
+    {
+      "quote": "TABLE 3. Blockchain query overhead comparison.",
+      "where": "Table 3, page 10",
+      "note": "In the Q+S block of the table the per-query cost column holds 1731, 1745, 1748, 1752, 1756 and the # blocks column holds 0.14, 0.19, 0.21, 0.22, 0.22, while the S+Q and S-only blocks hold 0.22 s with 1689 blocks and 0.21 s with 1722 blocks. A per-query cost of 1731 s and 0.14 blocks cannot be right; the two columns appear swapped in that block only. Read on the rendered page."
+    },
+    {
+      "quote": "TABLE 2. Simulation parameters used.",
+      "where": "Table 2, page 8",
+      "note": "Vehicle computing capacity is given as 2400 GHz, that is 2.4 THz; also vehicle speed is 60 km/hr here while Section V-A says 50 to 60 km/hr. Unit and secondary slips. Read on the rendered page."
+    },
+    {
+      "quote": "mously available on GitHub at https://github.com/sarahiqbal/",
+      "where": "Section VIII Availability, page 13",
+      "note": "Tried with curl on 2027-01-01: the repository answers HTTP 200 and holds one 86,027-byte archive whose entry list is an 814,514-byte AnyLogic model file, two 3D assets and a seven-file embedded database folder. The repository carries no licence file and no README."
+    },
+    {
+      "quote": "From evaluation results, we demonstrate that task dis... tribution based on social reputation leads to overloaded fog",
+      "where": "Section VII Conclusions, page 13",
+      "note": "The conclusion states the narrower result that the evidence does carry, and it does not repeat the abstract's claim of a queuing time or delay gain over the baseline."
+    }
+  ],
+  "looked_at": "Full text read in chunks, plus Tables 1, 2 and 3 and Figures 4 to 10 read as rendered page images at 110 and 300 dpi because the tables and plots carry no extractable text. The GitHub link in Section VIII tried with curl and the archive's entry list parsed. Eight distinctive sentences searched for matching text in Europe PMC open-access full text and Crossref, no hits, which is not proof of originality since that coverage is open access only. Twelve references looked up in Crossref, all twelve found. Crossref checked for a retraction, none. Three closest earlier papers searched for and their abstracts read. No WebSearch calls were used; no detector was run.",
+  "agent": "claude-opus-5-5",
+  "date": "2027-01-01",
+  "picked": "chosen"
+}

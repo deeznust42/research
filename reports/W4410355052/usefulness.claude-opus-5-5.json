@@ -1,0 +1,103 @@
+{
+ "paper": "W4410355052",
+ "check": "usefulness",
+ "result": "scored",
+ "summary": "Gives an openly deposited 304-point literature dataset (200 photocatalysts, each row with its source DOI) plus MATLAB code for predicting photocatalytic dye degradation rate constants, and four models tuned by genetic algorithm and particle swarm optimization. The headline numbers do not hold together: four testing RMSEs of 1e-17 to 1e-18 cannot sit beside the R2 printed next to them, and R2 = 0.992 with RMSE = 2.6408e-04 needs a test-set spread far below anything a 20% split of the deposited data gives. One of the eight validation points is already a row of the modelling dataset.",
+ "tests": {
+  "new": {
+   "answer": "partly",
+   "why": "The closest earlier papers (Jiang et al. 2021, Catalysts 11, 1107; Kim et al. 2024, J. Hazard. Mater. 465, 132995; Chow et al. 2022, Process Saf. Environ. Prot. 161, 848) already predicted rate constants from collected data and ranked features with SHAP; what is added is scale (304 points, 200 photocatalysts) and metaheuristic tuning, and the feature ranking repeats Kim et al."
+  },
+  "matters": {
+   "answer": "partly",
+   "why": "Photocatalysis and wastewater groups are named as the audience and the gap is documented with Sacco et al. 2020 and Ollis 2018, but the reusable output is really the deposited dataset: each operational trend reported (low dye concentration, small volume, early times) is backed in the text by an earlier study that already showed it, so little would be done differently."
+  },
+  "proven": {
+   "answer": "no",
+   "why": "The experimentally validated claim rests on eight points, and the 2.68 eV Cu2O/WO3 point in Table 4 is identical in all seven inputs and in the rate constant to a row of the authors' own deposited modelling dataset, so it was not held out; the wider claims about designing photocatalysts and saving energy and cost are not tested at all."
+  },
+  "open": {
+   "answer": "yes",
+   "why": "The Zenodo deposit at 10.5281/zenodo.13843658 resolves, is CC-BY, and I downloaded and read Dye_dataset_r.xlsx (304 rows with source links), Preprocessed Data Set.xlsx and the MATLAB scripts from it."
+  },
+  "clean": {
+   "answer": "no",
+   "why": "Table 3 prints testing RMSEs of 1.3437e-17 and 5.2629e-18 beside R2 of 0.4643 and 0.9631, which cannot both be right; the abstract pair R2 = 0.992 and RMSE = 2.6408e-04 implies a test-set spread of 0.0030 when no 20% split of the deposited data falls below 0.0080; and the conclusion that R2 improved for all models disagrees with Table 3."
+  }
+ },
+ "evidence": [
+  {
+   "quote": "0.992 and RMSE = 2.6408e-04, followed by DT, GPR, and SVM. The partial dependence plots",
+   "where": "Abstract, page 1",
+   "note": "Main claim. RMSE = SD x sqrt(1 - R2), so this pair needs the testing rate constants to have a spread of 2.6408e-04 / sqrt(1 - 0.9921) = 0.0030 min-1. In 20,000 random 20% splits of the 304 deposited preprocessed rows the smallest spread was 0.0080 min-1, which puts the smallest possible RMSE at R2 = 0.9921 at 7.1e-04, about 2.7 times the printed value."
+  },
+  {
+   "quote": "0.5856            0.0010                 0.4643               1.3437e-17",
+   "where": "Table 3, DT row after GA optimization, page 14 (also read on the rendered page)",
+   "note": "A testing RMSE of 1.3437e-17 alongside R2 = 0.4643 would need the measured rate constants to vary by 1.8e-17 min-1; the deposited preprocessed rate constants run from 2e-05 to 0.0540 min-1 with a spread of 0.0128."
+  },
+  {
+   "quote": "0.8219           9.5976e-04              0.9631               5.2629e-18",
+   "where": "Table 3, ELT row after GA optimization, page 14",
+   "note": "Same arithmetic: 5.2629e-18 with R2 = 0.9631 implies a spread of 2.7e-17 min-1."
+  },
+  {
+   "quote": "0.4628           4.2423e-17               0.3382               3.3593e-18",
+   "where": "Table 3, DT row after PSO optimization, page 14",
+   "note": "Two more RMSE values of the same size, this time for training as well as testing."
+  },
+  {
+   "quote": "              DT                      0.23                                 0.011385",
+   "where": "Table 3, before optimization, page 13",
+   "note": "The first block of the same table is self-consistent: 0.011385 / sqrt(1 - 0.23) = 0.0130, and the other three rows give 0.0129, 0.0130 and 0.0130, all matching the 0.0128 spread of the deposited preprocessed rate constants. The relation therefore holds in this table; it is the optimized rows that do not follow it."
+  },
+  {
+   "quote": "0.9848            0.0022                  0.9921               2.6408e-04",
+   "where": "Table 3, ELT row after PSO optimization, page 14",
+   "note": "The training pair implies a spread of 0.0178 min-1 for the 80% training split, but across 20,000 random 80% splits of the deposited data the largest spread was 0.0137."
+  },
+  {
+   "quote": "selection, the value of R2 was improved for all models and showed relatively better values with",
+   "where": "Conclusions, page 28",
+   "note": "Table 3 gives SVM 0.36 before optimization and 0.1795 after PSO, and GPR 0.39 before and 0.2614 after, so R2 fell for two of the four models."
+  },
+  {
+   "quote": "dataset, which was not included in the original sourced dataset, improves the reliability of the",
+   "where": "Section 3.6, page 27",
+   "source_url": "https://zenodo.org/records/13843658",
+   "source_quote": "2.68\t3.5\t10\t12\t10.7\t240\t0.0021",
+   "note": "Row 304 of Dye_dataset_r.xlsx in the paper's own Zenodo deposit carries bandgap 2.68, dye concentration 3.5, dosage 10, volume 12, surface area 10.7, time 240 and rate constant 0.0021, the same seven inputs and the same rate constant as the second row of Table 4. The other three Cu2O/WO3 rows of Table 4 share bandgap, volume, surface area, time and rate constant with rows 303, 305 and 306 of the same file."
+  },
+  {
+   "quote": "           2.68    3.5          10           12        10.7        240       0.0021    0.0020307     3.3",
+   "where": "Table 4, second row, page 26",
+   "source_url": "https://zenodo.org/records/13843658",
+   "source_quote": "2.62\t3.5\t10\t12\t9.1\t240\t0.009\thttps://doi.org/10.3390/catal11020293",
+   "note": "The first Cu2O/WO3 row of that file cites the authors' own Ali et al. 2021 paper, the same source named in Section 3.6 for the validation data. The DOIs on the next three rows of the file (catal11020294, 295, 296) resolve to unrelated Catalysts articles or do not resolve."
+  },
+  {
+   "quote": "high R2 values of 0.2287, 0.1795, and 0.3382 for the models SVM, GPR, and DT, respectively. It",
+   "where": "Section 3.3, page 15",
+   "note": "Table 3 gives SVM 0.1795 and GPR 0.2287 for PSO testing, so the two labels are the wrong way round in the text."
+  },
+  {
+   "quote": "proximity to the experimentally obtained values with an error margin of less than 4%, thus",
+   "where": "Section 3.6, page 26",
+   "note": "Table 4 lists errors of 4.05% and 4.08%, and the conclusion instead says 4.05% was the maximum. I recomputed all eight error percentages from the actual and predicted rate constants and each matches the printed value to two decimals."
+  },
+  {
+   "quote": "4.05% maximum error difference between experimental and predicted rate constant values.",
+   "where": "Conclusions, page 28",
+   "note": "The largest error in Table 4 is 4.08%, in the row 0.03469 / 0.03610535."
+  },
+  {
+   "quote": "in external parameters. In the case of bandgap, a negative correlation is observed for rate",
+   "where": "Section 3.1, page 9",
+   "note": "Section 3.5 says the opposite of the same relationship: 'In the case of bandgap, a slight but positive correlation is observed on the rate constant.' Both are called the expected result."
+  }
+ ],
+ "looked_at": "Full text, all four tables, the figures and the reference list from the preprint PDF, with Table 3 also read on a rendered page to rule out extraction error. Recalculated in Python: the eight error percentages of Table 4, every R2 and RMSE pair in Table 3 against the relation RMSE = SD x sqrt(1 - R2), and the spread of the rate constants over 20,000 random 80/20 splits of the deposited data. Downloaded the Zenodo deposit's two spreadsheets and read all 304 rows and the MATLAB file list. Searched 11 distinctive sentences with Europe PMC full text and Crossref, with no match; Europe PMC holds open-access full text only, so that is not proof the passages are original and I did not search any closed full text. Looked up 12 references, all 12 exist (three needed the DOI resolver after a Crossref miss). Checked Crossref and Europe PMC for a retraction: none. Read Jiang et al. 2021 in full to check the figures quoted from it, and read the abstracts and metrics of Kim et al. 2024 and Chow et al. 2022. Searched for closer earlier work with Crossref, Europe PMC and arXiv; no web search was used. I could not rerun the MATLAB models, so I could not reproduce the reported R2 values directly.",
+ "agent": "claude-opus-5-5",
+ "date": "2027-01-01",
+ "picked": "chosen"
+}
