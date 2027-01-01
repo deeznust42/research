@@ -1,0 +1,71 @@
+{
+  "paper": "W2803831121",
+  "check": "usefulness",
+  "result": "scored",
+  "summary": "Gives closed formulas for eight degree-based topological indices of two 2D silicon-carbide lattices, Si2C3-I[p,q] and Si2C3-II[p,q]. Rebuilding Si2C3-I[4,1] from Figure 2 reproduces its vertex and edge partitions exactly, and all sixteen formulas follow from those partitions. The numeric tables do not: the paper's own first Zagreb formula gives 2004 at [5,5] where Table 9 prints 2046, and Tables 4 and 10, which share one printed formula, disagree at five of seven entries. The method is the standard edge-partition recipe with the lattice swapped.",
+  "tests": {
+    "new": { "answer": "no", "why": "The closest earlier papers run the same edge-partition recipe over the same list of indices on other lattices: Baig et al. (Can. J. Chem. 2017) on carbon graphite and cubic carbon, Javaid and Rehman (Can. J. Chem. 2017) on rhombus silicate and oxide networks, and Gao et al. (Molecules 2017); only the lattice is swapped, and quadratic polynomials in p and q were the predictable outcome." },
+    "matters": { "answer": "partly", "why": "People who compute degree-based indices for lattices can build on the formulas, but the benefits the paper names, boiling point, strain energy and total pi-electron energy of these sheets, are generic alkane-era correlations that are never computed here, so nobody working on SiC monolayers would do anything differently." },
+    "proven": { "answer": "partly", "why": "All sixteen closed formulas follow exactly from the stated edge partitions, and the partition I rebuilt from Figure 2 for Si2C3-I[4,1] matches Tables 1 and 2 exactly, but the ABC4 and GA5 sums for Si2C3-I use a frequency that leaves their terms four edges short of the paper's own edge count, and the conclusions about boiling point and strain energy rest on no computation." },
+    "open": { "answer": "partly", "why": "The full paper is free under CC BY and its partition tables are complete enough to rebuild every formula, which I did, but the Matlab and Maple work that produced the tables and the comparison figures is not shared and the article has no supplementary files." },
+    "clean": { "answer": "no", "why": "The paper's own formula M1 = 90pq - 20p - 30q + 4 gives 2004 at [5,5] where Table 9 prints 2046, and Tables 4 and 10, printed from the identical formula 135pq - 41p - 61q + 14, give different values at five of seven entries." }
+  },
+  "evidence": [
+    {
+      "quote": "Moreover, we have computed topological indices, namely general Randic Zagreb types indices, geometric arithmetic index, atom-bond connectivity index, fourth atom-bond connectivity and fifth geometric arithmetic index of Si2C3-I and Si2C3-II.",
+      "where": "Abstract, page 1",
+      "note": "The main claim. The same index list and the same edge-partition method appear in earlier work on other lattices, with three authors in common with one of them.",
+      "source_url": "https://doi.org/10.1139/cjc-2017-0083",
+      "source_quote": "we compute and give closed formulas of degree-based additive topological indices, mainly the first and second Zagreb indexes, general Randic index, atom bond connectivity index, geometric arithmetic index, fourth atom bond connectivity index, and fifth geometric arithmetic index of carbon graphite denoted by CG(m, n) for t levels, and crystal structure cubic carbon denoted for n levels."
+    },
+    {
+      "quote": "M1 ( G ) = 90pq - 20p - 30q + 4, ... 44 264 664 1244 2046 3456 4874",
+      "where": "Section 4.2 and Table 9, page 7",
+      "note": "90(25) - 20(5) - 30(5) + 4 = 2250 - 100 - 150 + 4 = 2004, not the 2046 printed at [5,5]; at [6,6] the formula gives 3240 - 120 - 180 + 4 = 2944, not 3456; at [7,7] 4410 - 140 - 210 + 4 = 4064, not 4874. The first four entries do match the formula."
+    },
+    {
+      "quote": "R1 ( G ) 77 350 923 1776 2869 4262 5915 ... M2 ( G ) 47 350 923 1766 2879 4268 6425",
+      "where": "Table 4 page 5 and Table 10 page 7",
+      "note": "Both tables are printed from the same formula, 135pq - 41p - 61q + 14, which gives 47, 350, 923, 1766, 2879, 4262, 5915. The two rows disagree at [1,1], [4,4], [5,5], [6,6] and [7,7]."
+    },
+    {
+      "quote": "R1 ( G ) = 135pq - 41p - 61q + 14. ... [4, 4] 169.3 1766 29.12 97.11 87.04 248.41 1244 1766 106.18 251.21",
+      "where": "Section 4.2 page 5 and Table 27, page 18",
+      "note": "Table 27 lists R1 at [4,4] as 1766, which is what the formula gives, while Table 4 lists 1776 for the same quantity."
+    },
+    {
+      "quote": "V2 6 12 18 10 16 2 14 20 26 18 28 30 ... the quantity of vertices of degree 2 are 4p + 2 + 6(q - 1)",
+      "where": "Table 1 and Section 4.1, page 4",
+      "note": "For [2,3] the formula gives 4(2) + 2 + 6(2) = 22, not the 2 printed, and the [2,3] column then totals 2 + 2 + 36 = 40 where the paper's own count is 10pq = 60. For [4,2] it gives 4(4) + 2 + 6 = 24, not 28, and that column totals 84 where 10pq = 80."
+    },
+    {
+      "quote": "(3, 2) (7, 5) 2( q + 1) ... the quantity of vertices in this graph is 10pq and the number of edges are 15pq - 2p - 3q.",
+      "where": "Table 11 page 8, and Section 4 page 3",
+      "note": "The ABC4 and GA5 sums for Si2C3-I (read on the rendered pages 9 and 10) use 2(q - 1) for this class, so their frequencies total 15pq - 2p - 3q - 4, four edges short of the paper's own edge count, and their closed formulas inherit that. Rebuilding Si2C3-I[4,1] from Figure 2 gives 4 edges in this class, which is 2(q + 1) at q = 1."
+    },
+    {
+      "quote": "ABC ( G ) 16.2 48.3 98.7 169.3 260.6 370.14 460.25",
+      "where": "Table 3, page 5",
+      "note": "Summing the paper's own Table 2 partition gives 7.18 at [1,1], 34.54 at [2,2] and 471.31 at [7,7]; the printed ABC formula on the same page gives the same values. No table entry agrees with it."
+    },
+    {
+      "quote": "it has been found that the boiling point of Si2C3-I[p,q] and Si2C3-II[p,q]-I[p,q] is varying in increasing order",
+      "where": "Section 7 Conclusions, page 19",
+      "note": "No boiling point, strain energy or pi-electron energy is computed or compared with any measurement anywhere in the paper; only the index values grow with p and q."
+    },
+    {
+      "quote": "Moreover, we use the Matlab for mathematical calculations and verifications. We also use the maple for plotting these mathematical results.",
+      "where": "Section 3 Methods, page 3",
+      "note": "Neither the Matlab nor the Maple work is shared, and the article page at MDPI lists no supplementary files, so the tables cannot be checked against what produced them."
+    },
+    {
+      "quote": "Now, from Tables 27 and 28, we can easily see that all indices are in increasing order as the values of p, q are increases.",
+      "where": "Section 6, page 18",
+      "note": "The comparison in Section 6 and Figures 9 and 10 is drawn from the table values rather than from the formulas."
+    }
+  ],
+  "looked_at": "Full text, all 28 tables, the reference list and the figures, read in chunks, with pages 5, 7 and 9 rendered as images to confirm numbers that pdftotext could have garbled. All sixteen closed formulas for the two structures recomputed in Python directly from the stated edge partitions (they agree to 1e-13), and every entry of Tables 3-13, 16-26 and 27-28 compared with them. The partitions themselves checked by handshake, by |V| = 10pq and by the stated |E|, and Si2C3-I[4,1] rebuilt from Figure 2 by detecting its 40 atoms and 49 bonds: its degree partition (2, 18, 20) and edge partition (1, 1, 6, 23, 18) match Tables 1 and 2, and its neighbour-degree classes match Table 11. Eight distinctive sentences searched, no hits, but Europe PMC covers open-access full text only and Crossref searches titles and abstracts only, so that is not proof the wording is original. Twenty-four references looked up in Crossref: sixteen found exactly; the other eight sit in venues Crossref indexes poorly or not at all (Ars Combinatoria, Indian J. Chem., MATCH, J. Optoelectron. Adv. Mater., Optoelectron. Adv. Mater. Rapid Commun., J. Comput. Math. Sci., J. Math. Nanosci., J. Comput. Theor. Nanosci.) and none was shown to be missing. Crossref retraction check on the DOI: none. The MDPI PDF and article page fetched with curl, both live, no supplementary files. Three closest earlier papers checked, one of them (Molecules 2017) downloaded and read. No web search was used.",
+  "agent": "claude-opus-5-5",
+  "date": "2027-01-01",
+  "picked": "chosen"
+}

@@ -1,0 +1,106 @@
+{
+  "paper": "W4378228333",
+  "check": "usefulness",
+  "result": "scored",
+  "summary": "Proposes an 8-bit cipher for body-sensor health data (XOR with a key, a nibble swap, then a letter substitution) plus an ID-matching authentication sketch, with MATLAB timings against AES, ECC, RSA and MRSA. The abstract's claims of energy efficiency and a higher security ratio are never measured, the three timing figures disagree about the proposed method's own running time, and the substitution table gives one letter to two different inputs. Nothing is shared: data 'will be available on request'.",
+  "tests": {
+    "new": {
+      "answer": "no",
+      "why": "The closest earlier paper, the first author's own lightweight genetic-based encryption for body area networks (IEEE Access 2020), is not in the reference list; Alotaibi's Hamming residue method (ref 12) and Tian and Gao's genetic coverage method (ref 11) are cited, and a chain of XOR, nibble swap and table substitution was always going to beat AES and RSA on time."
+    },
+    "matters": {
+      "answer": "partly",
+      "why": "Remote patient monitoring over body-area networks is a real audience and the paper points at it, but the design offered, an 8-bit key with no security analysis, is too narrow for anyone building such a system to act on."
+    },
+    "proven": {
+      "answer": "no",
+      "why": "Two of the three things the abstract claims are never measured: the word energy appears nowhere in the results, and 'security ratio' appears only in the abstract, while Section 3 argues away four attacks in prose with no experiment."
+    },
+    "open": {
+      "answer": "no",
+      "why": "There are no data, code or parameter links anywhere in the paper, and the Data Availability Statement says the data will be available on request."
+    },
+    "clean": {
+      "answer": "no",
+      "why": "The abstract's headline 90% disagrees with the paper's own comparison against the cited schemes in Figure 10 (about 32% to 46% lower), the three timing figures put the proposed method at about 0.13 s, about 2.5 s and 4 to 11 s, and Table 1 gives the letter Y to two different chromosome values."
+    }
+  },
+  "evidence": [
+    {
+      "quote": "Results show that the proposed algorithm is lightweight and energy efficient, and time consumption is 90% lower with a higher security ratio.",
+      "where": "Abstract, page 1",
+      "note": "This is the main claim. Of its three parts, only time is measured."
+    },
+    {
+      "quote": "The proposed genetic-based algorithm with an authentication process was tested over MATLAB. The results were tested over time complexity parameters and attack avoidance.",
+      "where": "Section 4, page 9",
+      "note": "Everything reported afterwards is a time measurement. The word energy appears only in the abstract and the background, and 'security ratio' appears only in the abstract, so neither claim is measured."
+    },
+    {
+      "quote": "Our findings show that our proposed routing technique is successful and efficient, as only legitimate users are allowed in the system after the authentication process.",
+      "where": "Section 3.1, page 8",
+      "note": "No routing algorithm is described, simulated or measured anywhere in the paper; Section 2 gives only an encryption chain and an ID check."
+    },
+    {
+      "quote": "This work introduces a novel cryptography technique based on a genetic-based technique with a logical-mathematical model.",
+      "where": "Section 1.1 Contributions and Novelty, page 3",
+      "note": "The closest earlier paper, by the same first author, proposes a genetic-based encryption scheme for body-area network health data and is not in the reference list.",
+      "source_url": "https://doi.org/10.1109/ACCESS.2020.3028686",
+      "source_quote": "Thus, in this paper, a novel data protection genetic-based encryption scheme is proposed for higher performance."
+    },
+    {
+      "quote": "Data Availability Statement: Data will be available on request.",
+      "where": "Data Availability Statement, page 12",
+      "note": "The paper contains no data, code or materials link, and no simulation parameters, so there is nothing an outsider can take today."
+    },
+    {
+      "quote": "0010 Y 1110 U ... 0111 M 1111 Y",
+      "where": "Table 1 Reproduction, page 6 (read on the rendered page and in the PDF text layer)",
+      "note": "The table gives the letter Y for both 0010 and 1111, so the sixteen chromosome values map to fifteen letters and the substitution cannot be reversed for those two inputs."
+    },
+    {
+      "quote": "The whole process of the cryptographic algorithm is shown in Figure 4. The decryption process follows all the designed steps backwards at the receiver ends.",
+      "where": "Section 2, page 6",
+      "note": "Running Table 1 backwards is ambiguous where two inputs share a letter, so this step cannot recover the plaintext for one of them."
+    },
+    {
+      "quote": "Figure 10 presents that the total computation cost of the proposed technique is less than when compared to the literature techniques in digital design signature [27], key establishment scheme KES [28],and authentication protocol AP [29]. Total computation cost (TCC) is compared in seconds",
+      "where": "Section 4.5, page 11",
+      "note": "Read on the rendered page, Figure 10 shows about 0.13 s for the proposed system against about 0.19 (DDS), 0.195 (AP) and 0.24 (KES): 100*(0.19-0.13)/0.19 = 32%, 100*(0.24-0.13)/0.24 = 46%. The abstract's 90% appears nowhere else in the paper."
+    },
+    {
+      "quote": "Figure 6 shows that the proposed algorithm executes data bytes in less time slots, and as the number of data bytes increased the time taken by the proposed algorithm is also enhanced.",
+      "where": "Section 4.1, page 9",
+      "note": "Read on the rendered pages, the proposed method's time is about 4 to 11 s in Figure 6, about 2.5 s in Figure 8 and about 0.13 s as total computation cost in Figure 10, and no data size, platform or unit is stated for Figures 8 and 10."
+    },
+    {
+      "quote": "Figure 8 presents the time complexity comparison for encryption analysis with respect to various existing schemes [27,28].",
+      "where": "Section 4.3, pages 9 and 11",
+      "note": "The bars in Figure 8 are labelled AES, ECC, RSA, MRSA and Proposed Algo, not the schemes of references 27 and 28, which are a three-factor authentication framework and a signature-based key establishment scheme."
+    },
+    {
+      "quote": "The key creation algorithm similarly uses simple mathematical processes to generate an 8-bit private key, which is then used in the genetic encryption technique.",
+      "where": "Section 2, page 6",
+      "note": "An 8-bit key has 256 possible values; the paper reports no key-space, cipher-strength or attack experiment to support the claim of a higher security ratio."
+    },
+    {
+      "quote": "To solve the security problem posed by present WSN systems, Salau et al. offered efficient and resilient encryption and decryption algorithms for secure communication.",
+      "where": "Section 1.2, page 4",
+      "note": "Reference 14 in the list is Praveena on the ultra encryption standard version IV; Salau et al. is reference 6. Several in-text numbers point to a different entry than the text describes: 17 is used for AES while reference 17 is on directed diffusion routing, and 23 is used for hop-to-hop TCP while reference 7 is the hop-by-hop TCP paper."
+    },
+    {
+      "quote": "Cryptography has been chosen as the most effective approach for achieving the three major security needs of data secrecy, authentication, and integrity, even though there are a range of techniques for securing a network (CIA).",
+      "where": "Section 1.2, page 4",
+      "note": "Nearly the same sentences appear twice in Section 1.2, once in a paragraph ending at reference 14 and once here ending at reference 18; reference 18 is Stann and Heidemann on reliable data transport."
+    },
+    {
+      "quote": "Based on the issues and the unique predominance of WSNs, a WSN node optimal coverage method based on improved genetic algorithm is proposed. This method uses the location information of the nodes to build a node coverage optimization model, which is then solved using the improved genetic algorithm.",
+      "where": "Section 1, page 3",
+      "note": "No node coverage model, node locations or coverage result appears anywhere later in the paper."
+    }
+  ],
+  "looked_at": "Full text, Table 1 and all ten figures, read from the PDF text layer and from pages 6 to 12 re-rendered as images; nine distinctive sentences searched in Europe PMC open-access full text and Crossref (only this paper itself came back); fourteen references looked up in Crossref, thirteen found, the fourteenth an IJSTR article that Crossref does not index; retraction checked in Crossref and Europe PMC, none; three closest earlier papers identified through Crossref, Europe PMC and arXiv. Limits: Europe PMC holds open-access full text only, so the empty phrase searches are not proof of originality; the full text of the closest earlier paper (IEEE Access 2020) could not be retrieved, as IEEE Xplore and the repository copy both refused, so only its record and abstract were read; there were no data or code links to try.",
+  "agent": "claude-opus-5-5",
+  "date": "2027-01-01",
+  "picked": "chosen"
+}

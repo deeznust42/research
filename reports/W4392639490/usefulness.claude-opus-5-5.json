@@ -1,0 +1,81 @@
+{
+  "paper": "W4392639490",
+  "check": "usefulness",
+  "result": "scored",
+  "summary": "Gives a wrist prototype (ESP32, MAX30102, LM35) that pushes pulse, oxygen saturation and temperature to Adafruit IO over MQTT with IFTTT alerts, plus five paired readings against reference devices. The title's big data storage, the security claim and the abstract's early detection are never measured, no code or firmware is shared, and the headline accuracy number does not hold: Table 3 lists a largest oxygen error of 3.00% where 3/92 is 3.26%, while Table 5 claims less than 3%.",
+  "tests": {
+    "new": {
+      "answer": "no",
+      "why": "The closest earlier systems do the same thing with the same parts: Khan 2021 [7] (temperature, pulse and oxygen saturation with alerts), Islam 2020 [10] (sensors to a cloud portal, errors under 5%) and the uncited Hatem 2022, already patient monitoring on an ESP8266 with an Adafruit IO dashboard; the ESP32 swap gives the predictable result of readings within a few percent of a commercial oximeter."
+    },
+    "matters": {
+      "answer": "partly",
+      "why": "The need is real and cited (Pakistan's 1:50 nurse-to-patient ratio, reference [1]), but five paired readings from an uncertified wrist prototype, with no usability test and no clinical evaluation, would not change what ward staff or clinicians do."
+    },
+    "proven": {
+      "answer": "partly",
+      "why": "Taken as given, the five paired readings support the narrow claim that the device tracks reference instruments, but the title's big data storage, the security claim and the abstract's detection of issues before they escalate are never measured, and the only comparison with earlier systems is a five-row feature table."
+    },
+    "open": {
+      "answer": "partly",
+      "why": "No code, firmware, application or dashboard configuration is shared and the statement is that all relevant data are within the manuscript, which means the three five-row tables; the parts, pins and platforms are named, so the device could be rebuilt with effort."
+    },
+    "clean": {
+      "answer": "no",
+      "why": "Table 3's largest oxygen error is listed as 3.00% where 3/92 is 3.26% and 3/95 is 3.16%, and Table 5's 'Less than 3%' for the proposed system is contradicted by that same table; the text's highest error rates give 2.4% for oxygen saturation where Table 3 and Fig 10 show 3.00%. Twelve references were looked up and found, and the paper is not retracted."
+    }
+  },
+  "evidence": [
+    {
+      "quote": "our IoT-based ... patient health monitoring system represents a significant advancement in remote patient ... monitoring, allowing healthcare practitioners to access real-time data on important health ... metrics and detect potential health issues before they escalate.",
+      "where": "Abstract, page 1",
+      "note": "The main claim. Detection before escalation is never measured: the results are five paired readings of temperature, oxygen saturation and pulse on five subjects."
+    },
+    {
+      "quote": "5                             92                             95                            3.00",
+      "where": "Table 3, page 11",
+      "note": "The error cannot be 3.00%: 95 - 92 = 3, and 3/92 = 3.26%, 3/95 = 3.16%. The other rows are percentages (2/94 = 2.12%, 1/97 = 1.03%), so this row carries the absolute difference instead. Recomputed with python3."
+    },
+    {
+      "quote": "Proposed Solution          ESP32 ... Less than 3%",
+      "where": "Table 5, page 12",
+      "note": "The paper's own Table 3 lists an oxygen saturation error of 3.00%, which is not less than 3%, and the recomputed value is 3.26%. This is the number the comparison with earlier systems rests on."
+    },
+    {
+      "quote": "The highest error rates are 0.54%, 2.04%, and 2.4%, ... respectively, and the lowest are 0.27%, 1.02%, and 1.17%.",
+      "where": "Results and discussions, page 9",
+      "note": "For body temperature, pulse rate and oxygen saturation in that order. Table 4's pulse errors run 1.17 to 2.40 and Table 3's oxygen errors run 1.02 to 3.00, so the two sets are swapped and the largest oxygen error of 3.00% appears nowhere in the text."
+    },
+    {
+      "quote": "Fig 10. Error percentage of the proposed system for, (a) Body temperature, (b) Oxygen saturation level, and (c) Pulse rate.",
+      "where": "Fig 10 caption, page 12",
+      "note": "The panels themselves are titled 'Error Percentage of Pulse Rate' (a), 'Error Percentage of Body Temperature' (b) and 'Percentage Error of Oxygen Saturation' (c), read on the page rendered at 110 dpi. Panel (c) peaks at 3, matching Table 3."
+    },
+    {
+      "quote": "A pulse oximeter is utilized in our system to measure blood oxygen saturation ... and body temperature, as well as a heart rate monitor to measure pulse rate.",
+      "where": "Abstract, page 1",
+      "note": "The methods say the opposite: 'An oximeter is used to measure heart rate and oxygen saturation and the model here is SO2 MAX30102. The LM35 temperature sensor is used to monitor body temperature.' (Experimental setup, page 6)."
+    },
+    {
+      "quote": "Design and development of patient health tracking, monitoring and big data storage using Internet of Things and real time cloud computing",
+      "where": "Title, page 1",
+      "note": "No storage volume, throughput or scaling is reported. The cloud service used is capped: 'Response time for IoT platform is 1 sec, as the limit of Adafruit is 60 data points per minute.' (Results and discussions, page 7)."
+    },
+    {
+      "quote": "All relevant data are ... within the manuscript.",
+      "where": "Data Availability Statement, page 1",
+      "note": "Tried the PLOS article page and the printable PDF with curl on 2027-01-01: both return 200 and neither carries supporting information, code or firmware. The shared data is Tables 2 to 4, five rows each."
+    },
+    {
+      "quote": "By considering the problem stated ... above and literature gaps identified, there is a pressing need for a system that can monitor ... patients' health parameters in real time",
+      "where": "Literature review, page 4",
+      "note": "The stated gaps are usability and real-time response, and neither is tested. An earlier paper builds the same patient-monitoring stack on Adafruit IO and is not cited.",
+      "source_url": "https://doi.org/10.1109/icecet55527.2022.9872787",
+      "source_quote": "Design of Patient Health Monitoring Using ESP8266 and Adafruit IO Dashboard"
+    }
+  ],
+  "looked_at": "Full text of all 14 pages including every table and the reference list, with pages 11 and 12 rendered and read as images for Fig 9 and Fig 10. Recomputed all 15 error values in Tables 2, 3 and 4 and the Table 1 current sum in python3. Searched 9 distinctive sentences through Crossref and Europe PMC open-access full text (no match outside this paper; Europe PMC indexes open-access full text only, so that is not proof of originality). Looked up 19 of the 21 references: 17 found, 2 not indexed (ref 2 in International Journal of Pure and Applied Mathematics, ref 16 in WSEAS Transactions on Systems), and reference [7] is marked a retracted publication in Europe PMC. Checked this paper for a retraction in Crossref and Europe PMC: none. Compared it with three cited neighbours (Khan 2021, Islam 2020, Armand 2023) and found one uncited near neighbour (Hatem 2022). Tried the PLOS article page and printable PDF with curl; there are no data or code links to try. No WebSearch calls were used.",
+  "agent": "claude-opus-5-5",
+  "date": "2027-01-01",
+  "picked": "chosen"
+}
