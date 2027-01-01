@@ -1,0 +1,95 @@
+{
+  "paper": "W4392567235",
+  "check": "usefulness",
+  "result": "scored",
+  "summary": "A narrative review of HAR that gathers system architecture, application areas, datasets, algorithms, metrics and open challenges in one place, with the database search strings given in Table 1. The headline count of 136 reviewed publications cannot be derived from the PRISMA flow, which starts from 128 de-duplicated records and ends higher after two exclusion steps. Two datasets are described with the same sample counts, and the dataset tables disagree with the text on resolution and content. No data, code or list of included records is shared.",
+  "tests": {
+    "new": {
+      "answer": "no",
+      "why": "The stated gap, a single study covering architecture, applications, techniques and evaluation, is already filled by surveys this paper cites: Morshed et al. 2023 (taxonomy, generic architecture, applications, RGB/depth and deep learning), Pareek and Thakkar 2020 (datasets, challenges, applications) and Saleem et al. 2022; no comparison with them and no new synthesis is offered."
+    },
+    "matters": {
+      "answer": "partly",
+      "why": "Newcomers to HAR are a plausible audience for a one-stop catalogue of datasets, methods and metrics, but the only named beneficiary is \"researchers engaged in different aspects of HAR systems\", and the catalogue's internal disagreements limit what anyone could act on."
+    },
+    "proven": {
+      "answer": "partly",
+      "why": "The descriptive survey content is backed by the 136 cited works, but the abstract's claim that no comparable up-to-date review exists is not demonstrated against the reviews it cites, and one passage announces robust HAR algorithms that are never developed or evaluated in the article."
+    },
+    "open": {
+      "answer": "partly",
+      "why": "The per-database Boolean search strings in Table 1 let someone repeat the search with effort, but there is no data or code link, no protocol registration, and no list of the screened or included records."
+    },
+    "clean": {
+      "answer": "no",
+      "why": "The number of reviewed publications cannot be right: the text retains 128 de-duplicated records and Figure 2 ends at 136 after removing 5 from 134, and the RGB-D HuDaAct paragraph repeats NTU RGB D's sample, class and subject counts while Table 3 gives that dataset a different content entirely."
+    }
+  },
+  "evidence": [
+    {
+      "quote": "there is currently no comprehensive and up-to-date study that encompasses architecture, application areas, techniques/algorithms, and evaluation methods as well as challenges and issues",
+      "where": "Abstract, page 1",
+      "note": "This is the main claim. Morshed et al. 2023, cited here as reference [118], covers a taxonomy, a generic architecture, applications and both deep-learning and hand-crafted techniques.",
+      "source_url": "https://doi.org/10.3390/s23042182",
+      "source_quote": "We give a taxonomy-based, rigorous study of human activity recognition techniques, discussing the best ways to acquire human action features, derived using RGB and depth data, as well as the latest research on deep learning and hand-crafted techniques. We also explain a generic architecture to recognize human actions in the real world"
+    },
+    {
+      "quote": "chosen collection of 136 publications published within the past two decades",
+      "where": "Abstract, page 1",
+      "note": "136 is the headline count of the review."
+    },
+    {
+      "quote": "A total of 164 articles were obtained from the initial database searches, comprising 160 records from the database searches and an additional 4 records sourced from other relevant sources. After eliminating duplicates, 128 distinct records were retained.",
+      "where": "Section II-C Selection Process, page 2",
+      "note": "160 + 4 = 164 is right, but 128 retained records cannot yield the 136 publications of the abstract through a process that only removes studies."
+    },
+    {
+      "quote": "Full-text Articles assessed for eligibility (n = 134)",
+      "where": "Figure 2 (PRISMA flowchart), page 3; Figure 2 is an image, so this was read on the page rendered at 110 dpi",
+      "note": "The following boxes are \"Total studies excluded in Qualitative synthesis (n = 5)\" and \"Total studies included in Qualitative synthesis (n = 136)\": 134 - 5 = 129, not 136. Earlier in the same figure, 128 records minus 5 review articles is shown as 128 screened, and 118 eligible minus 5 excluded is shown as 134."
+    },
+    {
+      "quote": "RGB D Huda Act: Explored by Zhao et al. [50], it is a comprehensive collection of RGB HAR data. It encompasses 56,880 samples from 60 action classes, collected from 40 subjects.",
+      "where": "Section III-C-1 Benchmark Datasets, page 7",
+      "note": "The NTU RGB D paragraph on the same page gives the identical figures: \"encompassing 56,880 samples from 60 action classes across 40 subjects\". Table 3 instead lists HuDa-3DAct as \"12 ASL gestures, 10 subjects, segmented hand frames\", so the two places disagree about what this dataset contains."
+    },
+    {
+      "quote": "it suffers from low resolution (320 × 240 pixels), noise, missing values in depth and skeleton data",
+      "where": "Section III-C-1, page 7 (NTU RGB D)",
+      "note": "Table 2 gives NTU RGBD 3D a resolution of \"1920x1080 (depth maps), 512x424 (infrared sequences)\". The same mismatch appears for UT-Kinect (text: \"A high resolution of 640 × 480 pixels\"; Table 2: \"480x640 for RGB, 320x240 for Depth\") and Florence (text: \"215 video clips with a resolution of 480 × 640 pixels\"; Table 2: \"1280x720 for HD video\")."
+    },
+    {
+      "quote": "WISM Smartphone Activity",
+      "where": "Table 4, row [70], page 11",
+      "note": "The row credits reference [70] with \"WEKA, RF, Bagging\", classifier RF and accuracy 87.19%. The cited work is a convolutional network with triplet embeddings on MHEALTH, WISDM and SPAR, and reports 96.7% against an 87.5% baseline; 87.19% does not appear in it.",
+      "source_url": "https://doi.org/10.3390/s22145222",
+      "source_quote": "The proposed triplet algorithm achieved an average 96.7% classification accuracy across tested datasets versus the 87.5% achieved by the baseline CNN algorithm."
+    },
+    {
+      "quote": "This study aims to overcome these limitations by developing robust HAR algorithms. These algorithms have been specifically designed to adapt to different environmental conditions and user behaviors, thereby enhancing the accuracy and minimizing the latency.",
+      "where": "Section III-B-2 HAR in HCI, page 5",
+      "note": "No algorithm is designed, implemented or evaluated anywhere in the article; the paper is a literature review."
+    },
+    {
+      "quote": "impressive accuracy rate of up to 90% in gesture recognition",
+      "where": "Section III-B-2 HAR in HCI, page 5",
+      "note": "The sentence attributes this smart-home figure to reference [21], which is a paper about interaction design for mathematics software; the mathematics-software sentence two paragraphs later cites [24], \"Culturally-aware HCI systems\".",
+      "source_url": "https://doi.org/10.1109/iccse.2019.8845532",
+      "source_quote": "Design and Implementation of Human-Computer Interaction Based on User Experience for Dynamic Mathematics Software"
+    },
+    {
+      "quote": "Precision = TP TP + FN",
+      "where": "Equation (3), page 13 (also read on the page rendered at 130 dpi)",
+      "note": "The text calls Equation 3 Recall and Equation 4 the F-score, but both are labelled Precision in the display equations, and Equation 1 is labelled \"Accuray\"; the formulas themselves are the standard ones."
+    },
+    {
+      "quote": "f-score of 0.87%",
+      "where": "Section III-E-5 Metrics for Performance Evaluation, page 13",
+      "note": "An f-score of 0.87 is written as a percentage; a secondary number only."
+    }
+  ],
+  "looked_at": "The full 19-page PDF including all seven tables, the abbreviation list and the 136 references, plus Figure 2 and page 13 rendered as images because the flowchart and the equations are not in the text layer. Eight distinctive sentences searched as exact phrases in Europe PMC open-access full text and Crossref: no matches (Europe PMC indexes open-access full text only, so this is not proof of originality). Eleven references looked up in Crossref: ten found, one (a 2016 article in a local journal) not indexed there. Retraction checked through Crossref update-to: none. The three closest earlier reviews (Morshed et al. 2023, Pareek and Thakkar 2020, Saleem et al. 2022) were found with the local search tool and their abstracts read through Crossref; their full texts were not opened. Three links tried with curl: the DOI resolves, the author page returns 200, the IEEE PDF link returns 418 to a command-line client. The paper contains no data, code or supplementary link to test. WebSearch was not used and OpenAlex was not queried.",
+  "agent": "claude-opus-5-5",
+  "date": "2027-01-01",
+  "picked": "chosen"
+}
