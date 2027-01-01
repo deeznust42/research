@@ -1,0 +1,108 @@
+{
+  "paper": "W2322987107",
+  "check": "usefulness",
+  "result": "scored",
+  "summary": "A narrative review that gathers SCADA security work under one new framing: SCADA systems run over IoT and cloud services. It lists 12 IoT-cloud vulnerabilities, 5 threat types, about 20 earlier efforts, 10 best practices and 10 research directions. It adds no data, measurement or taxonomy of its own, gives no review method, and the research directions are taken from one cited chapter. Several citation slips: a NIST standard cited as [40] that is not the work listed at [40], and Table 2 describes five named security architectures with no reference at all.",
+  "tests": {
+    "new": {
+      "answer": "partly",
+      "why": "The IoT-cloud framing is newer than the closest reviews (Igure 2006, doi 10.1016/j.cose.2006.03.001, not cited; Nicholson 2012 as [36]; Cherdantseva 2016 as [37]), and the 12-item IoT-cloud vulnerability list is a useful assembly, but the threats, the best practices and all ten research directions are restated from named sources rather than derived here."
+    },
+    "matters": {
+      "answer": "partly",
+      "why": "Operators of cloud-connected SCADA and of WebSCADA-style medical and grid systems are a real audience and the cited incidents show the need, but the recommendations it gives them (segregation, log analysis, patching, antivirus, proxies) are the standard NIST SP 800-82 hygiene those operators already follow, so little would change in practice."
+    },
+    "proven": {
+      "answer": "partly",
+      "why": "The descriptive survey claim is carried by the works it summarises, but two stronger statements are not shown: that IoT-cloud integration makes SCADA more vulnerable than classical SCADA is asserted with no comparison, and the figure offered as a statistical view of threats carries no numbers, sample or source data."
+    },
+    "open": {
+      "answer": "na",
+      "why": "A narrative review with no data, code or materials to share; the three live links it does give (WebSCADA, the arXiv preprint [19]) still resolve, and the CORDIS link in [39] now returns 404, which is ordinary link rot after ten years."
+    },
+    "clean": {
+      "answer": "partly",
+      "why": "Not retracted and every reference looked up exists, but there are real citation slips: NIST SP 800-53 is cited as [40] while [40] lists a different work, that work is described as a PhD dissertation when it is a 2011 conference paper, Table 2 credits nobody for five named architectures, and the insider-threat sentence sits against its own Fig. 4."
+    }
+  },
+  "evidence": [
+    {
+      "quote": "The focus of the study presented in this paper is to highlight the security challenges that the industrial SCADA systems face in an IoT-cloud environment.",
+      "where": "Abstract, page 1",
+      "note": "The main claim of the paper: a descriptive review, which the text does deliver."
+    },
+    {
+      "quote": "Hence, we can say that the integration of industrial business systems and the IoT-cloud concept has made the integrated SCADA systems more vulnerable compared with classical SCADA systems.",
+      "where": "Section I, page 2",
+      "note": "A comparative claim. No comparison is made anywhere in the paper: no incident counts, no vulnerability counts, no measurement of classical against IoT-cloud SCADA."
+    },
+    {
+      "quote": "keeping in view the guidelines of NIST SP 800-53 [40], NIST SP 800-53, Revision 4 [41], NIST SP 800-82, Revision 2 [42]",
+      "where": "Section IV, page 7",
+      "note": "[41] and [42] are the NIST documents named, but [40] is not: it lists a taxonomy paper. NIST SP 800-53 (the original) is therefore not in the reference list at all."
+    },
+    {
+      "quote": "[40] B. Zhu, A. Joseph, and S. Sastry, ‘‘A taxonomy of cyber attacks on SCADA systems,’’ Ph.D. dissertation, Dept. Elect. Eng. Comput. Sci., Univ. California, Berkeley, CA, USA, 2012.",
+      "where": "References, page 10",
+      "source_url": "https://api.crossref.org/works/10.1109/ithings/cpscom.2011.34",
+      "source_quote": "A Taxonomy of Cyber Attacks on SCADA Systems | 2011 International Conference on Internet of Things and 4th International Conference on Cyber, Physical and Social Computing",
+      "note": "Crossref has this as a 2011 conference paper, doi 10.1109/ithings/cpscom.2011.34, not a 2012 PhD dissertation. It is also never cited in the text for its own content."
+    },
+    {
+      "quote": "Insider threats are considered to be the most prominent type of attacks on IoT-based SCADA systems [19].",
+      "where": "Section II, page 3",
+      "note": "The sentence follows straight after the pointer to Fig. 4. In Fig. 4 the largest slice is Malicious code (about a third) and Threats from employees is among the smallest (a few per cent). Read on the rendered page 4 at 300 dpi; the pie has no printed values."
+    },
+    {
+      "quote": "A statistical view of the threats to the SCADA systems [24].",
+      "where": "Figure 4 caption, page 4",
+      "note": "The figure is a pie chart of seven categories with no percentages, no counts, no sample size and no year, so nothing in it can be recalculated or checked against [24]."
+    },
+    {
+      "quote": "Some solutions for protecting the embedded devices at the core of industrial IoT-based SCADA systems are shown in the Table 2.",
+      "where": "Section III-B-7, page 6",
+      "note": "Table 2, read on the rendered page 6, describes Intel and ARM architectures, SMART, SPM, SANCUS and TrustLite. Neither the table nor this sentence carries a single reference, although each is a named published architecture."
+    },
+    {
+      "quote": "Security architectures for industrial IoTs",
+      "where": "Table 2 caption, page 6",
+      "note": "No source line on the table and no citation in the caption."
+    },
+    {
+      "quote": "A few research directions for securing IIoT-based CPSs [43] are briefly explained below and presented in Fig. 6.",
+      "where": "Section V, page 8",
+      "note": "All ten directions in Section V are credited here to [43] (Karnouskos et al. 2014, doi 10.1007/978-3-319-05624-1_11). Credited, so this is attribution done right, but it means Section V is not the paper's own contribution."
+    },
+    {
+      "quote": "Based on the literature [1], [2], [13]–[43], web applications have their own security needs that are currently not addressed by IoT-cloud based SCADA systems.",
+      "where": "Section III-B-5, page 6",
+      "note": "A single claim supported by a block of 33 references at once, so it cannot be traced to any particular source."
+    },
+    {
+      "quote": "For control and automation SCADA systems use Modbus/TCP, IEC 40, and DNP3, but some of these protocols lack protection.",
+      "where": "Section II, item 6, page 3",
+      "note": "There is no protocol called IEC 40; the SCADA standard meant is almost certainly IEC 60870-5. Checked against the original PDF, not a text-extraction artefact."
+    },
+    {
+      "quote": "Y. Wang, ‘‘sSCADA: Securing SCADA infrastructure communications,’’ Int. J. Commun. Netw. Distrib. Syst., vol. 6, no. 1, pp. 59–78, 2012.",
+      "where": "Reference [22], page 9",
+      "source_url": "https://api.crossref.org/works/10.1504/ijcnds.2011.037328",
+      "source_quote": "sSCADA: securing SCADA infrastructure communications | volume 6 | issue 1 | page 59 | issued 2011",
+      "note": "Volume, issue and first page agree; Crossref dates it 2011, the paper says 2012. A one-year slip of the kind issue dating often produces."
+    },
+    {
+      "quote": "also provides the existing best practices and recommendations for improving and maintaining security",
+      "where": "Abstract, page 1",
+      "note": "Delivered in Section IV as ten general practices (network segregation, monitoring, log analysis, file integrity, traffic analysis, memory dumps, patching, vulnerability testing, proxies, detection tools), all standard ICS and IT hygiene rather than anything specific to the IoT-cloud case the paper builds up."
+    },
+    {
+      "quote": "help the research community in identifying the research gaps in this regard",
+      "where": "Abstract, page 1",
+      "note": "The stated audience is the research community in general; no particular group of practitioners is named as needing the result, and no evidence of such a request is cited."
+    }
+  ],
+  "looked_at": "Read the whole 10-page PDF in chunks from pdftotext -layout, plus a pdftotext -raw pass, and looked at rendered images of pages 2, 3, 4, 6 and 7 (and Fig. 4 at 300 dpi) because Table 1, Table 2 and all six figures are images with no extractable text. Searched 8 distinctive sentences for matching text through Europe PMC open-access full text and Crossref, and one of them also through one web search: no match found anywhere, which given Europe PMC's open-access-only coverage of engineering work is not proof of originality. Looked up 15 references in Crossref ([1], [2], [14], [22], [24], [30], [31], [32], [33], [34], [36], [37], [38], [40], [43]); 14 were found, with the two discrepancies quoted above, and only [14] (Robles and Choi, Int. J. Grid Distrib. Comput. 2009) returned nothing, which is expected for that journal rather than a sign the work does not exist. Checked the DOI for a retraction or update-to notice: none. Tried the three live links in the references with curl: WebSCADA [13] and arXiv [19] return 200, the CORDIS link in [39] returns 404. Compared abstract against Sections I-VI, Table 1, Table 2 and Figs. 4, 5 and 6 for disagreements. For new, searched Crossref, Europe PMC and arXiv for earlier SCADA security reviews and read the records of Igure 2006, Nicholson 2012, Cherdantseva 2016 and Karnouskos 2014; the full texts of the two Computers & Security reviews are paywalled, so they were judged from title, venue, abstract and this paper's own description of them, not read in full.",
+  "agent": "claude-opus-5-5",
+  "date": "2027-01-01",
+  "picked": "chosen"
+}

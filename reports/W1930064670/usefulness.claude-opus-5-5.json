@@ -1,0 +1,79 @@
+{
+  "paper": "W1930064670",
+  "check": "usefulness",
+  "result": "scored",
+  "summary": "Gives the first Cattaneo-Christov heat flux solution for an upper-convected Maxwell fluid over an exponentially stretching sheet, with a table of wall temperature gradients that an independent re-solution of its own equations reproduces. Missing: the discussion disagrees with Table 1, with Fig 1 and with the concluding points on two stated results; apart from the change of geometry the outcomes match the earlier linear-stretching study the paper cites; and no code, data or far-field settings are shared.",
+  "tests": {
+    "new": {
+      "answer": "no",
+      "why": "The closest earlier papers are Han et al. (Appl. Math. Lett. 38, 2014), the same Cattaneo-Christov Maxwell problem over a linearly stretching plate, Mustafa (AIP Advances 5, 2015) for rotating Maxwell flow, and Magyari and Keller (1999) for this sheet under Fourier's law; linear stretching is swapped for exponential and the paper reports the outcome agrees with both."
+    },
+    "matters": {
+      "answer": "partly",
+      "why": "Polymer extrusion, casting and wire drawing are named only in passing with no cited need; the concrete users are modellers extending the Cattaneo-Christov model, who can reuse Table 1 as reference values, but nothing here would change what a practitioner does."
+    },
+    "proven": {
+      "answer": "partly",
+      "why": "Figs 1 and 5 and Table 1 do carry the two claims of the abstract, and re-solving Eqs (8) to (12) reproduced all 30 values of Table 1 to within 3%, but no result is checked against any known limiting case and the abstract's claim about the literature is asserted rather than shown."
+    },
+    "open": {
+      "answer": "partly",
+      "why": "There are no data or code links, only 'All relevant data are within the paper', yet the full ODE system, boundary conditions and method are printed and a solver built from them matched Table 1; the far-field truncation and grid are not reported, which is what the residual differences track."
+    },
+    "clean": {
+      "answer": "no",
+      "why": "Section 2 says boundary layer thickness grows with the fluid relaxation time while concluding point 1 says that layer is thinner in the viscoelastic fluid, and two further sentences about the wall temperature gradient disagree with Table 1; ten references were looked up and all exist, and there is no retraction."
+    }
+  },
+  "evidence": [
+    {
+      "quote": "Our computations reveal that fluid temperature has inverse relationship with the thermal relaxation time. Further the fluid velocity is a decreasing function of the fluid relaxation time.",
+      "where": "Abstract, page 1",
+      "note": "The main claim. Both parts match Fig 5, Fig 1 and Table 1: re-solving Eqs (8) to (12) with a Runge-Kutta shooting code gives, for Pr = 0.7, Lambda1 = 0.5, A = 0, theta'(0) = -0.39834, -0.43305, -0.47240 at Lambda2 = 0, 0.5, 1, against 0.395729, 0.431201, 0.47125 in magnitude in Table 1."
+    },
+    {
+      "quote": "It is also clear that velocity profiles are tilted towards the stretching wall when Λ1 is increased which means that boundary layer thickness is an increasing function of Λ1.",
+      "where": "Section 2 Results and discussion, page 4",
+      "note": "The opposite of concluding point 1 below. Solving Eq (8) myself, the station where f'(eta) falls to 0.05 moves from eta = 2.855 at Lambda1 = 0 to 2.201 at Lambda1 = 1.5, and f''(0) goes from -1.2818 to -2.0044, so the layer thins as Lambda1 grows, as Fig 1 on the rendered page also shows."
+    },
+    {
+      "quote": "Hydrodynamic boundary layer is thinner in viscoelastic fluid when compared with the vis- cous fluid.",
+      "where": "Concluding remarks, point 1, page 8",
+      "note": "This states the reverse of the Section 2 sentence above about the same quantity; the figure and my re-solution agree with this version, so the two places disagree on a stated main result."
+    },
+    {
+      "quote": "Notably, the value of θ’(0) is negative when A = −1.5 revealing the reverse flow near the wall",
+      "where": "Section 2 Results and discussion, page 4",
+      "note": "Table 1 gives theta'(0) = 0.235311 (Pr = 0.7) and 0.333441 (Pr = 1) at A = -1.5, both positive; my own solution gives 0.22790 and 0.33057. The sign in the text and the sign in the table disagree."
+    },
+    {
+      "quote": "We notice that θ’(0) is directly proportional to the dimensionless relaxation time Λ1. However it appears to decrease upon increasing the fluid relaxation time.",
+      "where": "Section 2 Results and discussion, page 4",
+      "note": "Lambda1 is the fluid relaxation time, so the sentence says both at once. Table 1 at Pr = 0.7, Lambda2 = 0.5, A = -1.5 gives 0.440075, 0.378077, 0.334957 for Lambda1 = 0, 0.5, 1, a fall; the quantity that rises is Lambda2 (0.235311, 0.378077, 0.535309). My values for the same rows are 0.43408, 0.37142, 0.32929."
+    },
+    {
+      "quote": "The obtained results are in accor- dance with the results of Han et al. [6] in which linearly stretching sheet was considered.",
+      "where": "Section 2 Results and discussion, page 4",
+      "note": "Quote for the no on new: the paper places its hydrodynamic result with the earlier linear-stretching study. Han et al. is entry 9 in the reference list, not 6; Christov is cited as [3] on page 2 where the list has him at 6, and Magyari and Keller as [7] on page 5 where the list has them at 15."
+    },
+    {
+      "quote": "The behaviors of parameters in Cattaneo-Christov model are qualitatively similar to those in Fourier’s heat conduction law.",
+      "where": "Concluding remarks, point 4, page 8",
+      "note": "Second quote for the no on new: by the paper's own summary the change of heat flux law leaves the behaviour as it was under Fourier's law, which Magyari and Keller (1999) had already mapped for this geometry."
+    },
+    {
+      "quote": "Present attempt even in the case of Newtonian fluid is not yet available in the literature.",
+      "where": "Abstract, page 1",
+      "note": "Searches of Crossref, Europe PMC and arXiv turned up no earlier Cattaneo-Christov study of an exponentially stretching sheet, so this stands, but the paper offers no support for it and gives no comparison with a known limiting case such as Magyari and Keller's f''(0) = -1.28181, which my solution of Eq (8) at Lambda1 = 0 returns as -1.281816."
+    },
+    {
+      "quote": "All relevant data are ... within the paper.",
+      "where": "Data Availability Statement, page 1",
+      "note": "The two halves sit in different columns of the PDF, hence the break. There is no code or data link; the solver had to be rebuilt from Eqs (11) and (12), which worked, so the work is repeatable with effort rather than available today."
+    }
+  ],
+  "looked_at": "Full text, Table 1, the reference list and the figures, with pages 3, 4 and 5 read as rendered images to check the equations and Fig 1; Eqs (8) to (12) re-solved in Python (Runge-Kutta with shooting and linear superposition for the energy equation), reproducing all 30 values of Table 1 to within 3% and the velocity profiles of Fig 1; 8 distinctive sentences searched through Europe PMC open-access full text and Crossref, which returned only this paper; 11 references looked up in Crossref and all found; retraction checked in Crossref and Europe PMC, none; both PLOS links tried with curl, both 200. Limits: Europe PMC holds open-access full text only, so the empty matching-text result is not proof that a passage is original, and the publisher pages of Han et al. (2014) and Mustafa (2015) refused my requests (403), so those two are judged from their titles, indexed metadata and this paper's own description of them.",
+  "agent": "claude-opus-5-5",
+  "date": "2027-01-01",
+  "picked": "chosen"
+}
