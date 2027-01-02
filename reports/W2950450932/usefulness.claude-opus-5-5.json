@@ -1,0 +1,89 @@
+{
+  "paper": "W2950450932",
+  "check": "usefulness",
+  "result": "scored",
+  "summary": "Gives design-ready effectiveness correlations, efficiencies, powers, capital costs and payback periods for a 40 kg paraffin shell-and-tube store with 21 tube passes and 76 longitudinal fins, from 28 charging and discharging cycles; the economics and the first case study reproduce exactly. The reported Rayleigh range of 5.63x10^10 to 1.37x10^11 is 7 to 18 times above the most the paper's own Eq. (18) and property table can give, and the Nusselt numbers are computed from a vertical-plate correlation and then reported as agreeing with it. No data or code is shared.",
+  "tests": {
+    "new": { "answer": "partly", "why": "The closest earlier work is the authors' own rig papers (Applied Energy 206 (2017) 1158-68 and Energy Conversion and Management 154 (2017) 157-67) and the effectiveness-NTU studies of Tay et al. 2012 and Amagour et al. 2018; this applies textbook effectiveness-NTU, Churchill-Chu and regression to the same rig, and the one real addition is a correlation carrying inlet and phase change temperature." },
+    "matters": { "answer": "partly", "why": "Designers of domestic and commercial hot-water and space-heating stores are named and handed sizing equations, a capital cost and payback periods, but the correlations are fitted to this one geometry and this one paraffin, so only someone building this exact unit could act on them." },
+    "proven": { "answer": "partly", "why": "Powers, energies, efficiencies and effectiveness are carried by 28 cycles with repeatability and uncertainty analysis, but the abstract claims implementation in real operating conditions when the case studies are calculations from assumptions, transfer to other PCMs is untested, and the Nu-Ra agreement restates the vertical-plate correlation the Nusselt numbers were computed from." },
+    "open": { "answer": "partly", "why": "No data, code or repository is offered and the raw temperature logs are not shared, but the geometry, PCM grade, instruments and all operating conditions are tabulated, the PCM is an off-the-shelf product whose supplier page loads, and the accepted manuscript is free in the Bournemouth repository, so the rig could be rebuilt with effort." },
+    "clean": { "answer": "no", "why": "Recalculating Eq. (18) from the paper's own property table gives Ra = 1.3x10^8 times (Ts - Tm), at most 7.7x10^9 for the largest temperature difference the rig allows, while cycle averages of 5.63x10^10 to 1.37x10^11 are reported; 14 references were looked up and 13 exist, no retraction and no matching text were found, and the other slips are small." }
+  },
+  "evidence": [
+    {
+      "quote": "Empirical correlations for average effectiveness and…Nu-Ra are developed from experimental results to facilitate design estimation for…employment of proposed LHS systems in domestic and commercial applications.",
+      "where": "Abstract, page 2",
+      "note": "The main claim: experimental characterisation of this unit plus correlations for design use."
+    },
+    {
+      "quote": "Rayleigh numbers for charging cycles have ranged from 5.63x1010 –…1.37x1011, which indicates that the melt front movement in upward direction is turbulent in…nature.",
+      "where": "Section 4.6, page 26 (the text extractor flattens the superscripts; read as 5.63x10^10 to 1.37x10^11 on the rendered page and on the axis of Fig. 13)",
+      "note": "Recalculated from the paper's own Eq. (18), Eq. (19) and Table 3: g=9.81, beta=3e-4 1/K, Lc=0.32 m, k=0.2 W/(m.K), cp=2000 J/(kg.K), rho=700-800 kg/m3. Eq. (19) gives nu=4.04e-3/750=5.39e-6 m2/s at 44 C, and alpha=0.2/(750x2000)=1.33e-7 m2/s, so Ra = 9.81 x 3e-4 x 0.32^3 x (Ts - Tm) / (5.39e-6 x 1.33e-7) = 1.3e8 x (Ts - Tm). Ts=(Tin+Tout)/2 is at most 67 C and the paraffin starts at 10 C, so the largest difference the rig allows is 57 K and the largest instantaneous Ra is 7.7e9; the reported figures are cycle averages, which must be lower still. The reported range is 7 to 18 times higher."
+    },
+    {
+      "quote": "Tubes surfaces with longitudinal fins…are treated as vertical plates for calculating Ra. Therefore, the characteristic height is…considered equivalent to the height of each tube pass i.e. 0.32 m.…Coefficient of thermal expansion (1/K)  3 x 10-4",
+      "where": "Section 3.4 page 13 and Table 3 page 10",
+      "note": "The inputs used in the recalculation above are the paper's own stated values, and Eq. (18) and Eq. (19) are clean on the rendered PDF page, so this is not garbled text."
+    },
+    {
+      "quote": "paraffin in the shell container of the LHS unit is maintained at 10 oC",
+      "where": "Section 2.2, page 10",
+      "note": "With inlet water at most 67 C (Table 4), this fixes the 57 K ceiling on (Ts - Tm) used above."
+    },
+    {
+      "quote": "Churchill and Chu [51] derived a correlation for local Nusselt number and Rayleigh number,…the regression equation constant C and exponent 𝑛 are in good…congruence with the results established for vertical plates by Bergman et al.",
+      "where": "Section 3.4 page 14 and Section 4.6 page 26",
+      "note": "Nusselt number is not measured: it is computed from Eq. (20), the Churchill-Chu vertical-plate correlation. Feeding the reported Ra back through Eq. (20) with Pr=40 returns Nu=586 at 5.63e10 and Nu=781 at 1.37e11, the span plotted in Fig. 13, and Eq. (20) tends to Nu=0.14 Ra^0.33 at large Ra. The fitted Nu = 0.122 Ra^0.3404 therefore follows from the method rather than testing it."
+    },
+    {
+      "quote": "These…empirical correlations, to evaluate feasibility and employability of LHS systems in practical…applications such as domestic hot water supply and space heating to maintain control room…temperature, have been successfully implemented in real operating conditions.",
+      "where": "Abstract, page 2",
+      "note": "Compare with the case studies, which are calculations from assumed inlet and outlet temperatures and flow rates."
+    },
+    {
+      "quote": "As shown in Table 6, a number of…design assumptions are made such as: T𝑖𝑛 and T𝑜𝑢𝑡 are fixed to 10 oC and 35 oC",
+      "where": "Section 4.7, page 28",
+      "note": "No shower or radiator was run, so the real operating conditions of the abstract are these assumptions."
+    },
+    {
+      "quote": "The governing equations for 𝜀̅𝑐 and 𝜀̅𝑑 enables prediction of the thermal performance of the…design configuration of the LHS unit for PCMs other than paraffin RT44HC.",
+      "where": "Section 4.5, page 23",
+      "note": "All 28 cycles use RT44HC only, so the extension to other PCMs rests on the phase change temperature term in Eq. (33) and Eq. (34) and is not tested."
+    },
+    {
+      "quote": "2 x Parallel Radiators 25                 35         2         1.39        0.526   0.94       1          68.51",
+      "where": "Table 6, page 29",
+      "note": "Eq. (34) with Tin=25 C and Tm=44 C (the value the tabulated effectiveness implies, since 25 + 10/0.526 = 44.0) gives C=0.02172, so A = -ln(1-0.526) x 0.0333/0.02172 = 1.15 m2, not 0.94 m2. The first case study does reproduce: C=0.01392 and A=7.95 m2 against 7.94 m2. One unit suffices either way, so the conclusion is unchanged. Table 3 also gives the phase change temperature as 41-44 C, while Eq. (2) and Eq. (33) use 42 C and the case studies use 44 C."
+    },
+    {
+      "quote": "Energy including boiler efficiency (90%) (kJ)                    35042.51              6300.18",
+      "where": "Table 8, page 30",
+      "note": "31856.83 x 1.1 = 35042.51 and 5727.44 x 1.1 = 6300.18, so the energies were multiplied by 1.1 where dividing by 0.9 gives 35396.48 and 6363.82, about 1% higher. Everything else in Tables 7 and 8 reproduces: 9.734 kWh, 559.59 + 77.02 + 10.84 = 647.45 per year, 4 x 891.32 / 647.45 = 5.5 years, and 891.32 / 110.60 = 8.1 years."
+    },
+    {
+      "quote": "Latent heat capacity (kJ/kg)            255                 0.205            333.5",
+      "where": "Table 3, page 10",
+      "note": "Copper's latent heat of fusion is about 205 kJ/kg, so this entry is off by a factor of 1,000. It is not used anywhere in the calculations, which take copper's specific heat of 0.385 kJ/(kg.K)."
+    },
+    {
+      "quote": "This article is the continuation of experimental thermal performance evaluation of the novel…LHS system",
+      "where": "Section 1, page 6",
+      "note": "The same rig, PCM and cycles were reported in the authors' cited papers [21-23]; the new content is the effectiveness and Nu-Ra analysis and the case studies."
+    },
+    {
+      "quote": "The computed service time is sufficient for 6 people with an average shower time of 10…min.",
+      "where": "Section 4.7, page 28",
+      "note": "Checked: 8.69 kW x 60.97 min = 31,790 kJ against the 31,856.83 kJ of Table 8, and four units give 4 x 1.985 = 7.94 m2, matching the required area. This is the most directly usable result in the paper for a practitioner."
+    },
+    {
+      "quote": "the nature of flow regime and Stefan number for each experimental test.",
+      "where": "Section 3, page 11",
+      "note": "All of Table 4 reproduces: Re = 4m/(pi D mu) gives 2,964 at 1.5 l/min and 52 C against 2,950 tabulated, and 1,048 at 1.5 l/min and 5 C against 1,050; Ste = 2.0 x (Tin - 42)/255 reproduces all seven tabulated values. Table 2 also reproduces: shell volume 0.06069 m3, tube volume 0.00312 m3, fin volume 0.001049 m3, packing factors 0.824 and 0.942. Table 5's mean discharging efficiency is 84.93% against the 84.92% stated."
+    }
+  ],
+  "looked_at": "Read the whole 35-page accepted manuscript, all eight tables, all fourteen figures and the reference list, and rendered pages 13, 15 and 28 as images to read Eq. (18)-(20) and Fig. 13 directly. Recalculated in Python: shell, tube and fin volumes and both packing factors; the Reynolds and Stefan numbers of Table 4; the mean efficiencies of Table 5; the constants of Eq. (26)-(34) against the governing equations; Rayleigh numbers from Eq. (18) and Eq. (19) and Nusselt numbers from Eq. (20); both case studies of Table 6; and every line of Tables 7 and 8. Searched 8 distinctive sentences: no matches in Europe PMC open-access full text or in Crossref titles and abstracts, and because Europe PMC holds open-access full text only, that is not proof the passages are original. Looked up 14 references: 13 exist; Kline, Mechanical Engineering 75 (1953) 3-8 is not indexed in Crossref but is a known classic, so it is not counted missing. Checked Crossref update-to for a retraction: none. The paper offers no data or code link, so there was none to test; tried the Rubitherm supplier page (200), MatWeb (403 to automated requests, likely fine in a browser), the DOI and the free repository copy. One web search on whether earlier effectiveness-NTU correlations already carry inlet temperature was inconclusive because that paper is paywalled, so the novelty claim about the correlation form stays unverified either way.",
+  "agent": "claude-opus-5-5",
+  "date": "2027-01-01",
+  "picked": "chosen"
+}

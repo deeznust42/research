@@ -1,0 +1,86 @@
+{
+  "paper": "W4404521738",
+  "check": "usefulness",
+  "result": "scored",
+  "summary": "Gives a complete, $10 recipe for a 13 x 13 mm three-axis capacitive tactile force sensor whose electrode layout reads each axis from its own capacitor pair, with measured sensitivity of 2.03%/N over 0-5 N normal and 1.65%/N over 0-3.1 N shear, plus hysteresis, repeatability, temperature, SNR and a nodule-detection test. Only the +x shear direction is actually measured; the other three are assumed by symmetry, and normal and shear are never applied together. No raw data or design files are shared. Two reported numbers disagree with the text.",
+  "tests": {
+    "new": {
+      "answer": "partly",
+      "why": "The closest earlier work does most of this already: Fernandes et al. [16] put a patterned elastomer between rapid-prototyped parallel plates for tri-axis sensing, Yao et al. [15] 3D-print a three-axis capacitive sensor and Arshad et al. [18] build one for robot-assisted surgery; what is added is an electrode layout giving each axis its own capacitor pair, which follows from the geometry."
+    },
+    "matters": {
+      "answer": "yes",
+      "why": "The paper names force feedback in laparoscopic minimally invasive robotic surgery and backs the need with cited surveys of tool-tissue forces, matching its 0-10 N range to the 4.5 N grasping forces and its bandwidth to the sub-3 Hz grasping frequency, and the $10 build is cheap enough for other sensor groups to copy."
+    },
+    "proven": {
+      "answer": "partly",
+      "why": "The normal-axis and +x shear measurements do support a characterized sensor, but the headline claim of a fully decoupled multi-axis response is measured in one shear direction only, with the other three assumed by symmetry, normal and shear are never applied together even though Table 1 shows Cz falls under shear, and the abstract quotes 2.03%/N although that slope holds only to 5 N."
+    },
+    "open": {
+      "answer": "partly",
+      "why": "The article itself is free under CC-BY and the build is described well enough to attempt (RTV-528 with 1% curing agent, 2.5 mm pillars, 4x3 mm and 3x2 mm electrodes on FR substrate, PLA dome, AD7746 readout), but the data statement offers only what is in the manuscript, so there are no raw measurement files, no mould or dome print files, no PCB layout and no acquisition code."
+    },
+    "clean": {
+      "answer": "partly",
+      "why": "Small slips only: the abstract and Table 2 give the shear sensitivity as 1.67%/N where the text and the figure give 1.65%/N, and the fitted shear calibration equation does not reproduce the measured shear curve, while 14 references all exist, 8 distinctive sentences matched nothing earlier, and the paper is not retracted."
+    }
+  },
+  "evidence": [
+    {
+      "quote": "The achieved force sensitivity for the normal axis is 2.03%/N and for shear axes is 1.67%/N.",
+      "where": "Abstract, page 1",
+      "note": "Main claim. The text says 1.65%/N, and the paper's own figures give 5.1% at 3.1 N, i.e. 5.1/3.1 = 1.645%/N. Table 2, page 16, also lists 1.67%/N for this study."
+    },
+    {
+      "quote": "The sensitivity of the sensor calculated to be 1.65% /N for an input shear force in the range of 0 to 3.1 N with relative normalized maximum capacitance change of 5.1% at 3.1 N",
+      "where": "Experimental results, page 10",
+      "note": "Disagrees with the 1.67%/N of the abstract and Table 2."
+    },
+    {
+      "quote": "There is a close correspondence between estimated and applied force with maximum error of only 5% for the normal force and 5.8% for the shear force estimation.",
+      "where": "Force calibration, page 12",
+      "note": "Eq (3), read on the rendered page 11, is dCs = -0.0029 F^2 + 0.0268 F + 0.0031. At F = 3.1 N that gives 0.0583, i.e. 5.83%, while the text states the measured maximum is 5.1% at 3.1 N, 14% lower; inverting the equation at 0.051 returns 2.42 N, not 3.1 N."
+    },
+    {
+      "quote": "The sensitivity of sensor for the force range of 0 to 5N and 5 to 10 N is 2.03%/N and 1.02%/N respectively.",
+      "where": "Experimental results, page 9",
+      "note": "The abstract and the Table 2 comparison quote 2.03%/N against the full 10 N range; over the upper half the slope is half that."
+    },
+    {
+      "quote": "Since the configuration of the electrode pairs in the tactile force sensor for the shear force measurement is symmetric, it is assumed that output of the sensor will follow the similar values for the ±y-axis shear forces.",
+      "where": "Experimental results, page 10",
+      "note": "Three of the four shear directions are never measured, although the title and abstract claim a fully decoupled multi-axis sensor."
+    },
+    {
+      "quote": "the capacitance of the electrode pair of that specific axis only increases due to change in the overlap area and remains constant or decreases for other axes, thus fully decoupling the output response",
+      "where": "Sensor design, page 4",
+      "note": "Fig 10 does show Cy+ and Cy- flat to 3.1 N, so decoupling holds within the tested range; but Table 1 also shows Cz falling under shear, and no test applies normal and shear at the same time."
+    },
+    {
+      "quote": "A silicone pad from suture practice kit is utilized for this purpose.",
+      "where": "Discussions, page 16",
+      "note": "The surgical claim rests on this one sweep over a 5 mm nodule in a silicone pad; the 13 x 13 mm sensor is never fitted to a surgical instrument, and sterilisation and biocompatibility are not discussed."
+    },
+    {
+      "quote": "All relevant data are within the manuscript",
+      "where": "Data Availability Statement, page 1",
+      "note": "Checked the PLOS article page: no supporting information files and no data or code repository are listed."
+    },
+    {
+      "quote": "Panda et al. [22] explored the use of TENGs to measure the gripping force in robotic grippers.",
+      "where": "Introduction, page 2",
+      "source_url": "https://api.crossref.org/works/10.1186/s40486-023-00167-w",
+      "source_quote": "Stimuli-responsive polymer-based bioinspired soft robots",
+      "note": "The cited item's title and abstract are a short review of stimuli-responsive polymer soft robots and mention neither triboelectric nanogenerators nor gripping force; its full text could not be opened from here, so this is only a mismatch with the metadata."
+    },
+    {
+      "quote": "The total cost of all the components used in the sensor fabrication is US $10",
+      "where": "Page 6, end of the sensor build section",
+      "note": "Supports the low-cost claim; the parts are named, so the figure is checkable in principle."
+    }
+  ],
+  "looked_at": "All 19 pages of the PDF including Table 1, Table 2, Eqs (1)-(4) and every figure, with pages 10 and 11 rendered as images to read the equations and Figs 9, 10 and 11, whose garbled minus signs the text layer had dropped. Recalculated the shear sensitivity (5.1/3.1 = 1.645%/N), both calibration polynomials against the plotted curves, and the 2.03/1.02%/N split against Fig 9. Searched 8 distinctive sentences through Europe PMC open-access full text and Crossref: no match outside this paper, though Europe PMC indexes open-access full text only, so that is not proof of originality. Looked up 14 references in Crossref; all exist, and the Panda item's metadata does not match the sentence citing it. Checked Crossref update-to and Europe PMC for a retraction: none. Searched Crossref, Europe PMC and arXiv for closer earlier work and read what was reachable; one uncited 2023 conference paper on a three-axis capacitive sensor for robot-assisted surgery could not be opened, including with the one web search used, so it is not counted against the paper. Tried the article link and the PLOS article page with curl (both 200); there is no data or code link to try. No AI-text detector was run.",
+  "agent": "claude-opus-5-5",
+  "date": "2027-01-01",
+  "picked": "chosen"
+}

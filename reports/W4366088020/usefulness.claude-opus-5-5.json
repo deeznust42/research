@@ -1,0 +1,69 @@
+{
+  "paper": "W4366088020",
+  "check": "usefulness",
+  "result": "scored",
+  "summary": "Models unsteady hybrid-nanofluid flow over an inclined rotating, stretching disk with a non-Darcy porous medium, radiation, Joule heating and slip, solves it with RK-4 and matches two earlier rotating-disk studies to four decimals. The inclination that the title rests on is never given a value or varied; the neural-network validation is two error-against-epoch plots with no network output compared to the RK-4 values; and Table 1 lists water at 3594 kg/m3 and 0.492 W/mK and alumina at 4907 kg/m3 and 3.7 W/mK, which set the ratios every result depends on.",
+  "tests": {
+    "new": {
+      "answer": "no",
+      "why": "Acharya et al. 2022 (unsteady hybrid nanofluid over a slippery spinning disk with magnetic field, slip and radiation), Khan et al. 2022 in Micromachines (Darcy-Forchheimer hybrid nanofluid over a fluctuating spinning disk) and Ullah et al. 2020 (Darcy-Forchheimer nanofluid over a rotating disk with slip) already cover this, and the added ingredient, the inclination, is never varied."
+    },
+    "matters": {
+      "answer": "partly",
+      "why": "Rotating-disk heat transfer in gas turbines and aeronautics is named in passing, but no group's need is shown, the inclination is never quantified, and the figures are computed at Pr = 0.3 although the stated base fluid is water, so nothing here is ready for a practitioner to use."
+    },
+    "proven": {
+      "answer": "partly",
+      "why": "The RK-4 skin-friction values agree with two earlier rotating-disk studies to four decimals, but the title's and abstract's neural-network validation rests on two error-against-epoch plots that level off near 1 x 10-1 with no network output compared against the RK-4 values, and the inclination angle is never varied."
+    },
+    "open": {
+      "answer": "partly",
+      "why": "The data availability statement is \"Not applicable\" and no data or code link is given; the full ODE system and boundary conditions are printed, so the RK-4 part could be rebuilt with effort, but the network's training data, settings and splits are missing."
+    },
+    "clean": {
+      "answer": "no",
+      "why": "Table 1 gives water a density of 3594 kg/m3 and a thermal conductivity of 0.492 W/mK, and alumina 4907 kg/m3 and 3.7 W/mK, values that cannot be right and that set the property ratios every reported result depends on; the text's claim that the Eckert number lowers the drag force also disagrees with Table 4. Twelve references were looked up, nine confirmed, and no retraction was found."
+    }
+  },
+  "evidence": [
+    {
+      "quote": "Water ( H2 O)              3594               4179                     0.492                      21 × 10−5                             5.5 × 10−6",
+      "where": "Table 1, page 4",
+      "note": "Water's density is about 997 kg/m3 and its thermal conductivity about 0.613 W/mK; the same table gives alumina 4907 kg/m3 and 3.7 W/mK, against about 3970 and 40. Only ratios enter the dimensionless equations: with 3594 and 4907, rho_hnf/rho_f at phi1 = phi2 = 0.015 is (1-0.015)((1-0.015)+0.015*8933/3594)+0.015*4907/3594 = 1.027, against 1.162 using 997.1 and 3970, so the inputs behind every profile and coefficient cannot be checked."
+    },
+    {
+      "quote": "The goal of this research is to look at the problem of unsteady three-dimensional\n                                 hybrid nanofluid flow across the inclined rotating and stretching disk, which is new work\n                                 and has not been discussed before.",
+      "where": "Section 2, Novelty/Originality, page 3",
+      "note": "The inclination angle appears only inside Equations (2), (4), (10) and (19) as gSin(psi) and gCos(psi). No value is given for it anywhere, no figure or table varies it, and it is absent from the conclusions."
+    },
+    {
+      "quote": "The Eckert number decreases the drag force for its higher values while increasing the thermal field for the same augmented values\n                                   of the Eckert number.",
+      "where": "Section 5, page 6",
+      "note": "Table 4 varies one parameter at a time from the first row, where Ec = 2.0 gives 0.373177 and 0.3837321; at Ec = 3.0 both rise, to 0.44323 and 0.431423. The drag rises rather than falls over the range tabulated, and only the last step, 3.0 to 4.0, falls, by 0.00011."
+    },
+    {
+      "quote": "2.0        2.0        0.01                    0.1            0.1           0.373177        0.3837321            0.37176219",
+      "where": "Table 4, page 7",
+      "note": "Base row of Table 4. The Eckert-number row that follows reads 3.0 with 0.44323 and 0.431423, an increase of about 19 percent in the radial skin friction for one step in Ec, followed by almost no change at Ec = 4.0."
+    },
+    {
+      "quote": "The new and advanced trend for the convergence of the obtained results\n                                         is validated through a neural networking approach.",
+      "where": "Abstract, page 1",
+      "note": "The only network results are Figure 9 (a generic neuron diagram and a 1-10-9 layer sketch) and Figure 10, two mean-squared-error against epoch curves read on the rendered page: they fall from about 1 to about 1 x 10-1 and the axis of Figure 10a runs to 350 although its caption and axis label say 188 epochs. No network output is tabulated against the RK-4 values, and no split sizes, settings or error figures are reported."
+    },
+    {
+      "quote": "Data Availability Statement: Not applicable.",
+      "where": "Back matter, page 14",
+      "note": "No data, code or trained-network link appears anywhere in the paper; the only link is the article itself."
+    },
+    {
+      "quote": "0.8            0.096762          −0.751543       0.099676          −0.751540   0.096764      −0.750430",
+      "where": "Table 3, page 6",
+      "note": "A secondary slip: the value attributed to reference [39] at lambda = 0.8 is 0.099676 while reference [38] and the present work give 0.096762 and 0.096764, which looks like transposed digits; the other four rows of the table agree to four decimals."
+    }
+  ],
+  "looked_at": "Full text, all four tables, Figures 1-10 and the reference list, with pages 4, 6, 7 and 13 rendered as images and read directly to check Table 1, Table 3, Table 4, Equations (7) and (8) and the error plots. The density ratios were recomputed in Python. Eight distinctive sentences were searched with Europe PMC full text and Crossref titles and abstracts, with no match; Europe PMC holds open-access full text only, so that is not proof the passages are original, and no web search engine was used. Twelve references were looked up in Crossref and nine confirmed by DOI; the other three sit in venues Crossref does not index (a 2009 Applied Mathematical Sciences paper, a 2006 Journal of Optoelectronics and Advanced Materials paper and a 1989 NASA report), so they are unconfirmed rather than missing. Crossref shows no retraction. Abstracts of four of the closest earlier papers were read. Not checked: Table 1 could not be compared with its cited source, whose full text is behind a publisher wall.",
+  "agent": "claude-opus-5-5",
+  "date": "2027-01-01",
+  "picked": "chosen"
+}

@@ -1,0 +1,109 @@
+{
+  "paper": "W4411350072",
+  "check": "usefulness",
+  "result": "scored",
+  "summary": "Gives per-metric numbers for five stock RL algorithms (PPO, SAC, DDPG, TRPO, MADDPG) flying 6-20 simulated UAVs in a 2D Python sim and a Unity fixed-wing checkpoint course, with hyperparameters, convergence and per-checkpoint tables. No code, environment or data is shared, and the abstract's headline rankings disagree with the paper's own tables: it credits DDPG with the best collision avoidance while all four obstacle-hitting tables put MADDPG lower, and says PPO excelled on time while Table 5 makes PPO the slowest of the five in 3D.",
+  "tests": {
+    "new": {
+      "answer": "partly",
+      "why": "No earlier paper I found benchmarks these five algorithms across both a 2D and a 3D multi-agent UAV setup, so the tables are numbers nobody had; but no method is proposed, closer earlier work (OmniDrones, arXiv:2309.12825; Lee and Tang 2022, 10.3389/frai.2022.805823) already compares these families, and the ordering found is the expected one."
+    },
+    "matters": {
+      "answer": "partly",
+      "why": "Engineers choosing an RL algorithm for UAV swarm navigation are a real audience and the paper gives them a concrete ranking plus hyperparameter-sensitivity notes, but the guidance is called preliminary, comes from two bespoke simulators that are not released, and no outside group is shown asking for it."
+    },
+    "proven": {
+      "answer": "partly",
+      "why": "The tables do support that the algorithms differ here, but each gets one hyperparameter set, no significance test is reported although the top two overlap within one standard deviation (14.18 +/- 1.73 vs 13.96 +/- 1.48), the hypothesis that no algorithm is universally optimal is weakened by DDPG and MADDPG leading almost every table, and the sim-to-real framing is untested."
+    },
+    "open": {
+      "answer": "no",
+      "why": "No code, environment, maps or trajectory data are offered anywhere in the paper; the data availability statement points inquiries to the corresponding author, and the 3D environment is attributed to a paid online course."
+    },
+    "clean": {
+      "answer": "no",
+      "why": "Two headline rankings in the abstract and Table 1 are contradicted by the paper's own result tables (lowest obstacle-hitting probability, and PPO's completion time), and Figure A1 and Tables A5-A7 give Map 3 different obstacle coverage; eleven references were looked up and all exist, and there is no retraction notice."
+    }
+  },
+  "evidence": [
+    {
+      "quote": "Our work hypothesizes that no single RL algorithm is universally optimal across all multi-agent UAV path planning scenarios.",
+      "where": "Section 1, page 2",
+      "note": "The main claim: the paper's own tables put DDPG and MADDPG ahead on almost every metric in both environments."
+    },
+    {
+      "quote": "DDPG consistently demonstrated superior reward optimiza-\ntion and collision avoidance performance, while PPO and MADDPG excelled in the ex-\necution time required to reach the goal.",
+      "where": "Abstract, page 1",
+      "note": "Every obstacle-hitting table puts MADDPG below DDPG (Table 4 ~14% vs ~15%, Table 5 13.96 vs 14.18, Table A3 ~15% vs ~17%, Table A4 ~18% vs ~19%), and Table 5 gives MADDPG the highest average reward (172.51 vs 168.24)."
+    },
+    {
+      "quote": "Lowest obstacle-hitting probability",
+      "where": "Table 1, DDPG row, page 2",
+      "note": "Listed as a DDPG advantage, but MADDPG is lower in all four obstacle-hitting tables (Table 4, Table 5, Table A3, Table A4)."
+    },
+    {
+      "quote": "MADDPG shows promising coordinated behavior, resulting in a\nslightly lower obstacle hitting probability than DDPG.",
+      "where": "Section 5.1, page 18",
+      "note": "The body text says the opposite of the abstract and Table 1 on the same metric."
+    },
+    {
+      "quote": "1438.16 (±31.45)",
+      "where": "Table 5, PPO row, average time to complete, page 22",
+      "note": "PPO is the slowest of the five in 3D (DDPG 1241.34, MADDPG 1258.05, TRPO 1340.90, SAC 1425.67), and in Table 4 its six-UAV total is 125+108+76+51+57+66 = 483 s, fourth of five (MADDPG 435, TRPO 467, DDPG 472, SAC 576), so the abstract's claim that PPO excelled in execution time does not follow from either table."
+    },
+    {
+      "quote": "Map 3—20%",
+      "where": "Figure A1c, page 30",
+      "note": "Tables A5, A6 and A7 list Map 3 at 40% obstacle coverage. Counting black pixels inside that panel of Figure A1 rendered at 200 dpi gives 21.3% of the map area, matching the figure label, not the tables."
+    },
+    {
+      "quote": "The original contributions presented in this study are included in the\narticle. Further inquiries can be directed to the corresponding author.",
+      "where": "Data Availability Statement, page 24",
+      "note": "No repository, link or supplementary file appears anywhere in the paper, so there is nothing to download for the `open` test."
+    },
+    {
+      "quote": "each algorithm was trained for 2 million episodes",
+      "where": "Section 5, page 17",
+      "note": "Table 7 reports convergence at 358-2102 episodes and 127,865-1,606,507 steps to converge in 10.68-56.51 h; at the ~368 steps per episode implied by that table, 2 million episodes would be about 7e8 steps."
+    },
+    {
+      "quote": "Physics Engine                      Custom Lightweight Kinematic Simulator",
+      "where": "Table 3, page 14",
+      "note": "Section 4.1.2 describes the 3D environment as Unity with rigid body dynamics; the same table lists the action space as Continuous (Thrust Vectoring) while Section 4.1.2 gives discrete yaw and pitch commands of -1, 0 or +1 and Section 4.1.1 gives a turn angle."
+    },
+    {
+      "quote": "Our entire course was divided into m(15) segments (between multiple checkpoints)",
+      "where": "Section 4.2, page 15",
+      "note": "Table A1 and Figures 8 and 9 use 14 checkpoints and list 14 segments."
+    },
+    {
+      "quote": "Some notable efforts, such as those\nby Luo et al. [48], have evaluated multi-agent RL techniques.",
+      "where": "Section 2.4, page 6",
+      "note": "Reference 48 is Li, W.; Chen, X.; Yu, W.; Xie, M., 10.1177/09596518241291185, found in Crossref; the surname in the citing sentence does not match it."
+    },
+    {
+      "quote": "To evaluate and verify the performance of all three algorithms in a 3D environment",
+      "where": "Section 5.2, page 20",
+      "note": "Five algorithms are evaluated in the 3D environment, as Tables 5, 6, A1 and A2 show."
+    },
+    {
+      "quote": "which is essential for performing sim-to-real transfer",
+      "where": "Abstract, page 1",
+      "note": "No hardware flight or sim-to-real experiment is reported; the conclusion lists this as a limitation."
+    },
+    {
+      "quote": "Time taken (in seconds) and steps taken are reported as mean ± standard\ndeviation over 6 independent runs",
+      "where": "Table 4 caption, page 19",
+      "note": "Tables A3 and A4, for the 10-UAV and 20-UAV swarms, report single values with no standard deviation, and their UAV 1-10 entries differ from each other by at most a few seconds or steps (UAV 3 times are identical in both: SAC infinity, PPO 103, DDPG 116, TRPO 138, MADDPG 124)."
+    },
+    {
+      "quote": "Total                         1241.34",
+      "where": "Table A1, DDPG column, page 26",
+      "note": "Recomputed: the 14 checkpoint times sum to 1241.34, and Table A2's distances sum to 189.671 against 189.676 printed; total distance divided by total time reproduces the average velocity in Table 6 for DDPG, SAC and PPO (15.28, 16.14, 16.73) and is off by 0.7% and 0.4% for TRPO (15.447 vs 15.56) and MADDPG (15.394 vs 15.34)."
+    }
+  ],
+  "looked_at": "Full text, all 7 tables, 7 appendix tables and the figures of the PDF; Figure A1 re-rendered at 200 dpi and its map panels measured by pixel count; the checkpoint, distance and velocity tables recomputed in Python; 11 phrases searched in Europe PMC open-access full text (0 hits) and Crossref; 12 references looked up in Crossref (all found, one of them only after a web search, on the journal's own site); Crossref retraction check (none); five of the closest earlier papers read in abstract; two web searches used in all. Europe PMC indexes open-access full text only, so the phrase searches cannot show a passage is original. The paper has no data or code link, so none could be tried.",
+  "agent": "claude-opus-5-5",
+  "date": "2027-01-01",
+  "picked": "chosen"
+}

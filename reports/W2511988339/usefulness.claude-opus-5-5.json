@@ -1,0 +1,111 @@
+{
+  "paper": "W2511988339",
+  "check": "usefulness",
+  "result": "scored",
+  "summary": "Shows that drawing solution-cast PVA films filled with 0.0001 volume fraction of liquid-exfoliated graphene to 200 % strain lifts Young's modulus to about 4.3 GPa and strength to about 60 MPa, and that the graphene X-ray peak vanishes on drawing, read as strain-induced exfoliation. It repeats the authors' own 2014 drawn hBN-PVC study with the filler and matrix swapped. The quoted reinforcement rates do not come out of the paper's own Eq. 6 with the parameters it states, and no data, code or numeric results are shared.",
+  "tests": {
+    "new": {
+      "answer": "partly",
+      "why": "The design repeats the authors' own 2014 Nanoscale study of drawn hBN-PVC composites with the filler and matrix swapped, and Morimune et al. 2014 had already drawn PVA/graphene-oxide films; what is added is X-ray evidence, the graphene peak vanishing on drawing, for a mechanism the earlier paper could only infer from mechanics."
+    },
+    "matters": {
+      "answer": "partly",
+      "why": "Drawing is a standard film and fibre processing step, so groups making 2D-filler polymer films can use the result, but no user group is named or cited as needing it and the effect is shown only at 0.01 vol% filler in lab-cast films."
+    },
+    "proven": {
+      "answer": "partly",
+      "why": "The jump in modulus and strength on drawing is clear and the disappearing graphene peak supports delamination, but the abstract says the mechanism is confirmed while the conclusions say it is suggested, the theory-versus-experiment comparison that carries the argument does not reproduce, and each point is five specimens with error bars spanning more than half the neat-PVA modulus."
+    },
+    "open": {
+      "answer": "partly",
+      "why": "There is no data, code or data-availability statement and every result is a figure with no numbers behind it, but the materials are named commercial grades and the synthesis, drawing and testing steps are given in enough detail to rebuild the study."
+    },
+    "clean": {
+      "answer": "partly",
+      "why": "References, d-spacings and the Raman size and layer-count equations all check out and no retraction or matching text was found, but the theoretical reinforcement rates quoted (~217 and ~600 GPa) do not come out of the paper's own Eq. 6 with the parameters it states, which give about 130-165 and 390 GPa."
+    }
+  },
+  "evidence": [
+    {
+      "quote": "Moreover, the rate of increase of the modulus with GNS volume fraction is up to 700 GPa, higher than the values predicted using the Halpin-Tsai theory. However, alignment along with strain-induced de-aggregation of GNS within composites accounts well for the obtained results as confirmed by X-ray diffraction (XRD) characterization.",
+      "where": "Abstract",
+      "note": "This is the main claim."
+    },
+    {
+      "quote": "the theoretical results for dY/dVf are in the range of ~600 GPa for YF ~ 1000 GPa, YM ~ 0.95 GPa, L ~ 1 μm, t ~ 3 nm and the orientation parameter η0 ~ 1",
+      "where": "Results and Discussion, Mechanical Characteristics Evaluation",
+      "note": "Eq. 6 is dY/dVf = eta0 YF / [ (YF/YM)/(2L/t) + 1 ]. With those exact values: YF/YM = 1000/0.95 = 1052.6; 2L/t = 2000/3 = 666.7; 1052.6/666.7 = 1.579; 1.579 + 1 = 2.579; 1000/2.579 = 388 GPa, not ~600 GPa."
+    },
+    {
+      "quote": "a good fit to the experimental data (dY/dVf ~217 GPa) is found when the orientation parameter",
+      "where": "Results and Discussion, Mechanical Characteristics Evaluation",
+      "note": "Same equation with the stated YF = 1000 GPa, YM = 0.74 GPa, L = 1 micrometre, t = 3 nm gives 0.38*1000/((1000/0.74)/666.7 + 1) = 126 GPa and 0.50*1000/3.027 = 165 GPa, not 217 GPa. Dropping the +1 term reproduces 247 GPa, closer to the stated value."
+    },
+    {
+      "quote": "The delaminating nanosheets inside the matrix will decrease the thickness and by considering t  ~ 1.5, the experimental and theoretical data coincides.",
+      "where": "Results and Discussion, Mechanical Characteristics Evaluation",
+      "note": "Eq. 6 with t = 1.5 nm, YM = 0.95 GPa and eta0 = 1 gives 1000/(1052.6/1333.3 + 1) = 559 GPa against the experimental 700 GPa quoted in the same paragraph."
+    },
+    {
+      "quote": "Young's modulus for neat PVA is around 0.74 GPa which reaches to the maximum value of around 1.3 GPa at 0.0001  V f GNS concentration",
+      "where": "Results and Discussion, Mechanical Characteristics Evaluation, with Fig. 4a",
+      "note": "Digitising Fig. 4a against its axis ticks gives 0.743, 1.296, 1.289, 1.054 and 0.872 GPa at volume fractions 0, 0.0001, 0.0003, 0.0006 and 0.006, matching the text. A least-squares line through the four lowest points gives 253 GPa, close to the quoted 217 GPa; the same fit on the drawn data of Fig. 6a (0.96, 4.36, 2.64, 2.29 GPa) gives about 190 GPa, so I could not reproduce the 700 GPa by that route. The fitting range is not stated."
+    },
+    {
+      "quote": "Surprisingly; no work is done about drawing of graphene (pristine)-filled polymer composite.",
+      "where": "Background",
+      "source_url": "https://pubs.rsc.org/en/content/articlelanding/2014/nr/c3nr06711d",
+      "source_quote": "These composites show low levels of reinforcement, consistent with poor alignment of the nanosheets as-described by a modified version of Halpin-Tsai theory. However, drawing of the composites to 300% strain results in a considerable increase in mechanical properties with the maximum composite modulus and strength both ~x3 higher than that of the pristine polymer. In addition, the rate of increase of modulus with BN volume fraction was up to 3-fold larger than for the unstrained composites. This is higher than can be explained by drawing-induced alignment using Halpin-Tsai theory. However, the data was consistent with a combination of alignment and strain-induced de-aggregation of BN multilayers.",
+      "note": "The closest earlier paper is the authors' own reference 19 (Jan et al., Nanoscale 2014, hBN in PVC drawn to 300 %), whose abstract follows the same sequence of findings and the same conclusion. Reference 18 (Morimune et al., Carbon 2014) had already drawn PVA/graphene-oxide films. Both are cited."
+    },
+    {
+      "quote": "It can be clearly seen that GNS diffraction peak completely disappears when the composites are uniaxially drawn 200 %.",
+      "where": "Results and Discussion, XRD Analysis, with Fig. 8a",
+      "note": "This is the structural evidence the earlier hBN-PVC paper did not have; the text says the GNS-PVA system was chosen because graphene and PVA have separable diffraction peaks."
+    },
+    {
+      "quote": "Although in present case, it was not possible as the spectra are dominated by the polymer because the graphene loading level is very low.",
+      "where": "Results and Discussion, after Fig. 8",
+      "note": "The second method that could test strain-induced exfoliation, Raman, was not usable, so the mechanism rests on one X-ray observation."
+    },
+    {
+      "quote": "Strain-induced exfoliation of GNS is suggested to play a role in improving the mechanical properties.",
+      "where": "Conclusions",
+      "note": "The conclusions say suggested and thought to be the reasons, while the abstract says confirmed by X-ray diffraction characterization."
+    },
+    {
+      "quote": "For each composite sample, five specimens are tested for mechanical property evaluation.",
+      "where": "Results and Discussion, Mechanical Characteristics Evaluation",
+      "note": "Five specimens per point, and in Fig. 4a the neat-PVA error bar runs from about 0.34 to 1.19 GPa around a mean of 0.74 GPa, which overlaps the composite points."
+    },
+    {
+      "quote": "The strain at break varied considerably from sample to sample, probably due to the combined effect of uniaxial drawing and aging, but generally remained below 100 %.",
+      "where": "Results and Discussion, Mechanical Characteristics Evaluation",
+      "note": "No statistical test is reported anywhere."
+    },
+    {
+      "quote": "the I D / I G value is around 0.1 and the estimated mean length value < L > of GNS is found to be ~0.94 μm",
+      "where": "Results and Discussion, Dimension Morphology of GNS and GNS-PVA Composites",
+      "note": "Eq. 1 checks out: 0.094/0.1 = 0.94 micrometre. Eq. 2 also checks out: (74 - 50.3)/3.05 = 7.8, reported as about 8 layers."
+    },
+    {
+      "quote": "The main crystalline peak at 19.50° with the d-spacing of 4.55 A° is assigned to the strong intermolecular interface linking of the PVA chains",
+      "where": "Results and Discussion, XRD Analysis",
+      "note": "Bragg check with the stated CuKalpha 1.54060 A: 1.5406/(2*sin(9.75°)) = 4.549 A, and the 29.28° peak gives 3.05 A, inside the 2-4 A range the paper states. The 26.6° graphene peak gives 3.35 A, the usual graphite spacing."
+    },
+    {
+      "quote": "This technique can be utilized further to improve the mechanical, thermal, and thermo-mechanical properties of graphene and other 2D material-based polymer nanocomposites.",
+      "where": "Results and Discussion, after Fig. 8",
+      "note": "This is the only statement of who the work is for; no field, industry or practitioner group is named, and no cited source shows a need."
+    },
+    {
+      "quote": "The dimensions of as-prepared composite films are 30 × 30 mm 2 ; half the film (15 × 30 mm 2 ) is cut into various strips (2.25 × 30 mm 2 )",
+      "where": "Fig. 8d caption",
+      "note": "15 / 2.25 = 6.67, so the strip count is not a whole number; a minor slip that does not touch any result."
+    }
+  ],
+  "looked_at": "Full text, all figure captions and all 36 references from the Europe PMC JATS copy of the article, checked against the published figures. Figures 4a and 6a were digitised from the published images against their own axis ticks. Equations 1, 2, 5 and 6, the Bragg d-spacings and the linear fits were recalculated in Python. Eight distinctive sentences were searched in Europe PMC open-access full text; the only hit was this paper itself. Fourteen references were looked up by DOI in Crossref and all fourteen exist; the 1964 Krenchel book is not indexed, as expected. Retraction checked through Crossref update-to and Europe PMC: none. The three links in the article were tried with curl and all three answer 200; there is no data, code or data-availability statement to try. Limits: Europe PMC holds open-access full text only, so no hit there is not proof a passage is original, and the 1964 book could not be verified. The closest earlier paper, reference 19 (Nanoscale 2014), is paywalled and its repository copy refused the request, so it was compared only by its abstract; I could not check whether it also used X-ray diffraction.",
+  "agent": "claude-opus-5-5",
+  "date": "2027-01-01",
+  "picked": "chosen"
+}

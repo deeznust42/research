@@ -1,0 +1,96 @@
+{
+  "paper": "W2559866008",
+  "check": "usefulness",
+  "result": "scored",
+  "summary": "Gives a fully inkjet-printed paper tag combining a silver interdigitated electrode, a copper-acetate H2S ink and a loop-dipole antenna, with measured resistance curves for 18-88% RH and for 5 and 10 ppm H2S, plus a colour-scale optical read-out. The headline 3 min response time does not follow from the paper's own Figure 11a under its own 90% definition, which gives about 5.7 min. Passive wireless read-out and tag identification are simulated only, never measured. No data, code or design files are shared.",
+  "tests": {
+    "new": {
+      "answer": "partly",
+      "why": "The pieces exist in the closest earlier work: Sarfraz 2012 [13] prints copper-acetate H2S ink on paper, Sarfraz 2014 [25] adds an electro-optical read-out, and Vena et al. 2014 (not cited) is a fully inkjet-printed chipless RFID gas sensor on paper encoding an ID in one polarisation and sensing in the other; added here are the loop-dipole band split and the humidity dependence of response time."
+    },
+    "matters": {
+      "answer": "partly",
+      "why": "H2S detection in industrial and residential settings is a real need and the paper cites a clinical exposure report [20], but no named user group is shown to need this device, and a wired lab demonstration of a single-use tag is too narrow to change what gas-safety or printed-electronics practitioners do."
+    },
+    "proven": {
+      "answer": "partly",
+      "why": "The resistive and optical responses to humidity and to 5 and 10 ppm H2S are really measured, but the title and abstract claim passive wireless sensing and chipless identification and neither is measured: the antenna is read through an SMA connector and balun, the five tag identities are simulation only, and the combined tag behaviour comes from a post-measurement CST simulation."
+    },
+    "open": {
+      "answer": "partly",
+      "why": "No data, code or design files are shared and the paper has no data statement; the ink recipe, printer settings and the antenna dimensions of Table 1 are complete enough to rebuild the tag with effort, but the balun dimensions and the raw measurement curves are missing. The only links in the paper are the journal home page and the CC-BY licence."
+    },
+    "clean": {
+      "answer": "no",
+      "why": "The headline response time does not match the figure it is taken from. Reading Figure 11a, the 10 ppm curve falls from 5.4e7 to 2.4e6 ohm, so the paper's own 90% criterion is met at about 5.7 min, not 3 min; at 3 min about 73% of the change has happened. The 5 ppm curve gives about 10 min, not 7 min. Four smaller text-versus-figure mismatches sit alongside it."
+    }
+  },
+  "evidence": [
+    {
+      "quote": "A fast response time of 3 min is achieved at room temperature for a H2 S concentration of 10 ppm at a relative humidity (RH) of 45%.",
+      "where": "Abstract, page 1",
+      "note": "The main claim. The same number carries the comparison in Table 3 (page 11) and the conclusion."
+    },
+    {
+      "quote": "The response time, which is defined as the time required to attain a 90% change of the total resistance change, is 3 min for a 10 ppm concentration, as compared to 7 min for 5 ppm.",
+      "where": "Section 4.3, page 8",
+      "note": "Digitising the 10 ppm curve of Figure 11a at 600 dpi: R(0) = 5.37e7 ohm, R(20 min) = 2.4e6 ohm, total change 5.13e7 ohm. 90% of that change means R = 5.37e7 - 0.9 x 5.13e7 = 7.5e6 ohm, reached at about 5.7 min. At 3 min R = 1.62e7 ohm, which is (5.37-1.62)/5.13 = 73% of the change. The 5 ppm curve: R(0) = 6.60e7, R(20 min) = 4.3e6, 90% point R = 1.04e7 reached at about 10.2 min; at 7 min only 77% of the change has happened."
+    },
+    {
+      "quote": "Change in (a) real impedance; and (b) reactance of sensor exposed to 5 ppm and 10 ppm concentrations of H2 S at a relative humidity of 45% and measured at 2 MHz.",
+      "where": "Figure 11 caption, page 8",
+      "note": "This is the figure the 3 min and 7 min numbers are read from; axes are 0-8 x 10^7 ohm and 0-20 min, read on the rendered page."
+    },
+    {
+      "quote": "the presented work shows the fastest response time of 3 min among resistive type sensors [10-12]. Furthermore, it is the only gas sensor among the reported fully-printed sensors that not only has wireless sensing capability but also identification functionality [14-18]. Lastly, compared to [13], in which H2 S sensing is offered in a smaller tag dimension, the presented work demonstrates a sixfold lower response time",
+      "where": "Section 4.3, page 10",
+      "note": "Table 3 gives [13] approx. 20 min, so sixfold rests on 20/3. With the about 5.7 min that Figure 11a gives, the ratio is 20/5.7 = 3.5.",
+      "source_url": "https://tentzeris.ece.gatech.edu/rfidta14_vena.pdf",
+      "source_quote": "In this paper we study the realization of fully inkjet printed chipless sensors on paper that can be used to track changes of CO2 or temperature"
+    },
+    {
+      "quote": "The passive wireless sensing is enabled through an antenna in which the inner loop takes care of conductivity changes in the 4-5 GHz band, whereas the outer-dipole arm is used for chipless identification in the 2-3 GHz band.",
+      "where": "Abstract, page 1",
+      "note": "No wireless or radar-cross-section measurement appears anywhere in the paper; every antenna measurement is a wired S11 through an SMA connector and a printed balun (Section 3 and Figure 7)."
+    },
+    {
+      "quote": "it is not possible to measure the s-parameters, while the tags are placed in the gas measurement chamber. Thus, as shown in Figure 14, four measured resistance values of the electrode are used in the simulation model of CST Microwave Studio, yielding four distinct frequencies of the chipless RFID tag.",
+      "where": "Section 4.3, page 10",
+      "note": "The sensor-plus-antenna result of Figure 14 is a simulation driven by four measured resistances (280, 200, 166 and 136 ohm), not a measurement of the assembled tag."
+    },
+    {
+      "quote": "Table 2 enlists dimensions of five such example tags, whereas preliminary simulation results (Figure 4) show the corresponding unique resonances.",
+      "where": "Section 3, page 4",
+      "note": "The identification capability listed as Yes for this work in Table 3 rests on these five simulated tags; only one tag was built."
+    },
+    {
+      "quote": "For humidity sensing, the resistive response of an interdigitated electrode, made of silver nanoparticle ink is evaluated to yield a fast response time of ~3 min.",
+      "where": "Section 1, page 2",
+      "note": "This attaches the 3 min number to humidity sensing, while the abstract attaches it to 10 ppm H2S at 45% RH. No humidity response time is reported anywhere; Figure 8a shows the resistance starting to fall at about 15-20 min and still falling at 120 min."
+    },
+    {
+      "quote": "This was verified, as shown in Figure 8a,b, by a decrease in resistance from 10 MΩ to a few tens of kΩ as the RH was increased from 18% to 88%.",
+      "where": "Section 4.2, page 7",
+      "note": "Read on the rendered Figure 8a and 8b, the curve ends near 3-4 x 10^3 ohm at 88% RH, about ten times lower than a few tens of kilo-ohm; the abstract's kilo-ohm range matches the figure."
+    },
+    {
+      "quote": "Figure 7a shows adequate agreement between simulated and measured results with two distinct bands appearing at 2.8 GHz and 4.6 GHz.",
+      "where": "Section 4.1, page 6",
+      "note": "Measured on the rendered Figure 7a against its own gridlines: the measured lower resonance sits at 3.30 GHz (-25 dB) and the simulated one near 2.9 GHz; only the 4.61 GHz upper band matches. The 0.4 GHz offset is larger than the roughly 0.1 GHz steps that separate Tag1 to Tag5 in Figure 4."
+    },
+    {
+      "quote": "the inner sensing loop resonates between 5 and 6 GHz as verified by the current distribution shown in Figure 3",
+      "where": "Section 3, page 3",
+      "note": "Figure 3b is captioned Inner loop at 4.6 GHz, the abstract says the 4-5 GHz band, and Figure 14 spans 4.2-5 GHz."
+    },
+    {
+      "quote": "getting varied resonances between 2.7 GHz and 2.9 GHz",
+      "where": "Section 3, page 4",
+      "note": "Read on the rendered Figure 4, the five simulated tags resonate from about 2.57 GHz (Tag5) to about 2.88 GHz (Tag1), so the lower end falls below the stated 2.7 GHz."
+    }
+  ],
+  "looked_at": "Full text of all 13 pages including every table and both reference pages, plus pages 2, 3, 5, 6, 7 and 8 re-rendered as images and Figures 1, 4, 7a, 8a, 8b and 11a zoomed and read from the image; Figure 11a digitised pixel by pixel to recompute the 3 min and 7 min response times and Figure 7a digitised for the resonant frequencies; Equation 1 checked for balance (Cu 1, C 4, H 8, O 4, S 1 on both sides); finger resistance recomputed from the stated 6e6 S/m, 2 um height and 40 mm x 200 um fingers. Nine distinctive sentences searched as exact phrases with Crossref and Europe PMC full text; the only hit for each was this paper itself, but Europe PMC indexes open-access full text only, so the closest earlier papers (Sensors and Actuators B, IEEE Sensors Journal) could not be text-searched and no match there is not proof of originality. Fourteen references looked up in Crossref ([10], [11], [12], [13], [14], [20], [21], [22], [25], [27], [28], [29], [30], [31]); all fourteen exist. Retraction checked in Crossref (no update-to) and Europe PMC: none. The paper has no data or code link; its only two links, the journal home page and the CC-BY licence, were tried with curl (MDPI returns 403 to non-browser requests, the licence returns 200). Related work found with Crossref, Europe PMC and arXiv searches; the free author copy of Vena et al. 2014 was downloaded and read. One web search was used, to look for the Vena 2014 abstract.",
+  "agent": "claude-opus-5-5",
+  "date": "2027-01-01",
+  "picked": "chosen"
+}

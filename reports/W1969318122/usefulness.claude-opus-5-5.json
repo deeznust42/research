@@ -1,0 +1,86 @@
+{
+  "paper": "W1969318122",
+  "check": "usefulness",
+  "result": "scored",
+  "summary": "Applies the generalized second law to an FRW universe whose horizon entropy carries the loop-quantum-gravity logarithmic correction, and works out sign bounds on the correction coefficient for the apparent and the future event horizon, in and out of thermal equilibrium. The derivations recompute correctly, but the abstract states two model-specific results in general terms, the coefficient and exponent in eq. (32) do not follow from the paper's own eq. (28), and a conclusion about the non-equilibrium case conflicts with the body.",
+  "tests": {
+    "new": {
+      "answer": "partly",
+      "why": "The closest earlier papers hold the pieces separately: Jamil, Saridakis and Setare (Phys. Rev. D 81, 023007) run the same GSL calculation with the plain area entropy, while Wei (Commun. Theor. Phys. 52, 743) and Cai, Cao and Hu (JHEP 0808, 090) put the logarithmic entropy into cosmology without the GSL. Joining them is first here, but the method is off the shelf."
+    },
+    "matters": {
+      "answer": "partly",
+      "why": "It names a live disagreement it could help settle, citing four papers that give the logarithmic prefactor as -3/2, -1/2, a positive integer and zero, so theorists working on corrected horizon entropy are a real audience. But the paper says the bounds are model dependent and not determined numerically, and the allowed sign flips with the horizon and the regime."
+    },
+    "proven": {
+      "answer": "partly",
+      "why": "Every derivation recomputed holds: eqs. (6), (9), (10), (12)-(15), (18)-(20), (22)-(26), (29) and (31) follow from the paper's own starting points. But the abstract claims generally that in super acceleration the dark energy temperature is at most the Hawking temperature, while that comes from one pole-like scale factor with the future event horizon and the ansatz T = bH/2pi."
+    },
+    "open": {
+      "answer": "na",
+      "why": "A purely analytical paper: it presents no data, no code and no materials, and contains no link of any kind to try. The argument is written out in full, so there is nothing for an outsider to download or rebuild."
+    },
+    "clean": {
+      "answer": "partly",
+      "why": "Sixteen references looked up and all found, no retraction, eight sentences searched with no match. But eq. (32) does not follow from eq. (28): the same substitution gives n in the denominator of F and the exponent 3n(w2+1)+4, as the parallel eq. (31) has, not n on top with exponent +2. The conclusion also states a result the body contradicts."
+    }
+  },
+  "evidence": [
+    {
+      "quote": "We show that in a (super) accelerated universe GSL is valid whenever α(<) > 0 leading to a (negative) positive contribution from logarithmic correction to the entropy.",
+      "where": "Abstract, page 1",
+      "note": "The main claim. It follows exactly from eq. (15), which I re-derived: with the apparent horizon and T = H/2pi, Sdot = (2piHdot/H^3)(Hdot/H^2 - alpha H^2), so Hdot > 0 needs alpha <= Hdot/H^4 and Hdot < 0 needs alpha >= Hdot/H^4."
+    },
+    {
+      "quote": "super acceleration the temperature of the dark energy is obtained to be less or equal to the Hawking temperature.",
+      "where": "Abstract, page 2",
+      "note": "Stated without conditions, but derived only for the single scale factor of eq. (21) with the future event horizon and the ansatz T = bH/2pi. I confirmed eq. (22) follows from eq. (18) for that scale factor: H = n/(ts-t), Rf = (ts-t)/(n+1), giving (b-1)(ts-t)^2 + b alpha (n+1)^2 <= 0."
+    },
+    {
+      "quote": "This phantom dominated universe of pole-like type is described by the scale factor",
+      "where": "Section 3.1, page 8",
+      "note": "The one model behind the abstract's temperature statement. For b > 1 the paper's own eq. (23) makes the GSL hold only while (ts-t)^2 <= b alpha (n+1)^2/(1-b), that is for a limited stretch of time, not never."
+    },
+    {
+      "quote": "Following (28), for T2 = T02 a−3w2 , GSL is true whenever",
+      "where": "Section 3.2, page 10",
+      "note": "Eq. (31) checks out exactly. Substituting H = n/(ts-t), Rf = (ts-t)/(n+1), a = a0 (ts-t)^-n into eq. (28) and clearing gives A', B, C and the exponents 3(n+1), 3n(w2+1)+4 and 2 as printed; agreement to 10 significant figures at two random parameter sets."
+    },
+    {
+      "quote": "Now let us examine the other choice, ... In this case GSL is valid when",
+      "where": "Section 3.2, page 10, read on the rendered page",
+      "note": "Eq. (32) does not match. The same substitution with 1/T2 = 2pi/(b2 H) gives F = -4pi(1+w2)rho02 (1/b2 - 1/b)/(n (n+1)^2 a0^(3(w2+1))) and exponent 3n(w2+1)+4; the printed F has n in the numerator and exponent 3n(w2+1)+2, which is the correct term multiplied by H^2 = n^2/(ts-t)^2. Same two parameter sets: printed 0.1010845 against derived 0.02432660, and -10.32270 against -55.06712."
+    },
+    {
+      "quote": "Note that as A′ and B have different signs, even in the case α < 0 and b < 1, GSL may not be satisfied for some times.",
+      "where": "Section 3.2, page 10",
+      "note": "A' = -2(1+w2)rho02/(T02 (n+1)^2 a0^3) is negative and B is positive, so this is right: in the non-equilibrium future event horizon case the law can fail even with alpha < 0."
+    },
+    {
+      "quote": "In the case of future event horizon we verified that GSL hold always provided that α < 0, so as before the horizon entropy is decreased by logarithmic correction.",
+      "where": "Conclusion, page 12",
+      "note": "Disagrees with the sentence quoted above from page 10, and drops the condition F > 0 that the body attaches to the other temperature choice on the same page."
+    },
+    {
+      "quote": "Similarly, some authors [22] take it to be a positive integer, while others find it even to be zero [23].",
+      "where": "Section 3, page 6",
+      "note": "The stated reason the work matters: the prefactor is disputed. Refs. [20]-[23] (Kaul and Majumdar, Ghosh and Mitra, Hod, Medved) were all looked up in Crossref and exist."
+    },
+    {
+      "quote": "Note that as our results are general and independent of the explicit form of dark energy or inflaton, we have not determined numerically theses bounds which are model dependent.",
+      "where": "Section 3.1, page 7",
+      "note": "The paper's own limit on how far the constraint reaches: inequalities only, no numbers, so the disputed values of the prefactor are not narrowed."
+    },
+    {
+      "quote": "A. Chatterjee and P. Majumdar, arXiv:gr-qc/030330.",
+      "where": "Reference [25], page 14",
+      "note": "The identifier has six digits and does not resolve; the arXiv API returns the paper for gr-qc/0303030. Three other references carry name typos: P.C.W. Davis for Davies [2], T.M. Davies for T.M. Davis [4], and R. B. Mannand for R. B. Mann and [24]. All four works themselves were found.",
+      "source_url": "https://arxiv.org/abs/gr-qc/0303030",
+      "source_quote": "Black hole entropy: quantum vs thermal fluctuations"
+    }
+  ],
+  "looked_at": "Full text of all 14 pages including every equation, the conclusion and the reference list, with page 10 re-rendered as an image to read eqs. (31) and (32) past the extracted text. Eqs. (6), (9), (10), (12)-(15), (18)-(20), (22)-(26), (29), (31) and (32) re-derived by hand and re-checked numerically in Python against the paper's own starting equations at two random parameter sets. Sixteen references looked up in Crossref, all found; retraction checked in Crossref, none. Eight distinctive sentences searched in Europe PMC full text and Crossref, three of them also on the web, with no match anywhere; Europe PMC holds open-access biomedical full text and barely covers gr-qc, so no hit there is weak evidence either way. Three closest earlier papers found and their abstracts read (arXiv 0910.0822, 0902.0129, 0807.1232), plus an arXiv abstract search over all years for the two key phrases. No data, code or materials link appears in the paper, so none could be tried.",
+  "agent": "claude-opus-5-5",
+  "date": "2027-01-01",
+  "picked": "chosen"
+}

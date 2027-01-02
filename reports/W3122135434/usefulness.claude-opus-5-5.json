@@ -1,0 +1,88 @@
+{
+  "paper": "W3122135434",
+  "check": "usefulness",
+  "result": "scored",
+  "summary": "Gives a MATLAB/Simulink build of the standard PEMFC loss equations with every constant, parameter and block diagram printed, matching Azri et al. within 6%. The waste-heat half does not hold: 428 W from 1198 W of heat is 35.7%, above the Carnot limit of 9.8% for the paper's own 336 K stack and 303.15 K surroundings, and no ORC temperature, pressure or flow rate is reported. Table 1 gives the Horizon H-500 100 cells while Section 4.4 uses 36 for the same stack, and the 1198 W headline rests on the 100.",
+  "tests": {
+    "new": {
+      "answer": "no",
+      "why": "The closest earlier paper, He et al., Energies 2016, 9, 267, already simulates PEMFC waste heat driving an ORC in MATLAB and is not cited; Liu et al. [25] is a PEMFC-ORC combined system and is cited only for a simplifying assumption; the fuel cell half rebuilds Azri et al. [13] with the same equations, the same 475 cm2 cell and the same 24 A."
+    },
+    "matters": {
+      "answer": "partly",
+      "why": "Designers of low-temperature fuel cell waste-heat recovery are a real group whose need the cited literature does show, but the result here is one operating point of a model that is not released, and its ORC figure cannot be used."
+    },
+    "proven": {
+      "answer": "no",
+      "why": "Half the headline claim is the ORC, yet no evaporator or condenser temperature, pressure, mass flow or state point is reported for it and it is never validated, while the 50% fuel cell efficiency that sets its heat input is assumed rather than computed."
+    },
+    "open": {
+      "answer": "partly",
+      "why": "The fuel cell half can be rebuilt with effort from the printed equations, Table 1 and the block diagrams in Figures 5 to 17, but no ORC parameters are given and the data statement is available on request."
+    },
+    "clean": {
+      "answer": "no",
+      "why": "The stated 35% ORC efficiency is above the Carnot limit for the paper's own stack and ambient temperatures, and Table 1 and Section 4.4 give the same Horizon H-500 stack 100 cells and 36 cells; thirteen references were looked up and all exist, and the paper is not retracted."
+    }
+  },
+  "evidence": [
+    {
+      "quote": "The fuel cell produces a power output of 1198 W at a current of 24A. It has 50% efficiency and hence produces an equal amount of waste heat. That waste heat is used to drive an organic Rankine cycle (ORC), which in turn produces an additional 428 W of power at 35% efficiency. The total extracted power hence stands at 1626 W.",
+      "where": "Abstract, page 1",
+      "note": "The main claim. 1198 + 428 = 1626, so the arithmetic of the total is right."
+    },
+    {
+      "quote": "The ORC system given in this paper produces a power output of 428 W with a given waste heat input of 1198 W from the fuel cell. This gives the system an efficiency of around 35%.",
+      "where": "Section 5 Conclusions, page 20",
+      "note": "428 / 1198 = 0.3573, so 35.7%. The heat source is the fuel cell: Section 4.2 reports a steady-state cell temperature of 336 K and Table 1 gives an external temperature of 303.15 K and a maximum stack temperature of 63 C. The Carnot limit between 336 K and 303.15 K is 1 - 303.15/336 = 0.0978, so 9.8%. Even on the most generous reading, where all the higher-heating-value waste heat is taken as available (100 cells x 1.48 V x 24 A = 3552 W in, minus 1198 W out = 2354 W of heat), 428 / 2354 = 0.1818, so 18.2%, still above 9.8%."
+    },
+    {
+      "quote": "No. of cells 100",
+      "where": "Table 1 Horizon H-500 parameters, page 15",
+      "note": "The headline 1198 W is 100 cells x 0.499 V x 24 A. Azri et al., the paper's own reference [13], gives 36 cells for the same Horizon H-500 with the same 475 cm2 cell area and the same 24 A rated current, citing the same Horizon source. At 36 cells the same model gives 36 x 0.499 x 24 = 431 W, in line with the 500 W the stack's name and the vendor page give.",
+      "source_url": "http://www.jatit.org/volumes/Vol86No3/10Vol86No3.pdf",
+      "source_quote": "Table 1: Horizon H-500 Fuel Cell parameter. Parameter Value No.of cell 36 Area of the cell 475 cm2 Rated current performance 24 A"
+    },
+    {
+      "quote": "For this comparison, a stacking of 36 cells is used.",
+      "where": "Section 4.4 Model Verification, page 19",
+      "note": "Section 4.4 uses 36 cells for the same Horizon H-500 that Table 1 gives 100 cells, so the two places disagree on the parameter the 1198 W result depends on."
+    },
+    {
+      "quote": "Since the efficiency of the PEMFC is taken as 50%, the amount of power produced is equal to the amount of heat generated.",
+      "where": "Section 4.3 ORC Working on Recovered Heat, page 19",
+      "note": "The abstract reports the 50% as a finding, but here it is an input. The model's own numbers give a different value: 1198 W from 100 cells at 24 A is 0.499 V a cell, which is 0.499/1.48 = 33.7% of the higher heating value and 0.499/1.229 = 40.6% of the ideal voltage the paper itself uses in Equation (4)."
+    },
+    {
+      "quote": "The cooling fluid for the fuel cell directly enters the ORC as its working fluid. Heat and pressure losses for this fluid will be neglected for simplicity. [25].",
+      "where": "Section 2.2, page 4",
+      "note": "Reference [25] is Liu et al. 2020, a thermodynamic model of a PEMFC-ORC combined power system, cited here only for a simplifying assumption. The nearest earlier paper, He et al. 2016, simulates the same PEMFC-plus-ORC idea in MATLAB and is not cited; for a stack held at 60 C it reports 4.03%, about a ninth of the 35% claimed here.",
+      "source_url": "https://www.mdpi.com/1996-1073/9/4/267",
+      "source_quote": "In ORC, the maximal net power can be achieved with R245fa being selected as the working fluid. The corresponding thermal efficiency of the recovery system is 4.03%."
+    },
+    {
+      "quote": "The zeotropic mixture used in the ORC is also used as a coolant for the fuel cell. The mixture extracts heat from the fuel cell and vaporizes in what can be modeled as the evaporator. The zeotropic mixture used is R-404a. The maximum power produced by the ORC is 428 W.",
+      "where": "Section 4.3, page 19",
+      "note": "This is the whole description of the ORC run. No evaporator or condenser temperature or pressure, no mass flow rate, no enthalpy at any of the four state points of Figure 4 and no efficiency of pump or turbine is given anywhere in the paper, so Equations (23) to (30) cannot be checked against the 428 W."
+    },
+    {
+      "quote": "Data Availability Statement: The data presented in this study are available on request from the corresponding author. The data are not publicly available due to further research.",
+      "where": "Data Availability Statement, page 20",
+      "note": "No Simulink files or data are posted. The two links in the reference list, horizonfuelcell.com and the openstarts.units.it thesis PDF, both answered when tried, but neither carries data from this study."
+    },
+    {
+      "quote": "typically taken as 1.229 V when the output of the PEMFC is liquid H2O and 1.8 V when the product is gaseous H2O [27]",
+      "where": "Section 3.1, page 6 (confirmed on the rendered page)",
+      "note": "A secondary number that is off: the gaseous-water EMF is lower than the liquid-water one, about 1.18 V, not 1.8 V. Equation (4) uses 1.229, so the model is unaffected. In the same area reference [27] (the NIST REFPROP database) is cited for this fuel cell voltage while [32] (Barbir, PEM fuel cells) is cited for REFPROP in Section 3.3, so the two numbers appear swapped."
+    },
+    {
+      "quote": "For the steady-state system, the power output is 1198 W, while for the dynamic system, the power output is 1110 W. There is difference of 7.35% between the two.",
+      "where": "Section 4.2, page 18",
+      "note": "Recalculated: (1198 - 1110) / 1198 = 0.0735, so 7.35% is right. Table 2 also checks out: (435 - 410) / 410 = 6.10% and (0.053 - 0.052) / 0.052 = 1.92%, both taken against the simulation value."
+    }
+  ],
+  "looked_at": "Full text of all 21 pages including both tables, all 26 figures and the reference list, with Table 1, Table 2, the ORC section and the Nernst section re-read on pages rendered from the PDF. Recalculated in Python: 1198 + 428, 428/1198, the 7.35% and the two Table 2 percentages, the per-cell voltage, the higher- and lower-heating-value efficiencies and the waste heat they imply, and Carnot limits for five source/sink pairs. Read the two closest earlier papers in full, He et al. Energies 2016 9 267 and Azri et al. JATIT 2016 86 409, and rendered a page of the second to read its figures; checked a 10-word overlap between this paper and He et al. (one hit, the conflict-of-interest boilerplate). Searched 8 distinctive sentences through Europe PMC open-access full text and Crossref: no match for any. Looked up 13 references, all found. Checked Crossref update-to for a retraction: none. Tried the two reference links and the journal page with curl: all answered. One web search was used, on the Horizon H-500 specification. Limits: Europe PMC indexes open-access full text only, so the empty phrase searches are not proof that the wording is original, and the 2013 Horizon datasheet cited as [33] is no longer on the vendor's site, so the cell count was checked against Azri et al. and the current product pages instead.",
+  "agent": "claude-opus-5-5",
+  "date": "2027-01-01",
+  "picked": "chosen"
+}

@@ -1,0 +1,93 @@
+{
+  "paper": "W3134995017",
+  "check": "usefulness",
+  "result": "scored",
+  "summary": "Gives a derivative-by-derivative comparison of US DATCOM and XFLR against published Boeing 747-200 reference values, with full error tables anyone can reuse. The headline claim that XFLR is the more reliable of the two for longitudinal coefficients is contradicted by the paper's own Table A1, where DATCOM is closer for 9 of the 11 longitudinal coefficients. The summary that most errors are within 0.01 does not match the tables, and the XFLR eigenvalues in Table 3 are far from what the paper's own mass and geometry give.",
+  "tests": {
+    "new": {
+      "answer": "partly",
+      "why": "The recipe, feeding published geometry into DATCOM and a vortex-lattice code and comparing with reference derivatives, comes from work the paper itself cites: Anton and Botez on the Hawker 800XP (10.1017/s0001924000003821) and Kuitche and Botez on the UAS-E4 (10.2514/6.2017-3152). What is added is one more airframe, a wide-body, with per-derivative error tables those papers do not have."
+    },
+    "matters": {
+      "answer": "partly",
+      "why": "A real audience is named, preliminary aircraft designers and students choosing between two free low-fidelity tools, and the cited Botez-group simulator work shows that need. But the evidence covers one airframe at one flight condition, and the tool recommendation that comes out of it is not supported by the tables, so nobody can safely act on it."
+    },
+    "proven": {
+      "answer": "no",
+      "why": "The abstract and conclusion say XFLR is the more reliable code for longitudinal coefficients and that this carries over to many other aircraft. Table A1 shows DATCOM closer to the reference for 9 of the 11 longitudinal coefficients both codes produced (CLalpha 0.09 vs 1.05), and only one aircraft at one condition was run."
+    },
+    "open": {
+      "answer": "partly",
+      "why": "There is no data availability statement and no DATCOM input deck or XFLR project file, but both programs are free and public, the geometry source is named, and the full coefficient tables are printed in Appendix A, so the study could be rebuilt with effort. The fuselage sectioning, mass distribution, panel layout and airfoil coordinates actually used are not given."
+    },
+    "clean": {
+      "answer": "no",
+      "why": "The accuracy summary in Section 5 disagrees with the paper's own tables: only 13 of the 47 absolute errors printed in Tables 4, A1 and A2 are 0.01 or less, and those tables include errors of 4.98 and 8.1. The eigenvalues in Table 3 also cannot belong to the aircraft described in Table 2. Ten references found, eight sentences searched with no match, not retracted."
+    }
+  },
+  "evidence": [
+    {
+      "quote": "from the results, it can be concluded that XFLR is more reliable than DATCOM for longitudinal, directional, and lateral stability/control coefficients",
+      "where": "Abstract, page 1",
+      "note": "Table A1 (page 22) gives absolute errors against the same reference for both codes. For the 11 longitudinal coefficients both codes produced, DATCOM is closer in 9 cases and XFLR in 2 (XFLR wins only on Clq and Cmq). Counting Tables A1 and A2 together, DATCOM is closer 11 times and XFLR 9 times."
+    },
+    {
+      "quote": "3 CLα 4.67 4.76 3.62 0.09 1.05",
+      "where": "Table A1, row 3, page 22",
+      "note": "Recomputed: |4.67 - 4.76| = 0.09 for DATCOM and |4.67 - 3.62| = 1.05 for XFLR, so DATCOM is about 12 times closer on the lift-curve slope, the opposite of the longitudinal claim."
+    },
+    {
+      "quote": "in this research, it was concluded that XFLR is more reliable for various categories of aircraft alike in terms of general stability and control coefficients, and hence many aircraft can be dependably modeled and analyzed in this software",
+      "where": "Abstract, page 1",
+      "note": "One aircraft, the Boeing 747-200, at one flight condition was analysed. No second airframe or second condition appears anywhere in the paper."
+    },
+    {
+      "quote": "Most of the aerodynamic coefficients are within the absolute error of ≤0.01. The accuracy of the results for longitudinal and lateral aerodynamic coefficients indicate the validation of the codes.",
+      "where": "Section 5, page 20",
+      "note": "Counted from the paper's own tables: of the 47 absolute-error entries in Tables 4, A1 and A2, 13 are 0.01 or less. In Table 4 alone it is 5 of 10 for DATCOM and 3 of 10 for XFLR. Table A1 lists errors of 2.074, 2.684, 3.59, 4.837, 4.98, 8.1 and 2.85."
+    },
+    {
+      "quote": "4 −7.21 + 0i Roll",
+      "where": "Table 3, row 4, page 18",
+      "note": "Roll-mode approximation lambda = q*S*b^2*Clp/(2*V*Ix). With Table 2 values (S = 5500 ft2, b = 196 ft, Ixx = 1.82e7 slug-ft2) and the stated condition M = 0.5 at 20,000 ft (V = 518 ft/s, q = 170 lb/ft2) and Clp = -0.323: 170.3*5500*196^2*(-0.323)/(2*518.4*1.82e7) = -0.62 per second. Using Table 2's own M = 0.9 numbers instead gives -0.44. The tabulated -7.21 is about 12 times larger than either."
+    },
+    {
+      "quote": "1 −3.35 ± 6.28i Short Period",
+      "where": "Table 3, row 1, page 18",
+      "note": "Short-period frequency approximation wn = sqrt(-Cmalpha*q*S*c/Iy) = sqrt(1.146*170.3*5500*27.3/3.31e7) = 0.94 rad/s; the tabulated root has wn = sqrt(3.35^2+6.28^2) = 7.12 rad/s. The Dutch-roll row gives wn = 2.94 rad/s against sqrt(q*S*b*Cnbeta/Iz) = 0.74, and the phugoid row gives 0.0304 rad/s against sqrt(2)*g/V = 0.088."
+    },
+    {
+      "quote": "Both values are close to the results available in literature within the absolute error of 0.05.",
+      "where": "Section 5, page 20",
+      "note": "Table 4 row 1 gives the XFLR absolute error on CL as 0.057, which is larger than the 0.05 stated in the same paragraph."
+    },
+    {
+      "quote": "12 Cnδr −0.1081 - −0.107 - 0.0005",
+      "where": "Table A2, row 12, page 23",
+      "note": "|-0.1081 - (-0.107)| = 0.0011, not 0.0005. Two other cells are also slightly off: Table A1 row 2 prints 0.003 where |0.0393 - 0.036| = 0.0033, and row 10 prints 0.0457 where |-0.0875 - (-0.042)| = 0.0455."
+    },
+    {
+      "quote": "6 Dynamic pressure P 222.8 Psi",
+      "where": "Table 2, row 6, page 9",
+      "note": "222.8 is correct as lb/ft2 (0.5*0.0005873*871^2 = 222.8 at 40,000 ft and M 0.9), so the unit is off by a factor of 144. The same table gives Mach 0.9, 871 ft/s and an angle of attack of 2.4 deg, while Section 2.1 states the analysis was run at M = 0.5, 20,000 ft and 6.8 deg, and the reference column of Appendix A is the 20,000 ft, M 0.5 case."
+    },
+    {
+      "quote": "a one-to-one comparison for a Boeing 747-200 is the first of its kind",
+      "where": "Section 1, page 7",
+      "note": "The novelty claimed is the airframe, not the method. Anton and Botez (10.1017/s0001924000003821) and Kuitche and Botez (10.2514/6.2017-3152), both cited as [47] and [60], run the same geometry-to-derivatives comparison on other aircraft.",
+      "source_url": "https://doi.org/10.1017/s0001924000003821",
+      "source_quote": "New methodology and code for Hawker 800XP aircraft stability derivatives calculation from geometrical data"
+    },
+    {
+      "quote": "Triet, N.M.; Viet, N.N.; Thang, P.M. Aerodynamic analysis of aircraft wing. VNU J. Sci. Math. Phys. 2015, 31, 101–104.",
+      "where": "References [35] and [36], page 24",
+      "note": "References [35] and [36] are the same 2015 VNU article listed twice with the author names ordered differently, and the text cites them as two separate studies. This is the one reference of the ten looked up that Crossref does not index; the journal itself is indexed and the repository link in [36] did not resolve.",
+      "source_url": "https://repository.vnu.edu.vn/handle/VNU_123/55921",
+      "source_quote": "No match found"
+    }
+  ],
+  "looked_at": "Full text of all 25 pages including both appendix tables, plus pages 20, 22 and 23 rendered as images to read Tables 3, 4, A1 and A2 directly from the PDF. Recomputed all 47 absolute-error cells in Tables 4, A1 and A2 in Python (3 disagree with the printed value) and recomputed the four flight-mode approximations against Tables 2 and 3. Searched 8 distinctive sentences (Europe PMC open-access full text and Crossref titles and abstracts): no matching text. Looked up 11 references in Crossref: 10 found, 1 not indexed. Retraction check on the DOI via Crossref: none. Tried the 6 URLs printed in the paper with curl: 3 resolved, ESDU and ResearchGate returned 403 and the VNU repository link did not connect. Three related-work searches in Crossref, Europe PMC and arXiv. Limits: Europe PMC holds open-access full text only, so the empty phrase results are not proof the wording is original; no web search engine was used; I read the reference values in the cited course notes [62] directly and they match the paper's analytical column exactly (Boeing 747 Condition 5, 20,000 ft, M 0.5), so the reference column itself was not transcribed wrongly.",
+  "agent": "claude-opus-5-5",
+  "date": "2027-01-01",
+  "picked": "chosen"
+}

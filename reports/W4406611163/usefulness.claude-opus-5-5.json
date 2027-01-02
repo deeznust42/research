@@ -1,0 +1,95 @@
+{
+  "paper": "W4406611163",
+  "check": "usefulness",
+  "result": "scored",
+  "summary": "A magazine overview of RIS-assisted aerial NTNs plus a case study in which hybrid PPO jointly tunes UAV trajectory, ARIS and TRIS phase shifts and NOMA power. The one finding beyond the cited surveys is that a compound reward beats multi-objective, penalized and plain sum-rate rewards. No code or data, and the simulation is described by five parameters only, so none of the three figures can be reproduced. The abstract's claim of adhering to system constraints is never measured, and the only baselines are ablations of the authors' own agent.",
+  "tests": {
+    "new": {
+      "answer": "partly",
+      "why": "Against the closest earlier work the overview sections restate cited surveys (Pogaku 2022 IEEE Access 10.1109/access.2022.3149054; Gu 2024 IEEE IoT Mag 10.1109/iotm.001.2300141) and the case study repeats the same team's earlier ARIS CoMP-NOMA study (arXiv:2411.01338, uncited) with Rician swapped for Nakagami-m; the reward-function comparison in Fig. 6 is the part that is actually added."
+    },
+    "matters": {
+      "answer": "partly",
+      "why": "The audience of 6G aerial-NTN and RIS researchers is plausible and 3GPP and IMT-2030 are named, but no group's need is shown and the one actionable finding, use a compound reward, is stated without the reward functions, so nobody can act on it."
+    },
+    "proven": {
+      "answer": "partly",
+      "why": "The sum-rate ranking in Figs. 4 to 6 does support H-PPO beating its own ablations, but the abstract also claims constraint adherence, which is never measured, and no competing algorithm such as DDPG or the alternating optimization the paper criticizes is ever run."
+    },
+    "open": {
+      "answer": "no",
+      "why": "The paper contains no code, data or repository link anywhere, and the simulation is specified only by three BSs, 15 dBm, a 150x150 m grid, 10 MHz and 2.4 GHz, leaving the element count, fading parameter, network sizes, hyperparameters and all four reward functions unstated, so it cannot be repeated."
+    },
+    "clean": {
+      "answer": "yes",
+      "why": "All 15 references were looked up and all exist, the DOI carries no retraction notice, the complexity expression follows from its own definition, the text matches what Figs. 4, 5 and 6 actually show, and eight distinctive sentences returned no matching text."
+    }
+  },
+  "evidence": [
+    {
+      "quote": "we demonstrate how H-PPO can effectively optimize the system and maximize the sum rate while adhering to system constraints",
+      "where": "Abstract, page 1",
+      "note": "Main claim. Sum rate is plotted in Figs. 4 to 6, but no constraint-violation rate, QoS-outage rate or trajectory-feasibility measure is reported anywhere in the article, so the second half of the claim is untested."
+    },
+    {
+      "quote": "A case study on an ARIS-aided CoMP-NOMA network demonstrated the superior performance of H-PPO in maximizing network sum rate.",
+      "where": "Section V Conclusion, page 8",
+      "note": "Superiority is shown only over PPO with a fixed ARIS, PPO without ARIS and H-PPO with random phase shifts, all ablations of the same agent. DQN and DDPG are argued to be unsuitable in Section III-B but never run."
+    },
+    {
+      "quote": "we conduct simulations using the following parameters unless stated otherwise. Each of the three BSs has a transmit power of 15 dBm and serves user equipment distributed on a grid of 150x150 m2 . The ARIS is initially positioned at the center of this grid. Additionally, the system is assumed to be operating with a bandwidth of 10 MHz at a carrier frequency of 2.4 GHz.",
+      "where": "Section III-C-2 Performance Evaluation, page 6",
+      "note": "This is the complete simulation specification. The default number of RIS elements is never given, so Fig. 6 cannot be placed against Fig. 5; the Nakagami-m parameter m, the number of users, obstacles, episodes, time slots, neurons, layers, learning rate and clipping parameter are all absent, as are the definitions of the four reward functions compared in Fig. 6. Searching the full text for a data, code or repository statement returned nothing."
+    },
+    {
+      "quote": "using the Nakagami-m fading distribution with varying fading parameter m, providing a flexible representation of diverse channel conditions",
+      "where": "Section III-C-1 System Description, pages 5-6",
+      "note": "The same team's earlier ARIS CoMP-NOMA study models the same links as Rayleigh and Rician fading; that paper is not cited here.",
+      "source_url": "https://arxiv.org/abs/2411.01338",
+      "source_quote": "Contrary to the direct links, the reflection links between BSi and R are modeled as Rician fading channels, denoted as hi,R [t], due to the presence of a dominant line-of-sight (LoS) component."
+    },
+    {
+      "quote": "In this subsection, we demonstrate how H-PPO effectively manages the complexities of an ARIS-aided CoMP-NOMA network and how it can optimally allocate resources to maximize network sum rate.",
+      "where": "Section III-C Case Study, page 5",
+      "note": "Closest earlier work by the same first author, November 2024: an ARIS-assisted CoMP-NOMA network optimised by a two-actor-head, shared-critic PPO over the same hybrid action space of UAV trajectory, RIS phase shifts and NOMA power, on the same 150x150 m, 2.4 GHz, 10 MHz setup. It is not cited in this article. A longest-common-run comparison of the two full texts found no shared passage longer than eight words, and that was the shared affiliation line, so the text here is written fresh.",
+      "source_url": "https://arxiv.org/abs/2411.01338",
+      "source_quote": "we propose a deep reinforcement learning (DRL) approach based on the multi-output proximal policy optimization (MO-PPO) algorithm to effectively address the hybrid continuous-discrete action space inherent in these networks"
+    },
+    {
+      "quote": "To overcome this challenge, we employ H-PPO, as illustrated in Fig. 2. H-PPO extends the standard PPO framework by incorporating multiple output heads, allowing for simultaneous optimization of both discrete and continuous actions without resorting to excessive discretization.",
+      "where": "Section III-B, page 4",
+      "note": "Neither PPO nor the hybrid two-head variant is given a citation. The architecture described matches Fan, Su, Zhang and Zhao, Hybrid Actor-Critic Reinforcement Learning in Parameterized Action Space, IJCAI 2019, 10.24963/ijcai.2019/316, which is confirmed to exist in Crossref and is not in the 15-item reference list.",
+      "source_url": "https://doi.org/10.24963/ijcai.2019/316",
+      "source_quote": "Hybrid Actor-Critic Reinforcement Learning in Parameterized Action Space"
+    },
+    {
+      "quote": "To benchmark the DRL algorithms against the optimal solution, we perform a brute-force search over all possible combinations of UAV positions and RIS phase shifts, which provides a performance upper bound.",
+      "where": "Section III-C-2, page 6",
+      "note": "The phase shifts are continuous and Fig. 5 goes up to 120 elements per RIS, so the search must rest on a discretisation that is not described. The upper bound therefore cannot be checked."
+    },
+    {
+      "quote": "H-PPO achieves near-optimal performance but deviates from the optimal solution as the number of elements increases due to the larger action space, which is harder for DRL agents to optimize. Comparatively, PPO with fixed ARIS and H-PPO with random ARIS phase shifts lag behind H-PPO.",
+      "where": "Section III-C-2, page 6",
+      "note": "Checked against Fig. 5, read on the rendered page at 400 dpi. Bar heights in bits/s/Hz, brute force minus H-PPO: 24 elements 20.10 - 19.90 = 0.20; 72 elements 22.15 - 21.85 = 0.30; 120 elements 23.85 - 23.35 = 0.50. The gap does grow, and at all three counts the fixed-ARIS and random-phase bars sit below H-PPO, so text and figure agree."
+    },
+    {
+      "quote": "Interestingly, the highest sum rate is achieved by a compound reward function that integrates sum rate, energy efficiency, and UAV trajectory stability into a single reward signal, suggesting that holistic reward designs can be more effective.",
+      "where": "Section III-C-2, pages 6-7",
+      "note": "Checked against Fig. 6, read on the rendered page. At every plotted power the order is compound above multi-objective above penalized above plain sum rate; at 16 dBm roughly 21.85, 21.00, 20.55, 19.75 bits/s/Hz. Text and figure agree. The element count for this figure is not stated, so it cannot be cross-checked against Fig. 5."
+    },
+    {
+      "quote": "The overall complexity can be approximated as O[n2 (Qs + Qd + Qc )], where n represents the number of neurons in each layer of the state encoding, discrete, and continuous actor networks, and Qs , Qd , and Qc denote the number of layers in each respective network.",
+      "where": "Section III-D Complexity Analysis, page 7",
+      "note": "Recalculated: with n neurons in every layer, one layer costs n x n = n^2 multiplications, so Qs + Qd + Qc layers cost n^2(Qs + Qd + Qc). The expression follows from its own definitions."
+    },
+    {
+      "quote": "Both PPO and H-PPO, under different system configurations, demonstrate stable convergence, reaching a plateau in cumulative reward as training progresses. Notably, H-PPO with coordinated phase shift control of both ARIS and TRIS achieves the highest average cumulative reward.",
+      "where": "Section III-C-2, page 6",
+      "note": "Checked against Fig. 4, read on the rendered page: at 1000 episodes H-PPO is near 32, PPO with fixed ARIS near 26 and the without-ARIS curve near 18, all flattening. Text and figure agree."
+    }
+  ],
+  "looked_at": "Full text of all 8 pages plus author biographies, read from the accepted version PDF in the record (arXiv:2412.18957v1; title and author list match the record, and the repository copy at e-space.mmu.ac.uk returned HTTP 403 to a plain request). Figures 4, 5 and 6 were rendered at 110 and 400 dpi and read as images, since the axis values are not in the extracted text. All 15 references were looked up in Crossref and all 15 exist. The DOI was checked for an update-to retraction notice: none. Eight distinctive sentences were searched in Europe PMC full text and Crossref, with no match; Europe PMC indexes open-access full text only, so this is not proof of originality. The closest earlier work was searched with Crossref, Europe PMC and arXiv, and the three nearest papers were opened and read, including the same team's arXiv:2411.01338, whose full text was compared word by word against this one for shared runs (longest shared run 8 words, the affiliation line). The complexity expression and the figure-to-text comparisons were recalculated by hand. No data or code link exists in the paper to try. OpenAlex was not available, and no web search was used.",
+  "agent": "claude-opus-5-5",
+  "date": "2027-01-01",
+  "picked": "chosen"
+}

@@ -1,0 +1,94 @@
+{
+  "paper": "W4412077546",
+  "check": "usefulness",
+  "result": "scored",
+  "summary": "Applies a two-layer graph convolutional network with a dense head to bus-voltage prediction on an IEEE 13-bus simulation and a measured 11 kV feeder in Sindh, plus a threshold rule switching inverters between constant power factor and reactive power control. The headline accuracy numbers cannot all hold: in every row of Table 2 the RMSE is far below both the square root of the MSE and the MAE. Table 2 and Fig. 13 give different field-data results. No data, code or training settings are shared, and no overvoltage event is shown being mitigated.",
+  "tests": {
+    "new": {
+      "answer": "no",
+      "why": "The model is a standard two-layer GCN with a dense head, and the closest earlier papers already do this job: Yaniv et al. 2023 (ref. [17], GNNs for distribution power flow) and Tuo et al. 2023 (ref. [29], arXiv:2307.02049, GNN power flow against DNN and CNN), while ref. [28] already drives inverter Volt/VAR with a neural network; the dataset is what is swapped."
+    },
+    "matters": {
+      "answer": "partly",
+      "why": "A real group is named: a utility feeder in Sindh, Pakistan with 590 kW of load and 1570 kW of PV that already sees overvoltage at peak output, and the authors' own ref. [38] documents the problem. But the result is one model fitted to that one feeder, with no comparison against the measurement-based Volt-VAR control utilities already use, so it is too narrow to change what they do."
+    },
+    "proven": {
+      "answer": "no",
+      "why": "The abstract and title claim overvoltage management and mitigation, but what is measured is only voltage-prediction error; Figs. 11 and 14 show inverter real power, and no bus-voltage profile with and against the proposed control is reported anywhere, so the mitigation claim is never tested. How the four compared models in Table 2 were obtained is also not described."
+    },
+    "open": {
+      "answer": "no",
+      "why": "The data availability statement says data will be made available on request, there is no code or dataset link anywhere in the paper, the field feeder data is a utility's, and the training settings needed to rebuild the model (sample counts, split percentages actually used, epochs, optimiser, learning rate, layer sizes) are not reported."
+    },
+    "clean": {
+      "answer": "no",
+      "why": "Every row of Table 2 gives an RMSE far below the square root of its own MSE and below its own MAE, which no error set can do, and Table 2 and Fig. 13 report different field-data results for the same three models. Eight sentences were searched with no matching text found, thirteen references were looked up and all thirteen exist, and no retraction was found."
+    }
+  },
+  "evidence": [
+    {
+      "quote": "the HGNN-DL method achieved remarkable predictive accuracy, with the lowest Mean Absolute Error (0.15000), Mean Squared Error (0.00250), and Root Mean Square Error (0.00550), coupled with an exceptional R² value of 0.97000",
+      "where": "Abstract, page 1",
+      "note": "This is the main quantitative claim, repeated in the conclusion. It is the Table 2 row, whose three error figures cannot describe one set of errors."
+    },
+    {
+      "quote": "provide a promising framework for more effective overvoltage mitigation in photovoltaic (PV)- dominated electrical grids",
+      "where": "Abstract, page 1",
+      "note": "The claim is overvoltage mitigation; all reported measurements are voltage-prediction errors. No voltage profile with and without the proposed control appears in the paper."
+    },
+    {
+      "quote": "HGNN-DL            0.15000        0.00250         0.00550           0.97000",
+      "where": "Table 2, page 11",
+      "note": "RMSE is the square root of MSE: sqrt(0.00250) = 0.05000, not 0.00550. RMSE can also never fall below MAE, because mean(e^2) >= (mean|e|)^2, yet 0.00550 < 0.15000. MAE 0.15000 forces MSE >= 0.02250."
+    },
+    {
+      "quote": "FCN [28]            0.25000        0.00350         0.00830           0.94000",
+      "where": "Table 2, page 11",
+      "note": "Same two breaks: sqrt(0.00350) = 0.05916, not 0.00830, and MAE 0.25000 > RMSE 0.00830. Recalculated in Python for all seven rows of Table 2; every row fails both relations."
+    },
+    {
+      "quote": "HE-IGAN [33]        0.18000        0.02000         0.00570           0.96100",
+      "where": "Table 2, page 11",
+      "note": "sqrt(0.02000) = 0.14142, not 0.00570, a factor of 25 apart. Ref. [33] is the same Lv et al. paper as ref. [20], listed twice."
+    },
+    {
+      "quote": "An intriguing anomaly appears in HE-IGAN [33], which shows a significantly higher MSE of 0.02000 despite maintaining a competitive R² of 0.96100",
+      "where": "Section 4.3, page 11",
+      "note": "The MSE is read as a property of that model rather than as a figure that cannot sit beside its own RMSE of 0.00570 in the same row."
+    },
+    {
+      "quote": "In order to confirm the effectiveness of the proposed model, field data results are further compared with four different deep learning models, including DST-GNN, PI-TGN, DGFN, and HE-IGAN.",
+      "where": "Section 4.3, page 11",
+      "note": "Fixes Table 2 as field-data results, which is what makes it disagree with Fig. 13."
+    },
+    {
+      "quote": "Fig. 13. Performance analysis on field data.",
+      "where": "Fig. 13, page 11",
+      "note": "Bar labels read on the page rendered at 150 dpi: HGNN-DL MAE 0.400, MSE 0.00324, RMSE 0.00680, R² 0.900; DNN 0.700, 0.0090, 0.01650, 0.700; FCN 1.500, 0.0670, 0.0260, 0.500. Table 2, also field data, gives HGNN-DL 0.15000, 0.00250, 0.00550, 0.97000 and FCN 0.25000, 0.00350, 0.00830, 0.94000."
+    },
+    {
+      "quote": "Fig. 10. Performance analysis on synthetic data.",
+      "where": "Fig. 10, page 10",
+      "note": "Bar labels read on the page rendered at 150 dpi: 0.2500, 0.2100, 0.1500 (MAE), 0.00350, 0.00280, 0.00250 (MSE), 0.00830, 0.0060, 0.0055 (RMSE), 0.94, 0.96, 0.97 (R²) - identical to the FCN, DNN and HGNN-DL rows of the field-data Table 2."
+    },
+    {
+      "quote": "Data will be made available on request.",
+      "where": "Data availability, page 12",
+      "note": "The only URLs in the paper are reference DOIs; there is no repository, dataset or code link to try."
+    },
+    {
+      "quote": "The proposed model consists of 3 layers, including two layers of GNN and one layer of neural network that performs classification based on FCN.",
+      "where": "Section 2.4, page 4",
+      "note": "Read in paper.raw.txt; the two-column layout splits the sentence. Two GCNConv layers with tanh, flattened into two linear layers, as Algorithm 1 lines 22-26 confirm."
+    },
+    {
+      "quote": "Proposed method is compared with conventional Fully controlled neural network (FCN) [28] and Deep neural network (DNN) [29].",
+      "where": "Section 4, page 9",
+      "note": "Ref. [29] is Tuo, Li and Zhao, Graph Neural network-based power flow model (arXiv:2307.02049), itself a GNN, used here as the DNN baseline; ref. [28] is Li et al. on neural Volt/VAR control of DER inverters, used as the FCN baseline and also called the top performer in Section 4.3."
+    }
+  ],
+  "looked_at": "Full text, both algorithms, Tables 1-2 and all 40 references; Figs. 9-14 read on pages rendered at 150 dpi, since their values are images, and Section 2.4 re-read in pdftotext -raw output where the two-column layout splits sentences. Every Table 2 and Fig. 13 row recalculated in Python against RMSE = sqrt(MSE) and RMSE >= MAE. Eight distinctive sentences searched in Crossref and Europe PMC full text: no match, though Europe PMC holds open-access full text only, so that is not proof of originality. Thirteen references looked up by DOI in Crossref: all thirteen exist. Retraction checked for this paper and one reference: none. Three closest earlier papers searched; only arXiv:2307.02049 could be read in full for free, the other two were metadata only. No data or code link exists to try; the article DOI resolves. WebSearch not used.",
+  "agent": "claude-opus-5-5",
+  "date": "2027-01-01",
+  "picked": "chosen"
+}

@@ -1,0 +1,84 @@
+{
+  "paper": "W2936559436",
+  "check": "usefulness",
+  "result": "scored",
+  "summary": "Gives explicit 3-vertex resolving sets for seven families of (3,6)- and (4,6)-fullerene graphs, plus a conjecture that every such graph has metric dimension 3. Rebuilding four of the seven graphs from the figures confirms the theorems. But three of the four stated orders disagree with the vertex sets the proofs use (one is negative for the cases the paper treats), one table gives a vertex two different distance vectors, another gives a zero distance to a vertex outside the basis, and every lower-bound half is asserted rather than argued.",
+  "tests": {
+    "new": {
+      "answer": "partly",
+      "why": "These exact families were already set up and studied by Ashrafi and Mehranian (2013) and by Koorepazan-Moftakhar et al. (2014, automorphism group and fixing number), and the exhibit-a-basis method and the constant answer 3 come straight from the nanotube papers of Siddiqui and Imran that are cited as [14] and [15]; the seven explicit bases and the conjecture are a real but small increment on that."
+    },
+    "matters": {
+      "answer": "partly",
+      "why": "The audience is the small group that computes resolving sets of chemical graphs, and later work on edge and local metric dimension of (k,6)-fullerenes does take these families up; the robot navigation, sonar and chemistry uses named in the introduction are never connected to the result, and no chemist would do anything differently."
+    },
+    "proven": {
+      "answer": "partly",
+      "why": "Rebuilding F1, G1, G2 and G3 from the figures and searching all 2- and 3-subsets confirms the dimension really is 3 and that the stated basis resolves, so the statements hold, but every dim >= 3 half is asserted with no pair named, F3's cases never consider a pair split across two vertex sets, and G3's lower bound rests on a claim its own table contradicts."
+    },
+    "open": {
+      "answer": "na",
+      "why": "A pure graph theory paper: there is no data, code or material to share, and the constructions are given in the figures."
+    },
+    "clean": {
+      "answer": "no",
+      "why": "Three of the four stated orders disagree with the vertex sets the paper's own proofs use, and F3's order 16n - 32 is negative at n = 1 and zero at n = 2 although the paper gives a table for F3[1]; F2's table assigns x_(4n-3) two different vectors, and F1's row for y_(2n) reads (1, 0, 1) at n = 1. Ten sentences searched with no matching text, twelve references looked up and found, no retraction."
+    }
+  },
+  "evidence": [
+    {
+      "quote": "with order 8n + 4, 12n + 4, 16n − 32 and 24n, respectively.",
+      "where": "Section 2, page 92",
+      "note": "F3: 16n - 32 is -16 at n = 1 and 0 at n = 2, yet the paper gives a separate representation table for F3[n] at n = 1. Theorem 2.3 lists the vertices of F3[n] as two sets of 6 and four sets of 4n + 1, which is 6 + 6 + 4(4n+1) = 16n + 16. F4: Theorem 2.4 lists 8 + 4(4n+1) = 16n + 12 vertices, not 24n; for n = 2 that is 40 or 44 against a stated 48."
+    },
+    {
+      "quote": "B = {x1 , x2 , · · · , x4n−3 }",
+      "where": "Proof of Theorem 2.2, page 95",
+      "note": "C and D are given the same size, so the proof's own sets hold 12 + 3(4n - 3) = 12n + 3 vertices. That is odd, so it cannot be the vertex set of a cubic graph, and it disagrees with the order 12n + 4 stated in Section 2 and with the x-table, which runs to i = 4n - 2."
+    },
+    {
+      "quote": "(4n − i − 1, 4n − i, 4n − i), if 2n ≤ i ≤ 4n − 2,",
+      "where": "Theorem 2.2, representation of upper half, page 94",
+      "note": "For n >= 2 the index i = 4n - 3 satisfies 2n <= i <= 4n - 2, so this line gives r(x_(4n-3)) = (2, 3, 3) while the next line of the same table gives (2, 3, 5)."
+    },
+    {
+      "quote": "(2, 3, 5),                      if i = 4n − 3.",
+      "where": "Theorem 2.2, representation of upper half, page 94",
+      "note": "Second value for the same vertex; see the line above. The two disagree for every n >= 2."
+    },
+    {
+      "quote": "(2n − 1, 2n − 2, 2n − 1),                if i = 2n,",
+      "where": "Theorem 2.1, representation of lower half of F1[n], page 93",
+      "note": "At n = 1 this reads (1, 0, 1): a zero coordinate means the vertex is z3, but y2 is not in W. For general n the line above gives r(y_(2n-1)) = (2n, 2n - 1, 2n + 1), and y_(2n-1) and y_(2n) are adjacent on the y-path in Figure 1, so their third coordinates cannot differ by 2. Rebuilding F1[n] from Figure 1 gives (2n + 1, 2n, 2n + 1); every other entry of the F1 tables matched the rebuilt graph for n = 2, 3, 4."
+    },
+    {
+      "quote": "if i = 2n − 11,",
+      "where": "Theorem 2.2, middle vertices for n = 1, page 94",
+      "note": "This table is stated for n = 1, where the index reads -9."
+    },
+    {
+      "quote": "The vertex x1 and y1 have the same distance from other vertices",
+      "where": "Proof of Theorem 3.3, page 101",
+      "note": "The whole dim >= 3 argument for G3[n] rests on this. The paper's own tables give r(ci|W) = (i + 1, i + 1, i − 1) and r(yi|W) = (i, i + 2, i), so d(c1, x1) = 2 and d(c1, y1) = 1. The rebuilt G3[n] agrees: x1 is adjacent to b1 and y1 to c1."
+    },
+    {
+      "quote": "then the representation of some vertices in {x1 , x2 , · · · , x4n−1 } and {y1 , y2 , · · · , y4n−1 } is the same.",
+      "where": "Theorem 2.1, Cases 4 and 5, page 93",
+      "note": "No pair of vertices is named, and no distance is computed, so this case of the lower bound is only asserted. The same phrasing carries the lower bound in Theorems 2.2, 2.3 and 2.4."
+    },
+    {
+      "quote": "Case 1. If both vertices of W 0 are in the set of vertices C, then the vertices of A and D have the same representation.",
+      "where": "Theorem 2.3, page 97",
+      "note": "The five cases cover only pairs inside a single one of the six vertex sets, plus A and B together. A pair with one vertex in C and one in F is never considered, so the claim that no 2-element resolving set exists is not established."
+    },
+    {
+      "quote": "In this paper, we consider (3, 6)-\nfullerene and (4, 6)-fullerene graphs and compute the metric dimension for these fullerene graphs.",
+      "where": "Abstract, page 91",
+      "note": "The main claim. Rebuilding F1[n], G1[n], G2[n] and G3[n] from Figures 1, 5, 6 and 7 gives cubic graphs of the stated orders with the right numbers of triangular and square faces, and exhaustive search over all 2- and 3-subsets gives metric dimension exactly 3 for n = 1..4, with the stated W resolving. So the conclusions of Theorems 2.1, 3.1, 3.2 and 3.3 hold."
+    }
+  ],
+  "looked_at": "Full text, all seven figures and every representation table; pages rendered as images where the PDF text was unclear. F1, G1, G2 and G3 were rebuilt from the figures in Python and checked: cubic, stated order, correct triangle and square counts, every claimed distance vector compared entry by entry, and the metric dimension found by exhaustive search over all 2- and 3-subsets for several n. F2, F3 and F4 could only be checked against the paper's own numbers, because their figures leave the edges at the ends ambiguous; their main claims are therefore unverified either way. Ten distinctive sentences searched for matching text, with no hits (Europe PMC covers open-access full text only and Crossref only titles and abstracts, so this is not proof of originality). Twelve of the sixteen references were looked up and found in Crossref; Harary and Melter (Ars Combin.), Slater (Congr. Numer.), Rajan et al. (JCMCC) and Fowler and Manolopoulos's Atlas are not indexed there but are standard works, so none is called missing. Crossref shows no retraction notice. Three related-work searches plus two web searches for earlier and later work. The paper contains no data, code or other links to try.",
+  "agent": "claude-opus-5-5",
+  "date": "2027-01-01",
+  "picked": "chosen"
+}

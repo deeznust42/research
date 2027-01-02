@@ -1,0 +1,71 @@
+{
+  "paper": "W4295832136",
+  "check": "usefulness",
+  "result": "scored",
+  "summary": "Gives measured accuracy, size, FLOPs, energy and latency for 27 iteratively pruned versions of an FCN biomass segmenter, plus an architecture in which UAV biomass estimates are checked against farmer and processing-plant declarations by smart contracts. The pruning percentages recompute exactly from the figures. The blockchain, 6G and UAV-flight parts are proposed only, never implemented or measured; no data, code or contract is shared; and the stated base complexity of 125 GFLOPS does not match the figures, whose FLOPs axis tops out at 222 megaFLOPS.",
+  "tests": {
+    "new": { "answer": "partly", "why": "The closest earlier work, NestDNN (MobiCom 2018), already derives a family of pruned models and selects one at runtime from available resources on mobile vision devices, and l1-norm filter ranking comes from Li et al. 2017; neither is cited. What is added is the measured 27-model roadmap for an FCN biomass segmenter and the UAV-plus-blockchain auditing architecture." },
+    "matters": { "answer": "partly", "why": "Farmers, processing plants and regulatory authorities are named as users and a documented traceability need is cited (the horse meat scandal, reference [12]), but what is actually measured is a pruning trade-off curve that would not change what any of those groups do." },
+    "proven": { "answer": "partly", "why": "The pruning claims hold and recompute from the figures, but the headline architecture is not tested: no blockchain or smart contract is implemented, no UAV flight or model swap is performed, and the biomass segmentation accuracy is never given as an absolute number with a dataset size, split or metric." },
+    "open": { "answer": "no", "why": "No data link, code link, repository, smart contract or availability statement appears anywhere; the training images are described only as a dataset obtained from reference [13], so someone outside the group has nothing to download today." },
+    "clean": { "answer": "partly", "why": "All 15 references were found and the paper is not retracted, and the pruning percentages match the figures to a fraction of a point; but the stated base complexity of 125 GFLOPS is about 500 times the figures' own FLOPs scale, and the 640 pJ per MB DRAM figure makes the memory term of the energy model vanish." }
+  },
+  "evidence": [
+    {
+      "quote": "we propose an architecture based on the combination of unmanned aerial vehicles (UAVs), AI and blockchain for agricultural supply-chain management with the purpose of ensuring traceability, transparency, tracking inventories and contracts",
+      "where": "Abstract, page 1",
+      "note": "The main claim. Of this, only the model compression part is measured."
+    },
+    {
+      "quote": "approximately 125 GFLOPS, and consumes 513 megabytes (MBs) of memory when deployed",
+      "where": "Section IV-A-1, page 4",
+      "note": "Fig. 3(b) plots the same model with a megaFLOPS axis: 222 at p=0.1, itr=1. The paper's own rule of 2.3 pJ per FLOP gives 222e6 x 2.3 pJ = 0.511 mJ, which is the 0.51 mJ bar plotted in Fig. 4(a); 125 GFLOPS would give about 233 mJ. The 513 MB does fit Fig. 3(a), whose largest point is about 482 MB."
+    },
+    {
+      "quote": "we assume that retrieving 1MB of data from DRAM consumes 640 pJ",
+      "where": "Section V, page 6",
+      "note": "482 MB x 640 pJ = 0.00031 mJ, about 1/1600 of the 0.51 mJ plotted for the same model, so Fig. 4(a) is the FLOPs term alone. Checked at six points of Fig. 3(b) and Fig. 4(a): 222, 180, 142, 185, 155 and 83 megaFLOPS give 0.511, 0.414, 0.327, 0.426, 0.357 and 0.191 mJ against plotted 0.51, 0.41, 0.33, 0.42, 0.355 and 0.19."
+    },
+    {
+      "quote": "we achieve 54% reduction in FLOPS, and 51% reduction in model size at itr=3 and p=0.2 as compared to itr=1 and p=0.2",
+      "where": "Section V-B, page 6",
+      "note": "Read off the rendered Fig. 3: model size 393 to 192 MB is 51.1 percent, FLOPs 180 to 83 is 53.9 percent. Both match. The 98 percent size reduction at itr=3, p=0.9 also fits the stated 513 MB base."
+    },
+    {
+      "quote": "Proposed Approach        6.18 %     31.28 %    29.48 %",
+      "where": "Table I, page 6",
+      "note": "Fig. 3 shows the same method doing better than this: at p=0.2, itr=3 the FLOPs fall from 180 to 83 megaFLOPS (54 percent) for about 4 points of accuracy, while the table reports 6.18 percent accuracy lost for 31.28 percent of the FLOPs. The pruning setting behind the table is not stated."
+    },
+    {
+      "quote": "The unpruned model had approximately 107 ms of latency",
+      "where": "Section V-B-2, page 7",
+      "note": "Fig. 5 plots about 98 ms at p=0.1, itr=1 on the stated OpenStack VM, while Fig. 4(b), also labelled Inference time (ms) over the same grid, plots 20 ms at that point; the device behind Fig. 4(b) is not named. Read on the rendered pages."
+    },
+    {
+      "quote": "We fine tune the network on a dataset obtained from [13] after performing data augmentation techniques such as scaling, contrast transformation, mirroring, and rotation.",
+      "where": "Section V-A, page 6",
+      "note": "This is the whole description of the data. A search of the PDF text for http, www, github, doi, available and code returns no data or code link, no repository and no availability statement, and no smart contract code is given, so there was no link to try."
+    },
+    {
+      "quote": "motivate the idea of iterative pruning to provide multiple task-specific models with various complexities and accuracy",
+      "where": "Abstract, page 1",
+      "source_url": "https://arxiv.org/abs/1810.10090",
+      "source_quote": "NestDNN enables each deep learning model to offer flexible resource-accuracy trade-offs. At runtime, it dynamically selects the optimal resource-accuracy trade-off for each deep learning model to fit the model's resource demand to the system's available runtime resources.",
+      "note": "An earlier paper from 2018 on the same idea for mobile vision devices, reached through a search for the closest earlier work. It is not among the 15 references."
+    },
+    {
+      "quote": "Smart-contract involves limited number of mathematical computations and the implementation complexity is thus reasonable. However, it would induce an additional delay, which we intend to investigate in our future work.",
+      "where": "Section IV-B, page 5",
+      "note": "The blockchain half of the architecture is described but never built or measured."
+    },
+    {
+      "quote": "we have not considered the effects of the mobility, which in reality will affect the battery power and communication link of the UAV with the cloud",
+      "where": "Remark, Section V, page 7",
+      "note": "No UAV is flown: the latency numbers come from a virtual machine with 2 CPUs and 4 GB of RAM."
+    }
+  ],
+  "looked_at": "Full text, Table I and all five figures, with pages 6 and 7 rendered and read as images; the FLOPs, energy, model-size, latency and percentage claims recomputed in Python against points read off Figs. 3, 4 and 5; all 15 references looked up in Crossref or arXiv, all found; a retraction check on the DOI in Crossref, none; 8 distinctive sentences searched in Europe PMC full text and Crossref with no matching text found, which is a weak check here because Europe PMC holds open-access full text only and this paper's field is mostly outside it; three related earlier papers read, including the NestDNN abstract. The paper contains no data or code link, so none could be tried. No web search was used.",
+  "agent": "claude-opus-5-5",
+  "date": "2027-01-01",
+  "picked": "chosen"
+}

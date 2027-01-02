@@ -1,0 +1,71 @@
+{
+  "paper": "W1991300384",
+  "check": "usefulness",
+  "result": "scored",
+  "summary": "Gives explicit Weinhold, Ruppeiner and geometrothermodynamic (GTD) metrics and curvature formulas for the charged rotating BTZ black hole; every formula reproduced here by recomputation. What is missing: the GTD curvature also diverges at r+ = 1, a point where temperature and heat capacity can both be finite and positive, so the claim of a description free of inconsistencies is not fully shown. The metric in Eqs. (37) and (39) is printed with l-squared where the mass function gives J-squared, and Eqs. (10) and (11) drop a square on the charge.",
+  "tests": {
+    "new": { "answer": "partly", "why": "The same GTD recipe as Quevedo and Sanchez 2009 (PRD 79, 024012, cited as [23], neutral BTZ) with charge and rotation added; Wei 2009 (PRD 80, 024029) had already computed the Ruppeiner curvature of the charged BTZ black hole and is not cited. The reversal it reports, Weinhold regular when charged but singular when neutral and Ruppeiner the other way round, is still a result nobody had." },
+    "matters": { "answer": "yes", "why": "Researchers on thermodynamic geometry of black holes need test cases: the paper cites the field's own contradictory results (Weinhold finds no Kerr transition, Ruppeiner does; BTZ curvature flat in [19-21] but curved in [23]), and supplies explicit metrics and curvatures for a solution with both charge and rotation that others can check against." },
+    "proven": { "answer": "partly", "why": "The curvature computations hold (I rederived Eqs. (25), (27), (30), (38) and (40) numerically from the metrics), but the GTD curvature has a third singularity at r+ = 1 that the paper cannot tie to any phase transition, and for other parameter values that point sits inside the stable, positive-temperature region, so the abstract's claim of a consistent description is stronger than what is shown." },
+    "open": { "answer": "na", "why": "A pure theory paper: no data, code or materials to share. Everything needed to repeat it is in the text, and the free preprint at arXiv:1101.2722 returns HTTP 200." },
+    "clean": { "answer": "partly", "why": "Every number and formula I could recompute agrees (heat capacity, extremal radius, mass at extremality, all four curvature scalars, and the quoted values 1.79 and 0.0527), and twelve references exist with no retraction; the slips are printed ones: l-squared for J-squared in Eqs. (37) and (39), a missing square on Q in Eqs. (10) and (11), a stray prefactor in Eq. (11), and one reference year." }
+  },
+  "evidence": [
+    {
+      "quote": "In contrast, the Legendre invariance imposed on the metric in GTD allows one to describe the CR-BTZ black holes and their limiting cases in a consistent and invariant manner.",
+      "where": "Abstract, page 1",
+      "note": "The main claim of the paper."
+    },
+    {
+      "quote": "The above observations demonstrate that the CR-BTZ black hole is a completely stable thermodynamic system with no phase transition structure.",
+      "where": "Section II, page 7",
+      "note": "Recomputed C = T/(dT/dS) from Eq. (16): C = S(S^4 - 4*pi^3*l^2*Q^2*S^2 - 64*pi^4*l^2*J^2)/(S^4 + 4*pi^3*l^2*Q^2*S^2 + 192*pi^4*l^2*J^2), exactly Eq. (18), and with S = 4*pi*r+ exactly Eq. (19). Denominator is positive for all real parameters, so there is no divergence."
+    },
+    {
+      "quote": "The third singularity located at ln r+ = 0 can be interpreted as a critical point that is not determined by the heat capacity (19). In fact, at r+ = 1 the second derivative of the mass",
+      "where": "Section IV, pages 14-15",
+      "note": "Set l = 1, J = 0.5, Q = 0.1. Then Eq. (12) gives T(r+=1) = 0.1480 and Eq. (19) gives C(r+=1) = 9.773, both finite and positive, and the zero-temperature radius is 0.504, so r+ = 1 lies well inside the stable region. Computing the Ricci scalar of the metric of Eq. (37) by finite differences at r+ = 1.1, 1.05, 1.02, 1.01 gives -10.9, -44.0, -278, -1119, i.e. a divergence at r+ = 1 with no phase transition there by the paper's own criterion."
+    },
+    {
+      "quote": "The corresponding thermodynamic curvature turns out to be nonzero and is given by",
+      "where": "Section IV, page 14, introducing Eq. (38)",
+      "note": "Eq. (38) with its D1, D2, N0, N1 reproduces my finite-difference Ricci scalar of the Eq. (37) metric to six digits (r+ = 0.6: 0.12560; 1.3: 2.32863; 2.2: -1.45152; 3.0: -0.046146; Q = 2, J = 1, l = 1), up to one overall sign convention used consistently through Eqs. (25), (38) and (40)."
+    },
+    {
+      "quote": "24π 2 l2",
+      "where": "Eq. (37), page 13 and Eq. (39), page 15 (read on the rendered pages)",
+      "note": "The bracket of Eqs. (37) and (39) is the second derivative of M from Eq. (15), which is 1/(8*pi^2*l^2) + 24*pi^2*J^2/S^4 + pi*Q^2/(2*S^2), as Eq. (24) prints correctly; l^2 there is also dimensionally wrong beside J^2. Using J^2 reproduces Eqs. (38) and (40) exactly; using l^2 gives 0.01447 instead of 0.02964 at S = 30, J = 1, l = 1, so the printed metric does not give the printed curvature."
+    },
+    {
+      "quote": "with the corresponding angular velocity on the horizon",
+      "where": "Section II, page 5, introducing Eq. (11) (equations read on the rendered page)",
+      "note": "Eqs. (10) and (11) print (pi/2)Q ln(r+) where solving Eq. (9) for J gives (pi/2)Q^2 ln(r+); Eq. (11) also prints Omega = 2 r+^2 dM/dJ while the next equality, Omega = J/(2 r+^2), is dM/dJ itself. Downstream results use the correct forms."
+    },
+    {
+      "quote": "At the value r+ ≈ 1.79 (with l = 1, J = 1, Q = 2), at which the temperature",
+      "where": "Section III, page 9",
+      "note": "Checked: 4r^4 - pi*l^2*Q^2*r^2 - l^2*J^2 = 0 gives r+ = 1.7942, and Eq. (25) at r+ = 1.79 gives 0.05277, matching the quoted 0.0527. Eq. (25) also changes sign at r+ = 0.185 and r+ = 2.40, matching the intervals quoted in the same paragraph."
+    },
+    {
+      "quote": "A straightforward calculation shows that the curvature of this metric vanishes identically",
+      "where": "Section III, page 11",
+      "note": "Confirmed: Eq. (30) equals the Hessian of S(M,J) from Eq. (29) to six digits at (M,J) = (2,1), (3,1.5), (5,2) and for l = 0.5, 1, 2, and its Ricci scalar computed numerically is 1e-7 or smaller, i.e. zero, against metric components of order 1."
+    },
+    {
+      "quote": "In the present work we investigate the Weinhold and Ruppeiner geometries of charged",
+      "where": "Section I, page 4",
+      "source_url": "https://doi.org/10.1103/PhysRevD.80.024029",
+      "source_quote": "The Ricci curvature scalar associated with the Ruppeiner thermodynamic metric is calculated, which suggests also that the effective spatial dimension of the charged BTZ black hole is one.",
+      "note": "Wei 2009, 'Thermodynamic critical and geometrical properties of charged BTZ black hole', PRD 80, 024029, is the closest earlier paper on the charged case and is not in the reference list; abstract read through the INSPIRE-HEP record for that DOI. This is a gap in coverage of earlier work, not matching text."
+    },
+    {
+      "quote": "41, 1313(1977)",
+      "where": "Reference [4], page 17",
+      "note": "Crossref gives Rep. Prog. Phys. 41, 1313 as 1978 (10.1088/0034-4885/41/8/004), which is also how the same item is dated in reference [30]. A date typo in one reference."
+    }
+  ],
+  "looked_at": "Full text of all 19 pages, with pages 5, 9, 13, 14 and 15 re-read as rendered images because the equations come out garbled in the extracted text. Recomputed in Python: Eqs. (9)-(22) by hand-checked algebra, and the Ricci scalars of the metrics in Eqs. (24), (26), (30), (37) and (39) by finite differences (validated against the unit sphere, R = 2), compared with the printed Eqs. (25), (27), (38) and (40). Eight distinctive sentences searched with the local tool; Europe PMC indexes open-access full text only and does not cover gr-qc, so those empty results are not evidence of originality. Word-run comparison against the full text of the closest cited paper (arXiv:0811.2524) found a longest shared run of 24 words of formalism boilerplate by a shared author, below any threshold. Twelve references looked up in Crossref, all found; retraction checked in Crossref, none. Three related papers: arXiv:0811.2524 read in full, Wei 2009 and Akbar and Siddiqui 2007 from their records and abstracts. No data or code links exist to try; the arXiv copy returns HTTP 200. No WebSearch calls used.",
+  "agent": "claude-opus-5-5",
+  "date": "2027-01-01",
+  "picked": "chosen"
+}

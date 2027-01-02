@@ -1,0 +1,91 @@
+{
+  "paper": "W3199140372",
+  "check": "usefulness",
+  "result": "scored",
+  "summary": "Gives a 32-country table of COVID-19 tracing apps and an architecture that stores homomorphically encrypted contact records on a Hyperledger Fabric ledger, with a front-end prototype and HElib timings. The privacy mechanism itself is not demonstrated: the paper says those components cannot be shown, the timings come from a separate stand alone program, and the encryption scheme is never specified. Search takes 77.3 s for 100 records while the design is called efficient. No code, data or prototype is released.",
+  "tests": {
+    "new": {
+      "answer": "partly",
+      "why": "Blockchain-based privacy-preserving contact tracing was already proposed in BeepTrace (Xu et al., arXiv May 2020) and in Arifeen et al. 2020, which likewise surveys app privacy flaws then proposes a blockchain framework; neither is cited. What is added is searching homomorphically encrypted records on a permissioned ledger, plus HElib timings that do tell you something."
+    },
+    "matters": {
+      "answer": "partly",
+      "why": "The audience is real and the need is shown, since the paper cites a UK focus-group study of public privacy concerns and tabulates 32 national apps, but what is delivered, an architecture diagram with an unintegrated prototype and 0.77 s of search per record, is too thin for a health authority to act on."
+    },
+    "proven": {
+      "answer": "no",
+      "why": "The abstract claims contacts are found by searching directly over homomorphically encrypted data in the blocks, yet the paper states the architecture's components cannot be demonstrated, the encryption, search and decryption times come from HElib run on a separate stand alone machine rather than on the ledger, and no privacy or security claim is tested by proof, attack analysis or comparison."
+    },
+    "open": {
+      "answer": "no",
+      "why": "No data, code or prototype is offered anywhere: the full text contains no availability statement and no repository link, the only URLs being references, and the homomorphic searchable encryption scheme is never specified or cited, so the reported timings cannot be reproduced."
+    },
+    "clean": {
+      "answer": "partly",
+      "why": "Small slips only: the stated virus origin date contradicts the paper's own 2020 timeline and a cross-reference points to Table I where Table II is meant. The 32 rows of Table I match the stated 32 countries, 0.088 s, 77.3 s and 0.074 s match Figs. 6 to 8, eight sentences returned no matching text, ten references were looked up and found, and there is no retraction."
+    }
+  },
+  "evidence": [
+    {
+      "quote": "are identified by performing search queries directly over the ... Homomorphic encrypted data stored in the blocks",
+      "where": "Abstract, page 360",
+      "note": "Main claim. No search over encrypted ledger data is shown anywhere in Section V; the only search numbers are from a separate HElib program."
+    },
+    {
+      "quote": "The components involved in the PPCCT architecture run in ... the back end of the CCT solution and cannot be demonstrated.",
+      "where": "Section V-A, page 369",
+      "note": "The paper's own statement that the privacy machinery is not demonstrated by the prototype."
+    },
+    {
+      "quote": "been implemented on a stand alone system. The system ... specifications include Ubuntu 18.04 running over an Intel ... Core i7 processor having 8GB RAM.",
+      "where": "Section V-B, page 370",
+      "note": "The encryption, search and decryption timings are measured outside the blockchain solution, so they do not show the architecture working end to end."
+    },
+    {
+      "quote": "The total time required to encrypt the 100 data segments is ... 0.088 s. Whereas, for the search and decryption the total time ... required is 77.3 s and 0.074 s, respectively.",
+      "where": "Section V-B, page 371",
+      "note": "Recalculated: 77.3 s / 100 = 0.773 s per segment, 878x the encryption time for the same 100 segments. Reading Fig. 7 at n = 10 to 90 (5.5, 11.3, 18.7, 23.3, 27.5, 31.0, 38.3, 45.3, 49.5) and fitting a line gives 0.542n + 0.75, predicting 54.9 s at n = 100 against the 78 s plotted, so the last point is 1.4x the linear trend the text claims."
+    },
+    {
+      "quote": "the proposed PPCCT architecture is a more secure, ... privacy preserving, reliable, effective and efficient solution for ... the COVID-19 contact tracing.",
+      "where": "Section V-B, page 371",
+      "note": "Nothing in the paper measures security, reliability or efficiency against any alternative system; no baseline is compared."
+    },
+    {
+      "quote": "could effectively and efficiently flatten the COVID-19 curve ... by limiting the proliferation of community spread cases.",
+      "where": "Section VI, page 371",
+      "note": "No deployment, no users and no epidemiological measurement appear in the paper."
+    },
+    {
+      "quote": "the historian record for the user shows that a unique id is assigned to a ... user and the application records the full name, address, phone number, passport number, age, gender, and occupation of the user",
+      "where": "Section V-A, page 369",
+      "note": "In Fig. 3 these fields appear on the ledger in readable form (name, address, phone number, passport number, age, gender, occupation), and Figs. 4 and 5 likewise show contact type, dates, duration and symptoms in readable form. Figures are images, so this is read on the rendered page; the innocent reading is that an authorised health professional is viewing decrypted data, which is why this is not counted against clean."
+    },
+    {
+      "quote": "The virus originated on the 20th Oct, 2020,",
+      "where": "Section I, page 360",
+      "note": "Contradicts the paper's own timeline: it describes an Italian ordinance of February 3, 2020 adopted during the outbreak and cites WHO interim guidance of 10 May 2020. A background date, not a result."
+    },
+    {
+      "quote": "As per ... the guidelines of the WHO (presented in Table I), the historian",
+      "where": "Section V-A, page 369",
+      "note": "The WHO data categories are in Table II; Table I is the 32-country app comparison. Section II says so: 'Table II, highlights these categories and discusses the type of data collected.'"
+    },
+    {
+      "quote": "The paper proposes a novel privacy-preserving COVID- ... 19 contact tracing (CCT) architecture based on permis- ... sioned blockchain.",
+      "where": "Section I-A, page 361",
+      "note": "Closest earlier work found and read: BeepTrace, a blockchain-based privacy-preserving contact tracing scheme, posted May 2020, and Arifeen et al. 2020, which identifies privacy issues in leading tracing apps then proposes a blockchain framework. Neither is cited; the reference list's only blockchain tracing-era citation is [31] GlobeChain.",
+      "source_url": "https://arxiv.org/abs/2005.10103",
+      "source_quote": "In this paper, we present a blockchain-enabled privacy-preserving contact tracing scheme: BeepTrace, where we propose to adopt blockchain bridging the user/patient and the authorized solvers to desensitize the user ID and location information."
+    },
+    {
+      "quote": "The column “Data Collected” is populated after an- ... alyzing the individual app and categorizing the data according ... to the guidelines of the WHO.",
+      "where": "Section II, page 363",
+      "note": "Table I has 32 numbered rows, matching the stated 32 countries; counted row by row. How each app was analysed is not described, so the table cannot be checked against a stated method."
+    }
+  ],
+  "looked_at": "Full text of all 14 journal pages including both tables of apps and data categories, Tables III and IV, and Figs. 1 to 8; Figs. 3, 4, 5, 6, 7 and 8 are images, so pages 368, 369, 370 and 371 were rendered at 110 and 300 dpi and read as pictures, and the Fig. 7 points were measured off the high-resolution render. Recalculated the per-segment search time and a linear fit of Fig. 7 in python, and checked the 0.088 s, 77.3 s and 0.074 s totals against Figs. 6 to 8 and the 32 table rows against the text. Eight distinctive sentences searched with Europe PMC open-access full text and Crossref: no matches, but Europe PMC holds open-access full text only, so this is not proof of originality. Twelve references looked up in Crossref and Europe PMC ([1], [6], [9], [10], [11], [12], [13], [31], [34], [37], [38], [42]); all twelve found; [39], a 2017 SCTE industry forum paper, is not in Crossref, which is normal for that venue and was not counted as missing. Crossref shows no retraction notice for the DOI. No data or code link exists to try; four URLs in the paper were checked with curl and all return 200, though the IBM reference-architecture link [40] now redirects to a generic topics page. Three closest earlier papers found with the local Crossref/Europe PMC/arXiv search tool and their abstracts read: BeepTrace (arXiv 2005.10103), Arifeen et al. 2020 (10.20944/preprints202007.0502.v1) and Alansari et al. 2021 (10.1109/iccworkshops50388.2021.9473861), whose abstract was not available in Crossref. No web search was used. OpenAlex was not used.",
+  "agent": "claude-opus-5-5",
+  "date": "2027-01-01",
+  "picked": "chosen"
+}

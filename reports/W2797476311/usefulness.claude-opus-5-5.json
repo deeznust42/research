@@ -1,0 +1,89 @@
+{
+  "paper": "W2797476311",
+  "check": "usefulness",
+  "result": "scored",
+  "summary": "Gives a Matlab study of home appliance scheduling that wraps an optimal stopping rule threshold around GA, TLBO and firefly search, with parameter tables and pseudocode for each hybrid. The chance constrained optimization in the title is only two deterministic power bounds and never reaches the results. The cost reduction percentages equal 100 minus the cost column, so they do not follow from the unscheduled baselines the text gives; one refrigerator cost that is called a 17% reduction is higher than the stated unscheduled cost. No data or code.",
+  "tests": {
+    "new": {
+      "answer": "no",
+      "why": "The closest earlier papers are its own references: Yi et al. 2013 (ref 14, optimal stopping rule for residential demand response), Rasheed et al. 2016 (ref 15, source of Equation 5) and Javaid et al. 2017 (ref 1, the same RTP controller already hybridising GA with BPSO); swapping which metaheuristic carries the OSR threshold is the one change, and the hybrid rows largely reproduce OSR's numbers."
+    },
+    "matters": {
+      "answer": "partly",
+      "why": "Residential consumers and utilities running demand response are a plausible audience, and the paper argues the need, but the study is three appliances with an assumed uniform price in [0.01, 0.02] $/kWh and the multi home tables are exact multiples of the single home row, so nobody would act differently on it."
+    },
+    "proven": {
+      "answer": "no",
+      "why": "Chance constrained optimization is in the title, the abstract, the keywords and the contribution list, but Section 4.6 states only two fixed power bounds with no probability, distribution or confidence level, and the words chance, probability and uncertainty appear nowhere in the simulation results, the feasible region section or the conclusion."
+    },
+    "open": {
+      "answer": "no",
+      "why": "There is no data link, no code link and no availability statement anywhere in the paper, and the inputs needed to repeat it are not given: the hourly energy profile exists only as Figure 3, the price realisation is not given, and Equation 1 adds electricity cost to waiting time with no weighting or units."
+    },
+    "clean": {
+      "answer": "no",
+      "why": "The reduction percentages in Tables 6-8 equal 100 minus the cost column, which contradicts the unscheduled baselines given in the text; the refrigerator's 82.4841 is called a 17% reduction although the text puts the unscheduled cost at $72.2305, and two consecutive sentences give the cloth dryer's unscheduled cost as $232.79 and $224.6."
+    }
+  },
+  "evidence": [
+    {
+      "quote": "In addition, chance-constrained optimization is used to ensure the scheduling of appliances while considering the uncertainties of a load hence smoothing the load curtailment.",
+      "where": "Abstract, page 1",
+      "note": "This is the main claim that the title also carries. Nothing in Sections 6, 7 or 8 reports a chance constrained result."
+    },
+    {
+      "quote": "It defines upper and lower bound limits for power as a power constraint and appliance capacity cannot exceed the maximum load limit of an appliance.",
+      "where": "Section 4.6 CCO Problem, page 11",
+      "note": "The whole CCO formulation is Equations 7 and 8, Px,min <= Px <= Px,max and Pload <= Pload,max. These are deterministic bounds with no probability level, so the abstract's uncertainty claim is not tested."
+    },
+    {
+      "quote": "The unscheduled cost acquired by the refrigerator is $72.2305.",
+      "where": "Section 6.1, page 17",
+      "note": "Table 8 gives the refrigerator OSR cost as 82.4841 and calls it a 17% reduction. 82.4841 is larger than 72.2305, so relative to the stated baseline it is a 14.2% increase, not a 17% reduction. Read on the rendered page 17."
+    },
+    {
+      "quote": "0.0033 82.4841 17 7.3125",
+      "where": "Table 8, page 18",
+      "note": "Across Tables 6-8 the reduction column equals 100 minus the cost column to four decimals in 16 rows (29.7418 -> 70.2582, 37.8458 -> 62.1542, 64.4998 -> 35.5002, 82.4841 -> 17.5159), which only holds if the unscheduled cost is 100, not $232.79 or $72.2305."
+    },
+    {
+      "quote": "The yearly unscheduled load cost of the cloth dryer (OSR-TLBO) is $232.79. The yearly unscheduled load cost of the cloth dryer is $224.6.",
+      "where": "Section 6.2, page 20",
+      "note": "Two consecutive sentences give two different unscheduled costs for the same appliance. Section 7 then puts the cloth dryer's unscheduled optimum cost at $240.00. Read on the rendered page 20."
+    },
+    {
+      "quote": "20 1702.22 1430 42",
+      "where": "Table 11, page 23",
+      "note": "Waiting time for OSR-TLBO is 7.3 h at 1 home, 1430 at 20 homes, 360 at 50, 720 at 100 and 1460 at 200. Every other block scales linearly (OSR-GA: 7.3125, 146, 365, 720, 1400.5), so 1430 at 20 homes cannot be right; 20 x 7.3 = 146. Read on the rendered page 23."
+    },
+    {
+      "quote": "This equation is taken from [15].",
+      "where": "Section 4.4 Threshold, page 11",
+      "note": "The OSR threshold, Equation 5, comes from Rasheed et al. 2016 (doi 10.1002/er.3588), the OSR scheduling idea from Yi et al. 2013 (doi 10.1109/tsg.2012.2225155), and the three-appliance RTP controller with a metaheuristic hybrid from Javaid et al. 2017 (doi 10.1016/j.scs.2017.06.009). What is added is which search routine carries the same threshold."
+    },
+    {
+      "quote": "Proposed novel hybridization techniques: OSR-GA, OSR-TLBO and OSR-FA",
+      "where": "Section 1, contribution list, page 3",
+      "note": "In Table 8 the OSR-GA row at 0.0033 (82.4841, 7.3125 h) and the OSR-FA row at 0.0089 (82.4841) repeat the OSR rows exactly, and in Table 6 OSR-GA gives 29.7418 against OSR's 29.7400, so the hybrids mostly return the OSR result."
+    },
+    {
+      "quote": "The simulations are done in Matlab and the results verify that proposed algorithms",
+      "where": "Section 8 Conclusions, page 26",
+      "note": "No data link, code link or availability statement appears anywhere in the paper; the only artefacts are Tables 2-5 and three pseudocode blocks whose captions are swapped relative to their sections (Algorithm 2 is captioned OSR-FA inside the OSR-TLBO subsection and Algorithm 3 is captioned OSR-TLBO inside the OSR-FA subsection)."
+    },
+    {
+      "quote": "When the priority of the refrigerator is low 0.0033 TLBO, GA, FA and OSR-FA have reduced the cost by 17%, 13% and",
+      "where": "Section 6.3, page 23",
+      "note": "Four techniques are named and three percentages follow. The same paragraph gives the dishwasher OSR delay as 30.5 h where Table 7 gives 0.5555, and Section 6.2 gives the cloth dryer TLBO delay as 12.4 h where Table 6 gives 2.4091. Read on the rendered page 23."
+    },
+    {
+      "quote": "Population Size 24 App 3 Max It 10 Varmin 10 Varmax 10 Gamma 1 Beta 2 Alpha 0.2",
+      "where": "Table 4, page 16",
+      "note": "Varmin and Varmax are both 10, so the firefly search range is a single point; the TLBO table (Table 3) gives no iteration count at all. Secondary slips, listed for completeness."
+    }
+  ],
+  "looked_at": "Full text of the 30-page PDF including all 11 tables, 14 figures, the nomenclature and all 41 references; pages 17, 20 and 23 re-read as rendered images to confirm the table figures. Recalculated all 42 cost-reduction rows in Tables 6-8 in Python against the stated unscheduled baselines and against 100 minus the cost column, and checked the linear scaling of Tables 9-11. Searched 8 distinctive sentences with Europe PMC open-access full text and Crossref: no matches, but Europe PMC holds open-access full text only, so this is not proof the text is original and no no was given on that basis. Looked up 11 references in Crossref: all 11 exist. Checked Crossref update-to for 10.3390/en11040888: no retraction. Searched Crossref, Europe PMC and arXiv for the closest earlier work on OSR, TLBO and GA appliance scheduling. No data or code link exists in the paper, so there was nothing to try with curl. WebSearch was not used.",
+  "agent": "claude-opus-5-5",
+  "date": "2027-01-01",
+  "picked": "chosen"
+}
