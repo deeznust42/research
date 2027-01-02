@@ -1,0 +1,101 @@
+{
+  "paper": "W4385281851",
+  "check": "usefulness",
+  "result": "scored",
+  "summary": "Gives a self-similar bvp4c solution for a second-grade fluid over a porous rotating disk under velocity, thermal and concentration slip, with tables of torque, Nusselt and Sherwood numbers that reproduce earlier no-slip results to five decimals. The abstract and conclusions state the slip findings the wrong way round: they say wall slip raises the torque and thermal slip improves cooling, while Table 3 shows the torque magnitude falling 67% and Nu falling 70%. An earlier paper on slip flow of a second-grade fluid over a rotating disc is not cited.",
+  "tests": {
+    "new": { "answer": "no", "why": "Ref. [36] did the no-slip second-grade rotating disk, ref. [32] by the same group did this same partial-slip treatment for a Reiner-Rivlin disk, and Mahmood et al. (2016) published slip flow of a second-grade fluid over a rotating disc; one model was swapped into a known recipe and the outcome repeats theirs." },
+    "matters": { "answer": "partly", "why": "The audience is only gestured at through a list of industries, with no practitioner group named and no cited need, but the validation tables do give other people working on rotating-disk similarity solutions benchmark numbers for the slip case." },
+    "proven": { "answer": "partly", "why": "Tables 1 and 2 do validate the solver against Ariel [27] and the earlier homotopy results, and the internal checks hold, but the abstract's claim that the method succeeds where an earlier one could not is never tested, and the headline directions for slip are stated against the paper's own tables." },
+    "open": { "answer": "partly", "why": "There is no code, no mesh size, no initial guesses and no domain truncation, and the data statement says nothing was used, so a reader has to rebuild the solver from the printed equations, one of which does not match the equation it comes from." },
+    "clean": { "answer": "no", "why": "The abstract and the conclusions say wall slip raises the torque and that thermal slip improves the cooling rate, while Table 3 and Section 4 of the same paper show the torque magnitude falling from 0.99510 to 0.32994 and Nu falling from 1.00694 to 0.29917; fourteen references were looked up and all exist, and there is no retraction." }
+  },
+  "evidence": [
+    {
+      "quote": "The current study is the first to investigate the slip flow of a second-grade fluid over a rotating disk, as no prior reports have addressed this particular topic.",
+      "where": "Section 1, Introduction",
+      "source_url": "https://doi.org/10.5897/ijps2016.4460",
+      "source_quote": "Slip flow of a second-grade fluid past a lubricated rotating disc is studied.",
+      "note": "Mahmood, Sajid, Ali and Javed, Int. J. Phys. Sci. 11(8) 96-103 (2016), seven years earlier, solves slip flow of a second-grade fluid over a rotating disc and reports the same direction of effect; it is not cited here."
+    },
+    {
+      "quote": "The slip action of the surface is also predicted to raise the torque required by the disk.",
+      "where": "Abstract, last sentence",
+      "note": "Table 3 holds the opposite: with K=0.1, M=0.6 and Pr=10 fixed, the torque coefficient goes from -0.99510 at the no-slip value to -0.32994 at the largest slip, a fall of 67% in magnitude."
+    },
+    {
+      "quote": "−0.99510 ... −0.32994",
+      "where": "Table 3, velocity slip rows (beta = 0 and beta = 2)",
+      "note": "(0.99510 - 0.32994) / 0.99510 = 0.6684, so the torque needed falls by 67% as the wall slip parameter rises from 0 to 2, against the abstract and the conclusions."
+    },
+    {
+      "quote": "Slip action of the surface also adds to the driving torque.",
+      "where": "Section 5, Major outcomes of the research",
+      "note": "The same conclusion list as the abstract, and again the reverse of Table 3's velocity slip rows."
+    },
+    {
+      "quote": "Table 3 demonstrates that wall slip declines the resisting torque and deteriorates heat transfer rate at the wall to a considerable extent.",
+      "where": "Section 4, discussion of Table 3",
+      "note": "The first half agrees with Table 3 and contradicts the abstract. The second half does not: in the same velocity slip rows Nu rises from 0.48114 to 0.60158, 25% higher with slip than without."
+    },
+    {
+      "quote": "0.48114 ... 0.60158",
+      "where": "Table 3, Nu column, velocity slip rows (beta = 0 and beta = 2)",
+      "note": "(0.60158 - 0.48114) / 0.48114 = 0.2503, an increase of 25%, where the sentence quoted above says the heat transfer rate at the wall deteriorates considerably."
+    },
+    {
+      "quote": "Thermal/concentration slip parameter is beneficial in improving cooling/mass transfer rate of the surface/disk.",
+      "where": "Section 5, Major outcomes of the research",
+      "note": "Table 3 gives Nu = 1.00694 at thermal slip 0 and 0.29917 at thermal slip 2, a 70% fall, and Table 4 gives Sh = 0.44460 at concentration slip 0 and 0.19473 at 1.2, a 56% fall."
+    },
+    {
+      "quote": "This thinned boundary layer improves heat transfer rate between the fluid and the solid surface.",
+      "where": "Section 4, discussion of Fig. 5(c)",
+      "note": "Same claim about thermal slip, and the same Table 3 column falls from 1.00694 to 0.29917 as that slip grows."
+    },
+    {
+      "quote": "The resisting torque experiences around 21% increase as the elasticity parameter K grows from 0 (representing Newtonian cases) to 1 (representing non-Newtonian cases), when the other parameters were kept fixed. ... the Nusselt number (Nu) undergoes an approximate 13% increase as the elasticity parameter K rises from 0 to 1 for a specific set of other parameters",
+      "where": "Section 4, discussion of Table 3",
+      "note": "Table 3 covers K = 0.1 to 0.9 only, not 0 to 1. Over the rows given, torque goes 0.68071 to 0.81476 = 19.7%, and Nu goes 0.63272 to 0.69410 = 9.7%, not 13%. The two claims in the same paragraph about M, 40% and 37%, match Table 3 exactly (0.55996 to 0.78282 = 39.8%; 0.80789 to 0.50737 = 37.2%)."
+    },
+    {
+      "quote": "In contrast to a previously published work pertaining to the no-slip case, present numerical methodology gives accurate results for wide ranges of Prandtl number and elasticity parameter.",
+      "where": "Abstract",
+      "note": "No case is shown in which the earlier method fails. Table 2 instead lists the earlier homotopy values agreeing with the present ones to five decimals at eight of eleven rows, and no run at a large Prandtl number or elasticity parameter is compared."
+    },
+    {
+      "quote": "Table 1 demonstrates an excellent correlation between the current results and the computational findings provided by Ariel [27] and Burhan and Mustafa [36].",
+      "where": "Section 4, before Table 1",
+      "note": "Checked and it holds: at M = 2.0 Ariel gives 0.230559 and -1.442094 against 0.230560 and -1.442093 here. Table 1's own column head cites [37] where the caption cites [36]."
+    },
+    {
+      "quote": "0.53394 ... 0.20829",
+      "where": "Table 4, Sherwood number, thermophoresis rows (Sr = 0.1 to 0.5)",
+      "note": "A consistency check that passes: the five values fall in equal steps of 0.08141, 0.08141, 0.08141, 0.08142, which is what Eq. (11) being linear in Sr requires."
+    },
+    {
+      "quote": "Eqs. (16), (17), (18), (19) are inserted in MATLAB bvp4c code along with mesh size and the initial guesses.",
+      "where": "Section 3, Procedure for numerical solutions",
+      "note": "Neither the code, the mesh size, the initial guesses nor the far-field truncation is given. Read on the rendered equations, printed Eq. (16) carries +Y6 squared where Eq. (8) it comes from has minus g-prime squared, and it divides by 2K times Y1, which is undefined for the K = 0 and A = 0 rows of Tables 1 and 2."
+    },
+    {
+      "quote": "No data was used for the research described in the article.",
+      "where": "Data availability statement",
+      "note": "The governing equations, boundary conditions and every parameter value are printed, so a specialist could rebuild the solver, but nothing is offered to download."
+    },
+    {
+      "quote": "Revolving-disk systems are employed in various industrial settings including turbine engineering, chemical and food processing industries and others.",
+      "where": "Abstract, first sentence",
+      "note": "The nearest the paper comes to naming an audience. No practitioner group is named and no cited source is given for a need."
+    },
+    {
+      "quote": "the widely recognized generalized Newtonian models (such as power-law model [1], Carreau model [2] etc.) cover the shear thinning/thickening response",
+      "where": "Section 1, Introduction",
+      "note": "Reference 1 is Carreau's 1972 paper and reference 2 is Ostwald's 1929 one, so the two labels are the other way round. Reference 1 also gives volume 116 where the record is volume 16, and reference 2's title does not match the article at the volume and pages cited."
+    }
+  ],
+  "looked_at": "Full text, all four tables and the whole reference list from the Europe PMC JATS copy (PMC10407206); the figure images could not be fetched, so Figs. 1-7 were read through their captions and the surrounding text only. Recalculated in Python every percentage the paper claims from Tables 3 and 4, and the step sizes in Table 4. Nine distinctive sentences searched in Europe PMC open-access full text and Crossref, with no match outside this paper, which is not proof of originality since Europe PMC holds open-access full text only. Fourteen references looked up in Crossref; all exist. Retraction checked in Crossref update-to and Europe PMC: none. Four related-work searches, and the closest earlier paper found was downloaded and read. The 2023 companion paper by the same authors in Alexandria Engineering Journal is behind a block and was judged from its Crossref record alone. No WebSearch calls were used.",
+  "agent": "claude-opus-5-5",
+  "date": "2027-01-01",
+  "picked": "chosen"
+}

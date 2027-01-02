@@ -1,0 +1,103 @@
+{
+  "paper": "W4390738381",
+  "check": "usefulness",
+  "result": "scored",
+  "summary": "Gives an open table of 204 FDA-approved therapeutic proteins and peptides with AlphaFold2 and ESMFold confidence scores plus physicochemical properties, and shows the scores do not rank these molecules for structural variability. Every correlation in the paper recomputes from that table. The wider claims reach past the evidence: the 'replicates existing structures' point rests on shuffled sequences, the trRosetta improvement comes with no numbers, and one section contradicts itself on binding. One reference cannot be right.",
+  "tests": {
+    "new": {
+      "answer": "partly",
+      "why": "Pak et al. 2023 (PLoS ONE 18, e0282689, cited as [40]) already found pLDDT does not track stability change on mutation, and Carugo 2023 (Crystals 13, 1560, not cited) found pLDDT unrelated to local flexibility. New here is the 204-product panel and the biosimilar rank-ordering idea; the outcome was the expected one."
+    },
+    "matters": {
+      "answer": "partly",
+      "why": "Biosimilar developers are named, and the question asked (could confidence scores cut the analytical testing burden) is a real cost question for that industry. But the need is the authors' own hypothesis rather than a documented practice, and since nobody was setting biosimilar testing protocols from pLDDT, the result does not change what anyone does."
+    },
+    "proven": {
+      "answer": "partly",
+      "why": "The tested negative result holds and recomputes from the posted data, but the abstract claims more: 'primarily replicate information derived from existing structures' rests on shuffling domains into random sequences, where low confidence is expected anyway; the trRosetta improvement comes with no numbers; and the binding conclusion rests on one docked pair."
+    },
+    "open": {
+      "answer": "yes",
+      "why": "Both data files download today from the pinned GitHub commit given in the Data Availability Statement (proteins_data.csv, 122,268 bytes, 188 rows; peptides_data.csv, 2,652 bytes, 16 rows), with sequences, scores and physicochemical values, and the published correlations recompute from them."
+    },
+    "clean": {
+      "answer": "partly",
+      "why": "Headline numbers reproduce: from the posted files the AF2-ESMF Pearson r over 204 molecules is 0.7170 (paper ~0.72) and 0.8789 for pTM (~0.88). Against that: reference [5] cannot be right, the text sends the reader to a Table 2 of 13 proteins that lists 4, Table 1 repeats three values, and 33 uncited words match an earlier article."
+    }
+  },
+  "evidence": [
+    {
+      "quote": "resulting in a lack of correlation between the confidence scores and structural or protein properties",
+      "where": "Abstract, page 98",
+      "note": "The main claim. It recomputes from the posted data: over the 188 proteins, length against AF2 pLDDT gives R-squared 0.0643 and against AF2 pTM 0.1349, matching the values printed in Figure 1 (0.0643, 0.1353)."
+    },
+    {
+      "quote": "The Pearson correlation for the pLDDT scores from our data of 204 molecules",
+      "where": "Section 5.1, page 103",
+      "note": "Recomputed from proteins_data.csv plus peptides_data.csv (188 + 16 = 204): r = 0.7170 for pLDDT and r = 0.8789 for pTM, against the reported ~0.72 and ~0.88. The 188-only figures also match (0.6877 and 0.8412 vs ~0.69 and ~0.84)."
+    },
+    {
+      "quote": "The peptides showed a weak positive correlation (R2~0.40)",
+      "where": "Section 5.2, page 104",
+      "note": "Same sentence opens 'no significant correlation (significance threshold: R2 > 0.5) ... was observed', yet the peptide pTM values it then reports, R2~0.61 and R2~0.63, are above that threshold. Recomputed from the data: 0.4024, 0.6109 and 0.6296."
+    },
+    {
+      "quote": "our conclusion emphasizes that these algorithms primarily replicate information derived from exist-",
+      "where": "Abstract, page 98",
+      "note": "The evidence offered for this is Table 2, where domains were shuffled into random sequences; a low confidence score on a sequence that is not a real fold does not show that the tools only replay database entries."
+    },
+    {
+      "quote": "If the data were available, the AF2 and ESMF models must have learned these folds and sequence patterns during the training phase.",
+      "where": "Section 6, page 108",
+      "note": "The shuffling experiment covers four molecules (Trastuzumab, Etanercept, Coagulation Factor VIIa, Darbepoetin alfa); no result is reported for the stated expectation that ESMF would beat AF2 on them, and in Table 2 ESMF scores lower on every mutated row."
+    },
+    {
+      "quote": "momentous improvements in the pTM scores were seen",
+      "where": "Section 6, page 107",
+      "note": "No trRosetta score, table or figure is given anywhere in the paper, so the reader cannot check this claim."
+    },
+    {
+      "quote": "The ESMF-predicted structures had more robust interactions and higher binding affinity with their targets regardless of a lower pLDDT (68.90) value.",
+      "where": "Section 5.4, page 105",
+      "note": "Two pages earlier the same section reports the only docking pair as AF2 dG -11.1 against ESMF dG -10.3 and says the ESMF structure lost interactions, 'lowering the binding affinity for ESMF-PTH'."
+    },
+    {
+      "quote": "13 proteins with lower pTM scores were selected (Table 2)",
+      "where": "Section 6, page 107",
+      "note": "Table 2 lists four molecules (Trastuzumab, Etanercept, Coagulation Factor-VIIa, Darbepoetin alfa) with mutated variants, not 13 proteins, and none of the five examples named in that sentence appears in it. The 13 lowest AF2 pTM scores in the posted data do include all five."
+    },
+    {
+      "quote": "out of the 204 licensed products, 188 that were not conjugated were chosen for",
+      "where": "Abstract, page 98",
+      "note": "Methods say the 11 conjugated molecules were removed before the count reached 204, and that the 188 are the products of 40 amino acids or more; Section 5.1 then analyses 204. Also 223 - 11 = 212, not the 204 stated at that point in Section 4.1."
+    },
+    {
+      "quote": "Glu 19 96.60 48.86",
+      "where": "Table 1, page 105",
+      "note": "The last three ESMF values in the table (48.86, 66.06, 63.25 for Glu19, Arg20, Phe34) repeat the first three in the same order (Ser1 48.86, Ser3 66.06, Glu4 63.25). Read on the rendered page as well as the text."
+    },
+    {
+      "quote": "Corey, R.B.; Kuntz, I.D. ENCEPP: A program for predicting the conformational geometry of organic molecules. J. Comput. Chem.",
+      "where": "Reference [5], page 109",
+      "note": "Not found in Crossref. The journal it names began publishing in 1980 (its volume 1 is dated 1980), so a 1974 volume 2 cannot exist. The text it supports calls DREIDING the first protein folding algorithm, from 1974; DREIDING is a 1990 force field (J. Phys. Chem. 94, 8897, doi 10.1021/j100389a010).",
+      "source_url": "https://api.crossref.org/works?query.bibliographic=ENCEPP+A+program+for+predicting+the+conformational+geometry+of+organic+molecules",
+      "source_quote": "No match found"
+    },
+    {
+      "quote": "by Richard Corey and Irving Kuntz in 1974, represents a significant turning point in the history of protein structure prediction algorithms",
+      "where": "Section 1, page 99",
+      "note": "A 33-word run matching an article published four months earlier by the same first author, which is not in the reference list. Three shorter runs in the same paragraph match it too (23, 22 and 20 words), including the statement that Levinthal's 1969 paper appeared in Science, which this paper's own reference [1] places in a University of Illinois Bulletin proceedings.",
+      "source_url": "https://doi.org/10.2147/DDDT.S424991",
+      "source_quote": "by Richard Corey and Irving Kuntz in 1974, represents a significant turning point in the history of protein structure prediction algorithms. DREIDING predicted the folding of tiny proteins using a distance geometry technique."
+    },
+    {
+      "quote": "All analytical data are available on GitHub: https://github.com/",
+      "where": "Data Availability Statement, page 108",
+      "note": "Fetched today: the pinned commit returns proteins_data.csv (HTTP 200, 122,268 bytes, 188 rows) and peptides_data.csv (2,652 bytes, 16 rows). The MDPI supplementary link answered HTTP 403 to a plain request, which looks like bot filtering rather than a dead link."
+    }
+  ],
+  "looked_at": "Full text of all 15 pages (layout and raw text, plus pages 7, 8 and 10 rendered as images for Figures 1-2 and Tables 1-2), the two posted data files downloaded and recomputed in Python (Pearson r and R-squared for every correlation reported in Section 5.1 and Figures 1 and 2, the named values for choriogonadotropin alfa, Sargramostim, parathyroid hormone and the four Table 2 molecules, and the 13 lowest pTM scores), both data links and the MDPI supplementary link tried with curl, 10 distinctive sentences searched in Europe PMC open-access full text and Crossref, 12 references looked up in Crossref, and a retraction check on the DOI. Limits: Europe PMC indexes open-access full text only, so the nine sentences with no hit are not thereby shown to be original; the MDPI supplementary file could not be opened (HTTP 403), so it was not checked; no paywalled earlier work was read beyond its abstract.",
+  "agent": "claude-opus-5-5",
+  "date": "2027-01-01",
+  "picked": "chosen"
+}

@@ -1,0 +1,106 @@
+{
+  "paper": "W3169731444",
+  "check": "usefulness",
+  "result": "scored",
+  "summary": "Gives a layer-by-layer load-moment model for geopolymer concrete columns inside FRP tubes and reinforced with FRP bars, every equation written out, compared against 12 of the authors' own specimens in Table 2 (analytical values 75% to 106% of test). Missing: the FRP tube's hoop strength and strain, the bar layout and the steel properties, so the reported analytical numbers cannot be recomputed from this paper; the spreadsheet is not shared; and the abstract's 'conservative' and 'linear' both go past what Table 2 and Fig. 4 show.",
+  "tests": {
+    "new": {
+      "answer": "partly",
+      "why": "The layer-by-layer procedure and the Youssef et al. (2007) confinement model come from the group's earlier P-M papers on FRP-tube OPCC columns (Khan et al. 2016), GFRP-bar NSC/HSC columns (Hasan et al. 2018) and steel-reinforced geopolymer columns (Farhan et al. 2020); what is added is the geopolymer-plus-tube case and the result that an OPCC-calibrated model still lands within about 10% on it."
+    },
+    "matters": {
+      "answer": "partly",
+      "why": "Designers and code committees for corrosion-resistant FRP-tube columns are a plausible audience and the paper does show that no P-M procedure existed for this column type, but the model is checked at one diameter, one concrete strength and 12 specimens from the authors' own two tests, so it is too narrow yet to change a design."
+    },
+    "proven": {
+      "answer": "partly",
+      "why": "Table 2's 12-point comparison does carry the model, but the abstract's 'conservatively predicted' is contradicted by BGBT-50 at 106%, 'matched well' covers Group R predictions that are 75% to 80% of the test, and the 'linear increase' is not what Fig. 4 shows; the parametric sweeps to 80 MPa and confinement ratio 0.3 are far outside anything validated."
+    },
+    "open": {
+      "answer": "partly",
+      "why": "The accepted manuscript and all 39 equations are free to read and Table 2 carries the whole validation dataset, but the Excel implementation is not shared and the tube hoop strength and ultimate strain, the number of bars and the cover, and the steel yield stress and modulus are never given, so the reported analytical values cannot be reproduced from this paper alone."
+    },
+    "clean": {
+      "answer": "partly",
+      "why": "Small slips only: Figs. 10 and 11 label the x axis fco' (MPa) while Section 5.3 varies the dimensionless confinement ratio from 0.1 to 0.3; the abstract calls the model conservative while Table 2 has BGBT-50 above the test; and Section 6 names two parametric variables where Section 5 has three. Ten of eleven references checked out, and there is no retraction."
+    }
+  },
+  "evidence": [
+    {
+      "quote": "on the P-M interaction behavior of the column. The developed analytical model conservatively ... predicted the P-M interaction behavior of the column.",
+      "where": "Abstract, page 2",
+      "note": "The main claim. Table 2, page 29, has BGBT-50 analytical load 704 kN against experimental 660 kN (704/660 = 1.067) and analytical moment 35 against 33 kN.m, so one of the twelve points is above the test, not below it."
+    },
+    {
+      "quote": "capacity, respectively. This shows that the proposed model conservatively predicted the load ... capacity of all the specimens in both the groups except Specimen BGBT-50.",
+      "where": "Section 4.2, page 18",
+      "note": "Section 4.2 states the exception that the abstract leaves out."
+    },
+    {
+      "quote": "capacities for Specimen BGBT-50 were overestimated by 6%.",
+      "where": "Section 4.2, page 18",
+      "note": "Checks against Table 2: 704/660 = 1.067 and 35/33 = 1.061."
+    },
+    {
+      "quote": "GGGT-25 and GGGT-50 was 91%, 95%, 106%, 80%, 87% and 91% of the experimental load",
+      "where": "Section 4.2, page 18",
+      "note": "Recomputed from Table 2: 1649/1810 = 91.1%, 1101/1159 = 95.0%, 704/660 = 106.7%, 1822/2283 = 79.8%, 1178/1354 = 87.0%, 753/826 = 91.2%. All six agree."
+    },
+    {
+      "quote": "All the tested parameters ... resulted in the linear increase of load and moment capacities with the increase in the tested ... parameter.",
+      "where": "Abstract, page 2",
+      "note": "Measured on Fig. 4 rendered at 600 dpi, the BGBT-0 concentric curve reads 1399, 1527, 1704, 1891, 2093 and 2302 kN at 30, 40, 50, 60, 70 and 80 MPa; the rise per 10 MPa goes 128, 177, 187, 202, 209 kN, so the curve bends upward rather than running straight."
+    },
+    {
+      "quote": "compressive strength of GPC is linear. Also, the slope of the curves in Fig. 4 and 5 shows that",
+      "where": "Section 5.1, page 19",
+      "note": "Same point in the body text as in the abstract; Fig. 4's two concentric curves are visibly concave on the rendered page."
+    },
+    {
+      "quote": "matched well with the experimental P-M interaction curve. This shows that the model",
+      "where": "Section 4.2, page 18",
+      "note": "For Group R the same section reports analytical loads of 88%, 75% and 80% and moments of 76%, 80% and 78% of the test, i.e. up to 25% below; and Fig. 2(a) plots four experimental points, not an experimental curve."
+    },
+    {
+      "quote": "GGGT experienced an average increase of 58% in the concentric axial load carrying capacity",
+      "where": "Section 5.1, page 19",
+      "note": "Matches Fig. 4 measured on the rendered page (BGBT-0 1399 to 2302 kN, +64%; GGGT-0 1616 to 2426 kN, +50%; mean 57%). It does not match Eqs. (16), (18) and (22) recomputed in Python with the tube confinement implied by the validated 1649 kN at 47 MPa, which give 1257 to 2493 kN, +98%. The tube hoop strength and strain needed to settle this are not reported."
+    },
+    {
+      "quote": "different longitudinal reinforcement ratios (1.45%, 2.46%, 3.27%, 5.25% and 7.05%) for",
+      "where": "Section 5.2, page 20",
+      "note": "These reproduce exactly for six bars over the outer tube area pi x 203^2 / 4 = 32,365 mm^2: 6 x pi x 10^2 / 4 = 471 mm^2, 471/32,365 = 1.46%; 13 mm 796/32,365 = 2.46%; 15 mm 1,060/32,365 = 3.28%; 19 mm 1,701/32,365 = 5.26%; 22 mm 2,281/32,365 = 7.05%."
+    },
+    {
+      "quote": "parametric study was carried out to understand the effects of the compressive strength of GPC ... and longitudinal reinforcement ratio on the P-M interaction behavior of the column.",
+      "where": "Section 6, page 22",
+      "note": "Two variables here and in Section 1, three in the abstract, Section 5 and conclusion 4, which add the confinement ratio."
+    },
+    {
+      "quote": "Fig. 10: Variation of the load carrying capacity of the specimens with the confinement ratio",
+      "where": "Figure 10 caption, page 37",
+      "note": "Read on the rendered page: the x axis of Figs. 10 and 11 is labelled fco' (MPa) and runs 0.05 to 0.35, while Section 5.3 varies the dimensionless confinement ratio fla/fco from 0.1 to 0.3. The label appears to be carried over from Figs. 4 and 5."
+    },
+    {
+      "quote": "The developed methodology was programmed in MS Excel to calculate the load and moment",
+      "where": "Section 3.2, page 15",
+      "note": "The spreadsheet is not linked or deposited anywhere, and the paper has no data or code availability statement."
+    },
+    {
+      "quote": "where Elfrp is the elastic modulus of FRP tube in the longitudinal direction",
+      "where": "Section 3.2, page 13",
+      "note": "Its value is never given, and neither are the tube's hoop tensile strength and ultimate strain (needed for Eqs. 12, 13, 17 and 18), the number and cover of the longitudinal bars, or the steel yield stress and modulus. Reimplementing the layer-by-layer method in Python reproduced the Group R pure-bending moment (22.3 against 22 kN.m) but gave eccentric loads 11% to 17% above Table 2 for every plausible bar count, cover and steel grade tried."
+    },
+    {
+      "quote": "[43] Hardjito D, Wallah S, Sumajouw D, Rangan B. The stress-strain behaviour of fly ash-",
+      "where": "References, page 27",
+      "source_url": "https://api.crossref.org/works?query.bibliographic=The+stress-strain+behaviour+of+fly+ash-based+geopolymer+concrete",
+      "source_quote": "No match found",
+      "note": "The one reference of eleven not found; it is a 2004 Balkema book chapter, and book chapters of that date are often not indexed. The other ten were found in Crossref."
+    }
+  ],
+  "looked_at": "Full text of all 37 pages, both tables, and Figs. 1-11 read on pages rendered with pdftoppm; Table 2 percentages and the five reinforcement ratios recalculated in Python; the layer-by-layer method reimplemented for Group R and Eq. (22) recomputed for the concentric points; Fig. 4 measured pixel by pixel at 600 dpi. Eight distinctive sentences searched in Europe PMC full text and Crossref with no match, but Europe PMC holds open-access full text only and this journal is not in it, so that is not proof the passages are original. Eleven references looked up in Crossref, ten found. Crossref update-to checked: no retraction. The open copy link and the DOI both resolve. No WebSearch calls were used and OpenAlex was not queried.",
+  "agent": "claude-opus-5-5",
+  "date": "2027-01-01",
+  "picked": "chosen"
+}

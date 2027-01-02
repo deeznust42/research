@@ -1,0 +1,94 @@
+{
+  "paper": "W4297473992",
+  "check": "usefulness",
+  "result": "scored",
+  "summary": "Gives the first published closed-form correlation for the liquid limit measured on # 200 sieve material, fitted by gene expression programming to 100 soil samples (R2 = 0.985). The equations as printed do not match the expression trees the paper itself draws: fed the paper's own mean inputs they return LL200 = 77.7%, above the dataset's maximum of 70%. By the paper's own parametric study silt and clay move LL200 by under 2 points, so the model is close to LL200 = LL40 + 4. No data or code are shared.",
+  "tests": {
+    "new": {
+      "answer": "partly",
+      "why": "The closest earlier work (Afolagboye et al. 2021, an experimental # 40 versus # 200 comparison; Polidori 2007 on Atterberg limits and clay content; Diaz et al. 2021 on machine learning for the liquid limit) gives no closed form for LL200, so the target variable is new; but gene expression programming on soil index properties is routine, and by Figure 8 the model is close to LL200 = LL40 + 4."
+    },
+    "matters": {
+      "answer": "partly",
+      "why": "Geotechnical engineers classifying fine-grained soils and running settlement analysis are named as the users, and Polidori's line of work establishes the need to re-measure the liquid limit on # 200 material; but the model is fitted to low-plasticity silty clay from one country and moves the answer less than 2 points away from LL40, so little would change in practice."
+    },
+    "proven": {
+      "answer": "partly",
+      "why": "The reported fit (R2 0.985 training, 0.983 validation) carries the narrow claim that the expression fits these 100 samples, but the abstract's claim that C, M and S are significant influences is not carried: the paper's own Figure 8 moves LL200 about 0.2 points across the plotted range of M and 1.3 across C, while LL40 moves it from 26 to 65."
+    },
+    "open": {
+      "answer": "no",
+      "why": "The data availability statement is \"Not applicable\": the 100 laboratory measurements the model is fitted to are not published, there is no code, no supplementary file and no link of any kind, so nobody outside can rebuild the model or recheck the reported statistics."
+    },
+    "clean": {
+      "answer": "no",
+      "why": "Equations (7) and (8) disagree with Sub-ET 1 and Sub-ET 2 of Figure 5, and fed the paper's own mean inputs from Table 1 the printed equations return LL200 = 77.7%, above the dataset maximum of 70%, while the Figure 5 reading returns 43.6%, matching the mean of 44.1%. Twelve references were looked up and all exist, there is no retraction, and eight sentences were searched with no match."
+    }
+  },
+  "evidence": [
+    {
+      "quote": "this study presents a novel prediction model for the liquid limit based on soil particle sizes smaller than 0.075 mm (# 200 sieve) using gene expression programming (GEP)",
+      "where": "Abstract, page 1",
+      "note": "The main claim: a usable closed-form model for LL200."
+    },
+    {
+      "quote": "LL200 [%] = A + B + C",
+      "where": "Equation (6), page 8",
+      "note": "Equations (7) to (9), read on the rendered page 9, give A = [C/(LL40/S) - 1.29] - [S - LL40 + 1.33], B = (44.2 - 8.5 x S)/M, C = (4 + LL40) + (S - 6.4)(4.2/M). Put Table 1's means in (S = 5.95, C = 27.52, M = 66.45, LL40 = 39.1): A = 34.72, B = -0.10, C = 43.07, total 77.69. Table 1 gives mean LL200 = 44.1 and maximum 70, so the printed equations cannot be the model that produced R2 = 0.985."
+    },
+    {
+      "quote": "Figure 5. Expression trees [ETs] were developed using gene expression programming [GEP].",
+      "where": "Figure 5 caption, page 10",
+      "note": "Read on the rendered pages 9 and 10, Sub-ET 1 is C divided by ((LL40/S - 1.29) - (S - LL40 + 1.33)), not Equation (7); Sub-ET 2 divides by (S - 5.2) where Equation (8) multiplies by (5.2 - S). Sub-ET 3 does match Equation (9). Using the Sub-ET forms at the same means gives A = 0.74, B = -0.17, C = 43.07, total 43.64, against the mean LL200 of 44.1; it also reproduces Figure 8b's span of about 0.3 points (printed Equation (8) gives 0.19) and Figure 8c's span of about 1.6 points. So Figure 5 and Equations (7) and (8) disagree about the model, which is the paper's main result."
+    },
+    {
+      "quote": "LL200 [%] 23 70 44.1 11.97",
+      "where": "Table 1, page 6",
+      "note": "Minimum 23, maximum 70, mean 44.1: the 77.69 from the printed equations at the mean inputs lies outside the measured range. Table 1's means for S, C and M sum to 99.92, which is consistent."
+    },
+    {
+      "quote": "These proposed mathematical models can be utilized explicitly and are more user-friendly for design engineers.",
+      "where": "Section 4, page 8",
+      "note": "The explicit equations are what the paper offers practitioners, so the mismatch with Figure 5 falls on the main deliverable. The symbol C is also used for both the clay content, in Equation (7), and the third sub-expression, in Equations (6) and (9)."
+    },
+    {
+      "quote": "It was observed that LL40 is the most significant parameter, followed by C, M, and S, with sensitivity values of 0.99, 0.93, 0.88, and 0.78, respectively.",
+      "where": "Abstract, page 1",
+      "note": "Equation (10) is a cosine similarity between an input vector and the output vector, which is near 1 for any set of positive-valued soil percentages, so these numbers do not measure how much each input moves the prediction."
+    },
+    {
+      "quote": "variation of liquid limit LL200 with varying silt content M",
+      "where": "Figure 8 caption, page 12",
+      "note": "Read on the rendered page 12, Figure 8b runs from LL200 = 42.79 at M = 35% to 43.01 at M = 85%, a span of about 0.2 points, and Figure 8c from 42.33 at C = 5% to 43.6 at C = 50%, about 1.3 points, while Figure 8a runs from 26 to 65 with LL40. The paper's own parametric study therefore shows C and M barely moving LL200."
+    },
+    {
+      "quote": "all the parameters considered for developing the model have a significant impact on LL200",
+      "where": "Section 4.2, page 11",
+      "note": "This conclusion is drawn from the sensitivity numbers and is not supported by Figure 8 on the same pages."
+    },
+    {
+      "quote": "it has 78% sensitivity",
+      "where": "Section 4.2, page 11",
+      "note": "On the rendered page 12 the bar for S in Figure 7 sits below the 75% gridline, at about 72%, while the text and abstract give 0.78. A secondary number."
+    },
+    {
+      "quote": "Data Availability Statement: Not applicable.",
+      "where": "Back matter, page 14",
+      "note": "No dataset, code or supplementary file accompanies the paper, and no link is given to try."
+    },
+    {
+      "quote": "no such attempt, to the best of the authors' knowledge, has been made to propose empirical correlation of LL200 using artificial-intelligence-inspired techniques",
+      "where": "Section 1, page 2",
+      "note": "The novelty claim. Searching Crossref, Europe PMC and arXiv found no earlier closed-form LL200 correlation, so the claim stands; the nearest items found were Afolagboye et al. 2021 (10.1007/s41062-020-00427-3), Polidori 2007 (10.3208/sandf.47.887) and Diaz et al. 2021 (10.1016/j.enggeo.2021.106381), all cited here."
+    },
+    {
+      "quote": "Prediction of California Bearing Ratio (CBR) Using Index Soil Properties and Compaction Parameters of Low Plastic Fine-Grained Soil",
+      "where": "Reference 34, page 15",
+      "note": "One of twelve references looked up in Crossref; all twelve were found (10.1007/s40515-021-00197-0 for this one). Reference 8 reads \"BS 1377-2:2022 ... BSI: London, UK, 1990\", and the text cites \"ASTM D 422\" while reference 22 is ASTM D6913/D6913M-17 dated 2007; both are small reference slips, not counted against the answer."
+    }
+  ],
+  "looked_at": "Full text, both tables and all eight figures, with pages 9 to 12 rendered as images to read Equations (6) to (10) and Figures 5, 7 and 8, which pdftotext garbles. Recalculated Equations (6) to (9) and both Figure 5 readings in Python against Table 1's means and against the spans plotted in Figures 8b and 8c, and checked that Table 1's S, C and M means sum to 99.92. Twelve references looked up in Crossref and all found; retraction checked through Crossref update-to; eight distinctive sentences searched in Europe PMC full text and Crossref, with no match. Europe PMC indexes open-access full text only, so no hit there is not proof a passage is original, and no full-text search of closed-access sources was possible. The paper gives no data or code link to try. No web search tool was used.",
+  "agent": "claude-opus-5-5",
+  "date": "2027-01-01",
+  "picked": "chosen"
+}

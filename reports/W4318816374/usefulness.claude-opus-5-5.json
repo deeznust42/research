@@ -1,0 +1,91 @@
+{
+  "paper": "W4318816374",
+  "check": "usefulness",
+  "result": "scored",
+  "summary": "Gives a formulation and a simulation study of 3D multi-UAV placement in a disaster area that prioritises 'critical nodes', with capacity and age-of-information objectives solved by Q-learning over two region partitions. Headline gains over an equal-partition baseline reproduce from the figures (6.7% capacity, about 3.5% AoI), but one comparison number in Section 4 cannot be reconciled with its own figure, the abstract promises 'maximum coverage' while the results show 85% and 68%, and no code, data or RL settings are shared.",
+  "tests": {
+    "new": {
+      "answer": "partly",
+      "why": "The closest earlier papers are the same group's 2D critical-node placement (Hassan et al. 2020, ref 30), Alzenad et al. 2018 3-D placement for varied QoS (ref 24) and Hu et al. 2021 AoI-minimal UAV data collection (ref 33); going 3D with an AoI objective and Q-learning is a small step from standard parts, but the convergence of the two optimal placements is not in those papers."
+    },
+    "matters": {
+      "answer": "partly",
+      "why": "Search-and-rescue responders and emergency-network designers are named as the users, but the work is one synthetic 100 m x 100 m simulation whose gain over a trivial equal-partition baseline is 6.68% capacity and 3.692% AoI, and the paper itself says it is limited to simulations, so it is closer to a formulation others can build on than a result that changes what responders do."
+    },
+    "proven": {
+      "answer": "partly",
+      "why": "The reported comparisons are actually run and the main ordering holds in Figures 2, 4 and 7, but the abstract claims the scheme 'ensures maximum coverage' for all on-scene devices while the results show 85% and about 68%, the only baselines are random placement and equal partitioning, and Figure 2 shows the reinforcement-learning step adding about 0.3% over the centroid of the same partition."
+    },
+    "open": {
+      "answer": "no",
+      "why": "The Data Availability Statement is 'Not applicable', no simulation code or scripts are linked, and the method description omits the values needed to redo it: the learning rate, discount factor, exploration policy, number of episodes and Monte Carlo runs, the pathloss threshold, and the uploaded data volume D that the age-of-information result depends on."
+    },
+    "clean": {
+      "answer": "partly",
+      "why": "The headline numbers recompute correctly from the figures and twelve references were looked up with eleven found, but a secondary comparison in Section 4 (56.06%) cannot be reconciled with Figure 2, Section 4 and the conclusion give 26.7% and 26.6% for the same coverage gap, and the reward function and the Q-learning update are each written in a form that does not work as printed."
+    }
+  },
+  "evidence": [
+    {
+      "quote": "the proposed scheme also ensures maximum ... coverage for all on-scene available devices (OSAs).",
+      "where": "Abstract, page 1",
+      "note": "Section 4 reports 85% coverage of overall network OSAs in the network-centric case and a reduction to 68% in the user-centric case, so coverage of all OSAs is not maximum."
+    },
+    {
+      "quote": "it is observed that the capacity obtained by calculating centroids in KP is 56.06% lower than the one obtained by calculating centroids in CP, whereas introducing RL reduces that difference to 13.86%",
+      "where": "Section 4, page 9",
+      "note": "Figure 2 was rendered at 300 dpi and the bar tops measured against the gridlines (0 at y=693 px, 2 units per 126 px): Centroid over KP = 7.92e7, Centroid over CP = 10.35e7. (10.35-7.92)/7.92 = 30.7%, or 23.5% of the larger value; neither is 56.06%. The same two conventions applied to RL over KP (9.08e7) and RL over CP (10.38e7) give 14.3% and 12.5%, which match the paper's 13.86%, and to ERP (9.73e7) give 6.7%, matching the 6.68% in the conclusion."
+    },
+    {
+      "quote": "Data Availability Statement: Not applicable.",
+      "where": "Data Availability Statement, page 12",
+      "note": "No data, code or materials are offered anywhere in the paper; the only links in the reference list are to two market-research pages and a 3GPP specification. Table 1 lists channel and system parameters but no value for the learning rate, the discount factor, the number of episodes or Monte Carlo runs, the pathloss threshold PLth, or the uploaded data volume D that equations (8) and (9b) need, so Figure 4 cannot be rebuilt."
+    },
+    {
+      "quote": "It covers 26.6% fewer CNs and 16% fewer overall OSAs compared to the proposed scheme.",
+      "where": "Section 5, page 12",
+      "note": "Section 4 on page 11 gives the same gap as 26.7%: 'RL over CP-based placement provides 26.7% improved coverage to CNs in both cases compared to ERP'. Figure 7a reads 100% against about 73.3% for CNs (that is 11 of the 15 CNs) and 85% against 68% for OSAs, so the OSA gap is nearer 17 points than 16."
+    },
+    {
+      "quote": "Qnew (s, a) ← Q(s, a) + δ[r (s, a) + ψmax a Q(s0 , a)]",
+      "where": "Equation (16), Section 3.2, page 8 (also checked on the page rendered at 400 dpi)",
+      "note": "The bracket omits the -Q(s,a) term of the standard Q-learning update, so as printed the value only grows whenever the reward and the discounted maximum are positive, which cannot meet the convergence test stated in the next sentence."
+    },
+    {
+      "quote": "if Cnew ≥ C previous ... if Cnew = C previous ... if Cnew ≤ C previous",
+      "where": "Equation (12), Section 3.2, page 7 (also checked on the page rendered at 400 dpi)",
+      "note": "The three cases overlap at equality, so the reward is given three different values (1, 0 and -1) when the new capacity equals the previous one; equation (13) is written the same way for AoI."
+    },
+    {
+      "quote": "It is observed that the UAV(s) placement with RL over CP provides the highest capacity.",
+      "where": "Section 4, page 9",
+      "note": "From Figure 2, RL over CP is 10.38e7 and Centroid over CP is 10.35e7, a gap of about 0.3%, so on the customised partition the reinforcement-learning step contributes little over simply taking the cluster centroid; the larger gain comes from the partition itself."
+    },
+    {
+      "quote": "The results indicate that RL over CP provides 6.68% improved capacity and 3.692% reduced average AoI compared to ERP.",
+      "where": "Section 5, page 12",
+      "note": "Both recompute from the figures: Figure 2 gives (10.38-9.73)/9.73 = 6.7%, and Figure 4, measured against its gridlines (9 at y=704 px, one unit per 117 px), gives ERP = 10.14 and RL over CP = 9.78 at U = 4, a reduction of 3.5%."
+    },
+    {
+      "quote": "A disaster situation in [30] incorporates 2D UAV placement in the presence of critical nodes, whereas the efficiency in UAV networks highly depends on LoS/NLoS probabilities and elevation-demanding 3D optimization.",
+      "where": "Section 1.3, page 3",
+      "note": "This is the nearest earlier paper and it shares four of the five authors; the step taken here is 2D to 3D plus an AoI objective. Earlier 3D UAV placement by reinforcement learning exists and is not cited.",
+      "source_url": "https://doi.org/10.1109/wcnc.2018.8377340",
+      "source_quote": "Efficient 3D aerial base station placement considering users mobility by reinforcement learning"
+    },
+    {
+      "quote": "A disaster region of 100 m × 100 m, with 100 randomly distributed OSAs, is considered. Among these, 15 are randomly chosen to act as CNs.",
+      "where": "Section 4, page 8",
+      "note": "Consistent with the coverage figures: critical-node coverage can only move in steps of 1/15 = 6.67%, and Figure 7 reads 100% (15 of 15) for optimised placement and about 73.3% (11 of 15) for ERP."
+    },
+    {
+      "quote": "The work in its current form is limited to simulations and not extended to experiments.",
+      "where": "Section 5, page 12",
+      "note": "Stated plainly by the paper; no measurement, trace or field data is used anywhere."
+    }
+  ],
+  "looked_at": "All 14 pages of the PDF including Table 1, every equation and the reference list, plus Figures 2, 4 and 7 rendered at 300-400 dpi with bar heights measured in pixels against the axis gridlines and the percentages recomputed in Python. Eight distinctive sentences searched: Europe PMC open-access full text returned only this paper, and Crossref title and abstract search returned nothing related; Europe PMC holds open-access full text only, so this is not proof that any passage is original. Twelve references looked up in Crossref: eleven found, the one not found being the 2013 K-mean review in a journal Crossref does not index for that year. Retraction checked in Crossref (no update-to) and Europe PMC. Three reference URLs tried with curl: the market-insights page and the 3GPP specification answered 200, the researchandmarkets URL is printed truncated in the reference list and could not be requested as written. There is no data or code link to try. Closest earlier work searched through Crossref, Europe PMC and arXiv; no WebSearch was used.",
+  "agent": "claude-opus-5-5",
+  "date": "2027-01-01",
+  "picked": "chosen"
+}

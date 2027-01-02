@@ -1,0 +1,96 @@
+{
+  "paper": "W2011450708",
+  "check": "usefulness",
+  "result": "scored",
+  "summary": "Gives explicit conditional linearizability criteria for a class of systems of two third-order ODEs, reached by differentiating a linearizable second-order system; the derivation, the determinant test and the Mathematica appendix all reproduce exactly when redone, and Examples 1 and 3 check out. Missing: equation (3.13) disagrees with (3.6), (3.8), (3.15) and (4.1) in two entries, Example 2's listed coefficients do not satisfy the paper's own conditions, and Case 2.2 is left without conditions although the conclusion says every sub-case was constructed.",
+  "tests": {
+    "new": {
+      "answer": "yes",
+      "why": "The closest earlier papers give nothing for systems of third-order ODEs: Mahomed and Qadir, Nonlinear Dynamics 48 (2007) 417 covers second-order systems, Ibragimov and Meleshko, JMAA 308 (2005) 266 and Neut and Petitot, CRAS 335 (2002) 515 cover scalar third-order ones, and the explicit conditions (3.13)-(3.15) and the constant-coefficient determinant test are in none of them."
+    },
+    "matters": {
+      "answer": "partly",
+      "why": "The audience is the symmetry-analysis community the paper cites by name as working on linearization of third-order equations (Chern, Grebot, Neut and Petitot, Ibragimov and Meleshko), and they can build on the procedure, but the result is narrow: two equations only, and only conditional linearizability of systems that come from a second-order system, with four arbitrary constants instead of six."
+    },
+    "proven": {
+      "answer": "partly",
+      "why": "The derivation holds up - I re-derived (3.5)-(3.12), (3.13), (3.15), (4.1), (4.2), the 6x6 determinant and the sub-case conditions symbolically, and Examples 1 and 3 reproduce exactly - but the conclusion says conditions were built for every constant-coefficient sub-case while Case 2.2 is unfinished, and the vanishing determinant is necessary rather than sufficient."
+    },
+    "open": {
+      "answer": "na",
+      "why": "A derivation with no data, code or materials to share; every formula needed is printed, and the Mathematica result in the Appendix could be reproduced from the paper alone, although the computation itself is not supplied."
+    },
+    "clean": {
+      "answer": "partly",
+      "why": "Small slips the rest of the paper corrects: (3.13) carries A1122/3 where (3.6), (3.15) and (4.1) need A1112/3, and A1222/3 where (3.8) and (4.1) need A1222; Example 2's listed R = 0 disagrees with the transformation in that same example, which gives R = -6/y^2. Fourteen references looked up, thirteen found, no retraction, no matching text in eight sentences."
+    }
+  },
+  "evidence": [
+    {
+      "quote": "by differentiating a system of second-order quadratically semi-linear ODEs and using the original system to replace the second derivative",
+      "where": "Abstract, page 1",
+      "note": "The main claim: criteria for a class of third-order systems obtained from a second-order system."
+    },
+    {
+      "quote": "Since there is no work on explicit linearizability criteria of systems of third order non-linear ODEs, we cannot compare our results with other works",
+      "where": "Section 1, page 2",
+      "note": "Searches of Crossref, arXiv and Europe PMC found no earlier criteria for systems of third-order ODEs; the nearest are scalar third-order (Ibragimov and Meleshko 2005, Neut and Petitot 2002) and second-order systems (Mahomed and Qadir 2007)."
+    },
+    {
+      "quote": "ay = −(A1122 /3 + 2ab + 2be)",
+      "where": "Equation (3.13), page 6",
+      "note": "Solving (3.5)-(3.12) together with (2.13)-(2.16) symbolically gives ay = -(A1112/3 + 2ab + 2be). With A1122 the entry also fails the paper's own Example 1, where the Appendix returns a = 0, b = 0, e = -1/x, so ay = 0 while -(A1122/3 + 2ab + 2be) = -(3/3) = -1."
+    },
+    {
+      "quote": "A1112 + 6(ab + be) = 0",
+      "where": "Equation (4.1), page 7",
+      "note": "Setting ay = 0 in this entry of (3.13) gives A1112, not A1122, so (3.13) and (4.1) disagree on which coefficient appears."
+    },
+    {
+      "quote": "cy = −(A1222 /3 + 2bc + 2cf )",
+      "where": "Equation (3.13), page 6",
+      "note": "Two other places give the same quantity without the 3, and the third line of (3.15), which carries 3Sx rather than Sx, only follows from cy = -(A1222 + 2bc + 2cf)."
+    },
+    {
+      "quote": "A1222 = −cy − 2(bc + cf )",
+      "where": "Equation (3.8), page 5",
+      "note": "Rearranged this is cy = -(A1222 + 2bc + 2cf), and (4.1) gives A1222 + 2(bc + cf) = 0, both without the division by 3 used in (3.13)."
+    },
+    {
+      "quote": "The system which has P = 0, Q = −3, R = 0, S = 0, T = 0, U = 9y 2, V = 18, W = −6/y 2 , is linearizable since it holds conditions (3.13)-(3.15) with a, b, c, d, e and f given in the Appendix.",
+      "where": "Example 2, Section 5, page 11",
+      "note": "Recomputing from the same example's u = x - 1/y, v = x^2/2 - x/y gives a = y, b = 1/y, c = 0, d = -y^3, e = -y, f = 2/y and hence R = A1122 = -6/y^2, not 0. With R = 0 the Appendix returns a = y, b = 1/y, c = 0, d = 0, e = y, f = 0, which put P = -2y^2 instead of 0 and leave ay - bx + be - cd = 2 instead of 0, so the listed set does not satisfy (3.13)."
+    },
+    {
+      "quote": "As such, for this procedure to work at least one of the coefficients in the equations must be variable.",
+      "where": "Section 3, page 6",
+      "note": "Not sufficient: with the corrected Example 2 data (R = -6/y^2) the coefficients are variable, yet the quantity in (A.7) is zero, so the Appendix cannot be used even though that system is linearized by u = x - 1/y, v = x^2/2 - x/y. The 6x6 determinant of Section 4 equals -8 times that quantity, checked on three random coefficient sets."
+    },
+    {
+      "quote": "This gives the linearizability criteria of (3.4) when all the coefficients are constants.",
+      "where": "Section 4, page 7",
+      "note": "The vanishing determinant is necessary for the six linear equations to have a non-zero solution in a to f, but the quadratic relations (4.2) must hold as well, so it is not on its own sufficient."
+    },
+    {
+      "quote": "In order to construct the linearizability conditions for above system one has to replace e = λ db or e = λ bc to get a 5 × 5 matrix and the determinant of the resultant matrix must be zero.",
+      "where": "Case 2.2, Section 4, page 10",
+      "note": "No conditions are written out for this sub-case, unlike Cases 1.1 to 2.1, whose conditions (4.7), (4.12)-(4.14), (4.18)-(4.20) and (4.25)-(4.27) I checked and found correct."
+    },
+    {
+      "quote": "The linearizability conditions for each of the sub-cases of constant coefficients were constructed.",
+      "where": "Section 6, page 13",
+      "note": "Case 2.2 is the exception, so this says more than was shown."
+    },
+    {
+      "quote": "Sur la geometrie d’une equation differentielle du troiseme orde”, C. R. Acad. Sci. Paris, (1973) 1227.",
+      "where": "Reference [4], page 16",
+      "source_url": "https://www.numdam.org/item/CRMATH_2002__335_6_515_0/",
+      "source_quote": "Chern, S.S. Sur la géométrie d'une équation différentielle du troisième ordre , C. R. Acad. Sci. Paris (1937), p. 1227",
+      "note": "Same page, year 1937; the year printed here looks like a digit swap."
+    }
+  ],
+  "looked_at": "Full text, equations and Appendix of the free arXiv copy (arXiv:0711.1215v1) of this article, read in chunks, with pages 6 and 11 also read as rendered images. Re-derived (2.13)-(2.16), (3.5)-(3.12), (3.13), (3.15), (4.1), (4.2), the 6x6 determinant, the quantity in (A.7) and the sub-case conditions of Cases 1.1 to 2.1 with sympy, and recomputed all three examples from the transformations given. Eight distinctive sentences searched (Europe PMC open-access full text and Crossref): no match; Europe PMC holds open-access full text only, so that is not proof of originality. All fourteen references looked up in Crossref, thirteen found, the exception being Aminova and Aminov in Tensor N.S., a journal Crossref does not index. Crossref retraction check: none. Publisher and arXiv links tried with curl; the published version is behind a paywall, so the three slips reported may have been corrected in it. One web search used, to date Chern's Comptes Rendus note.",
+  "agent": "claude-opus-5-5",
+  "date": "2027-01-01",
+  "picked": "chosen"
+}

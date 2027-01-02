@@ -1,0 +1,98 @@
+{
+  "paper": "W3084233239",
+  "check": "usefulness",
+  "result": "scored",
+  "summary": "Works out how magnetized particles orbit and collide around a static Einstein-Æther black hole in a uniform magnetic field, and gives values of c13, c14 and the magnetic coupling that give exactly the same ISCO radius as a Kerr spin or a MOG parameter. The method is the one the same group had already used on Schwarzschild-MOG. Recomputing the printed equations reproduces Figs. 1, 4 and 7, but Fig. 3 does not match Eq. (35), the sentence after Table I states the opposite of Table I, and Sec. IV and the summary give opposite directions for the collision energy.",
+  "tests": {
+    "new": {
+      "answer": "partly",
+      "why": "The formalism and questions are those of Haydarov et al., EPJC 80, 399 (2020), cited here as the group's own Schwarzschild-MOG version, and Haydarov et al., Universe 6, 44 (2020); the Æther lapse only adds an M^2/r^2 term to Schwarzschild, so a mimicking result was foreseeable, but the values that coincide are new."
+    },
+    "matters": {
+      "answer": "partly",
+      "why": "The named audience is people testing gravity from orbits near Sgr A*: the paper points at hot spots and at the magnetar SGR (PSR) J1745-2900, and a degeneracy between Æther parameters, Kerr spin and MOG is a real caution for them. But it would change what they do only at a precision in ISCO radius far beyond anything measured, and no observational test is carried out here."
+    },
+    "proven": {
+      "answer": "yes",
+      "why": "Taken as given, the evidence carries the main claim: the ISCO curves for Æther, Kerr and MOG do cross, so parameter values with the same ISCO radius exist. Recomputing the paper's own Eqs. (33), (35) and (41) in Python reproduces Fig. 7 (to 0.008 at r = 3.5M), Fig. 4 and the Æther curve of Fig. 14, which gives 8.0501M at c13 = 0.6266 exactly as stated."
+    },
+    "open": {
+      "answer": "partly",
+      "why": "No data, code or notebook is offered, and the paper carries no link of any kind, so the numerical ISCO values, Table I and the figures cannot be taken as they stand. The equations are complete enough to rebuild the work: from Eqs. (6), (33), (35), (41) and (49) alone I reproduced Figs. 1, 4 and 7 and the Æther ISCO curve of Fig. 14."
+    },
+    "clean": {
+      "answer": "no",
+      "why": "Fig. 3 does not match the paper's own Eq. (35); the sentence after Table I states the opposite of Table I; Sec. IV and the summary give opposite directions for the collision energy; Fig. 7 is labelled 0.5 where the text says 0.1; the summary says B = 0.2 where Sec. V E says 0.1; and one stated range, 5.7243 <= rISCO/M <= 5.1623, is empty."
+    }
+  },
+  "evidence": [
+    {
+      "quote": "We have also made detailed comparisons between the effects of parameters of Einstein-Æther and spin of rotating Kerr black holes on ISCO followed by magnetized particles and noticed that both black holes depict similar behaviour for suitable values of c13 , c14 , spin and the magnetic coupling parameters which provide exactly the same values for the ISCO.",
+      "where": "Abstract, page 1",
+      "note": "The main claim. Solving the paper's Eqs. (49) and (54) does give crossings, so such parameter values exist."
+    },
+    {
+      "quote": "An increase in the parameter c13 (c14 ) causes an increase (decrease) in the maximum value of the specific energy.",
+      "where": "Section III, page 5 (reading Fig. 3)",
+      "note": "Eq. (35) gives the opposite. With l^2/M^2 = 20 I get max Emin = 1.0543 at r/M = 7.87 for c13 = 0.6, c14 = 0, and 1.4331 at r/M = 4.15 for c13 = 0, c14 = 1.9. In Fig. 3 the curve labelled c13 = 0.6 peaks at about 1.44 near r/M = 4.2 and starts near r/M = 1.4, while f(r) = 0 at r/M = 1.224 for c14 = 1.9 and at 2.581 for c13 = 0.6; the curve labelled c14 = 1.9 peaks at about 1.05 near r/M = 8. Fig. 4, built from the same Eq. (35), does match its labels (0.707, 0.912, 1.543, 0.524, 0.225), as does Fig. 1."
+    },
+    {
+      "quote": "One can see from Table.I that the increase of the parameter c13 cause increasing of the range ∆r, while with increasing the parameter c14 the range narrows.",
+      "where": "Section III, page 7 (below Table I)",
+      "note": "Table I says the reverse. Down the c14 = 0.1 column ∆r falls 1.1942, 1.1787, 0.8679, 0.7108 as c13 rises 0, 0.1, 0.5, 0.8; along the c13 = 0.1 row it rises 0.9197, 1.1787, 1.7995, 3.4756 as c14 rises 0, 0.1, 0.5, 0.8. The summary bullet agrees with the table, not with this sentence."
+    },
+    {
+      "quote": "c13 = 0.1 0.9197    1.1787    1.7995    3.4756",
+      "where": "Table I, page 7",
+      "note": "The row read for the sum above: 0.9197 < 1.1787 < 1.7995 < 3.4756 as c14 goes 0, 0.1, 0.5, 0.8."
+    },
+    {
+      "quote": "One may conclude from Figs. 7, 8 and 9 that the increase of the parameter c14 (c13 ) leads to increase (decrease) the center-of-mass energy in all collisions which we considered above.",
+      "where": "Section IV C, page 9",
+      "note": "The summary states the opposite (next item). Recomputing Eq. (41) at r = 3M with E1 = E2 = 1, l1 = -l2 = 2M and B1 = B2 = 0.5 gives Ecm = 1.5475 for Schwarzschild, 1.5284 for c13 = 0, c14 = 1.9, and 1.5882 for c13 = 0.6, c14 = 0, so c13 raises it and c14 lowers it; digitising Fig. 7 at r = 3.5M gives 1.467, 1.454, 1.441 for c13 = 0.6, c13 = 0.3, c14 = 1.9 against computed 1.4752, 1.4574, 1.4381."
+    },
+    {
+      "quote": "The analysis of the head-on collisions of magnetized particles around the Æther black hole showed that the parameter c13 (c14 ) causes the increase (decrease) of center-of-mass energy",
+      "where": "Section VI, page 15 (third bullet)",
+      "note": "Opposite in direction to the Section IV C sentence quoted above, on a result the paper lists among its major ones."
+    },
+    {
+      "quote": "with the magnetic coupling parameter B1 = B2 = 0.1",
+      "where": "Section IV A, page 7",
+      "note": "The panels of Fig. 7 are labelled ℛ1 =ℛ2 =0.5 and ℛ1 =-ℛ2 =0.5. Recomputing Eq. (41) with 0.5 reproduces the plotted curves to within 0.008 at r = 3.5M, while 0.1 gives about 1.537 there instead of the plotted 1.45, so the text value disagrees with the figure it describes."
+    },
+    {
+      "quote": "we have compared effects of MOG parameter and parameters of Einstein- Æther gravity on the ISCO radius of the magnetized particles with the parameter B = 0.2",
+      "where": "Section VI, page 16 (last bullet)",
+      "note": "Section V E and the caption of Fig. 17 both say B = 0.1: 'ISCO radius of magnetized particles with the magnetic coupling parameters B = 0.1'. The same bullet gives rISCO/M = 10.1806 where Section V E gives 10.1804."
+    },
+    {
+      "quote": "ISCO radius is the same when the values of the spin and the Einstein-Æther parameter c13 = a/M = 0.6266 (v9 vertical line) in the absence of the external magnetic field",
+      "where": "Section V B, page 11",
+      "note": "The Æther side checks out: solving for the ISCO of the metric of Eq. (6) with c13 = 0.6266, c14 = 0 gives 8.0501M, the quoted value. Eq. (49) for the counter-rotating Kerr ISCO at a/M = 0.6266 gives 7.9288M, not 8.0501M (Z1 = 1.9140, Z2 = 2.1897; 7.9288^2 - 6*7.9288 - 8*0.6266*sqrt(7.9288) - 3*0.6266^2 = 0). By Eq. (49) the two curves meet nearer a = c13 = 0.60 at about 7.85M."
+    },
+    {
+      "quote": "5.7243 ≤ rISCO /M ≤ 5.1623 (h2 and h3 horizontal lines)",
+      "where": "Section V C, page 11",
+      "note": "No radius satisfies 5.7243 <= x <= 5.1623. The same paragraph writes 'c5 > 0.72' where the parameter is c14."
+    },
+    {
+      "quote": "the properties of quasiperiodic oscillations, epicyclic frequencies, gravitational lensing, periodic orbits, marginally bound orbits and innermost stable circular orbits (ISCO) were recently studied [13]",
+      "where": "Section I, page 1",
+      "note": "Reference [13] is 'M. Azreg-... Chinese Physics C 44, 065101 (2020), arXiv:1907.01394'. That article exists but is about a five-dimensional Kaluza-Klein black hole, not about test particles around Einstein-Æther black holes. Reference [68] gives article number 124078 for EPJC 81, which is the article number of reference [66] in Phys. Rev. D 102.",
+      "source_url": "https://arxiv.org/abs/1907.01394",
+      "source_quote": "Gyroscope precession frequency analysis of a five dimensional charged rotating Kaluza-Klein black hole"
+    },
+    {
+      "quote": "The studies of dynamics of magnetized particles around Schwarzschild MOG black holes immersed in an external asymptotically uniform magnetic fields has been performed in our previous paper [60] and was shown how the static MOG black hole can reflect the effects of spin of Kerr black holes proving exactly the same values of ISCO radius of magnetized particles.",
+      "where": "Section V E, page 13",
+      "note": "For the new test: the closest earlier paper is the group's own, with the same formalism and the same mimicking conclusion for a different static metric.",
+      "source_url": "https://doi.org/10.1140/epjc/s10052-020-7992-9",
+      "source_quote": "Magnetized particle motion around magnetized Schwarzschild-MOG black hole"
+    }
+  ],
+  "looked_at": "All 17 pages, every equation and Table I, with Figs. 1, 3, 4, 7 and 14 rendered as images, read, and digitised pixel by pixel. Recomputed in Python: Eq. (41) against Fig. 7, Eq. (33) with Eq. (35) against Figs. 3 and 4 and against an independent numerical solution of the paper's own condition, Eq. (49) against the Kerr ISCO equation, Table I's direction, and the Æther ISCO of Fig. 14. Eight distinctive sentences searched in Europe PMC full text and Crossref: no match, but Europe PMC holds open-access full text only, so that is not proof of originality, and I could not search the wider web. Eleven references looked up in Crossref and arXiv: all exist. Crossref update-to checked: no retraction. The paper carries no data or code link, so none could be tried. I could not settle the estimate B ≃ 0.716 (Bext/10 G) in Eq. (20) because the unit convention for B is not stated; it feeds no result.",
+  "agent": "claude-opus-5-5",
+  "date": "2027-01-01",
+  "picked": "chosen"
+}

@@ -1,0 +1,98 @@
+{
+  "paper": "W3133165200",
+  "check": "usefulness",
+  "result": "scored",
+  "summary": "Gives a 2D unsteady HEC-RAS model of the 2010 Tori Levee breach on the Indus, a breach outflow of 4994.47 cumecs (about 15% of the Guddu peak) and residual-flood hazard maps for the avulsion plain. The breach flow is not compared with any measurement, and the 2015 validation event had no breach. Several numbers disagree: the abstract gives the daily percent match and measure of fit in reverse order (57.12 and 75, against 76 and 57 in Table S1), and the 2010 NSE of 0.979 does not follow from Table 3's own water levels, which give 0.996.",
+  "tests": {
+    "new": {
+      "answer": "partly",
+      "why": "A standard method (HEC-RAS 2D calibrated on MODIS and UNOSAT extents) applied to an event nobody had modelled hydraulically, so the breach hydrograph and hazard maps are new; but the closest earlier papers cover the parts: Syvitski and Brakenridge 2013 measured this breach from satellites, Farooq et al. 2019 ran HEC-RAS 2D in Pakistan, and Tadesse and Anagnostou 2020 modelled levee breaches in 2D."
+    },
+    "matters": {
+      "answer": "yes",
+      "why": "Named users with a documented need: the Sindh Irrigation and Drainage Authority and Irrigation Department, the Federal Flood Commission and NDMA are named for evacuation planning, and the paper records that this levee has breached more than 19 times, so residual-flood depth, velocity, arrival and duration maps behind it would change what those bodies plan for."
+    },
+    "proven": {
+      "answer": "partly",
+      "why": "The stage reproduction is good (seven peak-flow stations, differences 0.13 to 0.54 m) and the maximum extent matches 84%; but the new quantity, the 4994.47 cumecs breach flow, is compared only with one satellite estimate of about 7000 cumecs, the 2015 validation reach had no breach, and the daily measure of fit averages 57%, which the abstract reports as the percent match."
+    },
+    "open": {
+      "answer": "partly",
+      "why": "The supplementary file downloads and carries the daily observed and simulated extents, and the Manning's n table, breach geometry and input sources are written out, so a rebuild is conceivable; but the statement reads 'Data sharing not applicable', the gauge records, LULC layer, model and output maps are not shared, and the cited JAXA ALOS link now redirects to a service-status page."
+    },
+    "clean": {
+      "answer": "partly",
+      "why": "No retraction, 11 of 12 references looked up were found and nine searched sentences returned no matching text; but numbers disagree: the abstract reverses the daily match and measure of fit, the 2010 efficiency statistics do not follow from Table 3's own water levels, and the conclusion's 70-day retention contradicts the 31 to 50 days in the results."
+    }
+  },
+  "evidence": [
+    {
+      "quote": "Tori Levee breach, which was found to be 4994.47 cumecs (about 15% of peak flow) with a head water ... stage of 71.56 m",
+      "where": "Abstract, page 1",
+      "note": "The main new number. 4994.47 / 31,714.8 = 15.8%, so the percentage is right, but no measured breach discharge exists to test it against; the only earlier estimate quoted, about 7000 cumecs (22%), is 40% higher, and the 2015 validation event had no breach."
+    },
+    {
+      "quote": "The overall averages of these values for the daily flood comparison were 57.12 and 75%, respectively",
+      "where": "Abstract, page 1",
+      "note": "The two values are in reverse order. Table S1's own average row reads 76% matching area and 57% measure of fit; averaging its 26 daily rows gives 75.54% and 57.15%. The abstract thus presents the weaker number, the 57% measure of fit, as the percent match."
+    },
+    {
+      "quote": "Nash-Sutcliffe Efficiency (NSE) ... 0.979 ... Index of Agreement (d) ... 0.995",
+      "where": "Table 3, calibration block, page 9",
+      "note": "Recomputed from the same table's seven pairs: sum of squared errors = 0.8986, sum of (observed - mean observed) squared = 231.3, so NSE = 1 - 0.8986/231.3 = 0.996 and d = 0.999, not 0.979 and 0.995. The 2015 block does reproduce (NSE 0.9798, d 0.9945) from its own numbers."
+    },
+    {
+      "quote": "Difference = Simulated - Observed ... Guddu Barrage 79.43 79.89 -0.46",
+      "where": "Table 3, page 9 (also read on the rendered page)",
+      "note": "79.89 - 79.43 = +0.46, not -0.46. All seven 2010 rows and all seven 2015 rows carry the sign of Observed - Simulated, the opposite of Equation (2); the magnitudes are right."
+    },
+    {
+      "quote": "Figure 9a shows that most of the floodplain was inundated for 31-50 days under 0.35 and 1.0 m water depth",
+      "where": "Section 3.3, page 14",
+      "note": "The Conclusions say 'the 0.35 m depth of water was retained for approximately 70 days at most of the floodplain'. Figure 9a's legend bands (21-30, 31-40, 41-50, 51-75, 76-120 days) and its colours match the 31-50 statement, read on the rendered page 16."
+    },
+    {
+      "quote": "average, overestimation and under-estimation matching values of 75, 37 and 25%",
+      "where": "Section 3.1, page 10",
+      "note": "Table S1's average row gives 76%, 34% and 24%; averaging its 26 daily rows gives 75.54%, 34.04% and 24.46%. The 37% does not come from the table."
+    },
+    {
+      "quote": "side slope (S), cross-sectional length (top width of Tori Breach) and height (h) of the breach section were determined to be 1004 m, 80 degrees, 1459 and 2.87 m",
+      "where": "Section 2.3, pages 6-7",
+      "note": "With a height of 2.87 m and an 80 degree side slope the top width would be 1004 + 2 x 2.87/tan(80) = 1005 m. The stated 1459 m instead implies about 79 horizontal to 1 vertical: 1459 - 1004 = 455, 455/2/2.87 = 79.3."
+    },
+    {
+      "quote": "larly the 2.7 km breach at the location of Tori Levee",
+      "where": "Section 3.3, page 15",
+      "note": "Section 2.3 gives the three breach sections a cumulative bottom width of 1004 m and a top width of 1459 m; 2879 m is the full length of the levee, not the breach."
+    },
+    {
+      "quote": "Brasil. Decreto-Lei No. 227, de 28 de fevereiro de 1967",
+      "where": "Reference 48, page 19",
+      "note": "This reference is cited for the 0.35 m depth threshold and the 0.52 m2/s depth-times-velocity threshold for danger to people. The cited document is a Brazilian mining code; the thresholds it is used for are not in it.",
+      "source_url": "https://www.planalto.gov.br/ccivil_03/Decreto-Lei/Del0227.htm",
+      "source_quote": "Decreto-Lei No 227, de 28 de fevereiro de 1967 (Codigo de Minas)"
+    },
+    {
+      "quote": "To the best of our knowledge, not a single published study has been carried out on levee breaching, dam breaching, nor residual flood mapping using 2D unsteady flow modeling in Pakistan.",
+      "where": "Section 1, page 3",
+      "note": "Searches of Crossref, Europe PMC and arXiv turned up no earlier 2D breach model for Pakistan, so the claim stands as written; the nearest uncited work is Tadesse and Anagnostou 2020, levee-breach inundation with HEC-RAS 2D, in the same journal two months earlier but on another river.",
+      "source_url": "https://doi.org/10.3390/w12123566",
+      "source_quote": "Modelling of Flood Inundation due to Levee Breaches: Sensitivity of Flood Inundation against Breach Geometry"
+    },
+    {
+      "quote": "Data Availability Statement: Data sharing not applicable.",
+      "where": "Page 17",
+      "note": "The supplementary file (Figures S1-S5 and Table S1) does download from the link given in Supplementary Materials, and the ALOS and MODIS inputs are public datasets, but the gauge records, LULC layer, model and output maps are not shared."
+    },
+    {
+      "quote": "the flood rejoined the Indus River on the 17 September",
+      "where": "Section 3.2, page 11",
+      "note": "Section 3.3 says it rejoined 'on 21 September 2010 (after 37 days)'. The breach is dated 8 August 2010 01:30, and 8 August to 21 September is 44 days, not 37; 8 August plus 37 days is 14 September."
+    }
+  ],
+  "looked_at": "Full text, all three tables, Figures 1-9 and the reference list; pages 9, 14 and 16 rendered and read as images to check Table 3 and Figures 7 and 9; the supplementary PDF downloaded and Table S1's 26 daily rows re-averaged in Python, along with NSE, index of agreement, relative deviations and the sum of squared errors from Table 3, the breach trapezoid geometry and the breach percentage of peak flow. 12 references looked up in Crossref (11 found; reference 3, in the Journal of Geography and Regional Planning, is not indexed there). 9 distinctive sentences searched in Europe PMC full text and Crossref, no matching text found; Europe PMC holds open-access full text only, so this is not proof of originality. Retraction checked in Crossref (none). Three links tried with curl: the supplementary file downloads, the JAXA ALOS registration link redirects to a service-status page, the planalto.gov.br decree resolves. Related work searched in Crossref, Europe PMC and arXiv. No web search engine was used.",
+  "agent": "claude-opus-5-5",
+  "date": "2027-01-01",
+  "picked": "chosen"
+}
