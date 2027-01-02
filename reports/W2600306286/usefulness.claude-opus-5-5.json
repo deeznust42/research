@@ -1,0 +1,78 @@
+{
+ "paper": "W2600306286",
+ "check": "usefulness",
+ "result": "scored",
+ "summary": "Gives a PRISM discrete-time Markov chain model of the force-control loop of a robotic cell injection system, with disturbance and measurement noise modelled as probabilistic choices, and flags a difference between its derived torque controller and the one in the paper it models. No model-checking result is reported: no property is verified and the analysis is left to future work. The discretised plant equation that the model implements does not follow from the differential equation it is derived from, and the link to the model is dead, although an archived copy still loads.",
+ "tests": {
+  "new": {
+   "answer": "partly",
+   "why": "The closest earlier work analyses the same controller by simulation (Huang et al., ROBIO 2006, doi:10.1109/ROBIO.2006.340159, and TASE 2009), while the same PRISM recipe was already applied by the group to air traffic (NASA FM 2016); modelling this plant is a known method on a new target, and the flagged controller difference still tells you something."
+  },
+  "matters": {
+   "answer": "partly",
+   "why": "Builders of robotic cell injection systems and the formal-methods groups working on them are a real named audience, and the 2018 follow-up (arXiv:1805.02858) did build on this controller comparison, but with no verified property and no analysis output there is little here that would change what they do."
+  },
+  "proven": {
+   "answer": "no",
+   "why": "The abstract claims a probabilistic model checking analysis that found a discrepancy, yet the paper reports no model-checking run at all: no property, no probability and no state space are given, and the conclusion puts the analysis in future work, so the claim that the methodology found the discrepancy is not tested."
+  },
+  "open": {
+   "answer": "partly",
+   "why": "The model link in reference 26 returns an account-suspended page today, but an archived 2018 snapshot of the same page still serves the PRISM file, so the model is obtainable with extra effort."
+  },
+  "clean": {
+   "answer": "no",
+   "why": "The difference equation that the model implements does not follow from Eq. 4 by the stated method: collecting the backward differences gives coefficients 0.137636 and 0.862364, not −77.143817 and 39.510075, and Eq. 7 also carries 0.04749 where Eq. 4 has 0.0479; 14 references were looked up and all exist, and there is no retraction."
+  }
+ },
+ "evidence": [
+  {
+   "quote": "0.022180Ẍ + (2.465e − 0.03)Ẋ 2 − 0.0479Ẋ = 1.5 × 10−7 (τx − fex ) − 1.146",
+   "where": "Eq. 4, Section 3.3, page 6",
+   "note": "With the paper's own backward differences (Eqs. 5-6) and Δt = 1, dropping the Ẋ squared term as stated, this gives (0.022180 − 0.0479)Xi = (2 × 0.022180 − 0.0479)Xi−1 − 0.022180Xi−2 + 1.5e−7(τx − fex) − 1.146, that is Xi = 0.137636Xi−1 + 0.862364Xi−2 − 5.832037e−6(τx − fex) + 44.556765. The two position coefficients sum to 1."
+  },
+  {
+   "quote": "Xi = −77.143817Xi−1 + 39.510075Xi−2 − 5.926511 × 10−6 (τx − fex ) + 45.278546",
+   "where": "Eq. 8, Section 3.3, page 7",
+   "note": "Eq. 7 on the rendered page 7 keeps 0.022180 in its denominator but its numerator terms are 2/(Δt)^2 and 1/(Δt)^2 without that factor, and it uses 0.04749 where Eq. 4 has 0.0479; Eq. 8 follows exactly from Eq. 7 as printed (1.95251/0.02531 = 77.143817, 1/0.02531 = 39.510075, 1.146/0.02531 = 45.278546), so the mismatch sits between Eq. 4 and Eq. 7. Correct collection gives 0.137636 and 0.862364 instead."
+  },
+  {
+   "quote": "p1,p2,p3 and p4 are defined as constants in PRISM and their values are obtained from Eq. 8.",
+   "where": "Eq. 9, Section 3.3, page 7",
+   "source_url": "http://web.archive.org/web/20180104040530/http://save.seecs.nust.edu.pk/projects/RCIS/RCIS-v3-Submitted.prism",
+   "source_quote": "const double p1 = -77.143817;     //Coefficient of X_old1",
+   "note": "The archived model file carries the Eq. 8 values as p1 = -77.143817, p2 = 39.510075, p3 = -0.000005926511 and p4 = 45.278546, so the recomputed mismatch is in the model as shared."
+  },
+  {
+   "quote": "present a formal analysis methodology based on probabilistic model checking to analyze a robotic cell injection system utilizing the impedance force control algorithm. The proposed methodology, developed using the PRISM model checker, allowed to find a discrepancy in the algorithm, which was not found by any of the previous analysis using the traditional methods.",
+   "where": "Abstract, page 1",
+   "note": "No property, probability, state-space size or model-checking output appears anywhere in the 12 pages; the only results shown are equations and PRISM code fragments."
+  },
+  {
+   "quote": "An important direction of future work is to carry out a detailed performance analysis of the given cell injection system on the basis of this formal model to verify properties, such as the probability of position and force errors exceeding certain thresholds.",
+   "where": "Section 4, page 11",
+   "note": "The conclusion places the analysis that the abstract describes as done in future work."
+  },
+  {
+   "quote": "the transformations through matrix T are missing and fe is wrongly presented as fed",
+   "where": "Section 3.4, page 9",
+   "source_url": "https://arxiv.org/abs/1805.02858",
+   "source_quote": "fed is wrongly interpreted as fe , i.e., the desired force, is taken equal to the applied force",
+   "note": "The 2018 theorem-proving paper by the same group cites this paper as [24] and keeps fed in its verified controller, calling the fe form a wrong interpretation; it does corroborate the missing transformation matrix T. Subscripts are flattened by text extraction in the quoted source line."
+  },
+  {
+   "quote": "we use the noise to signal ratios of 0.1 to 0.9 for disturbance, with the peak value at 0.05, as shown in Fig. 6a.",
+   "where": "Section 3.5, page 9",
+   "note": "Eq. 18 on page 10 uses ratios 0.01 to 0.09 and Fig. 6a is drawn over 0.01 to 0.09, ten times smaller than the sentence says; the same holds for the measurement noise, where the text says 0.1 till 0.5 and Eq. 19 and Fig. 6b use 0.01 to 0.05. The nine probabilities sum to 1.00 and the five sum to 1.00."
+  },
+  {
+   "quote": "We have made our PRISM model available as open-source [26] for download",
+   "where": "Section 1, page 2, with the link in reference 26",
+   "note": "curl to http://save.seecs.nust.edu.pk/projects/RCIS returns an account-suspended page (HTTP 200) today; the archived 2018 snapshot of that page still serves RCIS-v3-Submitted.prism, which downloaded and parses as the described DTMC."
+  }
+ ],
+ "looked_at": "Full text of all 12 pages including every equation, figure and the reference list, with pages 6, 7 and 10 read as rendered images to check the equations against the text layer; the plant discretisation recomputed in Python from Eq. 4; 10 distinctive sentences searched in Europe PMC open-access full text and Crossref, with no match; 14 references looked up by DOI in Crossref, all found; Crossref retraction check on the paper's DOI; the shared model link tried with curl and the archived copy downloaded and compared against Eq. 8; three earlier papers and the group's two 2018 follow-ups located, with the theorem-proving one read around its controller derivation. Limits: Europe PMC holds open-access full text only, so the sentence searches cannot rule out matching text; the original controller paper is behind a paywall, so its equation was checked only through the 2018 follow-up that restates it.",
+ "agent": "claude-opus-5-5",
+ "date": "2027-01-01",
+ "picked": "chosen"
+}

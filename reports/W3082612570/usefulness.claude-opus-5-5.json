@@ -1,0 +1,94 @@
+{
+  "paper": "W3082612570",
+  "check": "usefulness",
+  "result": "scored",
+  "summary": "Gives a closed-loop supply chain model that adds machine disruption (in-control and out-of-control output, rework, failed units) to objectives of cost, time and emissions, with tuned ACO, WOA, NSGA-II, MOPSO and a hybrid, on a Pakistani tire case. No data or code is shared and only one of ten test instances is tabulated. Several numbers disagree: the text says 1000 units per machine while Table 7 sums to 100, and one sentence says rework cost rises with disruption while Figure 12 and the next page show it falling. A claimed 16% gain over the firm's baseline shows no baseline.",
+  "tests": {
+    "new": {
+      "answer": "partly",
+      "why": "The closest earlier work already does tire closed-loop network design with metaheuristics (Hajiaghaei-Keshteli et al. 2018, cited as [46]; Amin, Zhang and Akhtar 2017, [47]) and hybrid metaheuristics for sustainable closed-loop chains (Devika et al. 2014, [36]); added here are a standard in-control/out-of-control machine model and a time objective, a new combination rather than a new finding."
+    },
+    "matters": {
+      "answer": "partly",
+      "why": "A real audience is named (a Punjab tire manufacturer, and production managers running closed-loop chains), but the operating advice offered to them, such as using 10% fewer machines at low to moderate disruption, is not derived from any reported result, so little would change in practice."
+    },
+    "proven": {
+      "answer": "partly",
+      "why": "The ranking of the hybrid against ACO, WOA, NSGA-II and MOPSO is repeated ten times on tuned parameters and is carried by Figures 7 to 9, but no numeric result table or gap against the exact method is given for the larger instances, and the separate claim of being more than 16% effective against the company's baseline shows neither the baseline nor the calculation."
+    },
+    "open": {
+      "answer": "partly",
+      "why": "There is no data or code link and no availability statement; the full formulation, the tuned parameters (Table 5) and one instance (Tables 6 and 7) are printed, so the model can be rebuilt with effort, but the reported figures cannot be reproduced from what is published."
+    },
+    "clean": {
+      "answer": "partly",
+      "why": "Slips that do not overturn the main results: 1000 units per machine in the text against 100 in Table 7, one sentence on rework cost contradicting Figure 12 and the next page, Figure 14 captioned Problem 7 while the text says problem 4, a 2019 statistic cited to a 2017 paper, linearisation equations that cannot all hold. Thirteen references all exist, eight sentences searched, no match."
+    }
+  },
+  "evidence": [
+    {
+      "quote": "The results suggest the improved performance of the hybrid heuristic and the importance of controlling disruption in a closed-loop supply chain network.",
+      "where": "Abstract, page 1",
+      "note": "This is the main claim. Support is graphical only: Figures 7 to 9 for the algorithm comparison and Figure 12 for disruption."
+    },
+    {
+      "quote": "The production capacity of each machine facility is restricted to 1000 units/machine.",
+      "where": "Section 5.1, page 19",
+      "note": "In Table 7 on page 20 each machine's feasible plus non-feasible capacity is 100, not 1000: 75+25, 60+40, 80+20, 68+32, 72+28, 70+30, 65+35, 62+38, 75+25, 83+17, all 100. With demand of 10,000 units the number of machines in Equation (3) differs by a factor of ten between the two readings."
+    },
+    {
+      "quote": "It can be observed that by increasing the probability of disruption, re-work cost and time (RC and RT) increases.",
+      "where": "Section 5.2.1, page 22 (read in pdftotext -raw output of page 22)",
+      "note": "Figure 12 shows the RC and RT curves falling from about 33 and 30 percent at disruption probability 0 to 0 at probability 1, and Equation (6), RC = sum of Mj.(1-lambda j).Ncaj.rwj, decreases in lambda. The sentence's own reason, that less quantity is available for re-working, also points to a decrease."
+    },
+    {
+      "quote": "as disruption increases, the re-work cost (RC) decreases while the failed cost (FC) increases and a trade-off is achieved between them",
+      "where": "Section 5.2.1, page 23",
+      "note": "Says the opposite of the sentence on page 22 about the same curve."
+    },
+    {
+      "quote": "our results proved to be more than 16% effective as our analysis pointed out which machines, distribution centers and potential customer locations to choose in the CLSC network",
+      "where": "Section 5.3, page 24",
+      "note": "The company's baseline values are not given anywhere in the paper, and no comparison is shown, so the 16% cannot be checked or reproduced."
+    },
+    {
+      "quote": "We used different combinations of disruptive machines of test problem 4...Carbon Emissions (CE) for different set of machines (Problem 7)",
+      "where": "Section 5.2.1, page 23 and Figure 14 caption, page 24",
+      "note": "The text says test problem 4 and the sets listed under Figure 14 are drawn from M1 to M10, which is test problem 4 in Table 7; test problem 7 has 40 machine facilities in Table 6. Text and caption disagree on which instance was run."
+    },
+    {
+      "quote": "the demand of tires increased by more than 4% in 2019 to a total number of around 3 billion worldwide",
+      "where": "Section 5.1, page 19",
+      "note": "The citation given for this is [47], Amin, Zhang and Akhtar, Expert Systems with Applications 2017 (10.1016/j.eswa.2016.12.024), which was published two years before the statistic it is cited for."
+    },
+    {
+      "quote": "We shared the optimal OBV values i.e., TC = 700,000 USD, TT = 451 hours and CE = 21.3 KJ with the industry and these values were compared with their baseline data.",
+      "where": "Section 5.3, page 24",
+      "note": "Table 7 gives per-unit manufacturing cost cj of 130 to 195 USD and the case is set to meet 10,000 units, so manufacturing alone would be at least 1,300,000 USD against a reported total cost of 700,000 USD. Equation (2) charges production as Mj.cj.qj with no machine-count factor, while the matching time term in Equation (8) and emission term in Equation (13) both carry NM."
+    },
+    {
+      "quote": "where MNMj and XNMj are auxiliary variables and Z is a big number.",
+      "where": "Section 3, page 12 to 13 (equations read on the rendered page)",
+      "note": "Equation (24) sets MNMj = Mj x NM, but Equation (25) requires MNMj <= Mj, and Mj is binary, so the two cannot both hold whenever more than one machine is used. Equations (26) and (27) bound MNMj by Z.NM and by Mj - Z(1 - NM), swapping the roles of the binary and the count."
+    },
+    {
+      "quote": "Equation (19) ensures that the number of optimal quality products should meet demand.",
+      "where": "Section 3, page 12",
+      "note": "As printed, Equation (19) is Mj.NM(Fcaj + (1 - lambda j)Ncaj >= d for all j, with an unclosed bracket and a for-all over every machine, so any machine with Mj = 0 gives 0 >= d and the constraint cannot be met (read on the rendered page 12)."
+    },
+    {
+      "quote": "To the best of our knowledge, none of the existing studies in the CLSC literature have addressed the issue of machine disruption.",
+      "where": "Section 2.3, page 6",
+      "note": "The claim is about closed-loop chains specifically; imperfect production with in-control and out-of-control states is long established in production and supply chain models, and the paper does not place its machine model against that line of work."
+    },
+    {
+      "quote": "An important point to note is that none of the CLSC studies have optimized the network design on the basis of time.",
+      "where": "Section 2.3, page 6",
+      "note": "Stated without a search method for this specific claim; the keyword review covers cost, environmental/social aspects and time but its percentages (77% and 23%) leave no share for time."
+    }
+  ],
+  "looked_at": "Full text of all 28 pages including all 7 tables, 14 figures and Appendix A, read from pdftotext -layout and re-read from pdftotext -raw, with pages 12, 19, 20, 22, 23 and 24 rendered as images to read Table 7, the constraints, the linearisation and the figure axes. Recalculated Table 7 capacities (all ten machines sum to 100 against 1000 in the text), checked the literature percentages in Figures 1 and 2 (56+8+36, 77+23, 85+7+8, 85+14+1, all 100), checked Equations (2), (8) and (13) against each other, checked Equations (24) to (27) against (24)'s definition, checked Equation (6) against Figure 12, and compared the reported optimal cost with Table 7 unit costs and the stated demand of 10,000 units. Eight distinctive sentences searched in Europe PMC open-access full text and Crossref: no match; Europe PMC holds open-access full text only, so this is not proof any passage is original. Thirteen references looked up in Crossref ([1], [5], [6], [10], [12], [13], [17], [42], [45], [46], [47], [49], [50]): all found. Crossref retraction check on 10.3390/su12177056: no update-to, no retraction. Searched for the closest earlier work in Crossref, Europe PMC and arXiv on closed-loop network design with disruption, on time objectives, on hybrid NSGA-II and MOPSO, and on imperfect production in closed-loop chains; OpenAlex and Semantic Scholar were not available, so the novelty search is limited to those three sources. No data or code link exists in the paper to try; the publisher's own pages returned 403 to a plain request, and the article PDF itself was already in hand. No WebSearch calls were used.",
+  "agent": "claude-opus-5-5",
+  "date": "2027-01-01",
+  "picked": "chosen"
+}

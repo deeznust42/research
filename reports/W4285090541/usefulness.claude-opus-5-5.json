@@ -1,0 +1,106 @@
+{
+  "paper": "W4285090541",
+  "check": "usefulness",
+  "result": "scored",
+  "summary": "Gives OLS estimates from PSLM/HIES 2018-19 that first-born sons have 0.261 more years of schooling and first-born daughters 0.769 fewer, with cohort and rural-urban splits. Earlier Pakistani work on birth order and schooling exists and is not cited, and it reports the opposite sign for girls. Table 6, the only support for the second-born claim, has N = 14,690, more than the whole 11,408-child sample, and the girls' N in Table 5 falls from 1,143 to 240 in a column where it cannot change.",
+  "tests": {
+    "new": { "answer": "partly", "why": "It is the first paper to put a first-born dummy on PSLM/HIES 2018-19, but the method is the cross-sectional OLS of Booth and Kee (2009), De Haan (2010) and Oliveira (2019), and the closest earlier Pakistani work, Sathar and Lloyd (1994), already reports birth-order effects on schooling by gender and region and is not cited." },
+    "matters": { "answer": "partly", "why": "Education and gender-policy researchers working on Pakistan can use a national estimate of the gender gap by birth order, but the only audience the paper names is policymakers in general, and the recommendation it draws (move the social safety net to the urban poor) rests on a rural-urban gap it never tests." },
+    "proven": { "answer": "no", "why": "Two of the three claims in the abstract are not tested: the rural-urban conclusion rests on one coefficient being significant and the other not, which is not a test of a difference, and the second-born claim rests only on Table 6, a single-dummy regression with an R2-adj of 0.0003 and no stated sample or comparison group." },
+    "open": { "answer": "partly", "why": "The data link printed in the paper returns 404, though the 2018-19 HIES microdata does still download from the PBS HIES page; no code is shared, and the constructed birth-order variable is described in one sentence." },
+    "clean": { "answer": "no", "why": "Table 6 reports N = 14,690 where the whole analysis sample is 8,729 sons plus 2,679 daughters = 11,408, and Table 5's girls' N for family size > 3 is 240 where Table 4 has 1,143 for the same group, although the only stated change cannot remove anyone from that column. All 15 references looked up exist and there is no retraction." }
+  },
+  "evidence": [
+    {
+      "quote": "We found striking evidence that being born first as a male child is positively and significantly associated with educational attainment. Whereas in our girls’ sample we found that being born first is significantly and negatively associated with educational attainment, and this effect does not persist for second-born female children if the firstborn is a male child.",
+      "where": "Abstract, page 1",
+      "note": "The main claim of the paper."
+    },
+    {
+      "quote": "N                    14,690",
+      "where": "Table 6, page 9",
+      "note": "8,729 sons + 2,679 daughters = 11,408, and 14,690 - 11,408 = 3,282 more observations than the whole analysis sample. No sample of 14,690 is defined anywhere in the paper; the stated pre-restriction total is 184,764 individuals."
+    },
+    {
+      "quote": "N            694               240",
+      "where": "Table 5, page 8",
+      "note": "Table 5's only stated change from Table 4 is dropping only children, and an only child cannot sit in the family size > 3 column, so that N must be unchanged. The male panel is unchanged at 2,237, but the female figure goes from 1,143 to 240, a fall of 903."
+    },
+    {
+      "quote": "N            1536              1143",
+      "where": "Table 4, page 8",
+      "note": "The Table 4 figures the Table 5 columns are compared with. 1,536 + 1,143 = 2,679, matching Table 1."
+    },
+    {
+      "quote": "Figure 1 shows that the probability to lower years of schooling is greater for later-born children than first-born children. Though the effects are not that clear for sons but these effects are more pronounced for Daughters. For example, for daughters, the probability of a lower 10 years of education is 45 percentage points for later-born daughters while it is 55 percentage points for first born daughters.",
+      "where": "Results on Figure 1, page 4",
+      "note": "The second sentence says the gap is largest for daughters in that direction; the example in the third sentence, the right-hand panel of Figure 1 on the rendered page, and the paper's own main result all have it the other way round, with first-born daughters more likely to have few years of schooling."
+    },
+    {
+      "quote": "to the best of our knowledge, no work has been done to exploit the role of birth order in educational attainment in Pakistan. This study will be the first of its kind to help understand the role of birth order in the educational attainment of first born male and female children in Pakistan.",
+      "where": "Introduction, page 2",
+      "source_url": "https://www.pide.org.pk/pdf/PDR/1994/Volume2/103-134.pdf",
+      "source_quote": "Birth-order effects appear potentially more significant in rural than urban areas, with first-born girls in rural areas having a distinct advantage relative to later-born girls.",
+      "note": "Sathar and Lloyd, Pakistan Development Review 33(2) 1994, page 122, on the 1991 PIHS, the predecessor of this survey; read on the rendered page, as the PDF is a scan. The same page also cites King et al. (1986) on birth order and family size effects on education in Pakistan. Neither is cited here, and the 1994 sign for girls is the opposite of this paper's."
+    },
+    {
+      "quote": "We have generated birth orders by counting the household members concerning their years of birth.",
+      "where": "Stylized facts, page 3",
+      "note": "Combined with keeping only people over 22 who still appear on the household roster, this counts birth order among co-resident members rather than among all children ever born; siblings who have left the household are not counted."
+    },
+    {
+      "quote": "Out of 8729 sons, 64% are firstborn in a family with an average number of children of 3.97. while daughters have on average 7.02 years of education and they were on average 26 years old at the time of the interview. Out of 2679 daughters, 80% of them are firstborn in a family with an average number of sibling of 3.46.",
+      "where": "Stylized facts, page 3",
+      "note": "With 3.97 children per family only about 1/3.97 = 25% of sampled sons could be first-born, and 1/3.46 = 29% of daughters; the table reports 64% and 80%. The two numbers cannot both describe the same children, which is what the co-resident construction of birth order would produce."
+    },
+    {
+      "quote": "We concluded that urban areas in Pakistan are primarily responsible for resource rationing in favor of male children for younger cohorts.",
+      "where": "Abstract, page 1",
+      "note": "The rural and urban coefficients are estimated in separate regressions (Tables 2 and 3) and no test of the difference between them is reported; the conclusion rests on the urban coefficient being significant and the rural one not."
+    },
+    {
+      "quote": "Second born (girl)                    0.213***",
+      "where": "Table 6, page 9",
+      "note": "The sole support for the abstract's second-born claim: one dummy, no controls, R2_adj 0.0003, and the text never says which girls are in the sample or what they are compared with."
+    },
+    {
+      "quote": "The family size is inversely related to the educational attainment of girls where the value of the coefficient in column 1 is “0.769,” followed by “0.789” in column 3 and “0.991” in column 5 with statistically significant results.",
+      "where": "Empirical results, page 5",
+      "note": "In Table 2 those three numbers are the First born row (-0.769, -0.789, -0.991). The Family size row is -0.540, -0.592 and -0.682."
+    },
+    {
+      "quote": "Furthermore, the effects of birth order are not obvious for those people who were born between 1954 and 1976.",
+      "where": "Empirical results, page 6",
+      "note": "Table 3 labels that column 1st cohort (1952–75); the Discussion on page 6 calls the same group 1952 to 1975 and the second cohort 1976 to 1998, while Table 3 labels it 1976–97."
+    },
+    {
+      "quote": "The study relies on Household Integrated Economic Survey (HIES) 2018–2019 with a sample of 8681observation for sons and 2656 observations for daughters.",
+      "where": "Conclusion, page 7",
+      "note": "Table 3 reports N = 8661 for sons, Table 1 reports 8729, and the Table 4 columns add to 6,412 + 2,237 = 8,649. Four different counts for the same sample."
+    },
+    {
+      "quote": "Household income      25,026.82   28,528.5",
+      "where": "Table 1, page 3",
+      "note": "The daughters' panel of the same table gives household income as 3976.7, so the mean for the households of sons is 25,026.82 / 3,976.7 = 6.3 times that for the households of daughters, in one survey."
+    },
+    {
+      "quote": "In the top panel of Table 4 we show that being firstborn girl decreases the education attainment but this effect monotonically increases with family size",
+      "where": "Appendix A, page 8",
+      "note": "Table 4's girls' coefficients are -0.654 at family size = 3 and -0.214 at family size > 3, so the size of the effect falls rather than rises with family size."
+    },
+    {
+      "quote": "Family size\n                                                                       -0.621***     -0.480                 -0.066***",
+      "where": "Table 3, page 5",
+      "note": "The second cohort holds 6,393 of the 8,661 sons, so a coefficient of -0.066 there cannot sit with -0.621 nationwide and -0.480 in the first cohort; weighting the two cohorts gives about -0.17. The text on page 6 repeats the -0.066."
+    },
+    {
+      "quote": "The data used for this current study is publicly available and can be accessed through the website of the Pakistan Bureau of Statistics repository (https://www.pbs.gov.pk/content/pslm-hies-2018-19-provincial-level-survey).",
+      "where": "Data availability, page 3",
+      "note": "That URL returns HTTP 404 today. The 2018-19 microdata is still reachable from https://www.pbs.gov.pk/hies/, where data_in_stata.zip and data_in_spss.zip both answer 206 with a valid zip header."
+    }
+  ],
+  "looked_at": "Full text, all six tables, both figures (pages 4, 8 and 9 rendered and read as images), the appendix and all 29 references. Recalculated every sample count in Tables 1 to 6 and the firstborn shares against the reported family sizes. Eight distinctive sentences searched with Europe PMC full text and Crossref: only this paper came back, and Europe PMC covers open-access full text only, so that is not proof of originality. Fifteen references looked up in Crossref and Europe PMC, all found. Crossref update-to checked: no retraction. Both data links tried with curl. Three related papers read: Sathar and Lloyd (1994), which is a scan and was read as rendered pages, plus the Crossref records for Oliveira (2019) and Kugler and Kumar (2017). No WebSearch calls were used.",
+  "agent": "claude-opus-5-5",
+  "date": "2027-01-01",
+  "picked": "chosen"
+}

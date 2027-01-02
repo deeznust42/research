@@ -1,0 +1,127 @@
+{
+  "paper": "W4416764204",
+  "check": "usefulness",
+  "result": "scored",
+  "summary": "Compares CycleGAN, CUTGAN and DCLGAN for virtual H&E staining of 87 skin whole-slide images, with dermatopathologist ratings, Turing tests, a cost ablation and a new fidelity index (HSFI); the slide dataset is public. The HSFI and LPIPS means in the text and abstract sit outside the spread plotted for the same quantity in Fig. 7, the correlations in Table 4 do not follow from Table 3, and the significance claimed does not hold at the stated n = 4.",
+  "tests": {
+    "new": {
+      "answer": "partly",
+      "why": "Reference 8 (Asaf et al., Sci. Rep. 2024) already ran DCLGAN on this same skin dataset with dermatopathologist review, and Koivukoski et al., Patterns 2023 (not cited) is a systematic architecture assessment for virtual H&E; what is added is the three-way comparison, mode-collapse entropy and HSFI, whose components are never defined."
+    },
+    "matters": {
+      "answer": "partly",
+      "why": "Dermatopathology is a real named audience and the cited 4-19% melanoma misdiagnosis discordance shows the need, but the result is one institution's 87 slides with one training run per architecture, and the paper itself calls its HSFI evidence face validity at the model level, so a lab could not yet change what it does on this."
+    },
+    "proven": {
+      "answer": "partly",
+      "why": "CycleGAN does come first on every measurement the paper reports, including the blinded pathologist ratings, but the abstract's HSFI of 0.81 lies above the box plotted for it in Fig. 7, each architecture was trained once under one shared hyperparameter setting, and DCLGAN scores FID 228.3 here where reference 8 reports 80.47 for DCLGAN on the same dataset, with no comment."
+    },
+    "open": {
+      "answer": "partly",
+      "why": "The slide dataset resolves and is listed as 261 files under CC BY 4.0 at doi 10.17632/gxgg933ny3.1, but the link printed in Data availability returns 404, the DOI printed in reference 11 does not resolve, no code is shared for the GANs, HSFI or the entropy analysis, and HSFI's NMS, TAS and SCS are never defined, so the paper's new index cannot be recomputed."
+    },
+    "clean": {
+      "answer": "no",
+      "why": "Fig. 7 plots CycleGAN HSFI with median 0.738 and whiskers 0.639-0.825 while the text and abstract give 0.81 +/- 0.02; Table 4's coefficients do not follow from Table 3 (HSFI vs SSIM computes to +0.945, not +0.982) and one of the four PSNR values is infinity; and at n = 4 the reported r of -0.931 gives p = 0.069, not p < 0.05. Ten references were looked up and all exist; no retraction."
+    }
+  },
+  "evidence": [
+    {
+      "quote": "VISGAB findings identify CycleGAN with superior structural fidelity (SSIM: 0.93, HSFI: 0.81), diagnostic sufficiency (75% nuclear atypia detection), and Turing test success (81%)",
+      "where": "Abstract, page 1",
+      "note": "The main claim of the paper."
+    },
+    {
+      "quote": "the mean HSFI of CycleGAN (0.81 ± 0.02) suggests that synthetic images usually meet diagnostic criteria",
+      "where": "Results, quantitative evaluations, page 9",
+      "note": "Fig. 7(b), the box plot of the same quantity, was rendered at 400 dpi and measured against its own axis: the CycleGAN box for H&E vs virtually stained runs 0.667 to 0.781 with median 0.738 and whiskers 0.639 to 0.825. A mean of 0.81 sits above the upper quartile, and a standard deviation of 0.02 cannot go with an interquartile range of 0.114. Read on the rendered page for the plotted values."
+    },
+    {
+      "quote": "CUTGAN (0.58 ± 0.01) and DCLGAN (0.59 ± 0.01) preserve the stromal architecture but do not achieve strong nuclear–cytoplasmic contrast",
+      "where": "Results, quantitative evaluations, page 9",
+      "note": "Same figure, same panel: the CUTGAN box is 0.484-0.555 with median 0.501 and the DCLGAN box 0.495-0.566 with median 0.522, both below the means stated here. The offset is in the same direction for all three models."
+    },
+    {
+      "quote": "the LPIPS of both CUTGAN (0.49 ± 0.01) and DCLGAN (0.48 ± 0.01) maintained global contrast",
+      "where": "Results, quantitative evaluations, page 8",
+      "note": "Fig. 7(a) plots these two at medians 0.408 and 0.417, with boxes 0.321-0.482 and 0.325-0.486. The stated standard deviation of 0.01 does not match an interquartile range of about 0.16."
+    },
+    {
+      "quote": "All correlations are significant at p < 0.05, across four (n = 4) aggregated observations (H&E, CycleGAN, CUTGAN, DCLGAN)",
+      "where": "Results, quantitative evaluations, page 9; repeated for Table 6 on page 10",
+      "note": "With n = 4 there are 2 degrees of freedom and the critical value is |r| = 0.950. Table 4 reports r = -0.931 for HSFI vs KID, which gives t = -3.61 and p = 0.069; Table 6 reports r = 0.882 for tissue architecture, which gives p = 0.118. Neither is below 0.05."
+    },
+    {
+      "quote": "The correlation between tissue architecture and HSFI was comparatively lower (r = 0.88)",
+      "where": "Results, qualitative evaluations, page 10 (Table 6 gives 0.882)",
+      "note": "This is the second coefficient that cannot be significant at p < 0.05 with the four observations the same paragraph states."
+    },
+    {
+      "quote": "Its near-perfect positive correlation with SSIM (r = 0.982) and PSNR (r = 0.967) confirms that HSFI captures structural and pixel-level reconstruction fidelity",
+      "where": "Results, quantitative evaluations, page 9 (Table 4)",
+      "note": "The same paragraph names Table 3 as the source data. Recomputing Pearson r from Table 3's four rows gives HSFI vs SSIM = +0.945 and HSFI vs KID = -0.867, against the +0.982 and -0.931 reported. With SSIM and HSFI both capped at 1 for H&E, +0.9446 is the largest value those four points can give, so +0.982 cannot come from them."
+    },
+    {
+      "quote": "H&E          1          ∞       0       0     0        1",
+      "where": "Table 3, page 9 (H&E row: SSIM, PSNR, FID, KID, LPIPS, HSFI)",
+      "note": "PSNR for H&E is given as infinity, yet Table 4 reports r = +0.967 for HSFI vs PSNR over these same four observations. A Pearson correlation cannot include an infinite value; substituting a finite number is not stated, and no substitution reproduces 0.967 except about 67 dB."
+    },
+    {
+      "quote": "Furthermore, the FID metric exhibits a strong inverse Pearson correlation (r = −0.98) across all GANs and H&E images",
+      "where": "Discussion, page 13",
+      "note": "The same sentence cites Table 4, which gives -0.956 for HSFI vs FID. Two places give different values for the same coefficient."
+    },
+    {
+      "quote": "the higher mean FID values of CUTGAN (233.6 ± 5.43) and DCLGAN (228.3 ± 5.31) between H&E-stained and virtually stained images indicate degraded distribution similarity",
+      "where": "Results, quantitative evaluations, page 8",
+      "note": "Reference 8, cited by this paper, reports DCLGAN on the same skin dataset at FID 80.47 between H&E and virtually stained images. The DCLGAN baseline here is about three times worse on the metric the ranking leans on, and the difference is not discussed.",
+      "source_url": "https://doi.org/10.1038/s41598-024-52833-7",
+      "source_quote": "the average FID score between virtually stained and H&E-stained images (80.47) was considerably lower than that between unstained and virtually stained slides (342.01)"
+    },
+    {
+      "quote": "it provides evidence for face validity at the model level and not patch-level clinical validation",
+      "where": "Results, qualitative evaluations, page 10",
+      "note": "The paper states the limit of its HSFI validation plainly; the Discussion and Conclusion nonetheless describe HSFI as empirically validated."
+    },
+    {
+      "quote": "Meanwhile, NMS, TAS, and SCS represent respective scores from nuclear morphology, tissue architecture, and stain consistency, respectively",
+      "where": "Results, Eq. (13) and following, page 9",
+      "note": "The three terms of HSFI are never defined beyond this: no formula, range, rater protocol or code. The weights alpha 0.3, beta 0.4, gamma 0.3 do sum to 1, but nobody else can compute the index."
+    },
+    {
+      "quote": "The dataset is publicly available at https://biomisa.org/index.php/downloads/",
+      "where": "Data availability, page 17",
+      "note": "curl follows this to https://biomisa.org/index.php/downloads and gets HTTP 404, while the site root answers 200.",
+      "source_url": "https://biomisa.org/index.php/downloads/",
+      "source_quote": "No match found"
+    },
+    {
+      "quote": "11. Asaf, Z. et al. E-Staining DermaRepo. Mendeley Data, v1, (2024). https://doi.org/10.117632/gxgg933ny3.1",
+      "where": "References, page 17",
+      "note": "This DOI returns 404. The same record resolves at https://doi.org/10.17632/gxgg933ny3.1, whose public record lists 261 image files, 3.06 GB, CC BY 4.0, so the slides are obtainable once the prefix is corrected.",
+      "source_url": "https://doi.org/10.17632/gxgg933ny3.1",
+      "source_quote": "E-Staining DermaRepo"
+    },
+    {
+      "quote": "To our knowledge, it is the first to systematically evaluate and compare common GAN architectures for skin histology",
+      "where": "Abstract, page 1",
+      "note": "Narrow enough to stand for unpaired GAN families on skin, but a systematic architecture assessment for virtual H&E staining was published in 2023 and is not cited.",
+      "source_url": "https://doi.org/10.1016/j.patter.2023.100725",
+      "source_quote": "The effect of neural network architecture on virtual H&E staining: Systematic assessment of histological feasibility"
+    },
+    {
+      "quote": "Three board-certified dermatopathologists with a combined 35 years of experience assessed both virtual and real H&E images",
+      "where": "Results, qualitative evaluations, page 9",
+      "note": "This sentence also appears in a 2026 paper by the same eight authors. That paper is later, so the sentence first appeared here; noted only because the search found it."
+    },
+    {
+      "quote": "Melanoma misdiagnosis rates increase (4–19%) due to variability in histopathological diagnosis",
+      "where": "Introduction, page 2",
+      "note": "The cited basis for who needs the result."
+    }
+  ],
+  "looked_at": "Full text, all ten tables and the reference list; Figs. 7 and 12 read off PDF pages rendered at 400 dpi, and the Fig. 7 box plots measured in pixels against their own axis. Recomputed in python: the patch and split counts, Table 7's eighteen percentage changes, the ablation speedups, and every coefficient in Tables 4 and 6 from the Table 3 and Table 5 data the paper names as their source, with p-values at n = 4. Searched 8 distinctive sentences in Europe PMC full text and Crossref; looked up 10 references, all of which exist; checked Crossref and Europe PMC for a retraction, none. Tried 4 data links with curl. Read the full text of reference 8 and the abstract of Koivukoski et al. 2023. Limits: Europe PMC indexes open-access full text only, so no sentence search can show a passage is original; the Mendeley file bytes were refused to my client with HTTP 403 although the record lists 261 files under CC BY 4.0; reference 44 is an ICML workshop paper I could not find indexed, which on its own is not a missing reference; and no code exists to run. WebSearch was not used.",
+  "agent": "claude-opus-5-5",
+  "date": "2027-01-01",
+  "picked": "chosen"
+}

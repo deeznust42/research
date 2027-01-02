@@ -1,0 +1,71 @@
+{
+  "paper": "W3096284368",
+  "check": "usefulness",
+  "result": "scored",
+  "summary": "Takes the authors' own two-stage scholarly search system (query expansion plus citation analysis) and swaps user relevance feedback for pseudo relevance feedback, on the same ACL Anthology collection. It beats BM25 on 60 queries with human judgements. Table II shows it is lower than the earlier URF version on all five measures, a claim of statistical significance is made with no test reported, the algorithm figure still describes user-selected papers, and no code, query set or relevance judgements are released.",
+  "tests": {
+    "new": { "answer": "no", "why": "The closest earlier paper is the authors' own two-stage URF plus citation analysis system (Journal of Information Science, 2019, doi 10.1177/0165551519863346), same ACL Anthology collection, same measures; only the feedback source is swapped, and the paper itself states URF was already shown to be the better of the two, which Table II then confirms." },
+    "matters": { "answer": "partly", "why": "Builders of scholarly retrieval systems are a real audience with a need the cited literature documents, but the measured gain is over BM25 alone on one computational-linguistics collection and the method scores below the authors' own earlier one, so little would change in practice." },
+    "proven": { "answer": "partly", "why": "The comparison with BM25 over 60 queries with human relevance judgements does carry the narrower claim that expansion helps, but the abstract also calls the technique robust and Section IV.D claims statistical significance while no statistical test, p-value or confidence interval appears anywhere in the paper." },
+    "open": { "answer": "partly", "why": "No code, query set or relevance judgements are provided and the link weights of the ranking formula are only sketched, but the ACL Anthology Network corpus is public and Solr 7.2, BM25, Rocchio and the settings R=3, 20 expansion terms and d=0.85 are given, so the retrieval side could be rebuilt with effort." },
+    "clean": { "answer": "partly", "why": "Ten references were looked up and all ten exist, no retraction was found and eight distinctive sentences returned no match; but the recall cut-off is top-50 in one place and top 40 in another while R@15 is what is reported, one reference entry carries no number, and the algorithm figure describes user-selected papers in a paper whose point is feedback without user interaction." }
+  },
+  "evidence": [
+    {
+      "quote": "The experimental results reveal that the technique is effective and robust for locating relevant papers regarding normalized Discounted Cumulative Gain (nDCG), precision, and recall.",
+      "where": "Abstract, page 6102",
+      "note": "The main claim. Evidence offered is Table II on one collection, against BM25 and the authors' own earlier method."
+    },
+    {
+      "quote": "It has been proved that URF-based techniques are better than PRF-based techniques for scholarly document retrieval [29, 30], but they require the cost of human interaction.",
+      "where": "Section III.D, page 6104",
+      "note": "The change from the closest earlier work is the feedback source, and the paper states the direction of the outcome before measuring it.",
+      "source_url": "https://api.crossref.org/works/10.1177/0165551519863346",
+      "source_quote": "we propose a novel real-time feedback query expansion technique, which is a two-stage interactive scholarly search process. Upon receiving the initial search query, the retrieval system provides a ranked list of results."
+    },
+    {
+      "quote": "URF      0.7600     0.7508    0.71     0.23     0.72231",
+      "where": "Table II, page 6107",
+      "note": "The proposed PRF row is 0.7534, 0.7345, 0.7074, 0.2213, 0.7115: lower than URF on P@5, P@10, P@20, R@15 and nDCG@10, all five."
+    },
+    {
+      "quote": "The results show that QE via PRF, along with a citation analyzer, improve precision, recall, and nDCG in all the cases.",
+      "where": "Section IV.C, page 6107",
+      "note": "Read against Table II this holds only against BM25; the next sentence says URF provides better results."
+    },
+    {
+      "quote": "Finally, the approach is statistically more significant than the QE approach.",
+      "where": "Section IV.D, page 6107",
+      "note": "Searching the full text for significan, p-value, t-test, Wilcoxon and confidence returns only this one sentence: no test is reported."
+    },
+    {
+      "quote": "a human would often not consider many more than the top-50 results of a single query ... more than the top 40 related papers for a given single query",
+      "where": "Section IV, page 6106 and Section IV.C, page 6107",
+      "note": "Two different cut-offs for the same assumption, and the recall actually reported is R@15."
+    },
+    {
+      "quote": "Revised Result after user feedback",
+      "where": "Figure 4 line 17, page 6104 (the figure is an image; read on the page rendered at 160 dpi)",
+      "note": "Figure 4 is the only formal statement of the method. Line 2 reads URF <- selected Papers from intialResult and line 3 refers to the user selected relevant papers, while the stated contribution is expansion that does not wait for the user. Line 7 also calls Equation 1, and the paper contains no numbered equation."
+    },
+    {
+      "quote": "approximately 34% of the results were found highly relevant, 22% relevant, 19% marginally relevant, and 25% not relevant at all",
+      "where": "Section IV.C, page 6107",
+      "note": "34 + 22 + 19 + 25 = 100, so these agree. 20 queries x top 20 results = 400 papers per participant also agrees with the text."
+    },
+    {
+      "quote": "The dataset consists of 23058 papers, 17695 authors, and 121137 citations, indexed in Solr [34].",
+      "where": "Section IV, page 6106",
+      "note": "Table I lists papers 23,058, authors 17,695 and venue 350 and agrees; the citation count is given only in the text. The AAN corpus is public, but no link, code, query set or judgement file for this work is given anywhere."
+    },
+    {
+      "quote": "G. W. Furnas, T. K. Landauer, L. M. Gomez, and S. T. Dumais, “The vocabulary problem in human-system communication,”",
+      "where": "References, page 6108",
+      "note": "Cited as [37] in the conclusion, but this entry carries no number in the list. The reference itself exists, doi 10.1145/32206.32212."
+    }
+  ],
+  "looked_at": "Full text of all 7 pages including Table I, Table II and the reference list, with pages 4, 6 and 7 rendered as images to read Figures 4, 6 and 7 and the unnumbered last reference. Recalculated: the four relevance shares sum to 100, the PRF row of Table II against the URF row on all five measures, 20 queries x 20 results = 400 papers per participant, Table I against the dataset sentence. Searched 8 distinctive sentences (Crossref plus Europe PMC open-access full text, 0 matches; Europe PMC holds open-access full text only, so this is not proof of originality, and WebSearch was capped so no general web search for matching text was run). Looked up 10 references: 9 found in Crossref, the tenth (Liu, IJKCDT 7(3), 5-27, 2017) is not in Crossref and was confirmed on the journal's own site and KoreaScience with one web search. Retraction check on the DOI via Crossref update-to: none. Compared the abstract and method against the closest earlier paper, the authors' own 2019 Journal of Information Science article, via its Crossref abstract; its full text was not open, so the comparison rests on abstract, method description and what this paper says about it. Tried the two live links in the paper (GitHub topic page, Statista page), both 200, and the article download link, 200; the original AAN site clair.eecs.umich.edu did not respond.",
+  "agent": "claude-opus-5-5",
+  "date": "2027-01-01",
+  "picked": "chosen"
+}

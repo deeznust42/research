@@ -1,0 +1,96 @@
+{
+  "paper": "W4390910591",
+  "check": "usefulness",
+  "result": "scored",
+  "summary": "Gives a residue-level binding hypothesis for four nanomolar ABCB1 inhibitors the same group had already found, by docking them plus 54 literature inhibitors into the cryo-EM structure 6QEX and running 100 ns simulations, with the compound table downloadable as supplementary material. Selectivity, the other half of the abstract's claim, is never modelled against ABCG2 or ABCC1, the simulation files are on request, and several statements disagree with the paper's own figures and tables, including the residues engaged, the toxicity classes and the clogP range.",
+  "tests": {
+    "new": {
+      "answer": "partly",
+      "why": "The group's own earlier paper (Cheema 2023, 10.3390/ijms24065298) already docked these compounds into the same cryo-EM structure and measured their IC50, while Mora Lagares 2021 (10.3390/ijms23010362) and Ibrahim 2022 (10.3390/molecules27103104) had run the same dock-then-100-ns-MD pipeline on ABCB1; what is added here is the per-residue pose comparison across a 58-compound selective set."
+    },
+    "matters": {
+      "answer": "partly",
+      "why": "Medicinal chemists optimising ABCB1 inhibitors are a real audience and the paper shows the need (no such drug is approved), but the output is an unvalidated prediction the paper itself says still needs an ATPase assay, and its design advice (engage Glu-875, keep LipE above 5 and clogP between 2 and 3) is taken from earlier work rather than established here."
+    },
+    "proven": {
+      "answer": "partly",
+      "why": "The modelling does support the narrow result, that the four compounds stay bound in the transmembrane pocket for 100 ns with persistent contacts, but the abstract's 'potent and selective inhibition' goes further than the work: selectivity is never tested, since nothing is docked or simulated against ABCG2 or ABCC1, and the potency figures come from reference [21]."
+    },
+    "open": {
+      "answer": "partly",
+      "why": "The supplementary file link returns 200 and downloads a 10.3 MB PDF with Tables S1-S5 (every compound, IC50, pIC50, clogP, LipE) and Figures S1-S11, and 6QEX is public, but the study's own docking and simulation files are available only on request and every tool used (GOLD, MOE, Desmond, Bio-Loom) is licensed."
+    },
+    "clean": {
+      "answer": "no",
+      "why": "Several statements disagree with the paper's own figures, tables or arithmetic: Trp-232 both does and does not interact with the leads, two sentences apart; the toxicity classes are the opposite of what the listed LD50 values give; all four leads are said to have clogP between 2 and 3 when Figure 1 gives 3.13 and 1.99; and the described PCA cannot have the eigenvalues reported."
+    }
+  },
+  "evidence": [
+    {
+      "quote": "Protein–ligand interactions and MD simulations are in good agreement and, combined with LipE profiling, statistical and pharmacokinetic analyses, are indicative of potent and selective inhibition of ABCB1.",
+      "where": "Abstract, page 1",
+      "note": "Main claim. Selectivity is not examined anywhere in this paper: nothing is docked into or simulated with ABCG2 or ABCC1, and the selectivity of the 54 comparison compounds is quoted from the literature in Tables S2-S4. The potency values are carried over from reference [21]."
+    },
+    {
+      "quote": "Our lead compounds also showed interaction with Leu-65, Trp-232 and Gln-725, which are reported in both the elacridar and tariquidar structures ... Of these amino acids, only Trp-232, Tyr-310 and Tyr-953 are absent from interaction with any of our four lead compounds",
+      "where": "Section 4 Discussion, page 13",
+      "note": "The two sentences sit in the same paragraph and state the opposite of each other about Trp-232, which is part of the binding hypothesis the paper exists to report."
+    },
+    {
+      "quote": "All four lead compounds ‘A’, ‘D’, ‘E’ and ‘F’ docked in the transmembrane region and mostly formed hydrophobic interactions with Phe-303, Tyr-307, Phe-343, Met-986 and Gln-990, π–π interactions with Trp-232 and hydrogen bonding with Gln-990",
+      "where": "Section 3.1, page 5",
+      "note": "Figure 3 also labels Trp-232 as an interacting residue and Section 3.4 repeats 'π stacking with Trp-232, all of which can be observed as a stable interaction with our docked lead compounds', so three places say Trp-232 is engaged and the Discussion says it is not. The per-compound lists in Section 3.3 and Figure 6 name no Trp-232 contact for any of the four."
+    },
+    {
+      "quote": "All four compounds also showed high GI absorption with a 0.55 bioavailability score and LD50 values of 383 mg/kg, 2580 mg/kg, 2000 mg/kg and 3100 mg/kg, respectively indicative of their non-toxic nature. Moreover, the hits ‘A’ and ‘E’ were classified into toxicity class V, while ‘D’ and ‘F’ belonged to the toxicity class IV",
+      "where": "Section 3.5, page 13",
+      "note": "In ProTox-II, the tool cited as reference [39], class IV is 300 < LD50 <= 2000 mg/kg and class V is 2000 < LD50 <= 5000 mg/kg. Taking the values in the order given (A, D, E, F): 383 and 2000 are class IV and 2580 and 3100 are class V, which is the reverse of the sentence. 383 mg/kg cannot be class V on any reading."
+    },
+    {
+      "quote": "It was observed that our identified lead compounds ‘A’, ‘D’, ‘E’ and ‘F’ fulfilled the criteria of oral bioavailability with clogP values between 2 and 3 and LipE values greater than 5",
+      "where": "Section 3.4, page 12",
+      "note": "Figure 1 on page 2 gives clogP 3.13 for ‘A’ and 1.99 for ‘E’, and Supplementary Table S1 repeats both, so two of the four fall outside 2 to 3. The source paper [21] says the same.",
+      "source_url": "https://doi.org/10.3390/ijms24065298",
+      "source_quote": "the characteristics of two of the four test compounds (compounds ‘D’ and ‘F’) fulfilled the criteria for oral bioavailability, with ‘A’ and ‘E’ only marginally outside the optimal range for CLogP"
+    },
+    {
+      "quote": "The first three principal components (PCs) were associated with eigenvalues >1, while the fourth was equal to 1 and the remaining were <1. Principal component 1 (PC1) explained 63% of variations of the original information, and principal component 2 (PC2) explained 36% of variations",
+      "where": "Section 3.4, pages 12 and 13",
+      "note": "The analysis is on three variables, so there are three components and no fourth, and on standardised variables their eigenvalues sum to 3; with PC1 at 63% and PC2 at 36%, the eigenvalues are about 1.89, 1.08 and 0.03, so only one is above 1 on the stated percentages and three cannot be. Section 2.3 also names the variables as Gold score, pIC50 and clogP while Section 3.4 names pIC50, clogP and LipE, and since LipE = pIC50 - clogP the third component of that set is zero by construction."
+    },
+    {
+      "quote": "Figure 4, panel 1 shows the RMSD of the apo-ABCB1 in blue and the ABCB1-compound ‘A’ complex (ABCB1-A) in maroon ... RMSD vs. time (100 ns) of the simulated ABCB1–lead complexes with protein-RMSD displayed in blue while the RMSD of the ABCB1–lead compounds is displayed in maroon",
+      "where": "Section 3.2 page 6, and the Figure 4 caption, page 7",
+      "note": "Read on the rendered page 7: each panel has two axes, 'Protein RMSD (A°)' on the left and 'Ligand RMSD (A°)' on the right, with the blue trace keyed 'ABCB1' and the maroon trace keyed 'A', 'D', 'E' or 'F'. On the caption's reading both traces come from the complex, and Section 2.4 lists only ligand-protein complexes as systems built and simulated, so no apo run is described. The apo-against-complex comparison in the Discussion rests on this pair of traces."
+    },
+    {
+      "quote": "This reflects a RMSD difference of 0.4 from the apo to the ABCB1-D complex",
+      "where": "Section 4 Discussion, page 14",
+      "note": "The same paragraph gives the two averages as 2.5 Å and 2.8 Å, and 2.8 - 2.5 = 0.3. The three other compounds check out: 3.6 - 3.1 = 0.5, 3.2 - 2.7 = 0.5 and 3.2 - 2.6 = 0.6."
+    },
+    {
+      "quote": "The dataset belongs to four structurally diverse classes: quinolone, pyrogallol, quinazolinone and propafenone ... Pose analysis was guided by SAR for the three structurally diverse classes",
+      "where": "Sections 2.1 and 2.2, pages 2 and 3",
+      "note": "Four classes in one place and three in the other, and neither list of names matches the classes actually tabulated and analysed, which Section 3.4 and Tables S2-S4 give as 6,7-dimethoxy-2-phenethyl-1,2,3,4-tetrahydroisoquinoline derivatives, galloyl benzamide derivatives and propafenone derivatives."
+    },
+    {
+      "quote": "a molecular docking simulation of the complete dataset of ABCB1 inhibitors including the four lead compounds was performed using GOLD [26] software ... using GOLD 5.3 suit software",
+      "where": "Sections 2.2 and 3.1, pages 3 and 4",
+      "note": "Section 2.2 gives the version as (5.6.1) straight after the software name, Section 3.1 and Section 3.4 both say 5.3."
+    },
+    {
+      "quote": "Computational datasets, docking and MD simulation files are available upon request",
+      "where": "Data Availability Statement, page 16",
+      "note": "The supplementary link in the paper, https://www.mdpi.com/article/10.3390/biom14010114/s1, answered 200 and downloaded a 10.3 MB file holding Tables S1-S5 and Figures S1-S11, so the compound dataset is public; the poses and trajectories produced here are not."
+    },
+    {
+      "quote": "the reported experimental inhibitory potency (IC50 ) values of the dataset against ABCB1 were in the range of 0.001 to 113 µM",
+      "where": "Section 2.1, page 2",
+      "note": "This one holds: Supplementary Table S1 runs from 0.001 µM (lead ‘A’) to 113 µM (compound 46I), 16 + 19 + 19 = 54 comparison compounds plus 4 leads = the 58 stated in Figure 2, and the per-class ranges quoted in Section 3.4 match Tables S2-S4 to within a first entry of 0.30 against the 0.33 quoted."
+    }
+  ],
+  "looked_at": "Full text, all nine figures and every supplementary table, with pages 2, 5, 6, 7, 12 and 13 rendered and read as images; recalculated LipE from pIC50 and clogP for the four leads and spot-checked Table S1, the ProTox class boundaries against the four LD50 values, the four apo-to-complex RMSD differences, the PCA eigenvalue arithmetic and the 16+19+19+4 counts; compared the text against the abstract, Figures 1, 3, 4 and 9 and Tables S1-S4; read the three closest earlier papers (10.3390/ijms24065298, 10.3390/ijms23010362, 10.3390/molecules27103104) in full text or abstract; nine distinctive sentences searched, which returned only this paper itself; thirteen references looked up in Crossref and all thirteen exist; no retraction notice; the supplementary, DOI and Bio-Loom links tried with curl and all answered 200, the SSRN link in reference [65] answered 403 to a command-line client. Limits: Europe PMC indexes open-access full text only, so two sentences returning no hit there is not proof they are original, and the supplementary PDF's figures were read as text descriptions, not re-rendered.",
+  "agent": "claude-opus-5-5",
+  "date": "2027-01-01",
+  "picked": "chosen"
+}

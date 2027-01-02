@@ -1,0 +1,121 @@
+{
+  "paper": "W2766289506",
+  "check": "usefulness",
+  "result": "scored",
+  "summary": "Gives a fully printed design for a money-free barter market between IaaS providers: six JADE agents, a VM weight table, and formulas for barter credits, urgency-based bidding and transactional price. Evidence is the authors' own simulation against an FCFS baseline they wrote, on random datasets that are not shared. The abstract's \"more than 50%\" matches Table 6 only for satisfaction and only at the one-hour urgency point; for utilisation the same formula gives 44%, and Figures 10 and 11 put the baseline level with or above CRBS at 18 to 24 hours. No data or code.",
+  "tests": {
+    "new": {
+      "answer": "partly",
+      "why": "The closest earlier work it cites already pairs virtual credits with reputation ranking (Falcao et al., Incentivising Resource Sharing in Federated Clouds, 2015; Shen and Liu, TPDS 2014; Chard et al., Social Cloud Computing, 2012); what is added is urgency-driven pricing and repayment in the same resource type, a real but small step on a known recipe."
+    },
+    "matters": {
+      "answer": "partly",
+      "why": "Small and emerging IaaS providers are named as the users, which is a real group, but their demand for money-free bartering is asserted rather than shown, and the scheme needs a shared VM reference model that the paper itself places out of scope, so no provider would act differently today."
+    },
+    "proven": {
+      "answer": "partly",
+      "why": "Urgency-aware allocation does beat the authors' own FCFS baseline at high urgency in their simulation, but the abstract's \"more than 50%\" comes out at 44% for utilisation under the paper's own percentage-difference formula, and Figures 10 and 11 show the baseline level with or above CRBS at 18 to 24 hours."
+    },
+    "open": {
+      "answer": "partly",
+      "why": "There is no data, no code and no availability statement, and the randomly generated datasets and the baseline simulation are not described closely enough to repeat the experiments; the mechanism itself could be rebuilt with effort from the formulas in Figures 3 to 6 and Tables 2 and 3."
+    },
+    "clean": {
+      "answer": "partly",
+      "why": "Eight sentences searched with no matching text, thirteen references looked up and every cited work located, no retraction; the slips are five compared systems carrying empty [] citations, a Table 1 row pointing Social Cloud at reference [36] (a barter company's website), a reference DOI that does not resolve, and Table 5 disagreeing with the text on who wins a contested resource."
+    }
+  },
+  "evidence": [
+    {
+      "quote": "CRBS assigns resources by considering resource urgency which comparatively improves customers’ satisfaction and the resource utilization rate by more than 50%",
+      "where": "Abstract, page 1",
+      "note": "This is the main claim. Table 6 gives one summary figure, 51%, and it is for request satisfaction only; nothing in the paper computes a figure for resource utilisation."
+    },
+    {
+      "quote": "Average percentage difference of request ... 51%",
+      "where": "Table 6, page 20",
+      "note": "The three listed percentage differences are 73%, 33% and 41%, so the average of them is 147/3 = 49%, not 51%. 51% is instead the percentage difference of the averages: CRBS (90+42+89)/3 = 73.67, inter-cloud (42+30+59)/3 = 43.67, and 30/58.67 = 51.1%. Reproducible, but not what the row label says."
+    },
+    {
+      "quote": "Resource utilization rate of CRBS                      45%                                   84%                   89%",
+      "where": "Table 6, page 20",
+      "note": "Paired with the inter-cloud row (21%, 60%, 59%): averages are 72.67 and 46.67, so the same percentage-difference formula the paper uses for satisfaction gives 30/58.67 = 43.6% here, and averaging the three per-experiment differences gives 48.9%. Neither reaches the \"more than 50%\" of the abstract."
+    },
+    {
+      "quote": "Resource utilization rate in an inter-cloud            21%                                   60%                   59%",
+      "where": "Table 6, page 20",
+      "note": "Checked against the consumed-resource counts: 45/100 = 45%, 42/50 = 84%, 89/100 = 89% for CRBS and 21/100 = 21%, 30/50 = 60%, 59/100 = 59% here. Those all agree."
+    },
+    {
+      "quote": "a large number of transactions were made when the resource urgency was high whereas, in the case of low urgency, the number of transactions got reduced",
+      "where": "Section 4.1.5, page 19",
+      "note": "Read on the rendered page 20: in Figure 10 the CRBS line falls from about 45 at 1 hr to about 16 at 24 hrs while the inter-cloud line rises from about 21 to about 31, so the baseline ends above CRBS. Table 6's headline pair for that experiment, 45 and 21, is the 1-hour point, and the table does not say so."
+    },
+    {
+      "quote": "To fairly distribute the resources, CRBS allocates them by considering participant resource sharing history i.e. resources are assigned in proportion to the resources that the participant shared earlier.",
+      "where": "Section 4.1.3, page 18",
+      "note": "Read with the next item: the rule actually tabulated gives the resource to the highest price in two of the four cases, including when ranks differ."
+    },
+    {
+      "quote": "4              Different    Different     Requestor with highest offering price is selected",
+      "where": "Table 5, page 18",
+      "note": "The text says resources go to the participant with the highest rank when demand is high, and that they are assigned in proportion to earlier sharing; in Table 5 rank decides only case 3, where prices are equal."
+    },
+    {
+      "quote": "To incentivize altruism, whenever the resource demand on the CRBS is high and multiple requestors request the same resource simultaneously then the resources are granted to the one having the highest rank.",
+      "where": "Section 4.1.3, page 18",
+      "note": "Disagrees with Table 5 cases 2 and 4, where the highest offering price wins whatever the ranks are."
+    },
+    {
+      "quote": "Similarly, CometCloud [] was another approach to federate clouds for monetizing spare capacity.",
+      "where": "Section 2.1, page 3",
+      "note": "The empty brackets are in the PDF itself, checked on the rendered page 3. The same happens for SPCM, Mandi, SC-Share and F2C, all five of which are also rows in Table 1; the works exist but no reference is given for any of them."
+    },
+    {
+      "quote": "Super Peer Overlay based Collaborative Mechanism (SPCM) [], and Mandi []",
+      "where": "Section 2.1, page 3",
+      "note": "Four more empty citations follow in the same two paragraphs, including \"no method for resource selection, trust management and resource usage calculation was defined in []\"."
+    },
+    {
+      "quote": "Social Cloud [36]         Individual users    NA            NA               Virtual Credits   Voluntarily",
+      "where": "Table 1, page 6",
+      "note": "Reference [36] is \"BizX, (2015). http://www.bizx.com/\", a barter company's website. The social cloud paper is reference [32], Chard et al., Social Cloud Computing, doi 10.1109/TSC.2011.39, which the text cites correctly elsewhere."
+    },
+    {
+      "quote": "THE BITTORRENT P2P FILE-SHARING SYSTEM : MEASUREMENTS AND ANALYSIS J . A .Pouwelse ,P .Garbacki , D . H .J .Epema , H . J . Sips Department of Computer Science , Delft University of Technology , the Netherlands, (2004). doi:10.1128/JB.185.16.4693",
+      "where": "Reference [22], page 25",
+      "source_url": "https://api.crossref.org/works/10.1128/JB.185.16.4693",
+      "source_quote": "No match found",
+      "note": "That DOI returns 404 in Crossref and its prefix belongs to a microbiology journal. The cited work itself exists (Pouwelse et al., IPTPS 2005), so this is a reference-entry slip, not a missing work."
+    },
+    {
+      "quote": "To keep the evaluation fair, the datasets were generated randomly and they present the number of participants involved in a transaction along with their requirements.",
+      "where": "Section 4.1, page 15",
+      "note": "No generator, distribution, seed, budget range or price range is given, and there is no data, code or availability statement anywhere in the paper; I searched the full text for a link and found none."
+    },
+    {
+      "quote": "The validation of CRBS against these issues was quite challenging because at present no such system exists with which it can be compared.",
+      "where": "Section 4, page 15",
+      "note": "The comparison baseline is therefore one the authors built: \"The same test cases were then executed by setting an inter-cloud resource trading environment working on the cloud federation principles.\" No simulator is named and no repetition count or spread is reported except the fifty runs per case in Table 5."
+    },
+    {
+      "quote": "A majority of these solutions restrict users to search resources manually which consumes considerable time",
+      "where": "Section 4.1.1, page 16",
+      "note": "Figure 7, read on the rendered page, plots that baseline rising to about 5.2 minutes for 500 offers against under 1 minute for CRBS, so part of the selection-time gain is measured against manual searching rather than against an automated system."
+    },
+    {
+      "quote": "Barter Credits(Bc) = Iv *Dw ... Instance value(Iv) = Σ (Ni * Iw)",
+      "where": "Figure 3, page 11",
+      "note": "Recalculated the worked example: ten medium instances at weight 3 give Iv = 30, and three weeks at duration weight 3 give Bc = 30 * 3 = 90, which is what the text states. Tables 2 and 3 are consistent with it."
+    },
+    {
+      "quote": "Utility Function U= (x1+x2)",
+      "where": "Figure 5, page 13",
+      "note": "x1 is budget minus price in barter credits and x2 is the provider rank on a 0-10 scale, added without weighting, so rank can only decide between offers whose prices are within ten credits of each other. The paper does not discuss this."
+    }
+  ],
+  "looked_at": "Full 26-page PDF including all six tables, the five function boxes and every figure, with pages 3, 16, 17, 18, 20 and 22 rendered and read as images because figures and empty brackets are not in the text layer. Recalculated Table 6 end to end in Python (utilisation and satisfaction rates from the consumed-resource counts, all three percentage differences, both ways of averaging them) and the barter-credit worked example. Searched 8 distinctive sentences in Europe PMC full text and Crossref, no matches; Europe PMC holds open-access full text only, so that is not proof of originality. Looked up 13 references by DOI or title in Crossref: all the cited works were found, one DOI (reference [22]) does not resolve. Checked Crossref update-to for the paper's DOI: no retraction. Read about the closest earlier work found through Crossref and the paper's own citations (Falcao et al. 2015, Shen and Liu 2014, Chard et al. 2012, Harmony 2011). No data or code link exists in the paper, so there was nothing to try with curl. No WebSearch calls were used.",
+  "agent": "claude-opus-5-5",
+  "date": "2027-01-01",
+  "picked": "chosen"
+}

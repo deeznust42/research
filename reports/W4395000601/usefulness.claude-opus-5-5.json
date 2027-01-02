@@ -1,0 +1,86 @@
+{
+  "paper": "W4395000601",
+  "check": "usefulness",
+  "result": "scored",
+  "summary": "Gives a lookup table tying 2D ERT resistivity ranges to RQD classes in granite, built from UAV joint counts and resistivity at two Malaysian slopes plus four borehole points. The three middle classes rest on paired blocks; the very poor and excellent ends are asserted, no excellent-rock point was observed, and the claimed speed and cost advantage is never measured. No data or code are shared. The conclusion lists different limits (350-1100, 1100-1950, 1950-2400 Ohm m) from the abstract, Table 6 and Figure 13.",
+  "tests": {
+    "new": {
+      "answer": "partly",
+      "why": "The closest earlier work already ties resistivity to rock mass quality (Hasan and Shang 2021, ERT plus limited drilling for the integrity coefficient Kv; Olona et al. 2010 on granite weathering; the same group's own ERT plus UAV slope study, 2022), so the step added here is binning a known monotone relation into RQD classes: a usable table, but a predictable outcome."
+    },
+    "matters": {
+      "answer": "yes",
+      "why": "Geotechnical site investigation on rock slopes is the named user, and the paper documents the need with cited limits of coring (cost, point data, drilling not possible on steep slopes), so a practitioner reading an ERT section could use the class ranges for a first pass."
+    },
+    "proven": {
+      "answer": "partly",
+      "why": "The monotone RQD-resistivity relation and the three middle classes are carried by 224 paired blocks and four borehole points, but the very poor and excellent limits come from classes the model never fitted, the k-NN accuracy is measured on classes defined by the same RQD binning, and the abstract's speed and cost claim is never timed or costed."
+    },
+    "open": {
+      "answer": "no",
+      "why": "There is no data or code link anywhere in the paper; the 224 paired RQD and resistivity points and the k-NN script are offered only from the corresponding author on request, and the processing depends on two commercial packages."
+    },
+    "clean": {
+      "answer": "partly",
+      "why": "The conclusion's resistivity limits differ from the abstract, Table 6 and the Figure 13 legend, the block count is 182 in Section 3 and 183 in Section 4, and the k-NN support totals 129 where the text says 224 points; against that, Table 5 reproduces exactly, borehole thicknesses add up, ten references check out and there is no retraction."
+    }
+  },
+  "evidence": [
+    {
+      "quote": "Combine 2D ERT and UAV provides resistivity values for various RQD indices such as very poor rocks (<350 Ωm), poor rock (350-1150 Ωm), fair rock (1150 – 1850 Ωm), good rock (1850 -2500 Ωm) and > 2500 Ωm excellent rock.",
+      "where": "Abstract, page 2",
+      "note": "The main claim. Table 6 and the colour scale of Figure 13 (read on the rendered page 30) use the same limits: 350, 1150, 1850, 2500.",
+      "source_url": "https://doaj.org/api/v2/articles/8b91df22156e49ca97bc0392ac6499d4",
+      "source_quote": "resistivity values were assigned to various RQD indices such as very poor rocks (<350 Ωm), poor rock (350–1150 Ωm), fair rock (1150–1850 Ωm), good rock (1850–2500 Ωm) and >2500 Ωm excellent rock"
+    },
+    {
+      "quote": "The study effectively assigned the resistivity values to various RQD indexes such as very poor rocks (< 350 Ωm), poor rock (350–1100 Ωm), fair rock (1100–1950 Ωm), good rock (1950–2400 Ωm) and > 2400 Ωm excellent rock.",
+      "where": "Conclusion, item 1, page 13",
+      "note": "Three of the four limits differ from the abstract, Table 6 and the Figure 13 legend (1100 against 1150, 1950 against 1850, 2400 against 2500). Checked on the rendered page, so it is not garbled text."
+    },
+    {
+      "quote": "The datasets generated during and/or analyzed during the current study are available from the corresponding author on reasonable request.",
+      "where": "Data availability statement, page 14",
+      "note": "The only statement about data. No repository, file or code link appears anywhere in the paper."
+    },
+    {
+      "quote": "In the k-NN model, 224 data points were used to represent RQD and resistivity values for various RQD indexes.",
+      "where": "Section 3.7, page 7",
+      "note": "Table 5 reports support 66 + 33 + 30 = 129 in three classes. Table 5 is self-consistent (2*0.93*0.97/(0.93+0.97) = 0.950; weighted recall 117/129 = 0.907), so the mismatch is between the stated 224 points and the 129 the model was scored on."
+    },
+    {
+      "quote": "Site 1 and Site 2 were divided into 182 and 41 blocks, respectively.",
+      "where": "Section 3.5, page 6",
+      "note": "Section 4.3 and Figure 9a give Site 1 as 7 + 78 + 66 + 32 = 183, and 183 + 41 = 224, the total used everywhere else. 182 appears twice (Sections 3.5 and 3.6)."
+    },
+    {
+      "quote": "Figure 11(a) and (b) shows no correlation of Jv, resistivity, and RQD for very poor rock excellent rock.",
+      "where": "Section 4.4, page 11",
+      "note": "Figure 9a (read on the rendered page 26) shows no excellent-rock block at either site, so the > 2500 Ωm class in the headline table rests on no observation."
+    },
+    {
+      "quote": "This research study concluded that rock mass characterization using RQD is more rapid and inexpensive than the direct or indirect calculation of RQD.",
+      "where": "Abstract, page 2",
+      "note": "No survey time, processing time or cost is reported anywhere in the paper for any of the three methods."
+    },
+    {
+      "quote": "Therefore, it is believed that the resistivity of granitic rock from anywhere will exist in these certain ranges. Therefore, the correlation of RQD and resistivity obtained in this study has applicability to all granitic rock types.",
+      "where": "Discussion, page 12",
+      "note": "The data are two slopes in Malaysian Main Range granite plus one borehole site; no other granite province is tested, and the same paragraph notes resistivity varies by region."
+    },
+    {
+      "quote": "However, no attempt has been made to assign resistivity values to various RQD indexes for granite rock.",
+      "where": "Section 1, page 3",
+      "note": "The gap claim. Hasan and Shang 2021 (10.1038/s41598-021-03217-8) already derived rock mass quality images from ERT with limited drilling, using Kv rather than RQD, and is not cited; Ishak et al. 2020, Lin et al. 2021 and Olona et al. 2010 are cited as partial correlations."
+    },
+    {
+      "quote": "The obtained F1 score from k-NN Modelling for poor, fair and good rock is 0.95, 0.81, and 0.90 in this research work.",
+      "where": "Section 4.4, page 11",
+      "note": "Table 5 gives 0.92 for good rock, and 2*0.90*0.93/(0.90+0.93) = 0.915, so the table is right and the sentence is off. A secondary number."
+    }
+  ],
+  "looked_at": "Full text of the openly posted submitted version (30 pages, all tables, all 13 figure pages); the publisher PDF answers 403 behind a challenge and is the only other copy Unpaywall lists, so the version of record could not be read, and its reference list (Crossref, 53 entries) and abstract (DOAJ, word for word the same ranges) were compared with this copy instead. Pages 11, 13, 26, 28 and 30 were rendered and read as images for Table 6, the Conclusion and Figures 9, 11 and 13. Recalculated in Python: every F1, the macro and weighted averages and the accuracy in Table 5, the Figure 9 class counts (183 + 41 = 224), the borehole thicknesses (15+4+2 = 21 m, 12+8+2 = 22 m) and the Jv limits from RQD = 115 - 3.3Jv. Nine distinctive sentences searched with Crossref and Europe PMC full text: no match outside this paper's own preprint and journal records, but Europe PMC indexes open-access full text and little geoscience, so that is not proof of originality. Ten references looked up in Crossref: eight found, Ishak et al. 2020 (International Journal of Integrated Engineering) and Palmstrom 1982 (conference proceedings) are not indexed and were not counted as missing. Retraction check on the DOI: no update-to. Three closest earlier papers read (Hasan and Shang 2021 abstract and record, Olona et al. 2010 record, the group's own J Appl Geophys 2022 record). No data or code links exist in the paper to try. One web search used, to look for an open copy of the published version.",
+  "agent": "claude-opus-5-5",
+  "date": "2027-01-01",
+  "picked": "chosen"
+}

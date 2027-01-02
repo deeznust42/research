@@ -1,0 +1,91 @@
+{
+  "paper": "W3091767954",
+  "check": "usefulness",
+  "result": "scored",
+  "summary": "Sketches a workflow that hands a COVID-19 patient's call data record (numbers, IMEI, cell-site locations) to a government team to find contacts, publishes the patient's path on a map, and falls back to the Google/Apple exposure notification framework when no call was made. Nothing is measured: both case studies are stated to be fiction, and the title's privacy and cost claims have no threat model, no privacy analysis and no cost figure behind them. No data, code or links.",
+  "tests": {
+    "new": {
+      "answer": "no",
+      "why": "Both halves already existed: CDR link analysis for contacts, which the paper's own references [18] and [19] describe for criminal networks, and the off-the-shelf Apple/Google exposure notification framework. Earlier 2020 work proposed operator call records for COVID-19 (Oliver et al., arXiv:2003.12347) and digital contact tracing (Ferretti et al., Science 2020). No outcome is reported."
+    },
+    "matters": {
+      "answer": "partly",
+      "why": "Government health authorities and mobile operators are named as the users, and in 2020 they did need tracing designs. But the paper offers only a workflow sketch with no result, and both of its ingredients were already in use, so nothing here would change what such a team does."
+    },
+    "proven": {
+      "answer": "no",
+      "why": "The abstract claims the scheme can control the outbreak, keeps privacy intact and is cost effective. The only support is two case studies the paper itself calls fiction and hypothesis. There is no deployment, no simulation, no cost figure, no threat model and no privacy analysis anywhere in the seven pages."
+    },
+    "open": {
+      "answer": "na",
+      "why": "There is nothing to share: no dataset, no code, no app. The only tables are invented example call records printed in full inside the paper, and no link or availability statement appears anywhere in the text."
+    },
+    "clean": {
+      "answer": "partly",
+      "why": "Not retracted; 19 references looked up, 15 confirmed in Crossref and 4 in local journals that Crossref does not index. Two things do not line up: Figure 3 shows 6 contacts and 210 calls while Table 2, which the text says it was built from, lists 15 calls to 8 different numbers; and Section 3 keeps the contact log in cloud storage while Section 3.2 says matching happens only on the device."
+    }
+  },
+  "evidence": [
+    {
+      "quote": "This cost effective mechanism is not only capable to control the coronavirus outbreak but also helps in isolating the patient in his/her house.",
+      "where": "Abstract, page 1",
+      "note": "The main claim. No cost is calculated anywhere in the paper and no outbreak is tracked."
+    },
+    {
+      "quote": "In order to integrate the information and interpret the outcome of the proposed model, one complete case study based on fiction is discussed in this section.",
+      "where": "Section 2.1, page 3",
+      "note": "The first of the paper's two demonstrations is stated to be invented."
+    },
+    {
+      "quote": "In order to integrate the information and interpret the outcome of the proposed model, one complete case study based on hypothesis is discussed below.",
+      "where": "Section 3.3, page 6",
+      "note": "The second demonstration as well. These two case studies are the whole of the evidence offered for the abstract's claims."
+    },
+    {
+      "quote": "This paper proposes a technique that assists the governments to track and trace COVID-19 patients with the help of CDRA in the same manner that is usually done for criminals.",
+      "where": "Section 1, page 1",
+      "note": "The paper states its own recipe: an existing law-enforcement CDR method applied to a new group. References [18] and [19], from 2017 and 2016, are that method."
+    },
+    {
+      "quote": "is a frame-work and specification developed by Apple and Google to facilitate digital contact tracing during the COVID-19 pandemic",
+      "where": "Section 1, page 2",
+      "note": "The second half of the proposal is an existing framework used as published; the paper adds no change to it."
+    },
+    {
+      "quote": "in contact with party C, with a total of 80 outgoing calls and 39 incoming calls",
+      "where": "Section 2.1, page 4 (text about Figure 3)",
+      "note": "Figure 3 edges read 3/8, 80/39, 1/5, 20/30, 8/11, 1/4, so 210 calls across 6 contacts. Table 2, which the text says Figure 3 was converted from, holds 15 call rows reaching 8 different numbers. 8 contacts cannot be a subset of 6, and 15 is not 210."
+    },
+    {
+      "quote": "the frequency of calls are shown through the edges. Node A represents the subject, while nodes B, C, D, E, F and G",
+      "where": "Section 2.1, page 3",
+      "note": "Six contacts in Figure 3; Table 2 on page 4 lists B parties 12121212121, 13131313131, 14141414141, 15151515151, 16161616161, 17171717171, 18181818181 and 19191919191, which is eight."
+    },
+    {
+      "quote": "a log is maintained in a cloud storage to keep record of all the devices that have been remained in physical contact previously ... Exposure notification matching only occurs on the device",
+      "where": "Section 3, page 5 and Section 3.2, page 6",
+      "note": "The two sentences put the contact log in opposite places, and that placement is what the paper's privacy claim rests on."
+    },
+    {
+      "quote": "a unique random key of 4 digits generates on that mobile device",
+      "where": "Section 3.1, page 5",
+      "note": "A four-digit key has 10,000 possible values, which cannot carry the unlinkability the section claims; the cited specification [21] uses 16-byte identifiers."
+    },
+    {
+      "quote": "It is therefore recommended that the proposed model can be adopted by the government to control the wide spread of coronavirus disease.",
+      "where": "Section 4, page 7",
+      "note": "The named audience. The recommendation is made without any measured result."
+    },
+    {
+      "quote": "Sahoo, P.P.; Rath, S. Potential Impact of Corona Virus on Agriculture Sector. Biotica Research Today 2020, 2, 64-65.",
+      "where": "Reference [6], page 7",
+      "note": "One of four references in local journals that Crossref does not index; existence could not be confirmed either way, which is normal for such venues.",
+      "source_url": "https://api.crossref.org/works?query.bibliographic=Potential+Impact+of+Corona+Virus+on+Agriculture+Sector",
+      "source_quote": "No match found"
+    }
+  ],
+  "looked_at": "Full text of the seven-page arXiv copy: every section, both case studies and Tables 1 to 4. Pages 3 and 5 rendered as images to read Figures 3, 7 and 10. Table 2 and Table 3 call counts recalculated in Python against Figures 3 and 7. Eight distinctive sentences searched in Europe PMC open-access full text and Crossref; each returned only this paper. Nineteen references looked up in Crossref: 15 found, 4 in local journals that are not indexed. Crossref retraction check on the DOI: none. Searched Crossref, Europe PMC and arXiv for the closest earlier work on call-record tracing for COVID-19 and on exposure notification. The paper contains no data or code link, so none could be tried. Limits: Europe PMC holds open-access full text only, so no hit there is not proof the wording is original; one web search for a local-journal reference was inconclusive; only the authors' arXiv version was read, not the IEEE version.",
+  "agent": "claude-opus-5-5",
+  "date": "2027-01-01",
+  "picked": "chosen"
+}

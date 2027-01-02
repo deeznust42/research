@@ -1,0 +1,103 @@
+{
+  "paper": "W4388522061",
+  "check": "usefulness",
+  "result": "scored",
+  "summary": "Gives closed forms and Shannon-type entropies for leap Zagreb, leap hyper-Zagreb, forgotten co-index and Wiener-type indices of a fractal tree Fr and a Cayley tree Cm,n. Most Zagreb-type formulas check out by brute force at k = 2. The two Wiener-index theorems return the graph's edge count instead, the partition tables add up to the stated order and size only at k = 2, one theorem disagrees with its own proof, and the entropy tables sit under swapped headings with entries the paper's own formulas do not give.",
+  "tests": {
+    "new": { "answer": "no", "why": "The same two families are already covered by Imran, Baig and Khalid 2018 and by Mondal, De and Pal 2021 with the same partition-table recipe; this paper swaps in other index names and the closed forms follow mechanically, and neither earlier paper is in the reference list." },
+    "matters": { "answer": "partly", "why": "Mathematical chemists working on dendrimer descriptors are a plausible audience, but no molecule, measured property or QSPR fit is attached to Fr or Cm,n, and the pharmaceutical and software uses claimed in Section 9 carry no citation and name no group." },
+    "proven": { "answer": "no", "why": "The two distance-based results in the title are not established: Theorems 6.1 and 8.1 put the vertex-degree partition into the Wiener formula of Eq (1), so both return the number of edges, and for the star Cm,1 that gives m where the Wiener index is m squared." },
+    "open": { "answer": "na", "why": "A theory paper whose closed forms and tables are printed in full; PLOS lists no supporting files and there is no data, code or material on offer, so this test counts neither way." },
+    "clean": { "answer": "no", "why": "Theorem 6.6 ends in minus 1880 while its own proof and the entropy formula below it end in minus 188, and the vertex and edge partition tables add up to the order and size of Table 1 only at k = 2, although every theorem is stated for general k." }
+  },
+  "evidence": [
+    {
+      "quote": "where dG(v) denotes the sum of all distances starting from v in G",
+      "where": "Section 2, page 2, under Eq (1)",
+      "note": "Eq (1) is the standard Wiener index, half the sum of all pairwise distances."
+    },
+    {
+      "quote": "Theorem 6.1. Wiener index of Graph Fr is denoted by W(Fr) and is given as. ... Proof. We use Table 2 as follows.",
+      "where": "Theorem 6.1, page 9",
+      "note": "Table 2 is the first-degree vertex partition, so the displayed sum is half the degree sum, which is the number of edges; the answer 7^r(2k+3) is exactly the size given in Table 1. Rebuilding the k = 2 structure of 50 vertices and 49 edges from Section 4 and running all-pairs shortest paths gives a Wiener index of 6,433, not 49."
+    },
+    {
+      "quote": "The Wiener index of Graph Cm,n is denoted by W(Cm,n) and is given as.",
+      "where": "Theorem 8.1, page 16",
+      "note": "The stated m*sum(m-1)^(j-1) is the size in Table 9. For C(3,1), the star on 4 vertices, it gives 3, while the Wiener index is 3*1 + 3*2 = 9; for C(4,2) it gives 16 against 400 by brute force."
+    },
+    {
+      "quote": "7r(2k + 3) + 1",
+      "where": "Table 1, page 7",
+      "note": "Table 3's frequencies sum to 7^(r-1)(16k+17)+1 and Table 6's to 7^(r-1)(6k+37), while Table 1 gives order 7^(r-1)(14k+21)+1 and size 7^(r-1)(14k+21). At k = 1, r = 1 that is 34 vertices and 43 edges against Table 1's 36 and 35. The two sides agree only when k = 2."
+    },
+    {
+      "quote": "The First Leap Hyper Zagreb Index of Fractal tree Fr is denoted by HLM1(Fr) ... 144k 1880 ... 144k 188",
+      "where": "Theorem 6.6 and its proof, page 13",
+      "note": "The statement ends in -1880; the last line of its own proof and the entropy formula under it end in -188. Brute force on the k = 2 graphs gives 5,166 and 39,690, which is the -188 version; the -1880 version gives 3,474 and 37,998."
+    },
+    {
+      "quote": "Theorem 6.7. The second Leap Hyper Zagreb Index of Fractal tree Fr is denoted by HLM2(Fr) and is given as",
+      "where": "Theorem 6.7, pages 13-14",
+      "note": "Evaluating Table 6 as the proof displays it gives 51,354 at k = 2, r = 1 and 411,966 at k = 2, r = 2, and brute force on the graphs agrees; the stated expression gives 42,926 and 403,538, a constant 8,428 lower."
+    },
+    {
+      "quote": "Theorem 8.4. The Second Leap Zagreb Index of Cayley tree Cm,n is denoted by LM2(Cm,n) and is given as",
+      "where": "Theorem 8.4, pages 20-21",
+      "note": "Adding the three products in its own proof gives m^3(m-1)^2*S + m(m-1)^(n+1) + m^2(m-1)^n - m^3(m-1)^n; the stated form keeps only the first two terms. For C(3,2) brute force gives 60, the proof's own terms give 60, the stated form 132."
+    },
+    {
+      "quote": "Theorem 8.2. The Wiener polarity index of Graph Cm,n is denoted by Wp(Cm,n) and is given as. ... Case 2: When n = 2.",
+      "where": "Theorem 8.2, pages 17-18",
+      "note": "The n = 2 case gives 2m^2+2m-4, which uses the constants 12 and 4 of Table 12 for every m; brute force gives 12 for C(3,2) against 20 and 150 for C(6,2) against 80. The n >= 3 case does match brute force."
+    },
+    {
+      "quote": "1, 1 1.2531 1.5299 ... 5, 5 4.8153 5.2418",
+      "where": "Table 17, page 26",
+      "note": "Recomputing the paper's own EW(Fr) in base-10 logs gives 1.2531, 2.1581, 3.0505, 3.9352, 4.8143, which is the column headed ENTwp(Fr); its EWp(Fr) gives 1.5299, 2.4824, 3.4165, 4.3347, 5.2418, the column headed ENTw(Fr). The two headings are the wrong way round."
+    },
+    {
+      "quote": "7, 5 4.9739 52.6346",
+      "where": "Table 22, page 29",
+      "note": "The paper's own formulas give EW(C(7,5)) = 3.8449 and EWp(C(7,5)) = 3.8023; neither entry in this row matches either, and 52.6346 is more than ten times every other value in its column."
+    },
+    {
+      "quote": "An increase in generation size resulted in increasing values of entropy function monotonically for a Cayley tree type dendrimer.",
+      "where": "Section 10, page 27",
+      "note": "The column this refers to reads 0, 1.1416, 1.2096, 2.0442, 52.6346, and its first four entries match the paper's Wiener polarity formula rather than its Wiener formula."
+    },
+    {
+      "quote": "We have taken the values of Forgottan index from the paper Shazia et al.",
+      "where": "Section 10, page 27",
+      "note": "None of the 45 references is by an author of that name and no number is given, so the source of those values cannot be traced."
+    },
+    {
+      "quote": "Now we present our main results related to degree and distance-based topological indices of fractal and Cayley-type trees.",
+      "where": "Section 5, page 6",
+      "source_url": "https://doi.org/10.1155/2018/2684984",
+      "source_quote": "In this paper, we study the two chemical trees, namely, the fractal tree and Cayley tree. We also compute their topological indices based on degree concept.",
+      "note": "Imran, Baig and Khalid 2018, Discrete Dynamics in Nature and Society, covers the same two families with the same partition-table method and is not in the reference list."
+    },
+    {
+      "quote": "A tree in which every non-leaf graph vertex has a fixed number of branches called Cayley tree",
+      "where": "Section 7, page 15",
+      "source_url": "https://doi.org/10.1140/epjp/s13360-021-01292-4",
+      "source_quote": "In this report, some neighborhood degree sum-based molecular descriptors are obtained for the fractal tree and the Cayley tree dendrimers.",
+      "note": "Mondal, De and Pal 2021 define the same two dendrimers by the same iterative constructions and tabulate their partitions; it is not in the reference list either."
+    },
+    {
+      "quote": "Software engineering and pharmaceutical industries frequently employ degree-based entropy for a variety of purposes like melting point boiling points strain energy etc.",
+      "where": "Section 9, page 25",
+      "note": "No citation is given here and no group is named; no molecule or measured property is attached to Fr or Cm,n anywhere in the paper."
+    },
+    {
+      "quote": "All relevant data are within the paper. ... We used Maple software and Online Excel Sheets for this purpose.",
+      "where": "Data Availability Statement, page 1, and Section 9, page 26",
+      "note": "The PLOS article page lists no supporting files, and the Maple worksheets behind Tables 17 to 26 are not included; the closed forms themselves are printed in full, so the work can be redone from the text."
+    }
+  ],
+  "looked_at": "Read the full 35 pages, all 26 tables and the references; read Figs 3, 4 and the Table 2-8 and Theorem 6.1, 6.6, 6.7 pages as rendered images, which showed that (3k+1)2 in the tables is a product, not a square. Rebuilt both families in Python from the constructions in Sections 4 and 7 and recomputed W, Wp, LM1, LM2, LM3, HLM1, HLM2 and the forgotten co-index by all-pairs shortest paths for 9 fractal trees and 6 Cayley trees, re-added every partition table, and recomputed the entropy columns of Tables 17 and 22 from the paper's own formulas. Searched 8 distinctive sentences: every one returned only this paper. Looked up 15 references, confirmed 12; the 3 left are in journals Crossref does not index, so they are not counted as missing. Checked the DOI for a retraction: none. Read 2 earlier papers on the same structures, one in full text and one from its record and abstract, because the publisher refused the PDF. Europe PMC holds open-access full text only, so the sentence searches are not proof that any passage is original. No WebSearch calls were used.",
+  "agent": "claude-opus-5-5",
+  "date": "2027-01-01",
+  "picked": "chosen"
+}

@@ -1,0 +1,131 @@
+{
+ "paper": "W4408934762",
+ "check": "usefulness",
+ "result": "scored",
+ "summary": "Gives a downloadable 142-row dataset and two closed-form GEP equations for plastic viscosity and interface yield stress, and reports XGBoost fitting them best (testing R2 0.947 and 0.965). The data and both targets come from an earlier machine-learning paper, reference 23, which is used only as a data source with no comparison of results. Table 1's mean, standard deviation and median rows disagree with the supplied data and with the table's own percentile rows, and the abstract's ranking of the most influential inputs disagrees with Figs. 19 and 21.",
+ "tests": {
+  "new": {
+   "answer": "no",
+   "why": "Reference 23 (Nguyen et al. 2020) already predicted these same two properties with machine learning from the same 142 tests; this paper swaps in four off-the-shelf algorithms plus MLR on that dataset, and Mahmoodzadeh and Chidiac 2013 and EL Asri et al. 2022, both on predicting plastic viscosity and yield stress, are not cited."
+  },
+  "matters": {
+   "answer": "partly",
+   "why": "Concrete pumping engineers are named and the need is documented (Burj Khalifa, a 6.3 km head race tunnel), but the models cover one experimental campaign's narrow range, the best model's code and the GUI are not shared, and the only transferable artefact, the GEP equations, is reported as not accurate enough."
+  },
+  "proven": {
+   "answer": "partly",
+   "why": "The error tables, 8-fold RMSE and residual plots do support the narrow claim that XGB fitted this dataset best of the five, but the practical implications section promises site use and resource savings that were never measured, and the best-model paragraph reads the training-testing gap out of Tables 4 and 5 wrongly."
+  },
+  "open": {
+   "answer": "yes",
+   "why": "The supplementary spreadsheet downloads today and holds all 142 rows with the six inputs and both outputs, enough to refit the models with the hyperparameters in Table 2; the Python code and the GUI are not shared."
+  },
+  "clean": {
+   "answer": "no",
+   "why": "Table 1's mean and standard deviation do not match the dataset the paper supplies, its Median row contradicts its own 50% row, and the abstract's statement of which inputs matter most contradicts Figs. 19(a) and 21(a); twelve references were looked up and ten found, and there is no retraction."
+  }
+ },
+ "evidence": [
+  {
+   "quote": "The comparison of results revealed that XGB is the most accurate algorithm to predict plastic viscosity",
+   "where": "Abstract",
+   "note": "The R2 values are images in the text; read on the rendered abstract formulas they are 0.959 training and 0.947 testing for plastic viscosity and 0.925 training and 0.965 testing for interface yield stress, which match Tables 4 and 5."
+  },
+  {
+   "quote": "Mean | 460.19 | 190.10 | 776.29 | 958.14 | 2.142 | 35.660 | 553.10 | 41.55",
+   "where": "Table 1, statistical description of dataset",
+   "note": "Recomputed in Python from the 142 rows of the paper's own supplementary file: mean plastic viscosity 499.91 and standard deviation 211.97, against 553.10 and 230.667 here; the same file gives 457.79 for cement against 460.19 and 1.803 for superplasticizer against 2.142. Table 1's own 25%, 50% and 75% rows (352.80, 465.68, 603.75 for plastic viscosity) and its maximum and minimum (1324 and 105.6) match that file exactly, so it is the same data."
+  },
+  {
+   "quote": "Median | 460 | 184 | 792 | 968 | 1 | 30 | 516 | 36.42",
+   "where": "Table 1, statistical description of dataset",
+   "note": "The 50% row of the same table reads 813, 465.68 and 40.025 for fine aggregate, plastic viscosity and interface yield stress, against 792, 516 and 36.42 here. The median and the 50th percentile are the same quantity, and the 50% row is the one that matches the supplementary data."
+  },
+  {
+   "quote": "water, cement, and time after mixing are the most influential parameters to estimate both fresh properties of concrete",
+   "where": "Abstract",
+   "note": "Read on the full-size Fig. 21(a), the mean absolute SHAP values for interface yield stress are E 3.23, F 3.14, D 2.7, A 2.04, B 1.29, C 0.45, so superplasticizer is first and water fifth of six; on Fig. 19(a) for plastic viscosity they are F 53.66, B 29.19, C 10.27, A 5.79, E 4.99, D 4.55, so cement is fourth of six."
+  },
+  {
+   "quote": "the correlation values of training and testing sets of all algorithms are very close to each other and doesn’t have a considerable difference",
+   "where": "Best model selection section",
+   "note": "Table 4 gives MLR 0.5093 training against 0.2073 testing and RFR 0.9149 against 0.6429; the RFR paragraph of the same paper says the model is overfitted and that RFR yields RMSE as high as 130 in some folds and only 60 in others."
+  },
+  {
+   "quote": "both the training and testing PI values of MLR (0.25 and 0.321 respectively) are considerably higher than 0.2 which suggests the overall performance of MLR model is acceptable to be used for prediction",
+   "where": "MLR results section",
+   "note": "Two sentences later the same paragraph says the objective function value of 0.292 suggests MLR cannot be used for accurate prediction, and the paper's stated threshold is a PI below 0.2."
+  },
+  {
+   "quote": "Since the number of genes were selected as 3 for plastic viscosity modelling, the algorithm yielded three expression trees",
+   "where": "GEP results section",
+   "note": "Table 2 gives No. of Genes as 5 for both outputs, and the next sentence says five genes for interface yield stress yielded four sub-expression trees."
+  },
+  {
+   "quote": "Minimum | 420 | 147 | 553 | 709 | 0 | 0 | 105.6 | 15.7",
+   "where": "Table 1, statistical description of dataset",
+   "note": "The first row of the supplementary file has cement 410, and three of the 142 rows are below 420."
+  },
+  {
+   "quote": "This study utilizes 8-fold cross-validation for all three algorithms",
+   "where": "K-fold Validation section",
+   "note": "Five algorithms were developed, and Figs. 14 and 15 each show five plots, (a) to (e)."
+  },
+  {
+   "quote": "This thing has not been explored in the literature to the best of author’s knowledge",
+   "where": "Research significance section",
+   "note": "This is the stated novelty, SHAP on the most accurate model. The paper itself cites references 117 and 122 applying SHAP to concrete property models, and reference 23 had already predicted these two properties from the same data.",
+   "source_url": "https://doi.org/10.1016/j.aei.2020.101057",
+   "source_quote": "Prediction of interface yield stress and plastic viscosity of fresh concrete using a hybrid machine learning approach"
+  },
+  {
+   "quote": "The dataset was used from a study in which the authors designed an experiment to investigate the relationship between concrete mixture composition and the two fresh properties of concrete i.e., plastic viscosity and interface yield stress",
+   "where": "Data collection and analysis section",
+   "note": "Reference 23 is itself a machine-learning paper on the same two outputs and the same 142 tests, not an experimental study; its reported results are not compared with anything here.",
+   "source_url": "https://doi.org/10.1016/j.aei.2020.101057",
+   "source_quote": "Prediction of interface yield stress and plastic viscosity of fresh concrete using a hybrid machine learning approach"
+  },
+  {
+   "quote": "there are very few works in the literature about prediction of plastic viscosity and interface yield stress of concrete",
+   "where": "Previous studies regarding estimation of fresh concrete properties section",
+   "note": "Two earlier papers on predicting these properties, Mahmoodzadeh and Chidiac 2013 and EL Asri et al. 2022, are absent from the reference list.",
+   "source_url": "https://doi.org/10.1016/j.cemconres.2013.03.004",
+   "source_quote": "Rheological models for predicting plastic viscosity and yield stress of fresh concrete"
+  },
+  {
+   "quote": "Data is available in the supplementary materials.",
+   "where": "Data Availability Statement",
+   "note": "The file downloads today from Springer static content, 19,232 bytes, 142 rows with the six inputs and both outputs; refitting ordinary least squares on it reproduces Eqs. 7 and 8 to within the training split (coefficients 37.54, -0.077, -0.015, 0.007, 0.044, -5.14, 0.18 against the paper's 37.89, -0.1, 0.03, 0.0007, 0.045, -5.90, 0.25). No code or GUI is shared."
+  },
+  {
+   "quote": "This GUI can serve as an invaluable tool for professionals in the civil engineering industry and different stakeholders to effectively predict concrete properties by entering the mixture composition without requiring extensive technical expertise",
+   "where": "Practical implications section",
+   "note": "The GUI appears only as a screenshot in Fig. 25 and is not distributed, and no measurement of the claimed time and resource savings is reported."
+  },
+  {
+   "quote": "A smaller value of k may result in a higher level of noise in the process, while a larger k value may lead to over smoothing and lower accuracy",
+   "where": "K-nearest neighbor (KNN) section",
+   "note": "Europe PMC's open-access full-text index finds this sentence in an earlier paper by the same first author, which is reference 96 here, so this is the authors reusing their own cited text. The Elsevier full text could not be opened, so the passages were not laid side by side.",
+   "source_url": "https://doi.org/10.1016/j.heliyon.2024.e36841",
+   "source_quote": "A smaller value of k may result in a higher level of noise in the process, while a larger k value may lead to over smoothing and lower accuracy"
+  },
+  {
+   "quote": "Overfitting occurs when a model performs exceptionally well on the training data but fails to generalize to unseen data",
+   "where": "K-fold Validation section",
+   "note": "The same 20 words appear in a 2023 paper that is not cited here. That is well under the 40-word threshold and the sentence is a standard definition, so it does not change the answer.",
+   "source_url": "https://www.mdpi.com/2075-4418/13/17/2754",
+   "source_quote": "Overfitting occurs when a model performs exceptionally well on the training data but fails to generalize to unseen data."
+  },
+  {
+   "quote": "Physical Modeling of Rolling Dynamic Compaction View project Artificial neural networks-pile capacity prediction View project",
+   "where": "Reference 66",
+   "note": "Searched by title in Crossref and Europe PMC with no match; the entry reads as a web page heading rather than a title, so it cannot be identified. Ten of the twelve references looked up were found, and the links in references 39 and 125 both answer 200.",
+   "source_url": "https://search.crossref.org/?q=Physical+Modeling+of+Rolling+Dynamic+Compaction",
+   "source_quote": "No match found"
+  }
+ ],
+ "looked_at": "Full JATS text from PMC with every table, plus the rendered abstract formulas, Eqs. 7 and 8 and the full-size Figs. 19 and 21 read as images (the supplied PDF was a block page). The supplementary dataset was downloaded and recomputed in Python: means, standard deviations, medians, quartiles and ordinary least squares refits of the two MLR equations. Eight distinctive sentences searched in Crossref and Europe PMC full text, twelve references looked up (ten found), four reference links tried with curl, and retraction checks on this paper and on reference 23. One web search, on reference 23. Europe PMC indexes open-access full text only, so no hit there is not proof a passage is original, and the Elsevier full texts of references 23 and 96 could not be opened, so those passages were not compared side by side.",
+ "agent": "claude-opus-5-5",
+ "date": "2027-01-01",
+ "picked": "chosen"
+}

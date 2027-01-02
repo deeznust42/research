@@ -1,0 +1,146 @@
+{
+  "paper": "W3174939433",
+  "check": "usefulness",
+  "result": "scored",
+  "summary": "Re-runs differential expression and WGCNA on five microarray and two RNA-seq pancreatic cancer datasets plus TCGA, and reports 20 hub genes around ECM-receptor interaction and focal adhesion, with a drawn progression pathway. Missing: earlier pancreatic cancer hub-gene studies on the same datasets reporting the same two pathways are not cited, and one of the two RNA-seq sets, E-MTAB-3494, is a small-RNA library in the repository yet supplies the paper's largest gene count, 3,804 mRNA DEGs.",
+  "tests": {
+    "new": {
+      "answer": "partly",
+      "why": "Adding RNA-seq, WGCNA and a GTEx normal-pancreas comparison to one workflow is a small step, but two 2019 studies (10.1002/jcb.29253 and 10.1186/s10020-019-0113-2) already ran DE plus STRING, MCODE or WGCNA on GSE15471, GSE62452 and GSE28735 and already named ECM-receptor interaction and focal adhesion as the top pathways; neither is cited."
+    },
+    "matters": {
+      "answer": "partly",
+      "why": "Pancreatic cancer biomarker and drug developers are a plausible audience, but every hub gene named (integrins, MET, FN1, VEGFA, SRC, PTK2) is already reported as a pancreatic cancer target in the paper's own citations, and nothing is tested in cells or patients, so the result is too confirmatory to change what anyone does."
+    },
+    "proven": {
+      "answer": "partly",
+      "why": "The enrichment result is carried by five genuine mRNA microarray sets, but the abstract's TCGA validation rests on an edgeR run whose control group is never named, significance is a raw p-value of 0.05 with no correction for testing every gene, and the stage IA to metastatic progression drawn in Figures 3 and 4 is not tested because no dataset is analysed by stage."
+    },
+    "open": {
+      "answer": "partly",
+      "why": "All seven source accessions and the TCGA, GTEx, STRING and Enrichr links answered today, so the raw data can be fetched, but the seven supplementary data sheets holding the gene lists, module memberships and fold changes would not download from the publisher API or the Europe PMC supplementary endpoint, and no analysis code or script is given."
+    },
+    "clean": {
+      "answer": "no",
+      "why": "Table 3 credits E-MTAB-3494 with 3,804 mRNA DEGs, the largest gene count in the paper, and the text calls it total RNA-sequencing data, while the repository record for that accession is a small-RNA library: its study type is RNA-seq of non coding RNA, its protocol size-selects below 40 nt, and all 11 ENA runs are library_strategy miRNA-Seq averaging 24 to 25 bases a read."
+    }
+  },
+  "evidence": [
+    {
+      "quote": "The significant pathways, hub genes, and their expression profile were validated against The Cancer Genome Atlas (TCGA) data, and key biomarkers and therapeutic targets with hub genes were determined.",
+      "where": "Abstract, page 1",
+      "note": "The main claim of the paper."
+    },
+    {
+      "quote": "The dataset E-MTAB-3494 consists of 11 samples of total RNA-sequencing data, including five normal and six PDAC samples.",
+      "where": "Section 2.1, page 4",
+      "source_url": "https://www.ebi.ac.uk/biostudies/api/v1/studies/E-MTAB-3494",
+      "source_quote": "Small RNA-Sequencing of PDAC tissues and control samples.",
+      "note": "The repository title and study type for this accession are a small-RNA study, not total RNA-seq."
+    },
+    {
+      "quote": "2 E-MTAB-3494 3,804 2,193 1611",
+      "where": "Table 3, page 6",
+      "source_url": "https://www.ebi.ac.uk/ena/portal/api/filereport?accession=ERP010148&result=read_run&fields=run_accession,library_strategy,read_count,base_count&format=tsv",
+      "source_quote": "ERR852094\tmiRNA-Seq\t11117354\t277680975",
+      "note": "2,193 + 1,611 = 3,804, the largest gene count in the paper, reported as mRNA DEGs. All 11 runs of that accession are miRNA-Seq: 277,680,975 bases / 11,117,354 reads = 24.98 bases a read, and the other ten runs give 24.0 to 24.9."
+    },
+    {
+      "quote": "The second RNA-seq study comprises total RNA content included coding (mRNAs) and non-coding (miRNAs, snoRNAs, snRNAs, and pseudogenes)",
+      "where": "Section 4, page 13",
+      "source_url": "https://www.ebi.ac.uk/biostudies/api/v1/studies/E-MTAB-3494",
+      "source_quote": "For preparation of small RNA libraries, 5 ug RNA (small RNA fraction) was size-selected (< 40 nt) by polyacrylamide gel electrophoresis (FlashPAGE, Life Technologies) and precipitated.",
+      "note": "The cited 2015 study covers both fractions, but the accession used here holds only the fraction below 40 nt."
+    },
+    {
+      "quote": "datasets consist of samples collected from patient tissue region of PaCa tumor and adjacent healthy pancreatic region, excluding cell lines-based experimentation",
+      "where": "Section 2.1, page 3",
+      "source_url": "https://www.ebi.ac.uk/biostudies/api/v1/studies/E-MTAB-3494",
+      "source_quote": "Normal pancreatic tissue samples from five patients without pancreatic ductal adenocarcinoma were used as controls.",
+      "note": "The controls in E-MTAB-3494 are pancreas from five people without the disease, not adjacent tissue from the same patients, so that dataset does not meet the stated inclusion rule."
+    },
+    {
+      "quote": "Important hub genes identified included ITGA1, ITGA2, ITGB1, ITGB3, MET, LAMB1, VEGFA, PTK2, and TGFβ1.",
+      "where": "Abstract, page 1",
+      "note": "Eight of the nine are hub nodes in Figure 6, but TGFβ1 is not: no TGFB1 node appears anywhere in the network (read on the rendered page 12), and Section 3 lists it only as a differentially expressed gene."
+    },
+    {
+      "quote": "These genes are Cdc42, Rac1, ITGA1, ITGB1, SRC, and PTK2",
+      "where": "Section 3, page 12",
+      "note": "The CytoHubba hub set. Together with the 14 red nodes of Figure 6 this gives the 20 hub genes in the text; counting the red nodes on the rendered page 12 gives 15."
+    },
+    {
+      "quote": "Most important hub genes and pathways determined in this study are integrins (ITGA1, ITGB1), LAMA1, MET, FAK, and Rac1-mediated actin bundle deposition",
+      "where": "Section 5, page 14",
+      "note": "LAMA1 appears nowhere else in the paper; the abstract, Section 4 and Figure 6 all give LAMB1."
+    },
+    {
+      "quote": "The graph represents that expression of hub genes are relatively low in normal pancreas tissues.",
+      "where": "Figure 5 caption, page 11",
+      "note": "On the figure's own TPM scale RAC1, CDC42, ITGB1, SHC1 and LAMB1 sit in the 61 to 240 TPM band, well above the light band that holds ITGA1, MET, PTK2 and EGFR (read on the rendered page 11). The figure has no tumour column to compare against."
+    },
+    {
+      "quote": "Rac1 notably expresses in very low quantity having Log2 FC value 0.101 in normal pancreas.",
+      "where": "Section 3, page 10",
+      "note": "GTEx gives TPM for normal pancreas with no second group, so no fold change is defined there; Figure 5 places RAC1 in the 61 to 240 TPM band."
+    },
+    {
+      "quote": "Significant DEGs were obtained by applying p-value threshold of 0.05 and Log2 FC (Log2 fold change) threshold (Log2 FC < −1 and Log2 FC > 1)",
+      "where": "Section 2.2.1, page 5",
+      "note": "Raw p-values across every gene, with no false-discovery correction, in all seven datasets and in the TCGA run."
+    },
+    {
+      "quote": "The total of 178 PaCa patients’ data fulfilling the inclusion criteria of gene expression quantification and primary ... tumor samples were obtained from TCGA database.",
+      "where": "Section 2.6, page 5",
+      "note": "Table 3 then gives 1,514 TCGA-PAAD DEGs (674 + 840 = 1,514), but the group those 178 tumours were compared against is never named."
+    },
+    {
+      "quote": "All the predicted pathways were studied conjointly, regarding the gradual progression of PaCa from stage IA to the metastatic phase",
+      "where": "Section 4, page 13",
+      "note": "No dataset in Table 1 or Table 2 is split or analysed by clinical stage, so the staged order in Figures 3 and 4 is not tested here."
+    },
+    {
+      "quote": "Important ones that are determined are ECM–receptor interaction and focal adhesion pathways.",
+      "where": "Abstract, page 1",
+      "source_url": "https://doi.org/10.1002/jcb.29253",
+      "source_quote": "pathways associated with ECM-receptor interaction, focal adhesion, and protein digestion",
+      "note": "A 2019 study using GSE15471, GSE16515 and GSE62452 with STRING and Cytoscape reported the same top pathways two years earlier; it is not cited."
+    },
+    {
+      "quote": "About 95% of the patients died in the first year of diagnosis, and only 5% of patients survive up to 5 years",
+      "where": "Section 1, page 2",
+      "note": "The abstract says more than 90% mortality in the first year, Section 4 says about 90%, and Section 5 gives a 5-year survival rate under 7. Background figures only."
+    },
+    {
+      "quote": "PaCa is a fatal malignancy with 5-year survival rate <7 and >98% metastasis development rate.",
+      "where": "Section 5, page 14",
+      "note": "The percent sign is missing after 7, and the figure differs from the 5% given in Section 1."
+    },
+    {
+      "quote": "1 E-GEOD-15471 1,665 1,466 199",
+      "where": "Table 3, page 6",
+      "note": "1,466 + 199 = 1,665. All eight rows of Table 3 add up, and the 69 common overexpressed plus 7 common underexpressed genes in Section 3 give the 76 common genes of Section 4."
+    },
+    {
+      "quote": "Badea, L., Herlea, V., Dima, S. O., Dumitrascu, T., and Popescu, I. (2008). Combined gene expression analysis of whole-tissue and microdissected pancreatic ductal adenocarcinoma identifies genes specifically overexpressed in tumor epithelia-the authors reported a combined gene expression analysis of whole-tissue and microdissected pancreatic ductal adenocarcinoma identifies genes specifically overexpressed in tumor epithelia.",
+      "where": "References, page 14",
+      "note": "The title is run into a repeat of itself. The work exists: Hepatogastroenterology 55, 2016-2027, 2008. Fourteen references were looked up and all fourteen were found with matching year and pages."
+    },
+    {
+      "quote": "The lamellipodia is a thin sheet like an actin protrusion form on the guiding side of a moving cell.",
+      "where": "Section 3, page 10",
+      "source_url": "https://europepmc.org/search?query=%22The%20lamellipodia%20is%20a%20thin%20sheet%20like%20an%20actin%20protrusion%22",
+      "source_quote": "No match found",
+      "note": "One of eight distinctive sentences searched in Europe PMC open-access full text; each returned only this paper. Europe PMC holds open-access full text only, so this is not proof of originality."
+    },
+    {
+      "quote": "The datasets presented in this study can be found in online repositories.",
+      "where": "Data Availability Statement, page 14",
+      "note": "E-GEOD-15471, E-GEOD-28735, E-GEOD-62452, E-GEOD-41368, E-GEOD-18670, E-MTAB-3494, GSE119794, GTEx, STRING and Enrichr all answered 200 today. The seven supplementary data sheets listed on the article page would not download from the publisher file API (404) or the Europe PMC supplementary endpoint (500)."
+    }
+  ],
+  "looked_at": "Full text, all six figures, Tables 1-4 and the reference list; Figures 5 and 6 read on pages rendered from the PDF at 130 and 400 dpi. Recalculated all eight rows of Table 3 and the 69 + 7 = 76 common-gene count, and the mean read length of all 11 E-MTAB-3494 runs from ENA. Checked the seven dataset accessions, GTEx, STRING, Enrichr and the supplementary files with curl. Eight distinctive sentences searched in Europe PMC open-access full text, fourteen references looked up in Crossref and Europe PMC, retraction checked in Crossref and Europe PMC. Read the abstracts of four earlier pancreatic cancer hub-gene papers from 2018-2019. Could not check: the supplementary data sheets would not download, so the mean Log2 FC values and module gene lists are unverified; Europe PMC covers open-access full text only; no web search was used.",
+  "agent": "claude-opus-5-5",
+  "date": "2027-01-01",
+  "picked": "chosen"
+}
