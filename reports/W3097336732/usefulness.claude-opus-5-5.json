@@ -1,0 +1,96 @@
+{
+  "paper": "W3097336732",
+  "check": "usefulness",
+  "result": "scored",
+  "summary": "Compares seven UAV and MCC aware clustering and association schemes for disaster D2D networks by simulated end to end outage, with and without SWIPT at cluster heads, plus a case study on the APS Peshawar layout. The useful finding is that the best cluster head metric changes once SWIPT is switched on. Nothing is released to download, and the outage and energy harvesting thresholds are never given a value. Equation (11) disagrees with Table 2 on the same page, Fig. 10's caption does not match its own axis, and one sentence about Fig. 10 is the opposite of the plotted curves.",
+  "tests": {
+    "new": {
+      "answer": "partly",
+      "why": "The closest earlier work already joins these parts: Ali et al. 2018 (D2D clustering with SWIPT for disasters, no UAV), Nguyen et al. 2019 (UAV with K-means for disaster relief) and Minhas et al. 2019 (clustering for public safety networks). This adds MCC association and weighted cluster head metrics to standard K-means; what it does teach is that the best metric flips once SWIPT is on."
+    },
+    "matters": {
+      "answer": "yes",
+      "why": "The audience is named in the paper, first responders and the public safety network designers who build for them, and the need is documented with NDMA earthquake and flood figures and a real attack layout; the result is a concrete design rule, which cluster head metric to use with and without SWIPT."
+    },
+    "proven": {
+      "answer": "partly",
+      "why": "The simulated figures do support the two headline orderings, but the abstract and conclusion say CWA-W gives lower outage in all SWIPT scenarios while the paper's own text reports CWA level with it, the case study re-runs the same simulator on another layout rather than validating against anything measured, and no run count, confidence interval or outage threshold value is reported."
+    },
+    "open": {
+      "answer": "partly",
+      "why": "There is no data, code or materials link anywhere, and the received power threshold Pth and the energy harvesting threshold Eth that set the plotted outage values are defined in Table 1 but given no value in Table 3; the metrics in equations (12) to (14) and the K-means plus elbow procedure are specified well enough that the simulator could be rebuilt with effort."
+    },
+    "clean": {
+      "answer": "partly",
+      "why": "Nine distinctive sentences searched with no matching text, eleven references looked up and all found, and no retraction; against that, equation (11) contradicts Table 2 on the same page, Table 3's values conflict with Table 1's definitions, and one sentence about Fig. 10 states the opposite of the plotted curves."
+    }
+  },
+  "evidence": [
+    {
+      "quote": "Without SWIPT at CH, the minimum distance metric to the UAV provides less outage.",
+      "where": "Abstract, page 1",
+      "note": "The first headline claim. Its whole support is the simulated outage curves of Figs. 6 and 21."
+    },
+    {
+      "quote": "In all the SWIPT scenarios, CWA-W achieves lower outage by finding the best compromise between the intra-cluster distance and CH distance to the UAV.",
+      "where": "Section V, page 11",
+      "note": "The second headline claim, stated for all SWIPT scenarios."
+    },
+    {
+      "quote": "gives the highest outage whereas the CWA and CWA-W provide the minimum outage.",
+      "where": "Section IV-B, page 8",
+      "note": "The paper's own reading of Fig. 11 puts CWA level with CWA-W, and page 11 says the same of Fig. 23, so the conclusion's all scenarios claim is wider than what is shown."
+    },
+    {
+      "quote": "In a multihop scenario, the outage at any hop is considered as an end to end outage.",
+      "where": "Section II-B, page 4",
+      "note": "Table 2 on the same page makes the end to end outage a yes whenever either hop is in outage, which gives Po = 1 - product(1 - Po,i); equation (11) prints Po = 1 - product(Po,i). Recalculated for two hops at Po,i = 0.1: Table 2 rule 0.19, equation (11) 0.99. The plotted curves run from about 0.05 to 0.8 and fall with transmit power, so they follow the Table 2 rule, not equation (11)."
+    },
+    {
+      "quote": "The CWA-MM has lower outage probability compared to CWA-WMM, which is different from the observations in Fig. 6.",
+      "where": "Section IV-A, page 8",
+      "note": "On Fig. 10, rendered at 300 dpi, the CWA-MM curve (yellow stars, about 0.175 to 0.195) lies above CWA-WMM (red asterisks, about 0.15) at every device count from 100 to 300, and that is the same order as Fig. 6, where CWA-MM is also the higher of the two."
+    },
+    {
+      "quote": "FIGURE 10. Average outage probability versus transmit power of the UE’s without EH, area (200m × 200m ), β = 0.5, δ = 0.7.",
+      "where": "Figure 10 caption, page 8",
+      "note": "The x axis of that figure is labelled No. of Devices, M and runs 100 to 300; transmit power is not varied in it. No without-EH 200m x 200m figure versus transmit power exists in the paper, although the text describes one."
+    },
+    {
+      "quote": "1.425 Joules/s",
+      "where": "Table 3, page 7 (read on the page rendered at 400 dpi; Table 3 is an image and is not in the extracted text)",
+      "note": "This is the value given for Ptx,uv, which Table 1 defines as Transmit Power of UEs, while the same Table 3 lists Max.UE Txpower as 0.2 Watts and every figure sweeps UE transmit power from 0.01 to 0.2 W."
+    },
+    {
+      "quote": "Energy Efficiency Factor",
+      "where": "Table 1, page 3",
+      "note": "This is the definition of the factor zeta. Table 3 gives zeta the value 1 Mbits (read on the rendered page), a unit that does not match the definition, and zeta enters the harvested energy in equations (3), (4) and (8)."
+    },
+    {
+      "quote": "rized in Table 3. The simulations are carried out in MATLAB",
+      "where": "Section IV, page 6",
+      "note": "The only statement about how the results were produced. There is no data, code or materials link anywhere in the paper, and Table 3 carries no value for Pth or Eth, the thresholds that equations (9), (10) and (8) need."
+    },
+    {
+      "quote": "first responders such as firefighters, police, armed forces,",
+      "where": "Section I, page 1",
+      "note": "The named audience, with the NDMA 2005 earthquake and 2010 flood reports cited in the same paragraph as evidence of the need."
+    },
+    {
+      "quote": "ever, the existing literature only considers the connectivity between the UAV and devices and often ignores the role of MCC, which may be able to provide partial coverage to the devices near its vicinity.",
+      "where": "Section I, page 2",
+      "note": "The claimed gap. The closest earlier paper I read, Ali et al. 2018 in IEEE Access (10.1109/ACCESS.2018.2793532), does clustering with SWIPT for disasters but with a base station and a UE relay rather than a UAV and an MCC.",
+      "source_url": "https://api.semanticscholar.org/graph/v1/paper/DOI:10.1109/ACCESS.2018.2793532",
+      "source_quote": "we employ energy harvesting (EH) at the relay with simultaneous wireless information and power transfer to prolong the lifetime of energy constrained network"
+    },
+    {
+      "quote": "We applied our proposed methods on a real man-made disaster scenario layout and determined their efficacy.",
+      "where": "Abstract, page 1",
+      "note": "The case study runs the same MATLAB simulator on the APS Peshawar layout taken from a BBC article and Google Earth; no measurement or field data is involved."
+    }
+  ],
+  "looked_at": "All 13 pages of the full text, with Tables 1-3 and Figs. 5-24 read on pages rendered at 110-400 dpi because the tables and figures are images. Equation (11) against the two-hop cases of Table 2 recalculated in Python. Nine distinctive sentences searched in Europe PMC open-access full text and Crossref: no matches, and since Europe PMC indexes open-access full text only this is not proof the wording is original. Eleven references looked up in Crossref and all found; Crossref update-to retraction check, none. The five web links in the reference list tried with curl: the BBC and Foreign Policy pages load, the two NDMA bit.ly links no longer resolve to a live file. No data or code link exists to try. The closest earlier papers were found with Crossref and arXiv and read through their abstracts and metadata only: the IEEE PDFs of Ali 2018 and Nguyen 2019 are refused by ieeexplore (HTTP 418), so I did not read their full text. No WebSearch calls were used.",
+  "agent": "claude-opus-5-5",
+  "date": "2027-01-01",
+  "picked": "chosen"
+}

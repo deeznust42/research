@@ -1,0 +1,106 @@
+{
+  "paper": "W4389776578",
+  "check": "usefulness",
+  "result": "scored",
+  "summary": "Simulates a 10 kW hybrid microgrid (PV, wind, diesel, battery) in Simulink over eight climate and operating scenarios and reports a PSO-optimised cost and a carbon footprint for each. Nothing is shared: no model, no code, no load, irradiance or wind profiles. The environmental section does not hold together: the conclusion gives the diesel generator 8.9 kg CO2/kWh where the text cites 1.27, the same 8.9 kg is also assigned to 5 kW wind (55 g elsewhere), and one cost comparison contradicts the paper's own table.",
+  "tests": {
+    "new": {
+      "answer": "no",
+      "why": "Earlier work already does this: Hamidi et al. 2023 [22] run a MAS energy manager for a grid-connected microgrid in MATLAB/JADE with CO2 results, Wang et al. 2022 [18] pair MAS with chaotic PSO for microgrid dispatch, and Aguila-Leon et al. 2022 [36] run PSO energy management on a standalone hybrid microgrid; here the findings follow from the input constants."
+    },
+    "matters": {
+      "answer": "partly",
+      "why": "Microgrid energy-management designers are a plausible audience, but the paper names no user beyond serving as an energy framework for other researchers, and the eight scenarios apply generic global constants (IRENA, EIA, US DOE, an Iranian diesel price) to one 10 kW configuration, which is too narrow to change what such a designer would do."
+    },
+    "proven": {
+      "answer": "partly",
+      "why": "The simulations do show the modelled microgrid serving its loads in each of the eight scenarios. But the abstract's claims of cost-effectiveness and of the importance of adopting a MAS approach rest on no comparison: no baseline, no other controller, no other algorithm, and the PSO run moves the best-climate cost by under 0.2%, from 4586 to 4578 cents, from an unstated starting point."
+    },
+    "open": {
+      "answer": "no",
+      "why": "The paper carries no data-availability statement and no link to the Simulink model or the PSO code, and the 24-hour load, irradiance and wind profiles behind Figures 9 to 38 are never given, nor the PSO settings beyond 100 iterations, nor the optimisation constraints, so none of the figures can be rebuilt from what is printed."
+    },
+    "clean": {
+      "answer": "no",
+      "why": "The conclusion gives the diesel generator 8.9 kg CO2/kWh and wind and PV 55 g and 369 g CO2/kWh, while Section IV-B cites 1.27 kg, 11 g and 41 g CO2/kWh for the same per-kWh quantities; 8.9 kg is also printed as the footprint of 5 kW wind, which the same page gives as 55 g. 369 g/hour over a day is 8.856 kg, not the 10.05 kg stated. Twelve references were looked up and all exist."
+    }
+  },
+  "evidence": [
+    {
+      "quote": "The optimization results demonstrate efficient utilization of available energy sources along with effective energy management facilitated by the MAS control system. The results emphasize the importance of adopting a MAS approach for achieving smart energy management",
+      "where": "Abstract, page 1",
+      "note": "The main claim. No baseline, alternative controller or alternative algorithm is simulated anywhere in the paper, so there is nothing the MAS approach is shown to be better than."
+    },
+    {
+      "quote": "the diesel generator exhibiting a higher carbon footprint of 8.9 kg CO2/kWh as compared to wind and PV sources, which have carbon footprints of 55 g CO2/kWh and 369 g CO2/kWh, respectively",
+      "where": "Section V Conclusion, page 17",
+      "note": "Section IV-B gives the same three per-kWh quantities as 1.27 kg, 11 g and 41 g CO2/kWh. The conclusion's figures are 7x, 5x and 9x those, so the two places disagree on the paper's environmental result."
+    },
+    {
+      "quote": "According to [49], the emission factor for diesel generator is 1.27 kg CO2/kWh. The carbon footprint for 5kw wind power is 8.9 kg CO2 /kWh.",
+      "where": "Section IV-B, page 16",
+      "note": "Two sentences earlier the same page states 55 g CO2/hour for 5 kW wind, and Table 6 lists wind at 55 g; 8.9 kg is 160 times that. 8.9 kg is also what the conclusion gives the diesel generator."
+    },
+    {
+      "quote": "the carbon footprint for 9 kW solar is 369 g CO2/hour and 10.05 kg CO2 per day",
+      "where": "Section IV-B, page 16",
+      "note": "369 g/hour x 24 h = 8.856 kg/day, not 10.05 kg. 10.05 kg/day at 41 g/kWh needs 245 kWh/day, more than the 216 kWh a 9 kW array can make in 24 hours."
+    },
+    {
+      "quote": "The evaluations given in Table 6 show the carbon footprint for the sources utilized by the microgrid.",
+      "where": "Section IV-B, page 16 (Table 6 read on the rendered page 17; the table is an image)",
+      "note": "Table 6 lists Diesel Generator 1270g per kWh and 8900g calculated. Every other row is rate times installed size: PV 41x9=369, wind 11x5=55, battery 150x5=750, grid 387x10=3870. 8900/1270 = 7.01, and no 7 kW diesel is given anywhere; the diesel only ever carries the 5 kW industrial load, which would give 6350 g."
+    },
+    {
+      "quote": "Figure 18 indicates the optimized operational cost, which is higher as compared to scenarios 1 and 2. The cost curve is stabilized at 5348 Cents, by starting from 5430 Cents.",
+      "where": "Section III-A Scenario 3, page 11",
+      "note": "Scenario 2 stabilises at 5430 Cents (Table 5: ESC OC $54.30). 5348 Cents is lower than that, not higher, so the sentence contradicts the paper's own cost table."
+    },
+    {
+      "quote": "Scenario 4 (worst climate scenario) of the islanded mode operation is the least economical, with an optimized cost of $ 62.3",
+      "where": "Section IV-A, page 16",
+      "note": "Section III-A gives 6220 cents for this scenario, Table 5 gives WC OC 62.200 and the conclusion gives $62.20."
+    },
+    {
+      "quote": "The operational cost curve stabilizes at 6020 Cents.",
+      "where": "Section III-C Scenario 2, page 15",
+      "note": "Table 5 gives GT OC 60.220 and the conclusion gives $60.22 for the same grid-tied scenario."
+    },
+    {
+      "quote": "Three climatic scenarios are considered to analyze the islanded mode of operation.",
+      "where": "Section III-A, page 9",
+      "note": "Four are then presented (best, extreme sunny, extreme cloudy, worst), matching Table 4 and the abstract."
+    },
+    {
+      "quote": "The backup diesel generator does not operate and is on standby mode while the battery SoC indicates the discharging status.",
+      "where": "Section III-A Scenario 3, page 11",
+      "note": "The same scenario then reads: the battery and the backup diesel generator will operate and try to meet the load demand. Table 4 marks the diesel generator absent for extreme cloudy climate."
+    },
+    {
+      "quote": "Furthermore, the agents have no direct communication in the traditional sense.",
+      "where": "Section II-A, page 5",
+      "note": "With: The MAS controller serves as a coordinator between the agents that aggregates and processes all the information from the agents. The scheduler described is a central rule-based supervisor, which is what the title calls decentralized."
+    },
+    {
+      "quote": "The simulation of the proposed study was performed in MATLAB Simulink.",
+      "where": "Section III, page 9",
+      "note": "The paper has no data-availability statement and no link to the model, the PSO code or the 24-hour profiles that drive every optimised curve; tried every URL in the paper, none is a data or code link."
+    },
+    {
+      "quote": "Luo et al. [6] discussed the intermittent nature of wind and PV concerning grid power dispatching using a short-term-based hybrid model that effectively compensates the forecast errors and provides uninterruptable power to load.",
+      "where": "Section I, page 2",
+      "note": "Reference [6] is by Liu and colleagues and is about peak shaving with hydropower; Luo et al. is reference [30].",
+      "source_url": "https://doi.org/10.1016/J.ENCONMAN.2020.112628",
+      "source_quote": "Optimal power peak shaving using hydropower to complement wind and solar power uncertainty"
+    },
+    {
+      "quote": "The cost starts from 4586 Cents and stabilizes at 4578 Cents.",
+      "where": "Section III-A Scenario 1, page 10",
+      "note": "A 0.17% change. The optimised costs are never compared with an unoptimised or alternative case, so the cost-effectiveness claim has no reference point."
+    }
+  ],
+  "looked_at": "Full text, all six tables and every figure caption, with Tables 1, 4, 5 and 6 read on pages rendered at 110 dpi because they are images. Recalculated every row of the carbon-footprint table and checked all eight optimised costs against Table 5, Figure 39 and the conclusion. Searched 8 distinctive sentences in Europe PMC full text and Crossref: no matches, but Europe PMC holds open-access full text only, so that is not proof the text is original. Looked up 12 references by DOI in Crossref and found all 12. Checked Crossref update-to: no retraction. The paper has no data or code link, so only the cited parameter-source URLs were tried with curl; IRENA, EIA and energy.gov answer 403 or 302 to an automated request, which is a bot block rather than a dead link. No WebSearch calls were used.",
+  "agent": "claude-opus-5-5",
+  "date": "2027-01-01",
+  "picked": "chosen"
+}

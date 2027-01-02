@@ -1,0 +1,106 @@
+{
+  "paper": "W4380987959",
+  "check": "usefulness",
+  "result": "scored",
+  "summary": "Gives what looks like the first docking of 18 Nigella sativa constituents against dengue NS2B/NS3 (PDB 2FOM) and NS5 (4V0Q), with binding energies, Lipinski, ADMET and predicted toxicity for each, and a shortlist for later testing; the supplementary figures download and match the tables. No inhibition is measured, the \"MD simulations\" are normal mode and coarse-grained flexibility runs, and several secondary numbers disagree: taraxerol's LD50 (7000 against 70000 mg kg-1), the NS5 ranking order, and one residue list that cannot fit a single pose.",
+  "tests": {
+    "new": {
+      "answer": "partly",
+      "why": "The closest earlier papers run the same Vina plus ADMET pipeline on other plants: Farooq 2020 on Carica papaya against DENV NS2B, NS3 and NS5 (ref. 66), Tahir ul Qamar 2017 on plant flavonoids against NS2B/NS3 (ref. 2), and Sivaraman 2020 on bioflavonoids against NS5 (not cited); only the plant is swapped, but the per-compound results for N. sativa are not in them."
+    },
+    "matters": {
+      "answer": "partly",
+      "why": "Groups looking for dengue antivirals are a real audience and the paper documents that no specific agent exists, but what is delivered is a ranked list of docking scores and predicted ADMET classes, which on its own is too narrow to change what a laboratory would do next."
+    },
+    "proven": {
+      "answer": "partly",
+      "why": "The binding energies agree across text, Tables 7 and 8 and the supplementary file, and 37 of the 38 residue lists fit the stated PDB structures, but nothing is measured, the abstract's claim that MD simulations validated the complexes rests on iMODS normal mode analysis and CABS-flex, and the controls (SAH, a reaction product, and curcumin) are a weak comparison."
+    },
+    "open": {
+      "answer": "partly",
+      "why": "No data availability statement and no deposited poses, output files or scripts, but the supplementary PDF downloads today, and the 18 PubChem CIDs, PDB entries 2FOM and 4V0Q (both download) and the grid centres, box size and seed are enough to rebuild the work with effort."
+    },
+    "clean": {
+      "answer": "partly",
+      "why": "All 18 PubChem CIDs, formulas and weights check out, the Lipinski counts add to 18, the supplementary affinities match both docking tables, 11 references were found and there is no retraction; against that sit a 7000 against 70000 mg kg-1 disagreement, an NS5 order that contradicts its own table, a discussion sentence that contradicts Table 4, and one contact list that cannot fit a single pose."
+    }
+  },
+  "evidence": [
+    {
+      "quote": "The study concluded that among the understudied phytocomponents of N. sativa, apigenin, nigellicine, nigellidine, dithymoquinone, taraxerol, campesterol, cycloeucalenol, stigmasterol and beta-sitosterol have been revealed as potential drug candidates, expected to show antiviral activity and promising drug likeliness.",
+      "where": "Abstract",
+      "note": "This is the main claim. The evidence behind it is AutoDock Vina scores and predicted ADMET and toxicity values; no binding or inhibition was measured."
+    },
+    {
+      "quote": "MD simulations validated the structural flexibility of the NS2B/NS3-taraxerol and NS5-apigenin docking complexes based on an RMSF value below 5 A",
+      "where": "Abstract",
+      "note": "The methods describe iMODS normal mode analysis and the CABS-flex 2.0 coarse-grained server, not a molecular dynamics trajectory, and no trajectory is reported in the results."
+    },
+    {
+      "quote": "The input PDB files were uploaded to iMODS with the default settings of 300 K constant temperature, 1 atm constant pressure, and 50 ns molecular dynamic simulation for each complex.",
+      "where": "Materials and methods, Molecular dynamic simulations",
+      "note": "iMODS performs normal mode analysis on one structure; no 50 ns run, time series or thermostat output appears anywhere in the results."
+    },
+    {
+      "quote": "Arg352, Lys74, Arg352, Glu151, Val66, Leu94, Asn690, Ile165, Pro298",
+      "where": "Table 8, NS5-nigellicine row (also repeated in Results and Discussion)",
+      "note": "Checked against the deposited 4V0Q file: position 74 is Glu, 151 is Ser, 165 is Leu and 690 is Asp, and the C-alpha distance from residue 165 to residue 690 is 42.4 A, which one 246 Da ligand cannot span; Arg352 is listed twice, so eight distinct residues are given where the text says 09. The other 18 rows of Table 8 and all 19 rows of Table 7 match 4V0Q and 2FOM with spans of 21 A or less.",
+      "source_url": "https://files.rcsb.org/download/4V0Q.pdb",
+      "source_quote": "TITLE     DENGUE VIRUS FULL LENGTH NS5 COMPLEXED WITH SAH"
+    },
+    {
+      "quote": "taraxerol qualified to be sole potentially non-toxic lead compound having the highest LD50 value i.e., 7000 mg kg",
+      "where": "Results, Toxicity potential study",
+      "note": "Table 6 gives taraxerol 70000 mg kg-1, ten times the figure in the text. The toxicity class (VI) is the same either way, since the footnote sets class VI at LD50 above 5000."
+    },
+    {
+      "quote": "Apigenin > Nigellicine > Rutin > Taraxerol > Stigmasterol > Isoquercetin",
+      "where": "Results, Docking analysis (NS5 order)",
+      "note": "Table 8 and the preceding paragraph give rutin -9.3 and nigellicine -9.1 kcal mol-1, and that paragraph calls rutin the second highest, so rutin should come before nigellicine. The rest of this order and the whole NS2B/NS3 order match their tables."
+    },
+    {
+      "quote": "The majority of phytocomponents, including apigenin, campesterol, carvone, nigellicine, nigellidine, nigellimine, and nigelline, showed high human intestinal absorption (GI absorption), lipophilicity and blood-brain permeation",
+      "where": "Discussion",
+      "note": "Table 4 lists apigenin as BBB \"No\" and campesterol as GI absorption \"Low\", and the results section says apigenin, astragalin, isoquercetin and rutin were \"unable to cross the blood-brain barrier\"."
+    },
+    {
+      "quote": "The positive control (curcumin) has shown the binding affinity equals to Dithymoquinone i.e., -7.2 kcal mol-1 having two interacting residues i.e., Leu128, Pro132, Tyr161.",
+      "where": "Results, Docking analysis",
+      "note": "Three residues are listed, and Table 7 also gives three for curcumin."
+    },
+    {
+      "quote": "Promising results have been observed for NS2B/NS3 with Taraxerol (-9.1 kcal mol-1), isoquercetin (8.4 kcal mol-1), apigenin, and stigmasterol (-8.3 kcal mol-1)",
+      "where": "Abstract",
+      "note": "Table 7 gives isoquercetin -8.4 kcal mol-1; the minus sign is also missing from campesterol (8.1) and apigenin (9.9) in the discussion. The values themselves match the tables and the supplementary file."
+    },
+    {
+      "quote": "topological polar surface area (defined as a sum of surfaces of polar atoms in a molecule, TPSA",
+      "where": "Materials and methods, Lipinski's rule of five; value in Table 2",
+      "note": "Table 2 gives taraxerol a TPSA of 1, where the other four single-hydroxyl sterols and triterpenes (beta-sitosterol, campesterol, cycloeucalenol, stigmasterol) are all 20.228. The violation count of 1 for taraxerol is unaffected, since it comes from clog P 8.023."
+    },
+    {
+      "quote": "3D structures of the selected phytochemicals were downloaded from PubChem in SDF formats",
+      "where": "Materials and methods, Ligand selection",
+      "note": "All 18 PubChem CIDs in Table 1 were queried: every molecular formula and molecular weight matches the PubChem record, and Table 2 repeats the same weights to three decimals. Lipinski counts also add up: 3 compounds with more than one violation plus 5 with one plus 10 with none is 18, and 18 - 3 = 15 qualifying, as stated."
+    },
+    {
+      "quote": "3D and 2D line models of remaining compounds are given in ESI Fig. S1.",
+      "where": "Results, Docking analysis",
+      "note": "The supplementary PDF downloads from the Europe PMC copy, and its two tables of binding affinities match Tables 7 and 8 for every compound and both controls."
+    },
+    {
+      "quote": "a grid box size of 40 × 40 × 40 (x, y, and z) and a grid spacing of 0.375 were used for both receptor proteins",
+      "where": "Materials and methods, Docking",
+      "note": "Grid centres, box size, spacing, software versions and the CABS-flex seed are given, and both PDB entries (2FOM, 4V0Q) download today, so the run can be repeated; no output files, poses or scripts are shared, and there is no data availability statement."
+    },
+    {
+      "quote": "A previous study66 has used the same target receptors to identify the potential inhibitors from Carica papaya and their results from molecular docking and ligand chemistry have been compared with our 18 understudied phytocomponents of N. sativa",
+      "where": "Discussion",
+      "note": "Reference 66 is Farooq et al., Pak J Pharm Sci 2020;33, \"Exploration of Carica papaya bioactive compounds as potential inhibitors of dengue NS2B, NS3 and NS5 proteins\", which was confirmed in Crossref; it is the closest earlier paper and uses the same approach on another plant."
+    }
+  ],
+  "looked_at": "Full text, all eight tables, the figure captions and the 76 references, read from the Europe PMC JATS copy (the downloaded PDF was a challenge page and the stored XML stopped mid-results). Recalculated: all 18 PubChem CIDs, formulas and weights against PubChem; the Lipinski violation counts; the two docking orders against Tables 7 and 8; the supplementary affinities against both tables; and every residue list in Tables 7 and 8 against the deposited 2FOM and 4V0Q coordinates, with C-alpha spans. Searched 10 distinctive sentences (Europe PMC open-access full text and Crossref), which returned only this paper. Looked up 13 references: 11 found, 2 in journals Crossref does not index (the volume of one exists on the journal's own site). Checked Crossref and Europe PMC for a retraction: none. Tried the DOI page, the publisher page, the supplementary download and the four named tool sites with curl; the publisher pages answer 403 to a plain request, the supplementary PDF and both PDB files download. Read the three closest earlier papers' abstracts through Crossref and Europe PMC. Limits: Europe PMC holds open-access full text only, so the sentence searches cannot show a passage is original; no WebSearch calls were made; figures were read from their captions and the supplementary PDF's text layer, not from rendered images.",
+  "agent": "claude-opus-5-5",
+  "date": "2027-01-01",
+  "picked": "chosen"
+}

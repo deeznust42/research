@@ -1,0 +1,97 @@
+{
+  "paper": "W2789347937",
+  "check": "usefulness",
+  "result": "scored",
+  "summary": "Gives a joint beam-level beamwidth and power allocation scheme for a microwave/mmWave HetNet with a D2D underlay, plus simulation curves for the energy-efficiency, sum-rate and D2D-outage tradeoffs. The system model, the D2D power control and three of the nine figures already appear in the authors' 2016 conference version, which is cited only in the acknowledgment. Nothing is shared: no code, no data, no building layout, and no values for the parameters the new beamwidth search needs. The scalarisation in (19) is a weighted sum, not the weighted-Tchebycheff method the text names.",
+  "tests": {
+    "new": {
+      "answer": "partly",
+      "why": "The closest earlier work is the authors' own 2016 GLOBECOM workshop paper, which already holds the system model, the D2D power control, the weighted scalarisation and the Hungarian allocation, and whose Figs. 3-5 reappear here as Figs. 2, 8 and 9; what is added is the mmWave beam-level beamwidth search on top of the sectored-antenna model of Semiari et al. [38]."
+    },
+    "matters": {
+      "answer": "partly",
+      "why": "Network operators are named as the people who would tune the knobs, and concrete operating points are given (28 b/J/Hz at a 30 m D2D range; 20% outage at three It and target-SINR pairs), but the numbers come from a simulator that is not described well enough to rerun, so little would change in practice."
+    },
+    "proven": {
+      "answer": "partly",
+      "why": "The curves do support the tradeoff claim, but the only comparison is against the paper's own two corner cases, no Pareto frontier is ever plotted although the text promises a complete one, and in Fig. 5 the proposed EE scheme falls below the power minimization corner for It above roughly 3x10^-12 W at the same 25 m D2D range where Fig. 3 says it always wins."
+    },
+    "open": {
+      "answer": "no",
+      "why": "There is no data, code or materials link anywhere in the paper, the NUST building layout used as simulation input is neither drawn nor shared here, and Table 1 carries no value for T, Tp or the sector-level beamwidths that Algorithm 1 needs, nor for Rnorm, Pnorm or the weight phi_EE that names the proposed scheme."
+    },
+    "clean": {
+      "answer": "partly",
+      "why": "Three slips: the 25% EE gain is said to come from reducing It from 10^-16 W to 10^-12 W, which is an increase and the reverse of both the previous sentence and Fig. 8; the sentence on decreasing the density ratio is contradicted by its own next sentence and by Fig. 7; and (19) is a weighted sum, not the named method. Twelve references were looked up and all exist; no retraction."
+    }
+  },
+  "evidence": [
+    {
+      "quote": "Simulation results demonstrate the effectiveness of our proposed algorithm, which studies the inherent tradeoffs between system EE, system sum rate, and outage probability for various QoS levels and varying densities of D2D pairs and CUs.",
+      "where": "Abstract, page 1 (16610)",
+      "note": "This is the main claim. The evidence is nine simulation figures; the only schemes compared against are the paper's own two corner cases of the same weighted objective (phi = 0 and phi = 1), with no baseline taken from other work."
+    },
+    {
+      "quote": "The MOP is transformed into a single-objective optimization...problem using the weighted-Tchebycheff method in order to...achieve a Pareto-optimal solution resulting in a complete...Pareto-Frontier curve by tuning the weights of both conflict-",
+      "where": "Section I-A and Section IV, pages 2-3 and 6 (16611-16612, 16615)",
+      "note": "Problem (19) reads max phi*(rate/Rnorm) - (1-phi)*(P/Pnorm), which is the weighted sum scalarisation, not the weighted-Tchebycheff method (a min-max of weighted deviations from a reference point). The conference version of this work calls the same step the weighted sum method. No Pareto frontier is plotted anywhere in the paper.",
+      "source_url": "https://eprints.lancs.ac.uk/id/eprint/81261/1/Globecom_final.pdf",
+      "source_quote": "optimization problem (SOP) using the weighted sum method by normalizing the two objectives by Rnorm and Pnorm , respectively, to ensure a consistent comparison as shown below:"
+    },
+    {
+      "quote": "the system EE can achieve nearly...10 dB with the help of interference mitigation techniques, i.e., reducing from It = 10−16 W to It = 10−12 W.",
+      "where": "Section V, page 10 (16619)",
+      "note": "10^-12 W is larger than 10^-16 W, so this is an increase, and the sentence just before it says the EE decreases with an increase in It. Fig. 8 agrees with the previous sentence: the EE curve for It = 10^-16 W lies above the one for It = 10^-12 W (about 37.8 against 29.0 b/J/Hz at 10 dB, read on the rendered page). The conference version states the same comparison the other way round.",
+      "source_url": "https://eprints.lancs.ac.uk/id/eprint/81261/1/Globecom_final.pdf",
+      "source_quote": "In fact, the system EE for It = 10−16 W at τ = 10 dB is nearly 25% greater than that for It = 10−12 W."
+    },
+    {
+      "quote": "(i.e., decreasing the total...number of CUs) results in decreasing the average achievable...rate of the CUs. For example, the average achievable rate",
+      "where": "Section V, page 10 (16619)",
+      "note": "Two things do not hold. With the D2D density fixed, a smaller ratio of D2D pairs to CUs means more CUs, not fewer. And the example in the next sentence reports the rate rising from 3.1 to 3.8 b/s/Hz when the ratio is decreased from 0.5 to 0.2, which Fig. 7 confirms, the opposite of decreasing."
+    },
+    {
+      "quote": "is approximately 60% greater than the φ = 1 curve at",
+      "where": "Section V, page 8 (16617), describing Fig. 2",
+      "note": "On the rendered page Fig. 2 reads about 34.0 b/J/Hz for phi = phi_EE and about 22.4 b/J/Hz for the flat phi = 1 line at a target SINR of -30 dB. 34.0/22.4 = 1.52, that is 52% greater, not 60%."
+    },
+    {
+      "quote": "control strategy (φ = φEE ) achieves better performance in terms of achievable EE in comparison to the other two power control strategies irrespective of the rdmax .",
+      "where": "Section V, page 8 (16617), describing Fig. 3",
+      "note": "Fig. 5 is drawn at the same 25 m D2D range and the same target SINR, and there the phi = 0 curve lies above phi = phi_EE for every It above about 3x10^-12 W (for example 27.3 against 22.1 b/J/Hz at 10^-10 W, read on the rendered page). Since phi = 0 is a member of the same weighted family, an EE-maximizing weight should not be beaten by it."
+    },
+    {
+      "quote": "obtained by selecting φ = φEE",
+      "where": "Section IV, page 5 (16614)",
+      "note": "phi_EE names the proposed scheme and labels a curve in Figs. 2-6, 8 and 9, but no definition, formula, search procedure or numerical value for it is given anywhere in the paper, and Algorithm 1 does not compute it."
+    },
+    {
+      "quote": "order to make sure that τm,w ≤ T and Tp is the duration of the",
+      "where": "Section II, page 4 (16613)",
+      "note": "Algorithm 1 searches the beam-level beamwidth between Tp*Ds_w*Ds_m/T and Ds_w*Ds_m. Table 1 lists no value for T, for Tp or for the sector-level beamwidths Ds_w and Ds_m, and none for Rnorm or Pnorm, so the new part of the method cannot be run as printed."
+    },
+    {
+      "quote": "The simulations consider actual building locations from the NUST campus, Islamabad, Pakistan, in order to incorporate real blockage effects and environmental geometry.",
+      "where": "Section V, page 7 (16616)",
+      "note": "Nothing else in this paper rests on a building layout: Section II places the base stations by a Poisson point process, Fig. 1 is a scatter snapshot with circular coverage areas and no buildings, and blockage enters only as the LoS/NLoS shadowing standard deviations of Table 1. The conference version does show the campus map, so the input appears to exist; it is only absent from this paper.",
+      "source_url": "https://eprints.lancs.ac.uk/id/eprint/81261/1/Globecom_final.pdf",
+      "source_quote": "Fig. 1: Building locations in NUST campus."
+    },
+    {
+      "quote": "where npixels is the number of pixels for a panoramic image,...spixels is the number of bits used to store each pixel, urate is...the refresh rate of the image and crate is the compression rate.",
+      "where": "Section II, equation (12), page 5 (16614)",
+      "note": "With Table 1's values, (12) gives 1920*1080*24*60/300 = 9,953,280 bits per second for a VR user. The same symbol is then used as a per-subcarrier spectral efficiency in (13), (16) and in '= 2Rmin,t − 1, for t ∈ {U, C}', where Table 1 sets that target to 5 dB, i.e. about 2.06 b/s/Hz. The two uses cannot both hold, and the VR class is never separated out in any figure."
+    },
+    {
+      "quote": "This paper was presented at the IEEE Global",
+      "where": "Acknowledgment, page 10 (16619)",
+      "note": "Reference [1] is the 2016 conference version and is cited only here, not in the related-work section, and the paper never says what it adds over it. Reading the free copy shows the system model, the self-adaptive D2D power control, the KKT waterfilling for the microwave tier and the Hungarian subcarrier allocation are already there, as are the design points reused in Figs. 2, 8 and 9 (26 b/J/Hz at a density ratio of 0.41 with a 2 kb/s/Hz sum rate; 20% outage at the same three pairs of It and target SINR).",
+      "source_url": "https://eprints.lancs.ac.uk/id/eprint/81261/1/Globecom_final.pdf",
+      "source_quote": "If the system EE to be achieved is 26 b/J/Hz, then the required value of the density ratio for φ = 0 is nearly 0.41, with the system sum rate being approximately 2 kb/s/Hz."
+    }
+  ],
+  "looked_at": "Full text of the 13-page PDF, every equation, Table 1 and Figures 1-9, with pages 3, 4 and 7-10 rendered as images to read the figures and check the Lemma 1 derivation step by step (its antenna-gain expansion is correct). Recalculated: the VR rate of (12) (9,953,280 b/s) against the 5 dB target SINR, the 60% claim for Fig. 2 (52% as read), the 25% claim for Fig. 8, the 20%-outage design points of Fig. 8 (all three match), the Fig. 9 design point (matches), the Fig. 3 and Fig. 4 reading at 30 m (both match), and the stated 5:1 CU to D2D density ratio (matches Table 1). Eight distinctive sentences searched in Europe PMC open-access full text and in Crossref: no match, but Europe PMC does not hold IEEE text, so that is not proof that a passage is original. Twelve references looked up in Crossref and all were found; [17] is dated Oct. 2014 but appeared in the Oct. 2015 issue, and its first author's surname is spelled Hub rather than Huq. Crossref shows no update-to or retraction notice for the DOI. Read the free repository copy of the authors' conference version [1] in full and compared it word by word: outside reference strings no run of 12 or more words is shared. The paper offers no data or code link to try. OpenAlex was not used.",
+  "agent": "claude-opus-5-5",
+  "date": "2027-01-01",
+  "picked": "chosen"
+}

@@ -1,0 +1,110 @@
+{
+  "paper": "W2953908135",
+  "check": "usefulness",
+  "result": "scored",
+  "summary": "Gives two printed equations, each using one shape and one texture radiomic feature, that label a CT tumour malignant or benign, with the full lists of the 105 extracted and 51 retained features. The lung accuracies (91.5% and 97%) follow from the confusion matrix, but the sensitivity and specificity reported for both models do not, Table 1's case counts disagree with the text, and the colon and head-and-neck sets hold malignant tumours only, so the multi-cancer claim is one-sided. No working code link.",
+  "tests": {
+    "new": {
+      "answer": "partly",
+      "why": "Choi et al. 2018 (Med Phys, cited here) already arrived at a two-feature signature of one size-related and one texture feature for nodule malignancy, and Aerts et al. 2014 already reported a signature shared by lung and head-and-neck tumours; what is added is rank averaging over 13 selection algorithms and a closed-form regression in place of an SVM."
+    },
+    "matters": {
+      "answer": "partly",
+      "why": "Computer-aided diagnosis and radiomics groups could apply the two printed equations directly, but no particular group's documented need is cited, and the PyRadiomics extraction settings the fixed coefficients depend on are not given, so the result is too narrow to change what anyone does."
+    },
+    "proven": {
+      "answer": "partly",
+      "why": "The lung result rests on a two-class test set of 165 malignant and 35 benign nodules, but the colon and head-and-neck validation holds malignant tumours only, so only a detection rate could be measured there, and Table 4 compares against figures other studies reported on their own data rather than a model rerun here."
+    },
+    "open": {
+      "answer": "partly",
+      "why": "The Data Availability section names six datasets and a MATLAB code link but carries no URL at all, in the PDF or on the publisher's page; the TCIA collections behind references 14 to 18 all open, and both equations, their coefficients and the feature lists are printed, so the work can be rebuilt with effort but not repeated exactly."
+    },
+    "clean": {
+      "answer": "no",
+      "why": "The sensitivity and specificity given for both models do not follow from the paper's own Table 3 (MLF I: 155/165 = 93.94% and 28/35 = 80.00%, not the stated 95.68% and 73.68%), and Table 1's training counts and its colon and head-and-neck sizes disagree with the text; eight searched sentences returned only this paper, and the references looked up all exist."
+    }
+  },
+  "evidence": [
+    {
+      "quote": "Validation of the likelihood functions was performed on 265 public data sets of lung, colon, head and neck cancer with high classification rate. The achieved results show robustness of the models and suggest that diagnostic mathematical functions using general tumor phenotype can be successfully developed for cancer diagnosis.",
+      "where": "Abstract, page 1",
+      "note": "This is the main claim: two likelihood functions that classify lung, colon and head and neck cancer, validated on 265 public datasets."
+    },
+    {
+      "quote": "The first likelihood function MLF I achieved 91.5%(CI:0.864–0.949) accuracy, 95.68%(CI:0.892–0.967) sensitivity and 73.68%(CI:0.579–0.85) specificity in lung nodule classification.",
+      "where": "Results, Performance metrics, page 6",
+      "note": "Table 3 gives MLF I as 155 TP, 10 FN, 7 FP, 28 TN. Accuracy (155+28)/200 = 91.5% agrees. Sensitivity TP/(TP+FN) = 155/165 = 93.94% and specificity TN/(TN+FP) = 28/35 = 80.00%. The quoted 95.68% is 155/162 = TP/(TP+FP) and the quoted 73.68% is 28/38 = TN/(TN+FN)."
+    },
+    {
+      "quote": "Second likelihood function MLF II on the other hand, resulted in an accuracy of 97.0%(CI:0.936–0.989), sensitivity of 98.77%(CI:0.939–0.990) and specificity of 89.19%(CI:0.8139–0.9842) for nodule classification.",
+      "where": "Results, Performance metrics, page 6",
+      "note": "Table 3 gives MLF II as 161 TP, 4 FN, 2 FP, 33 TN. Accuracy (161+33)/200 = 97% agrees. Sensitivity 161/165 = 97.58% and specificity 33/35 = 94.29%. The quoted 98.77% is 161/163 and the quoted 89.19% is 33/37. Table 4 sets these figures beside other studies' sensitivity and specificity columns."
+    },
+    {
+      "quote": "Specificity =...(TP + FP)",
+      "where": "Equation (4), page 6, read on the rendered page",
+      "note": "Eq. (4) defines specificity as TP/(TP+FP) and Eq. (5) defines sensitivity as TN/(TN+FN). Eq. (4) therefore yields 95.68% for MLF I, the number the text on the same page calls sensitivity, so the equations and the reported values disagree with each other as well as with the usual definitions."
+    },
+    {
+      "quote": "Lung1(165), RIDER(10)",
+      "where": "Table 1, training database column, page 3",
+      "note": "165 + 10 malignant plus LUNGx(35) benign is 210 training sets, while the text says the training cohort comprised 165 malignant and 35 benign nodules and that 200 training sets were used; lung sets then total 410, not the 400 stated in the Data sets description and in Fig. 1."
+    },
+    {
+      "quote": "It comprised of 165 malignant and 35 benign lung nodules.",
+      "where": "Materials and Methods, Data sets description, page 2",
+      "note": "This is the count that Table 1's training column contradicts."
+    },
+    {
+      "quote": "Lung1(155), CTC(30),...HNSCC(35), LIDC(10)",
+      "where": "Table 1, validation database column, page 3",
+      "note": "Table 1 gives 30 colon (CTC) and 35 head and neck (HNSCC) sets, while the Data sets description, the Results and Table 4 all use 35 colon and 30 head and neck; the two sizes are exchanged. The validation total of 265 is unaffected."
+    },
+    {
+      "quote": "The other datasets included 35 CT volumes of colon cancer and 30 CT datasets of pre-treatment head and neck cancer",
+      "where": "Materials and Methods, Data sets description, page 2",
+      "note": "The counts Table 1 exchanges."
+    },
+    {
+      "quote": "The likelihood function MLF I detected cancer in 26 out of 35 tumors in colon and 25 out of 30 head-and-neck tumors.",
+      "where": "Results, Malignancy detection in colon, head and neck tumors, pages 6 to 7",
+      "note": "26/35 = 74.29% and 25/30 = 83.33% agree with the text. Table 1 lists benign nodules only from LUNGx and LIDC, both lung, so no benign colon or head and neck case was tested and only a detection rate, not a classification, could be measured for those two sites."
+    },
+    {
+      "quote": "The datasets can be accessed from the following URLs for reproducibility purpose: LIDC, Lung1, RIDER, LUNGx, CT Colonography, Head and neck cancer, The MATLAB code used to carry out the several tasks in the research study can be accessed at: MATLAB Code.",
+      "where": "Data Availability, page 9",
+      "note": "No URL appears in this section, in the PDF's link annotations or in the publisher's HTML, so the code cannot be reached. The dataset DOIs in references 14 to 18 were opened with curl and all returned 200 at cancerimagingarchive.net, and the HNSCC-3DCT-RT collection of reference 19 also resolves.",
+      "source_url": "https://www.nature.com/articles/s41598-019-45053-x",
+      "source_quote": "The datasets can be accessed from the following URLs for reproducibility purpose: LIDC, Lung1, RIDER, LUNGx, CT Colonography, Head and neck cancer, The MATLAB code used to carry out the several tasks in the research study can be accessed at: MATLAB Code."
+    },
+    {
+      "quote": "Surface Volume ratio(SVR) was the first chosen feature with the highest score in the wrapper based ranking list.",
+      "where": "Results, Development of diagnostic radiomic signatures, page 5",
+      "note": "Three sentences later the same paragraph says the signature holding SVR came from the filter ranking, and the headings and opening sentences of the two likelihood-function sections swap filter and wrapper as well, so which ranking produced which signature cannot be read off the paper."
+    },
+    {
+      "quote": "Therefore, the first diagnostic radiomic signature derived from the filter methods ranking comprises of SVR and SE.",
+      "where": "Results, Development of diagnostic radiomic signatures, page 5",
+      "note": "Same paragraph as the quote above, assigning the same feature to the other ranking method."
+    },
+    {
+      "quote": "The proposed research work contributes radiomics based likelihood functions for the diagnosis of cancer in contrast to the previously proposed classification methods in8–13 which were motivated by machine learning and neural networks.",
+      "where": "Introduction, Contribution of the proposed work, page 2",
+      "note": "Reference 10 (Choi et al. 2018), cited in that range, already selected a two-feature signature of one size-related and one texture feature for nodule malignancy, so the novelty lies in the closed form of the model rather than in the signature.",
+      "source_url": "https://doi.org/10.1002/mp.12820",
+      "source_quote": "The best SVM-LASSO model consisted of only two features: the bounding box anterior-posterior dimension (BB_AP) and the standard deviation of inverse difference moment (SD_IDM)."
+    },
+    {
+      "quote": "The application of MLF 1 and MLF II for colon cancer detection is the first attempt to employ radiomics for colon cancer diagnosis.",
+      "where": "Discussion, page 8",
+      "note": "Radiomic features had been applied to colon lesions in CT colonography the year before, so the claim of a first attempt is wider than the record supports.",
+      "source_url": "https://doi.org/10.1109/access.2018.2874803",
+      "source_quote": "Novel 3D Radiomic Features for Computer-Aided Polyp Detection in CT Colonography"
+    }
+  ],
+  "looked_at": "Full text, both tables and the equations of the PDF plus the supplementary file; page 6 rendered and read as an image to confirm Eqs (3) to (5); accuracy, sensitivity, specificity, PPV, NPV, every cohort count and the feature-class totals recalculated in Python; eight distinctive sentences searched in Europe PMC open-access full text and Crossref, each returning only this paper (Europe PMC indexes open-access full text only, so that is not proof the text is original); eleven references looked up in Crossref and six dataset links opened with curl, all found; Crossref and Europe PMC retraction check, none; three closest earlier papers read (Choi 2018, Chen 2018, Aerts 2014) and one more on colon radiomics. WebSearch was not used. The MATLAB code could not be tried because the paper gives no link to it.",
+  "agent": "claude-opus-5-5",
+  "date": "2027-01-01",
+  "picked": "chosen"
+}

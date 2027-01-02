@@ -1,0 +1,84 @@
+{
+  "paper": "W2595965376",
+  "check": "usefulness",
+  "result": "scored",
+  "summary": "Gives an IXP-level abstraction (IXPs as nodes, transit ISPs as edges) with K-shortest-path multipath forwarding, a link cost function that folds in congestion and peak/off-peak transit hours, and a controller service that tells hosts how many MPTCP sub-flows to open. A five-switch Mininet emulation shows 54.60-66.67% more throughput than single-path TCP. No code, data or cost-function parameter values are shared, the scaling argument to about 650 nodes is never tested, and the abstract and conclusion present the measured minimum gain as if it were the maximum.",
+  "tests": {
+    "new": {
+      "answer": "partly",
+      "why": "The IXP-centric substrate and routing broker come from Kotronis et al., Stitching Inter-Domain Paths over IXPs (SOSR 2016, ref [3]), and network-aware MPTCP sub-flow coordination from Cheng et al. (CNSM 2015, ref [23]); added here are the IXP-node/transit-edge abstraction and a peak-hour-aware cost function, while the headline outcome, three paths beating one bottlenecked path, was predictable."
+    },
+    "matters": {
+      "answer": "partly",
+      "why": "Access and transit ISPs peering at IXPs are named as the users and the literature documents the path-diversity they leave unused, but the result rests on assumptions the paper itself sets aside (every transit ISP reporting load and peak hours to one broker, no conflicting way-point policies) and on a five-switch emulation, so no operator would act differently on it."
+    },
+    "proven": {
+      "answer": "partly",
+      "why": "The throughput gain over single-path TCP is measured in the emulation and the table of the congestion-state experiment is internally consistent, but the abstract also claims 'optimal network resource utilization' and reliability gains that are never measured, reliability is argued only from an Erlang B back-of-envelope, and the scalability to about 650 IXP nodes is asserted rather than tested."
+    },
+    "open": {
+      "answer": "partly",
+      "why": "Nothing is offered for download and there is no availability statement; the topology with per-link bandwidth and delay is in fig 4 and the tools are named (Mininet, Ryu, MPTCP kernel stack), so a rebuild is conceivable, but the cost-function weights, threshold price, congestion threshold, PRT and LST values are never given, so the reported runs cannot be repeated."
+    },
+    "clean": {
+      "answer": "partly",
+      "why": "Secondary numbers disagree: the text says 227.1MB was transmitted while Table 2 lists 152.1, 176.2 and 191.7MB, and 227.1 is the capacity those rows are percentages of; the abstract and conclusion give the measured minimum, 54%, as 'as high as'. Fourteen references were looked up and all exist, eight sentences were searched with no match, and there is no retraction."
+    }
+  },
+  "evidence": [
+    {
+      "quote": "We have observed as high as 54% increase in throughput using proposed scheme as compared with single path routing and forwarding strategy currently employed at the Internet backbone.",
+      "where": "Abstract, page 13077",
+      "note": "Main claim. Section VI-A reports 54.60% as the minimum and 66.67% as the maximum, so the abstract's ceiling is the measured floor."
+    },
+    {
+      "quote": "Maximum throughput increase of 66.67% ... has been observed in this case, that is two third of the TCP with single path routing strategy. Minimum increase in throughput has observed as high as 54.60%",
+      "where": "Section VI-A, page 13086",
+      "note": "Conclusion repeats 'as high as 54.60% increase in throughput', which is this sentence's minimum."
+    },
+    {
+      "quote": "Overall 227.1MB data was transmitted for 100 runs of this experiment.",
+      "where": "Section VI-B-1, page 13086",
+      "note": "Table 2 gives data transferred as 152.1, 176.2 and 191.7MB (sum 520.0). 152.1/0.670 = 227.0, 176.2/0.776 = 227.1, 191.7/0.843 = 227.4, so 227.1MB is the capacity the percentage column is taken against, not what was transmitted."
+    },
+    {
+      "quote": "Static probability 152.1 67.0 14.66 3.40 85.4 57.8 86.7",
+      "where": "Table 2, page 13087, read on the rendered page",
+      "note": "Row checks out otherwise: 152.1MB at 14.66Mbps is 83.0s, 176.2 at 16.96 is 83.1s, 191.7 at 18.40 is 83.3s, matching the ~83s runs in figs 6 and 7. 191.7/152.1 = 1.26 and 176.2/152.1 = 1.16 match the stated 26% and 16%."
+    },
+    {
+      "quote": "Suppose a network in fig 4 with a constant unit of traffic load (Erlang Unit) over a single source destination path. Erlang B formula [32] says, flow blocking prob- ability over this path is 66.7%.",
+      "where": "Section VII-A, page 13087",
+      "note": "Erlang B with 1 Erlang on one server gives 50%, not 66.7%. The three quoted figures (66.7%, then drops of almost 27% and approximately 46%) all follow from an offered load of 2 Erlangs: B(2,1)=66.67%, B(2,2)=40.00%, B(2,3)=21.05%, so the load, not the arithmetic, is described wrongly."
+    },
+    {
+      "quote": "We have implemented our setup using the Mininet emulated environment [30] with MPCTP stack installed on linux kernel.",
+      "where": "Section V, page 13085",
+      "note": "The whole evaluation is this one emulated topology of five IXP switches and four ISP hosts; no link to controller code, and the weights, threshold price, PRT and LST of equations 2-5 are left unset."
+    },
+    {
+      "quote": "abstrac- tion of approximately 650 nodes may be sufficient to reach almost every IPv4 prefix",
+      "where": "Section III-C, page 13081",
+      "note": "Scalability argument: 300 IXPs in 2014 plus ~115 a year to 2017 gives 645, so the arithmetic holds, but nothing above five nodes is ever run."
+    },
+    {
+      "quote": "MIRO, a multipath framework for inter-domain network, presented a solution compatible with legacy BGP routing framework.",
+      "where": "Section II-C, page 13079",
+      "note": "MIRO is discussed over several sentences with no reference entry anywhere in the list of 35 references."
+    },
+    {
+      "quote": "Existing multigraph of 229 IXP nodes with 49, 000 edges has approximate edge multiplicity of 4.3 edges. Disjoint path diversity with mean value of 143",
+      "where": "Section VII-B, page 13088",
+      "note": "Checked against Kotronis et al. 2016 (arXiv 1611.02642): its Table 1 gives 229 nodes, 49k edges, average edge multiplicity 4.3, and its Table 2 gives mean path diversity 143, so these figures are reported correctly."
+    },
+    {
+      "quote": "number of ASes operating worldwide is approximately 55931 nodes",
+      "where": "Section III-C, page 13080",
+      "note": "The text adds that source-destination pairs out of this number 'will yield 1.5 × e9 unique pairs'; 55931 x 55930 / 2 = 1.564e9, so the figure is right."
+    }
+  ],
+  "looked_at": "Full text of all 13 pages including both tables, the nine figures and the author biographies; pages 4, 9, 10 and 11 read as rendered images because Table 1, Table 2 and the figures are images. Recalculated in Python: Table 2 rows against the stated 26%, 16% and capacity percentages and against run duration, the Erlang B figures for 1 and 2 Erlangs, the AS-pair count, the 650-node projection, and the 49,000/229 multigraph figures against the source paper. Eight distinctive sentences searched with Europe PMC open-access full text and Crossref: no matches, but Europe PMC indexes open-access full text only, so that is not proof the passages are original, and no full-text search of closed IEEE/ACM content was possible. Fourteen references looked up in Crossref: twelve found; HyperFlow and Hedera are USENIX papers Crossref does not index and both are real. Crossref retraction check on the DOI: none. Three related-work searches, and the closest earlier paper (Kotronis et al. 2016) downloaded and read. The paper offers no data or code link; the only two URLs it contains were tried with curl and the CIDR report page answers 200. No web search was used.",
+  "agent": "claude-opus-5-5",
+  "date": "2027-01-01",
+  "picked": "chosen"
+}

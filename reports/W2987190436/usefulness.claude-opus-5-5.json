@@ -1,0 +1,91 @@
+{
+  "paper": "W2987190436",
+  "check": "usefulness",
+  "result": "scored",
+  "summary": "Gives FACP: a fog RSU picks the cluster head that minimises predicted RSU-to-vehicle response time and broadcasts a cooperative relay map, so traffic queries and responses move over IEEE 802.11p inside a cluster and C-V2X to the RSU. In SUMO plus MATLAB it beats random cluster heads, no cooperation, and two baselines on reception ratio and delay. Missing: the baselines are named in one line with no citation or parameters, FACP uses two radios where each baseline uses one, and no code, SUMO scenario, transmit power, noise or pathloss values are given.",
+  "tests": {
+    "new": {
+      "answer": "partly",
+      "why": "Cluster heads acting as dual IEEE 802.11p and cellular gateways to cut cellular load is already the VMaSC-LTE architecture (Ucar et al., arXiv:1603.05628, also SUMO, delivery ratio and delay), which is not cited, and cited [30] Wang 2019 already clusters over 802.11p plus C-V2X; added here are the response-time cluster head metric and the mutual top-tier relay map, a real but small step."
+    },
+    "matters": {
+      "answer": "partly",
+      "why": "Keeping vehicle-to-infrastructure traffic queries off the cellular channel is a live concern for V2X protocol designers, but the user is only ever named as generic city traffic command centers in future smart cities, no operator is shown to need this, and a simulation against unspecified baselines would not change what anyone builds."
+    },
+    "proven": {
+      "answer": "partly",
+      "why": "Both headline metrics are measured, FACP leads in every figure and the delay numbers agree across Figs. 7, 8 and 10, but each comparison protocol gets one line with no citation or parameters, FACP uses a 10 MHz 802.11p channel plus a 10 MHz C-V2X resource block while each baseline uses one of them, no run count or confidence interval is given, and the abstract's secure framework is never tested."
+    },
+    "open": {
+      "answer": "partly",
+      "why": "There is no code, data or SUMO scenario link anywhere in the paper, and although Algorithm 1, equations 1 to 3 and the 16-row Table 1 let someone re-implement FACP with effort, Table 1 gives no transmit powers, noise power or pathloss exponents, which equations 2 and 3 need, so the figures cannot be reproduced."
+    },
+    "clean": {
+      "answer": "partly",
+      "why": "Table 1 matches the text on every parameter and the delay figures agree with each other, eleven references were looked up and all exist with the cited volume and pages, no retraction, and eight distinctive sentences found no matching text; the slips are a secondary range stated as 0.01 to 0.06 when Fig. 6 shows at most 0.04, and higher than 0.85 said twice where Figs. 6 and 9 plot exactly 0.85."
+    }
+  },
+  "evidence": [
+    {
+      "quote": "Simulations results show that FACP improves the reception rate and end-to-end delay of traffic messages.",
+      "where": "Abstract, page 1",
+      "note": "This is the main claim. It is supported by Figs. 6 to 11, which are MATLAB simulations only."
+    },
+    {
+      "quote": "These applications require a secure and reliable communication framework that ensures real-time data exchange.",
+      "where": "Abstract, page 1",
+      "note": "Security is set up as a requirement in the abstract and introduction and then never appears again: FACP has no authentication, encryption or attacker model, and no security result is reported."
+    },
+    {
+      "quote": "Multi-hop IEEE 802.11p which uses a probabilistic multi-hop protocol based on IEEE 802.11p to transmit traffic messages",
+      "where": "Section V-A, page 6",
+      "note": "Both baselines get one line and no citation or parameters, so the comparison in Figs. 9 to 11 cannot be checked or repeated. FACP also runs two 10 MHz radios at once while each baseline runs one."
+    },
+    {
+      "quote": "In comparison, using random relay vehicles results in a 0.01 − 0.06 lower packet reception ratio.",
+      "where": "Section V-B, page 6",
+      "note": "Read off Fig. 6 on the rendered page, the FACP and random-relay curves are 0.98/0.97, 0.96/0.95, 0.94/0.93, 0.91/0.89, 0.875/0.85 and 0.85/0.81 at 50 to 300 vehicles/km, so the gap runs 0.01 to 0.04, not to 0.06."
+    },
+    {
+      "quote": "traffic information messages with a packet reception ratio of higher than 0.85 at the highest vehicle density of 300",
+      "where": "Section V-B, page 6",
+      "note": "Fig. 6 plots the FACP point at 300 vehicles/km exactly on the 0.85 gridline, as does Fig. 9 on page 7; the same wording is repeated in the Fig. 9 paragraph."
+    },
+    {
+      "quote": "cooperation is not used, the packet reception ratio falls up to 8% lower than FACP at the highest vehicle density",
+      "where": "Section V-B, page 6",
+      "note": "This one checks out: Fig. 6 gives 0.85 for FACP and 0.78 without cooperation at 300 vehicles/km, and (0.85 - 0.78) / 0.85 = 0.0824, that is 8.2%."
+    },
+    {
+      "quote": "At a vehicle density of 300 vehicles/km, query message delay is 37 ms whereas the response message delay is 151 ms.",
+      "where": "Section V-B, page 7",
+      "note": "Consistent: 37 + 151 = 188 ms, the same 188 ms given for FACP cluster head selection in the Fig. 7 paragraph and under the less than 190 ms of Fig. 10; and 151 / 188 = 0.803, so more than 80% holds."
+    },
+    {
+      "quote": "random cluster head selection requires 215 ms to receive the response message whereas FACP cluster head selection needs 188 ms",
+      "where": "Section V-B, page 7",
+      "note": "Consistent: 215 - 188 = 27 ms, the top of the stated 16 to 27 ms range, and the two bars at 300 vehicles/km in Fig. 7 read about 0.215 s and 0.189 s."
+    },
+    {
+      "quote": "FACP shows 64 ms and 126 ms lower end-to-delay as compared to MTS C-V2X and multi-hop IEEE 802.11p protocols respectively",
+      "where": "Section V-B, page 7",
+      "note": "Consistent with Fig. 11 read on the rendered page: at (5,1) the bars are about 0.51 s, 0.575 s and 0.64 s, giving about 65 ms and 130 ms."
+    },
+    {
+      "quote": "respectively, and N0 represents the noise power in dBm.",
+      "where": "Section IV-A, page 5",
+      "note": "Equations 2 and 3 need N0, the transmit powers Pr and Pc and the pathloss exponents, and Table 1 on page 6 lists none of them; it gives only dual-slope pathloss and Nakagami m = 1, 3. No repository or data link appears anywhere in the paper."
+    },
+    {
+      "quote": "In this paper, we propose a Fog-Assisted Cooperative Protocol (FACP) that enable vehicles to efficiently transmit traffic information.",
+      "where": "Section I, page 2",
+      "note": "The closest earlier architecture, VMaSC-LTE, already makes cluster heads dual-interface gateways between 802.11p and the cellular network to cut cellular usage, with SUMO mobility and the same two metrics. It is not cited or compared against.",
+      "source_url": "https://arxiv.org/abs/1603.05628",
+      "source_quote": "In VMaSC-LTE, vehicles are clustered based on a novel approach named VMaSC: Vehicular Multi-hop algorithm for Stable Clustering. From the clustered topology, elected cluster heads operate as dual-interface nodes with the functionality of IEEE 802.11p and LTE interface to link VANET to LTE network."
+    }
+  ],
+  "looked_at": "Full text read in chunks, plus Table 1 and Figs. 5 to 11 read on pages rendered at 110 to 600 dpi because they are images. Nine figure-versus-text numbers recalculated by hand. Eight distinctive sentences searched with Europe PMC open-access full text and Crossref: no match. Eleven references looked up in Crossref, all found. Crossref retraction check on the DOI: none. Three closest earlier papers found and their abstracts read. No data or code link exists in the paper, so there was nothing to try with curl. Limits: Europe PMC indexes open-access full text only, so no hit there is not proof a passage is original, and IEEE-only text is outside it; figure values are read off plots, so they carry about half a gridline of error; no WebSearch calls were used.",
+  "agent": "claude-opus-5-5",
+  "date": "2027-01-01",
+  "picked": "chosen"
+}

@@ -1,0 +1,108 @@
+{
+  "paper": "W4309703957",
+  "check": "usefulness",
+  "result": "scored",
+  "summary": "Gives a microgrid relay design in which a particle-filter residual is the fault detection and phase-classification index and the sign of an RNN-derived state observation energy gives the fault direction, shown on five simulated IEC test-bed cases. The headline 99.6% accuracy is called an average, while Figure 12 gives 99% grid-tied and 99.60% islanded, an average of 99.30%. The single-phase case study names a different phase from its own figure, the printed PFD equation does not reproduce the plotted index, and no data, code or model settings are shared.",
+  "tests": {
+    "new": {
+      "answer": "partly",
+      "why": "The closest earlier work is the same structure on the same IEC test bed in reference [8] (an estimator residual index for detection plus a directional quantity for location, there a Kalman filter and reactive power); swapping in a particle filter and an RNN energy is new as far as I could find, but no comparison against [8], or against the scheme without the RNN, is run."
+    },
+    "matters": {
+      "answer": "partly",
+      "why": "Microgrid protection engineers are a real audience and the cited reviews [6,7] document the need, but nothing is released to build on and the scheme's own grid-tied accuracy (99%) sits below the CNN benchmark it is compared with (99.65%), so it is hard to see what a relay designer would do differently."
+    },
+    "proven": {
+      "answer": "partly",
+      "why": "The five case studies do show detection, phase identification and a forward direction in those cases, but the abstract's accuracy figure rests on one bar chart with no test protocol, split or error counts, the 200 no-fault scenarios have no reported results, and the claimed immunity to measurement noise is never tested at any stated noise level."
+    },
+    "open": {
+      "answer": "no",
+      "why": "The data availability statement is 'Not applicable', there is no code, data or model file, and the number of particles, the proposal and resampling settings, the RNN architecture and the training split are not given anywhere, so the relay cannot be rebuilt from the paper."
+    },
+    "clean": {
+      "answer": "no",
+      "why": "Section 7 calls 99.6% the average accuracy while Figure 12 gives 99% grid-tied and 99.60% islanded, an average of 99.30%, and Section 6.4 says phase A crossed the threshold for a phase B fault while Figure 10b shows phase b crossing it. Tables 1 and 2 multiply out correctly, 15 references were looked up and all exist, and there is no retraction."
+    }
+  },
+  "evidence": [
+    {
+      "quote": "detect both high-impedance (HI) and low-impedance (LI) faults with 99.6% of accuracy",
+      "where": "Abstract, page 1",
+      "note": "The main quantitative claim of the paper."
+    },
+    {
+      "quote": "had a detection accuracy of 99.6% on average, which is better than most of the existing",
+      "where": "Section 7, page 19",
+      "note": "Figure 12, read on the rendered page 20, labels the proposed scheme 99% grid-tied and 99.60% islanded. (99 + 99.60) / 2 = 99.30, not 99.6; 99.60% is the islanded value alone. The same figure labels the CNN benchmark 99.65% grid-tied and 99.58% islanded, an average of 99.615%."
+    },
+    {
+      "quote": "A single-phase B-g HI fault occurred in line-5 at t = 0.2 s during the TU operational",
+      "where": "Section 6.4, page 17",
+      "note": "The fault is on phase B, and Figure 10b on the same page shows the phase b index rising to about 0.83 while phases a and c stay near zero."
+    },
+    {
+      "quote": "are more than the 0.5 threshold value, while the ones of phases B and C are less than 0.5, indicating the presence of single-phase faults",
+      "where": "Section 6.4, page 17",
+      "note": "The full sentence starts 'The PFD changes of phase A at 0.2 s', so the text names phase A as the phase above the threshold and phases B and C as below it, the opposite of Figure 10b for a phase B fault."
+    },
+    {
+      "quote": "Data Availability Statement: Not applicable.",
+      "where": "Back matter, page 21",
+      "note": "No repository, data file, model or code is offered anywhere in the paper, and there was no link to try."
+    },
+    {
+      "quote": "PFD is computed in a two-stage process: (i) by taking the difference of the estimated current samples/particles from the measured signals; (ii) and then taking the natural ... logarithm of the calculated difference.",
+      "where": "Section 3.5.1, page 6",
+      "note": "Equation (9), read on the rendered page 6, prints this as a logarithm of the residual. A residual much smaller than the current itself gives a large negative logarithm, while Figures 6b and 10b show the index sitting near 0 in healthy conditions and reaching 0.8 to 1.9 at the fault, so the printed formula does not produce the plotted index. Equations (8) and (9) also carry the same name, PFDn, for two different quantities."
+    },
+    {
+      "quote": "the trigonometric derivative on Equations (1) and (2) is applied to find the state-space model",
+      "where": "Section 3.2, page 5",
+      "note": "Equation (3), read on the rendered page 5, is Vn+1 + Vn-1 = 2Vn sin(w) + ea. For a sampled sinusoid the identity sin(A+B) + sin(A-B) = 2 sin(A) cos(B) gives 2Vn cos(w dt). Equations (5) and (6) on the same page also read Vn = Vn + error and In = In + error, with the same symbol on both sides."
+    },
+    {
+      "quote": "After, the root mean square of the SOEn is calculated by just a multiplication factor of 0.7071:",
+      "where": "Section 3.5.2, page 7",
+      "note": "Equation (11) keeps the sin(wt) factor of Equation (10) and multiplies by 0.7071, so it is still a time-varying quantity rather than a root mean square."
+    },
+    {
+      "quote": "Then, the state observation energy is calculated through the vector multiplication of the estimated non-fundamental components of voltage and current in Equations (4) and (5):",
+      "where": "Section 3.5.2, page 7",
+      "note": "Equations (4) and (5) are the current state-space equation and the simple form of the voltage equation, not non-fundamental components."
+    },
+    {
+      "quote": "PF catering to the measurement noise autonomously is another feature of the proposed",
+      "where": "Section 1.4, page 3",
+      "note": "The conclusion repeats it: 'scheme safely operates under noisy voltage and current measurement conditions'. No noise level, signal-to-noise ratio or noisy-measurement case study is reported anywhere in the paper, and Table 3 still scores the four compared schemes on 'Noise catered'."
+    },
+    {
+      "quote": "the proposed strategy successfully works in such harsh system conditions without any false tripping and blinding issues",
+      "where": "Section 7, page 19",
+      "note": "Table 2 counts 200 no-fault scenarios (5 load variations x 2 regimes x 5 capacitor switchings x 2 topologies x 2 penetration levels = 200), but no result, count or figure for them is given; Table 1 likewise multiplies out to 4,000 (5 x 2 x 10 x 2 x 4 x 5)."
+    },
+    {
+      "quote": "A Kalman filter was utilized in [8] to extract harmonic content from the current signal for the residual and total harmonic distortion indices calculation.",
+      "where": "Section 1.2, page 2",
+      "note": "Reference [8] is by two of the same authors and uses the same IEC test bed (it is also the citation for the test bed in Section 2); this paper keeps that structure and changes the estimator and the directional quantity."
+    },
+    {
+      "quote": "Switch, T.; Seo, H. New Protection Scheme Based on Coordination With. Energies 2019, 12, 4756.",
+      "where": "Reference 13, page 22",
+      "note": "The work exists; the words 'Tie Switch' from the title have been read as an author name and the title is cut short.",
+      "source_url": "https://doi.org/10.3390/en12244756",
+      "source_quote": "New Protection Scheme Based on Coordination with Tie Switch in an Open-Loop Microgrid"
+    },
+    {
+      "quote": "A Kalman Filter-Based Protection Strategy for Microgrids. IEEE Access 2017, 10, 73243-73256.",
+      "where": "Reference 8, page 22",
+      "note": "Crossref gives 2022 for this article; volume 10 of IEEE Access is 2022.",
+      "source_url": "https://doi.org/10.1109/ACCESS.2022.3190078",
+      "source_quote": "A Kalman Filter-Based Protection Strategy for Microgrids"
+    }
+  ],
+  "looked_at": "All 22 pages, both tables and the appendix, with pages 5, 6, 12, 17 and 20 read as rendered images to check the equations and Figures 6, 10, 12 and 13. Tables 1 and 2 recomputed; Figure 12's bar labels averaged. Eight distinctive sentences searched in Europe PMC full text and Crossref, no matches, and Europe PMC holds open-access full text only, so that is not proof the passages are original. Fifteen references looked up in Crossref, all found. Crossref retraction check: none. No data or code link exists to try; the MDPI article page answers automated requests with HTTP 403, but the full PDF was read.",
+  "agent": "claude-opus-5-5",
+  "date": "2027-01-01",
+  "picked": "chosen"
+}

@@ -1,0 +1,103 @@
+{
+  "paper": "W3038113200",
+  "check": "usefulness",
+  "result": "scored",
+  "summary": "Gives a purpose-built ball-screw actuator rig and a motor-current dataset with eleven graded friction, backlash and fatigue classes, plus a residual CNN that separates them. The 1-D to 2-D image step listed as a contribution is the method of the cited reference [40]. Nothing is shared: no data, no code, no availability statement. The reported results do not agree with each other: the confusion matrix averages 97.18% against Table 4's 98.95%, the per-class precision chart cannot be derived from that matrix, and the stated softmax margin condition cannot hold for any allowed b.",
+  "tests": {
+    "new": {
+      "answer": "partly",
+      "why": "The pre-processing listed as contribution (b) is the reshape-to-grey-image method of cited reference [40] (Wen et al., IEEE Trans. Ind. Electron. 2018), which the paper uses only as the LeNet baseline, and the residual block is [25]; what the closest earlier work does not give is the graded ball-screw current dataset (Nguyen et al., MSSP 2019, monitors preload only)."
+    },
+    "matters": {
+      "answer": "partly",
+      "why": "The audience is real and named, aerospace and industrial condition monitoring of electro-mechanical actuators, with the Alaska 261 jack-screw case cited as the need, but the result is one laboratory rig with hand-induced faults and no released data or model, so a maintenance engineer cannot act on it."
+    },
+    "proven": {
+      "answer": "partly",
+      "why": "Eleven fault classes are separated on the authors' own data, but the abstract claims superiority over the state of the art while the only external comparison (Figure 14, against MSN on the Paderborn set) is a single run differing by 0.2 to 0.3 points on an axis that starts at 90%, with no repeats or spread."
+    },
+    "open": {
+      "answer": "no",
+      "why": "No data, code or materials link and no availability statement appears anywhere in the paper, the public bearing set used for validation is named without a citation or link, and Figure 5 gives only the order of layers, with no channel counts, kernel counts or strides, so neither the data nor the network can be obtained or rebuilt as specified."
+    },
+    "clean": {
+      "answer": "no",
+      "why": "Figure 12(b) and the Figure 13 confusion matrix give incompatible per-class precision for the same trained model on the same testing set, Table 4's 98.95% does not follow from that matrix, which averages 97.18%, and the stated margin condition cannot hold for any of the allowed values of b."
+    }
+  },
+  "evidence": [
+    {
+      "quote": "The testing results prove the superiority of 2D-Rem-CNN model against different state of the art techniques.",
+      "where": "Abstract, page 1",
+      "note": "The main claim. The comparisons behind it are Table 4 (re-implemented SVM 81.9% and LeNet 88.7% on the authors' own data) and Figure 14 (one run against MSN on the public bearing set)."
+    },
+    {
+      "quote": "For the testing dataset, confusion matrix was calculated using trained model.",
+      "where": "Section V-B, page 10",
+      "note": "Read on the rendered page, the eleven rows of Figure 13 each total 100.0%: diagonal 100, 97, 97, 99, 96, 96, 98, 94, 97, 97, 98. Column F-4 holds one non-zero cell (98.0%, on the F-4 row), so precision for F-4 must be 100%, but Figure 12(b) plots 97%. Column F-2 holds 97.0% (F-2 row) and 2.0% (F-4 row); with 80 testing samples per class that is 77.6/(77.6+1.6) = 98.0%, but Figure 12(b) plots 93%. Column F-3 gives 77.6/(77.6+4.8+2.4) = 91.5%, plotted as 95%."
+    },
+    {
+      "quote": "The model successfully learnt features from data with nearly 99 percent accuracy rate.",
+      "where": "Section V, page 9",
+      "note": "Table 4 (read on the rendered page) lists 98.95% for 2D-Rem-CNN. Table 1 gives 80 testing samples for each of the eleven classes, so overall accuracy equals the mean of the Figure 13 diagonal: (100+97+97+99+96+96+98+94+97+97+98)/11 = 1069/11 = 97.18%, not 98.95%."
+    },
+    {
+      "quote": "The average precision of each fault was found as 96 percent.",
+      "where": "Section V, page 9",
+      "note": "The eleven bars of Figure 12(b) are 100, 97, 96, 98, 98, 95, 97, 94, 93, 95, 97, which average 96.4%, so the sentence matches Figure 12(b); the same eleven values computed from Figure 13 are 100.0, 97.0, 96.0, 100.0, 96.0, 98.0, 96.1, 96.9, 98.0, 91.5, 100.0."
+    },
+    {
+      "quote": "scaling factor cos (2 b θ1) − b > cosθ2 where b is an integral value greater than 3 gives more precise classification decision since it assures cosθ1 >cosθ2 in all cases",
+      "where": "Section III-C, page 5 (the two stripped symbols are square roots, read on the rendered page)",
+      "note": "For an integer b greater than 3 the left side is at most 1 - sqrt(b), which is at most -1 (b=4 gives -1, b=5 gives -1.236, b=9 gives -2), while cos of an angle is at least -1, so the inequality holds for no angles at all. Equation 8 on the same page also places the second square root inside the cosine, cos(2*sqrt(b)*theta - sqrt(b)), where this sentence places it outside."
+    },
+    {
+      "quote": "The current signal dataset for different fault modes was collected using above experimentation.",
+      "where": "Section IV-C-1, page 8",
+      "note": "There is no data link, code link, repository or availability sentence anywhere in the paper; the only three URLs in it are reference links ([1] ntsb.gov, [38] and [39] arXiv), all of which answered 200 when tried."
+    },
+    {
+      "quote": "The developed model was also evaluated on available paderborn published datasets that comprise multi-stage bearings data.",
+      "where": "Section IV-C-2, page 8",
+      "note": "Tables 2 and 3 reproduce that dataset's own bearing codes, damage categories, intensities and generation methods (KA01 OR 1 EDM, KI08 IR 2 E, KA16 OR 2 F and so on). No citation or link to the dataset or its source paper appears in the text or in the 41 references."
+    },
+    {
+      "quote": "A data pre-processing scheme is suggested which transforms 1-D current signal into 2-D gray scale image to make use of two-dimensional features.",
+      "where": "Section I, contribution (b), page 2",
+      "note": "Section III-A heads the same step 'PROPOSED 1-D TO 2-D SIGNAL CONVERSION METHOD'. Reference [40] of this paper is the work that introduced reshaping a raw 1-D signal into a 2-D grey image for a CNN; this paper cites it only as the LeNet comparison in Section V-A.",
+      "source_url": "https://arxiv.org/html/2502.19199v1",
+      "source_quote": "Wen et al. [ 15 ] transformed a 1D raw vibrational signal into the 2D signal matrix through the tensor reshaping method. The obtained signal matrices are then fed into the LeNet-5 model for bearing fault diagnosis."
+    },
+    {
+      "quote": "It can be seen that the training and testing data accuracies for 2D-Rem-CNN with optimized softmax are higher than Multi-scale neural network for same dataset.",
+      "where": "Section V-C, page 10",
+      "note": "Figure 14, read on the rendered page, gives training 99.2% against 98.9% and testing 98.7% against 98.5%, one run each, on a chart whose axis starts at 90%. No repeats, spread or test accompanies the 0.2 to 0.3 point difference."
+    },
+    {
+      "quote": "The experiments have shown that our optimized softmax approach gives 2-3% higher performance with 8-10% reduction in error when compared with original softmax.",
+      "where": "Section VI-D, page 12",
+      "note": "No table or figure in the paper reports either quantity. Figure 18, the only figure in that subsection, is a 2-D feature scatter with no accuracy or error numbers."
+    },
+    {
+      "quote": "The signal data with 50000 points can generate 120 samples which becomes 960 training samples with shift length of 400.",
+      "where": "Section IV-C-1, page 8",
+      "note": "Section III-A builds each image from M squared = 224 x 224 = 50,176 points, which is more than 50,000, and 120 windows at a shift of 400 would span 50,176 + 119 x 400 = 97,776 points. Table 1's eleven classes at 240 training samples each also total 2,640, not 960."
+    },
+    {
+      "quote": "Linear electro-mechanical actuators work in combination of electric motor with necessary speed reduction gear-train along with rack–pinion or screw–nut arrangement as shown in Figure 1.",
+      "where": "Section I, page 1 and again on page 2",
+      "note": "A 90-word passage running from this sentence to 'jammed return channel' appears twice in the Introduction, the second time immediately after the first; checked on the rendered page 2, so it is not a text-extraction artefact."
+    },
+    {
+      "quote": "W. Long, X. Li, L. Gao, and Y. Zhang",
+      "where": "Reference [40], page 14",
+      "note": "The work exists under doi 10.1109/TIE.2017.2774777, but its first author is Long Wen; the reference inverts the given name and family name.",
+      "source_url": "https://api.crossref.org/works/10.1109/TIE.2017.2774777",
+      "source_quote": "A New Convolutional Neural Network-Based Data-Driven Fault Diagnosis Method"
+    }
+  ],
+  "looked_at": "Full text of the 15-page PDF including all four tables, figures 1 to 18 and the 41 references, with pages 2, 5, 6, 8, 9, 10, 11 and 12 rendered as images to read Tables 1 to 4, the confusion matrix, the precision chart and the equations. Recomputed the confusion matrix row sums, overall accuracy and all eleven per-class precisions in Python, and checked the margin inequality for b = 4, 5, 9 and 16. Searched eight distinctive sentences through Europe PMC open-access full text and Crossref, with no match; Europe PMC holds open-access full text only, so that is not proof the wording is original, and no full-text search of subscription journals was possible here. Looked up thirteen references (including [2], [3], [11], [17], [20], [21], [24], [26], [32], [38], [40], [41]) and found every one; checked Crossref update-to for the paper's own DOI and found no retraction notice. Tried the three URLs in the paper with curl: all answered 200. Read about the closest earlier work through Crossref, arXiv and Europe PMC searches, including Wen et al. 2018, Nguyen et al. 2019 and Shan et al. 2020, and read an open-access description of the reference [40] method on arXiv. One web search was used, to confirm that method; it returned no copy of the equation itself.",
+  "agent": "claude-opus-5-5",
+  "date": "2027-01-01",
+  "picked": "chosen"
+}

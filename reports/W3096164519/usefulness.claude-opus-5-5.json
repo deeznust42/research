@@ -1,0 +1,90 @@
+{
+  "paper": "W3096164519",
+  "check": "usefulness",
+  "result": "scored",
+  "summary": "Gives a 1,800-signature in-air signature set from 40 subjects recorded with a depth camera, and replaces DTW matching with a per-subject autoencoder, which lowers the equal error rate by 67.6% on that set. The dataset link is dead. The headline error rate does not match the paper's own plots: the abstract and Table 1 give 0.055%, while Figures 10 and 11 put the equal-error point near 5% error, and Table 2 then sets 0.05% beside other papers' 0.46%, 0.68% and 2.12%.",
+  "tests": {
+    "new": {
+      "answer": "partly",
+      "why": "Acquisition is carried over from the same authors' 3DAirSig (Sensors 2018, 600 signatures, DTW); what is added is a one-class autoencoder in place of DTW and a three times larger set, and the finding that point-cloud representations beat image ones still tells you something, but an earlier deep-CNN air-signature paper (Behera et al., ICPR 2018) is not cited."
+    },
+    "matters": {
+      "answer": "partly",
+      "why": "In-air signature verification researchers are a real group and the paper shows their documented need for a larger shared dataset, but the one thing they could act on cannot be downloaded, and the claimed edge over the earlier depth-camera methods rests on numbers that are not on the same scale."
+    },
+    "proven": {
+      "answer": "partly",
+      "why": "Within the paper's own dataset every method is scored the same way, so the claim that the autoencoder beats DTW by 67.6% is carried, but the wider claim of best results against the earlier depth-camera methods is not, because those results come from different self-built datasets."
+    },
+    "open": {
+      "answer": "no",
+      "why": "The only link in the paper, https://bit.ly/2mEJzOw, redirects to a DFKI cloud share that answers 'Share not found', no code is released, and a web search turned up no mirror."
+    },
+    "clean": {
+      "answer": "no",
+      "why": "The abstract, Table 1 and the conclusion give an EER of 0.055%, while the paper's own Figure 10 (the FAR-FRR crossing) and Figure 11 (the ROC equal-error point) for that same 3D(X,Y,Z) result sit at about 5% error, and Table 2 places 0.05% beside other papers' percentages."
+    }
+  },
+  "evidence": [
+    {
+      "quote": "Our verification approach achieves an EER of 0.055%.",
+      "where": "Abstract, page 195832",
+      "note": "This is the headline claim; Table 1 lists 0.055 in a column headed EER%."
+    },
+    {
+      "quote": "Our verification approach outperforms the conventional DTW algorithm by 67.6%, and achieves an EER of 0.055% on our dataset.",
+      "where": "Section VII Conclusion, page 195841",
+      "note": "Figure 10, panel 3D(X,Y,Z) of the row marked Ours, shows the FAR and FRR curves crossing at about 5 on an axis labelled Error that runs 0 to 100, and Figure 11 puts the ROC equal-error dot at about 5% FAR and 94% genuine attempts accepted (read on the rendered pages 9 and 10). That is 0.055 x 100 = 5.5%, a hundred times the figure stated in the text. The same factor fits the other rows: Ours spatial(X,Y) is listed as 0.123 and its curves cross at about 12, DTW spatial(X,Y) is listed as 0.347 and crosses at about 35."
+    },
+    {
+      "quote": "Our method achieves the best results specifically in comparison to depth camera based verification methods",
+      "where": "Table 2 caption, page 195841",
+      "note": "Table 2 lists Bailador et al. EER:2.12%, Jeon et al. EER:0.68%, Malik et al. EER:0.46% and Ours EER:0.05% (read on the rendered page 10). The three compared values are percentages as those papers report them, so the last row is not on the same scale; at about 5.5% it would be the highest value in the table rather than the lowest.",
+      "source_url": "https://www.mdpi.com/1424-8220/18/11/3872",
+      "source_quote": "Verification Module FAR (%) FRR (%) EER (%) ... 3D-SV 0.80 2.00 0.46"
+    },
+    {
+      "quote": "The dataset is available at https://bit.ly/2mEJzOw.",
+      "where": "Abstract, page 195832",
+      "note": "Tried with curl on 2 January 2027: the short link redirects to the DFKI cloud share below, which answers HTTP 404.",
+      "source_url": "https://cloud.dfki.de/owncloud/index.php/s/zZZYTFrZo49S8iQ",
+      "source_quote": "Share not found This share does not exist or is no longer available"
+    },
+    {
+      "quote": "Furthermore, our dataset has been made publicly available.",
+      "where": "Section VI-E, page 195841",
+      "note": "The same dead link is the only one in the paper; no code repository, model weights or acquisition software are named anywhere."
+    },
+    {
+      "quote": "depth feature alone provides 13.6% improved verification performance compared to the 2D spatial feature",
+      "where": "Section VI-A, page 195838",
+      "note": "Table 1 gives DTW spatial(X,Y) 0.347 and depth(Z) 0.211, so the relative improvement is (0.347 - 0.211) / 0.347 = 0.392, or 39.2%. 13.6 is the plain difference 0.347 - 0.211 = 0.136 written as a percentage, while the paper's other improvements (67.6%, 64.5%, 48.3%, 22%) are all relative. A secondary number only."
+    },
+    {
+      "quote": "we updated their CNN-based architecture to allow training it on the state-of-the-art million scale BigHand2.2m dataset [16]",
+      "where": "Section IV-A, page 195834",
+      "note": "BigHand2.2M is reference [17] (Yuan et al., CVPR 2017); [16] is Fayyaz et al. on online signature verification. The same dataset is cited correctly as [17] in the introduction and in Section IV-A-2. A pointer slip."
+    },
+    {
+      "quote": "We collect 20 samples of genuine signatures from each of the 40 different subjects...For each of the 40 genuine signatures, we obtained 25 forged samples from 5 different imposters",
+      "where": "Section IV-B, page 195835",
+      "note": "40 x 20 = 800 genuine and 40 x 25 = 1,000 forged, which is 1,800 in all and matches the abstract. The split into 10 train and 10 test genuine samples gives 40 x 10 = 400, the training set size stated in Section V-D, and 6 representations x 40 subjects = 240 models, as stated in Section V-E. These counts all agree."
+    },
+    {
+      "quote": "to the best of our knowledge, our work is the first deep learning based in-air signature verification algorithm",
+      "where": "Section I, page 195833",
+      "note": "An earlier paper applied a deep CNN to 3D air signatures captured with a Leap Motion sensor. It treats the task as recognition rather than verification, so the claim survives narrowly, but the work is not cited or discussed.",
+      "source_url": "https://api.semanticscholar.org/graph/v1/paper/DOI:10.1109/ICPR.2018.8546265",
+      "source_quote": "In this paper, we propose a new set of geometrical features to represent 3D air signatures captured using Leap motion sensor. The features are then arranged such that they can be fed to a deep convolutional neural network architecture with application specific tuning of the model parameters."
+    },
+    {
+      "quote": "The intersecting point of FAR and FRR curves provides the equal error rate (EER) value and the corresponding feature threshold value.",
+      "where": "Section V-F, page 195838",
+      "note": "This is the rule that ties Table 1 to Figures 10 and 11, and it is what makes the two readings of the same result comparable."
+    }
+  ],
+  "looked_at": "Full text of the PDF including both tables, all eleven figures and the reference list, with pages 7, 9 and 10 rendered as images to read Table 1, Table 2 and the FAR-FRR and ROC curves, which the text layer does not carry. Recalculated the dataset counts (800 + 1000 = 1800, 400 training, 240 models) and all six reported improvements against Table 1 with python3. Eight distinctive sentences searched with Crossref and Europe PMC full text: no match, though Europe PMC holds open-access full text only, so that is not proof of originality, and no general web phrase search was available. Twelve references looked up: ten confirmed in Crossref or at the publisher, one (Katagiri and Sugimura, ACCV 2002) corroborated only by the same authors' patent on the same technique, one (Sanguansat, WSEAS Trans. Math. 2012) not confirmed, both in venues Crossref does not index. Crossref update-to checked: no retraction. Read the full text of the authors' own earlier 3DAirSig (Sensors 2018) and compared it word by word with this paper: the only shared runs of twelve or more words are the funding and affiliation lines. Tried the dataset link with curl. Two web searches used, on the dataset and on one reference.",
+  "agent": "claude-opus-5-5",
+  "date": "2027-01-01",
+  "picked": "chosen"
+}

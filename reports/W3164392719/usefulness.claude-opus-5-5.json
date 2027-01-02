@@ -1,0 +1,81 @@
+{
+  "paper": "W3164392719",
+  "check": "usefulness",
+  "result": "scored",
+  "summary": "Gives a province-level LEAP model of Pakistan's electricity demand to 2040 (seven sectors in four provinces plus AJK) and compares five supply scenarios on cost and emissions. The demand side is internally consistent. The headline cost and emission figures cannot be right: generation is costed at 6.884 million US$ per GWh in 2040, about $6.88 per kWh and $2,297.5 billion a year, and the coal scenario is given 19.4 billion tonnes CO2 equivalent for 358.9 TWh, about 54 tonnes per MWh. No data, code or model file is shared.",
+  "tests": {
+    "new": {
+      "answer": "partly",
+      "why": "The closest earlier work, Mirjat et al. 2018 (Energy 165:512-526) and Perwez et al. 2015 (Energy 93:2423-2435), already runs LEAP for Pakistan with supply scenarios judged on techno-economic and CO2 grounds and also ends on renewables; what is added here is demand split by province and by seven sectors, including bulk supply and public lighting."
+    },
+    "matters": {
+      "answer": "partly",
+      "why": "The named audience, Pakistan's energy planners preparing generation expansion plans, is real and the paper shows the gap it is filling, but the only genuinely new deliverable is the provincial demand split; the policy advice repeats the cited studies and the cost figures cannot be used as they stand."
+    },
+    "proven": {
+      "answer": "partly",
+      "why": "The scenario ranking follows from the simulation as run, but the title's claim to fulfil regional demand is not shown: 2040 consumption is forecast at 353.8 TWh, which with the paper's own 19.8% T&D losses needs about 441 TWh of generation, while the best scenario produces 370.2 TWh and the renewables scenario 277.1 TWh, and no storage or dispatch constraint is modelled."
+    },
+    "open": {
+      "answer": "partly",
+      "why": "There is no data availability statement, no repository and no LEAP model file, but Tables 1 to 5 publish consumption per connection, growth rates, plant specifications and externality prices, so an approximation could be rebuilt; the fuel prices that dominate the cost result are given nowhere."
+    },
+    "clean": {
+      "answer": "no",
+      "why": "Two headline numbers cannot be right: the cost of generation works out at $6.88 per kWh and $2,297.5 billion a year for one country's power sector, and the coal scenario is given 19.4 billion tonnes CO2 equivalent for 358.9 TWh, about 54 tonnes per MWh where burning coal gives roughly one."
+    }
+  },
+  "evidence": [
+    {
+      "quote": "The study has concluded that the generation from RS has five times lesser costs than ... BAUS, CS, and GS.",
+      "where": "Abstract, page 1",
+      "note": "The main claim. Table 9 gives 2040 costs per GWh of 6.884 (BAUS), 8.248 (CS), 6.503 (GS) and 1.474 (RS): ratios 4.67, 5.60 and 4.41."
+    },
+    {
+      "quote": "Costs of electricity generation in BAUS will be ... $1039.6 billion in 2020, $ 1004.5 billion in 2030, and $ 2297.5 billion in",
+      "where": "Cost of electricity generation, page 7",
+      "note": "Table 7 gives BAUS output of 141.2 TWh in 2020, so 1039.6e9/141.2e6 MWh = $7,362 per MWh. Pakistan's GDP is given in the paper as 31.9 trillion PKR, about $300 billion, so one year of generation would cost over three times national output."
+    },
+    {
+      "quote": "Cost per GWh in million US Dollars (LEAP Simulation). ... 2040       6.884             8.248         6.503         2.559          1.474",
+      "where": "Table 9, page 8",
+      "note": "6.884 million US$ per GWh is $6.88 per kWh. The stated fuel cost alone, $1015.6 billion for 141.2 TWh in 2020, is $7,192 per MWh; furnace oil at $80 a barrel in a 38.8% efficient plant (Table 3) comes to about $120 per MWh, roughly sixty times less. Table 4's capital costs, $2.0 to $6.9 billion a year for about 70 GW, are of a normal size, so the two cost components differ by orders of magnitude in the same total."
+    },
+    {
+      "quote": "GWP 100 in Billion Metric Tons CO2 Equivalent (LEAP Simulation). ... 2040             7.2      19.4           7.7         0.0226         0.0190",
+      "where": "Table 8, page 8",
+      "note": "19.4 billion tonnes CO2 equivalent against the coal scenario's 358.9 TWh (Table 7) is 54 tonnes per MWh; complete combustion of coal in a 33% efficient plant gives about 1 tonne per MWh. It is not only the caption: at the Table 5 price of 0.0019 US$/kg, 19.4 billion tonnes of CO2 alone is $36.9 billion, the same order as the $144.7 billion externality cost reported for that scenario, so the figure carries into the cost result."
+    },
+    {
+      "quote": "order of coal plants is shifted from 2 to 1. Thus, this scenario meets the",
+      "where": "Coal scenario (CS), page 3",
+      "note": "Table 6 forecasts 353.8 TWh of consumption in 2040; with the 19.8% T&D losses used in the model that needs about 441 TWh of generation, while Table 7 gives at most 370.2 TWh in 2040 and 277.1 TWh for the renewables scenario."
+    },
+    {
+      "quote": "a complete demand model of the provinces of Pakistan which has not",
+      "where": "Introduction, page 2",
+      "note": "The stated first contribution. The closest earlier LEAP studies of Pakistan model demand nationally, so the provincial split is an addition, while the scenario design and the conclusion in favour of renewables follow them.",
+      "source_url": "https://doi.org/10.1016/j.energy.2018.10.012",
+      "source_quote": "Long-term electricity demand forecast and supply side scenarios for Pakistan (2015-2050): A LEAP model application for policy analysis"
+    },
+    {
+      "quote": "Hydroelectric                  86.5                   55                          7129.2              32,183",
+      "where": "Table 3, page 4",
+      "note": "A check that comes out right: the production column of Table 3 sums to 123,118 GWh, matching the 123.1 TWh of supply stated in the text, and the capacity column to 29,995.2 MW, matching the installed capacity given there."
+    },
+    {
+      "quote": "transmission and distribution (T&D) losses were 19.8% in Pakistan",
+      "where": "Data and LEAP framework for Pakistan, page 3",
+      "note": "Page 3 also states T&D losses of 17.3% in 2011-12 and 16.5% in 2017-18, citing the same kind of source; the model uses 19.8%. A secondary number that is off."
+    },
+    {
+      "quote": "Variable O&M Cost ($/MW)Capital cost(Million   2.34.306     02.279     4.61.456",
+      "where": "Table 4, page 5",
+      "note": "Read on the rendered page 5: two rows are printed as one in the published table, so variable O&M and capital cost run together (2.3 and 4.306 for nuclear, 0 and 2.279 for hydro). Table 5 likewise gives NMVOC as 'US $/Kg' with no number."
+    }
+  ],
+  "looked_at": "Full text, all nine tables, the figures and the appendix, read from the PDF text and from pages 4, 5 and 8 rendered as images where the tables are run together. Recalculated in Python: the province shares for 2016 and 2040 against Table 6, the capacity and production columns of Table 3, the cost components against the totals and against Table 9 and Fig. 8, the implied cost per kWh and fuel cost per MWh, the implied emission factor from Table 8 against Table 7, the capacity shares of all five scenarios, and demand against supply with the paper's own T&D losses. Eight distinctive sentences searched with Crossref and Europe PMC full text, no match found; Europe PMC holds open-access full text only, so this is not proof the passages are original and no general web search of the sentences was run. Twelve references looked up in Crossref, all twelve found; refs 35 and 75, and refs 6 and 48, are the same work cited twice. Crossref shows no retraction. Three closest earlier papers searched for and identified; their full texts are paywalled, so they were judged from titles, from one web search of the Mirjat 2018 abstract and from this paper's own description of them. No data or code link exists in the paper, so none could be tried.",
+  "agent": "claude-opus-5-5",
+  "date": "2027-01-01",
+  "picked": "chosen"
+}
