@@ -1,0 +1,103 @@
+{
+  "paper": "W4322627879",
+  "check": "usefulness",
+  "result": "scored",
+  "summary": "Applies two off-the-shelf metaheuristics (ant lion, multiverse) and four MCDM methods to DG siting and sizing on the IEEE 33- and 69-bus feeders with techno-economic and environmental indices. Every cost and emission figure recomputes exactly from the stated inputs. Missing: any code, data or model (Data Availability is 'Not applicable'); ALO had already been applied to this exact problem in 2016 and 2019, uncited. Table 6 gives the proposed method a 66.50% loss reduction where its own base case gives 69.42%, and the Table 7 text reports PKR cost figures as kVAR.",
+  "tests": {
+    "new": {
+      "answer": "no",
+      "why": "ALO [4] and MVO [5] are applied unmodified to the standard OADG benchmark. Ali et al., 'Optimal allocation and sizing of renewable distributed generation using ant lion optimization algorithm' (2016) and Liu et al. (ISGT-Asia 2019) already applied ALO to DG allocation and are not cited; the techno-economic-environmental framing is the cited [43] and the MCDM set the cited [47]."
+    },
+    "matters": {
+      "answer": "partly",
+      "why": "Distribution planners are a plausible audience, but the result is another ranking on two synthetic IEEE feeders where the margin over published methods is about 2 kW, no real network is used, no tool is released, and the paper's own Table 8 shows a 2018 method doing better on the 69-bus optimal-power-factor case."
+    },
+    "proven": {
+      "answer": "partly",
+      "why": "The simulations and the ten-run statistics in Tables 5 and 9 do support that ALO finds competitive low-loss solutions and converges better than MVO, but the abstract's claim of the 'highest loss reduction' at 97.16% is contradicted by the paper's own Table 8, which reports 4.298 kW (98.09%) for SFSA [44] on the same system and power factor."
+    },
+    "open": {
+      "answer": "partly",
+      "why": "The Data Availability Statement is 'Not applicable' and no code, MATLAB model or result files are offered. The IEEE 33- and 69-bus data and both optimizers are public and the objective functions are written out, so it could be rebuilt with effort, but the MVO constants WEP_MAX, WEP_MIN and P, the MVO population size and the ALO parameter W are never given."
+    },
+    "clean": {
+      "answer": "no",
+      "why": "Table 6 gives ALO a 66.50% loss reduction where 68.68 kW against the paper's own 224.6 kW base case is 69.42%, the figure Table 1 carries. The Table 7 text reports QL for three methods as 11405.52, 12141.36 and 11983.68 kVAR; those are that table's CAEL figures in PKR, its kVAR figures being 13.9685, 14.7630 and 14.6602. Eleven references checked exist; not retracted."
+    }
+  },
+  "evidence": [
+    {
+      "quote": "the proposed ALO was shown to be effective and produces the highest loss reduction in the IEEE 33- and 69-bus systems at 94.43% and 97.16%, respectively",
+      "where": "Abstract, page 1",
+      "note": "This is the main claim. The paper's own Table 8 reports a larger reduction for an earlier method on the 69-bus system at optimal power factor."
+    },
+    {
+      "quote": "Alternatively, the SFSA [44] has a better PL reduction of 4.298 kW and QL a reduction of 6.7597 kVAR as compared to the suggested techniques",
+      "where": "Section 4.3.3, page 24",
+      "note": "4.298 kW from the 224.6 kW base case is a 98.09% reduction, which Table 8 states, against the 97.16% the abstract calls the highest."
+    },
+    {
+      "quote": "68.68 ... (66.50%)",
+      "where": "Table 6, ALO row, page 23 (read on the rendered page)",
+      "note": "Base case is 224.6 kW (Table 1), so (224.6 - 68.68) / 224.6 = 0.6942, i.e. 69.42%, which is what Table 1 carries for this case; the MVO row of the same table gives 69.33% for 68.88 kW. 66.50% is the value Table 2 carries for the 33-bus system."
+    },
+    {
+      "quote": "The QL is reduced to 14.1087kVAR by ALO, 11405.52kVAR by MVO, 12141.36kVAR by SIMBO-Q [55], and 11983.68kVAR by QOSIMBO-Q [55].",
+      "where": "Section 4.3.2, page 23",
+      "note": "Table 7 lists 11405.52, 12141.36 and 11983.68 in its CAEL (PKR) column, and lists QL for those three methods as 13.9685, 14.7630 and 14.6602 kVAR. Text and table disagree by about three orders of magnitude."
+    },
+    {
+      "quote": "is the rate of energy (PKR/kWh) ... Rate of energy ($/kWh)",
+      "where": "Section 3.1.5 page 6, and the Abbreviations list page 28",
+      "note": "The same symbol is defined in two currencies. Every cost in the paper, including the abstract's 3353.3 PKR, is 0.06 multiplied by the power loss and 8760 h: 6.38 x 0.06 x 8760 = 3353.3."
+    },
+    {
+      "quote": "moreover, the minimum voltage deviation (VD ) and annual energy loss cost for the given test systems was 0.00019 p.u and 3353.3 PKR",
+      "where": "Abstract, page 1",
+      "note": "The sentence attributes these to the proposed ALO, but Table 7 gives 0.00019 p.u for MVO and 0.00024 p.u for ALO; Table 1, which reports the proposed ALO, also gives 0.00024 p.u."
+    },
+    {
+      "quote": "This research article proposed two efficient, nature-inspired metaheuristic optimization techniques, known as ant lion optimization (ALO) [4] and multiverse optimization (MVO) [5], to solve the optimal sizing and siting problems of distributed generation.",
+      "where": "Section 1, page 2",
+      "note": "Both algorithms are used as published; no modification is proposed. ALO had already been used for this problem.",
+      "source_url": "https://doi.org/10.1007/s00202-016-0477-z",
+      "source_quote": "Optimal allocation and sizing of renewable distributed generation using ant lion optimization algorithm"
+    },
+    {
+      "quote": "This motivates the authors to provide a new, simple, efficient, and rapid population-based optimization approach for solving the optimum DG placement problem of the radial distribution system.",
+      "where": "Section 2, page 4",
+      "note": "A second earlier paper on the same combination is also uncited, and no computation-time comparison with other methods is reported anywhere.",
+      "source_url": "https://doi.org/10.1109/isgt-asia.2019.8881318",
+      "source_quote": "Optimal allocation of distributed generation based on multi-objective ant lion algorithm"
+    },
+    {
+      "quote": "The best results for CE (in 106 kg) are 4.0362 and 6.6275 obtained at 0.95 p.f for both test systems (33 and 69), respectively.",
+      "where": "Section 4.1, page 16",
+      "note": "The case the MCDM methods select as best is case 3 (optimal power factor), whose emissions in Table 1 are 5.6150 and 8.6501, the worst of the three DG cases on this index."
+    },
+    {
+      "quote": "the PV is being used at unity p.f, so µe is taken as 0.058 kg CO2 /kWh [49]. For the other cases, the bio-mass is considered as the generation source so µe is taken as 0.093 kg CO2 /kWh [49].",
+      "where": "Section 4.1, page 15",
+      "note": "The generation source differs between cases, so the emission figures in Table 1 are not a like-for-like comparison across power factors. The seven values themselves reproduce: for 33-bus optimal p.f, grid (3.715 + 0.01174 - 3.1982) MW x 8760 x 0.65 + DG 3.1982 MW x 8760 x 0.093 = 5.615e6 kg, as tabulated."
+    },
+    {
+      "quote": "Data Availability Statement: Not applicable.",
+      "where": "Back matter, page 27",
+      "note": "No data, code or model link appears anywhere in the paper, so there was no link to try."
+    },
+    {
+      "quote": "0.4711/0.57 ... 0.4711/0.819",
+      "where": "Table 8, HHO [2] and SFSA [44] rows, page 25",
+      "note": "Both rows carry the same three DG sizes, 0.4711, 2.0169 and 0.7191 MVA, at different buses and power factors and with very different losses."
+    },
+    {
+      "quote": "the active and reactive power losses in the system are 210.99 kW and 143.13 kVAr",
+      "where": "Section 4.2, page 15",
+      "note": "Table 1 gives the same base case as 210.9 kW and 142.4355 kVAR. The cost column is consistent with 210.9: 210.9 x 0.06 x 8760 = 110,849 PKR, as tabulated."
+    }
+  ],
+  "looked_at": "Full text, all nine tables and the equations, plus pages 23 and 28 rendered from the PDF to confirm two of the table readings. Recalculated in Python: the annual energy loss cost for every row of Tables 1 to 8 (all match PL x 0.06 x 8760), all seven carbon-emission figures from the stated DG sizes and emission factors (all match to within 0.05%), and every percentage loss reduction (all match except the ALO row of Table 6). Searched nine distinctive sentences as exact phrases in Europe PMC open-access full text and in Crossref: no match, but Europe PMC indexes little of this field's literature, so that is not evidence of originality. Looked up fifteen references in Crossref: eleven found; [7], [8], [49] and [52] are local journals or a UK parliamentary briefing that Crossref does not index, and the Parliament server answered with a bot challenge rather than a 404, so I did not count them as missing. Crossref retraction check on 10.3390/su15054306: none. Searched Crossref, Europe PMC and arXiv for earlier ALO and MVO work on DG allocation. There is no data or code link in the paper to try. WebSearch was not used.",
+  "agent": "claude-opus-5-5",
+  "date": "2027-01-01",
+  "picked": "chosen"
+}

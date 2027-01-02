@@ -1,0 +1,98 @@
+{
+  "paper": "W4312820932",
+  "check": "usefulness",
+  "result": "scored",
+  "summary": "Gives a GAN-trained, per-class perturbation that fools image captioners by matching a target image's internal CNN features, so no knowledge of the decoder is needed, and shows it works on LSTM, LSTM+attention and Transformer decoders on MS COCO. No code or weights are released. The comparison table's own-method row matches neither source table, one metric table prints BLEU-4 above BLEU-3, and the epsilon set disagrees between text, captions and rows.",
+  "tests": {
+    "new": {
+      "answer": "partly",
+      "why": "The closest earlier papers are Mimic and Fool (TNNLS 2021, its own [62]), which already attacks captioning through the feature extractor alone, Show-and-Fool (ACL 2018, [12]), which needs the decoder objective, and Generative Adversarial Perturbations (CVPR 2018, uncited); the combination still teaches that one class-wise perturbation carries across LSTM, attention and Transformer decoders."
+    },
+    "matters": {
+      "answer": "yes",
+      "why": "Researchers and engineers hardening vision-language captioning systems are the named audience, the paper engages directly with that existing line of work [11]-[13], [62], and the result changes what they must test: defences placed in the language model cannot help, and Table VIII shows enlarging the LSTM state is not a defence either."
+    },
+    "proven": {
+      "answer": "partly",
+      "why": "The decoder-agnostic claim is genuinely tested on three decoder families (Tables II, III, IV), but the 'first via the visual encoder only' contribution sits beside the paper's own account of [62] doing that, and the one comparison with prior work reuses another paper's published numbers on its own 800 selected images under a different success criterion."
+    },
+    "open": {
+      "answer": "partly",
+      "why": "MS COCO 2014 and the Karpathy splits are public and cocodataset.org answers 200, and the generator architecture and hyperparameters are given in Fig. 3 and Section III-F, but no code, trained generator or perturbations are released and the paper carries no availability statement, so rebuilding it would take real effort."
+    },
+    "clean": {
+      "answer": "no",
+      "why": "Table VII's own-method row pairs a fooling rate that appears only in Table III with a perturbation norm that appears only in Table II, while its caption and the text say Show-and-Tell, and Table IV prints BLEU-4 above BLEU-3 in every perturbed row, which cannot hold for BLEU. Ten references were looked up and all ten exist, and the DOI shows no retraction."
+    }
+  },
+  "evidence": [
+    {
+      "quote": "our attack remains agnostic to the type of decoder module, thereby proving effective for RNNs as well as Transformers as the language models",
+      "where": "Abstract, page 1",
+      "note": "The main claim. It is tested: Table II (LSTM), Table III (LSTM+attention), Table IV (Transformer)."
+    },
+    {
+      "quote": "Ours                                             66.7%                  6.555",
+      "where": "Table VII, page 8",
+      "note": "Table VII's caption says 'Both attacks employ Show-and-Tell [9] model.' In Table II (Show-and-Tell) the exact-match row reads 64.1 with Avg ||d||2 = 6.5554 at e = 0.3; 66.7 with 6.5554 appears nowhere. In Table III (Show-Attend-and-Tell) the exact-match cell at e = 0.3 is 66.7 with 10.6545. So the row joins a fooling rate from one table to a norm from the other."
+    },
+    {
+      "quote": "for the Show-and-Tell model, our success rate varies between 31.9% to 64.1% for different ϵ",
+      "where": "Section IV-C, page 8",
+      "note": "The text caps the Show-and-Tell success rate at 64.1%, disagreeing with the bolded 66.7% given for Show-and-Tell in Table VII on the same page."
+    },
+    {
+      "quote": "ϵ = 0.05      2.7    9.1    6.6            69.4 58.3      47.5",
+      "where": "Table IV, page 7",
+      "note": "Columns are B3, B4, M. BLEU-4 cannot exceed BLEU-3, since every 4-gram match implies a 3-gram match; 9.1 > 2.7. The same holds in the other three perturbed rows (2.5 vs 8.0, 2.5 vs 8.0, 2.3 vs 7.9), while the clean-set row runs the expected way (28.9, 21.8, 17.8). Read on the rendered page at 300 dpi to rule out garbled PDF text."
+    },
+    {
+      "quote": "clean-set     28.9 21.8 17.8",
+      "where": "Table IV, page 7",
+      "note": "28.9 > 21.8 > 17.8, the expected ordering, which is reversed for B3 and B4 in all four perturbed rows of the same table."
+    },
+    {
+      "quote": "Comparisons of adversarial attacks with ϵ = [0.05, 0.1, 0.2, 0.25] on two vanilla image captioning frameworks",
+      "where": "Table VIII caption, page 9",
+      "note": "The table's fourth perturbed row is labelled 'ϵ = 0.30', and Section IV-D repeats 'we perform four experiments on each model using ϵ = {0.05, 0.1, 0.2, 0.25}'. Three places give two different values for the same setting. Table V likewise stops at 0.25 where Tables II, III and IV use 0.30."
+    },
+    {
+      "quote": "This is the first study that performs adversarial attacks on image captioning systems via visual encoder only.",
+      "where": "Section I, contributions, page 2",
+      "note": "Set against the paper's own Section II-C description of an earlier cited method that also works from the visual features alone."
+    },
+    {
+      "quote": "‘Mimic and Fool’ [62] proposed to construct a noise image that can mimic the features of the original image.",
+      "where": "Section II-C, page 3",
+      "note": "Chaturvedi and Garain, IEEE TNNLS 2021, doi 10.1109/tnnls.2020.2984972, described by its own abstract as attacking through the feature extractor for tasks including image captioning. The 'first via visual encoder only' claim is narrower than stated.",
+      "source_url": "https://arxiv.org/abs/1906.04606",
+      "source_quote": "Given a feature extractor, the proposed attack finds an adversarial image which can mimic the image feature of the original image. This ensures that the two images give the same (or similar) output regardless of the task."
+    },
+    {
+      "quote": "finding an image ŷ that minimizes the feature reconstruction loss for early layers tends to produce images that are visually indistinguishable from y",
+      "where": "Section III-A, page 4",
+      "note": "Matching text of about 40 words with Johnson, Alahi and Fei-Fei (ECCV 2016), including the neighbouring definition 'the squared normalized Euclidean distance between the feature representations'. The longest identical run is 26 words, under the 40-word bar, and the sentence carries a citation to [63] Mahendran and Vedaldi, which is the same work the source sentence credits; the source of the wording is not in the reference list.",
+      "source_url": "https://arxiv.org/abs/1603.08155",
+      "source_quote": "As demonstrated in [6] and reproduced in Figure 3, finding an image ŷ that minimizes the feature reconstruction loss for early layers tends to produce images that are visually indistinguishable from y. As we reconstruct from higher layers, image content and overall spatial structure are preserved but color, texture, and exact shape are not."
+    },
+    {
+      "quote": "we adopt the same CNN model i.e., Inception-v3 in our implementation and experimental hyperparameter values such as ϵ",
+      "where": "Section IV-C, page 8",
+      "note": "The comparison still uses Show-and-Fool's published numbers on its own 800 selected images with a different success criterion, not a rerun baseline, which is why proven is partly."
+    },
+    {
+      "quote": "almost 96% of the failed examples include at least one keyword in the predicted caption",
+      "where": "Section IV-B, page 8",
+      "note": "Section IV-D gives the same statistic as 'almost 94% of the captions contain the target (incorrect) keywords'. Table V's 1-keyword column runs 93.7 to 96.2, so both readings are inside the table; a secondary slip, not the reason for the clean answer."
+    },
+    {
+      "quote": "We evaluate our technique on the benchmark dataset for image captioning i.e., Microsoft COCO 2014 (MS COCO)",
+      "where": "Section IV-A, page 6",
+      "note": "cocodataset.org answers HTTP 200, so the data the work builds on is obtainable; no code or trained generator is offered anywhere in the paper."
+    }
+  ],
+  "looked_at": "Full text of all 13 pages including every table, both loss equations and the biographies, with pages 6 to 9 re-read as 110 dpi renders and Table IV cropped at 300 dpi to rule out garbled PDF text; recomputed all nine fooling rates in Table VI from the before/after visibility counts (all nine agree to rounding) and cross-checked Tables II, III, IV, V, VII and VIII against the text; three closest earlier papers read from their abstracts or full text (Mimic and Fool, Show-and-Fool, Generative Adversarial Perturbations) plus the Johnson et al. perceptual-loss paper read in full via ar5iv; ten distinctive sentences searched with the local Crossref and Europe PMC tool, no matches, and the one matching passage found was located by hand against Johnson et al.; ten references looked up in Crossref, all ten found; retraction checked via Crossref update-to, none; the two links in or behind the paper (cocodataset.org and the Show-and-Fool repository) tried with curl, both 200. Limits: Europe PMC indexes open-access full text only, so the empty phrase searches are not proof that other passages are original, and IEEE-hosted prior work could not be full-text searched. No WebSearch calls were used.",
+  "agent": "claude-opus-5-5",
+  "date": "2027-01-01",
+  "picked": "chosen"
+}

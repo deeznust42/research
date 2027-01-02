@@ -1,0 +1,144 @@
+{
+  "paper": "W2898922394",
+  "check": "usefulness",
+  "result": "scored",
+  "summary": "Gives cyclic-voltammetry, UV-Vis and docking binding constants for doxorubicin, epirubicin and daunorubicin with DNA with and without ascorbic acid, added in two orders, plus cell-inhibition figures for two lung cancer lines; raw voltammetric data are in the open Supporting Information. Several numbers do not follow from the paper's own data: a Gibbs energy that its own equation and S3 Table contradict, percentages labelled as reductions that are the remaining fractions, and a stated binding-constant order that Table 2 breaks for daunorubicin.",
+  "tests": {
+    "new": {
+      "answer": "partly",
+      "why": "The two-route comparison looks unreported, but the CV+UV+docking framework is the authors' own from 2017 (10.1016/j.jphotobiol.2017.02.021), ternary anthracycline-DNA-small molecule voltammetry is already in cited ref 10 (Hajian 2009), and the claim that no cellular study exists is answered by Kurbacher 1996 (10.1016/0304-3835(96)04212-7), which is not cited."
+    },
+    "matters": {
+      "answer": "partly",
+      "why": "Researchers on anthracycline-antioxidant combinations are a real audience, but no stated need is shown, and the work is at 2 mM ascorbic acid and 310-500 uM drug, far above blood levels, so the binding table alone would not change what anyone does."
+    },
+    "proven": {
+      "answer": "partly",
+      "why": "Route-1 beating Route-2 holds in all three methods as the data are given, but the abstract's cellular claim rests on one inhibition figure per drug with no replicates, no inhibition value for ascorbic acid alone although Fig 9(c) shows damage by it, and no IC50 measured with ascorbic acid; the conclusion about reduced dosage and fewer side effects is not tested."
+    },
+    "open": {
+      "answer": "yes",
+      "why": "The article and all eight Supporting Information files download from PLOS ONE today (HTTP 200), S1-S3 Tables carry the underlying peak currents and potentials, and docking target PDB 1R2L downloads from rcsb.org, so the electrochemical analysis can be redone."
+    },
+    "clean": {
+      "answer": "no",
+      "why": "Table 2 gives -dG = 63.90 kJ/mol for DNR-DNA from UV-Vis where the paper's Eq 4 and the identical Kb in S3 Table give 35.97; Table 1 lists a diffusion coefficient for ascorbic acid larger than any small molecule's in water; and the stated Kb order is contradicted by Table 2 itself for daunorubicin in all three methods."
+    }
+  },
+  "evidence": [
+    {
+      "quote": "In comparison to Route–2; voltammetric and spectral responses as well as binding constant (Kb) and Gibb’s free energy change (ΔG) values revealed strongest and more favorable interaction of anthracycline–AA complex with DNA via Route–1.",
+      "where": "Abstract, page 1",
+      "note": "The main claim. It does hold across CV, UV-Vis and docking in Table 2: Route-1 Kb exceeds Route-2 Kb for all three drugs in all three columns."
+    },
+    {
+      "quote": "DNR–DNA                              17.2                 36.94                      1.51                     11.80               63.90              42.81                  39.29",
+      "where": "Table 2, page 12 (row DNR-DNA; also read on the rendered page)",
+      "note": "Eq 4 is dG = -RT ln Kb with T = 309.5 K, so RT = 2.573 kJ/mol. For Kb = 11.80x10^5, 2.573 x ln(1.180e6) = 35.98 kJ/mol, not 63.90. Every other one of the 39 Kb/dG pairs in Table 2 reproduces to 0.01 kJ/mol, so the relation is the one used throughout."
+    },
+    {
+      "quote": "DNR-DNA             19.2        37.22             1.51              11.8               35.97",
+      "where": "S3 Table, pH 4.7 (supporting file s008)",
+      "note": "The same UV-Vis Kb of 11.8x10^5 is paired here with 35.97 kJ/mol, the value the equation gives, while Table 2 prints 63.90 for it."
+    },
+    {
+      "quote": "AA                                    9.33×10−4 (oxidation peak)               7.41×10−4 (oxidation peak)",
+      "where": "Table 1, page 6 (also read on the rendered page)",
+      "note": "9.33x10^-4 cm2/s is about 10 times larger than the diffusion coefficient of H+ (about 9x10^-5 cm2/s), the fastest species in water, and about 100 times larger than values measured for ascorbic acid, so it cannot be a diffusion coefficient in aqueous buffer."
+    },
+    {
+      "quote": "The order in the Kb values for all the types was observed as follows;",
+      "where": "Section 2.7, page 12",
+      "note": "The order printed is tertiary Route-1 > tertiary Route-2 > binary with DNA > binary with AA. Table 2 breaks it for daunorubicin in all three methods: CV 17.2 (DNR-DNA) above 2.31 (DNR-DNA-AA); UV-Vis 11.80 above 0.23; docking 42.81 above both 24.61 and 4.61. Docking also puts DXH-DNA (3.55) above DXH-DNA-AA (2.73)."
+    },
+    {
+      "quote": "Kb, s (binding site sizes) and ΔG evaluated from experimental (CV, UV-Vis) and theoretical (molecular docking) findings showed enhanced binding strength of tertiary complexes as compared to binary drug–DNA complexes.",
+      "where": "Abstract, page 1",
+      "note": "Same disagreement at abstract level: for daunorubicin the binary DNR-DNA complex has the larger Kb in CV, UV-Vis and docking, and every Route-2 binding site size in Table 2 (0.81, 0.55, 1.00 bp) is below the matching binary value (1.60, 1.31, 1.51 bp)."
+    },
+    {
+      "quote": "The reduction in Do values were evaluated 60.12%, 21.89% and 12.5% respectively for tertiary complexes of DXH, EpiDXH and DNR at pH 7.4.",
+      "where": "Section 2.3.3, page 7",
+      "note": "From Table 1 the reductions are 1 - 2.20e-7/3.66e-6 = 94.0%, 1 - 1.92e-6/8.77e-6 = 78.1% and 1 - 1.00e-6/7.95e-6 = 87.4%. The printed 21.89 and 12.5 are the remaining fractions (21.89% and 12.58%), not reductions; the remaining fraction for DXH is 6.01%, not 60.12%."
+    },
+    {
+      "quote": "Decrease in ks,h values of DXH after adduct formation with AA were evaluated 64% and 25% respectively at pH 7.4 and 4.7 which showed that kinetic facility of DXH has decreased more significantly at pH 7.4 than that at pH 4.7.",
+      "where": "Section 2.3.3, page 7",
+      "note": "Table 1 gives 42.0 to 27.0 at pH 7.4 (36% decrease) and 10.06 to 2.56 at pH 4.7 (75% decrease), so the decrease is larger at pH 4.7, the opposite of the sentence. 64% and 25% are again the remaining fractions (64.3% and 25.4%)."
+    },
+    {
+      "quote": "EpiDXH                                8.77×10−6                                8.77×10−6                                       4.17                       4.17",
+      "where": "Table 1, page 6 (row EpiDXH; also read on the rendered page)",
+      "note": "Diffusion coefficient and rate constant are identical at pH 7.4 and pH 4.7 for this row, while every other row in Table 1 differs between the two pH."
+    },
+    {
+      "quote": "AA-DNA              1.31        30.31             2.00              0.02               19.55",
+      "where": "S3 Table, pH 4.7 (supporting file s008)",
+      "note": "The whole UV-Vis binary block of S3 Table (pH 4.7) repeats Table 2's pH 7.4 UV-Vis values: 0.02/19.55, 0.17/25.06, 0.14/24.56 and Kb 11.8, and the binding site sizes 2.00, 1.60, 1.31, 1.51 repeat too, although the abstract reports the results as differing between the two pH."
+    },
+    {
+      "quote": "The results were found comparatively better at pH 7.4.",
+      "where": "Abstract, page 1",
+      "note": "Quoted alongside the item above: the UV-Vis binary values that this comparison rests on are the same numbers in both pH tables."
+    },
+    {
+      "quote": "Consistency was observed in binding parameters evaluated from experimental and theoretical techniques.",
+      "where": "Abstract, page 1",
+      "note": "Table 2 puts CV and UV-Vis Kb an order of magnitude apart for several complexes: DXH-DNA 5.00 against 0.17 (x29), DXH-AA-DNA 200.0 against 8.72 (x23), DNR-DNA-AA 2.31 against 0.23 (x10)."
+    },
+    {
+      "quote": "After 24-h incubation, solutions of eight anticancer drugs (100 μL) at different concentrations (starting from higher to the lower concentration) were added to individual wells containing cells.",
+      "where": "Section 4.6, page 14",
+      "note": "Three anticancer drugs are studied in the paper, not eight."
+    },
+    {
+      "quote": "percent cell inhibition (%Cinh) was significantly enhanced in the presence of AA for each of DXH, EpiDXH and DNR as shown in Fig 10, thus reducing the IC50 values of the three anthracyclines.",
+      "where": "Section 2.8, page 13",
+      "note": "Table 3 reports one IC50 per drug per cell line and none measured with ascorbic acid, gives one %Cinh figure per drug with no replicates or spread, and gives no inhibition value for 2 mM ascorbic acid alone even though Fig 9(c) is captioned as ascorbic-acid-induced cell damage."
+    },
+    {
+      "quote": "It was further be concluded that the anthracycline drug dosage, that can cause greater DNA apoptosis, could be reduced in the presence of AA and may resulted in fewer toxic side effects of the drug if used alone.",
+      "where": "Section 3 Conclusions, page 14",
+      "note": "No dose-reduction experiment, no normal-cell or cardiac measurement and no toxicity endpoint appear anywhere in the paper."
+    },
+    {
+      "quote": "till yet there had been no studies on the therapeutic intervention of ascorbic acid with chemotherapeutic agents on molecular and cellular level",
+      "where": "Section 1 Introduction, page 2",
+      "source_url": "https://doi.org/10.1016/0304-3835(96)04212-7",
+      "source_quote": "Ascorbic acid (vitamin C) improves the antineoplastic activity of doxorubicin, cisplatin, and paclitaxel in human breast carcinoma cells in vitro",
+      "note": "Cancer Letters 1996, found in Crossref, is a cellular study of exactly this combination and is not cited; the paper's own cited ref 23 (Afanas'ev 1987) and ref 24 (ascorbic acid and doxorubicin genotoxicity, 2007) are further examples."
+    },
+    {
+      "quote": "A ratio of absorbance at 260 nm to that at 280 nm, (A260/A280) greater than 1.8 indicated that DNA was sufficiently pure and free from protein [37]",
+      "where": "Section 4.2, page 15",
+      "source_url": "https://europepmc.org/article/MED/24795892",
+      "source_quote": "A ratio of absorbance at 260 nm to that at 280 nm (A260/A280) greater than 1.8 indicated that DNA was sufficiently pure and free from protein [23].",
+      "note": "25 words shared with a 2014 paper found by full-text search, below the 40-word mark; it is a standard purity criterion and both places cite a source for it, so it does not change the answer. Recorded because the search found it."
+    },
+    {
+      "quote": "Patel S, Gheewala N, Suthar A, Shah A. In-Vitro cytotoxicity activity of solanum nigrum extract against hela cell line and vero cell line. Int J of Pharm. Pharmaceutical Sciences. 2009; 1:38–46.",
+      "where": "Reference 36, page 19",
+      "source_url": "https://api.crossref.org/works?query.bibliographic=In-Vitro+cytotoxicity+activity+of+solanum+nigrum+extract+against+hela+cell+line+and+vero+cell+line",
+      "source_quote": "No match found",
+      "note": "Not found in Crossref or Europe PMC in two searches. This journal from 2009 is poorly indexed, so it is counted as one reference that could not be confirmed, not a missing one."
+    },
+    {
+      "quote": "Gileadi E, Eisler U. J Electro Chem. 1981; 85:1731.",
+      "where": "Reference 32, page 19",
+      "source_url": "https://api.crossref.org/works?query.bibliographic=Gileadi+Eisler+Journal+of+Electroanalytical+Chemistry+1981",
+      "source_quote": "No match found",
+      "note": "No title is given and no matching 1981 record was found; 14 other references were looked up and all 14 exist."
+    },
+    {
+      "quote": "Saddique FA, Zaib S, Jalil S. Synthesis, monoamine oxidase inhibition activity and molecular docking studies of novel 4-hydroxy-N0-[benzylidene or 1- phenylethylidene]-2-H/methyl/benzyl-1,2-benzothiazine-3- carbohydrazide 1,1-dioxides. J Med Chem. 2018; 143:1373–1386.",
+      "where": "Reference 40, page 19",
+      "source_url": "https://doi.org/10.1016/j.ejmech.2017.10.036",
+      "source_quote": "Synthesis, monoamine oxidase inhibition activity and molecular docking studies of novel 4-hydroxy-N'-[benzylidene or 1-phenylethylidene]-2-H/methyl/benzyl-1,2-benzothiazine-3-carbohydrazide 1,1-dioxides",
+      "note": "The paper exists but in European Journal of Medicinal Chemistry volume 143, not J Med Chem; a journal-name slip of the kind that does not count against the answer."
+    }
+  ],
+  "looked_at": "Full 19-page PDF including both tables, all equations and the references, with pages 6, 12 and 13 rendered as images to confirm Table 1 and Table 2 against the extracted text. All eight Supporting Information files were downloaded from PLOS ONE (all HTTP 200) and S1, S2 and S3 Tables read in full. Recalculated in Python: all 39 Kb/dG pairs in Table 2 and all 26 in S3 Table against Eq 4 (two disagree), the Do and ks,h percentages in Section 2.3.3 against Table 1, the three % increase values in Table 3 (all three correct), and a least-squares refit of Eq 2 to the S1 Table peak currents, which reproduced the order of magnitude of Kb for DXH-DNA but not for EpiDXH-DNA or DNR-DNA; the printed Eq 2 is garbled in the PDF, so that refit is reported as inconclusive and is not used for any answer. Nine distinctive sentences were searched as exact phrases through Europe PMC open-access full text and Crossref: eight returned only this paper, one also matched a 2014 paper and is compared above. Europe PMC holds open-access full text only, so these searches cannot show that any passage is original. 16 references were looked up in Crossref and Europe PMC: 14 found, one (ref 36, a 2009 local pharmacy journal) and one (ref 32, a 1981 entry with no title) not confirmed. Crossref shows no update-to and Europe PMC no retraction notice for the DOI. Closest earlier work searched with Crossref, Europe PMC and arXiv; WebSearch was not used. The PLOS printable PDF and PDB 1R2L were fetched with curl to test the links. Not checked: the raw voltammograms and spectra behind the figures, any replicate or statistical data for the cell assay (none is published), and the docking run itself, which used commercial MOE software.",
+  "agent": "claude-opus-5-5",
+  "date": "2027-01-01",
+  "picked": "chosen"
+}

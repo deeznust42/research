@@ -1,0 +1,89 @@
+{
+  "paper": "W2970900867",
+  "check": "usefulness",
+  "result": "scored",
+  "summary": "Gives a depth-based pipeline that decodes a 1,193-vertex hand mesh from estimated 3D joints and renders a depth image back as weak supervision, so real hand meshes are learned without any real shape ground truth; pose error on NYU drops to 9.24 mm and runs in 2.9 ms. Real-data shape quality is shown only in figures, never measured, and the ablation is called a proof on that basis. No code or models are released, and the Full model's NYU pose error appears as 10.39 mm in Table 2 and 9.24 mm in Tables 3 and 4.",
+  "tests": {
+    "new": {
+      "answer": "yes",
+      "why": "The closest earlier papers are DeepHPS (Malik et al., 3DV 2018, ref 21), which fits a fixed linear blend skinning model on synthetic depth, Ge et al. CVPR 2019 (ref 24), which is RGB and regresses pose from an estimated mesh, and Boukhayma et al. 2019 (ref 22), RGB with MANO; none learns a mesh decoder from sparse joints on depth, and none shows that reversing that order costs 13 mm of pose error."
+    },
+    "matters": {
+      "answer": "yes",
+      "why": "The named users are depth-camera hand tracking for VR/AR hand animation, object handling and in-air signatures (refs 1 and 2), and the paper documents the blocking gap for them: no real benchmark carries hand shape ground truth, so a method that needs none is directly usable, at 2.9 ms per frame."
+    },
+    "proven": {
+      "answer": "partly",
+      "why": "The pose claims are quantified on NYU, SynHand5M and a self-made BigHand2.2M split, and shape is measured on synthetic data (5.12 mm vertex error vs 11.8 for DeepHPS). But the headline claim about real hand shapes rests only on figures, since no real shape ground truth exists, and the ablation for the depth synthesizer is called a proof on purely visual evidence."
+    },
+    "open": {
+      "answer": "partly",
+      "why": "The supplementary zip at the MDPI link downloads today and holds a PDF of gradient derivations and extra figures, and the three datasets used are third-party and public, but no code, trained model or new data is released, so the pipeline would have to be rebuilt from the architecture description and the training settings in Section 5."
+    },
+    "clean": {
+      "answer": "partly",
+      "why": "Every percentage I recomputed agrees with the tables, eleven references were looked up and all exist, eight distinctive sentences matched nothing earlier, and there is no retraction. One number disagrees with itself: the Full model's NYU joint error is 10.39 mm in Table 2 and 9.24 mm in Tables 3 and 4, with no stated difference in training; 10.39 is also exactly Baseline 3's value."
+    }
+  },
+  "evidence": [
+    {
+      "quote": "Our algorithm outperforms state-of-the-art methods that output more than the joint positions and shows competitive performance on 3D pose estimation task.",
+      "where": "Abstract, page 1",
+      "note": "Main claim. Table 4 supports it for that group: WHSP-Net 9.24 mm vs DeepHPS 14.20, HandScales 16.0, DeepModel 17.0 on NYU."
+    },
+    {
+      "quote": "We demonstrate that our approach recovers reasonable hand shapes from real world datasets as well as from live stream of depth camera in real-time.",
+      "where": "Abstract, page 1",
+      "note": "The real-data shape claim. Sections 6.2 reports no number for real shape; only Figures 7, 8 and 9 are offered."
+    },
+    {
+      "quote": "None of the existing real hand pose datasets provide ground truth hand shape information.",
+      "where": "Section 6.1, page 7",
+      "note": "The paper states why real shape cannot be measured, so the qualitative evidence is a limit of the problem, not a choice."
+    },
+    {
+      "quote": "The inaccurate mesh reconstruction with Baseline 3 proves that the addition of a weak-supervision from Module 3 is necessary to get reasonable real hand shape reconstruction.",
+      "where": "Section 6.2, page 10",
+      "note": "The word proves rests on Figure 9 alone; no error is computed for real shape, which is why proven is partly."
+    },
+    {
+      "quote": "Full   DI → J → V → DR   10.39",
+      "where": "Table 2, page 9",
+      "note": "Full model, NYU, 10.39 mm. Read on the rendered page as well as in the text layer."
+    },
+    {
+      "quote": "Full        7.80        9.24",
+      "where": "Table 3, page 11",
+      "note": "Same Full model on NYU gives 9.24 mm here and in Table 4, while Table 2 gives 10.39 mm, which is Baseline 3's value in Table 3. Training sets differ between Sections 6.2 and 6.3, but neither table says so."
+    },
+    {
+      "quote": "Our Full model further improves the accuracy of shape estimation over Baseline 3 by 19.6%.",
+      "where": "Section 6.2, page 7",
+      "note": "Recomputed from Table 1: (6.37 - 5.12) / 6.37 = 0.1962, so 19.6% is right."
+    },
+    {
+      "quote": "Baseline 3 includes hand mesh learning, which marginally improves the pose estimation accuracy by 2.8% and bones estimation accuracy by 1.9% over Baseline 2.",
+      "where": "Section 6.3, page 11",
+      "note": "From Table 3: (10.70 - 10.39) / 10.70 = 2.90%, and (8.40 - 8.24) / 8.40 = 1.90%. The 9.6% for Baseline 2 over Baseline 1 checks out too ((11.83 - 10.70) / 11.83 = 9.55%)."
+    },
+    {
+      "quote": "we first selected 90% of 956 K (i.e., 860 K) as train set (TB ) and the remaining frames (i.e., 96 K) as test set",
+      "where": "Section 6.1, page 7",
+      "note": "956 x 0.9 = 860.4 K and 956 - 860.4 = 95.6 K, so both rounded figures are right; the test split is self-made because BigHand2.2M test annotations are withheld."
+    },
+    {
+      "quote": "Samples of the compounds are available online at http://www.mdpi.com/1424-8220/",
+      "where": "Supplementary Materials, page 13",
+      "note": "Template wording left in; there are no compounds. The link itself works: it returns sensors-19-03784-s001.zip, whose first entry is Sensors2019_WHSP_Net_supplementary.pdf."
+    },
+    {
+      "quote": "Ge et al. [24] regressed 3D hand mesh and pose using a weakly-supervised approach from a monocular RGB input.",
+      "where": "Section 2.2, page 3",
+      "note": "The closest earlier weakly-supervised work is cited and its order of operations is the one the paper reverses and measures against in Table 2."
+    }
+  ],
+  "looked_at": "All 15 pages including both tables of results and the reference list, with pages 9 and 11 rendered as images to read Tables 2 and 3 directly. Recalculated the five reported percentages and the BigHand2.2M split with python. Searched 8 distinctive sentences with Crossref and Europe PMC full text; no match outside this paper, though Europe PMC indexes open-access full text only, so that is not proof of originality. Looked up 11 references; all 11 exist. Checked Crossref update-to: no retraction. Fetched the MDPI supplementary link with curl: it returns the zip. Searched for the closest earlier work with Crossref, Europe PMC and arXiv. The supplementary PDF's contents were not opened, and no WebSearch calls were used.",
+  "agent": "claude-opus-5-5",
+  "date": "2027-01-01",
+  "picked": "chosen"
+}

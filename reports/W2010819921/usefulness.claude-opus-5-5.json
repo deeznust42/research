@@ -1,0 +1,115 @@
+{
+  "paper": "W2010819921",
+  "check": "usefulness",
+  "result": "scored",
+  "summary": "Gives five HCV genotype 3a 3'UTR sequences from Pakistani patients, all downloadable from GenBank today, plus Mfold structures. The abstract and the Results give different lengths for the poly U/UC tract of the same five clones: 100-79 nts against 111, 101 and 90 nts. Only the second set fits the paper's own 214-235 nt total, and the deposited sequences measure 111, 101 and 90. The organisation, length range and variability reported here were already in Yamada 1996, which the paper cites, and the five clones reduce to three distinct sequences.",
+  "tests": {
+    "new": { "answer": "partly", "why": "The closest earlier paper, Yamada 1996 (Virology 223:255-61, reference 26 here), already reported the same 3' NCR organisation, a 200-235 nt length range, poly U/UC variability and X-tail substitutions that leave the structure intact, for genotypes including 3a, and the Japanese 3a sequence D85025 already shows the shorter variable region; what is added is five Pakistani 3a sequences." },
+    "matters": { "answer": "partly", "why": "HCV RNA virologists and people building X-tail based assays are a plausible audience, and genotype 3a is named as the majority subtype in Pakistan, but the five clones reduce to three distinct sequences differing only in poly U/UC length, which is too narrow to change what anyone does." },
+    "proven": { "answer": "partly", "why": "The lengths and structures are carried by the deposited clones, which I re-measured, but the abstract also claims U residues are absent at the 3' end of the X-tail, which an antisense primer anchored on that end cannot test, and the tree is read as showing an independent origin of HCV worldwide and a close relationship of these 3a clones with 1a USA strains." },
+    "open": { "answer": "yes", "why": "All five accession numbers given in Section 4.1 returned the full sequence from NCBI when I fetched them, and the length of every one matches the paper's stated 214-235 nt range." },
+    "clean": { "answer": "no", "why": "The abstract gives the poly U/UC tract as 100-79 nts while the Results give 111, 101 and 90 nts for the same five clones; 26 + 98 + 111 = 235 and 26 + 98 + 90 = 214 match the stated 214-235 nt total, while 26 + 98 + 100 = 224 and 26 + 98 + 79 = 203 do not, and the deposited sequences are 235, 235, 225, 225 and 214 nt." }
+  },
+  "evidence": [
+    {
+      "quote": "The poly U/UC region varied in length (100-79 nts) and nucleotide sequence within the Pakistani isolates, and among different genotypes.",
+      "where": "Abstract, Results, page 1",
+      "note": "The Results section of the same paper gives 111, 101 and 90 nts for these same five clones. The two statements cannot both be right."
+    },
+    {
+      "quote": "length of Poly U/UC region was different, two clones JN652211 and JN836948 have 111 nucleotides in this region, while JN836947 and JN836949 have 101 nucleotides, a single clone JN836946 had 90 nucleotides",
+      "where": "Discussion, page 5, left column",
+      "note": "With the paper's variable region of 26 nts and X-tail of 98 nts: 26 + 98 + 111 = 235, 26 + 98 + 101 = 225, 26 + 98 + 90 = 214, which matches the stated 214-235 nt total. The abstract's set gives 26 + 98 + 100 = 224 and 26 + 98 + 79 = 203, outside that range.",
+      "source_url": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=nuccore&id=JN652211&rettype=fasta&retmode=text",
+      "source_quote": ">JN652211.1 Hepatitis C virus subtype 3a clone 1 NCVI 3' UTR"
+    },
+    {
+      "quote": "The length and sequence of Poly U/UC region is different among our clones, varying from 100 nts (JN836948, JN652211), 91nts (JN836949 JN836947), to 79 nts (JN836946)",
+      "where": "Discussion, page 5, right column",
+      "note": "Same five clones, same quantity, a third page-column away from the 111, 101 and 90 figures. I downloaded the five deposited sequences and measured them in Python: total lengths 235, 214, 225, 235 and 225 nt, and with the 26 nt start and the 98 nt X-tail the tracts are 111, 90, 101, 111 and 101 nt. Counting only the pure U run gives 67, 46 and 57, so no reading of the data produces 100, 91 and 79."
+    },
+    {
+      "quote": "the 3'UTR is composed of 214-235 nts",
+      "where": "Abstract, Results, page 1",
+      "note": "Confirmed against GenBank: JN652211 235, JN836946 214, JN836947 225, JN836948 235, JN836949 225 nt."
+    },
+    {
+      "quote": "minimum free energy of -52 kcal/mol",
+      "where": "Discussion, page 5, right column",
+      "note": "Figure 2's legend gives -44.67, -44.82 and -45.01 for the five clones and Figure 3 is labelled dG = -44.82 3aPK cons. No figure in the paper shows -52. I read the figure labels on the rendered page at 300 dpi."
+    },
+    {
+      "quote": "Minimum free energy varied from Dg = -44.67 cal/mol (A, E), -44.82 cal/mol (C,D) to -45.01 cal/mol (B)",
+      "where": "Figure 2 legend, page 4",
+      "note": "Also the unit: an Mfold free energy for a 214-235 nt RNA is in kcal/mol, not cal/mol, and the Discussion uses kcal/mol for the same quantity."
+    },
+    {
+      "quote": "Additionally, U residues are not present at the end of the X-tail in Pakistani 3a isolates as otherwise reported for the variants of genotype 1b.",
+      "where": "Abstract, Results, page 1",
+      "note": "The last 26 nt of all five deposited sequences are exactly the reverse complement of the antisense primer given in Section 3.2, so the 3' terminus of every clone is set by the primer. Any U residues beyond that point would not be amplified, so their absence is not something this method can show."
+    },
+    {
+      "quote": "ACATGATCTGCAGAGAGGCCAGTATC",
+      "where": "Section 3.2, page 3",
+      "note": "Reverse complement GATACTGGCCTCTCTGCAGATCATGT, which is the last 26 nt of JN652211, JN836946, JN836947, JN836948 and JN836949."
+    },
+    {
+      "quote": "A domain ACACUCC at position 16 and a UUC motif representing the last three nucleotides of variable region",
+      "where": "Discussion, page 5, left column",
+      "note": "Positions 1-22 of all five deposited sequences are TGAGCTGGTAGGATAACACTCC, the sense primer from Section 3.2, and ACACTCC sits at positions 16-22 inside it, so conservation of that domain across the clones follows from the primer. The Japanese 3a reference D85025 reads TGAGTGGTAAGCTAACACTCCA there."
+    },
+    {
+      "quote": "The length of variable region is 26 nucleotides and its sequence was conserved in all 5 clones",
+      "where": "Discussion, page 5, left column",
+      "note": "22 of those 26 nt are the sense primer."
+    },
+    {
+      "quote": "Results indicated an independent origin of HCV all over the world.",
+      "where": "Section 4.2, page 3",
+      "note": "A maximum-likelihood tree of a 214-235 nt region whose two ends are primer-defined does not carry a claim about the origin of HCV worldwide; the paper gives no test of it."
+    },
+    {
+      "quote": "showing their close relationship with 1a USA",
+      "where": "Discussion, pages 5-6",
+      "note": "In Figure 4 the five genotype 3a clones sit inside a clade of 1a USA sequences while the Japanese 3a and 3b sequences sit elsewhere. The paper reports this without comment."
+    },
+    {
+      "quote": "the current study is the first report on 3' untranslated region from HCV genotype 3a, from Pakistan",
+      "where": "Discussion, page 6",
+      "note": "The claim is limited to Pakistan and I found nothing earlier for Pakistani 3a, but the findings themselves were already reported by Yamada 1996, which is cited here as reference 26.",
+      "source_url": "https://doi.org/10.1006/viro.1996.0476",
+      "source_quote": "Sequence analysis of the amplified fragment from four strains, including different genotypes 1b, 2b, 3a, and 3b indicated that the 3' NCR is composed of between 200 and 235 nts."
+    },
+    {
+      "quote": "Some substitutions found in the X-tail do not affect secondary structure of this element suggesting that this region might play an important role in replication, stabilization and packaging of HCV genome.",
+      "where": "Abstract, Results, page 1",
+      "note": "The same point appears in Yamada 1996: nucleotide changes not affecting the secondary structure of the core element, suggesting a role in replication, stabilization and packaging. That paper is cited here as reference 26, though not at this sentence.",
+      "source_url": "https://europepmc.org/article/MED/8806561",
+      "source_quote": "Most of the nt changes found in different genotypes did not affect the secondary structure of the core elements, suggesting that this region may play an important role in replication, stabilization of the HCV RNA, and/or packaging of the genome."
+    },
+    {
+      "quote": "their consensus sequences were submitted to the NCBI data base under accession numbers JN652211, JN836946, JN836947, JN836948 and JN836949",
+      "where": "Section 4.1, page 3",
+      "note": "All five fetched from NCBI and re-measured. JN652211 and JN836948 are identical to each other and JN836947 and JN836949 are identical to each other, so the five consensus sequences are three distinct sequences that differ only in poly U/UC length."
+    },
+    {
+      "quote": "which contains additional 14 nts and two stem loops",
+      "where": "Abstract, Results, page 1",
+      "note": "The Discussion instead says the genotype 1a reference has a 10 nucleotide sequence at the end of the variable region that is missing from these clones. 14 and 10 cannot both describe the same segment."
+    },
+    {
+      "quote": "reference strain HCV H77-1a has a 10 nucleotide sequence at the end of the variable region",
+      "where": "Discussion, page 5, left column",
+      "note": "The other side of the 14 against 10 difference."
+    },
+    {
+      "quote": "The results showed 98% similarity among intra-genotypic isolates",
+      "where": "Section 4.1, page 3",
+      "note": "Outside the poly U/UC tract the five deposited clones are identical to one another, so within this study the only intra-genotypic variation measured is tract length."
+    }
+  ],
+  "looked_at": "Full text, both tables and the figures, read on the rendered pages at 110 and 300 dpi where the extracted text was unclear. The five GenBank accessions were fetched and re-measured in Python, and compared with the Japanese 3a sequence D85025. Eight distinctive sentences were searched in Europe PMC full text and Crossref: no match outside this paper, but Europe PMC holds open-access full text only, so that is not proof of originality. Fourteen references were looked up in Crossref and Europe PMC: twelve found, two not indexed there (a 2002 Uppsala thesis and a 2010 African Journal of Biotechnology article), and I could not reach AJOL or the journal's own site to confirm the second. Crossref update-to and Europe PMC show no retraction. Three closest earlier papers were read, Yamada 1996 in full abstract. No web search tool was used.",
+  "agent": "claude-opus-5-5",
+  "date": "2027-01-01",
+  "picked": "chosen"
+}

@@ -1,0 +1,103 @@
+{
+  "paper": "W3046137857",
+  "check": "usefulness",
+  "result": "scored",
+  "summary": "Gives a 24-indicator DPSIR-style index of low-carbon economy for China's 30 mainland regions, 2000-2015, with 2015 coupling-coordination degrees per region. The coordination arithmetic reproduces exactly from the published sub-index values. The four weights that drive every number do not follow from the published pairwise matrix by the paper's own equations, the CO2 column of Table 4 cannot be rebuilt from the fuel figures beside it, and the conclusion that all 30 regions rose is contradicted by the paper's own Table 6. No data or code is shared.",
+  "tests": {
+    "new": { "answer": "partly", "why": "The 2015 per-region coordination degrees are a new set of numbers, but DPSIR had already been used for low-carbon evaluation in China (Zhou et al., Habitat International 50, 289-299, 2015; Zhou et al., Ecological Indicators 48, 448-456, 2015) and AHP low-carbon indices existed for Beijing (2017) and Fujian (2011); none is cited, and the east-ahead-of-west outcome was predictable." },
+    "matters": { "answer": "partly", "why": "Chinese regional environment and energy policy makers are a plausible audience and the weakest provinces are named, but the paper only says the result 'may be helpful for policy makers', documents no request from any group, and the regional pattern it reports is already well known." },
+    "proven": { "answer": "partly", "why": "Taken as given, the sub-index values do support the descriptive regional pattern and the coordination levels, but the index is never validated or tested for sensitivity to the weights, the title and abstract say DPSIR while the 'impact' dimension was dropped, and the conclusion claims rising values for all 30 regions when Table 6 shows 9 falling." },
+    "open": { "answer": "partly", "why": "No dataset, code, supplementary file or data availability statement is offered, and the index is published for only 5 of the 16 years; the indicator list with weights and the named public yearbooks would let someone rebuild it with substantial effort." },
+    "clean": { "answer": "no", "why": "The four weights that set every index value cannot be obtained from the published pairwise matrix by the paper's own Equations (10)-(12), while the reported eigenvalue and consistency ratio can; the CO2 column of Table 4 does not follow from the fuel consumption and coefficients printed beside it; and two stated results are contradicted by the paper's own tables." }
+  },
+  "evidence": [
+    {
+      "quote": "This paper constructs the low-carbon economy evaluation system and comprehensively evaluates the numerical value of low-carbon economic development of China's 30 regions from 2000 to 2015 by using the AHP method.",
+      "where": "Abstract, page 1",
+      "note": "The main claim: an AHP-weighted DPSIR index for 30 regions over 2000-2015, plus 2015 coupling coordination."
+    },
+    {
+      "quote": "Finally, we calculated the weight of D, P, S and R were 0.1186, 0.2162, 0.4141 and 0.2511. The eigenvalue",
+      "where": "Section 5.3, page 12",
+      "note": "Applying Equations (10)-(12) to Table 5 (row products 0.0071429, 0.5, 112, 2.5; fourth roots 0.2906, 0.8409, 3.2521, 1.2574) gives weights 0.0515, 0.1490, 0.5766, 0.2229; the principal eigenvector of Table 5 is 0.0519, 0.1466, 0.5806, 0.2209. Neither is the printed vector. Feeding the printed weights back into Equation (12) gives 4.9116, not 4.1576. These weights set every value in Tables 1, 6, 8 and 9."
+    },
+    {
+      "quote": "D             1                 1/4           1/7        1/5",
+      "where": "Table 5, page 12",
+      "note": "Row D of the pairwise matrix. The matrix as printed is reciprocal and its own eigenvalue is 4.1580; lambda max 4.1576, CI 0.0525 and CR 0.0584 recomputed from it match the three statistics the paper reports, so the statistics do come from this matrix while the weights do not. Read on the rendered page as well as in the extracted text."
+    },
+    {
+      "quote": "All 30 regions show varying increasing rates.",
+      "where": "Section 8 Conclusions, page 18",
+      "note": "Table 6 gives a lower 2015 value than 2000 for 9 of the 30 regions: Shandong 0.5299 to 0.4724, Hainan 0.6299 to 0.5528, Shanxi 0.2756 to 0.2481, Inner Mongolia 0.3232 to 0.2763, Chongqing 0.5936 to 0.5760, Shaanxi 0.5032 to 0.4925, Qinghai 0.4259 to 0.3813, Ningxia 0.2546 to 0.1931, Xinjiang 0.4137 to 0.2478."
+    },
+    {
+      "quote": "We calculated the total CO2 emissions from 1995 to 2016, which show a tendency to increase year after year",
+      "where": "Section 4.1, page 7",
+      "note": "The same table falls in three years: 1997 51.58 to 1998 49.77, 2014 134.94 to 2015 133.44, and 2015 133.44 to 2016 131.97."
+    },
+    {
+      "quote": "1995             137,677              10,725.3     14,886.4          2910           512.1            4321       3693.7          177.4        49.46",
+      "where": "Table 4, page 9",
+      "note": "Multiplying the eight consumption figures by the suggested coefficients of Table 3 (1.98, 3.05, 3.07, 2.99, 3.10, 3.16, 3.24, 2.19) gives 387,313 x 10^4 t CO2, i.e. 38.73 on the scale of the printed 49.46. The same sum gives 41.40 against 52.64 for 2000, 102.78 against 113.50 for 2010 and 120.27 against 133.44 for 2015; the gap runs from 10% to 28% and is not a constant factor, so it is not a unit conversion."
+    },
+    {
+      "quote": "CO2 emission has increased from 22 billion tons to 264 billion tons",
+      "where": "Section 5.1, page 10",
+      "note": "Global CO2 emissions around the year 2000 were about 25 billion tons a year; 264 billion tons is roughly ten times any recorded annual figure. Read on the rendered page, so it is not an extraction artefact."
+    },
+    {
+      "quote": "0.91 < CD2 ≤ 0.10",
+      "where": "Table 2, page 6",
+      "note": "The top band's upper limit is below its lower limit; it should read 1.00. The nine other bands are continuous and every coordination level printed in Table 9 matches this table once that band is read as 0.91 to 1.00."
+    },
+    {
+      "quote": "Table 9. The regional comparisons in 2015.",
+      "where": "Table 9, page 15",
+      "note": "Table 8 on page 14 carries the same caption and the same 34 rows of numbers, so the same table is printed twice. Section 7.1 also sends the reader to 'Table 8' for the yearly index values, which are in Table 6."
+    },
+    {
+      "quote": "the “impact” was removed from the DPSIR model because indicators in “impact” overlap with those in “Pressure” and “State”",
+      "where": "Section 2, page 4",
+      "note": "The title, abstract and keywords present the work as a DPSIR model, while the model actually built has four dimensions; Sections 7.2 and 7.3 are headed 'Analysis of DPSR Sub-Indexes'."
+    },
+    {
+      "quote": "Maxim et al. supplemented the DPSIR model by using the complex system theory, and then, the model was used to analyze the risk of biological diversity in the aspects of policy, society and economy [22]",
+      "where": "Section 2, page 3",
+      "note": "Reference [22] is Atkins et al., Mar. Pollut. Bull. 2011, 62, 215-226; the Maxim paper is [23] and the Ness paper is [24], so the three in-text attributions in this paragraph are each shifted by one entry."
+    },
+    {
+      "quote": "Manjot, K.; Kasun, H.; Rehan, S. Investigating the impacts of urban densification on buried water infrastructure through DPSIR framework. Sustainability 2020, 20, 120897.",
+      "where": "Reference 25, page 20",
+      "source_url": "https://api.crossref.org/works/10.1016/j.jclepro.2020.120897",
+      "source_quote": "Journal of Cleaner Production",
+      "note": "The paper exists but is in Journal of Cleaner Production 259, article 120897, by Kaur, Hewage and Sadiq; journal, volume and the form of the author names are all wrong in the entry. Reference 19 (J. Clean. Prod. 2006, 25, 75-86 against the real 2007, 15, 886-894), reference 27 (Nat. Resour. Model. 2019, 8, 134-138 against volume 33, article e12239) and reference 29 (Int. J. Prod. Res. against the real International Journal of Production Economics) carry similar slips."
+    },
+    {
+      "quote": "Available online: http://www.iea.org/ co2highlights/co2highlights.pdf (accessed on 18 May 2020)",
+      "where": "Reference 11, page 19",
+      "note": "A HEAD request to that address returns HTTP 403 and the path no longer exists; the UNFCCC link in reference 3 still returns HTTP 200."
+    },
+    {
+      "quote": "The DPSIR model was selected due to its simplicity and because it is the most powerful communication tool between environment, economy and society [25,26].",
+      "where": "Section 2, page 3",
+      "source_url": "https://doi.org/10.1016/j.habitatint.2015.09.001",
+      "source_quote": "Evaluating low-carbon city initiatives from the DPSIR framework perspective",
+      "note": "The closest earlier work, Zhou, Singh, Wu, Sinha, Laurenti and Frostell, Habitat International 50, 289-299 (2015), already evaluates Chinese low-carbon initiatives through DPSIR and is not cited; nor is Zhou, He, Williams and Fridley, Ecological Indicators 48, 448-456 (2015)."
+    },
+    {
+      "quote": "The result of this study may be helpful for policy makers to formulate effective policies and take actions in the future.",
+      "where": "Section 8 Conclusions, page 19",
+      "note": "No particular group of users is named and no documented need is cited; the reported pattern, east ahead of west and south ahead of north, is the familiar regional picture."
+    },
+    {
+      "quote": "The data for these provinces are derived from China's Statistical yearbook.",
+      "where": "Section 4.1, page 7",
+      "note": "There is no data availability statement, supplementary file, repository link or code anywhere in the paper, and Table 6 prints the index for only 5 of the 16 years studied, so a reader must rebuild the whole series from the named yearbooks."
+    }
+  ],
+  "looked_at": "Full 20-page PDF text including every table and all 35 references, with pages 10, 11 and 12 rendered and read as images to confirm Table 5, the weights and the 264 billion tons figure. Recalculated in Python: the AHP weights, eigenvalue, CI and CR from Table 5; Table 3's coefficient chain; Table 4's CO2 column from its own fuel figures; every T, C and D value and every area average in Table 9; every row and area average in Table 6; and the 2000-to-2015 direction for all 30 regions. Eight distinctive sentences searched with Europe PMC full text and Crossref: only this paper came back, and Europe PMC indexes open-access full text only, so that is not proof of originality. Thirteen references looked up in Crossref; eleven found, the two Chinese-language ones (13, 15) are not indexed there. Retraction checked in Crossref and Europe PMC: none. The three reference links and the MDPI copy tried with curl (MDPI returns 403 to scripts; the PDF was already in hand). Related work searched with the local Crossref/Europe PMC/arXiv tool plus one web search; OpenAlex was unavailable.",
+  "agent": "claude-opus-5-5",
+  "date": "2027-01-01",
+  "picked": "chosen"
+}

@@ -1,0 +1,94 @@
+{
+  "paper": "W3116945403",
+  "check": "usefulness",
+  "result": "scored",
+  "summary": "Gives an exact search-space size for each of the 24 Kacem and Fattahi flexible job shop instances, and a genetic algorithm that reinitialises its population when it stalls, reaching the best published makespan on 22 of 24 instances. Every number that can be recomputed reproduces: the search-space table from the public instance files, all 55 percentage deviations, and the Gantt chart, which rebuilds to the stated makespan of 884. Missing: no code or software is shared, one run per instance with no times or spread, and the with/without comparison is quantified on one instance.",
+  "tests": {
+    "new": {
+      "answer": "partly",
+      "why": "The encoding, the global/local/random initialisation and the crossovers come from Zhang et al. 2011 [29]; restarting a stalled population is older (Koumousis and Katsaras, saw-tooth GA, 2006, uncited) and fitness-ratio adaptive operator rates go back to Srinivas and Patnaik 1994 (uncited); what is added is the per-restart shift from global to local selection and a search-space size per instance."
+    },
+    "matters": {
+      "answer": "partly",
+      "why": "The audience is the GA-for-FJSSP research community, whose size the paper documents from two reviews, and the per-instance search-space table is directly reusable by them; but the algorithm only matches makespans already published for these 24 small instances, the software is not released, and no shop floor or industrial case is shown, so nobody would act differently."
+    },
+    "proven": {
+      "answer": "partly",
+      "why": "The comparison table holds up and the one auditable solution, the MFJS8 Gantt chart, rebuilds to exactly the claimed 884 on the real instance data; but the claim that the technique itself causes the gain rests on one instance (Fig. 6), the four other convergence figures carry no without-the-technique curve, and each instance is one makespan with no run count, spread or time."
+    },
+    "open": {
+      "answer": "partly",
+      "why": "No data or code link of the authors' own and no availability statement, while a user-friendly software is said to have been developed; the benchmark instances are public through the cited sources and the only URL in the paper still works, and the flowchart, Table 2 parameters and Eqs. 9 to 11 are enough to rebuild the algorithm with effort."
+    },
+    "clean": {
+      "answer": "partly",
+      "why": "All 24 search-space values recompute exactly from the public instance files, all 55 percentage deviations and the five column means are right, and the Gantt chart is a feasible schedule of makespan 884; the slips are secondary, as the sentence describing Table 1 swaps jobs and machines, Fig. 4 is cited where Fig. 6 is meant, and one reference DOI lacks a dot."
+    }
+  },
+  "evidence": [
+    {
+      "quote": "Further comparison and analysis indicate that the proposed algorithm produces comparative and improved solutions with respect to other analogous methodologies owing to the diversification technique.",
+      "where": "Abstract, page 377",
+      "note": "Main claim. In Table 4 the algorithm ties the best listed value on 22 of 24 instances and is behind on MFJS9 (1091 vs 1070) and MFJS10 (1238 vs 1208); it is never strictly ahead of every other method on any instance."
+    },
+    {
+      "quote": "For the MS part, SS is all possible valid com‐\nbinations for all genes, i.e. product of Uij for all operations. For the OS part, SS is the ratio of OS\npart chromosome length and product of all Jio!",
+      "where": "Section 2, page 380 (Eq. 9)",
+      "note": "Recomputed all 24 rows of Table 1 from the public Kacem and Fattahi instance files with this formula. Every value matches to the printed three figures, e.g. Kacem 1 = 5^12 x 12!/(3!3!4!2!) = 67,675,781,250,000 = 6.77E+13, and SFJS7 = 2^9 x 9!/(3!3!3!) = 860,160 = 8.60E+05. N, M and L also match the instance files in all 24 rows."
+    },
+    {
+      "quote": "Here, M, N, and L rep‐\nresent the total number of jobs, machines, and sequences, respectively.",
+      "where": "Section 2, page 380",
+      "note": "Swapped and mislabelled: the instance files give Kacem 1 as 4 jobs on 5 machines and Table 1 prints N = 4, M = 5, so N is jobs and M is machines; and Eq. 1 defines L as the total number of operations, which is also the x-axis label of Fig. 1, not sequences."
+    },
+    {
+      "quote": "%Δ",
+      "where": "Section 4, page 386 (Eq. 12)",
+      "note": "Eq. 12 is (Reference - Achieved)/Reference x 100, read on the rendered page. Recomputed every one of the 55 printed deviations in Table 4 and all agree to 0.1, e.g. MFJS10 vs HTS/TS (1404-1238)/1404 = 11.82 -> 11.8. The five column means also agree when averaged over the 20 Fattahi instances: 93.1/20 = 4.66 -> 4.7, 84.0/20 = 4.2, 5.4/20 = 0.27 -> 0.3, 5.5/20 = 0.28 -> 0.3."
+    },
+    {
+      "quote": "Fig. 9 Gantt chart for MFJS 8",
+      "where": "Figure 9 caption, page 386",
+      "note": "Read the 36 bars off the rendered page, took the machine assignment and per-machine order from them, and rescheduled them against the real MFJS8 processing times: every assignment is a legal candidate machine, no precedence or machine conflict, and the makespan comes out at exactly 884, the value printed in Table 4 and marked X: 300, Y: 884 in Fig. 6."
+    },
+    {
+      "quote": "It is remarkable that the similar algorithm without the proposed diversification technique does not perform to produce comparable results and retains trapped in local minima as obvious from Fig. 6. Similar behavior can be observed for MFJS2, MFJS 4, MFJS5 and MFJS6 as shown in Fig. 7 and Fig. 8.",
+      "where": "Section 4, page 384",
+      "note": "Fig. 6 is the only figure with a without-the-technique curve (Min Cmax (GA) flat near 975 against 884 for R-GA). Figs. 7 and 8 plot only Avg Cmax and Min Cmax of the proposed algorithm, so the four further instances are not a with/without comparison."
+    },
+    {
+      "quote": "The algorithm was run on a Pentium Core i7 with 4GB RAM and experimental results are compared with known benchmark problems of Kacem [21] and Fattahi [30].",
+      "where": "Section 4, page 384",
+      "note": "This is the whole experimental protocol: no computing times, no number of repetitions, and no best/average/worst or statistical test for a stochastic algorithm, so the comparison in Table 4 is single-value."
+    },
+    {
+      "quote": "This depiction of problem complexity has not been attempted before.",
+      "where": "Section 2, page 380",
+      "note": "Priority claim with no citation behind it. Searches for earlier per-instance search-space counts for these benchmarks returned nothing, but the count itself is an elementary multiset permutation times a product of machine options."
+    },
+    {
+      "quote": "A user‐friendly software is developed in this work which requires mini‐\nmum input from the user and can be used in other similar optimization applications.",
+      "where": "Section 5, page 387",
+      "note": "No availability statement, repository or contact route for this software anywhere in the paper; the only URL in the whole paper is reference [36], which still returns the instance document."
+    },
+    {
+      "quote": "Fig. 4 shows the convergence pattern for MFJS8.",
+      "where": "Section 4, page 384",
+      "note": "Fig. 4 is the improved precedence order crossover on page 383; the convergence pattern for MFJS8 is Fig. 6 on page 385."
+    },
+    {
+      "quote": "the search space of well‐known benchmark problems is addressed qualitatively by\nproposing a chromosome‐based formulation",
+      "where": "Section 5, page 387",
+      "note": "The abstract calls the same work a quantitative evaluation of the search space, and Table 1 is numeric, so qualitatively here contradicts the rest of the paper."
+    },
+    {
+      "quote": "doi: 10.1111/itor12199",
+      "where": "Reference [18], page 388",
+      "note": "Does not resolve in Crossref; the work exists under 10.1111/itor.12199 (International Transactions in Operational Research, 2015), so a dot is missing. The other nine DOIs looked up all resolve to the cited work."
+    }
+  ],
+  "looked_at": "The PDF in hand was the journal's four-page abstract-and-references file, so I fetched the full 13-page article from the journal's own open archive and read all of it; equations, both tables of figures and the Gantt chart were read on pages rendered as images, because the equations do not extract as text. Recomputed all 24 rows of Table 1 (N, M, L and the search-space size) from the public Kacem and Fattahi instance files using the paper's Eq. 9; recomputed all 55 percentage deviations and the five column means of Table 4; rebuilt the MFJS8 schedule drawn in Fig. 9 from the real instance data and got makespan 884. Searched 8 distinctive sentences in Europe PMC open-access full text and Crossref, with no match found; Europe PMC covers open-access full text only, so this is not proof the text is original. Looked up 10 reference DOIs (9 resolve, 1 has a typo and resolves once corrected) and checked the paper for a retraction (none). Tried the only URL in the paper (reference [36], 200, PDF). Ran 6 related-work searches over Crossref, Europe PMC and arXiv. Used no WebSearch calls. Not checked: whether the competitor makespans in Table 4 were copied correctly from the paywalled sources, except the CP column, which matches the cited open document exactly.",
+  "agent": "claude-opus-5-5",
+  "date": "2027-01-01",
+  "picked": "chosen"
+}

@@ -1,0 +1,98 @@
+{
+  "paper": "W4388201413",
+  "check": "usefulness",
+  "result": "scored",
+  "summary": "Gives an Ecore metamodel of a smartphone-centric IoT gateway, drawn in Sirius and passed through Acceleo to emit Java class skeletons (Figures 3-6). The testing platform of the title is not built: no test case is generated or run, and no defect, coverage, effort or performance number is measured. The only figures, 10-15% and 10-20%, are stated as expected and pointed at Table 3, which holds no numbers. Nothing is shared. The architecture, the requirements list and the phone in Table 2 restate Aloi et al. 2016, which is not in the reference list.",
+  "tests": {
+    "new": {
+      "answer": "no",
+      "why": "The gateway, its CCMB blocks and the Galaxy S4 used to evaluate it come from Aloi et al. 2016, absent from the reference list, and Aloi et al. 2017, cited only inside a lumped [31-33]; what is added is Ecore, Sirius and Acceleo tooling already applied to IoT by Sosa-Reyna et al. [12] and Barriga et al. [6], and the outcome, empty generated Java classes, is what Acceleo does."
+    },
+    "matters": {
+      "answer": "partly",
+      "why": "IoT gateway developers and industrial integrators are a plausible audience and the paper cites Bain and Gartner on interoperability being their main hurdle, but what is delivered, one class diagram and generated class skeletons with empty method bodies, is too narrow to change what any of them do."
+    },
+    "proven": {
+      "answer": "no",
+      "why": "The main claim is an approach that automates test case creation and performance assessment and that improves defect detection, coverage, effort and reliability, yet not one test case is generated or run anywhere in the paper and none of those four things is measured; the only quantities given are introduced as expected and foreseen."
+    },
+    "open": {
+      "answer": "no",
+      "why": "The paper states Data Availability Statement: Not applicable, contains no link of any kind, and shares neither the Ecore metamodel, the Sirius configuration, the Acceleo MTL templates, the generated Java nor the Android gateway application, which are shown only as screenshots."
+    },
+    "clean": {
+      "answer": "partly",
+      "why": "Several citation numbers point at unrelated entries in the reference list, Table 1 and the text give different numbers for one claim, the conclusion says system update time where Section 4.6 says system uptime, and Table 2 repeats an earlier paper's specification table without credit; but no number can be shown to be impossible, 11 of 14 references were found, and there is no retraction."
+    }
+  },
+  "evidence": [
+    {
+      "quote": "This paper proposes a metamodeling-based interoperability and integration testing approach for IoT systems that automates the creation of test cases and the assessment of system performance by utilizing formal models to reflect the behavior and interactions of IoT systems.",
+      "where": "Abstract, page 1",
+      "note": "The main claim. Sections 4.1 to 4.5 show a metamodel, a Sirius screenshot, an MTL template and generated Java classes. No test case is created or executed, and system performance is never assessed."
+    },
+    {
+      "quote": "Model-driven ... IoT testing improves defect detection, expands test coverage, decreases testing effort, and increases ... system reliability.",
+      "where": "Abstract, page 1",
+      "note": "Defect detection, test coverage, testing effort and reliability are not measured anywhere in the paper. The sentence runs across lines that the citation sidebar interrupts in the extracted text, so it is given here in parts."
+    },
+    {
+      "quote": "The implementation of the proposed meta-modeling approach is considered from several qualitative and quantitative aspects, as shown in Table 3.",
+      "where": "Section 4.6, page 17",
+      "note": "Table 3, on page 18, is five rows of prose comparing model-driven development with other techniques. It contains no number at all, so the quantitative aspects have no stated source."
+    },
+    {
+      "quote": "A 10% to 20% improvement in latency is expected by employing a meta-modeling approach compared to techniques used for IoT development.",
+      "where": "Section 4.6, page 18",
+      "note": "No latency is measured in the paper. The word expected, and foreseen in the next sentence, mark this as a projection rather than a result."
+    },
+    {
+      "quote": "The proposed meta-modeling approach is expected to improve the system update time by 10% to 15% using redundant strategies and latency by 10% to 20% compared to other approaches used for IoT development.",
+      "where": "Section 5.1, page 19",
+      "note": "Section 4.6 on page 18 gives the same 10% to 15% for system uptime, not system update time, so the two places name different quantities for one headline figure."
+    },
+    {
+      "quote": "This study adopts a formal approach to gauge the effect of developers’ comprehension by improving an IoT link.",
+      "where": "Section 1 Introduction, page 2",
+      "note": "No study involving developers, no comprehension measure and no participants appear anywhere in the paper."
+    },
+    {
+      "quote": "Data Availability Statement: Not applicable.",
+      "where": "Back matter, page 19",
+      "note": "A search of the full text for http, github, repository and supplement returns no data or code link. The metamodel, Sirius configuration, MTL templates, generated Java and Android application are shown only as figures."
+    },
+    {
+      "quote": "the smart home. A Samsung Galaxy S4 smartphone was used in this study with the specifications listed in Table 2.",
+      "where": "Section 4.5, page 16, with Table 2",
+      "source_url": "https://conferences.computer.org/iotDI/prev/2016/papers/9948a259.pdf",
+      "source_quote": "Samsung Galaxy S4 | CPU Quad-Core 1.9GHz | RAM 2GB | Battery 2600mAh | Operating System Android 4.2.2 Jelly Bean",
+      "note": "Table 2 gives Quad-Core 1.9, 2 GB, 2600 mAH, Android 4.2.2, which is the Galaxy S4 column of Table I of Aloi et al., A Mobile Multi-Technology Gateway to Enable IoT Interoperability, IEEE IoTDI 2016, pages 259-264. That paper is not in the reference list. Read in the rendered page 16 and in the source PDF."
+    },
+    {
+      "quote": "Multi-communication technology: Communication between different technologies shall be interoperable by using standards.",
+      "where": "Section 3.1, page 10",
+      "source_url": "https://doi.org/10.1016/j.jnca.2016.10.013",
+      "source_quote": "Requirements for opportunistic mobile gateways are defined, including multi-communication technology, multi-protocol interaction, bi-directional information exchange, physical mobility, and co-located transient service execution.",
+      "note": "All five items of Section 3.1, in the same order, are the requirements of Aloi et al. 2017, which Section 3.1 does not cite; the entry appears only inside a lumped [31-33] on page 6. Checked by word-run comparison against the 2016 paper: the longest shared run of words is ten, inside a shared reference title, so this is a restatement rather than copied sentences."
+    },
+    {
+      "quote": "The IEEE standard definition of interoperability is “The ability of two or more systems or components to exchange information and to use the information that has been exchanged” [1].",
+      "where": "Section 2, page 3",
+      "note": "Reference 1 is Lund, MacGillivray, Turner and Morales, an IDC market forecast report, not an IEEE standard."
+    },
+    {
+      "quote": "Royce [3] introduced the initial IS development method, commonly called the waterfall methodology. Subsequently, several other established methodologies emerged, including the spiral [4], rapid prototyping (RP) [3], and agile methodologies.",
+      "where": "Section 2, page 3",
+      "note": "Reference 3 is Pramudianto et al., IoT Link: An Internet of Things Prototyping Toolkit, and reference 4 is Sueren et al., PatrIoT. Neither is by Royce and neither is about the waterfall, spiral or rapid prototyping methods. Reference 3 is also the one given for the Mirai botnet on the same page, while the Mirai row of Table 1 on page 7 gives reference 5."
+    },
+    {
+      "quote": "Black et al. [18] introduced a hub-based approach to enhance interoperability within the IoT paradigm.",
+      "where": "Section 2, page 5",
+      "note": "Reference 18 is Bellavista and Zanni on MQTT and CoAP scalability. The hub-based approach is Blackstock and Lea, reference 26. The next sentence attributes the mobile hub to Talavera et al. [19], where reference 19 is Hatzivasilis et al. and Talavera et al. is reference 40."
+    }
+  ],
+  "looked_at": "All 21 pages of the PDF text, with pages 9, 13, 14, 15 and 16 also rendered and read as images for Figures 3 to 7 and Tables 1 to 3; 8 distinctive sentences searched in Europe PMC open-access full text and Crossref, with no match outside this paper; 14 references looked up in Crossref and arXiv, 11 found, the 4 not found being an IDC market report, a Control Engineering trade item, a Transactions on IoT and Cloud Computing paper and an IJSR paper, none of which those indexes cover; a Crossref and Europe PMC retraction check on the DOI, which is clean; the full text searched for data or code links, of which there are none to try; the closest earlier work read, including the full PDF of Aloi et al. IoTDI 2016 and a word-run comparison against it, plus the records for Aloi et al. 2017, Sosa-Reyna et al. 2018 and Barriga et al. 2023. Limits: Europe PMC indexes open-access full text only, so the empty matching-text result is not proof of originality, and the two Aloi journal and conference abstracts at Semantic Scholar were withheld by the publisher, so the 2017 requirements list was confirmed from one web search rather than from the article itself.",
+  "agent": "claude-opus-5-5",
+  "date": "2027-01-01",
+  "picked": "chosen"
+}

@@ -1,0 +1,104 @@
+{
+  "paper": "W4302299573",
+  "check": "usefulness",
+  "result": "scored",
+  "summary": "Gives a COMSOL map of Nusselt number, temperature change and skin friction for water-alumina in a vertical annulus with a rotating inner cylinder and a slip outer wall; the 10-23% skin-friction drop with rotation reproduces from Table 5. The turning point at a volume fraction of 0.2 was never simulated, Table 1 and Tables 3-5 disagree on which fractions were run, the boundary conditions and conclusion put the hot wall on the outer cylinder while the abstract and Figure 1 put it on the inner, and no data or code is shared.",
+  "tests": {
+    "new": {
+      "answer": "partly",
+      "why": "The closest earlier work covers the method and the trends: Gorjaei et al. 2018 (cited, ref 20) on Al2O3-water forced convection in a three-dimensional annulus, Ho et al. 1992 (10.1115/1.2911290) and Ali and Zeitoun 2018 (10.1002/htj.21387) on annuli with a rotating cylinder. The slip outer wall and the aspect-ratio sweep add new numbers, but the last two papers are not cited."
+    },
+    "matters": {
+      "answer": "partly",
+      "why": "Heat exchangers, thermal storage systems and solar collectors are named in the opening lines, so the audience is plausible, but nothing in the paper or its references shows that group asked for this result, and the annulus radii are never given in metres, so the map cannot be carried to a real geometry without guessing the length scale."
+    },
+    "proven": {
+      "answer": "partly",
+      "why": "Table 5 does carry the 10-23% skin-friction claim: recomputing from its own values at a volume fraction of 0.001 gives 10.1% at aspect ratio 0.4 and 21.9% at 0.6. But the headline turning point at 0.2 was never simulated (Tables 3-5 report only 0.001, 0.01, 0.1 and 0.9), the rise below it is not linear in Table 3, and the Table 2 validation spans 62 to 210 against a present-work value of 171."
+    },
+    "open": {
+      "answer": "no",
+      "why": "The only availability statement sends readers to the corresponding author on request. There is no data link, no code, no COMSOL model file and no supplementary material, and the absolute radii needed to rebuild the geometry are never stated."
+    },
+    "clean": {
+      "answer": "no",
+      "why": "Table 1 and Tables 3-5 disagree on which volume fractions were run, and the boundary conditions and the conclusion put the hot wall on the outer cylinder while the abstract, the problem formulation and Figure 1 put it on the inner. Eight sentences were searched with no matching text found, ten of twelve references were located, and there is no retraction notice."
+    }
+  },
+  "evidence": [
+    {
+      "quote": "It was found that the average Nusselt number at the middle of the annular increases before the volume fraction of 0.2 and then decreases for all values of the volume fraction for a fixed rotation of the inner cylinder.",
+      "where": "Abstract, page 1",
+      "note": "The main claim. No simulation at or near a volume fraction of 0.2 is reported anywhere in the paper."
+    },
+    {
+      "quote": "0.001, 0.01, 0.1, 0.2",
+      "where": "Table 1, row for the volume fraction, page 3",
+      "note": "Table 1 lists 0.2 as the largest volume fraction simulated. Tables 3, 4 and 5 instead report rows for 0.001, 0.01, 0.1 and 0.9, and no row for 0.2. Read on the rendered page 3 as well as in the extracted text."
+    },
+    {
+      "quote": "The nanofluid volume fraction was tested as 0.001, 0.01, 0.1, and 0.9, along with aspect ratios 0.4, 0.5, and 0.6.",
+      "where": "Conclusion, page 12",
+      "note": "Disagrees with Table 1, which gives 0.001, 0.01, 0.1, 0.2. The two lists differ on the one parameter every result in Tables 3 to 5 is indexed by."
+    },
+    {
+      "quote": "At r = R1 : T = Tc",
+      "where": "Boundary conditions, page 6",
+      "note": "The next line reads At r = R2 : T = Th. This puts the cold wall on the inner cylinder R1 and the hot wall on the outer cylinder R2, the opposite of the abstract and of Figure 1, which marks Th = 340 K on the inner cylinder and Tc = 293.15 K on the outer. Read on the rendered page 6, so it is not a text-extraction artefact."
+    },
+    {
+      "quote": "A cold and hot temperature was imposed on the inner and outer cylinders.",
+      "where": "Conclusion, page 12",
+      "note": "The same reversal as the boundary conditions, so the disagreement with the abstract and Figure 1 appears in two separate places rather than once."
+    },
+    {
+      "quote": "the rotating cylinder is kept at a hot temperature, and the outer one is at a cold temperature",
+      "where": "Abstract, page 1",
+      "note": "The problem formulation on page 2 agrees with this and with Figure 1 (Th = 340 K on the inner cylinder), which is what the boundary conditions on page 6 and the conclusion on page 12 contradict."
+    },
+    {
+      "quote": "the nanofluids’ density is decreasing. This may increase skin friction.",
+      "where": "Average skin friction coefficient, page 12",
+      "note": "Table 1 defines the density of the nanofluid as (1-phi)*rho_f + phi*rho_s with rho_f = 997.1 and rho_s = 3970 kg/m3. Recomputing: phi = 0.001 gives 1000.1, phi = 0.1 gives 1294.4, phi = 0.9 gives 3672.7 kg/m3. The density rises with the volume fraction, it does not fall."
+    },
+    {
+      "quote": "Although, we argued that whatever we will be present in the study will have a preciseness of 90%.",
+      "where": "Mesh independent test and validity, page 9",
+      "note": "Table 2 puts the present work at 171.27 against 199.75, 62.381, 68.524 and 210.41 from the four correlations at the same z. Recomputing the correlations at Re = 35,000 and Pr = 5.56 from Table 1 gives 197.3, 61.6, 67.7 and 207.4, so the correlations themselves are reproduced; the present work is 14.3% below the nearest one, and 2.7 times two of the others."
+    },
+    {
+      "quote": "is increasing linearly with the volume fraction when φ < 0.2 and decreasing when φ > 0.2",
+      "where": "Conclusion, first bullet, page 13",
+      "note": "Table 3 at aspect ratio 0.4 and omega = 1 gives 222.3397, 223.5791 and 261.9765 for volume fractions 0.001, 0.01 and 0.1. The slope is 137.7 per unit phi over the first step and 426.7 over the second, so the rise is not linear, and the next simulated point is 0.9, not 0.2."
+    },
+    {
+      "quote": "The datasets used and/or analysed during the current study available from the corresponding author on reason-",
+      "where": "Data availability, page 15",
+      "note": "The sentence ends 'able request' on the next line. This is the whole availability statement; no URL, repository, code or model file appears anywhere in the paper."
+    },
+    {
+      "quote": "With increased rotation, the skin friction decreases significantly by about 10–23%",
+      "where": "Conclusion, fifth bullet, page 14",
+      "note": "This one checks out. Table 5 at a volume fraction of 0.001 goes from 6.70E-05 at omega = 1 to 6.02E-05 at omega = 4 for aspect ratio 0.4, a drop of 10.1%, and from 6.85E-05 to 5.35E-05 for aspect ratio 0.6, a drop of 21.9%."
+    },
+    {
+      "quote": "the axial direction with different correlations accessible in the ­ literature35–38",
+      "where": "Mesh independent test and validity, page 9",
+      "note": "Table 2 and the introduction both attribute the four correlations to references 40 to 43 (Dittus and Boelter, Wang and Peng, Novianto et al., Bejan). References 35 to 38 are different papers. A secondary slip in the numbering."
+    },
+    {
+      "quote": "Heat capacity of water at constant pressure",
+      "where": "Table 1, page 3",
+      "note": "The value beside it is 4179 [J/(mol K)]. 4179 is the specific heat of water per kilogram, not per mole; the same unit is given for alumina at 765. The heat capacitance row uses rho*cp, which only works per kilogram, so the units label is a slip and the arithmetic is unaffected."
+    },
+    {
+      "quote": "Thermal expansion of water",
+      "where": "Table 1, page 3",
+      "note": "This description is given twice, once for the water coefficient 21E-5 and once for the alumina coefficient 0.85E-5. The second should describe alumina."
+    }
+  ],
+  "looked_at": "Full text, all five tables, the reference list and the rendered PDF pages 3 and 6 for Table 1, Table 2, the governing equations and the boundary conditions. Recalculated in Python: nanofluid density, viscosity, thermal conductivity and Prandtl number from the Table 1 models at every volume fraction; the four Nusselt correlations of Table 2 at Re = 35,000; ten percentage entries of Table 3, five differences of Table 4 and five percentage entries of Table 5; the 10-23% skin-friction drop. Eight distinctive sentences searched in Crossref and Europe PMC open-access full text, all returning only this paper, with no matching text found; Europe PMC indexes open-access full text only, so that is not proof of originality, and WebSearch was not used. Twelve references looked up in Crossref: ten found; the two not found are Jakob and Rees 1941 and Monrad 1942 in Trans. AIChE, which with the 1940 Michigan thesis, the TEMA standards and Dittus and Boelter 1930 are pre-indexing items, so none is counted as missing. Crossref update-to and Europe PMC checked for a retraction: none. Searched for the closest earlier work and confirmed three candidates by DOI. No data or code link exists to try.",
+  "agent": "claude-opus-5-5",
+  "date": "2027-01-01",
+  "picked": "chosen"
+}

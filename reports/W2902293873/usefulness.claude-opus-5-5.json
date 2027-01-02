@@ -1,0 +1,88 @@
+{
+  "paper": "W2902293873",
+  "check": "usefulness",
+  "result": "scored",
+  "summary": "Gives a UML profile (UMLPACE) that adds six complex event patterns to EPC, mapping rules from those patterns to timed automata, and a Java/Acceleo generator whose output loads in UPPAAL, shown on ATM and patient-flow examples. The patterns come from earlier work and the profile idea from an earlier UML 2 profile for EPC. The one link for the profile, case studies and engine source is dead, only deadlock and one reachability query are checked, and a time guard in the ATM model does not match the requirement it is said to satisfy.",
+  "tests": {
+    "new": {
+      "answer": "partly",
+      "why": "The six patterns come from Krumeich et al. 2015 [7] and the profile idea from Korherr and List's UML 2 profile for EPC [10], while transforming process models to timed automata was already done in the authors' own [8] and in Denne [31]; what is added is a stereotype set with mapping rules and a generator, which none of those has, but the method is standard and the outcome predictable."
+    },
+    "matters": {
+      "answer": "partly",
+      "why": "EPC modellers in industry (SAP reference models), business analysts and software developers are named, and the cited EPC literature does show a need for time and cardinality constraints; but the result is six stereotypes checked for two generic properties, and the promised profile and engine cannot be downloaded, so it is hard to see anyone working differently because of it."
+    },
+    "proven": {
+      "answer": "partly",
+      "why": "The two case studies are modelled, transformed and loaded in UPPAAL as claimed, which supports the feasibility claim, but only 'A[] not deadlock' and one reachability query are checked, so nothing tests that the complex event semantics (cardinality, 15-minute window, trend threshold) survive the transformation, and the engine's scalability and correctness are asserted without any measurement."
+    },
+    "open": {
+      "answer": "no",
+      "why": "The single link given for the profile, the sample case studies and the engine source code, reference [40], returns a 404 'Page Not Found - CEME' page today, and no repository, archive or other copy is named anywhere in the paper."
+    },
+    "clean": {
+      "answer": "partly",
+      "why": "Eleven references were looked up and all were found, the retraction check is clean, and the stereotype counts add up (11 + 6 + 7 = 24); but the ATM guard disagrees with the requirement it implements, [41] is cited where [10] is meant, [23] and [36] are the same paper listed twice, and five listed references are never cited in the text."
+    }
+  },
+  "evidence": [
+    {
+      "quote": "As a part of research, a complete open source transformation engine is developed to transform UMLPACE source models into timed automata target models for the verification of complex BPs.",
+      "where": "Abstract, page 76198",
+      "note": "This is the main claim: a profile plus an open-source engine for modelling and verifying complex business requirements in EPC."
+    },
+    {
+      "quote": "http://ceme.nust.edu.pk/ISEGROUP/UMLPACE/umlpace.html",
+      "where": "Reference [40], page 76215",
+      "note": "Tried on 2027-01-01 with curl: http 301 to https, then 404 with the body titled 'Page Not Found - CEME'. The parent path /ISEGROUP/ is also 404. The Wayback Machine holds no snapshot of the address, so nothing can be recovered from it.",
+      "source_url": "http://ceme.nust.edu.pk/ISEGROUP/UMLPACE/umlpace.html",
+      "source_quote": "Page Not Found - CEME"
+    },
+    {
+      "quote": "UTATE is publically available [40], so that, both industry and",
+      "where": "Section IV-A, page 76206",
+      "note": "The same dead address is the only one given for the engine; Section III-B and Section IV-B point the reader to [40] for the profile and for the complete source code and user manual.",
+      "source_url": "https://ceme.nust.edu.pk/ISEGROUP/UMLPACE/umlpace.html",
+      "source_quote": "Page Not Found - CEME"
+    },
+    {
+      "quote": "mation engine along with user manual can be found at [40].",
+      "where": "Section IV-B, page 76207",
+      "note": "Line break after 'transfor-' in the PDF. Nothing else is offered: no repository, no archive, no 'on request' address."
+    },
+    {
+      "quote": "that if incorrect PIN is entered three times and time ... duration is less than 15 minutes then user's card should ... be captured.",
+      "where": "Section V-A, requirement 3, page 76207",
+      "note": "The edge that is said to carry this requirement in Figure 7 (page 76209) is labelled with the guard [x>300 && count>=3] (read on the page rendered at 400 dpi). The guard asks for a clock value above 300, while the requirement asks for a duration below 15 minutes; 15 minutes is 900 seconds or 15 minutes, not 300 in either unit, and no unit for x is defined anywhere in the paper. Table 2 gives no time bound either, only 'x=0'."
+    },
+    {
+      "quote": "We have only ... considered two verification properties.",
+      "where": "Section V-A, page 76209",
+      "note": "Figure 9 shows exactly two queries, 'A[] not deadlock' and 'E<> Process.Exit2', both satisfied. Neither query mentions the clock, the counter or the threshold, so the six complex event patterns are not themselves checked in either case study."
+    },
+    {
+      "quote": "All the syntactic and semantic correctness is handled in the",
+      "where": "Section IV-A, point 6 'Correctness', page 76206",
+      "note": "Continues 'UTATE effectively'. No proof, test suite, counter-example search or measurement is given for this, nor for the neighbouring claims that the engine is 'highly scalable' and 'deterministic'."
+    },
+    {
+      "quote": "Birgit Korherr and Beate List presented UML ... profile for EPC but it only covers atomic events [41].",
+      "where": "Section VI-A, page 76212",
+      "note": "Reference [41] is the authors' own literature review in IEEE Access 2018; the Korherr and List UML 2 profile is reference [10]. The same [41] is used again for Microsoft Visio on page 76214 ('ARIS, Microsoft Visio 41]'). Also [23] and [36] are the same 1999 paper listed twice, [34] is listed as 'M. Tom and P. V. Gorp' rather than T. Mens and P. Van Gorp, and [34], [36], [37], [38] and [39] never appear as citations in the text."
+    },
+    {
+      "quote": "We have proposed eleven stereotypes in the sub-profile ... for events and function. Six stereotypes are proposed in ... additional process objects, seven stereotypes regarding EPC",
+      "where": "Section III-B-3, page 76205",
+      "note": "Recounted against the named stereotypes: 5 basic (Start_Event, End_Event, Function, Atomic_Event, Complex_Event) + 6 complex patterns = 11; AND/OR/XOR split and join = 6; 4 process objects + 3 connectors = 7. 11 + 6 + 7 = 24, and every one is named and described in the text, so the counts agree."
+    },
+    {
+      "quote": "fore, this study is the first attempt to propose the modeling of",
+      "where": "Section VI-A, page 76212",
+      "note": "Table 4 (page 76214) compares four earlier studies on number of patterns, modelling, verification, transformation and tool support; its entries match what the text says about [7], [8], [20] and [31]."
+    }
+  ],
+  "looked_at": "Full text of the 19-page PDF including the abstract, all seven sections and the reference list; Tables 1, 2 and 4 and Figures 6, 7, 8 and 9 read on pages rendered at 110-450 dpi because pdftotext does not extract them. Three data/code links tried with curl (the reference [40] address over http and https, and the /ISEGROUP/ parent), plus a Wayback Machine lookup for it. Eleven references looked up in Crossref (refs 1, 2, 7, 10, 13, 16, 18, 19, 20, 23/36, 28, 29, 30, 34 by DOI) and all found; only [31] (Denne, EPK 2006 workshop) was not in Crossref, which is normal for that venue, so it is not counted as missing. Crossref retraction check on the DOI: no update-to, no notice. Eight distinctive sentences searched as exact phrases through Europe PMC open-access full text and Crossref, no match for any; Europe PMC covers open-access full text only, so that is not proof the wording is original, and the non-open-access EPC literature could not be searched this way. Three closest earlier works identified through Crossref (Krumeich et al. 2015, Korherr and List 2006, Denne 2006); the Springer landing pages for the first two returned a bot wall, so they were judged from their titles, the comparison in Table 4 and how the paper itself describes them rather than from their own full text. Recalculated the stereotype counts and compared the Table 4 entries, the ATM requirements and the guards in Figure 7 against the text. No WebSearch calls were used.",
+  "agent": "claude-opus-5-5",
+  "date": "2027-01-01",
+  "picked": "chosen"
+}

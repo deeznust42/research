@@ -1,0 +1,105 @@
+{
+  "paper": "W4409251011",
+  "check": "usefulness",
+  "result": "scored",
+  "summary": "Gives a six-node triangular inverse crack-tip shell element (iTS6) that rebuilds full-field displacements and stress intensity factors for cracked plates and shells, checked on four benchmarks with synthetic strain data; the curved-shell cases (pinched cylinder, cracked pressurised cylinder) are the new part. Two earlier inverse crack-tip elements by overlapping author groups are not cited, and the cracked-bar case and the whole sensor-placement study repeat the 2024 one number for number. Nothing is shared: data only on request, and the efficiency and real-time claims are never timed.",
+  "tests": {
+    "new": {
+      "answer": "partly",
+      "why": "The two closest papers already give an inverse crack-tip element with SIF computation (Li, Oterkus and Oterkus, Ocean Eng. 2023; Khalid et al., Int. J. Mech. Syst. Dyn. 2024, the same six-node triangle plus the same sensor-optimisation study) and neither is cited; what is added is the shell version with membrane, bending and shear, and the two curved-shell cases."
+    },
+    "matters": {
+      "answer": "yes",
+      "why": "The iFEM shape-sensing community the paper cites builds directly on new inverse elements (Tessler's iMIN3, Kefal's iQS4 and iCS8 for marine and offshore hulls), and a crack-tip element for curved shells is what that line of work needs to monitor cracked pressurised cylinders and fuselage skins."
+    },
+    "proven": {
+      "answer": "partly",
+      "why": "The accuracy claim is carried by the four cases, and the numbers I could redo come out right (the handbook K_I of 2632 and the 3.88% and 5.52% pinched-cylinder errors reproduce exactly), but every strain input is synthetic data taken from the same FEM model used as the reference, and the abstract's computationally efficient and real-time claims rest on no timing anywhere in the paper."
+    },
+    "open": {
+      "answer": "no",
+      "why": "The only statement about materials is that data will be made available on request; there is no code, mesh, solver or design-of-experiments dataset, and Case III never gives the bar's thickness, which is needed before its stress intensity factors can be recomputed."
+    },
+    "clean": {
+      "answer": "partly",
+      "why": "Small slips only: the FEM mesh is 256 elements in the text and 224 in Table 1, the Case I errors of 0.93% and 2.32% recompute as 0.85% and 2.24% against the stated analytical 9.025 mm, Eq. (60) uses a and b the opposite way round from the text that defines them, and Table 3 is captioned Case III; twelve references checked out and there is no retraction."
+    }
+  },
+  "evidence": [
+    {
+      "quote": "For dense and sparse sensor arrangements, the shape sensing profiles and stress intensity factor (SIF) are computed accurately, validating the proposed inverse formulation and successfully extending the application of iFEM in computational fracture mechanics.",
+      "where": "Section 4 Conclusion, page 29",
+      "note": "The main claim. It is supported for the four numerical cases, all driven by synthetic strain data from the reference FEM model."
+    },
+    {
+      "quote": "Data will be made available on request.",
+      "where": "Data availability, page 29",
+      "note": "The only statement about materials; no data, code or mesh link appears anywhere in the paper."
+    },
+    {
+      "quote": "Although numerous inverse elements are available for shape sensing and SHM applications, traditional inverse elements are inadequate for predicting the structural integrity of plate and shell structures with preexisting cracks. These elements cannot accurately capture the required strain singularity at the crack tip.",
+      "where": "Section 1 Introduction, page 2",
+      "note": "An inverse crack-tip element that captures the crack-tip singularity and returns SIFs was published in 2023 by a group sharing two of these authors. It is not in the reference list.",
+      "source_url": "https://strathprints.strath.ac.uk/87220/7/Li-etal-OE-2023-A_two-dimensional-inverse-crack-tip-element-for-shape-sensing-and-structural-health-monitoring.pdf",
+      "source_quote": "current iFEM formulation is not suitable for marine structures having pre-existing cracks due to stress singularities at the crack tip. In this study, a two-dimensional inverse crack tip element formulation is presented."
+    },
+    {
+      "quote": "This aspect of sensor optimization has yet to be thoroughly explored in the existing literature for the health assessment of engineering structures with preexisting cracks.",
+      "where": "Section 1 Introduction, page 2",
+      "note": "The same first author published the same sensor-placement study in 2024, with a six-node triangular in-plane inverse crack-tip element. That paper is not cited here.",
+      "source_url": "https://strathprints.strath.ac.uk/91309/7/Khalid-etal-IJMSD-2024-Structural-health-monitoring-of-precracked-structures-using-an-in-plane-inverse.pdf",
+      "source_quote": "The study also explores the variational least squares method for optimal sensor placement within the inverse element domain, ensuring accurate shape‐sensing and SIF computations with fewer onboard strain sensors."
+    },
+    {
+      "quote": "The desirability analysis illustrates the identification of a candidate solution for optimal sensor placement at (𝜉 𝑡 , 𝜂 𝑡 ) = (0.484, 0.197) and (𝜉 𝑏 , 𝜂 𝑏 ) = (0.533, 0.173).",
+      "where": "Section 3.2.1 Case III, page 23",
+      "note": "The 2024 paper reports the same coordinates, the same RMSE values (0.3738, 0.6118, 2.9709, 21.705) and the same Case errors (1.68, 0.10, 3.63, 1.73 dense; 3.17, 2.27, 2.43, 7.37 sparse), so Case III and the sensor study here are the earlier result.",
+      "source_url": "https://strathprints.strath.ac.uk/91309/7/Khalid-etal-IJMSD-2024-Structural-health-monitoring-of-precracked-structures-using-an-in-plane-inverse.pdf",
+      "source_quote": "identifies a candidate solution for optimal sensor placement at (ξ t, ηt ) = (0.484, 0.197) and (ξ b, ηb) = (0.533, 0.173)."
+    },
+    {
+      "quote": "The proposed inverse formulation is computationally efficient and integrates seamlessly with the established iFEM framework for Structural Health Monitoring (SHM) of shell structures with preexisting cracks",
+      "where": "Section 4 Conclusion, page 29",
+      "note": "No solution time, operation count or comparison against another element appears anywhere, so efficiency and the real-time claim of the abstract are asserted rather than measured."
+    },
+    {
+      "quote": "First, a high-fidelity FEM analysis is performed using an in-house solver with a structured mesh of 256 uniformly distributed triangular elements.",
+      "where": "Section 3.1.1 Case I, page 15",
+      "note": "Table 1 gives 224 elements for the same FEM reference run of Case I. 256 and 224 cannot both be the mesh."
+    },
+    {
+      "quote": "FEM                224                           1.632 mm             9.053 mm",
+      "where": "Table 1, page 18",
+      "note": "The element count that disagrees with the 256 stated in the text for the same run."
+    },
+    {
+      "quote": "The errors are 0.93% and 2.32% for dense and sparse iFEM analyses (as shown in Fig. 9b and c), ... respectively, when compared to the analytical results.",
+      "where": "Section 3.1.1 Case I, pages 15 to 16",
+      "note": "With the paper's own numbers: (9.025 - 8.948)/9.025 = 0.85% and (9.025 - 8.823)/9.025 = 2.24%. Against the FEM value 9.053 they are 1.16% and 2.54%. Both quoted errors correspond to a reference of 9.032 mm, which the paper never reports."
+    },
+    {
+      "quote": "According to the elasticity solution, the maximum lateral displacement at the upper corner of the free edge beam is given as:",
+      "where": "Section 3.1.1 Case I, page 15",
+      "note": "Eq. (60) is 4Pb^3/(Eta^3) + 2(4+5v)Pb/(4Eta) = 9.025 mm, but the text just above sets a = 1.2192 m as the length and b = 0.3048 m as the width. With those definitions the formula gives 0.024 mm. Swapping a and b, as Fig. 8 labels them, gives 8.670 + 0.356 = 9.026 mm, so the printed value is right and the symbols are not. Read the equation on the rendered page 15."
+    },
+    {
+      "quote": "The requirement of strain singularity can be achieved if the determinant of Jacobian is equal to zero for given nodal coordinates, which leads to",
+      "where": "Section 2.6, page 7, below Eq. (30)",
+      "note": "The sentence ends with the inverse Jacobian equal to zero, while the paragraph above states the singularity must arise from the inverse Jacobian, which needs it unbounded, not zero. Checked on the rendered page 8 of the PDF, so it is not a conversion artefact. The conclusion drawn from it is still right: the determinant 2(1 - eta_i)^2 of Eq. (30) vanishes only at node 3."
+    },
+    {
+      "quote": "Analysis details of Case - III.",
+      "where": "Table 3 caption, page 28",
+      "note": "Table 3 reports Case IV, the pressurised cracked cylinder; Table 2 on page 25 carries the same caption. The Case III section likewise says the successful numerical validation of Case II."
+    },
+    {
+      "quote": "Consider a rectangular bar with a length of 𝑙 = 6 m and a width of 𝑤 = 1 m, having a preexisting crack of length 𝑎 = 𝑤∕2",
+      "where": "Section 3.2.1 Case III, page 20",
+      "note": "No thickness is given for this bar anywhere in the paper, and the stress intensity factors of 3.16e7 and 1.70e6 depend on it, so this case cannot be rebuilt from the text as printed. Case I, II and IV all state their thickness."
+    }
+  ],
+  "looked_at": "Full text of the 31-page PDF including all equations, four numerical cases, three tables and figures 1 to 27, with pages 8, 15, 17, 18 and 21 rendered as images to read Eq. (31), Eq. (60), Table 1, Fig. 10d and Fig. 14. Recomputed Eq. (60), the Case I and II error percentages, the handbook K_I of 2632, the Case III and IV error percentages and the Jacobian determinant of Eq. (30) in Python. Nine distinctive sentences searched in Europe PMC full text and Crossref (no matches; Europe PMC holds open-access full text only, so that is not proof of originality). Twelve references looked up in Crossref, all found; Crossref update-to checked, no retraction. Full-text word-by-word comparison against the two closest earlier papers, downloaded from the Strathclyde repository: longest shared run with Khalid et al. 2024 is 27 words, and with Li et al. 2023 only boilerplate. No data or code link exists to try; the DOI resolves. One web search was used to find the 2023 and 2024 prior papers; OpenAlex was not used.",
+  "agent": "claude-opus-5-5",
+  "date": "2027-01-01",
+  "picked": "chosen"
+}

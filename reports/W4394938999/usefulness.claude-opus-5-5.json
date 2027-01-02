@@ -1,0 +1,86 @@
+{
+  "paper": "W4394938999",
+  "check": "usefulness",
+  "result": "scored",
+  "summary": "Pulls together in one place a 53-controller comparison, an OpenFlow version table, a seven-group threat taxonomy and a catalogue of published SDN mitigations. The summary table covers only 42 of the 53 controllers, and its reliability, scalability and consistency marks are asserted with no stated criteria. Table 2 contradicts the paper's own text on which OpenFlow version added egress tables, IPv6 and multi-controller support.",
+  "tests": {
+    "new": {
+      "answer": "partly",
+      "why": "The closest earlier works it cites each cover one half: Zhu et al. [17] compare SDN controllers, Scott-Hayward et al. [33] and Maleh et al. [163] survey SDN threats and mitigations. Joining the two halves and listing more controllers is the addition; Maleh 2022, the nearest competitor, is discussed in the text but left out of the Table 1 gap comparison."
+    },
+    "matters": {
+      "answer": "partly",
+      "why": "Section V-A gives concrete picks for people building SDN testbeds (POX and Floodlight for beginners, ONOS for telco deployments, Ryu for prototyping), so the audience is real. But the audience stated elsewhere is academicians and researchers generally, and no cited evidence of the need is offered."
+    },
+    "proven": {
+      "answer": "partly",
+      "why": "The consolidation does exist and is large. But the abstract claims 53 controllers compared on open source, scalability, consistency, reliability, API and library, while the summary table holds 42 of them, and no criteria, measurements or sources are given for any reliability, scalability or consistency mark."
+    },
+    "open": {
+      "answer": "na",
+      "why": "A literature survey with no data, code or materials of its own; its tables are printed in the open-access PDF. Of ten controller home-page URLs given in the references, six resolved and four did not."
+    },
+    "clean": {
+      "answer": "no",
+      "why": "Table 2 and the paper's own text disagree on three OpenFlow features: egress tables, IPv6 and simultaneous multi-controller connection are marked present in the early versions and absent from the later ones, the reverse of what the text states. Table 3 also differs from the text on NOX-MT and Onix, and covers 42 of the 53 controllers."
+    }
+  },
+  "evidence": [
+    {
+      "quote": "This study provides a comprehensive survey on 53 SDN controllers from different aspects including language, architecture, organization, open source, scalability, consistency, reliability, API used, library, and their description.",
+      "where": "Abstract, page 1",
+      "note": "The main claim. Table 3, the summary table carrying exactly these columns, has 42 rows, not 53."
+    },
+    {
+      "quote": "In December 2014, v 1.5.0 was released in which the Ingress and Egress tables were introduced instead of using the input port.",
+      "where": "Section IV-A-3, page 9",
+      "note": "Table 2 on page 10 marks the Egress Table row as present for V1.0.0, V1.1.0, V1.2.0, V1.3.0 and V1.4.0 and absent for V1.5.0, V1.5.1 and V1.6.0, the reverse of this sentence. Row read on the rendered page 10."
+    },
+    {
+      "quote": "Egress Table",
+      "where": "Table 2, page 10",
+      "note": "The row reads present, present, present, present, present, absent, absent, absent across V1.0.0 to V1.6.0. Marks read on the rendered page 10; the tick and cross glyphs do not survive text extraction."
+    },
+    {
+      "quote": "In December 2011, v 1.2.0 was released with some additional features such as option of multiple controllers been connected to a single switch and the Ipv6 addressing were included.",
+      "where": "Section IV-A-3, page 9",
+      "note": "Table 2 marks both IPv6 Support and Simultaneous communication with multiple controllers as present for V1.0.0 and V1.1.0 and absent for V1.2.0 onward, the reverse of this sentence. Same for Flow Monitoring, marked absent from V1.4.0 on."
+    },
+    {
+      "quote": "A summary of different controllers based on different features is shown in Table 3.",
+      "where": "Section IV-B, page 11",
+      "note": "Table 3 spans pages 12 and 13 and has 19 + 23 = 42 rows. The 11 controllers described in the text but absent from it are Beehive, Floodlight, Helios, Libfluid, Loom, OpenDaylight, POF, Ravel, Ryu, SNAC and ZeroSDN. 42 + 11 = 53."
+    },
+    {
+      "quote": "NOX-MT SDN controller provides better result of reliability, but its performance is limited in consistency and scalability.",
+      "where": "Section IV-B-27, page 16",
+      "note": "The NOX-MT row of Table 3 marks Consistency present. Read on the rendered page 12."
+    },
+    {
+      "quote": "In 2010, Nicira, NTT and Google established an open source SDN controller 'ONIX'.",
+      "where": "Section IV-B-28, page 16",
+      "note": "The Onix row of Table 3 marks Open Source absent. The McNettle entry has the same disagreement: the text calls it an open source controller, the table marks it absent. Read on the rendered page 12."
+    },
+    {
+      "quote": "This resulted in a series of SDN related papers published between the 2000 to 2020.",
+      "where": "Section I, page 2",
+      "note": "Section III states a different search window: \"The search was conducted for articles published between the years 2000 and 2023.\""
+    },
+    {
+      "quote": "TinySDN achieves good results of scalability, but its performance is limited in achieving the goals of scalability and consistency.",
+      "where": "Section IV-B-50, page 19",
+      "note": "The sentence puts scalability on both sides. Table 3 marks TinySDN reliability absent, scalability present, consistency absent."
+    },
+    {
+      "quote": "N. Gude, T. Koponen, J. Pettit, B. Pfaff, M. Casado, N. McKeown, and S. Shenker, \"NOX-MT: Towards an operating system for networks\", ACM SIGCOMM Computer Communication Review, vol. 38, no. 3, pp. 105-110, 2008",
+      "where": "Reference [90], page 35",
+      "note": "Those authors, venue, volume, issue, pages and year belong to \"NOX: Towards an Operating System for Networks\" (10.1145/1384609.1384625), which Crossref returns for both titles. [90] is cited for two different controllers, Beehive in Section IV-B-1 and NOX-MT in Section IV-B-27, so Beehive carries no reference of its own.",
+      "source_url": "https://api.crossref.org/works?query.bibliographic=NOX-MT%3A+Towards+an+operating+system+for+networks",
+      "source_quote": "NOX | ACM SIGCOMM Computer Communication Review | 10.1145/1384609.1384625"
+    }
+  ],
+  "looked_at": "All 37 pages of the full text, with Table 2 (page 10) and Table 3 (pages 12 and 13, which carry no text layer) read as rendered images. Controller counts in Fig. 3, Section IV-B and Table 3 recounted in Python (42 + 11 = 53). Every reliability, scalability and consistency statement in Section IV-B compared against its Table 3 row. 8 distinctive sentences searched in Europe PMC open-access full text and Crossref: no matches, but Europe PMC holds open-access full text only, so this is not proof the passages are original and no subscription text could be searched. 12 references looked up in Crossref and all 12 resolved to an existing work; one, [90], carries a title that does not belong to the work its authors, venue and pages identify. Crossref retraction check on 10.1109/access.2024.3390968: no notice. 10 controller home-page URLs from the references tried with curl: 6 live, 4 dead. Closest earlier work found with a Crossref, Europe PMC and arXiv search. No WebSearch calls were used. The paper has no dataset or code to test.",
+  "agent": "claude-opus-5-5",
+  "date": "2027-01-01",
+  "picked": "chosen"
+}

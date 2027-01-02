@@ -1,0 +1,86 @@
+{
+  "paper": "W4366754172",
+  "check": "usefulness",
+  "result": "scored",
+  "summary": "A validated bvp4c study of a gravity-driven hybrid SWCNT+MWCNT water film on a vertical porous stretching sheet: I reproduced its Table 1 benchmark to five decimals with my own solver. But the same group's 2022 paper already did this problem with single and multi-wall CNTs, so the change is one swapped correlation; thermal stratification in the title and the suction/injection said to be included appear in no equation, parameter or figure; and no data, code or property values are shared.",
+  "tests": {
+    "new": {
+      "answer": "no",
+      "why": "Reference 20 (Maraj et al., Arab. J. Sci. Eng. 2022), sharing two authors, already solved gravity-driven MHD single and multi-wall CNT flow over a vertical thermal sensitive porous sheet with dissipation, Joule heating, radiation and Biot number by bvp4c; here the two nanotube types are mixed into one fluid, and the result (more shear stress, slower flow) follows from the viscosity correlation."
+    },
+    "matters": {
+      "answer": "partly",
+      "why": "Other boundary-layer modellers can reuse the reduced system, and the limiting case is a usable benchmark, but the named users (space vehicle fueling, chemical and environmental engineering) get dimensionless trends only, with no property values or dimensional quantity anyone could act on."
+    },
+    "proven": {
+      "answer": "partly",
+      "why": "The computed results rest on a solver whose limiting case I reproduced independently to five decimals, yet the thermal stratification of the title and the suction/injection said to be in the computational study are in no equation, parameter or figure, and the space vehicle benchmark claim is not examined at all."
+    },
+    "open": {
+      "answer": "partly",
+      "why": "There is no data, code or property table, but the governing equations, the similarity variables and the reduced system are printed in full, and I rebuilt the limiting case from them and matched Table 1."
+    },
+    "clean": {
+      "answer": "partly",
+      "why": "Table 1 reproduces to five decimals and 13 of 14 references looked up exist with no retraction, but the radiative term is subtracted in Eq. (4) and Eq. (8) and added in Eq. (11), the magnetic and buoyancy coefficients in Eq. (10) do not follow from the definitions in Eq. (13), and one reference is listed twice."
+    }
+  },
+  "evidence": [
+    {
+      "quote": "Yet it is quite obvious that the gravity-driven flow of MHD hybrid flow of CNTs based fluid (Containing both single and multiwall carbon nanotubes) has not been given much attention.",
+      "where": "Section 1 Introduction, end of the literature review",
+      "source_url": "https://link.springer.com/article/10.1007/s13369-022-06775-9",
+      "source_quote": "The main focus of this mathematical study is to explore the gravity-driven flow of Carbon (single and multi) nanotubes influenced by applied magnetic field towards a vertical thermal sensitive porous sheet. Moreover, heat transfer of nanofluid flow is explored taking into the account viscous dissipation and joule heating effect.",
+      "note": "That 2022 paper is this paper's reference 20 and shares two authors; it uses the same geometry, the same wall condition, the same bvp4c route and the same assisting and opposing buoyancy cases, and differs in suspending the two nanotube types separately rather than together."
+    },
+    {
+      "quote": "The purpose of the current article is to explore the impact of thermal stratification and medium porosity on gravity-coerced transport of hybrid carbon nanotubes down an upright extending sheet",
+      "where": "Abstract, first sentence",
+      "note": "The words thermal stratification occur only in the title, this sentence and the first line of Section 5. The far-field condition in Eq. (5) sets T to the single constant T0, no stratification parameter appears in Eq. (13) or the Nomenclature, and no figure or table varies one."
+    },
+    {
+      "quote": "Moreover, Fluid suction/Injection phenomena have been included in the computational study as it not only influences the flow and thermal characteristics but due to its occurrence by leakage within the wall which can occur naturally as well or it can be intentional for the purpose of controlling boundary-layer characteristics from the wall.",
+      "where": "Section 1 Introduction, last paragraph",
+      "note": "No suction or injection parameter appears in Eqs. (10) to (13), in the Nomenclature or in any of the 20 figures, and the reduced boundary conditions in Eq. (12) state only the slip condition on f'(0), the Biot condition on theta'(0) and the two far-field conditions, leaving f(0) unstated."
+    },
+    {
+      "quote": "The present study may be a benchmark in study of fueling process in space vehicles and space technology.",
+      "where": "Abstract, last sentence",
+      "note": "Nothing in Sections 2 to 5 treats a fueling process or a space vehicle; the results are dimensionless velocity and temperature profiles and two bar charts."
+    },
+    {
+      "quote": "Table 1 compares present results for local Nusselt number with those of Konishi et al.",
+      "where": "Section 4.3, above Table 1",
+      "note": "I rebuilt this limiting case (1/K = 0, no nanotubes, no buoyancy, M = 0, Ec = 0, no slip, isothermal wall) as f''' + f f'' + (2/3)(1 - f'^2) = 0 with f(0) = f'(0) = 0, f'(inf) = 1 and theta'' + Pr f theta' = 0, in my own Python solver: Nu = 0.296863, 0.477572, 0.719274, 1.106714 at Pr = 0.3, 1.0, 3.0, 10.0, against 0.296874, 0.477558, 0.719279 and 1.10672 in the table, so the solver and the reduced system agree."
+    },
+    {
+      "quote": "According to Ref. [29], we incorporate Rosseland diffusion approximation to express the radiative heat flux as:",
+      "where": "Section 2, before Eq. (7)",
+      "note": "Eq. (7) gives qr as minus (16/3)(sigma*T_inf^3/k*) dT/dy, which on substitution adds to the conduction term; Eq. (4) and Eq. (8) instead multiply the second derivative by minus (16/3)(sigma*T_inf^3/k*), while Eq. (11) adds (4/3)Rd to k_nf/kf. The two forms disagree in sign; Fig. 13, where temperature rises with Rd, follows Eq. (11)."
+    },
+    {
+      "quote": "here buoyancy force because of temperature difference is denoted by",
+      "where": "Section 2, text defining the parameters of Eq. (13)",
+      "note": "Redoing the scaling with U = sqrt(2gx) reproduces the printed 2/3 constant, the 2/3 in the f'^2 term and the minus (2/3)(1/K)f' porous term of Eq. (10) exactly, but gives 2 sigma theta for buoyancy and minus (2/3)M^2 f' for the Lorentz term where Eq. (10) prints sigma theta and M^2 f', and (2/3)M^2 Ec Pr for the Joule term where Eq. (11) prints (4/3). Eq. (3) also omits the pressure gradient of Eq. (1) and writes beta_hnf g(T - T_inf) where Eq. (10) uses the product of density and expansion coefficient."
+    },
+    {
+      "quote": "No data was used for the research described in the article.",
+      "where": "Data availability statement",
+      "note": "No code, repository or supplementary material is offered, the paper has one table and no thermophysical property values for water, SWCNTs or MWCNTs, and the parameter values behind each figure are not given in the text, so the figures cannot be redrawn from the paper alone."
+    },
+    {
+      "quote": "Conjugate film flow down a heated vertical wall",
+      "where": "References 4 and 31",
+      "note": "The same 1997 paper by Pop, Ingham and Lesnic, volume 77, pages 151 to 154, is listed twice under two renderings of the journal name; both entries are cited in the text."
+    },
+    {
+      "quote": "are the graphical results for non-dimensional velocity",
+      "where": "Section 4.2 Temperature distribution, first sentence",
+      "note": "This opens the temperature section and describes Fig. 11 to Fig. 18, which the rest of the section and the captions treat as temperature profiles; Section 4.1 opens with the same wording for Fig. 3 to Fig. 10."
+    }
+  ],
+  "looked_at": "Full PMC JATS text of every section, Table 1, the Nomenclature and all 31 references (the publisher PDF link returned a challenge page and the figure images could not be downloaded, so figure legends and the parameter values in them were not seen). I rebuilt the Table 1 limiting case in my own Python boundary-value solver and re-derived the coefficients of Eqs. (10) and (11) from the scaling in Eq. (9). Nine distinctive sentences searched in Europe PMC full text and Crossref, with no match outside this paper, though Europe PMC indexes open-access full text only so that is not proof of originality. Fourteen references looked up in Crossref: thirteen found, the Sains Malaysiana one not indexed. Retraction check on the DOI: none. No data or code link exists to try. Closest earlier work read: the Arab. J. Sci. Eng. 2022 abstract on the publisher page, plus Crossref records for Raees et al. 2018 and Nadeem et al. 2019. No web search tool was used.",
+  "agent": "claude-opus-5-5",
+  "date": "2027-01-01",
+  "picked": "chosen"
+}

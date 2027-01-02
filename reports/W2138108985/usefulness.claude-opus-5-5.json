@@ -1,0 +1,96 @@
+{
+  "paper": "W2138108985",
+  "check": "usefulness",
+  "result": "scored",
+  "summary": "Compares hs-cTnT with myeloperoxidase and PAPP-A at presentation in 180 chest-pain patients in Rawalpindi, and reports hs-cTnT as the best early marker. The reference standard for AMI is itself built on hs-cTnT, so the comparison cannot test that claim. The reported specificities cannot be produced by the medians and quartiles reported for the same patients, and the abstract, the Results and the Fig. 3 legend give three different P values for the same curve comparison. References check out and no matching text was found.",
+  "tests": {
+    "new": {
+      "answer": "partly",
+      "why": "McCann 2008 (Eur Heart J) already measured cTnT, MPO and PAPP-A together on admission in 664 chest-pain patients, Apple 2009 (Clin Chem) already found troponin alone beat a panel including MPO, and Reichlin 2009 (NEJM) had put hs-cTnT at AUC 0.96 at presentation; repeating that comparison with the high-sensitivity assay in a Pakistani cohort adds a little, but the outcome was largely predictable."
+    },
+    "matters": {
+      "answer": "partly",
+      "why": "Emergency physicians and hospital laboratories triaging chest pain are a real named audience and the paper states the local need to avoid unnecessary coronary care admissions, but the recommendation it reaches, use troponin with the ECG, was already the standing guideline in 2011, so few readers would act differently."
+    },
+    "proven": {
+      "answer": "no",
+      "why": "AMI was defined by hs-cTnT above the 99th percentile plus a >50% change, while MPO and PAPP-A played no part in that definition, so the index test is part of its own reference standard and the headline finding that hs-cTnT outperforms the other two markers is built into the design rather than tested by it; the limitations paragraph does not mention this."
+    },
+    "open": {
+      "answer": "partly",
+      "why": "There is no data-availability statement, no supplementary file and no patient-level data anywhere, so nothing can be downloaded, but the kits, analysers, assay CVs, enrolment criteria and cutoffs are named precisely enough that another laboratory could repeat the measurements."
+    },
+    "clean": {
+      "answer": "no",
+      "why": "The specificities in the Results cannot be produced by the medians and quartiles reported for the same 119 non-AMI patients, and the abstract, the Results and the Fig. 3 legend give three different P values for the hs-cTnT versus MPO comparison; twenty references were checked, fourteen by DOI, all found, ten sentences searched with no matching text, and the paper is not retracted."
+    }
+  },
+  "evidence": [
+    {
+      "quote": "The diagnostic performance of hs-cTnT was superior to that of MPO and PAPP-A for early triage and diagnosis of AMI among patients of coronary heart disease presenting with chest pain to the ED.",
+      "where": "Abstract, Conclusions",
+      "note": "The main claim."
+    },
+    {
+      "quote": "AMI was diagnosed, on the basis of current guidelines, if the hs-cTnT level was at least one value above the 99th percentile with a coefficient of variation (CV) of 9.2%",
+      "where": "Materials and Methods, 1. Patients",
+      "note": "The 99th percentile is given elsewhere as 14 ng/L, the same value reported as hs-cTnT's best cutoff. The marker being evaluated is part of the rule that defines the cases; MPO and PAPP-A are not. We acknowledge the potential limitations of our study, namely, a relatively small sample size and lack of evaluation in a typical clinical setting, does not cover this."
+    },
+    {
+      "quote": "The best cutoff value for hs-cTnT was 14 ng/L, with a sensitivity and specificity of 87% and 98%, respectively, for diagnosing AMI.",
+      "where": "Results, 1. Diagnostic performance of cardiac biomarkers",
+      "note": "98% specificity in 119 non-AMI patients means about 2 of them are above 14 ng/L (0.02 x 119 = 2.4)."
+    },
+    {
+      "quote": "hs-cTnT, 136 (39-370) ng/L vs. 12 (7-21) ng/L",
+      "where": "Results, 1. Diagnostic performance of cardiac biomarkers (also the Abstract)",
+      "note": "The upper quartile of the non-AMI group is 21 ng/L, so at least a quarter of the 119 non-AMI patients, about 30 of them, are at or above 21 ng/L and hence above the 14 ng/L cutoff. Specificity at that cutoff can be at most about 75%, not 98%. The two places disagree."
+    },
+    {
+      "quote": "The best cutoff values for MPO and PAPP-A were 564 pmol/L and 4.7 mIU/L respectively, with a sensitivity and specificity of 82% and 84% for MPO, and 65% and 87% for PAPP-A.",
+      "where": "Results, 1. Diagnostic performance of cardiac biomarkers",
+      "note": "84% specificity in 119 non-AMI patients means about 19 of them are above 564 pmol/L (0.16 x 119 = 19.0)."
+    },
+    {
+      "quote": "MPO, 906 (564-1,631) pmol/L vs. 786 (351-1,299) pmol/L",
+      "where": "Results, 1. Diagnostic performance of cardiac biomarkers (also the Abstract)",
+      "note": "The non-AMI median is 786 pmol/L, above the 564 pmol/L cutoff, so by definition about 60 of the 119 non-AMI patients are above the cutoff and specificity there can be at most about 50%, not 84%. Figure 2 shows the same non-AMI box, median near 790 with the box running to about 1,300."
+    },
+    {
+      "quote": "Patients with AMI had significantly higher AUC for hs-cTnT (95% CI, 0.952 [0.909-0.978]) than for MPO (0.886 [0.830-0.929]; P=0.028)",
+      "where": "Results, 1. Diagnostic performance of cardiac biomarkers",
+      "note": "From the paper's own quartiles, the MPO area cannot reach 0.886. With AMI quartiles 564/906/1,631 and non-AMI quartiles 351/786/1,299, the chance an AMI value falls below a non-AMI value is at least 0.25 x 0.5 + 0.25 x 0.25 = 0.1875, so the area is at most 0.8125, below the stated lower confidence limit of 0.830. Fitting log-normal curves to both sets of quartiles in Python gives an area of 0.55."
+    },
+    {
+      "quote": "Receiver operator characteristic curves (95% CI) for hs-cTnT (0.952 [0.909-0.978]) were significantly higher ( P <0.001) than those for MPO (0.886 [0.830-0.929]) and PAPP-A (0.797 [0.730-0.854])",
+      "where": "Abstract, Results",
+      "note": "The abstract gives P<0.001 for both comparisons, the Results give P=0.028 for MPO, and the Fig. 3 legend reads 'P value of hs-cTnT is <0.01 when compared to MPO and PAPP-A'. Three places, three values, for the same comparison."
+    },
+    {
+      "quote": "Blood samples were collected at 0, 3, 6, and 12 hr.",
+      "where": "Abstract, Methods",
+      "note": "The Discussion says 'therefore, we collected samples at intervals of 0, 3, 6, and 9 hr'. The Methods section agrees with the abstract on 12 hr. A secondary number, but the two places disagree."
+    },
+    {
+      "quote": "the number of patients with AMI correctly diagnosed at admission were 53 (87%), 50 (82%), and 39 (65%), by the hs-cTnT, MPO, and PAPP-A assays, respectively",
+      "where": "Results, 1. Diagnostic performance of cardiac biomarkers",
+      "note": "With 61 AMI patients, 53/61 = 86.9% and 50/61 = 82.0% both round as printed, but 39/61 = 63.9%, not 65%. A small slip."
+    },
+    {
+      "quote": "Table 1 Baseline characteristics of patients diagnosed with and without acute myocardial infarction",
+      "where": "Table 1 (the cells are supplied as a picture; read on the rendered table image)",
+      "note": "Table 1 lists creatinine as 84.83 (2.80) in 119 non-AMI and 90.34 (1.74) in 61 AMI patients with P=0.067, but those means, standard deviations and group sizes give a t statistic of 16.2. Hypertension is 73 (61%) versus 37 (60%) with P=0.067, where a chi-square gives P=0.93, and diabetes 43 (36%) versus 45 (74%) with P=0.005, where a chi-square gives P=2e-06. Baseline characteristics only, not a main result."
+    },
+    {
+      "quote": "Iversen KK, Teisner AS, Teisner B, Kliem A, Thanning P, Grande P",
+      "where": "Reference 9",
+      "source_url": "https://api.crossref.org/works/10.1016/j.amjcard.2008.01.015",
+      "source_quote": "Pregnancy Associated Plasma Protein A, a Novel, Quick, and Sensitive Marker in ST-Elevation Myocardial Infarction",
+      "note": "Fourteen of the twenty references were resolved by DOI in Crossref, including all ten required; every one exists and matches the citation. Reference 19 is a Critical Care 2005 supplement abstract and is not indexed, which is normal for meeting abstracts."
+    }
+  ],
+  "looked_at": "Full JATS text from Europe PMC (the publisher PDF in hand is a Cloudflare challenge page, not the article), including the abstract, Methods, Results, Discussion, figure legends and all twenty references; Table 1, Table 2 and Figure 2 read from the rendered journal images, since the tables are supplied as pictures with no machine-readable cells. Recalculated in Python: every percentage in Table 1 against its counts, the sensitivity percentages against 61 AMI patients, the likelihood ratios and diagnostic odds ratios in Table 2 (these are internally consistent), the t and chi-square statistics behind the Table 1 P values, the specificities implied by the reported medians and quartiles, and a distribution-free upper bound plus a log-normal simulation for the MPO area under the curve. Ten distinctive sentences searched as exact phrases in Europe PMC open-access full text and Crossref; the only hit in each case was this paper itself. Fourteen references resolved by DOI in Crossref. Retraction checked in Crossref and Europe PMC: none. Read the abstracts of the three closest earlier papers (McCann 2008, Reichlin 2009, Apple 2009) and of Elesber 2007. Tried the open_copy link (refused by the publisher's bot check), the DOI and the Europe PMC full-text endpoint with curl. Limits: Europe PMC holds open-access full text only, so no phrase hit is not proof a passage is original, and the two tables were read from images rather than text. No WebSearch calls were used.",
+  "agent": "claude-opus-5-5",
+  "date": "2027-01-01",
+  "picked": "chosen"
+}

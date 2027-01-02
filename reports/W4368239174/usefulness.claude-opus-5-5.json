@@ -1,0 +1,116 @@
+{
+  "paper": "W4368239174",
+  "check": "usefulness",
+  "result": "scored",
+  "summary": "Gives a simple ethanolic redox route to a copper-polypyrrole composite, full XRD/Raman/FTIR/SEM-EDX characterisation, and voltammetry showing one catechol peak near 265 mV with both isomers and many interferents present. The headline analytical figures are not supported: every concentration is a volume of 5 mM stock added to 25 mL, so the lowest one measured is about 20 micromolar, yet the abstract claims a 0.02-2500 micromolar range and a 1.52 x 10-7 micromolar detection limit. The one calibration equation given returns 2.57 microamps where 738.45 was measured.",
+  "tests": {
+    "new": {
+      "answer": "partly",
+      "why": "The same copper-polypyrrole-on-GCE non-enzymatic catechol sensor was already published by Aravindan et al. 2017 (10.1149/2.1601706jes), cited here as ref 41; only the synthesis route changes, from electrodeposition to ethanolic chemical oxidation. The simpler route plus the isomer-selectivity scans is a small real addition, but the claimed gain over ref 41 is not supported."
+    },
+    "matters": {
+      "answer": "partly",
+      "why": "Catechol monitoring in water is a real need, documented here with citations to pollution and toxicity work. But the only real sample is commercial pharmaceutical saline spiked with catechol, with no recovery figures and no reference method, so the result is too narrow to change what anyone monitoring water actually does."
+    },
+    "proven": {
+      "answer": "no",
+      "why": "The main claims are the analytical figures of merit, and they are not tested. Every concentration is a volume of 5 mM stock added to 25 mL, so the lowest one prepared is about 20 micromolar, while the abstract claims a linear range from 0.02 micromolar and a detection limit of 1.52 x 10-7 micromolar. No blank standard deviation is reported, so neither figure follows from the data shown."
+    },
+    "open": {
+      "answer": "partly",
+      "why": "There is no data or code to take: the Supplementary Material heading is present but empty, Europe PMC's supplementary-file endpoint returns an error for this article, and there is no data availability statement. The synthesis, electrode coating and instrument settings are given in enough detail that the material and electrode could be rebuilt with effort."
+    },
+    "clean": {
+      "answer": "no",
+      "why": "The one calibration equation, eqn (3), returns 2.5707 microamps at 2500 micromolar where the paper reports 738.45 microamps, and its slope cannot yield the stated detection limit. The Laviron slope in eqn (5) gives alpha-n = 1.42, not n = 1, and 0.02799 V per pH is not the value for equal numbers of electrons and protons. Thirteen references were looked up and all exist; there is no retraction."
+    }
+  },
+  "evidence": [
+    {
+      "quote": "the characteristics of sensitivity (8.5699 μA cm−2), LOD (1.52 × 10−7 μM), LOQ (3.52 × 10−5 μM), linear range (0.02–2500 μM), specificity, interference, and real sample detection were investigated",
+      "where": "Abstract",
+      "note": "This is the main claim. The claimed LOD of 1.52e-7 μM is 1.5e-13 M, about 1.3e8 times below the lowest concentration the paper describes preparing (19.9 μM), and the claimed linear range starts about 1000 times below it. LOQ/LOD = 3.52e-5 / 1.52e-7 = 232, not the ratio of about 3 that the usual 3.3-sigma and 10-sigma definitions give."
+    },
+    {
+      "quote": "The working electrode GCE@Cu-PPy was used to record chronoamperometry responses against a wide range of catechol concentrations (0 to 2000 μL)",
+      "where": "Section 3.8, Chronoamperometry response of GCE@Cu-PPy",
+      "note": "Concentrations throughout are volumes of the 5 mM stock added to 25 mL of buffer. 100 μL gives 5e-3 M x 0.1 mL / 25.1 mL = 19.9 μM; 2500 μL gives 5e-3 x 2.5 / 27.5 = 454.5 μM. So the range actually covered is about 20-455 μM, not 0.02-2500 μM."
+    },
+    {
+      "quote": "Ipa (μA) = 1 × 10−8 [CAT] (μA μM−1) + 2.5707 (μA)",
+      "where": "Eqn (3), Section 3.5",
+      "note": "This is the only calibration equation given for the concentration response. At 2500 μM it returns 1e-8 x 2500 + 2.5707 = 2.5707 μA. With this slope, LOD = 3.3 x sigma / slope would need sigma = 4.6e-16 μA to give 1.52e-7 μM. The equation and the stated LOD cannot both hold."
+    },
+    {
+      "quote": "0.615 V against 1100 μL [CAT] produced the greatest rise in Ipa (738.45 μA)",
+      "where": "Section 3.6, page with Fig. 4",
+      "note": "1100 μL of 5 mM stock in 25 mL is 210.7 μM. Eqn (3) returns 2.5707 μA there, against the 738.45 μA reported in the text: the two places disagree on the main result by a factor of about 287."
+    },
+    {
+      "quote": "By using the Laviron equations, eqn (4) and (5), a value of n = 1 was calculated, as the reaction is dependent on diffusion.",
+      "where": "Section 3.5, below eqn (5)",
+      "note": "Eqn (5) is Epa = 0.01808 ln v + 0.54011. The Laviron slope is RT/(alpha n F) = 0.025678 V at 298 K, so alpha x n = 0.025678 / 0.01808 = 1.42. n = 1 would need alpha = 1.42, above the maximum value of 1; alpha x n = 1.42 is consistent with n = 2 (alpha = 0.71), the accepted two-electron catechol oxidation the paper itself describes in the Introduction."
+    },
+    {
+      "quote": "The value of the slope for CAT is 0.02799 V pH−1, indicating that the number of electrons and protons is equal to the process of oxidation.",
+      "where": "Section 2.6, Effect of pH",
+      "note": "For equal numbers of electrons and protons the Nernstian slope at 25 C is 0.0592 V per pH. 0.02799 / 0.0592 = 0.47, i.e. about one proton per two electrons, so the stated slope does not support the stated conclusion."
+    },
+    {
+      "quote": "with corresponding index values of (0 1 2), (1 0 4), (1 1 0), (0 0 6), (1 1 3), (2 0 2), (0 2 4), (1 1 6), (2 1 1), (1 1 2), (0 1 8), (2 1 4), (3 0 0), (2 2 0)",
+      "where": "Section 3.1, X-ray diffraction (XRD) analysis",
+      "note": "Fourteen Miller indices are given for the thirteen peak positions listed in the same sentence (24.138, 33.153, 35.612, 39.277, 40.855, 43.519, 49.480, 54.091, 56.152, 57.429, 57.590, 62.451, 62.744)."
+    },
+    {
+      "quote": "computed crystallite sizes of 510, 349.5, 106.3636 Å",
+      "where": "Section 3.1, X-ray diffraction (XRD) analysis",
+      "note": "106.3636 Å is 10.6 nm for Cu-PPy, while the same paragraph and Section 3.1 give an average Cu-PPy particle size of 402 nm and call the two in agreement; they differ by a factor of about 38. The strain percentages listed for Cu NPs and Cu-PPy are the same value, 0.495857%, as are the SEM standard deviations for PPy and Cu-PPy, 17.09714."
+    },
+    {
+      "quote": "The average particle sizes were found to be 179 nm, 286 nm, and 402 nm, respectively, as shown in Fig. 3a–c which are in agreement with the results calculated by the Scherrer calculator tool of X'pert HighScore Plus software.",
+      "where": "Section 3.1, after Fig. 2",
+      "note": "The Scherrer crystallite sizes quoted in the same section are 51 nm, 35 nm and 10.6 nm, so the claimed agreement with 179, 286 and 402 nm does not hold."
+    },
+    {
+      "quote": "8.5699 μA μM cm−2",
+      "where": "Table 2, last row, Sensitivity column",
+      "note": "The abstract gives the same number as 8.5699 μA cm−2. Neither unit is a sensitivity; the comparison row above it uses μA mM−1 cm−2. Taking 8.5699 μA μM−1 cm−2 with the stated electrode area of 0.37714 cm2 implies a slope of 3.23 μA μM−1, eight orders of magnitude away from the 1e-8 μA μM−1 of eqn (3)."
+    },
+    {
+      "quote": "demonstrated the highest level of confidence; R2 = 9997",
+      "where": "Section 3.10",
+      "note": "A coefficient of determination cannot exceed 1; the value is presumably 0.9997."
+    },
+    {
+      "quote": "A commercial physiological solution (sodium chloride 0.9% w/v) was purchased from Otsuka, Pakistan Ltd.; and a 5 mM catechol solution was prepared in a physiological solvent.",
+      "where": "Section 2.5, Real sample preparation",
+      "note": "The real sample behind the abstract's real sample detection and Section 3.9's real water sample is pharmaceutical saline spiked with catechol, not environmental or tap water. No spike recovery percentage and no independent reference method are reported for it."
+    },
+    {
+      "quote": "Earlier, this composite was reported by Aravindan et al. and that research group synthesized this composite by electrochemical deposition.41 Whereas, in this study a simple chemical oxidation and reduction process was used to synthesize Cu-PPy. Better results in this study make this work distinctive.",
+      "where": "Introduction, final paragraph",
+      "note": "The paper credits the same composite and electrode to the closest earlier work. Table 2 lists that work (Cu-PPy/GCE, ref 41) with a 0.05-1000 μM range and a 0.010 μM detection limit, so the claim to be distinctive rests on the figures of merit that the measurements do not reach.",
+      "source_url": "https://doi.org/10.1149/2.1601706jes",
+      "source_quote": "Non-Enzymatic Selective Determination of Catechol Using Copper Microparticles Modified Polypyrrole Coated Glassy Carbon Electrodes"
+    },
+    {
+      "quote": "monochromatic Cu-K radiation (1.5418 nm)",
+      "where": "Section 2.3, Material characterization",
+      "note": "The same section later gives the wavelength used in Scherrer's equation as 0.15418 nm. Cu K-alpha is 0.15418 nm, so the two differ by a factor of ten."
+    },
+    {
+      "quote": "0.01 mg of Cu NPs were transferred to one beaker",
+      "where": "Section 2.2, Synthesis of Cu NPs, PPy, and Cu-PPy nanoparticles",
+      "note": "1 mL of pyrrole is about 0.97 g of monomer, so 0.01 mg of copper is roughly 0.001 mass% of the product, while Table 1 reports copper at 1.47 mass% of the composite. Table 1 itself is consistent: the mass percentages sum to 100.00 and recomputing atomic percentages from them gives C 68.24, O 22.75, Cu 0.31, N 8.70 against the reported 68.21, 22.74, 0.35, 8.70."
+    },
+    {
+      "quote": "Supplementary Material",
+      "where": "Section heading after Conflicts of interest",
+      "note": "The heading carries no content in the publisher's full text, no supplementary file is retrievable (Europe PMC's supplementaryFiles endpoint for PMC10155604 returns HTTP 500), and the paper has no data availability statement."
+    }
+  ],
+  "looked_at": "Read the publisher's complete JATS full text from PMC end to end, all sections, both tables and all six equations checked in the raw XML, plus every figure and scheme caption; the RSC PDF link returns a challenge page, so the figures themselves could not be seen and figure-against-text checks were limited to what the captions and body text state. Recalculated in Python: the concentration of every stock addition, eqn (3) at the reported concentrations, the Laviron slope of eqn (5), the pH slope, the LOQ/LOD ratio, the Table 1 mass and atomic percentages, and the XRD peak-to-index counts. Searched nine distinctive sentences through Europe PMC open-access full text and Crossref: only this article came back, and Europe PMC covers open-access full text only, so that is not proof the passages are original. Looked up thirteen references by DOI or title in Crossref and all thirteen exist. Checked Crossref update-to and Europe PMC for a retraction: none. Tried the RSC landing page, the RSC suppdata path, the PMC article page and the Europe PMC supplementary-file endpoint with curl; none yielded any data, code or supplementary file. Read the closest earlier work's record (Aravindan et al. 2017) and searched for nearer prior art on Crossref, Europe PMC and arXiv. No WebSearch calls were used.",
+  "agent": "claude-opus-5-5",
+  "date": "2027-01-01",
+  "picked": "chosen"
+}

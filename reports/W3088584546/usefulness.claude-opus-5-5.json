@@ -1,0 +1,129 @@
+{
+  "paper": "W3088584546",
+  "check": "usefulness",
+  "result": "scored",
+  "summary": "Gives a working prototype: a webcam and a Raspberry Pi locate the eye centre by image gradients and drive a wheelchair, with an Arduino voice mode, timed on 15 healthy subjects over 25 m. The same webcam + Raspberry Pi + OpenCV eye-tracking pipeline is in uncited 2015 and 2017 papers; only the eye-centre method, taken from reference [23], is swapped in. The response times in the abstract, Table 2 and Figure 10 disagree with each other, a 99% figure is reported for 15 participants, the comparison with other setups the abstract promises is never run, and no data or code is shared.",
+  "tests": {
+    "new": {
+      "answer": "no",
+      "why": "The same pipeline (webcam, Raspberry Pi, OpenCV eye-pupil tracking, motor driving) is in Patel et al. 2015 and Thota et al. 2017, which already reports under 3 s latency and adds obstacle detection; neither is cited. What is swapped in is the gradient eye-centre method of [23] plus an off-the-shelf Android voice app, and the ~3 s outcome is what those earlier systems reported."
+    },
+    "matters": {
+      "answer": "partly",
+      "why": "People with quadriplegia who cannot drive a conventional wheelchair are named and the cited reviews show the need, but nothing delivered here would change what anyone does: no user from that group was tested, no design, code or data is released, and the response times match prototypes from five years earlier."
+    },
+    "proven": {
+      "answer": "no",
+      "why": "The abstract says the skills were analyzed for comparison with other existing wheelchair setups and the discussion calls the system safer and more user-friendly than those setups, yet no comparison with any other system is reported; all 15 participants were healthy and aged 20-30, no eye-direction accuracy is measured, and no significant difference between the modes is asserted with no test given."
+    },
+    "open": {
+      "answer": "partly",
+      "why": "No data availability statement, no code, no drawings and no per-subject numbers; the only web link in the paper is a Raspberry Pi product page. The parts are all off-the-shelf and named and the algorithm is published in [23], so the rig could be rebuilt with effort, but the eye-to-command mapping and the measurements behind Figure 10 are not there."
+    },
+    "clean": {
+      "answer": "no",
+      "why": "Three places disagree on the only quantitative result: the abstract gives 3.4 s as the voice average while Table 2's five voice values average 3.02 s; Table 2's reverse-move eye mean of 3.4 s and soft-surface means of 3.46 and 3.5 s are each above every one of the 15 points plotted for that skill in Figure 10b and 10e; and 99% of 15 participants is not a possible share."
+    }
+  },
+  "evidence": [
+    {
+      "quote": "System successfully operates with average response time of 3 s for eye and 3.4 s for voice control mode.",
+      "where": "Abstract, page 1",
+      "note": "Table 2 lists five voice values: 2.8, 3.0, 2.9, 2.89 and 3.5 s. Their mean is (2.8+3.0+2.9+2.89+3.5)/5 = 15.09/5 = 3.018 s, not 3.4 s. The five eye values 2.53+3.4+2.86+2.78+3.46 = 15.03, mean 3.006 s, which does match the 3 s in the abstract. The figure 3.4 is the eye entry for reverse move in Table 2."
+    },
+    {
+      "quote": "Eye = 3.4 s, voice = 3.0 s",
+      "where": "Table 2, row \"Reverse move over a plain surface\", page 11",
+      "note": "Figure 10b plots the backward move for all 15 subjects (read on the rendered page at 300 dpi). Every eye point lies between about 2.7 and 3.2 s and the eye trend line sits near 3.0 s; no point reaches 3.4 s. The tabulated mean is above the largest value plotted."
+    },
+    {
+      "quote": "Eye = 3.46 s, voice = 3.5 s",
+      "where": "Table 2, row \"Rolling over a soft surface (grass)\", page 11",
+      "note": "Figure 10e plots this skill for all 15 subjects on an axis marked 2.1 to 3.5 (read on the rendered page at 300 dpi). The highest eye point is about 3.3 s and the highest voice point about 3.2 s, so both tabulated means are above every per-subject value plotted."
+    },
+    {
+      "quote": "The system was positively responsive, with 99% of participants without any false-positive results.",
+      "where": "Section 9 Results, page 10",
+      "note": "There were 15 participants, so a share of participants must be a multiple of 1/15 = 6.67%: 14/15 is 93.3% and 15/15 is 100%. 99% of 15 is 14.85 participants. No method for counting false positives is described anywhere in the paper."
+    },
+    {
+      "quote": "Basic skills like movement on plain and rough surfaces in forward, reverse direction and turning capability were analyzed for easier comparison with other existing wheelchair setups on the bases of controlling mechanisms, compatibility, design models, and usability in diverse conditions.",
+      "where": "Abstract, page 1",
+      "note": "No comparison with another wheelchair setup appears in the paper: there is no comparison table, no measured baseline and no borrowed figures from other systems. Sections 8 and 9 report only this system's own response times."
+    },
+    {
+      "quote": "Thus, the presented system that is safer, quickly responsive, compact, convenient, and user-friendly as compared to other existing wheelchair setups.",
+      "where": "Section 10 Discussions, page 11",
+      "note": "Safety, convenience and user-friendliness are not measured: there is no usability score, no questionnaire, no error or collision count and no other setup tested alongside. The only measurements reported are stopwatch response times for this system."
+    },
+    {
+      "quote": "The system was tested separately for both (eye and voice) operating modes, and there was no significant difference between their operating proficiencies",
+      "where": "Section 9 Results, page 11",
+      "note": "No statistical test, test statistic, p-value, standard deviation or confidence interval is reported anywhere in the paper, so this statement of no significant difference is not backed by an analysis."
+    },
+    {
+      "quote": "The presented system was tested with 15 test subjects, in an age range of 20–30 years. All the testing subjects were healthy",
+      "where": "Section 9 Results, page 10",
+      "note": "The stated target users are people with quadriplegia, paralysis or stroke. No participant from that group took part, so the claim that the system meets their needs rests on healthy 20-30-year-olds driving it."
+    },
+    {
+      "quote": "In the present system, a feature-based approach is applied that can accurately locate the eye centers using a webcam, even in low-resolution videos and images [23].",
+      "where": "Section 4 Algorithm, page 5",
+      "note": "Reference [23] is Timm and Barth 2011, which is the source of equations (1) to (4). The paper's change to that method is the threshold: 85% of the overall maximum here, 90% in the source.",
+      "source_url": "https://www.scitepress.org/papers/2011/33261/33261.pdf",
+      "source_quote": "Based on our experiments the value of this threshold doesn't have a significant influence on the centre estimates, we suggest to set this threshold to 90% of the overall maximum."
+    },
+    {
+      "quote": "Considering the limitations of existing systems discussed above, a system that tries to overcome these limitations and ensures patient safety and comfort, as well as be scalable and highly functional, is presented here.",
+      "where": "Section 1 Introduction, page 3",
+      "note": "Thota, Vangali and Yang, IJCA 158(8), January 2017, builds the same thing three years earlier: camera in front of one eye, a Raspberry-Pi doing OpenCV pupil tracking, motors driven left, right and forward, latency under 3 seconds, plus an ultrasonic sensor for obstacle safety that this paper does not have. It is not in the reference list.",
+      "source_url": "https://www.ijcaonline.org/archives/volume158/number8/thota-2017-ijca-912853.pdf",
+      "source_quote": "We use the Raspberry-Pi B+ board as the system center to process the images and control the motors via GPIO. Experimental results show that the ACES system can be effectively used in the prototype"
+    },
+    {
+      "quote": "Although distinct eye motion-controlled wheelchairs were developed claiming to assist disabled individuals, they are limited in their functioning capability and comfort level; as these systems eyeball movements are processed using software, such as MATLAB, and computing devices (laptop, etc.) are required to be carried all the time",
+      "where": "Section 1 Introduction, page 3",
+      "note": "The related work named here is the MATLAB-and-laptop kind [20,21]. The nearest earlier work already ran on a Raspberry Pi with no laptop: Patel et al., ICIIECS 2015, found in Crossref and not cited.",
+      "source_url": "https://doi.org/10.1109/iciiecs.2015.7192876",
+      "source_quote": "Autonomous camera based eye controlled wheelchair system using raspberry-pi"
+    },
+    {
+      "quote": "The presented system successfully responds between 2.5–3.0 s on the plain surface",
+      "where": "Section 10 Discussions, page 12",
+      "note": "Table 2 gives 3.4 s for the eye reverse move on a plain surface, which is outside the stated 2.5-3.0 s range. The other three plain-surface entries do fall inside it."
+    },
+    {
+      "quote": "Processing to track eye is done in Open CV 3.0 [17]",
+      "where": "Section 5 Eye Control Mode, page 7",
+      "note": "Reference [17] is De Luca et al., \"Filtering the surface EMG signal\", J. Biomech. 2010. The OpenCV book is [21] (Kaehler and Bradski). The OpenCV library is also cited as [22] on page 3, which is Juhong et al., \"Smart eye-tracking system\". Both look like pointers to the wrong entry."
+    },
+    {
+      "quote": "Furthermore, there are no harmful side effects on human eyes, as experience due to infrared accumulation system, which causes gradual but irreparable damage to the eyes [13]",
+      "where": "Section 10 Discussions, page 11",
+      "note": "Reference [13] is Helin, \"Physiotherapy and electromyography in muscle cramp\", Br. J. Sports Med. 1985, which is not about infrared light or eyes. The same reference is used correctly for physiotherapy devices on page 2."
+    },
+    {
+      "quote": "A contrived example is having a dark-colored circle against a light background, similar to an iris and sclera.",
+      "where": "Figure 4 caption, page 6",
+      "note": "Close paraphrase of the caption of Figure 2 in Timm and Barth 2011 (see source_quote). The longest run of identical words is three, and that paper is cited as [23] in the adjacent text, so this is credited; recorded here because the passages were compared side by side.",
+      "source_url": "https://www.scitepress.org/papers/2011/33261/33261.pdf",
+      "source_quote": "Artificial example with a dark circle on a light background, similar to the iris and the sclera. On the left the displacement vector di and the gradient vector gi do not have the same orientation, whereas on the right both orientations are equal."
+    },
+    {
+      "quote": "Tameemsultana, S.; Saranya, N.K. Implementation of head and finger movement based automatic wheel chair.",
+      "where": "Reference 16, page 13",
+      "note": "This one and reference 18 (Goyal and Saini, Int. J. Emerg. Technol. 2013) returned nothing in Crossref or Europe PMC. Both are in small journals that those indexes do not cover, so they are not counted as missing. The other 19 references looked up were all found, two of them (10 and 11) only through a web search of the publisher's own pages.",
+      "source_url": "https://api.crossref.org/works?query.bibliographic=Tameemsultana+Saranya+Implementation+of+head+and+finger+movement+based+automatic+wheel+chair",
+      "source_quote": "No match found"
+    },
+    {
+      "quote": "Raspberry Pi 3 Model B. 2016. Available online",
+      "where": "Reference 24, page 13",
+      "note": "This product page is the only web link in the paper; a command-line request to it answered HTTP 403, which is an anti-robot block rather than a dead page. There is no data availability statement, no repository, no code and no drawing files anywhere in the paper."
+    }
+  ],
+  "looked_at": "All 13 pages, both tables and every figure; pages 5, 10 and 11 rendered as images at 200-300 dpi to read equations (1)-(2) and the 15 per-subject points in Figure 10. Recomputed the Table 2 means in Python and checked the 99% against 15 participants. Nine distinctive sentences searched with Europe PMC full text and Crossref: no match outside this paper, which is not proof of originality because Europe PMC holds open-access full text only. Twenty-one of the 25 references looked up, 19 found, 2 in journals those indexes do not cover and not called missing. Crossref shows no retraction. Read the full text of the closest uncited earlier paper (Thota 2017) and the full text of reference [23] (Timm and Barth 2011) for a side-by-side comparison. Tried the one web link in the paper with curl. Two WebSearch calls, used to confirm that two non-indexed references exist.",
+  "agent": "claude-opus-5-5",
+  "date": "2027-01-01",
+  "picked": "chosen"
+}

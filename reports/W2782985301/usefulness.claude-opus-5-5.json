@@ -1,0 +1,120 @@
+{
+  "paper": "W2782985301",
+  "check": "usefulness",
+  "result": "scored",
+  "summary": "Measures the absolute datum of published differential code biases: a receiver calibrated on a hardware signal simulator replaces the zero-mean constraint in a 96-station global ionospheric solution, and the resulting DCBs sit about 3.5 ns from the IGS ones and within 1-2 ns of ESA's ground-measured values for three Galileo IOV satellites. The numbers in the paper agree with each other. The modified software and the simulation data are not shared, the Galileo DCB figures are not shown, and the receiver validation leans on a manufacturer maximum antenna value.",
+  "tests": {
+    "new": {
+      "answer": "partly",
+      "why": "Every component is prior art and the paper says so: simulator calibration of one receiver (Ammar 2011; Defraigne et al. 2014), the CODE known-receiver constraint (Schaer 1999) and the M_DCB package (Jin et al. 2012). Putting them together does measure a number nobody had, the roughly 3.5 ns offset of the IGS datum, but that some constant shift would appear followed from swapping the constraint."
+    },
+    "matters": {
+      "answer": "yes",
+      "why": "Groups running ionospheric scintillation monitors outside the IGS network are named and their need is shown: the paper's own three receivers at NGI are not IGS stations, and they must be calibrated before absolute rather than relative TEC can be computed. Time transfer is also named, where a 3.5 ns datum error is about a metre."
+    },
+    "proven": {
+      "answer": "partly",
+      "why": "The offsets against IGS and the stability of the estimates are shown. The further claim that the new constraint puts DCBs closer to their physical values rests on three Galileo IOV satellites, which still sit 0.91 to 1.83 ns high against ESA, and on a receiver check using a manufacturer maximum antenna value; the zero-mean Galileo DCBs are never put against the same ESA ground truth."
+    },
+    "open": {
+      "answer": "partly",
+      "why": "There is no data or code link. The modified DCB_FIX and DCB_ZM software is not provided, the simulator recordings are not shared, and the 96 and 41 stations appear only as dots on a map. The base M_DCB package is published by others and the IGS and MGEX RINEX for the stated dates is public, so the work could be rebuilt with effort. All four URLs printed in the paper return nothing today."
+    },
+    "clean": {
+      "answer": "partly",
+      "why": "Recalculated and agreeing: eq. 7, the two constraint values of -4.41 and -3.91 ns, Table 2, Table 3 and the frequency ratio in eq. 4. Seventeen references were looked up and all exist; no retraction. Small slips only: a reversed conference date range, a reference title missing a word, and the constant 9.5238 in eq. 5 against 9.5196 computed from the paper's own eq. 2."
+    }
+  },
+  "evidence": [
+    {
+      "quote": "A technique is proposed for estimating the receiver and satellites DCBs in a global or regional network by first estimating the DCB of one receiver set as reference.",
+      "where": "Abstract, page 1",
+      "note": "The main claim. Everything downstream depends on that one receiver's DCB being absolutely right."
+    },
+    {
+      "quote": "mean offsets in the order of 3 ns for satellites and receivers were found to exist between the estimated DCBs and the IGS published DCBs",
+      "where": "Abstract, page 1",
+      "note": "Body gives -3.47 ns for satellites and +3.54 ns for receivers. Table 2 agrees: 4.40 - 0.92 = 3.48 for SEP2 and 13.05 - 9.60 = 3.45 for JAVD."
+    },
+    {
+      "quote": "A known DCB value of − 4.41 ns",
+      "where": "Results for estimated satellites and receivers DCBs using Network A, pages 5-6",
+      "note": "Checks out: simulated SEPT P1/P2 DCB -1.70 ns plus the NovAtel 702GG antenna -2.7 ns = -4.40, -4.41 after rounding the mean."
+    },
+    {
+      "quote": "This value was estimated in simulation using the previously explained strategy as − 3.91 ns.",
+      "where": "Results for estimated satellites and receivers DCBs using Network B, page 8",
+      "note": "Also checks out: simulated E1/E5a DCB -5.21 ns plus the NovAtel 703GGG L1-L5 antenna 1.3 ns = -3.91."
+    },
+    {
+      "quote": "Since the maximum DCB value of 3 ns for Leica AR10 antenna has been used to compute the overall known DCB of the two receiver systems",
+      "where": "Results for estimated satellites and receivers DCBs using Network A, page 6",
+      "note": "Read with the next quote: the reference value the estimates are judged against is a manufacturer maximum for the whole antenna model, not a measurement of these two antennas."
+    },
+    {
+      "quote": "it is quite remarkable that the DCB_FIX software has been able to estimate the DCBs for the two receiver systems within few tenths of a nanosecond",
+      "where": "Results for estimated satellites and receivers DCBs using Network A, page 6",
+      "note": "SEP2: 1.10 against 0.92 ± 0.27. JAVD: 9.83 against 9.60 ± 0.53. Both reference values carry the same 3 ns maximum antenna figure, so the agreement is not two independent measurements."
+    },
+    {
+      "quote": "E11           9.71 ± 0.38        11.07 ± 0.52",
+      "where": "Table 3, page 9",
+      "note": "Recalculated the Difference column: 11.07 - 9.71 = 1.36, 8.80 - 6.97 = 1.83, 3.06 - 2.15 = 0.91, all as printed. The residual is one-sided on all three satellites, and no DCB_ZM or MGEX value is put in the same table."
+    },
+    {
+      "quote": "For the sake of conciseness, the figures showing the estimated satellites and receivers DCBs are not presented.",
+      "where": "Results for estimated satellites and receivers DCBs using Network B, page 8",
+      "note": "The Galileo network results are summarised by two average standard deviations only."
+    },
+    {
+      "quote": "the DCB estimates of some of the stations and the Galileo E24 satellite have been ignored in the computation of these standard deviations",
+      "where": "Results for estimated satellites and receivers DCBs using Network B, page 8",
+      "note": "How many stations were dropped from the 41 is not stated."
+    },
+    {
+      "quote": "there is a good agreement between IGS (or DCB_ZM) calibrated and DCB_FIX calibrated STEC plots",
+      "where": "Results for estimated STEC using different calibration strategies, page 9",
+      "note": "Consistent with the rest: the satellite offset (about +3.5 ns) and the receiver offset (about -3.5 ns) cancel in STEC, so the change of constraint bites on absolute DCBs rather than on TEC."
+    },
+    {
+      "quote": "We modify this software to not only handle the external constraint of known receiver DCB but also to handle the newer GPS L5 and Galileo E1 and E5a signals, which were not covered in the original package.",
+      "where": "M_DCB software, page 3",
+      "note": "The modified package is the tool the results come from and it is not linked, deposited or offered anywhere in the paper; there is no data availability statement."
+    },
+    {
+      "quote": "From the log file of AMC2 station",
+      "where": "Estimation of simulator DCB, page 10",
+      "note": "Tried with curl on 2027-01-01: this link and the PALV station log link return no response, and the Galileo metadata and IS-GPS-200H links return 404. Link rot over nine years, not a defect of the work.",
+      "source_url": "https://igscb.jpl.nasa.gov/igscb/station/log/amc2_20140915.log",
+      "source_quote": "No match found"
+    },
+    {
+      "quote": "the standard equation that can be used in any dual frequency receiver generating P1 and P2 to compute STEC in TECU can be written as follows",
+      "where": "DCB in the context of TEC estimation, page 3",
+      "note": "Eq. 5 then uses 9.5238. Recalculated from the paper's own eq. 2: f1^2 f2^2 / (40.3 (f1^2 - f2^2)) x 1e-16 with f1 = 1575.42 MHz and f2 = 1227.60 MHz gives 9.5196, 0.04% away. The Galileo counterpart in eq. 6, 7.764, matches the 7.7637 the same formula gives."
+    },
+    {
+      "quote": "San Diego, California, Jan 29–27, pp 616–628",
+      "where": "References, page 11",
+      "note": "Read on the rendered page. ION ITM 2013 ran 27 to 29 January; the range is printed backwards."
+    },
+    {
+      "quote": "A new technique for mapping of total electron content using GPS in Japan",
+      "where": "References, page 11",
+      "note": "The word 'network' is missing from the cited title; the record exists and was found.",
+      "source_url": "https://api.crossref.org/works/10.1186/BF03352422",
+      "source_quote": "A new technique for mapping of total electron content using GPS network in Japan"
+    },
+    {
+      "quote": "While Li et al. (2016) were able to use a network of 100 plus stations tracking Galileo based on their localized ionospheric modeling",
+      "where": "Results for estimated satellites and receivers DCBs using Network B, page 5",
+      "note": "Closest cited earlier work. Two further papers that estimate multi-GNSS satellite and receiver DCBs on the same footing are not cited: Xue et al. (2016, Radio Science) and Abdelazeem et al. (2016, Journal of Navigation, 10.1017/S0373463315000922). Neither uses an absolutely calibrated receiver, so they do not pre-empt the contribution.",
+      "source_url": "https://api.crossref.org/works/10.1002/2015RS005797",
+      "source_quote": "Estimating and assessing Galileo navigation system satellite and receiver differential code biases using the ionospheric parameter and differential code bias joint estimation approach with multi-GNSS observations"
+    }
+  ],
+  "looked_at": "Full text of the 12-page open-access article, all three tables and all ten figures; pages 3, 6, 7, 9, 10 and 11 also read as rendered images to check equations, tables and one reference. The file supplied as paper.pdf was the author's 219-page 2018 Nottingham PhD thesis of the same title, so the article PDF was downloaded from the publisher and read instead. Recalculated in Python: the two frequency ratios, the eq. 5 and eq. 6 scale constants, eq. 7, the two constraint values, the Table 2 differences and the Table 3 difference column. Eight distinctive sentences searched for matching text, no match; Europe PMC covers open-access full text only, so that is not proof of originality, and the thesis reuses the same material. Seventeen references looked up in Crossref, all found. Retraction check via Crossref update-to: none. Four related-work searches. All four URLs printed in the paper tried with curl: all dead. No web search engine used.",
+  "agent": "claude-opus-5-5",
+  "date": "2027-01-01",
+  "picked": "chosen"
+}
