@@ -1,0 +1,95 @@
+{
+  "paper": "W2078190762",
+  "check": "usefulness",
+  "result": "scored",
+  "summary": "Gives explicit quantum-correction series for the entropy and horizon area of the Kerr-Newman and the charged rotating BTZ black hole, from the first law plus an exactness criterion in three variables; every step recomputed here holds exactly. The method, the ansatz for the corrected temperature and the collapse of the integrals to one integral over dM all come from the two cited earlier papers, the correction coefficients stay undetermined, and the anti-de Sitter Schwarzschild case promised in the abstract is never derived.",
+  "tests": {
+    "new": {
+      "answer": "partly",
+      "why": "Banerjee and Majhi (JHEP 06 (2008) 095) give the method and Modak (arXiv:0807.0959) already uses the same exactness criterion in two variables for BTZ, so adding charge as a third variable is a small step; the charged rotating BTZ case, whose horizon has no closed-form root, is a real addition. Yuan (10.1007/s10714-009-0806-x, 2009) had already done rotating Kerr and is not cited."
+    },
+    "matters": {
+      "answer": "partly",
+      "why": "The audience is real and named in the text: people computing entropy corrections by tunneling and comparing the logarithmic prefactor with quantum-geometry and field-theoretic values. But the coefficients are left undetermined, so the dispute the paper points at is untouched, and what is delivered is a series for two more metrics."
+    },
+    "proven": {
+      "answer": "partly",
+      "why": "Every derivation recomputed here holds exactly, including the exactness conditions at all orders and both correction series, so the mathematical result stands. But the abstract promises that anti-de Sitter Schwarzschild follows easily, and that spacetime is not a limit of either case worked out, and the corrected temperature carrying the whole calculation is assumed on dimensional grounds."
+    },
+    "open": {
+      "answer": "na",
+      "why": "A derivation with no data, code or materials to share: every step is written out in the paper and was reproduced here with a computer algebra system, and there are no links to try."
+    },
+    "clean": {
+      "answer": "partly",
+      "why": "Every equation from (4.1) to (5.19) was recomputed and they agree with each other and with the abstract; thirteen references looked up and all exist; no retraction; eight sentences searched with no match. Two small slips: reference [1] dates Hawking's Nature paper to 1989 instead of 1974, and (5.7) writes the potential as minus the mass derivative while the printed value is that derivative itself."
+    }
+  },
+  "evidence": [
+    {
+      "quote": "Using this approach we provide a general framework for studying corrections to the entropy of black holes beyond semiclassical approximations.",
+      "where": "Abstract, page 1",
+      "note": "The main claim. Section 2 only recalls the tunneling setup; no tunneling integral is evaluated in the Kerr-Newman or BTZ metrics, and the corrections enter through the assumed temperature (4.11), taken from ref [3]."
+    },
+    {
+      "quote": "It is shown that the results for other geometries like the Schwarzschild, Reissner-Nordström and anti-de Sitter Schwarzschild spacetimes follow easily.",
+      "where": "Abstract, page 1",
+      "note": "Schwarzschild and Reissner-Nordström are limits of (4.24). Anti-de Sitter Schwarzschild carries a cosmological constant and is not a limit of the Kerr-Newman case of Section 4 or of the three-dimensional BTZ case of Section 5; the words appear only here, in the description of ref [3] on page 2, and in the conclusion on page 14, and it is nowhere worked out."
+    },
+    {
+      "quote": "The Klein-Gordon equation and the dimensional analysis suggest that the constants of proportionality for charged rotating black holes have the",
+      "where": "Section 2, page 3 (the sentence ends \"dimensions of (r+^2 + a^2)^-i\", hyphenated across a line break)",
+      "note": "The form of the expansion, and with it the corrected temperature (4.11) that the whole calculation rests on, is assumed on dimensional grounds rather than derived for these spacetimes; the coefficients stay undetermined, as the paper itself says on page 10."
+    },
+    {
+      "quote": "It is not difficult to verify these relations, for all orders, by using from (4.3)-(4.5).",
+      "where": "Section 4, page 8",
+      "note": "Checked with a computer algebra system: (4.13)-(4.15) hold at every order, because with x = r+^2 + a^2 one has dx/dJ = -(Omega) dx/dM, dx/dQ = -(Phi) dx/dM and Omega dx/dQ = Phi dx/dJ, which is why no corrections to Omega and Phi are needed."
+    },
+    {
+      "quote": "which is the standard black hole entropy given in the literature [6, 7].",
+      "where": "Section 4, page 7, after (4.9)",
+      "note": "Recomputed: d/dM of (pi/hbar)(2M^2 - Q^2 + 2 sqrt(M^4 - J^2 - Q^2 M^2)) equals 1/T from (4.3), and that expression equals (pi/hbar)(r+^2 + a^2) with r+ from (4.1). The correction integrals (4.19), (4.20) and (4.23) for k = 3, 4, 5 also check out, and (4.24) turns into (4.27) with A = 4 pi (r+^2 + a^2)."
+    },
+    {
+      "quote": "which is the standard formula for entropy in this geometry.",
+      "where": "Section 5, page 12, after (5.10)",
+      "note": "Recomputed: with T from (5.6) and dM from (5.9) the product (1/T)(dM/dr+) is exactly 4 pi / hbar, giving S = 4 pi r+ / hbar; I2 and I3 in (5.14) and (5.15) follow, and A = 16 pi G3 r+ with 8 G3 = 1 gives the 2 pi r+ of (5.17), so (5.19) is consistent."
+    },
+    {
+      "quote": "We will not find roots of this expression to obtain r+ as was done easily in the case of uncharged BTZ black hole [5], where the entropy depended only upon two parameters M and J.",
+      "where": "Section 5, page 11",
+      "note": "This is the part that the closest earlier papers do not contain: the horizon equation (5.2) is transcendental, and changing the integration variable to r+ avoids it."
+    },
+    {
+      "quote": "S.W. Hawking, Black hole explosions, Nature 248 (1989) 30",
+      "where": "References [1], page 15",
+      "source_url": "https://api.crossref.org/works/10.1038/248030a0",
+      "source_quote": "['Black hole explosions?'] {'date-parts': [[1974, 3, 1]]} 248 30-31 ['Nature']",
+      "note": "The volume and first page are right; the year in the Crossref record is 1974, not 1989."
+    },
+    {
+      "quote": "The electric potential is given by [15]",
+      "where": "Section 5, page 12, equation (5.7)",
+      "note": "Equation (5.7) reads Phi = -(dM/dQ) at r+ = -pi Q ln r+. From (5.2), dM/dQ at fixed r+ is itself -pi Q ln r+, so the two sides differ by a sign. The printed value is the one that satisfies the first law with T, Omega and S of (5.5), (5.6) and (5.10), and Phi never enters the entropy integral, so nothing downstream changes."
+    },
+    {
+      "quote": "The Hamilton-Jacobi method has been used to calculate quantum corrections to the Hawking temperature and the Bekenstein-Hawking area law for the Schwarzschild, anti-de Sitter Schwarzschild and Kerr black holes [3].",
+      "where": "Section 1, page 2",
+      "source_url": "https://arxiv.org/abs/0805.2220",
+      "source_quote": "using the modified form of the temperature for Schwarzschild and AdS-Schwarzschild black hole derived in the previous section, we will explicitly show the corrections to the Bekenstein-Hawking area law",
+      "note": "In ref [3] the area-law corrections are worked out in Sections 5.1 and 5.2 for Schwarzschild and anti-de Sitter Schwarzschild only; for Kerr it gives the semiclassical temperature (its equation 63). The same applies to the sentence on page 10 that puts the Kerr corrections in [3]."
+    },
+    {
+      "quote": "The energy of the particle changes sign as it crosses the horizon.",
+      "where": "Section 1, page 2",
+      "source_url": "https://arxiv.org/abs/0805.2220",
+      "source_quote": "that the energy of the particle changes sign as it crosses the horizon",
+      "note": "Machine comparison of all word sequences: the longest run shared with the closest earlier paper is twelve words, in a standard description of the process, with [2] and [3] cited in the same paragraph. Everything else the two share is identical reference strings. Far below forty words."
+    }
+  ],
+  "looked_at": "Full text of the arXiv copy, every equation and both worked examples, read in chunks. Re-derived the results with a computer algebra system: (4.1)-(4.10), the three exactness conditions, (4.13)-(4.15) at all orders, the integrals (4.19)-(4.23), the area series (4.27), and the BTZ chain (5.5)-(5.19). Read the two closest earlier papers in full (arXiv 0805.2220 and 0807.0959) and machine-compared their word sequences with this paper; read the abstracts of four more from 2009-2010. Eight sentences searched for matching text, thirteen references looked up, retraction checked on the DOI. Limits: the phrase search covers Europe PMC open-access full text and Crossref titles only, so an empty result is not proof that a passage is original; one Crossref topic search was rate-limited; WebSearch was not used.",
+  "agent": "claude-opus-5-5",
+  "date": "2027-01-01",
+  "picked": "chosen"
+}

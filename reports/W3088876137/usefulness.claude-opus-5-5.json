@@ -1,0 +1,124 @@
+{
+  "paper": "W3088876137",
+  "check": "usefulness",
+  "result": "scored",
+  "summary": "Gives a multi-period inventory routing model for perishable supply chains that adds a fuzzy-inference priority index for social relationships and a time-series regression fuzzy cost forecast, with one surgical-instrument case. The inference system itself (inputs, membership functions, rules) is never shown, there is no code or data link, and the reported solution does not match the paper's own model: deliveries differ from demand in 24 of 30 hospital-periods, and the satisfaction levels 93.37, 60.97 and 39.64% cannot come from the pay-off table they are scored against.",
+  "tests": {
+    "new": {
+      "answer": "partly",
+      "why": "The closest earlier work already joins routing-inventory design with environmental and social objectives under uncertainty (Zhalechian et al. 2016, cited as [36], with CO2 and job-creation objectives; Hiassat et al. 2017, cited as [9]; Pishvaee et al. 2012 on socially responsible design, not cited); what is added is a relationship-based priority index and a regression-plus-fuzzy cost forecast."
+    },
+    "matters": {
+      "answer": "partly",
+      "why": "Section 5.1 names supply chain, procurement and production managers, and the case data came from a surgical instrument maker, but the output is one illustrative instance with no code, no stated inference rules and numbers that do not reconcile, so nothing here would change what those managers do."
+    },
+    "proven": {
+      "answer": "no",
+      "why": "The headline claim is an optimal set of flows and satisfaction levels of 93.37, 60.97 and 39.64%, but the reported deliveries do not meet the demand the model constrains them to, no comparison is made against the equal-weight method the paper says it improves on, and the claimed stability and profitability benefits are never measured."
+    },
+    "open": {
+      "answer": "partly",
+      "why": "There is no code, no data link and no availability statement; the model and most case parameters are printed in the tables, but the base oil price, product mass, holding times, order counts and the whole fuzzy inference rule base are missing, so the numerical example cannot be rebuilt as it stands."
+    },
+    "clean": {
+      "answer": "no",
+      "why": "All three reported objective values lie outside the pay-off ranges they are scored against, so Equation (50) gives 0, not 93.37%; deliveries differ from demand in 24 of 30 hospital-periods although Equation (32) makes them equal; vehicle counts cannot satisfy Equation (37) for any capacity. Eleven references checked all exist and there is no retraction."
+    }
+  },
+  "evidence": [
+    {
+      "quote": "The results of the case provide optimal flow of products from suppliers to hospitals and the optimal sequence of the visits of different vehicle types that minimize total cost, GHG emissions, and maximizes the priority index.",
+      "where": "Abstract, page 1",
+      "note": "The main claim: the case gives the optimal flows and vehicle sequences."
+    },
+    {
+      "quote": "Satisfaction level of cost, GHG, and priority index was 93.37%, 60.97%, and 39.64%, respectively.",
+      "where": "Section 6, page 24",
+      "note": "The headline numerical result, repeated from Table 18."
+    },
+    {
+      "quote": "Objective value                 523,833,812.35              15,416.95               2974.92",
+      "where": "Table 18, page 20",
+      "note": "All three values fall outside the pay-off ranges of Table 17 (cost 256,672,058.78 to 365,192,261.76; GE 3486.28 to 9084.46; PI 272.730 to 1391.00). By Equation (50), f = 523,833,812.35 > 256,672,058.78 gives a satisfaction level of 0; the linear branch gives (365,192,261.76 - 523,833,812.35)/108,520,202.98 = -1.46. Neither is 93.37%. GE: (9084.46 - 15,416.95)/5598.18 = -1.13, not 60.97%. PI: (1391.00 - 2974.92)/1118.27 = -1.42, not 39.64%."
+    },
+    {
+      "quote": "0                                   f > 256672058.78",
+      "where": "Equation (50), page 20",
+      "note": "The paper's own membership function for cost, read on the rendered page 20; it returns 0 for any cost above 256,672,058.78."
+    },
+    {
+      "quote": "Constraints in Equation (32) represent the demand generated from each customer during each time period.",
+      "where": "Section 3.3.3 text after Equation (40), page 14",
+      "note": "Equation (32) sets the sum of deliveries to each hospital equal to that hospital's demand."
+    },
+    {
+      "quote": "h = 4              68,000           44,000                 37,000         65,900    54,000",
+      "where": "Table 9, page 18",
+      "note": "Demand of hospital 4 in periods 1 to 5; read also on the rendered page 18."
+    },
+    {
+      "quote": "37,000         37,000        37,000    35,900    37,000          37,000",
+      "where": "Table A3, period t = 4, row u = 1 / k = 1, page 25",
+      "note": "In t = 4 hospital 4 receives 35,900 + 0 + 0 = 35,900 against a demand of 65,900, a shortfall of 30,000. Summing every delivery row against Table 9 gives 24 of 30 hospital-periods where supply does not equal demand: 21 over (up to +40,000, t = 1 hospital 2: 37,000 + 23,000 = 60,000 against 20,000) and 3 short (t = 2 hospital 6 48,000 against 58,000; t = 3 hospital 5 55,000 against 65,000; t = 4 hospital 4 35,900 against 65,900)."
+    },
+    {
+      "quote": "Required number of selected vehicles between manufacturers and distributors are provided by Equation (37).",
+      "where": "Section 3.3.3 text after Equation (40), page 14",
+      "note": "Equation (37) is n x z = Q: vehicles times capacity equals the quantity carried."
+    },
+    {
+      "quote": "m=1       35,400          36,500       13,424         35,400          36,500           0",
+      "where": "Table 22, page 21",
+      "note": "Quantities from manufacturer 1 to distributor 2 in t = 1, in columns (u,k) = (1,1) (1,2) (2,1) (2,2) (3,1) (3,2)."
+    },
+    {
+      "quote": "m=1             7            6           3              7               6                0",
+      "where": "Table 23, page 21",
+      "note": "Vehicle counts for the same six columns. Q/n gives 5057.1, 6083.3, 4474.7, 5057.1 and 6083.3, none of which is a capacity in Table 8 (3000, 5500, 8000, 5000, 6000, 7000). The manufacturer 2 row of the same columns (37,000/6, 38,500/5, 39,000/8) gives 6166.7, 7700 and 4875, so the same column implies two different vehicle capacities and Equation (37) cannot hold."
+    },
+    {
+      "quote": "k=1             3000             5500            8000",
+      "where": "Table 8, page 17",
+      "note": "Vehicle capacities used in the check above; the k = 2 row is 5000, 6000, 7000."
+    },
+    {
+      "quote": "A rule-based fuzzy inference system (FIS) converts these qualitative attributes into numbers, which is termed as priority index.",
+      "where": "Section 1, page 2",
+      "note": "The priority index is the paper's claimed novelty, but no input variables, membership functions or rules are given anywhere; Tables 11 and 12 present the resulting values only."
+    },
+    {
+      "quote": "To the best of our knowledge, the combination of predicted and uncertain costs, GHG emission, and priority index has not been addressed in the literature of perishable supply chain.",
+      "where": "Section 2, page 5",
+      "note": "The novelty claim is a combination claim; the nearest earlier papers already pair routing-inventory design with emission and social objectives under uncertainty."
+    },
+    {
+      "quote": "This research is useful for supply chain managers, procurement managers, and production managers for strategic decision making.",
+      "where": "Section 5.1, page 22",
+      "note": "The named audience."
+    },
+    {
+      "quote": "Stability and profitability are the major benefits of this proposed research.",
+      "where": "Section 5.1, page 22",
+      "note": "Neither stability nor profitability is measured anywhere; there is no comparison with a fixed-cost or equal-weight model."
+    },
+    {
+      "quote": "This approach prioritizes each objective on a set of human expert opinions, and the opinion of each expert ... is equally weighted. However, the worth of an expert's opinion depends on his/her skill, experience, and knowledge, therefore, the weight of prioritization must consider this factor.",
+      "where": "Section 4.1, pages 14-15 (the quote runs across a page break)",
+      "note": "The claimed methodological improvement is weighting experts by experience; the paper reports no run with equal expert weights, so the effect of the change is not shown."
+    },
+    {
+      "quote": "PI                 256,672,058.78               3486.28             1391.00",
+      "where": "Table 17, page 20",
+      "note": "The priority-index solution is listed as reaching the best cost (256,672,058.78, the same as the cost row) and the best emission (3486.28, the same as the GE row) at once, which would mean the three objectives are not in conflict, against the paper's statement that they are."
+    },
+    {
+      "quote": "Total               54                   1               AFNcost = 0.256        AFNtime = 0.115   AFNquality = 0.1144",
+      "where": "Table 16, page 19",
+      "note": "Using the mid value of each fuzzy number in Table 2 with Equation (43), the priority-index figure reproduces (0.5 x (0.0926 + 0.3704 + 0.2222 + 0.1296) + 0.9 x 0.1852)/5 = 0.1148 against 0.1144 reported, and GHG gives 0.12 against 0.115, but cost gives (0.7 x 0.0926 + 0.7 x 0.3704 + 0.9 x 0.1852 + 0.5 x 0.2222 + 0.7 x 0.1296)/5 = 0.1385, not 0.256. The labels also read time and quality for the GHG and priority-index objectives."
+    }
+  ],
+  "looked_at": "Full text, all 26 tables and both appendices; pages 18, 20, 21 and 25 also read as rendered images to rule out garbled extraction. Recomputed in Python: all 30 hospital-period deliveries against Table 9, the production-inventory-shipment balances (which do agree), the vehicle counts against Table 8, the satisfaction levels against Equation (50), the expert weights of Table 16 and the normalized weights of Equation (51) (0.53, 0.24, 0.23, which do follow from the reported AFN values). Recomputed total GHG from the vehicle tables and distances as 14,794 kg against 15,416.95 reported, a 4% gap that I do not treat as an error. The total cost could not be recomputed because the base oil price, product mass, holding times and order counts are not given. Eight distinctive sentences searched with Europe PMC full text and Crossref: no match, but Europe PMC holds open-access full text only, so this is not proof the passages are original. Eleven references looked up in Crossref, all found; reference [12] is dated 2013 where Crossref gives 2015. Crossref shows no retraction. The paper contains no data or code link and no availability statement; the publisher landing page and PDF link both return 403 from this machine, so a supplementary file could not be ruled out that way. The two closest paywalled earlier papers were read only as metadata and published abstract summaries, not in full.",
+  "agent": "claude-opus-5-5",
+  "date": "2027-01-01",
+  "picked": "chosen"
+}

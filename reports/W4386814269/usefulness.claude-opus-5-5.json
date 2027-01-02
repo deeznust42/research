@@ -1,0 +1,86 @@
+{
+  "paper": "W4386814269",
+  "check": "usefulness",
+  "result": "scored",
+  "summary": "Measures indirect tensile strength, tensile strength ratio, resilient modulus and wheel-tracking rut for hot mix asphalt with 4.5% SBS and 2-8% nano-silica, and publishes an MEP equation for rut depth. The measured values are internally consistent, but the headline conclusion that rutting improved by 56% does not follow from the paper's own figure (49.5%), the equation as printed returns the same rut depth for every nano-silica content, and no data or code is shared.",
+  "tests": {
+    "new": {
+      "answer": "no",
+      "why": "The closest earlier papers already give this result: Rezaei et al. 2017 on nano-SiO2 with SBS in hot mix asphalt (uncited), Shafabakhsh and Rajabi 2019 (cited as [7], 6% nano-silica optimum) and Mashaan et al. 2022 (cited as [15], the same ITS/MR/wheel-tracking battery with PET). Evolutionary-programming rut models also predate it (Majidifard et al. 2021)."
+    },
+    "matters": {
+      "answer": "partly",
+      "why": "Highway agencies and contractors working to NHA-B gradation with local 60-70 bitumen are a plausible audience, and the materials are local. But the need is only asserted in a closing bullet, and with no cost, field or durability evidence for 6% nano-silica by weight of bitumen, nobody would yet specify differently."
+    },
+    "proven": {
+      "answer": "partly",
+      "why": "Taken as given, the ITS, TSR, MR and rut measurements do carry the claim that SBS with nano-silica improves stiffness, moisture and rutting resistance up to 6%. The modelling half says more: Equation (1) as printed returns the same rut depth for 2, 4, 6 and 8% NS, the testing R2 is 0.9496 against an abstract claim of >0.95, and the specimen count, pass count and dataset split are never reported."
+    },
+    "open": {
+      "answer": "partly",
+      "why": "The Data Availability Statement is \"Not applicable\" and no raw data, wheel-tracking series or MEP code is offered anywhere. But the mix design, gradation, material sources and test standards are given, and every summary value is printed on the figures, so the laboratory work could be repeated with effort."
+    },
+    "clean": {
+      "answer": "no",
+      "why": "The first conclusion bullet puts the rutting improvement at 56%, while Figure 6's own values (3.23 mm control, 1.63 mm best mix) give 49.5%; the stiffness bullet says 1.55 times where Figure 5 gives 2.56 times. Eleven references were looked up and all exist, eight distinctive sentences were searched with no match, and there is no retraction notice."
+    }
+  },
+  "evidence": [
+    {
+      "quote": "The results indicated that the addition of NS to SBS-modified bitumen enhanced different mechanical properties of the specimens, including the stiffness and moisture and rutting resistances.",
+      "where": "Abstract, page 1",
+      "note": "The main claim of the paper."
+    },
+    {
+      "quote": "The rut resistance was improved by 56% in the modified specimens as compared to the control specimen.",
+      "where": "Conclusions, first bullet, page 14",
+      "note": "Figure 6 (page 8, read on the rendered page) gives 3.23 mm for 0%SBS+0%NS and 1.63 mm for 4.5%SBS+6%NS. (3.23 - 1.63) / 3.23 = 0.4954, i.e. 49.5%, not 56%. Against the SBS-only mix (2.65 mm) it is (2.65 - 1.63) / 2.65 = 38.5%. No pair of values in the paper gives 56%."
+    },
+    {
+      "quote": "The maximum improvement in the modified HMA specimens was recorded at 1.55 times that of the control specimen.",
+      "where": "Conclusions, third bullet, page 14",
+      "note": "Figure 5 gives MR of 1155 MPa for the control and 2952 MPa for 4.5%SBS+6%NS at 25 C. 2952 / 1155 = 2.556, i.e. 2.56 times, which is a rise of 155.6%; 1.55 times would be 1790 MPa."
+    },
+    {
+      "quote": "The optimum combination of SBS and NS was declared at 4.5% and 6%, respectively.",
+      "where": "Conclusions, fifth bullet, page 14",
+      "note": "The Introduction already attributes the same nano-silica optimum to reference [7]: \"fatigue life at optimum levels of 6% of NS and 5% of SBS\" (page 1)."
+    },
+    {
+      "quote": "the MEP model for rutting showed an R2 value of >0.95",
+      "where": "Abstract, page 1",
+      "note": "Section 3.6 (page 12) reports \"95.93% and 94.96%\" for validation and testing, and Figure 14 (page 13, read on the rendered page) shows R2 = 0.9496 for the testing data, which is below 0.95."
+    },
+    {
+      "quote": "Rut = [log10 {a + (b × a)} × log10c] − [b × {d − (b × a)} × (N × log10c)]",
+      "where": "Equation (1), page 12, with a, b, c, d defined on page 13",
+      "note": "Evaluated as printed with N = NS% and P = cycles (b = P^0.25 / (N + P^N)), at P = 10,000 it gives 2.0001, 2.0002, 2.0003 and 2.0003 mm for N = 2, 4, 6 and 8, against measured 1.85, 1.72, 1.63 and 1.69 mm; the same holds at every cycle count tested from 100 to 20,000, because the b term falls below 1e-7 once N is 2 or more."
+    },
+    {
+      "quote": "This test is normally conducted using a universal testing machine in conformity with ASTM D6391",
+      "where": "Section 2.3, page 4",
+      "note": "The matching entry in the reference list is [22] D6931, the indirect tensile strength method; D6391 is a different standard."
+    },
+    {
+      "quote": "Binder, L.; Wax, C.; Oil, C.; Ho, T.; Le, M.",
+      "where": "Reference [4], page 14",
+      "note": "The article exists (Buildings 2023, 13, 1578) but Crossref lists its authors as Kim and Le; the first three surnames here repeat words from its own title.",
+      "source_url": "https://doi.org/10.3390/buildings13071578",
+      "source_quote": "Feasibility and Sustainable Performance of RAP Mixtures with Low-Viscosity Binder and Castor Wax-Corn Oil Rejuvenators"
+    },
+    {
+      "quote": "and similar impact of SBS with NS [23–25]",
+      "where": "Section 3.4, page 8",
+      "note": "References [23] and [24] are the ASTM penetration and ring-and-ball softening point standards; the group cited for previous SBS-with-NS research does not contain that research. The same pattern appears at [26-28] for factorial design and [31-35] for MEP."
+    },
+    {
+      "quote": "Data Availability Statement: Not applicable.",
+      "where": "Back matter, page 14",
+      "note": "No data, wheel-tracking series or model code is offered, and the paper contains no data or code link to try."
+    }
+  ],
+  "looked_at": "Full text, all six tables, all fourteen figures and the reference list; pages 8 and 13 rendered as images to read Figure 6, Figures 13 and 14 and the definitions under Equation (1). Recomputed in Python: all six TSR values from the ITS data (all six match the figure exactly), the rutting and stiffness improvement percentages, and Equation (1) over NS = 0-8% at 100 to 20,000 cycles. Searched eight distinctive sentences (Europe PMC open-access full text plus Crossref titles and abstracts): no matches, which is not proof of originality, since Europe PMC indexes open-access full text only and Crossref does not search full text at all. Looked up eleven references in Crossref: all eleven exist, with small year or volume slips in [9], [25] and [30]. Checked Crossref for a retraction: none. Searched Crossref, Europe PMC and arXiv for the closest earlier work, and used one web search for Rezaei et al. 2017, whose abstract is paywalled, so that paper was judged from its title and bibliographic record only. The MDPI PDF link in the record answers 403 to curl, so the local copy was read; there are no data or code links to test.",
+  "agent": "claude-opus-5-5",
+  "date": "2027-01-01",
+  "picked": "chosen"
+}

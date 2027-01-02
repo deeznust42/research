@@ -1,0 +1,84 @@
+{
+  "paper": "W4401878990",
+  "check": "usefulness",
+  "result": "scored",
+  "summary": "Trains six standard regressors on 250,514 ray-traced 28 GHz UAV links in one Munich scene, using thirteen geometrical features read off a building database; random forest reaches 2.38 dB RMSE, and six of six features-to-RMSE checks recompute. The paper is open that the models do not transfer to five new scenes (7.93-9.67 dB) and that the time saved over ray tracing is 20.22% at best and -2.84% at worst. Ground truth is the same simulator that made the training labels, so no measured data supports beating 3GPP and ITU-R. No data, code or trained model is shared.",
+  "tests": {
+    "new": {
+      "answer": "partly",
+      "why": "The closest earlier work already trains random forest and KNN on ray-traced air-to-ground mmWave data with shadowing-building and elevation-angle features (Yang 2019) and on sixteen map-derived features (Masood 2023), so the recipe and the winner are predictable; the wider feature set, the failure to transfer between cities and the time-budget accounting still teach something."
+    },
+    "matters": {
+      "answer": "partly",
+      "why": "Planners of UAV-assisted mmWave networks are named as the users, but the paper's own numbers leave little for them to act on: a model must be retrained per environment and the time saved over ray tracing is 20.22% at best and near zero or negative at 15% sampling."
+    },
+    "proven": {
+      "answer": "partly",
+      "why": "The in-environment result is properly tested on a held-out quarter of the data, but the ground truth throughout is the same in-house ray tracer that produced the training labels and no measured data is used, so the abstract's flat claim of superior accuracy over 3GPP and ITU-R rests on a weak comparison and does not hold in the five unseen environments."
+    },
+    "open": {
+      "answer": "no",
+      "why": "There is no data, code or model link anywhere in the paper: the dataset comes from an in-house ray tracer, the building vector databases are not named or shared, and the only URLs are to ITU-R, 3GPP and a market report."
+    },
+    "clean": {
+      "answer": "partly",
+      "why": "Fourteen of the fifteen time reductions in Table 6 recompute exactly from equation (9) and every mean I checked matches; the slips are small: Fig. 9 is described one point out of step, one Table 6 entry reads 11.87% where (9) gives 11.81%, and the 3GPP baseline mixes the standard's micro-cell LOS model with its macro-cell NLOS model. Thirteen references exist and there is no retraction."
+    }
+  },
+  "evidence": [
+    {
+      "quote": "Our results demonstrate that the RF algorithm outperforms other models showcasing superior predictive performance for the test dataset with a root mean square error (RMSE) of 2.38 dB. The proposed ML models demonstrate superior accuracy compared to 3GPP and ITU-R models for mmWave radio networks.",
+      "where": "Abstract, page 5667",
+      "note": "The main claim. Table 4, read on the rendered page 6 of the PDF, gives RMSE 5.17 (LR), 2.53 (SVR), 2.47 (KNN), 2.38 (RF), 2.62 (XGBoost), 2.91 (DNN) dB, so 2.38 dB is right and the text's average of 2.63 dB for the other models is the mean of the four excluding LR and RF: (2.53+2.47+2.62+2.91)/4 = 2.6325."
+    },
+    {
+      "quote": "The dataset used in this paper is generated using an in-house RT model that has been validated in previous works [31], [32], [33].",
+      "where": "Section II-A, page 5669",
+      "note": "Nothing to take: the paper carries no data or code availability statement, no repository and no model files, and the building vector databases for Munich and London are not named. The only links in it are to ITU-R P.1410 and P.1411, portal.3gpp.org and a market report; I tried all four with curl, three answer 200 and the 3GPP portal 503."
+    },
+    {
+      "quote": "we evaluated the prediction error between PL computed using RT (ground truth) for Munich-1 environment against PL computed using 3GPP and ITU-R empirical models",
+      "where": "Section IV-B, page 5673",
+      "note": "The ML models are trained on path loss produced by this same ray tracer, so the comparison measures how closely each candidate reproduces the simulator, not accuracy against measured propagation. No measured data appears anywhere in the paper."
+    },
+    {
+      "quote": "The mean RMSE ranges from 7.93 dB for DNN to 9.67 dB for XGBoost. The remaining models including LR, RF, KNN and SVR have the mean RMSE values of 8.09 dB, 8.41 dB, 8.61 dB, and 9.18 dB respectively.",
+      "where": "Section IV-C, page 5674",
+      "note": "In the five unseen environments every model's mean RMSE is above the 7.49 dB and 7.54 dB that Table 5 reports for the 3GPP and ITU-R models in Munich-1 (read on the rendered page 8), so the abstract's unqualified claim of superior accuracy over those models holds only inside the environment the models were trained on. These means agree with the red mean markers in Fig. 5."
+    },
+    {
+      "quote": "The RMSE on the test dataset varies ... from 5.85 dB to 4.07 dB for combinations involving the top 4 features, with the highest RMSE of 6.2 dB observed for top 2 features.",
+      "where": "Section IV-F, pages 5677-5678",
+      "note": "Quoted across the page break; the running head and the Fig. 9 caption fall between the two halves. Read on the rendered page 13 of the PDF, Fig. 9 places the first four points at about 5.85, 6.2, 5.40 and 5.43 dB and 4.07 dB at five features, so the sentence is one point out of step and the quoted 6.2 dB falls outside its own 5.85 to 4.07 dB range. The later figures in the sentence, 2.65 dB at six features and 2.38 dB at thirteen, match the plot."
+    },
+    {
+      "quote": "A negative time reduction of -2.84% is recorded at 15% sampling for London-1 which indicates that it takes more time for ML model than simply running complete RT for London-1.",
+      "where": "Section IV-D, page 5676",
+      "note": "I recomputed all fifteen entries of Table 6 from R = (tRT - (tF + tDelta))/tRT x 100 with python3, reading the table on the rendered page 11: London-1 at 15% is (15290 - (13408 + 2316))/15290 = -2.838%, and fourteen of fifteen agree to 0.02 points. The exception is London-2 at 5%: (7352 - (6127 + 357))/7352 = 11.806%, printed as 11.87."
+    },
+    {
+      "quote": "These results highlights the efficiency of using ML models with lower sampling rates to achieve substantial time savings in PL estimation with moderate accuracy.",
+      "where": "Section IV-D, page 5676",
+      "note": "Table 6 gives 11.73, 7.46, 11.87, 20.22 and 10.66 percent at 5% sampling but 0.98, -2.84, 1.51, 9.47 and 0.36 percent at 15%, and the same paragraph says the gains shrink, so \"substantial time savings\" describes only the 5% column."
+    },
+    {
+      "quote": "h UAV and h RX are the effective heights of the base station and receiver, calculated by subtracting hE = 1 m from hUAV and hRX , respectively, for urban micro-cellular environments.",
+      "where": "Section IV-B, page 5673",
+      "note": "The LOS expressions in (5), 32.4 + 21 log(d3D) + 20 log(fc) with the -9.5 log break-point term, are the standard's urban micro-cell street-canyon LOS model, but the NLOS expression in (6), 13.54 + 39.08 log(d3D) + 20 log(fc) - 0.6(hRX - 1.5), is its urban macro-cell NLOS model; the micro-cell NLOS model is 35.3 log(d3D) + 22.4 + 21.3 log(fc) - 0.3(hRX - 1.5). The baseline in Table 5 therefore mixes two environment models. I compared the formulas against the published 3GPP models through one web search, not against the standard document itself."
+    },
+    {
+      "quote": "our proposed model incorporates a unique set of interpretable geometrical features, that account for site-specific details",
+      "where": "Section I, page 5668",
+      "note": "The two closest earlier papers already pair building geometry with supervised regressors: Yang 2019 (10.1049/iet-map.2018.6187) predicts air-to-ground mmWave path loss with random forest and KNN from distance, shadowing buildings and elevation angle, with a feature-selection scheme and limited-data training, and Masood 2023 (10.1109/tmc.2022.3147191) uses sixteen features from terrain, height and land-use maps. Both are cited here as [24] and [25]."
+    },
+    {
+      "quote": "The RT model computes PL for 250, 514 distinct transmitter-receiver pairs.",
+      "where": "Section II-B, page 5669",
+      "note": "Consistent with the setup: 36 transmitter locations at three altitudes over a grid of 6,074 receivers is 655,992 possible pairs, and 250,514 of them carry a computed path loss. Table 2 lists thirteen features, matching the thirteen points of Fig. 9 and the \"thirteen geometrical features\" of the conclusion."
+    }
+  ],
+  "looked_at": "Full text from the PDF plus pages 4 to 13 rendered as images to read Tables 1 to 6 and Figures 1, 2, 5, 6 and 9, which have no text layer. Recomputed with python3: all fifteen time reductions of Table 6 from equation (9), the 2.63 dB average of Table 4, the 4.26 dB LR sparse mean, the Fig. 5 means and IQRs against the text, and the 655,992 transmitter-receiver pairs implied by the setup. Searched 8 distinctive sentences in Europe PMC open-access full text and Crossref: no match, which is not proof of originality since Europe PMC holds open-access full text only. Looked up 13 references in Crossref, all found. Checked Crossref update-to: no retraction. Tried the four cited URLs with curl (three 200, portal.3gpp.org 503); there is no data or code link to try. Searched for the closest earlier work with Crossref, Europe PMC and arXiv and read the abstracts of Yang 2019 and Sotiroudis 2022. Limits: I could not check the ITU-R coefficients of equation (7) against Recommendation P.1411 (the PDF link returned 404), and the 3GPP formulas were compared against published versions of the standard's models through one web search rather than the standard document.",
+  "agent": "claude-opus-5-5",
+  "date": "2027-01-01",
+  "picked": "chosen"
+}

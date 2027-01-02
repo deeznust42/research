@@ -1,0 +1,80 @@
+{
+  "paper": "W2742017769",
+  "check": "usefulness",
+  "result": "scored",
+  "summary": "Gives a HOL-Light formalization of the continuous Fourier transform: a definition, an existence condition, the classical properties, links to the Fourier cosine, sine and Laplace transforms, transforms of five standard functions, and a frequency-response theorem for a generic n-order linear system, specialised to a bandpass filter and a MEMs accelerometer. Every theorem statement I recomputed by hand is correct. Much of it was already reported in the authors' own 2016 and 2017 papers, and the link to the proof script is dead, so the code cannot be obtained today.",
+  "tests": {
+    "new": {
+      "answer": "partly",
+      "why": "The closest earlier papers are the authors' own: Rashid and Hasan (CICM 2017, arXiv:1705.10050) already gives the same definition, existence condition, linearity, frequency shifting, modulation, time reversal and differentiation, and the Laplace relation. New here are the cosine and sine relations, five standard transforms, the n-order theorem and the applications."
+    },
+    "matters": {
+      "answer": "yes",
+      "why": "Theorem-prover users analysing continuous-time systems are the named group: the paper shows the Laplace formalization (Taqdees and Hasan, 2013) covers only causal functions and the Z-transform one (Siddique et al., 2014) only discrete ones, and Theorem 32 is a reusable n-order frequency-response result that both applications are specialised from."
+    },
+    "proven": {
+      "answer": "yes",
+      "why": "Each theorem carries its assumptions, and every transform pair and property I recomputed by hand is right: rectangular pulse, tone burst, unilateral and bilateral exponentials, damped sine, the even and odd relations, the Laplace relation and the two filter responses all follow. The abstract lists exactly the properties that Table 2 and Sections 5 to 7 state."
+    },
+    "open": {
+      "answer": "no",
+      "why": "The only link to the formalization, save.seecs.nust.edu.pk/projects/factsft/, returns an 'Account Suspended' page for the whole host over both http and https, so the proof script cannot be downloaded today; a 2022 Wayback snapshot of the page lists the script file but would not serve it to me."
+    },
+    "clean": {
+      "answer": "partly",
+      "why": "No main number disagrees: Table 3 adds to the 218 lines and 28 man-hours quoted in the text, 10 of 10 references were found and there is no retraction. Small slips only: the cutoff frequency is written as 1/2*pi*fc instead of 2*pi*fc, Theorem 26 has no equality sign, and the MEMs text calls the input x(t) while Equation 19 and Theorem 36 use u(t)."
+    }
+  },
+  "evidence": [
+    {
+      "quote": "we use the higher-order-logic based formalizations of differential, integral, transcendental and topological theories of multivariable calculus to formally define Fourier transform and reason about the correctness of its classical properties",
+      "where": "Abstract, page 1",
+      "note": "The main claim. Table 2 and Sections 5 to 7 state each property the abstract lists, and every one of them is the correct classical result: I checked the rectangular pulse (integral from -T1 to T1 of e^-iwt = 2 sin(wT1)/w = 2 T1 sinc(wT1)), the tone burst, both exponentials, the damped sine, and the even and odd relations."
+    },
+    {
+      "quote": "This completes our formalization of Fourier transform in HOL-Light. The source code of our formalization is available for download (Rashid, 2017) and can be utilized for further development and the analysis of continuous-time systems.",
+      "where": "End of Section 5, page 19",
+      "source_url": "http://save.seecs.nust.edu.pk/projects/factsft/",
+      "source_quote": "Account Suspended",
+      "note": "Quote for the no on open. The address in reference (Rashid, 2017) and the whole host answer with a suspended-account page, over http and https, so the proof script is not downloadable. A Wayback snapshot of 2022-12-07 still lists a file Fourier_Formalization_Code.txt, but the archive answered 429 on every attempt to fetch it."
+    },
+    {
+      "quote": "of signals having frequency lower than then the cutoff frequency (ωc = 1/2πfc ), whereas,",
+      "where": "Section 7.1, page 22",
+      "note": "Read again on the rendered page: the cutoff relation is 2*pi*fc, not 1/(2*pi*fc). A secondary number: wc stays a free variable in Definition 33 and Theorem 34, so no verified result depends on it."
+    },
+    {
+      "quote": "The proof process for the formal verification of Theorems 32, 34 and 36 took only 218 lines and 28 man-hours",
+      "where": "Section 8, page 26",
+      "note": "Recomputed from Table 3: 65 + 90 + 63 = 218 lines and 12 + 10 + 6 = 28 man-hours, both agree. The whole table adds to 3,105 lines and 356 man-hours over 16 rows."
+    },
+    {
+      "quote": "Next, we verified some of the classical properties of Fourier transform, given in Table 2.",
+      "where": "Section 4.1, page 9",
+      "source_url": "https://arxiv.org/abs/1705.10050",
+      "source_quote": "We used Definitions 4 and 5 to verify some of the classical properties of Fourier transform, given in Table 3, such as existence, linearity, frequency shifting, modulation, time reversal and differentiation in time-domain. The formalization took around 3000 lines of code and approximately 250 man-hours.",
+      "note": "For the partly on new. The authors' own earlier paper, cited here as (Rashid and Hasan, 2017), carries the same definition, existence condition, six of the properties and the Laplace relation, and its application is an automobile suspension of the same second-order shape as the MEMs accelerometer here."
+    },
+    {
+      "quote": "fourier transform (λt. cexp (--Cx (abs t))) w",
+      "where": "Theorem 26, page 17",
+      "note": "Read on the rendered page: the equality sign between this line and Cx (&2) / (Cx (&1) + Cx w pow 2) is missing in the typeset theorem. The stated pair is right: the integral of e^-|t| e^-iwt over the real line is 1/(1-iw) + 1/(1+iw) = 2/(1+w^2)."
+    },
+    {
+      "quote": "Similarly, x(t) is the external acceleration due to motion of the proof mass, whereas y(t) is the displacement of the corresponding mass.",
+      "where": "Section 7.2, page 24",
+      "note": "Equation 19, Definition 35 and Theorem 36 all call the input u, and Theorem 36 concludes about fourier u w, so the input is named twice over. The response itself, 1/((iw)^2 + (D/M)(iw) + K/M), follows from Equation 19."
+    },
+    {
+      "quote": "Soundness is assured as every new theorem must be verified by applying the basic axioms and primitive inference rules or any other previously verified theorems/inference rules.",
+      "where": "Section 2.1, page 5",
+      "source_url": "https://europepmc.org/article/MED/28671950",
+      "source_quote": "Soundness is assured as every new theorem must be verified by applying the basic axioms and primitive inference rules or any other previously verified theorems/inference rules.",
+      "note": "The only matching text the eight phrase searches turned up. It is the HOL-Light preliminaries paragraph of the same authors' PLoS ONE paper, cited here as (Rashid et al., 2017); the run is about 26 words before the wording diverges. Counted as the authors reusing their own cited text, so it does not change the answer on clean."
+    }
+  ],
+  "looked_at": "Read the arXiv preprint in full (29 pages, all 36 definitions, theorems and lemmas, Table 2 and Table 3, figures and the 40 references), and re-read pages 15, 17, 20 and 22 as rendered images to rule out garbled text. Recomputed by hand, with python3 where it helped: both Table 3 columns and the 218 lines and 28 man-hours in the text, and every transform pair and property in Table 2 and Sections 5 to 7 against the standard definitions. Ran the data and code link with curl over http and https, and tried the Wayback snapshot, which answered 429 on the script file. Searched 8 distinctive sentences (1 hit, in the authors' own cited PLoS ONE paper), looked up 10 references (10 found, including two that Crossref misses: the CACM paper at 10.1145/2591012 and the Dagstuhl Flyspeck paper 10.4230/DagSemProc.05021.16), and checked Crossref update-to for a retraction (none). Read the closest earlier papers through Crossref, Europe PMC and arXiv, and read the authors' own CICM 2017 paper (arXiv:1705.10050) in full to see what was already reported. Limits: I rated the arXiv version of 31 July 2017, not the journal version published in 2019, which may differ; I could not run the HOL-Light proofs, because the script is not obtainable; Europe PMC holds open-access full text only, so the phrase searches cannot show that any passage is original; and no web search was used.",
+  "agent": "claude-opus-5-5",
+  "date": "2027-01-01",
+  "picked": "chosen"
+}

@@ -1,0 +1,103 @@
+{
+  "paper": "W4382294970",
+  "check": "usefulness",
+  "result": "scored",
+  "summary": "A 2D ANSYS Fluent study of stearic acid melting and solidifying in duplex and triplex tube heat exchangers with lambda- and Y-shaped fins, validated against Khan et al. 2020. Table 2 and Figures 6, 9 and 11 agree with each other. The Conclusions do not: they give 51.87% where the Abstract and Table 2 give 48.76% for the same headline result, a solidification ratio of 2.82 where the table gives 2.89, and rank copper above aluminium where the paper's own figure has copper slower. The Abstract also claims solidification improved in all cases; Table 2 shows two cases got worse.",
+  "tests": {
+    "new": {
+      "answer": "partly",
+      "why": "Khan and Khan 2020 (ref 5) already compared lambda- and Y-fin orientations with stearic acid, which cases 1 and 2 reproduce, and Al-Abidi 2013 (ref 27) and Mat et al. 2013 (uncited) already used internal-external fins in a triplex tube; the side-by-side duplex/triplex comparison and the solidification-to-melting ratios are the part the closest earlier papers do not give."
+    },
+    "matters": {
+      "answer": "partly",
+      "why": "Designers of shell-and-tube latent heat storage units are a plausible audience and the cited literature documents the heat-transfer problem, but the paper names only a generic list of applications, reports no pumping or cost penalty for the second heat transfer fluid circuit, and its design advice on tube material contradicts its own numbers."
+    },
+    "proven": {
+      "answer": "partly",
+      "why": "The melting comparison is internally consistent and the model is validated against published results, but the Abstract claims solidification was enhanced for all cases while Table 2 shows case 2 and case 4 solidify more slowly than the cases they are compared with, and percentages are quoted to 0.01% while the grid study shows melting time still moving 4.2% between the two finest meshes."
+    },
+    "open": {
+      "answer": "partly",
+      "why": "There is no data availability statement, no link and no case or mesh file anywhere in the paper, but the geometry, thermophysical properties, solver schemes, mushy zone constant, time step, mesh size and boundary conditions are all stated, so the simulation could be rebuilt with effort."
+    },
+    "clean": {
+      "answer": "no",
+      "why": "The Conclusions disagree with the Abstract and Table 2 on the headline melting-time reduction for case 2 (51.87% against 48.76%) and on its solidification-to-melting ratio (2.82 against 2.89), and rank copper above aluminium although Figure 11 gives copper 14 min and aluminium 13 min; seventeen references were looked up and all exist, eight sentences searched with no match, no retraction."
+    }
+  },
+  "evidence": [
+    {
+      "quote": "By considering case 1 as a reference case, it is found that case 2 and case 3 reduce the total melting time by 48.76% and 90.12%, respectively. Case 4 achieves the shortest time for complete melting of the PCM, and the total melting time is decreased by 92%.",
+      "where": "Abstract, page 1",
+      "note": "The main claim. Checked against Table 2: (162 - 83)/162 = 48.77%, (162 - 16)/162 = 90.12%, (162 - 13)/162 = 91.98%. These three agree with the table."
+    },
+    {
+      "quote": "The heat transfer enhancement in the Y-fins (case 2), as compared to the λ-fin configuration (case 1) decreased the melting time by 48.76%.",
+      "where": "Section 5 Conclusions, page 17",
+      "note": "Two sentences later the same paragraph gives a different figure for the same quantity; see the next item."
+    },
+    {
+      "quote": "Cases 2, 3, and 4 had 51.87%, 90%, and 91.87% improvement in melting rate, respectively, in comparison to the melting time of case 1.",
+      "where": "Section 5 Conclusions, page 17",
+      "note": "For case 2 this disagrees with the Abstract and with Table 2: (162 - 83)/162 = 48.77%, not 51.87%. Reading it as a rate rather than a time does not rescue it: 162/83 - 1 = 95.2%. Verified on the rendered page 17, so it is not a text-extraction error."
+    },
+    {
+      "quote": "Case 2                 83                          240                     2.89",
+      "where": "Table 2, page 12",
+      "note": "240/83 = 2.892, so the table is right; the Conclusions give 2.82 for the same row."
+    },
+    {
+      "quote": "Case 4 had the highest solidification-to-melting time ratio of 3.61. Cases 1, 2, and 3 had solidification-to-melting-time ratios of 1.19, 2.82, and 2.75, respectively.",
+      "where": "Section 5 Conclusions, page 17",
+      "note": "Table 2 gives 1.18, 2.89 and 2.75. 190/162 = 1.173 and 240/83 = 2.892, so 2.82 does not follow from any pair of times in the paper."
+    },
+    {
+      "quote": "The time taken for complete melting for aluminum, gold, copper, and steel is 13, 12.6, 14, and 18.28 min, respectively.",
+      "where": "Section 4.3, page 14; same four values read on the bars of Figure 11, page 15",
+      "note": "Copper (14 min) is slower than aluminium (13 min) here. Also 18.28 - 12.6 = 5.68, while the same sentence's paragraph states the steel-gold difference as 5.56 min."
+    },
+    {
+      "quote": "It was found that gold and copper have the better thermal performance as compared to aluminum and steel.",
+      "where": "Section 5 Conclusions, page 17",
+      "note": "The paper's own Section 4.3 and Figure 11 put aluminium (13 min) ahead of copper (14 min), so this ranking is the reverse of the data it summarises."
+    },
+    {
+      "quote": "The novel configu- rations increase (doubled) the supply of heat transfer fluid (HTF) while at the same time significantly enhance the melting/solidification characteristics for all the cases",
+      "where": "Abstract, page 1",
+      "note": "Table 2 gives solidification times of 190, 240, 44 and 47 min for cases 1 to 4: case 2 solidifies 50 min more slowly than case 1 and case 4 3 min more slowly than case 3, so solidification is not enhanced in all cases."
+    },
+    {
+      "quote": "The computational domain consists of M1 = 6000, M2 = 10,000, M3 = 12,000, M4 = 15,000, and M5 = 24,000 cells having complete melting in 79.8 min, 82 min, 83.3 min, 84.65 min, and 88.21 min, respectively",
+      "where": "Section 3.1, page 7; Figure 4, page 8",
+      "note": "Melting time rises with every refinement and the largest step is the last one: (88.21 - 84.65)/84.65 = 4.21%, and the chosen mesh M3 differs from the finest by 5.6%. The study does not show a mesh-independent solution, yet results are reported to 0.01%."
+    },
+    {
+      "quote": "there is a clear research gap in the analysis of critical design parameters in different fin and shell configurations of duplex and triplex concentric tubes using different PCMs. There are few research studies on individual analyses of duplex and triplex tubes, but there is no comparative study between the two",
+      "where": "Section 1, page 3",
+      "note": "The novelty claim. Cases 1 and 2 repeat the lambda/Y comparison of ref 5, which is also the paper's validation case; Mat et al. 2013, Energy Conversion and Management 74, 'Enhance heat transfer for PCM melting in triplex tube with internal-external fins', is a close earlier study of the triplex arrangement and is not cited.",
+      "source_url": "https://doi.org/10.1016/j.enconman.2013.05.003",
+      "source_quote": "Enhance heat transfer for PCM melting in triplex tube with internal-external fins"
+    },
+    {
+      "quote": "the melting fraction of a Y-fin configuration LTESU having stearic acid as the PCM calculated from the present study is compared to the results of Khan et al. [5]",
+      "where": "Section 3.2, page 8",
+      "note": "Validation case and case 2 are the same geometry and PCM; complete melting is 84 min in validation and 83 min for case 2, so case 2 largely reproduces the earlier paper.",
+      "source_url": "https://doi.org/10.1016/j.applthermaleng.2020.115408",
+      "source_quote": "Role of orientation of fins in performance enhancement of a latent thermal energy storage unit"
+    },
+    {
+      "quote": "Density of PCM, solid, ρs (kg/m3 )               8978          2719        19,320   8030",
+      "where": "Table 3, page 14",
+      "note": "Table 1 on page 5 gives the copper density as 8798 kg/m3 for the same material, and the Table 3 row labels say 'of PCM' although the columns are tube materials. A secondary number, not used in any reported result."
+    },
+    {
+      "quote": "the inner tube is made of copper, having an inner diameter of Dt = 32.1 mm with a thickness of tt = 3 mm",
+      "where": "Section 2.1, page 4",
+      "note": "Open: the paper gives full geometry, properties (Table 1), solver schemes, mushy zone constant 1e5, 400 ms time step, 12,000 cells and boundary conditions, but no data availability statement, repository or case file anywhere."
+    }
+  ],
+  "looked_at": "Full text, all tables and all figures of the PDF, with pages 8, 9, 10, 13, 15 and 17 rendered and read as images to confirm the figure values and the Conclusions wording. Recalculated every reported percentage, ratio and difference in Python against Table 2 and Figure 11. Searched eight distinctive sentences through Europe PMC open-access full text and Crossref: no match, though Europe PMC covers open-access full text only, so this is not proof of originality. Looked up seventeen references (eleven by DOI, six by title) in Crossref: all exist, but ref 15's title does not match the DOI's real title. Checked Crossref update-to: no retraction. Searched Crossref, Europe PMC and arXiv for the closest earlier work. No web search tool was used. The paper offers no data or code links, so only the publisher page and PDF were fetched (both respond 200/302).",
+  "agent": "claude-opus-5-5",
+  "date": "2027-01-01",
+  "picked": "chosen"
+}

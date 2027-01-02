@@ -1,0 +1,94 @@
+{
+  "paper": "W4304127781",
+  "check": "usefulness",
+  "result": "scored",
+  "summary": "Gives a measured 6 x 8 mm single-element antenna whose concentric hexagonal split-ring and closed-ring cover 26.75-30.31 and 35.83-41.22 GHz with two beams about 90 degrees apart; measured S11, gain, efficiency and patterns track the simulation. The design itself is the authors' own 2018 conference antenna, cited as such, so what is added is a built prototype and measurements. The length behind the claimed 2-lambda mode does not follow from the paper's own formula and table, the handset use is asserted rather than tested, and nothing is shared beyond the printed dimensions.",
+  "tests": {
+    "new": {
+      "answer": "partly",
+      "why": "The same structure was already published by the same group as conference paper [22], which this paper calls an initial proof of concept with simulation only, and concentric closed-ring plus split-ring dual-band monopoles exist earlier at lower bands (10.1007/s00339-020-03791-0, 10.2528/pierc21070504); the measured dual-band plus dual-beam behaviour in a 6 x 8 mm element is still an addition."
+    },
+    "matters": {
+      "answer": "partly",
+      "why": "Millimetre-wave handset antenna designers are a real audience and the 28/38 GHz bands are tied to FCC and ITU allocations in the introduction, but the result is one 4.5 dBi element measured on a bare Rogers board with a large connector, never in a handset or an array, so it is a building block rather than something that changes practice."
+    },
+    "proven": {
+      "answer": "partly",
+      "why": "The measured reflection coefficient, gain, efficiency and the two beams at 45 and 315 degrees back the dual-band dual-beam claim and agree with simulation, but the abstract calls 4.5 dBi 'high gain' where the same introduction describes the compared designs at 10-15 dBi as large-gain, and the mobile-phone application is asserted, not measured."
+    },
+    "open": {
+      "answer": "partly",
+      "why": "The data availability statement is 'Not applicable' and no simulation model, measured file or layout is offered, yet Table 1 gives every dimension, the substrate, the feed and the PCB process used, so the antenna can be rebuilt with effort."
+    },
+    "clean": {
+      "answer": "partly",
+      "why": "The bandwidths, percentages, ring radii, wavelengths and the L1, L2 and L4 lengths all recompute correctly and twenty references were found, but the stated L3 of 10.8 mm does not follow from the formula and Table 1 (5.35 mm), and the in-band efficiency claim does not hold at the lower band edge in Figure 11."
+    }
+  },
+  "evidence": [
+    {
+      "quote": "This paper presents a very low profile and simple antenna design for dual beam and dual-band operation to be employed in future 5G mobile phones operating in the millimeter-wave bands of 26.75–30.31 and 35.83–41.22 GHz.",
+      "where": "Abstract, page 1",
+      "note": "The main claim. The measured bands in Section 3 are the same two ranges, so abstract and text agree here."
+    },
+    {
+      "quote": "this is calculated as follows: L3 = {(6 × a)/2} + (Lf−Lg) + (d/2). This length turns out to be 10.8 mm, which is 2.03λ at 38 GHz",
+      "where": "Section 2.3, page 6",
+      "note": "With Table 1 values a = 1.75, Lf = 2, Lg = 2, d = 0.2: (6 x 1.75)/2 + 0 + 0.1 = 5.35 mm, not 10.8 mm. At 38 GHz with the paper's own 5.32 mm wavelength that is 1.01 lambda, not 2.03 lambda. Even dropping the division by two gives 10.6 mm."
+    },
+    {
+      "quote": "the outer ring is symmetrical across its x-axis and hence we take half of its total perimeter",
+      "where": "Section 2.3, page 6",
+      "note": "Half the perimeter of a hexagon of side 1.75 mm is 5.25 mm, which is why the formula yields about one wavelength; the sentence and the 10.8 mm figure point in opposite directions."
+    },
+    {
+      "quote": "Thus, we can say that the outer hexagon resonates in a higher-order mode with an electrical length of approximately 2λ.",
+      "where": "Section 2.3, page 6",
+      "note": "This conclusion about the mode order rests on the 10.8 mm above; the measured results do not depend on it."
+    },
+    {
+      "quote": "The in-band radiation efficiency of the antenna remains above 80%.",
+      "where": "Section 3, page 10",
+      "note": "Read on the rendered page: in Figure 11 the simulated efficiency curve is about 0.56 at 26 GHz and about 0.68 at 27 GHz, so it sits below 0.8 over roughly the first gigahertz of the stated 26.75-30.31 GHz band; the measured efficiency curve starts only at 28 GHz."
+    },
+    {
+      "quote": "In this paper, we have continued our previous research that we presented in [22]; this design was presented as an initial proof of concept with very limited simulation results only. The current research paper presents a detailed analysis of the original design along with fabrication and measurement results.",
+      "where": "Section 1, page 2",
+      "note": "The paper states plainly what is new against its closest earlier work, reference [22] (2018 IEEE APS, doi 10.1109/apusncursinrsm.2018.8608274, which exists in Crossref)."
+    },
+    {
+      "quote": "The antenna has a high gain of 4.5 dBi.",
+      "where": "Abstract, page 1",
+      "note": "Section 3 gives 3.9 dBi measured at 28 GHz and 4.5 dBi at 38 GHz, so the abstract quotes only the higher band; the introduction calls the compared arrays at 10-15 dBi large-gain designs."
+    },
+    {
+      "quote": "At 28 GHz, the antenna has a measured gain equal to 3.9 dBi; at 38 GHz, the absolute gain was 4.5 dBi.",
+      "where": "Section 3, page 10",
+      "note": "Read against Figure 11 on the rendered page: the measured gain markers sit at about 3.9 dBi at 28 GHz and about 4.5 dBi at 38 GHz on the right-hand axis, and the 28 GHz 3D pattern scale tops out at 3.8 dB, so these agree."
+    },
+    {
+      "quote": "The measured S11 followed the same trend and showed two distinct bands; i.e., at 26.75–30.31 GHz and 35.83–41.22 GHz. Thus, the desired bands of 28 GHz and 38 GHz were well covered with total bandwidths of 3.56 GHz (12.71%) and 5.39 GHz (14.18%), respectively.",
+      "where": "Section 3, page 9",
+      "note": "30.31 - 26.75 = 3.56 and 3.56/28 = 12.71%; 41.22 - 35.83 = 5.39 and 5.39/38 = 14.18%. Both recompute exactly, and the -10 dB crossings in Figure 9 match."
+    },
+    {
+      "quote": "It can be seen in the radiation patterns that the dual beams are separated by approximately 90°.",
+      "where": "Section 3, page 10",
+      "note": "Figures 12a and 13a on the rendered pages show measured lobes near 45 and 315 degrees at both 28 and 38 GHz, with the measured and simulated curves close together."
+    },
+    {
+      "quote": "Data Availability Statement: Not applicable.",
+      "where": "Back matter, page 12",
+      "note": "No data, model or layout file is offered anywhere; Table 1, the substrate and the LPKF PCB manufacturing step are what a rebuild would start from."
+    },
+    {
+      "quote": "bandwidth of 9.87 GHz in the range 25–25 GHz",
+      "where": "Section 1, page 2",
+      "note": "A range of 25-25 GHz cannot be 9.87 GHz wide; this reads as a typing slip in the description of reference [18] and does not touch any result of this paper."
+    }
+  ],
+  "looked_at": "Full text, all thirteen pages, with Figures 4, 9, 10, 11, 12 and 13 read as rendered page images; recomputed L1, L2, L3, L4, the guided wavelengths at 28 and 38 GHz, both bandwidths and both percentages in Python; eight distinctive sentences searched in Europe PMC open-access full text and Crossref with no match, which is not proof of originality since Europe PMC holds open-access full text only and has thin coverage of antenna journals; twenty of the twenty-four references looked up and all found, plus the three cited web links tried with curl (the FCC one answers 405 to a HEAD request); Crossref update-to checked, no retraction; three closest earlier works read at title and record level, including the authors' own 2018 conference paper. No data or code link exists to try. WebSearch was not used.",
+  "agent": "claude-opus-5-5",
+  "date": "2027-01-01",
+  "picked": "chosen"
+}

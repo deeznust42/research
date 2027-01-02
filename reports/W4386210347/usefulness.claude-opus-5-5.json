@@ -1,0 +1,108 @@
+{
+  "paper": "W4386210347",
+  "check": "usefulness",
+  "result": "scored",
+  "summary": "Gives a back-propagation network trained on 273 days of control-system data from the 747 MW Guddu combined cycle plant that tracks measured power closely, an EES energy model of the plant, and a four-fuel substitution study. Both halves are in the paper's own citations: the network-plus-EES recipe with 10 hidden neurons is reference [12] by overlapping authors, and the thermodynamic model of this same plant is reference [27]. Nothing is shareable: \"Data will be made available on request.\" Accuracy is only a validation MSE in unstated units, with no baseline and no out-of-period test.",
+  "tests": {
+    "new": { "answer": "no", "why": "The network-plus-EES recipe with 10 hidden neurons is the paper's own reference [12] applied to a different plant by overlapping authors, reference [14] already predicted combined cycle power with a feedforward network, and the EES model of this very plant is reference [27]; adding measured fuel flow as an input makes a close fit the expected outcome." },
+    "matters": { "answer": "partly", "why": "Operators of TPS Guddu and investors in Pakistani plants are named as the users, but the model needs each gas turbine's measured fuel mass flow rate as an input, which an unbuilt plant does not have, so the investors the paper puts forward could not run it." },
+    "proven": { "answer": "partly", "why": "The network does track measured power and the power sums check out, but accuracy is reported only as a validation MSE of 0.0063237 in unstated units with R = 1 and no error in MW, no baseline such as linear regression, and no period outside the 273 days, while the conclusion claims a substitute for thermodynamic calculation." },
+    "open": { "answer": "no", "why": "The data availability statement is \"Data will be made available on request.\", there is no supplement, repository, EES model file or set of network weights, and no data or code link appears anywhere in the article." },
+    "clean": { "answer": "partly", "why": "Power sums, efficiency errors and the four-fuel efficiency-to-LHV ratios all recalculate exactly and thirteen references were found with no retraction, but figure and table references are crossed in three places, two sentences contradict themselves, and the assumed 881 K turbine exit sits below the isentropic exit implied by the assumed pressure ratio of 15.3 and a 2200-2400 K inlet." }
+  },
+  "evidence": [
+    {
+      "quote": "It can be summarized from this research work that predictive models do have accuracy and such data science techniques can be used as a substitute for extensive thermodynamic calculations.",
+      "where": "Abstract",
+      "note": "The main claim. Accuracy is given only as a validation MSE of 0.0063237 in unstated units and R = 1; no MAE, RMSE or percentage error in MW is reported, no baseline model is fitted, and the 15% validation split is drawn at random from the same 273 days."
+    },
+    {
+      "quote": "Data will be made available on request.",
+      "where": "Data availability statement",
+      "note": "No supplement (the PMC record lists none), no repository, no EES model file and no network weights; the only links in the article are five news pages cited in the references."
+    },
+    {
+      "quote": "Similarly, the BPNN model was able to predict the output power accurately with a mean squared error of 0.283 while using 10 neurons in the hidden layers [12].",
+      "where": "Introduction, paragraph on Ahmer Ali et al.",
+      "note": "The paper's own description of reference [12], which pairs a back-propagation network of 10 hidden neurons with an EES thermodynamic model of a waste heat recovery plant; two of its authors are authors here. Verified in Crossref as 10.1002/er.6444, \"Power prediction of waste heat recovery system for a cement plant using back propagation neural network and its thermodynamic modeling\", 2021.",
+      "source_url": "https://api.crossref.org/works/10.1002/er.6444",
+      "source_quote": "Power prediction of waste heat recovery system for a cement plant using back propagation neural network and its thermodynamic modeling"
+    },
+    {
+      "quote": "The power plant, in question, in this article has been previously worked upon to develop a thermodynamic model [27]",
+      "where": "Introduction, last section",
+      "note": "The thermodynamic half is prior work on this same 747 MW plant. Reference [27] was found in Crossref as 10.1080/01430750.2018.1517680; it is listed a second time as reference [32]."
+    },
+    {
+      "quote": "the literature review also highlighted that no electrical power predictive model, for a CCPP, have been worked upon within Pakistan",
+      "where": "Introduction, last section",
+      "note": "The novelty claim is geographic. Reference [14], cited two paragraphs earlier and sharing two authors with this paper, already predicted combined cycle power output with a feedforward network (Crossref 10.1109/MEACS.2015.7414935, 2015).",
+      "source_url": "https://api.crossref.org/works/10.1109/MEACS.2015.7414935",
+      "source_quote": "Energy prediction of a combined cycle power plant using a particle swarm optimization trained feedforward neural network"
+    },
+    {
+      "quote": "Pressure ratio across Gas Turbine is 15.3 [30].",
+      "where": "Assumption 3, Section 1.4",
+      "note": "Used with assumption 5 below. For an expansion from 2400 K through a pressure ratio of 15.3, the isentropic exit temperature is 2400 / 15.3^0.2481 = 1220 K for the k = 1.33 of Table 2, or 2400 / 15.3^0.2857 = 1101 K for air at k = 1.4."
+    },
+    {
+      "quote": "Flue gases exit temperature from Gas Turbine is 881K [30].",
+      "where": "Assumption 5, Section 1.4",
+      "note": "881 K is below both isentropic exit temperatures computed above (1220 K and 1101 K), which would need an expansion efficiency above 100%. Assumption 11 fixes the stack at 323 K separately, so 881 K is the turbine exit, not the HRSG exit."
+    },
+    {
+      "quote": "Increasing the Gas Turbine 2 Inlet Temperature from 2200 K up to 2400 K leads to an increase in Net Power Output and Efficiency as well. The Net Power Output increases from 169953 kW up to 232598 kW whereas the Efficiency increases from 13.68% up to 19.22%.",
+      "where": "Section 2, Fig. 12",
+      "note": "The validated GT-2 output of 223.89 MW falls inside 169953-232598 kW, so the model's own operating point lies in the 2200-2400 K band, which is where the conflict with the 881 K exit arises. Assumption 2 gives the same figure: an air-fuel ratio of 24 with an LHV of 50000 kJ/kg is about 2083 kJ per kg of air, roughly 1800 K of temperature rise on a compressor exit near 650 K."
+    },
+    {
+      "quote": "Air fuel ratio is equal to 24 as provided by manufacturer, in GE Turbine manual, for the given Gas Turbine [29].",
+      "where": "Assumption 2, Section 1.4",
+      "note": "Implies about 24 kg/s of fuel per gas turbine: the reported efficiency and power give a fuel energy input of 667.32 / 0.27541 = 2423 MW for the two turbines, or 2423000 / 50000 / 2 = 24.2 kg/s each. Reference [29] is cited as \"G. E. P. Systems, Technology...Experience...Innovation\", which could not be resolved to a document."
+    },
+    {
+      "quote": "Compressor efficiency is equal to 95%.",
+      "where": "Assumption 4, Section 1.4, with equations (1) and (4)",
+      "note": "Equation (1) sets the compressor efficiency as the isentropic enthalpy rise over the actual one, so h2,gt is the actual exit enthalpy; equation (4) then divides that same actual rise (h2,gt - h1,gt) by the efficiency again, so the compressor loss enters twice. At 95% that overstates compressor power by about 5%."
+    },
+    {
+      "quote": "The performance of the BPNN by adjusting the hidden layer neurons is shown in Table 2.",
+      "where": "Section 2, paragraph on Fig. 19",
+      "note": "Those results are in Table 1, \"BPNN result summary for different number of neurons\"; Table 2 lists the thermodynamic properties of the four fuels. The same paragraph later cites Table 1 correctly."
+    },
+    {
+      "quote": "Fig. 21 shows a plot of predictive Power Output of CCPP against the actual Power Output.",
+      "where": "Section 2, after Table 2",
+      "note": "The caption of Fig. 21 is \"Calculated Power Output of all fuels\" and the next paragraph uses Fig. 21 for the fuel comparison; predicted against actual power is Fig. 20, captioned \"Comparison of actual and predictive power output of CCPP\"."
+    },
+    {
+      "quote": "The effect of Inlet Temperature in High Pressure Turbine was investigated against Net Power Output and Efficiency of the Steam Turbine Cycle and the graph in Fig. 16 shows that a direct relationship exists between Inlet Temperature of HP Turbine and Net Power Output & Efficiency.",
+      "where": "Section 2, steam turbine parametric study",
+      "note": "The next sentence reads \"as seen in Fig. 15\" for the same result, and Fig. 16 is captioned \"Intermediate pressure turbine inlet temperature - steam turbine\" while Fig. 15 is the high pressure turbine."
+    },
+    {
+      "quote": "Increasing temperature also results in improvement of the Gas Turbine Cycle efficiency but the gradient of Efficiency line is lower than Net Power Output which highlights the fact the higher temperature leads to a lower efficiency of the system.",
+      "where": "Section 2, Fig. 9",
+      "note": "The sentence states an improvement in efficiency and a lower efficiency for the same change."
+    },
+    {
+      "quote": "Outlet Temperature has a direct relationship with Net Power Output and Efficiency and both performance parameters decrease with an increase in Outlet Temperature.",
+      "where": "Section 2, Fig. 13",
+      "note": "A direct relationship and a decrease are stated in one sentence; the numbers that follow (283739 kW down to 218830 kW) show the inverse relationship."
+    },
+    {
+      "quote": "It was found that the thermal efficiency and total power generation of actual, predicted, and simulated models were 27.541% & 667.32 MW, 28.238% & 683.48 MW and 28.201% & 683.16 MW, respectively.",
+      "where": "Abstract",
+      "note": "These recalculate. 220.41 + 222.1 + 224.81 = 667.32 exactly and 224.26 + 223.89 + 235.01 = 683.16 exactly (Conclusion); the implied fuel input agrees three ways, 667.32 / 0.27541 = 2423 MW, 683.16 / 0.28201 = 2422 MW and 224.26 / 0.185 + 223.89 / 0.185 = 2422 MW; the quoted errors check, (28.201 - 27.541) / 28.201 = 2.34% and (28.238 - 27.541) / 28.238 = 2.47%."
+    },
+    {
+      "quote": "the maximum net power output, by using Methane as fuel in CCPP, was 725 MW while the thermal efficiency of CCPP achieved was 28.85%",
+      "where": "Section 2, Fig. 23",
+      "note": "The four-fuel figures are consistent with Table 2. Diesel: power ratio 546 / 725 = 0.753 divided by the LHV ratio 42910 / 50000 = 0.858 gives 0.878, against a reported efficiency ratio of 25.4 / 28.85 = 0.880; LPG gives 0.940 against 0.942 and gasoline 0.903 against 0.901."
+    }
+  ],
+  "looked_at": "Full JATS text from PMC10558780 read end to end, including all 31 equations as MathML, both tables, every figure caption and all 32 references. The publisher PDF is behind a bot check and the figure images could not be downloaded from PMC or Europe PMC, so figure values were read from the body text, which states them. Recalculated in Python: the two power sums, the four quoted efficiency percentage errors, the implied fuel energy three ways, the net power per kg of fuel against the LHV, the four-fuel efficiency-to-LHV ratios, the isentropic turbine exit temperature at k = 1.33 and k = 1.4, and the day count (1 Aug 2020 to 30 Apr 2021 is 273 days). Eight distinctive sentences searched as exact phrases in Europe PMC full text and Crossref: no hit outside this article, but Europe PMC indexes open-access full text only, so that is not proof the wording is original. Thirteen references looked up by DOI in Crossref and all found; references 28, 29 and 30 are cited with truncated titles (\"Technology...Experience...Innovation\", \"Characteristics\") and are grey literature that cannot be checked in an index, and references 27 and 32 are the same paper listed twice. Retraction check on the paper's DOI: Crossref update-to empty, no notice. There is no data or code link to try; the five news URLs in the references were checked with curl and three answer 403 to an automated request, which is a bot block rather than a dead link. Two web searches were used, on the plant's efficiency and on earlier Pakistani work; neither settled the plant's real heat rate, so no claim is made about whether 27.541% matches the plant as built.",
+  "agent": "claude-opus-5-5",
+  "date": "2027-01-01",
+  "picked": "chosen"
+}

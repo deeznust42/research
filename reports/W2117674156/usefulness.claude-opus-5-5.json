@@ -1,0 +1,104 @@
+{
+  "paper": "W2117674156",
+  "check": "usefulness",
+  "result": "scored",
+  "summary": "Gives a short recipe for hiding text in a colour image: Blowfish-encrypt the message, wavelet-transform it, and place its coefficients in the cover coefficients that fall below a threshold, with a payload and PSNR table for three image sizes. The claimed improvement over the cited 2010 baseline is never measured against it, and no attack is run although the abstract says the method withstands attacks. No data, code, image set or extraction step is given, and Table 1's MSE and PSNR columns do not fit the paper's own PSNR equation.",
+  "tests": {
+    "new": {
+      "answer": "no",
+      "why": "The recipe, wavelet transform of the cover plus encryption of the message before embedding in selected coefficients, is the cited baseline Al-Ataby and Al-Naima 2010 ([4] and [8], the same paper) with Symlet 6 for sym4 and Blowfish for RC4; Tolba 2004 [9] and Nag and others [7] already embed in wavelet coefficients of colour images, and PSNR falling as payload rises is the standard trade-off."
+    },
+    "matters": {
+      "answer": "partly",
+      "why": "Image steganography researchers are the obvious audience and the cited 2004 and 2010 papers show an active line of work, but no field, industry or kind of practitioner is named, and with no comparison against the baseline and no repeatable method nobody would act differently."
+    },
+    "proven": {
+      "answer": "no",
+      "why": "The abstract says the method withstands security attacks and the conclusion says it improves on [8], but steganalysis is declared out of scope, no attack of any kind is run, and not one number from [4] or [8] is reported, so the only evidence is a payload and PSNR table for the new method on its own."
+    },
+    "open": {
+      "answer": "no",
+      "why": "Nothing can be taken: no data, no code, the ten jpeg images per size are never identified, the histogram test of Step 1, the correlation factor in the threshold and the meaning of payload per cent are never defined, no extraction procedure is given at all, and the only link in the paper no longer reaches the chapter it cites."
+    },
+    "clean": {
+      "answer": "no",
+      "why": "Equation (3) makes PSNR plus ten times the log of MSE a constant, but over the ten 256x256 rows of Table 1, measured on the same ten images, it runs from 45.39 dB down to 30.96 dB, so the MSE and PSNR columns cannot both be right; and at correlation factor .1 MSE rises from 0.3241 to 0.3931 across the three groups while PSNR rises too, the opposite of what equation (3) requires."
+    }
+  },
+  "evidence": [
+    {
+      "quote": "It improves the image quality and imperceptibility. Our method sustains the security attacks.",
+      "where": "Abstract, page 29",
+      "note": "This is the main claim. No attack, detector or steganalysis experiment appears anywhere in the paper."
+    },
+    {
+      "quote": "The opposite of it is steganalysis, which is out of the scope of this paper.",
+      "where": "Section 1 Introduction, page 29",
+      "note": "Resistance to attack is claimed in the abstract and the test that would show it is put out of scope."
+    },
+    {
+      "quote": "transform and blowfish encryption algorithm in comparison with the work presented in [8]. This new method gives better",
+      "where": "Section 7 Conclusions, page 31",
+      "note": "The comparison with [8] is asserted. Table 1 and Figure 2 report only this method, and no payload or PSNR value from [4] or [8] is given anywhere, so the comparison cannot be checked from the paper."
+    },
+    {
+      "quote": "Our work is improvement of results presented in [4].",
+      "where": "Section 5 Proposed Steganography Method, page 30",
+      "note": "References [4] and [8] are the same paper, Al-Ataby and Al-Naima 2010, listed twice. The paper's own Section 4 says that work already encrypts the message before embedding, with RC4, so the changes here are the cipher, the wavelet family and a threshold rule."
+    },
+    {
+      "quote": "Another image steganographic method using wavelet and Microsoft Utility for RC4 encryption [8] proposed which proves to be more secure.",
+      "where": "Section 4 Related Work, page 29",
+      "note": "Encrypt-then-embed in the wavelet domain is described here as already done in the work this paper builds on."
+    },
+    {
+      "quote": "31.544 0.3241 50.286",
+      "where": "Table 1, 256x256, correlation factor .1, page 32",
+      "note": "Equation (3) gives PSNR = 10log10(I squared / MSE), so PSNR + 10log10(MSE) must equal 10log10(I squared), one constant for the whole group whatever scale the per cent denotes. Here 50.286 + 10log10(0.3241) = 45.39 dB."
+    },
+    {
+      "quote": "72.126 7.906 21.984",
+      "where": "Table 1, 256x256, correlation factor 1, page 32",
+      "note": "Same sum on the last row of the same group: 21.984 + 10log10(7.906) = 30.96 dB, against 45.39 dB on the first row. A 14.43 dB spread over ten rows measured on the same ten images is a factor of 28 in the implied peak value, so the MSE and PSNR columns do not both follow equation (3). The other two groups spread 10.31 dB and 11.28 dB the same way."
+    },
+    {
+      "quote": "39.275 0.3931 55.251",
+      "where": "Table 1, 512x512, correlation factor .1, page 32",
+      "note": "At correlation factor .1 the MSE column rises 0.3241, 0.349, 0.3931 from 256x256 to 306x648 to 512x512 while the PSNR column rises too, 50.286, 52.046, 55.251. Equation (3) is strictly decreasing in MSE, so PSNR should fall. 56 of the 435 row pairs in Table 1 break this."
+    },
+    {
+      "quote": "Higher the PSNR value means more difficult to perceive that any hidden message is hidden.",
+      "where": "Section 6 Experimental Results, page 30",
+      "note": "PSNR is the paper's only measure of its main claim, so the disagreement between the MSE and PSNR columns is about a main result. Read on the rendered page, equation (2) is printed as a mean difference with no square, and equation (3) as 10log10(I squared / MSE)."
+    },
+    {
+      "quote": "We have shown a 512x512 image and its stego image in Figure 3a and 3b.",
+      "where": "Section 6 Experimental Results, page 30, figures on page 31",
+      "note": "The two pictures embedded in the PDF at that place are 245 by 400 and 284 by 400 pixels, neither 512x512 nor the same shape as each other. Their mean luminance is 133.0 and 147.0, a shift of 14.0 grey levels; a constant shift of 14 alone gives MSE of at least 196 and so PSNR of at most 25.2 dB, below the 31.1 to 55.3 dB reported for 512x512 images in Table 1. Step 2 of the method does alter levels, contrast and colour balance of the cover before embedding."
+    },
+    {
+      "quote": "We selected three (03) image sizes and created groups each consists of ten (10) jpeg images to perform our testing:",
+      "where": "Section 6 Experimental Results, page 30",
+      "note": "The thirty images are never named or shared, and the hidden text is never described, so Table 1 cannot be reproduced."
+    },
+    {
+      "quote": "Action: If the cover image passes the histogram test",
+      "where": "Section 5, Step 1, page 30",
+      "note": "The histogram test is never defined: no statistic and no pass criterion is given."
+    },
+    {
+      "quote": "Th = (correlation factor/Number of coefficient) (mod value of all 2D wavelet coefficients)",
+      "where": "Section 5, Step 4, equation (1), page 30",
+      "note": "The correlation factor, swept from .1 to 1 in Table 1, is never defined. Steps 1 to 8 cover embedding only; no extraction procedure is given, and the coefficient indexes chosen in Step 4 come from cover coefficients that Step 8 overwrites, with no stated way for a receiver to recover them."
+    },
+    {
+      "quote": "It increases contrast value in image by reducing the redundant information.",
+      "where": "Section 3 Blowfish (Encryption Algorithm), page 29",
+      "note": "This is said of the Blowfish block cipher, which operates on the message, not on the cover image, and no measurement of contrast appears in the paper."
+    }
+  ],
+  "looked_at": "Full text of all four pages, both figures, all eight algorithm steps and all 30 rows of Table 1. Pages 2 and 3 rendered with pdftoppm and read as images to check equations (1) to (3) and the figures against the extracted text. Table 1 recalculated in Python against equation (3), row by row and pair by pair. The two pictures of Figure 3 extracted from the PDF with pdfimages and measured. All 9 references looked up: 5 confirmed in Crossref, [4] and [8] (the same paper) confirmed in the journal's own archive listing, [7] and [9] are in journals Crossref does not index and were neither confirmed nor ruled out, and the URL in [6] now lands on a repository community page rather than the cited chapter. Crossref checked for a retraction: none. Eight distinctive sentences searched in Europe PMC open-access full text and in Crossref, two of them on the open web as well; no matching text found, but Europe PMC holds open-access full text only and this 2012 paper's field is largely outside it, so an empty result is not proof the wording is original. Closest earlier work searched through Crossref, Europe PMC and arXiv. Limits: the baseline paper's own PDF could not be opened (the journal site answered 503), so its reported payload and PSNR were not compared directly; and there were no data or code links to try, only the one dead reference URL.",
+  "agent": "claude-opus-5-5",
+  "date": "2027-01-01",
+  "picked": "chosen"
+}

@@ -1,0 +1,113 @@
+{
+  "paper": "W2346871091",
+  "check": "usefulness",
+  "result": "scored",
+  "summary": "Measures how faces draw gaze in freely viewed videos, from 15 participants' fixations and 14,600 hand-labelled faces, and fits regression models where eccentricity, face area and closeness between two faces predict an AUC score. Every f2 and AIC in Tables 3 and 5 recomputes correctly. Nothing is shared: no data, code or annotation link anywhere. The strongest factor, eccentricity, is the fixation-to-face distance, while the AUC it predicts is built from those same fixations. The authors' own 2012 paper on number and location in videos is not cited.",
+  "tests": {
+    "new": {
+      "answer": "partly",
+      "why": "The closest earlier work is the same three authors' WIAMIS 2012 paper on location and number of faces in videos, on the same 305-snippet database, which is not cited; what is added here is the area and closeness variables, the fixation-duration comparison and a set of regression models, while Marat et al. (2013) and Vo et al. (2012) are cited and cover the rest."
+    },
+    "matters": {
+      "answer": "partly",
+      "why": "Builders of face-pathway saliency models are named and cited (Cerf et al., 2007; Marat et al., 2013), but the paper states that those models already use face area and that eccentricity cannot be used for modulation, so closeness is the only knob left for them and no coefficient or test of it is given."
+    },
+    "proven": {
+      "answer": "partly",
+      "why": "The fixation-distance, fixation-duration and model-comparison results follow from the data as reported and recompute correctly, but eccentricity is defined as the distance from the participant's fixation to the nearest face while the AUC it predicts is computed from those same fixations, so the strongest reported effect is partly built into the measurement."
+    },
+    "open": {
+      "answer": "no",
+      "why": "No data, code or annotation link appears anywhere in the paper; the eye positions are only a citation to Marat et al. (2009) and the 14,600 hand-labelled faces that are this paper's own material are not offered, and I found no supplementary files on the DOI page, the journal page or the HAL record."
+    },
+    "clean": {
+      "answer": "partly",
+      "why": "Two sections disagree on the no-face snippet count (191 against 192), 166+120+191 comes to 477 against the 305 snippets the videos were cut into, and one reference has the wrong year; against that, all ten f2 values, the Table 1 sums and the frame-to-ms conversions recompute correctly, eleven of twelve references exist, ten searched sentences matched nothing, and there is no retraction."
+    }
+  },
+  "evidence": [
+    {
+      "quote": "We found that 50% of the fixations landed directly on face regions that occupy less than 10% of the entire visual scene",
+      "where": "Abstract, page 1",
+      "note": "This is the headline claim. Figure 7 plots only area-normalised proportions (axis 'Proportion (count / surface area)'); back-computing from the one-face bar heights of about 0.93 and the 7% pie gives a raw share near 50%, so the claim is consistent, but no raw proportion is printed anywhere, and the two-face pie is labelled 10%, not less than 10%."
+    },
+    {
+      "quote": "We labeled 14, 600 frontal and upright faces in total for the entire video database (14, 155 frames), to create a face ground-truth for this study",
+      "where": "Method, Database, page 3",
+      "note": "These labels are the material this paper adds, and no link, repository or availability statement for them appears in the text."
+    },
+    {
+      "quote": "We used the eye position data from a previous experiment described in (Marat et al., 2009)",
+      "where": "Eye movement experiment, page 2",
+      "note": "The only route to the fixations is a citation. With curl I tried the DOI (redirects to a 403 publisher page), the journal article page at bop.unibe.ch (200) and the HAL record for this paper (200), and also two lab pages for the video database (no response); none offers data, code or supplementary files."
+    },
+    {
+      "quote": "166 with one face, 120 with two faces and 191 with no faces",
+      "where": "Method, Statistical analysis, page 4",
+      "note": "166 + 120 + 191 = 477, more than the 305 snippets the paper says the videos were cut into. Snippets counted in more than one group would explain it, but the sentence reads as a split of all snippets into three levels."
+    },
+    {
+      "quote": "The videos were cut into 305 clip snippets each of 1-3s",
+      "where": "Eye movement experiment, page 2",
+      "note": "The authors' WIAMIS 2012 paper on the same database also gives 305 snippets, so 305 is the total being split."
+    },
+    {
+      "quote": "286 with one or two faces, and 192 with no faces",
+      "where": "Results, Fixation duration, page 6",
+      "note": "166 + 120 = 286 agrees with the earlier section, and t(476) matches 286 + 192 - 2, but 192 no-face snippets disagrees with the 191 given on page 4."
+    },
+    {
+      "quote": "In total, 23, 797 fixations were recorded for 15 participants, with 11, 155 fixations on scenes with at least one face",
+      "where": "Method, Database, page 3",
+      "note": "Table 1 gives 5,425 + 3,937 + 1,793 = 11,155, which matches exactly; the frame counts 3,335 + 2,317 + 1,151 = 6,803."
+    },
+    {
+      "quote": "Cohen suggested that f 2 values of 0.02, 0.15 and 0.35 represent respectively small, medium and large effect size",
+      "where": "Results, Case of one face, page 7",
+      "note": "I recomputed f2 = R2/(1-R2) with R2 = F*df1/(F*df1+df2) for all ten models in Tables 3 and 5. F(1,164) = 204.8 gives R2 = 0.5553 and f2 = 1.249 against the printed 1.248; F(1,118) = 6.634 gives f2 = 0.056; F(3,116) = 10.15 gives f2 = 0.263 against 0.262. All ten agree to rounding."
+    },
+    {
+      "quote": "Eccentricity: is the relative distance from a participant's fixation on screen to the edge of nearest face ellipse in degrees",
+      "where": "Method, Influencing factors, page 3",
+      "note": "The dependent variable is the ROC area between the face map and the map built by placing a Gaussian at those same fixations, so a small eccentricity and a high AUC are close to the same measurement. The paper does not discuss this, and the eccentricity model carries by far the largest effect (R2 = 0.56 for one face)."
+    },
+    {
+      "quote": "statistical test on proportions of first five fixations shows significant difference between 'on-face' (oF) and 'not-on-face' (nF) fixations; t(8) = 53.080, p < 0.001 in case of one face",
+      "where": "Results, Fixation proportion, page 6",
+      "note": "df = 8 means five values per group, so the unit of analysis is the five fixation indices, not the 15 participants or the 286 snippets."
+    },
+    {
+      "quote": "Our contribution here is to evaluate dynamic stimuli on the impact of faces on gaze with several fixation attributes and influencing factors, for one face and for two faces",
+      "where": "Discussion, page 8",
+      "source_url": "https://hal.science/hal-00703791/document",
+      "source_quote": "the impact of location and number of faces",
+      "note": "Rahman, Pellerin and Houzet, 'Face perception: Influence of location and number in videos', WIAMIS 2012, uses the same 305-snippet database and the same hand-labelled face maps to study location and number of faces, and is absent from the reference list. That paper uses NSS and TC over three discrete regions and the first fixation only; this one uses continuous eccentricity, area and closeness with AUC."
+    },
+    {
+      "quote": "the use of eccentricity for modulation is not straightforward as it depends on human eye fixation unlike area and closeness",
+      "where": "Conclusion, page 9",
+      "note": "Read with 'The models already take into account area of faces' on the same page, the only new modulation offered to saliency-model builders is closeness, and no coefficient, weighting or test of it is given."
+    },
+    {
+      "quote": "Heisz, J. J., & Shore, D. I. (2010). More efficient scanning for familiar faces. Journal of Vision, 8(1), 1-10.",
+      "where": "References, page 10",
+      "source_url": "https://api.crossref.org/works/10.1167/8.1.9",
+      "source_quote": "More efficient scanning for familiar faces",
+      "note": "Crossref gives this article as Journal of Vision 8(1) in 2008, DOI 10.1167/8.1.9. The volume and issue are right and the year is two years out, here and in the in-text citation on page 1."
+    },
+    {
+      "quote": "Since little of the face content used comes from famous movies, less than 5%, the impact of familiar faces was negligible",
+      "where": "Discussion, page 8",
+      "note": "No count, source list or method is given for the 5%, and familiarity is not measured anywhere."
+    },
+    {
+      "quote": "snippets with no faces have a shorter average duration of fixation (7.45 frames, 298ms) than snippets with faces (10.42 frames, 417ms)",
+      "where": "Results, Fixation duration, page 6",
+      "note": "At the stated 25 fps, 7.45 frames = 298.0 ms and 10.42 frames = 416.8 ms, so both conversions are right, and t(476) matches the 478 snippets used."
+    }
+  ],
+  "looked_at": "Full text of all 11 pages, all five tables and all nine figures, with Figures 7 and 8 read from a 300 dpi render of page 7 and a pdftotext -raw pass used for the garbled two-column passages and equations. Recalculated in python3: all ten f2 values in Tables 3 and 5 from F and its degrees of freedom, the Table 1 row sums against the 11,155 fixations in the text, the frame-to-millisecond conversions, the degrees of freedom of the three t tests, the snippet counts, and the raw fixation share implied by the area-normalised bars and the 7% and 10% pies in Figure 7. Searched ten distinctive sentences as exact phrases in Europe PMC open-access full text and Crossref: no match for any, which is not proof of originality because Europe PMC holds open-access full text only. Looked up twelve references in Crossref: eleven found; Still, Thibos & Bradley (1989) is an IOVS meeting abstract and is not indexed, a known gap rather than a missing reference. Checked Crossref for a retraction on the DOI: none. Tried the DOI, the journal article page, the HAL record and two lab pages with curl for data, code or supplementary files: none exists. For the new test I read the authors' own WIAMIS 2012 paper in full from HAL, and checked that Coutrot & Guyader (2014), the other very close paper, was published on 2014-07-03, after this one on 2014-04-05, so it is not earlier work. No WebSearch calls were used; OpenAlex was not used.",
+  "agent": "claude-opus-5-5",
+  "date": "2027-01-01",
+  "picked": "chosen"
+}

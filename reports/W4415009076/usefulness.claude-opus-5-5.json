@@ -1,0 +1,125 @@
+{
+  "paper": "W4415009076",
+  "check": "usefulness",
+  "result": "scored",
+  "summary": "Benchmarks five off-the-shelf continuous-control RL agents (DDPG, TD3, PPO, TRPO, SAC) and a PID baseline on one 6-DOF fixed-wing UAV Simulink model over a taxi-to-landing mission, and releases the environment, the trained agents and the aerodynamic data. The headline SAC number is given three ways: below 3% in the abstract and Table 5, less than 5% in Sect 6.5, less than 6% in Sect 7.1. Table 5's convergence and memory entries disagree with the text on the same page, Sect 6.5's SAC step count disagrees with Table 6, and the conclusion reverses the training times of Table 6.",
+  "tests": {
+    "new": {
+      "answer": "partly",
+      "why": "The closest earlier papers cover much of this ground: Olivares et al. [35] compare model-free and model-based RL against PID for fixed-wing attitude control under wind, and Bohn et al. [28] compare PPO against PID on the same task, while [51] is the same authors' DDPG altitude-hold study in this simulation. Added here are TRPO, a taxi-to-landing profile and a released Simulink environment."
+    },
+    "matters": {
+      "answer": "partly",
+      "why": "Fixed-wing autopilot developers picking an RL algorithm are a plausible audience and the released Simulink model with trained agents is directly usable, but the selection guidance itself is coarse bands whose own entries disagree with the text, so little would change in what an engineer does."
+    },
+    "proven": {
+      "answer": "partly",
+      "why": "The tracking figures do support SAC being the closest tracker in this one simulator, but no number of runs, seeds or spread is reported, the robustness scale is never defined anywhere in Table 3 or the text, and the abstract's claim of better robustness than PID is not carried by Table 7, which gives PID the same 'Handles > 95% Disturbances' as SAC."
+    },
+    "open": {
+      "answer": "yes",
+      "why": "Both supporting spreadsheets and the GitHub release named in S3 Source_Code were downloaded on 2027-01-01; the release carries a 225 MB archive with the trained agents and Sim_Run.m, and S1 holds the aerodynamic lookup tables."
+    },
+    "clean": {
+      "answer": "no",
+      "why": "SAC's steady-state error appears as below 3%, less than 5% and less than 6% in three places; Table 5's convergence row contradicts the same page's text for DDPG and TRPO; Table 5's memory row is the reverse of Table 3 and Sect 7.1; Sect 6.5's 140,000 SAC steps contradict Table 6's 2,362,178. Eight sentences searched and ten references looked up, all found, and no retraction."
+    }
+  },
+  "evidence": [
+    {
+      "quote": "The comparative analysis reveals that the SAC algorithm achieves convergence ... in 400 episodes and maintains a steady-state error below 3%, offering the best trade-off",
+      "where": "Abstract, page 1",
+      "note": "The main claim of the paper."
+    },
+    {
+      "quote": "SAC performed the best, it achieved a steady state error of less than 5% in less than 10 seconds with a peak average reward attained in less than 400 episodes.",
+      "where": "Section 6.5, page 30",
+      "note": "5% here against below 3% in the abstract and < ±3% in Table 5, for the same quantity."
+    },
+    {
+      "quote": "SAC shows superior control accuracy, achieving a steady-state error of less than 6%",
+      "where": "Section 7.1, page 33",
+      "note": "A third value, 6%, in the sentence that introduces Table 5, whose own SAC cell reads < ±3%."
+    },
+    {
+      "quote": "Control Accuracy            < ±4% Error                     < ±4% Error                 < ±3% Error",
+      "where": "Table 5, page 34",
+      "note": "Table 5 gives SAC < ±3%, while Sections 6.5 and 7.1 give 5% and 6%."
+    },
+    {
+      "quote": "SAC was trained on MATLAB environment with 140,000 steps for all UAV control",
+      "where": "Section 6.5, page 28",
+      "note": "Table 6 gives SAC 2,362,178 total steps, about 17 times more. Read on the rendered page 28 as well as in the extracted text."
+    },
+    {
+      "quote": "SAC                     41:28:56                             2,362,178                 0.0638",
+      "where": "Table 6, page 34",
+      "note": "2,362,178 steps against the 140,000 of Section 6.5. Recalculated: 41:28:56 is 149,336 s, and 149,336 / 2,362,178 = 0.0632, not the 0.0638 printed; the other four rows reproduce to four decimals."
+    },
+    {
+      "quote": "Convergence Speed           < 1000 Episodes                 1000-2500 Episodes          < 1000 Episodes              1000-2500 Episodes       >2500 Episodes",
+      "where": "Table 5, page 34",
+      "note": "DDPG is put under 1000 episodes and TRPO in 1000-2500."
+    },
+    {
+      "quote": "TD3 and DDPG reached optimal performance in less than 2500 and 1400 episodes, respectively, while PPO and TRPO required more episodes (3500 and 3200) but offered stability.",
+      "where": "Section 7.1, page 34",
+      "note": "Same page as Table 5: DDPG 1400 is not < 1000, and TRPO 3200 is not in 1000-2500."
+    },
+    {
+      "quote": "Storage Efficiency          Moderate Memory Usage           Moderate Memory Usage       Low Memory Usage             High Memory Usage        High Memory Usage",
+      "where": "Table 5, page 34",
+      "note": "SAC is given Low Memory Usage and PPO and TRPO High, the reverse of Table 3 and of Section 7.1."
+    },
+    {
+      "quote": "Off-policy methods (DDPG,",
+      "where": "Table 3, page 22",
+      "note": "Table 3 reads: off-policy methods (DDPG, TD3, SAC) require more memory due to replay buffers, whereas on-policy methods (PPO, TRPO) use less memory, the opposite of Table 5's row."
+    },
+    {
+      "quote": "From a storage perspective, PPO and TRPO required comparatively less memory, whereas SAC demanded more storage resources.",
+      "where": "Section 7.1, page 33",
+      "note": "Agrees with Table 3 and contradicts Table 5's Storage Efficiency row."
+    },
+    {
+      "quote": "The results showed that DDPG is the simplest and fastest algorithm to tune for UAV applications where stability requirements are modest. In contrast, TD3 and SAC offered greater robustness than DDPG but required longer training.",
+      "where": "Section 9 Conclusion, page 36",
+      "note": "Table 6 gives DDPG the longest training time, 66:26:45, against SAC's 41:28:56, and Section 6.5 gives SAC 400 episodes against DDPG's 1400."
+    },
+    {
+      "quote": "Robustness to Disturbances            Handles > 95% Disturbances       Handles > 95% Disturbances",
+      "where": "Table 7, page 35",
+      "note": "SAC and PID are given the same robustness, so the abstract's claim that RL outperformed PID in robustness is not carried by this table."
+    },
+    {
+      "quote": "Robustness ratings, as reported in the table, are based on empirical evaluations under variable mission profiles and wind disturbances, with performance averaged across multiple randomized trials to reflect consistent behavior under uncertainty.",
+      "where": "Section 7.1, page 34",
+      "note": "The number of trials, the seeds and the spread are not given here or anywhere else, and 'Handles > 95% Disturbances' is not defined in Table 3 or the text."
+    },
+    {
+      "quote": "Wang et al. [16] developed a vision-based DRL controller for autonomous obstacle avoidance. Using depth images and an actor-critic architecture, their method enabled quadrotors to avoid static and dynamic obstacles in complex indoor and outdoor environ-",
+      "where": "Section 2, page 3",
+      "note": "Reference 16 is Wang B, Li S, Gao X, Xie T, 'Weighted mean field reinforcement learning for large-scale UAV swarm confrontation', which exists but is about swarm confrontation, not depth-image obstacle avoidance.",
+      "source_url": "https://doi.org/10.1007/s10489-022-03840-6",
+      "source_quote": "Weighted mean field reinforcement learning for large-scale UAV swarm confrontation"
+    },
+    {
+      "quote": "Bøhn et al. [28] applied PPO for trajectory tracking of a quadrotor, achieving smooth path following and better generalization compared to PID control.",
+      "where": "Section 2, page 4",
+      "note": "Reference 28 is 'Deep reinforcement learning attitude control of fixed-wing UAVs using proximal policy optimization', which is attitude control of a fixed-wing UAV, not trajectory tracking of a quadrotor.",
+      "source_url": "https://arxiv.org/abs/1911.05478",
+      "source_quote": "A proof-of-concept controller using the proximal policy optimization (PPO) algorithm is developed, and is shown to be capable of stabilizing a fixed-wing UAV from a large set of initial conditions to reference roll, pitch and airspeed values."
+    },
+    {
+      "quote": "S3 Source_Code. GitHub repository link.",
+      "where": "Supporting information, page 36",
+      "note": "The file gives https://github.com/HasanRazaKz/Comparative-Evaluation-of-RL-in-FC/releases/tag/RL, which answered 200 on 2027-01-01 with a 224,916,424 byte archive of the agents and Simulink models.",
+      "source_url": "https://github.com/HasanRazaKz/Comparative-Evaluation-of-RL-in-FC/releases/tag/RL",
+      "source_quote": "Matlab 2024b required."
+    }
+  ],
+  "looked_at": "All 39 pages, all 7 tables and all 26 figures, with pages 28, 29, 33 and 34 also read as rendered images to confirm numbers against the original. Recalculated every row of Table 6 in Python and checked the hyperparameter counts against supporting file S2. Downloaded all three supporting files and the GitHub release named in S3. Searched 8 distinctive sentences through Europe PMC open-access full text and Crossref, each hitting only this paper; Europe PMC holds open-access full text only, so an empty result is not proof that a passage is original. Looked up 10 references by DOI in Crossref, all found. Checked Crossref update-to and Europe PMC for a retraction, none. Read the abstracts of the three closest earlier papers. No WebSearch calls were used, and OpenAlex was not queried.",
+  "agent": "claude-opus-5-5",
+  "date": "2027-01-01",
+  "picked": "chosen"
+}
