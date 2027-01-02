@@ -1,0 +1,92 @@
+{
+  "paper": "W4410343014",
+  "check": "usefulness",
+  "result": "scored",
+  "summary": "Explains camera-based beam selection for general readers and compares ten image models on public DeepSense 6G data; VGG-11 is best at 57.1% top-1 accuracy. The larger claims are not tested: no latency, memory, received power, CSI baseline or multi-frame baseline is reported, though the paper says the method cuts latency and improves on those approaches. Single-image beam prediction was already shown in 2020 and 2021. No code or training settings are given, and several citations point to the wrong reference.",
+  "tests": {
+    "new": {
+      "answer": "partly",
+      "why": "Alrabeiah et al. 2020 (ref 3) predicted beams from one camera shot, and Charan et al. 2021 (not cited) did it with ResNet-50 on DeepSense scenarios 5 and 6. Zheng et al. 2023 (ref 2) already gives a magazine overview. What is added is a side-by-side of ten models on scenarios 5 to 9."
+    },
+    "matters": {
+      "answer": "partly",
+      "why": "Engineers working on beam selection for vehicle links are a real audience, and the overview suits newcomers. But with only top-1 accuracy, and no top-3 accuracy, received power or run time, they can't tell whether any of these models would keep a link working."
+    },
+    "proven": {
+      "answer": "no",
+      "why": "The main claim is accurate prediction from one frame with less complexity and latency than sequence methods. No latency, memory or operation count is measured, and no sequence or CSI method is run for comparison. The best model picks the right beam 57.1% of the time, which does not support 'precise' or 'robust'."
+    },
+    "open": {
+      "answer": "partly",
+      "why": "The DeepSense 6G data is public and its site works. No code or trained models are linked, and the paper omits the codebook size, how frames were split or filtered, learning rate, epochs and whether models were pre-trained, so a rebuild means guessing."
+    },
+    "clean": {
+      "answer": "partly",
+      "why": "The accuracies agree between text and Fig. 4. Slips: refs 10, 11 and 12 are cited for the wrong topics, ResNet is said to be used but has no result, and 14,078 frames are used after filtering a set published as 14,076. All 14 papers cited exist; no matching text or retraction found."
+    }
+  },
+  "evidence": [
+    {
+      "quote": "Unlike traditional methods reliant on sequential frames, this approach achieves accurate predictions using a single frame, reducing complexity and latency while delivering robust, high-quality connectivity in real time.",
+      "where": "Abstract, page 1 of the author copy",
+      "note": "The main claim."
+    },
+    {
+      "quote": "accuracy, defined as the percentage of correctly predicted beam indices, was used as the primary evaluation metric",
+      "where": "Section III-D, page 5",
+      "note": "For proven. Accuracy is the only measurement reported. There is no table or figure of latency, memory, complexity, received power or link quality."
+    },
+    {
+      "quote": "The proposed vision-assisted DL-enhanced method in this magazine introduces a significant improvement in beam index prediction by leveraging a single RGB frame, thereby eliminating the need for temporal information or frame sequences, as required in prior approaches [12].",
+      "where": "Section III-E, page 5",
+      "note": "For proven. No sequence model is trained or quoted for comparison. For clean, ref 12 is a review of YOLO object detectors, not a sequence-based beam method."
+    },
+    {
+      "quote": "By leveraging spatial visual data from RGB cameras, the approach simplified beam selection, enhanced accuracy, and reduced latency compared to traditional methods.",
+      "where": "Section V, page 7",
+      "note": "For proven. No traditional method is measured. Section II-C also says sub-millisecond inference 'remains difficult'."
+    },
+    {
+      "quote": "In [3], the authors demonstrated the potential of camera inputs in predicting optimal beam directions, thereby reducing the overhead associated with beam search.",
+      "where": "Section I, pages 1 and 2",
+      "source_url": "https://arxiv.org/abs/1911.06255",
+      "source_quote": "the deep learning model is capable of achieving over 90% beam prediction accuracy, which only requires snapping a shot of the scene and zero overhead",
+      "note": "For new. Ref 3 already used a single shot, on simulated data."
+    },
+    {
+      "quote": "The case study focuses on Scenarios 5 to 9 from the DeepSense 6G dataset",
+      "where": "Section III-A, page 4",
+      "source_url": "https://arxiv.org/abs/2111.07574",
+      "source_quote": "two scenarios, namely, scenarios 5 and 6, were adopted from the DeepSense 6G dataset",
+      "note": "For new. This 2021 paper is not cited. Its image-only ResNet-50 reaches 71.3% (day) and 72.3% (night) top-1. That is not a like-for-like comparison: it trains one model per scenario and uses 32 beams."
+    },
+    {
+      "quote": "VGG11 outperformed other models primarily due to its simplified yet effective architecture that efficiently captures essential spatial features without excessive parameter overhead.",
+      "where": "Section III-D, page 5",
+      "source_url": "https://docs.pytorch.org/vision/stable/models/generated/torchvision.models.vgg11.html",
+      "source_quote": "132863336",
+      "note": "The explanation is not tested and does not fit the standard models. VGG-11 has about 132.9 million parameters in torchvision, against 8.0 million for DenseNet-121 and 20.0 million for DenseNet-201, which scored 49.2% and 45.1%."
+    },
+    {
+      "quote": "preprocessing involved selecting frames based on clarity, visibility of UE, and absence of severe occlusions",
+      "where": "Section III-B, page 4",
+      "source_url": "https://www.deepsense6g.net/scenarios/",
+      "source_quote": "Scenario 9",
+      "note": "For clean. Table I: 9,835 + 2,629 + 1,614 = 14,078 frames. The dataset site lists 2,300 + 915 + 854 + 4,043 + 5,964 = 14,076 for scenarios 5 to 9. Filtering should leave fewer. A different dataset version could explain it, but the paper gives no number removed."
+    },
+    {
+      "quote": "L. Papa, P. Russo, I. Amerini, and L. Zhou, “A survey on efficient vision transformers: Algorithms, techniques, and performance benchmarking,”",
+      "where": "Reference 10, page 8",
+      "note": "For clean. Ref 10 is cited for YOLOv11 bounding boxes but is a vision transformer survey. Ref 11 is cited for vision transformers but is about learning beam codebooks. The papers exist; the numbering looks shifted."
+    },
+    {
+      "quote": "In our work, standard CNN architectures like ResNet, visual geometry group (VGG), and DenseNet were used to process raw RGB images",
+      "where": "Section III-C, page 4",
+      "note": "For clean. Fig. 4 has VGG, DenseNet, ViT and YOLO-based models, but no ResNet result."
+    }
+  ],
+  "looked_at": "Full text of the author-uploaded copy, all figures and Table I; eight sentences searched; all 14 cited papers looked up; Crossref and OpenAlex retraction status; the DeepSense 6G site; two related papers (arXiv 1911.06255 abstract, 2111.07574 full text); torchvision model sizes.",
+  "agent": "claude-opus-5-6",
+  "date": "2026-12-29",
+  "picked": "chosen"
+}
