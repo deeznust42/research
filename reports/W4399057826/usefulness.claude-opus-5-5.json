@@ -1,0 +1,103 @@
+{
+  "paper": "W4399057826",
+  "check": "usefulness",
+  "result": "scored",
+  "summary": "Gives a worked recipe for constraint-safe RL dispatch on a 118-bus system: expert-knowledge regularizers in the PPO actor loss plus a sensitivity-based safety layer that projects actions back inside line limits. Tables III-V are internally consistent and the cost comes within 0.3% of IPOPT at a tenth of the online time. The closest earlier paper already builds a knowledge-driven safety layer for the same problem and is cited only in passing, never compared against. No data or code link. Body text and Table I disagree on the number of thermal units.",
+  "tests": {
+    "new": {
+      "answer": "partly",
+      "why": "Reference [16] (Yi et al., TPWRS 2024) already builds a knowledge-data-driven safety layer for sequential SCOPF, yet is cited only for the OPF objective and never compared against; the closed-form action correction of (32)-(36) is the safety layer of Dalal et al. (arXiv:1801.08757), absent from the reference list. The storage and voltage actions and the IPOPT comparison still teach something."
+    },
+    "matters": {
+      "answer": "yes",
+      "why": "Dispatch centres and the safe-RL-for-power-systems research community are the named users, and the cited literature [11]-[16], [20] documents the gap the paper targets; the result that penalty-based DDPG and TD3 fail outright at 118-bus scale while action projection reaches 0.4% illegal actions at near-IPOPT cost would change how that group builds an agent."
+    },
+    "proven": {
+      "answer": "partly",
+      "why": "The experiments shown do support the narrow abstract claim, and Tables III-V check out arithmetically, but the conclusion says the strategy 'strictly' obeys the safety constraints while Table III still records 0.4% illegal actions for EK-CPPO, and the only baselines are self-run generic DRL plus one solver, not the closest published RL-SCOPF methods."
+    },
+    "open": {
+      "answer": "partly",
+      "why": "The paper names no data or code link and I found none on the DOI page or the journal page, so the modified 126-bus system and the one-year 5-min dataset cannot be obtained; Algorithm 1, the hyperparameters of Table II and the public base system [33] would let someone rebuild an approximation with effort."
+    },
+    "clean": {
+      "answer": "partly",
+      "why": "Small slips only: the text says 36 thermal units where Table I says 35, the dataset size does not match a year of 5-min intervals, (15) uses the minimum output as an upper bound and the cost normalization factor of Table II appears in no equation; Tables III, IV and V all add up, ten references were looked up and found, eight sentences were searched with no match, and there is no retraction."
+    }
+  },
+  "evidence": [
+    {
+      "quote": "Simulation results on an improved IEEE 118-bus system verify the effectiveness of the proposed algorithm.",
+      "where": "Abstract, page 742",
+      "note": "The main claim as stated in the abstract is narrow and is supported by Tables III-V."
+    },
+    {
+      "quote": "the proposed method can make the dispatch strategy strictly abide by the safety constraints, and significantly improve the execution effect of capacity constraint of transmission line",
+      "where": "Section VI, pages 751-752",
+      "note": "Table III, page 751, records EK-CPPO at 0.1% violated power balance and 0.3% transmission line overload, total 0.4%, so constraints are not strictly met."
+    },
+    {
+      "quote": "EK-CPPO is able to output the actions that strictly satisfy all the constraints, with very few occurrences of constraint violations",
+      "where": "Section V-B-1, pages 750-751",
+      "note": "The same sentence asserts strict satisfaction and reports remaining violations."
+    },
+    {
+      "quote": "which has 54 units, including 36 thermal power units and 18 renewable energy units",
+      "where": "Section V, page 748",
+      "note": "Table I on page 749 gives Number of units 54, Number of thermal power units 35, Number of renewable energy units 18; 35 + 18 = 53, and the text's 36 + 18 = 54. Read on the rendered page 749 to rule out garbled text."
+    },
+    {
+      "quote": "Number of thermal power units",
+      "where": "Table I, page 749",
+      "note": "The value printed beside it is 35, read on the rendered page; the body text on page 748 says 36."
+    },
+    {
+      "quote": "the constructed dataset contains 106000 intervals in one year",
+      "where": "Section V, page 748",
+      "note": "At the stated 5-min interval a year holds 365 x 288 = 105120 intervals, and 106000 / 288 = 368.1 days. Read on the rendered page 748."
+    },
+    {
+      "quote": "we propose a corrective method based on single-step linear transformation",
+      "where": "Section IV-B, page 747",
+      "source_url": "https://arxiv.org/abs/1801.08757",
+      "source_quote": "Our technique is to directly add to the policy a safety layer that analytically solves an action correction formulation per each state. The novelty of obtaining an elegant closed-form solution is attained due to a linearized model, learned on past trajectories consisting of arbitrary actions.",
+      "note": "Equations (32)-(36) are the linearized closed-form action correction of Dalal et al. 2018, which is not in the reference list; the wording is the paper's own."
+    },
+    {
+      "quote": "The OPF problems in AC environments aim to search for the control policy to minimize the cost of power purchase while satisfying the security constraints of power systems [16]",
+      "where": "Section II, page 743",
+      "source_url": "https://doi.org/10.1109/TPWRS.2023.3262843",
+      "source_quote": "Real-Time Sequential Security-Constrained Optimal Power Flow: A Hybrid Knowledge-Data-Driven Reinforcement Learning Approach",
+      "note": "This is the only place [16] is cited. That paper develops a knowledge-data-driven safety layer for the same sequential SCOPF problem, and it is not discussed as prior work or used as a baseline."
+    },
+    {
+      "quote": "achieving the highest utilization rate of renewable energy among all algorithms (up to 97.8%)",
+      "where": "Section V-B-2, page 751",
+      "note": "Table V on page 751 is internally consistent: average reward per episode divided by the iteration count reproduces the average reward per step for all four rows (428.2/287 = 1.492, 86.4/120 = 0.720, 402.8/274 = 1.470, 427.6/287 = 1.490)."
+    },
+    {
+      "quote": "achieving utilization rates of 96.3% and 97.1%, respectively, which are significantly higher than those of the DDPG, TD3, and PPO whose rates are 53.8%, 55.2%, and 71.2%",
+      "where": "Section V-B-1, page 750",
+      "note": "Table V reports 97.2% for EK-PPO, 97.8% for EK-CPPO and 72.1% for PPO; these are the comprehensive evaluation run rather than the training curves of Fig. 5(e), so the two sets need not agree."
+    },
+    {
+      "quote": "Cost normalization factor",
+      "where": "Table II, page 749",
+      "note": "Its value 2x10^5 appears in no equation, while (18) on page 745 exponentiates the unnormalized cost; with operation costs of order 5x10^4 that term would saturate at -1."
+    },
+    {
+      "quote": "PPO is regarded as a state-of-the-art policy gradient algorithm [21]",
+      "where": "Section II-C-1, page 743",
+      "note": "Reference [21] on page 752 is Schulman et al., Trust region policy optimization, ICML 2015, which is TRPO rather than PPO."
+    },
+    {
+      "quote": "strictly satisfies the transmission constraint",
+      "where": "Section IV-C, page 748",
+      "note": "The safety layer rests on the DC assumptions listed in Section IV-A (resistance much smaller than reactance, small angle differences), while the objective and the voltage results are AC."
+    }
+  ],
+  "looked_at": "Full text of all 12 pages, every equation, all five tables and all eight figures, with pages 4, 7, 8, 9 and 10 re-rendered as images to confirm Table I, Table V, the dataset size and equations (14)-(20) were not garbled. Recalculated Table III row totals, Table V reward-per-step from reward-per-episode and iteration count, the unit counts and the number of 5-min intervals in a year. Ten references looked up in Crossref and all found, plus four more (two of them conference papers absent from Crossref but verified to exist). Eight distinctive sentences searched; Europe PMC full text holds open-access articles only and this journal is not well covered there, so the empty result is not proof of originality. Crossref shows no retraction notice. Tried the DOI, the journal article page and the publisher site for a data or code link and found none. Read the abstracts and records of the three closest earlier papers (Yi et al. TPWRS 2024, Dalal et al. arXiv 1801.08757, Li/Wan/He TSG 2020) and searched Crossref, Europe PMC and arXiv for closer work. One web search used, for the closest earlier paper's method description.",
+  "agent": "claude-opus-5-5",
+  "date": "2027-01-01",
+  "picked": "chosen"
+}

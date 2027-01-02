@@ -1,0 +1,121 @@
+{
+  "paper": "W4387310339",
+  "check": "usefulness",
+  "result": "scored",
+  "summary": "Describes a five-class diabetic retinopathy classifier built from ResNet-50 residual blocks and DenseNet-121 dense blocks with an SVM head, CLAHE and MSR preprocessing, a Grad-CAM view and a hypertensive-retinopathy side test, and reports 97.5% accuracy. The headline dataset, DR-Insight, is kept private and no code is given. The reported accuracies do not match the paper's own confusion matrices, the dataset size is given as both 9860 and 5000 images, and the split as both 75/25 and 70/30.",
+  "tests": {
+    "new": {
+      "answer": "no",
+      "why": "Its closest earlier work, Mustafa et al. 2022 (10.1109/access.2022.3217216), already uses pretrained ResNet-50 and DenseNet-121 as the feature extractors for DR severity, and here the same two backbones feed an SVM instead; the same group's DR-NASNet had added dense blocks to a pretrained backbone with CLAHE, and arXiv:2108.08473 (2021, not cited) pairs DenseNet121 with ResNet50."
+    },
+    "matters": {
+      "answer": "partly",
+      "why": "A real need is pointed at, locally annotated fundus images for DR screening in Pakistan where ophthalmologists are scarce, but the audience is only asserted (\"may be used by healthcare practitioners as a diagnostic tool\"), the dataset that would serve it is not released, and nothing here would change what a screening service does."
+    },
+    "proven": {
+      "answer": "no",
+      "why": "The main claim is 97.5% accuracy on a collected set of 9860 images, yet Section 5 says 5000 images were used, the split is stated twice with different values, and the test sets behind the confusion matrices do not correspond to the described data (10,000 APTOS test samples from a set the paper says holds 2690 images), so the reported evidence cannot carry the claim even taken at face value."
+    },
+    "open": {
+      "answer": "partly",
+      "why": "The two third-party Kaggle links in the Data Availability Statement both answer 200 today, but the paper's own contribution, the 5000-image DR-Insight set and the PAK-HR set, is marked private, and there is no code link or repository anywhere in the paper."
+    },
+    "clean": {
+      "answer": "no",
+      "why": "Table 7 and the abstract disagree with the paper's own confusion matrices on the main accuracies (DR-Insight 96.9% against 97.5%, APTOS 98.48% against 99.5%, DiaRet0 100% against 95%), the dataset is 9860 images in the abstract and 5000 in Section 5, and the split is 75/25 in Section 4.6 and 70/30 in Section 5; ten of twelve references were found and eight sentences matched nothing elsewhere."
+    }
+  },
+  "evidence": [
+    {
+      "quote": "The RDS-DR system is trained on the collected dataset of 9860 fundus images. The RDS-DR categorization method demonstrated an impressive accuracy of 97.5% on this dataset.",
+      "where": "Abstract, page 1",
+      "note": "The main claim of the paper."
+    },
+    {
+      "quote": "A collection of 5000 retinal images representing all stages of DR was used to assess the training accuracy of the RDS-DR.",
+      "where": "Section 5 Experiments and Results, page 14",
+      "note": "The abstract, Section 4.3 and the Discussion all say 9860 images; this opening sentence of the results says 5000. Table 4 adds to 9860 (200 + 200 + 2690 + 1770 + 5000), of which DR-Insight alone is 5000."
+    },
+    {
+      "quote": "APTOS 2019 ... 99.5%",
+      "where": "Table 7, page 18",
+      "note": "Figure 11c, the paper's APTOS confusion matrix, read on the rendered page, has rows 1995/4/0/0/1, 10/1967/20/1/2, 8/17/1944/22/9, 0/0/7/1991/2, 1/7/28/13/1951. Diagonal 1995 + 1967 + 1944 + 1991 + 1951 = 9848 of 10,000, so accuracy is 98.48% and macro recall and F1 are also 98.48, not the 99.5%, 99 and 99 of Table 7. The matrix also holds 10,000 test images while Table 4 gives APTOS as 2690 images in total."
+    },
+    {
+      "quote": "With the collected dataset, the RDS-DR system achieves an accuracy rate of 97.5%.",
+      "where": "Section 5.3 Experiment 3, page 16",
+      "note": "Figure 12c, the DR-Insight confusion matrix, read on the rendered page, has rows 999/1/0/0/0, 13/339/17/1/0, 6/20/950/6/8, 1/9/19/254/7, 0/0/0/5/995. Diagonal 999 + 339 + 950 + 254 + 995 = 3537 of 3650, which is 96.90%, not 97.5%; macro recall is 94.91 and macro F1 95.45, against the 98 and 97 of Table 7. The row totals are 1000, 370, 990, 290 and 1000, not the equal 1000 per class the paper describes, and 3650 is not 25% or 30% of 5000."
+    },
+    {
+      "quote": "DiaRet0                            96                            95                          95%",
+      "where": "Table 7, page 18",
+      "note": "Figure 10a, read on the rendered page, is a 2 x 2 matrix reading 50, 0 / 0, 50: every one of the 100 test images is correct, so accuracy is 100%, not 95%. Figure 10b for DiaRet1 reads 15, 0 / 0, 15, again 100%, against the 98.6% in the same table. The two test sets also differ in size, 100 and 30, from datasets Table 4 gives as 200 images each."
+    },
+    {
+      "quote": "The SVM machine learning classifier automatically classified DR using a 75% to 25% training-test splitting approach.",
+      "where": "Section 4.6 SVM Classifier, page 14",
+      "note": "Two pages later the same study is described with a different split."
+    },
+    {
+      "quote": "Our dataset was distributed in a 70/30 ratio, with 70% for training and the rest for testing purposes.",
+      "where": "Section 5 Experiments and Results, page 14",
+      "note": "75/25 in Section 4.6 against 70/30 here. Neither matches the test-set sizes in the confusion matrices: 3650 for DR-Insight (5000 images), 10,000 for APTOS (2690 images), 100 for DiaRet0 and 30 for DiaRet1 (200 images each)."
+    },
+    {
+      "quote": "Dataset used for training and testing purposes, where 375 patients' data were used, averaging 15 photos per patient.",
+      "where": "Table 4 caption, page 11",
+      "note": "375 x 15 = 5625, which matches neither the 5000 images of DR-Insight, the private set collected from patients, nor the 9860 of the combined set."
+    },
+    {
+      "quote": "Without image enhancement, the accuracy achieved remained at 85.8%, whereas image enhancement boosts this accuracy up to 92%.",
+      "where": "Section 5 Experiments and Results, page 14",
+      "note": "This is the paper's only stated effect of its preprocessing step, and 92% is below the 97.5% reported for the same system on the same data."
+    },
+    {
+      "quote": "The five datasets, each with a distinct dimension setting, that were combined to create our training and testing fundus set are listed in Table 4.",
+      "where": "Section 4.3 Data Acquisition, page 10",
+      "note": "Table 4 gives the same size, (1125 x 1264) pixels, for all five datasets."
+    },
+    {
+      "quote": "The precision of our model is demonstrated by the 2.2% false-negative rate.",
+      "where": "Section 6 Discussion, page 22",
+      "note": "No false-negative rate appears in Table 6, which the sentence points to, or anywhere else; the nearest figures are recall 98 in Table 6 and the 3.10% off-diagonal share of the DR-Insight confusion matrix."
+    },
+    {
+      "quote": "the suggested model obtains the maximum accuracy with the DR-Insight dataset",
+      "where": "Section 5.3 Experiment 3, page 16",
+      "note": "Table 7 on the next page puts APTOS 2019 at 99.5% and DR-Insight at 97.5%, so the maximum in the paper's own table is not DR-Insight. The Discussion repeats the point: \"the projected approach's accuracy outperforms the APTOS dataset, DiaRet0, DiaRet1, and DR-HR datasets\"."
+    },
+    {
+      "quote": "as the primary feature extractors, the pretrained DL architectures ResNet-50 and DenseNet-121 are used to create a multi-stream network",
+      "where": "Section 5.4 State of the Art Comparison, page 19",
+      "note": "The paper's own description of reference [3], Mustafa et al. 2022, the closest earlier work. RDS-DR uses the same two backbones for the same five-class task and changes the head from an AdaBoost and random-forest ensemble to an SVM.",
+      "source_url": "https://doi.org/10.1109/access.2022.3217216",
+      "source_quote": "Multi-Stream Deep Neural Network for Diabetic Retinopathy Severity Classification Under a Boosting Framework"
+    },
+    {
+      "quote": "We have used two publicly available datasets shared by [36,37,39], accessed on 5 July 2023. ... and other datasets are private",
+      "where": "Data Availability Statement, page 23",
+      "note": "Both Kaggle links answer HTTP 200 today, but they are third-party mirrors of DiaRetDB1 and APTOS 2019. DR-Insight, listed as the first contribution of the paper, and PAK-HR are private, and no code or model link appears anywhere."
+    },
+    {
+      "quote": "Interestingly, the DNN fared better than both the CNN and the BNN in terms of accuracy, obtaining a remarkable accuracy rate of 86.3% for DR classification.",
+      "where": "Section 2 Literature Review, page 4",
+      "note": "Table 2 gives 72.5% for the same reference [14]. A secondary number, not a main result."
+    },
+    {
+      "quote": "There are a few publicly accessible images that provide information on DR-related issues, but they do not have professional medical annotations.",
+      "where": "Section 1 Introduction, page 3",
+      "note": "The stated need the new dataset is meant to fill; the dataset built to fill it is not released."
+    },
+    {
+      "quote": "needing only ten epochs and reaching 100% training and validation accuracy",
+      "where": "Section 5.2 Experiment 2, page 15",
+      "note": "The hypertensive-retinopathy side test. Figure 9b, read on the rendered page, shows 100 / 0 / 0 / 100, a perfect split of 200 images; no held-out set separate from validation is described."
+    }
+  ],
+  "looked_at": "Full text of all 25 pages with every table, plus pages 10, 11, 15, 16, 17 and 18 rendered as images to read Tables 4, 6 and 7 and the four confusion matrices, which the PDF text layer duplicates. Recomputed in Python: Table 4 totals, the APTOS, DR-Insight, DiaRet0, DiaRet1 and PAK-HR confusion matrices (accuracy, macro precision, recall and F1), the F1/recall pairs of Table 6, and the Table 4 caption arithmetic. Eight distinctive sentences searched with Crossref and Europe PMC full text: every one returned this paper and nothing else, but Europe PMC indexes open-access full text only, so that is not proof the passages are original, and no general web search was used. Twelve references looked up in Crossref: ten found, two (Leonardo Electron. J. Pract. Technol. 2018 and Int. J. Emerg. Technol. 2020) not indexed there. Crossref retraction check: none. Three links tried with curl, all 200. Read the abstracts of the three closest earlier papers: Mustafa et al. 2022, DR-NASNet 2023 and arXiv:2108.08473.",
+  "agent": "claude-opus-5-5",
+  "date": "2027-01-01",
+  "picked": "chosen"
+}

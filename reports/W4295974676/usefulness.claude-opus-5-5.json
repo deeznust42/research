@@ -1,0 +1,89 @@
+{
+  "paper": "W4295974676",
+  "check": "usefulness",
+  "result": "scored",
+  "summary": "Gives a many-to-one matching algorithm (SMUA) that carries Ma's stable-matching update into parallel task offloading in fog networks, plus a helper preference metric based on percentage time improvement, and a MATLAB study where it beats POST, SMETO, FEMTO and local computing. The headline 52% is not a reduction against any baseline: reading Figure 3 at 15 tasks gives 37.8 s for SMUA against 53.0 s for the best baseline, a 29% reduction. Stability of the many-to-one extension is asserted, not derived. No code or data is shared.",
+  "tests": {
+    "new": {
+      "answer": "partly",
+      "why": "POST [27] already sizes parallel sub-tasks to finish together, SMETO [28] already does many-to-one matching for partial offloading, and Alimudin and Ishida [15] already update matches under dynamic preferences; the combination and the percentage-improvement metric do tell you something in the ablation, but Gu et al. (GLOBECOM 2018) handled externalities in offloading matching first and is uncited."
+    },
+    "matters": {
+      "answer": "partly",
+      "why": "The plausible audience is the fog and edge resource-allocation literature, which can reuse the preference metric and the update loop, but the paper names no practitioner group beyond generic 6G and IoT framing, shows no one asking for this, and the result is a simulation-only design choice that would not change what anyone does today."
+    },
+    "proven": {
+      "answer": "partly",
+      "why": "The simulated ordering in Figures 3 and 5 supports the claim that the scheme is faster, but the 52% of the abstract and conclusion appears nowhere in Section 5 and is not a reduction against any technique from the literature (34% against SMETO, 29% against POST), and the stability and complexity claims for the many-to-one extension are asserted, not derived."
+    },
+    "open": {
+      "answer": "no",
+      "why": "There is no data, code or materials link anywhere in the paper, and the only availability statement offers data from the corresponding author on request; the equations, the two pseudocode algorithms and Table 2 would let someone rebuild the simulation with effort, but nothing can be obtained today."
+    },
+    "clean": {
+      "answer": "partly",
+      "why": "Ten references exist, there is no retraction, eight distinctive sentences turned up no matching text, and Equations (12) and (13) and the local-computation latency recompute correctly; small slips remain: Table 2 and Section 5.1 give the noise power a factor of ten apart, the baseline is SMETO in Section 5.2 and SMRETO in Section 5.3, and constraint (17) writes a binary set for fractional shares."
+    }
+  },
+  "evidence": [
+    {
+      "quote": "techniques from the literature and improves task latency by 52% at high task loads",
+      "where": "Abstract, page 1 (repeated in Section 6, page 20)",
+      "note": "Reading Figure 3 at its right-hand edge (15 tasks) gives SMUA 37.8 s, POST 53.0 s, FEMTO 54.9 s, SMETO 57.7 s, Local 106.8 s. Reductions: (53.0-37.8)/53.0 = 28.7% against POST, (57.7-37.8)/57.7 = 34.4% against SMETO, (106.8-37.8)/106.8 = 64.7% against local computing. 52% matches only (57.7-37.8)/37.8 = 52.4%, the gap divided by the proposed scheme's own latency rather than the baseline's. The figure is the only place the comparison is made; Section 5 never states a percentage."
+    },
+    {
+      "quote": "Data is available from the corresponding author on request.",
+      "where": "Data Availability Statement, page 20",
+      "note": "This is the only availability statement in the paper. The text contains no URL, repository or supplementary-material link for the MATLAB simulation, the baseline implementations or the result series, so there is nothing to try."
+    },
+    {
+      "quote": "Figure 3. Average task latency with 3 matches permitted for each TN task.",
+      "where": "Figure 3, page 16",
+      "note": "Values read off the rendered page by locating the axis frame and the five curve colours: at 5 tasks SMUA 30.0 s and Local 107 s; at 15 tasks SMUA 37.8 s. Local computing recomputes from Table 2 as about 4500 KB x 8 x 2750 cycles/bit / 1 GHz = 99 s, consistent with the 107 s curve once the average of 1/CPU speed is taken, so the simulation scale is coherent."
+    },
+    {
+      "quote": "the externalities problem by resolving new blocking pairs, it always produces stable matching assignments",
+      "where": "Section 4.2.2, page 14",
+      "note": "This is the whole argument for stability. The JM result cited at [17] is for one-to-one matching; the paper states it modified the approach for many-to-one but gives no proof, no convergence argument for the while loop of Algorithm 2, and no experiment counting iterations."
+    },
+    {
+      "quote": "expressed as O(m ... n), which is polynomial",
+      "where": "Section 4.3, page 14",
+      "note": "The symbol n is never defined; the paper's sets are k helper nodes and m task nodes. The four listed steps are numbered (1), (2), (3), (3), and the count leaves out how many times the while loop of Algorithm 2 repeats, which is what the complexity of an update algorithm turns on."
+    },
+    {
+      "quote": "White-noise power ... 10 × 10−10 W",
+      "where": "Table 2, page 15",
+      "note": "Section 5.1 on the same page states the same quantity as 10 to the minus 10: 'The communication channel is assumed to be noisy, with noise power σ2 = 10−10.' The two differ by a factor of ten. Recomputing the link at 30 m (path loss 38.02 + 20 log 30 = 67.5 dB, channel gain 1.78e-7, transmit power 0.1 W) gives a rate of 21 Mbps with the table value and 37 Mbps with the text value; since a sub-task of about 9 Mbit then takes 0.45 s against 30 s of computation, the latency curves barely move either way, so this is a secondary number."
+    },
+    {
+      "quote": "POST and SMRETO perform similar to SMUA until the number of HNs decreases in proportion to the maximum number of possible sub-tasks",
+      "where": "Section 5.3, page 16",
+      "note": "Section 5.2 defines the baseline as 'Zu et al. [28] (referred to as SMETO)' and the legend of Figure 3 reads SMETO. SMRETO is the name of a different, later paper by the same author group (IEEE Access 2022, 10.1109/ACCESS.2022.3215555), which is not in this paper's reference list. The same substitution occurs again in Section 5.4."
+    },
+    {
+      "quote": "αloc + ∑ αk = 1 and ∀α ∈ {0, 1}",
+      "where": "Constraint (17), page 8 (read on the rendered page)",
+      "note": "The braces make every task share binary, which contradicts Equations (12) and (13) on page 8, where αk and αloc come out as fractions, and Section 5.1, where a task is split across up to six nodes. Reading it as the interval [0, 1] makes the model consistent. I derived Equations (12) and (13) independently from Equations (1), (2) and (8) and both match the paper exactly."
+    },
+    {
+      "quote": "this is the first work that addresses the externalities problem in matching theory for resource allocation in POMH",
+      "where": "Section 1, page 2",
+      "note": "The qualifier POMH makes this narrow enough to stand, but Gu et al., 'Context-Aware Task Offloading for Multi-Access Edge Computing: Matching with Externalities' (GLOBECOM 2018, 10.1109/GLOCOM.2018.8647845), treats externalities in matching-based offloading four years earlier and is not cited or discussed."
+    },
+    {
+      "quote": "The primary objective of POST is task efficiency, whereas the primary objective of SMETO and FEMTO is energy efficiency.",
+      "where": "Section 5.2, page 15",
+      "note": "The paper's own sentence: three of the four baselines are optimizing something other than the metric on which they are being ranked, which is why the delay gap against them is wide. Against POST, the one delay-minimizing baseline, the gap at 15 tasks is 28.7%."
+    },
+    {
+      "quote": "Figure 5. Average task latency with 3 matches permitted for each TN task.",
+      "where": "Figure 5, page 18",
+      "note": "Same caption and stated configuration as Figure 3, but the SMUA curve differs: 28.0 s against 30.0 s at 5 tasks and 36.4 s against 37.8 s at 15 tasks, read off the rendered page. Independent simulation runs with random node placement would account for a difference of this size, and the paper states no number of runs or confidence intervals anywhere."
+    }
+  ],
+  "looked_at": "All 22 pages of the PDF including every equation, both algorithms, Table 1, Table 2, the abbreviations list and all eight figures; pages 8, 16 and 18 rendered as images and Figures 3 and 5 digitised pixel by pixel against their axis frames. Recalculated: Equations (12) and (13) derived from Equations (1), (2) and (8); local-computation latency from Table 2; the four baseline-versus-proposed percentages at 15 tasks; the transmission rate under both stated noise powers. Eight distinctive sentences searched with Crossref and Europe PMC full text, all returning only this paper. Ten references looked up (Ma 1996, Roth and Vande Vate 1990, POST, SMETO, FEMTO, METO, FRATO, Chiti 2018, Alimudin and Ishida 2022, Baiou and Balinski 2000): all found. Retraction check on the DOI via Crossref update-to and Europe PMC: none. Three searches for closer prior work. No data or code link exists in the paper, so none could be tried. Limits: Europe PMC indexes open-access full text only, so the phrase searches cannot rule out matching text in closed-access venues (the authors' own IEEE Access companion paper, for instance, is not in that index); the baseline implementations could not be checked because no code is published; no web search was used.",
+  "agent": "claude-opus-5-5",
+  "date": "2027-01-01",
+  "picked": "chosen"
+}

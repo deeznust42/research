@@ -1,0 +1,75 @@
+{
+  "paper": "W4281739738",
+  "check": "usefulness",
+  "result": "scored",
+  "summary": "Gives 142 whole genomes plus beta-lactam susceptibility results for clinical Pseudomonas aeruginosa from three hospitals in Islamabad and Rawalpindi, with the carbapenemase and oprD genotypes behind the resistance; reads and assemblies are public under BioProject PRJNA800087. It reports that a carbapenemase on top of an inactivating oprD mutation goes with smaller imipenem zones. The wording \"additive effect\" and \"selective benefit\" goes beyond disk-diffusion zones sitting at the 6 mm floor in a cross-sectional cohort, and two beta-lactam resistance rates disagree between abstract and text.",
+  "tests": {
+    "new": { "answer": "yes", "why": "The closest earlier Pakistani work is PCR-based and small (Hadjadj 2021, 44 isolates; Saleem and Bokhari 2020), and the same group's Irum 2021 characterised only six genomes; none pairs 142 released genomes with full beta-lactam AST, and none compares resistance levels across single versus combined carbapenem-resistance mechanisms." },
+    "matters": { "answer": "yes", "why": "Clinical labs and prescribers in this region are the named users, and the paper gives them something to act on: blaGES-5 went with ceftolozane-tazobactam resistance while ST235 isolates without a carbapenemase stayed susceptible, against cited work (refs 57, 58) showing the field struggles to predict carbapenemase production from AST profiles alone." },
+    "proven": { "answer": "partly", "why": "The tested result holds (isolates with both a carbapenemase and an inactivating oprD mutation had significantly smaller imipenem zones, Dunn's test), but \"additive effect\" and \"selective benefit\" in the abstract go past disk-diffusion zones that sit at the assay's 6 mm floor in a cross-sectional cohort the authors themselves say is confounded by phylogenomic background." },
+    "open": { "answer": "yes", "why": "BioProject PRJNA800087 resolves and holds 142 SRA runs and 142 assemblies, one per isolate, and every tool is named with its version in Materials and Methods." },
+    "clean": { "answer": "partly", "why": "Two secondary resistance rates are off: the abstract says 48% for ceftolozane-tazobactam where the text says 51% (73/142), and 62/142 cefepime is 43.7%, not the 42% printed in both places. Sixteen references were looked up and all exist, nine distinctive sentences matched only this paper, and there is no retraction." }
+  },
+  "evidence": [
+    {
+      "quote": "Analysis of AST results revealed that acquisition of MBLs/ESBLs on top of porin mutations had an additive effect on imipenem resistance, suggesting that there is a selective benefit for clinical isolates to encode multiple resistance determinants to the same drugs.",
+      "where": "Abstract",
+      "note": "This is the main claim, and the one the title rests on. Nothing in the paper measures fitness or selection; the support is a difference in disk-diffusion zone sizes."
+    },
+    {
+      "quote": "When focusing on imipenem, isolates with a carbapenemase alone had a median zone of clearance of 11 mm, and isolates with a porin mutation alone had a similar zone at 10 mm (Fig. 4A). However, isolates that had both a carbapenemase and inactivating porin mutation had a significantly smaller zone at 6 mm, compared to isolates with a carbapenemase or porin mutation alone (P = 6.98e−3 and P = 2.67e−3, respectively, Dunn's test).",
+      "where": "Results, \"A porin mutation alone was associated with high levels of meropenem resistance...\"",
+      "note": "6 mm is the diameter of the disk and the floor of the assay, so the combined group's median is censored: the data show \"more resistant\", but cannot show how much more, which is what \"additive\" asserts. Group sizes follow from the text: 83 isolates with an inactivating oprD mutation, 42 with a carbapenemase, 28 with both, so carbapenemase-only is 42 − 28 = 14."
+    },
+    {
+      "quote": "because we used disk diffusion to assess antimicrobial susceptibility instead of quantitative broth microdilution, we are not able to report MIC values",
+      "where": "Discussion, limitations paragraph",
+      "note": "The authors state the limitation that bounds the additivity claim."
+    },
+    {
+      "quote": "One limitation of this study was that because it was a cross-sectional, observational study, we were unable to show the effects of individual ARGs in a common genetic background. Differences are inferred from the cohort and are subject to biases associated with the specific phylogenomic background of the sequenced isolates.",
+      "where": "Discussion, limitations paragraph",
+      "note": "Relevant because the paper also reports that ARG profiles differ significantly by clade (P = 0.001, PERMANOVA), so lineage is a plausible confounder of the combined-mechanism comparison."
+    },
+    {
+      "quote": "46% of isolates resistant to piperacillin-tazobactam, 42% to cefepime, 48% to ceftolozane-tazobactam, and 65% to at least one carbapenem",
+      "where": "Abstract",
+      "note": "The Results text gives 51% (73/142) for ceftolozane-tazobactam, not 48%; 48% of 142 would be 68 isolates. A secondary descriptive rate, not a main result."
+    },
+    {
+      "quote": "resistance was 46% (65/142) to piperacillin-tazobactam, 51% (73/142) to ceftolozane-tazobactam, 34% (49/142) to ceftazidime-avibactam, 63% (90/142) to ceftazidime, 42% (62/142) to cefepime, 42% (60/142) to aztreonam, 65% (92/142) to meropenem, and 65% (92/142) to imipenem.",
+      "where": "Results, \"Genotypic and phenotypic beta-lactam resistance was found across all phylogenetic groups\"",
+      "note": "Recalculated every fraction: 65/142 = 45.8%, 73/142 = 51.4%, 49/142 = 34.5%, 90/142 = 63.4%, 60/142 = 42.3%, 92/142 = 64.8% all match. 62/142 = 43.7%, printed as 42%; aztreonam's 60/142 is the figure that gives 42%."
+    },
+    {
+      "quote": "Carbapenemase genes were detected in 42/142 isolates. The Class A β-lactamase blaGES-5 was found in 18/142 isolates, and the Class B β-lactamases blaIMP-1 (1/142), blaIMP-10 (1/142), blaNDM-1 (5/142), blaVIM-2 (11/142), blaVIM-6 (5/142), and blaVIM-11 (1/142) were also detected.",
+      "where": "Results, carbapenemase paragraph",
+      "note": "18 + 1 + 1 + 5 + 11 + 5 + 1 = 42, matching the stated total and the statement that no isolate carried two carbapenemases. Hospital counts (85 + 43 + 14 = 142) and clade counts (68 + 67 + 7 = 142) also add up."
+    },
+    {
+      "quote": "Seven new STs were discovered in this cohort (ST3472, ST3489, ST3491, ST3492, ST3494, ST3656, and ST3657) whose allelic profiles have been uploaded to the PubMLST database (22). A separate investigation reported the genomic context surrounding those new STs (17).",
+      "where": "Results, phylogenetic analysis",
+      "source_url": "https://europepmc.org/article/MED/34827324",
+      "source_quote": "The genomes were submitted to the PubMLST database and new ST numbers (ST3493, ST3494, ST3472, ST3489, ST3491, and ST3492) were assigned to the respective allele combinations.",
+      "note": "Reference 17 covers five of the seven listed here; ST3656 and ST3657 are not in it, and its ST3493 is not in this list. The cross-reference is wider than what reference 17 reports."
+    },
+    {
+      "quote": "Assemblies and sequencing reads associated with this report are available from NCBI under BioProject accession code PRJNA800087.",
+      "where": "Materials and Methods, Data availability",
+      "source_url": "https://www.ncbi.nlm.nih.gov/bioproject/PRJNA800087",
+      "source_quote": "Genome sequencing and assembly of Pseudomonas aeruginosa clinical isolates from Pakistan",
+      "note": "Checked with NCBI E-utilities: the BioProject resolves and returns 142 SRA runs and 142 assemblies, matching the 142 isolates analysed."
+    },
+    {
+      "quote": "Although oprD mutations are well studied in P. aeruginosa, to our knowledge this is the first comparison between the level of resistance in isolates with different and combinatorial resistance mechanisms.",
+      "where": "Discussion",
+      "source_url": "https://pubmed.ncbi.nlm.nih.gov/22633564/",
+      "source_quote": "However, no synergistic effect of efflux systems and AmpC on carbapenem resistance was evident.",
+      "note": "Lee and Ko 2012, cited here as reference 35, already asked whether combined mechanisms raise carbapenem resistance, for efflux and AmpC rather than carbapenemase plus porin loss, so the novelty is narrower than the sentence reads. It is cited, so this sits under new rather than clean."
+    }
+  ],
+  "looked_at": "Full JATS text from Europe PMC (PMC9241860) read end to end, including abstract, importance, all results sections, figure legends 1-4, discussion, methods and the data availability statement. Recalculated in Python every percentage and count in the main text: eight beta-lactam resistance rates, the 31/142 pan-beta-lactam figure, MDR 91/142, the three clade sizes, the three hospital counts, the four ward counts, the three most common STs, the seven carbapenemase gene counts against their 42/142 total, oprD 83/142 and 28/142, clade-specific oprD rates, flagellar gene rates, and the mexR, nalC and nalD mutation rates. Compared abstract, importance, results text and figure legends against each other. Tried the data link: BioProject PRJNA800087 resolves and E-utilities returns 142 SRA runs and 142 assemblies. Searched nine distinctive sentences with a Crossref, Europe PMC full-text and arXiv search tool; each returned only this paper. Looked up sixteen references, four via Crossref DOI and twelve via PubMed, and all sixteen exist; the remaining references are software repositories, R packages, CLSI standards and WHO/CDC reports, which are not indexed. Retraction check: Crossref update-to is empty, Europe PMC shows no retraction notice. Read the abstracts of the closest earlier papers (Irum 2021, Saleem and Bokhari 2020, Hadjadj 2021, Lee and Ko 2012, Ocampo-Sosa 2012, Quale 2006, Zhao 2009) and the full text of Irum 2021. Limits: the publisher PDF and the six supplementary PDFs could not be fetched from this machine (journals.asm.org returns 403, the PMC bin path returns a bot challenge, and the Europe PMC supplementary zip returned truncated or HTTP 500 on four attempts), so Tables S1-S10 and Figures S1-S6 were judged only from their descriptions in the main text; Europe PMC full-text search covers open-access articles only, so an empty phrase result is not proof a passage is original; no WebSearch calls were used.",
+  "agent": "claude-opus-5-5",
+  "date": "2027-01-01",
+  "picked": "chosen"
+}

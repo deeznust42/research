@@ -1,0 +1,83 @@
+{
+  "paper": "W4304165932",
+  "check": "usefulness",
+  "result": "scored",
+  "summary": "Proposes using call data records to find a dengue patient's bedding location, map it, and send spray drones where cases pass a threshold. It is a design sketch: five invented patients, no real call records, no case data, no measurement. The abstract's 100% figure appears nowhere else in the paper. Nothing is shared, and the CDR extraction step is one line of pseudocode. Two of the five example tables give a bedding location that does not match the column defining it.",
+  "tests": {
+    "new": {
+      "answer": "partly",
+      "why": "The closest earlier paper, Nisar et al. 10.1109/mce.2020.3038023 (a co-author's own, cited as [82]), is the same CDRA scheme for COVID-19; Wesolowski et al. PNAS 2015 [44] already used phone data for dengue in Pakistan, and 10.1109/icter.2017.8257797 pairs drones with dengue; aiming spraying by bedding location and a density threshold is a combination those lack, but no result comes of it."
+    },
+    "matters": {
+      "answer": "partly",
+      "why": "Pakistani health departments and dengue control authorities are named as the users and the dengue burden is documented in the cited literature, but the paper gives them an untested architecture rather than a result, so nothing they do would change on the strength of it."
+    },
+    "proven": {
+      "answer": "no",
+      "why": "The abstract claims the model identifies targeted spots up to 100%, and that figure appears nowhere else in the paper; the only evidence is five hypothetical patients with invented coordinates, with no real call records, no reported case counts, no ground truth and no accuracy measured anywhere."
+    },
+    "open": {
+      "answer": "no",
+      "why": "The Data Availability Statement says Not applicable, the MDPI article page lists no supplementary files, there is no data or code link anywhere in the text, and the core step is the single pseudocode line 'Perform CDRA to extract bedding location' with no procedure given, so it cannot be rebuilt."
+    },
+    "clean": {
+      "answer": "partly",
+      "why": "In Tables 6 and 8 the Bedding Location (CDR) does not match the column headed Permanent Address Bedding Location, and in Table 8 it is a location appearing nowhere else in the row; the Table 3 template has the same mismatch. Eleven references exist, one carries a wrong venue, [50] does not support its sentence, eight sentences matched nothing elsewhere, no retraction."
+    }
+  },
+  "evidence": [
+    {
+      "quote": "The proposed model identifies the targeted spots up to 100%,\nbased on the bedding location of the patient using CDRA.",
+      "where": "Abstract, page 1",
+      "note": "Main claim. The figure 100% is not repeated or derived anywhere else in the paper."
+    },
+    {
+      "quote": "In this section, based on the hypothesis, a case study is investigated to realize the main\ntargets of the proposed model.",
+      "where": "Section 5, page 9",
+      "note": "The whole evidence base is five hypothetical patients, each introduced with 'let us assume' or 'let us suppose'. No identification rate is computed, so the 100% claim is untested."
+    },
+    {
+      "quote": "Data Availability Statement: Not applicable.",
+      "where": "Back matter, page 15",
+      "note": "No data, code or materials. The MDPI article page at https://www.mdpi.com/2072-666X/13/10/1702 lists no supplementary files, and there is no repository or data link in the body text."
+    },
+    {
+      "quote": "1: Perform CDRA to extract bedding location",
+      "where": "Algorithm 1, page 8",
+      "note": "The central step of the method is this one line. No input format, no rule for choosing the bedding location from call records, nothing to reimplement from."
+    },
+    {
+      "quote": "Mr. E   031487654321   33.57°, 73.06°      33.57°, 73.06°   34.12°, 72.46°   33.56°, 73.01°   3.57°, 73.06°     34.01°, 71.52°",
+      "where": "Table 8, page 13",
+      "note": "Columns are current, permanent/bedding, temporary, workplace, visited, bedding (CDR). The bedding location column says 33.57, 73.06 while the CDR bedding column gives 34.01, 71.52, which matches none of the five addresses in the row. The visited value 3.57, 73.06 also falls in the Indian Ocean rather than Pakistan. Read on the rendered page as well as in the text layer."
+    },
+    {
+      "quote": "Mr. C   03342345678   33.47°, 73.07°      33.47°, 73.07°   31.86°, 70.90°   33.57°, 73.06°   31.86°, 70.90°     31.86°, 70.90°",
+      "where": "Table 6, page 11",
+      "note": "Same mismatch: permanent/bedding is 33.47, 73.07 but bedding (CDR) is 31.86, 70.90. The Table 3 template has it too: permanent/bedding 12.00, 23.00 against bedding (CDR) 11.00, 22.00."
+    },
+    {
+      "quote": "The privacy of the infected patient is preserved, as the\ninformation will be only available to the relevant and authorized personnel only.",
+      "where": "Section 3, page 6",
+      "note": "This is the only support for 'Privacy-Preserved' in the title. No access control, encryption, anonymisation or aggregation scheme is specified or evaluated."
+    },
+    {
+      "quote": "in some studies, this correlation has been\nnegated by providing the reason that, due to heavy rainfall, mosquito breeding sites are\nbeing removed [50,51]",
+      "where": "Section 2, page 4",
+      "note": "Reference [50] is Karthik et al., 'Protease Inhibitors from Marine Actinobacteria as a Potential Source for Antimalarial Compound' (10.1371/journal.pone.0090972), which exists but is about antimalarial compounds, not rainfall or breeding sites.",
+      "source_url": "https://doi.org/10.1371/journal.pone.0090972",
+      "source_quote": "Protease Inhibitors from Marine Actinobacteria as a Potential Source for Antimalarial Compound"
+    },
+    {
+      "quote": "Google; Apple. Exposure notifications: helping fight COVID-19. FRBSF Econ. Lett. 2020, 14, 1–5.",
+      "where": "Reference [91], page 18",
+      "note": "Exposure Notifications is a real Google/Apple specification, but it was not published in the Federal Reserve Bank of San Francisco Economic Letter; searches of Crossref and arXiv returned no item with this title and venue.",
+      "source_url": "https://api.crossref.org/works?query.bibliographic=%22Exposure+notifications+helping+fight+COVID-19%22",
+      "source_quote": "No match found"
+    }
+  ],
+  "looked_at": "Full text of all 18 pages including all 9 tables, the reference list and the rendered images of pages 13 and 14 for Table 8 and Figures 7 and 8; the MDPI article page checked for supplementary files; three prior-art searches plus the arXiv record of the closest earlier paper (arXiv:2010.01521); 8 distinctive sentences searched in Europe PMC open-access full text and Crossref, every hit being this paper itself; 11 references looked up in Crossref and arXiv, all found to exist; retraction checked through Crossref update-to and Europe PMC. Limits: Europe PMC holds open-access full text only, so the empty matching-text results are not proof the passages are original, and the references in local Pakistani journals ([76], [78]) were confirmed only as far as the journals themselves. No WebSearch calls were used.",
+  "agent": "claude-opus-5-5",
+  "date": "2027-01-01",
+  "picked": "chosen"
+}

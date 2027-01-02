@@ -1,0 +1,84 @@
+{
+  "paper": "W4393185274",
+  "check": "usefulness",
+  "result": "scored",
+  "summary": "Gives an enumeration-based direct MPC for a fuel-cell + ultra-capacitor hybrid vehicle: a switched (non-averaged) model, one controller for both DC-DC converters, and a rule for generating the two current references. Everything is MATLAB simulation. The headline comparison does not hold together: Table 6 reports 0 V overshoot for the proposed method and for integral backstepping while Figure 9 shows both rising well above the 400 V reference, and the reported scenario A currents leave about 30 percent of the load power unaccounted for. No code, data or controller gains.",
+  "tests": {
+    "new": {
+      "answer": "partly",
+      "why": "The plant and both baselines come from earlier work on the same FC-UC vehicle ([16] Khan 2018, [20] Khan 2019, [19] El Fadil 2014) and the controller is textbook finite-control-set MPC as in its own refs [34], [38], [39]; what is added is the global switched-model formulation and the reference rule of eqs. (11)-(12). Earlier MPC of DC-DC converters in fuel cell vehicles is not cited."
+    },
+    "matters": {
+      "answer": "partly",
+      "why": "Designers of FC-UC powertrain converters are a real audience and the cited line of work on this exact plant shows the interest, but the result is one simulated DC-bus regulation comparison: no hardware, no efficiency or hydrogen-use figure, and no account of how 6^N enumeration at the stated 1 microsecond step would be run on a real controller."
+    },
+    "proven": {
+      "answer": "partly",
+      "why": "Taken as given, the evidence is one simulated scenario against two baselines the authors re-implemented whose gains are never reported, and the paper itself concedes the baselines depend heavily on those gains. The EUDC scenario carries no comparison at all, yet the conclusion claims superiority over the previous schemes."
+    },
+    "open": {
+      "answer": "partly",
+      "why": "No data, code, repository or supplementary link appears anywhere in the paper, and the ideality factor beta, the weighting factor lambda, the PI gains Kp and Ki and the baselines' gains are never given. The model, algorithm and component values in Tables 2, 3, 5 and 7 are printed, so the study could be rebuilt with effort but the figures cannot be reproduced."
+    },
+    "clean": {
+      "answer": "no",
+      "why": "Table 6 and Figure 9 disagree on the overshoot comparison that the abstract leads with, and the scenario A currents do not balance the DC bus: 62.04 A from a 262 V fuel cell plus 2.99 A absorbed by a 205 V ultra-capacitor is 15.64 kW supplied against a 30 A, 400 V load of 12 kW, with only 77 W of modelled resistive loss. Eleven references were looked up and all exist, and there is no retraction."
+    }
+  },
+  "evidence": [
+    {
+      "quote": "Simulation results show that the proposed technique produces better results in terms of overshoot, steady-state error, and response time compared to recent studies in the literature.",
+      "where": "Abstract, page 1",
+      "note": "This is the main claim. It rests on Table 6, which covers only scenario A."
+    },
+    {
+      "quote": "This comparison also shows better results for proposed method.",
+      "where": "Section V-A, page 7",
+      "note": "Table 6 (read on the rendered page 9) lists initial overshoot as 421V for Lyapunov redesign, 0V for integral backstepping and 0V for model predictive control. Measuring the curves of Fig. 9 pixel by pixel, no curve goes above 400 V before t = 0.05 s (peaks 399.3 V, 399.7 V, 400.7 V), and at the first reference step near t = 0.17 s integral backstepping reaches about 436 V, Lyapunov about 424 V and the proposed MPC about 419 V. Under either reading of \"initial\", at least two of the three table entries disagree with the figure."
+    },
+    {
+      "quote": "Comparison shows small overshoots at reference changes, quicker convergence, and lower steady-state error with the proposed method.",
+      "where": "Section V-A, page 6",
+      "note": "The text says small overshoots at reference changes; Table 6 records those overshoots as 0V for the proposed method. The two descriptions of the same run do not agree."
+    },
+    {
+      "quote": "Table 4 shows that the references have been set up to simulate various modes of acceleration, deceleration, UC charging & discharging, etc.",
+      "where": "Section V-A, page 5",
+      "note": "For the third interval Table 4 gives Io = 30A, iuc_ref = -3A, Vdc_ref = 400V (read on the rendered page 6); the data tips in Fig. 7 give ifc = 62.04 A and in Fig. 8 give iuc = -2.99 A. Power in = 262 x 62.04 = 16254 W from the fuel cell, minus 205 x 2.99 = 613 W taken by the ultra-capacitor, so 15641 W supplied against 400 x 30 = 12000 W drawn, a gap of 3642 W, 30 percent of the load. The only loss in the model is R1 = R2 = 20E-3 ohm, 0.02 x 62.04^2 = 77 W. Eq. (1) then needs 8.9 A to be charging the 1.66 mF bus capacitor, about 5400 V/s, while Fig. 9 holds Vdc at 400 V. The same check on the EUDC run goes the other way: on the 2.0-2.5 s plateau Fig. 6 gives Io of about 23 A and Fig. 10 gives ifc of about 28 A with iuc at 0, so 7.3 kW supplied against 9.4 kW drawn, and eq. (11) with the paper's own 400 V, 262 V and a 2 kW auxiliary load predicts 43 A, not 28 A."
+    },
+    {
+      "quote": "The results indicate an initial overshoot at the start of the simulation, in all three states.",
+      "where": "Section V-A, page 6",
+      "note": "The third state is Vdc. Measured from Fig. 9, Vdc starts below the reference, dips to about 265 V and rises to 400 V without crossing it, so there is no overshoot in that state."
+    },
+    {
+      "quote": "with a very short settling time of a few microseconds",
+      "where": "Section V-B, page 9",
+      "note": "The data tips in Fig. 10 put ifc at 100.5 A at t = 0.61 s and 25.49 A at t = 0.6112 s, so that transition takes 1.2 ms, about a thousand times longer. With L1 = 3.3 mH and at most 400 - 262 = 138 V across it the slew cannot be faster than about 42 kA/s, so a microsecond-scale settling time is not possible in this model."
+    },
+    {
+      "quote": "the performance of these control schemes heavily rely on their controller gains & may produce better results if the gains are fine-tuned",
+      "where": "Section VI, page 9",
+      "note": "No gains are reported for the proposed controller (beta, lambda, Kp, Ki) or for the two baselines, so the comparison in Table 6 cannot be checked or repeated."
+    },
+    {
+      "quote": "The selected parallel-type HEV topology has been considered in [15], [16], [17], and [18].",
+      "where": "Section I, page 2",
+      "note": "Reference [17] is Faranda and Leva on MPPT techniques for PV systems and [18] is Kumar and Chatterjee on MPPT algorithms for wind energy systems; neither is about an HEV topology. Both exist and were found in Crossref."
+    },
+    {
+      "quote": "A method for computing reference currents for the fuel cell and ultra-capacitor is also introduced, which utilizes the ultra-capacitor current to manage power demand transients.",
+      "where": "Abstract, page 1",
+      "note": "This is the part of the contribution that the closest earlier papers do not have; eqs. (11) and (12) set it out."
+    },
+    {
+      "quote": "Using algorithm 1, a code is developed in MATLAB software that simulates the HEV model & implements the enumeration-based MPC on it.",
+      "where": "Section IV, page 5",
+      "note": "The code is not shared and no repository, data or supplementary link appears anywhere in the paper."
+    }
+  ],
+  "looked_at": "Full text, all twelve figures and all seven tables, with Tables 1-7 and Figures 5-12 read from pages rendered at 110-600 dpi because they are images in the PDF. Recalculated the DC-bus power balance for scenario A interval 3 and for the EUDC plateaus, checked eq. (9) and eqs. (11)-(12) against the figure data tips, checked 262 V x 200 A against 52 kW, checked the duty ratios implied by eq. (1), and measured Fig. 6, Fig. 9 and Fig. 10 pixel by pixel against their gridlines. Nine distinctive sentences searched with Europe PMC full text and Crossref, no match found; Europe PMC covers open-access full text only, so this is not proof the text is original and no matching-text finding is claimed. Eleven references looked up in Crossref and all eleven exist. Crossref update-to checked: no retraction. Four related-work searches in Crossref, Europe PMC and arXiv for earlier MPC of DC-DC converters in fuel cell vehicles. One web search, to confirm that the EUDC standard has a 90 km/h variant for low-powered vehicles, which it does, so the 90 km/h peak in Fig. 5 is not a discrepancy. No data or code links to try: the paper has none.",
+  "agent": "claude-opus-5-5",
+  "date": "2027-01-01",
+  "picked": "chosen"
+}

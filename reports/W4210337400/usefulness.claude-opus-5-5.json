@@ -1,0 +1,74 @@
+{
+  "paper": "W4210337400",
+  "check": "usefulness",
+  "result": "scored",
+  "summary": "Gives a built and measured 18 x 34 mm CSRR-loaded patch antenna for 3.5 GHz with a 3 x 3 cross-slot ground, with enough printed dimensions to rebuild it: 700 MHz measured bandwidth at 2.3 dBi. The method, a CSRR patch plus a slotted ground to widen the band, follows the group's own 2021 work. Two places disagree on where the complete-ground antenna resonates (3.5 GHz in Figures 4, 11 and 16a; 4.5 GHz in Section 2.3 and Figure 10), and the conclusion's claim of larger bandwidth and better gain than earlier designs is contradicted by the paper's own Table 2.",
+  "tests": {
+    "new": {
+      "answer": "partly",
+      "why": "The recipe is already in the closest earlier work: the authors' own ref [36] (10.1080/09205071.2021.1983878, 2021) pairs a CSRR with a gap-loaded ground for a miniature wide-band 5G antenna, and ref [58] (Hasan 2019, Electronics 8, 790) is a compact SRR-loaded FR4 antenna widened by a defected ground. Added is one measured datapoint: a smaller 0.21 x 0.39 lambda board at 20 percent bandwidth."
+    },
+    "matters": {
+      "answer": "partly",
+      "why": "A real audience is named, sub-6 GHz 5G indoor distributed antenna system designers, and refs [1]-[3] support the need. But the paper says IDAS antennas need high gain, and the measured 2.3 dBi is below four of the seven designs in its own Table 2; nothing IDAS-specific (ceiling mounting, indoor coverage, an omnidirectional pattern) is tested, so the result is too narrow to change practice."
+    },
+    "proven": {
+      "answer": "partly",
+      "why": "The core result is measured: two FR4 prototypes, a Keysight N9925A VNA, and matching simulated and measured S11 and gain at 3.5 GHz. The claims around it run past it. No conventional MPA is built or measured, yet Section 5 claims a seven-fold bandwidth gain over it, where 700/100 MHz is against the paper's own other antenna. Figure 8 plots magnitude only, so no negative permittivity is shown."
+    },
+    "open": {
+      "answer": "partly",
+      "why": "There is no data availability statement, no simulation model, no measured data files and no code, so nothing can be downloaded today. The substrate parameters, Table 1's CSRR dimensions, Figure 5's unit-cell dimensions and the board and patch dimensions in Figures 3 and 15 are printed, so a reader with CST could rebuild the design with effort."
+    },
+    "clean": {
+      "answer": "no",
+      "why": "Two places disagree on a main result: Section 2.3 and Figure 10 put the proposed antenna with the complete ground plane at 4.5 GHz, while Section 2.1 with Figure 4, Figure 11 and the measured Figure 16a put the same antenna at 3.5 GHz. The conclusion's comparison is also contradicted by the paper's own Table 2. Nine of ten references were found, no matching text was found, and it is not retracted."
+    }
+  },
+  "evidence": [
+    {
+      "quote": "...bottom layer using FR4 substrate have a measured gain/bandwidth characteristic of 100 MHz/2.6 dBi and 700 MHz/2.3 dBi, respectively.",
+      "where": "Abstract, page 1",
+      "note": "The main claim. These measured numbers are supported by Figures 16a,b, 17 and 18. 100/3500 = 2.9 percent and 700/3500 = 20 percent, matching the two 'This work' rows of Table 2."
+    },
+    {
+      "quote": "The proposed antenna in Figure 9 without cross-slot MTM in the ground plane resonates at 4.5 GHz with a bandwidth of 150 MHz, as shown in Figure 10.",
+      "where": "Section 2.3, page 7",
+      "note": "The 'Without_MTM' curve of Figure 10 does dip at 4.5 GHz, so text and figure agree here and disagree with the rest of the paper."
+    },
+    {
+      "quote": "the proposed antenna shows a bandwidth of 150 MHz and a return-loss of −30 dB at 3.5 GHz",
+      "where": "Section 2.1, page 4",
+      "note": "Same structure, same 150 MHz, but 3.5 GHz instead of 4.5 GHz. Read on the rendered page 5, the gc = 0.5 mm curve of Figure 4 reaches about −29 dB at 3.5 GHz and is flat near 0 dB at 4.5 GHz, and Figure 11 (page 9) and the measured Figure 16a (page 11) also place this antenna at 3.5 GHz."
+    },
+    {
+      "quote": "the MTM antenna with cross-slot etched on the ground plane exhibits larger bandwidth and better gain",
+      "where": "Section 6, Conclusions, page 13",
+      "note": "Contradicted by Table 2 on the same page: this work is 20 percent bandwidth and 2.3 dBi, while [52] is 28.4 percent, [55] is 27.8 percent, and the gains of [54], [56], [55] and [57] are 6.3, 5.72, 4.5 and 3 dBi."
+    },
+    {
+      "quote": "Two MTM SRR cells 3.5 28.4 1.9",
+      "where": "Table 2, row [52]/2020, page 13",
+      "note": "28.4 percent is larger than the 20 percent listed for this work in the same table, so the conclusion's 'larger bandwidth' does not hold against the paper's own comparison."
+    },
+    {
+      "quote": "a 60 percent reduction in size and a seven-fold increase in the bandwidth over the conventional MPA design at 3.5 GHz",
+      "where": "Section 5, page 13",
+      "note": "No conventional MPA is simulated, built or measured in the paper. 700/100 = 7 uses the paper's own complete-ground antenna as the baseline, and the 60 percent comes from 1 − 195/478 = 59 percent, a patch-area comparison against a rectangular patch sized for 3.75 GHz (24.5 × 19.5 = 477.75 mm2), not 3.5 GHz."
+    },
+    {
+      "quote": "This shows that the unit-cell structure has a bandgap between 2–4.8 GHz",
+      "where": "Section 2.2, page 6",
+      "note": "Read on the rendered page 6: in Figure 7 the curve labelled S12 sits near 0 dB across 2–4.8 GHz and dips to about −31 dB at 6 GHz, while S11 dips to about −31 dB at 3.75 GHz, so the plotted stopband is 4.8–8 GHz, not 2–4.8 GHz. The labels may be swapped."
+    },
+    {
+      "quote": "on the ground layer develops negative ε and µ [49]",
+      "where": "Section 2.3, page 7",
+      "note": "Asserted with a citation rather than shown. Figure 8 (page 7) is titled Magnitude (dB) with a 0 to 90 scale, which cannot display a negative permittivity or permeability."
+    }
+  ],
+  "looked_at": "Full 16-page text, all 19 figures, both tables and the 58 references; pages 5, 6, 7, 8, 9 and 11 rendered as images to read Figures 3, 4, 5, 7, 8, 10, 11, 15 and 16 directly. Recalculated with python3: equations (2), (3) and (4) (3.72, 14.77 mm, 7.0 GHz, all correct), the 9 GHz rectangular-patch frequency with the fringing extension (9.2 GHz), 24.5 × 19.5 = 477.75 mm2, 1 − 195/478 = 59 percent, the triangle-plus-rectangle patch area (182.9 mm2 against the stated 195 mm2, the feed line plausibly accounting for the rest), (7 + 9)/4 = 4, the relative bandwidths 100/3500 = 2.9 percent and 700/3500 = 20 percent, and the Table 2 normalised sizes 18/85.7 = 0.21, 34/85.7 = 0.40 and 1.6/85.7 = 0.019 lambda. Searched 8 distinctive sentences: every one returned only this paper in Europe PMC open-access full text, and nothing in Crossref; Europe PMC indexes open-access full text only, so the IEEE and Taylor & Francis literature this paper draws on is not covered and an empty result is not proof of originality. Looked up 10 references: 9 found in Crossref with matching titles and years, and [51] (J. Eng. Sustain. Dev. 2006, an unindexed local journal) not found in Crossref or Europe PMC. Retraction check on 10.3390/mi13020198 via Crossref update-to and Europe PMC: none. Read the abstracts of 3 closest earlier works and confirmed that the same group's uncited APS/URSI 2021 cross-slot paper (10.1109/APS/URSI47566.2021.9704730) shares four authors with this one. Tried all 5 URLs in the paper with curl: the MDPI PDF, the KTH thesis PDF and the BEREC report return 200, the MCMC and Hindawi pages return 403 to an automated client, which is a bot block rather than a dead link. No WebSearch calls were used.",
+  "agent": "claude-opus-5-5",
+  "date": "2027-01-01",
+  "picked": "chosen"
+}

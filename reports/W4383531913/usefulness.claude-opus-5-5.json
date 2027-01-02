@@ -1,0 +1,113 @@
+{
+  "paper": "W4383531913",
+  "check": "usefulness",
+  "result": "scored",
+  "summary": "Puts four standard PMSM controllers (field-oriented, feedback linearization, backstepping, sliding mode) on one Simulink model with six scenarios and one summary table that drive designers can reuse; sliding mode is fastest with the smallest steady-state error. Nothing aircraft-specific is modelled: the loads are constant step torques, not aerodynamic. The load torque of the robustness runs is stated three different ways, and the two parameter-variation figures show no load torque at all. No model files or code are shared.",
+  "tests": {
+    "new": {
+      "answer": "partly",
+      "why": "Four textbook controllers are put on one PMSM model: the FBL design follows Xiao-Jing 2013 (TELKOMNIKA), the backstepping design Karabacak 2012 and Ning 2016, and Ullah 2022 (Energies, cited as [20]) already reviews robust PMSM speed control; no four-way comparison in this form was found, but nothing aircraft-specific is added and the outcome, sliding mode most robust, is the expected one."
+    },
+    "matters": {
+      "answer": "partly",
+      "why": "More-electric-aircraft actuator designers are named and the need is cited, but the simulated plant is a generic PMSM of 1.1 x 10-3 kg.m2 driven by step load torques, with no actuator, control surface or aerodynamic model, so the comparison is too generic to change what that group does."
+    },
+    "proven": {
+      "answer": "partly",
+      "why": "The six simulations do support the narrower result that sliding mode is fastest here with the smallest steady-state error, but the abstract claims good behaviour under varying aerodynamic loads during flight and under 10 N.m loading with 50% parameter variation, while no aerodynamic load is modelled and the two parameter-variation figures show no load torque."
+    },
+    "open": {
+      "answer": "partly",
+      "why": "There is no data or code link and the PLOS article page carries no supporting information file, but Table 1, the control laws and the listed controller gains would let the simulation be rebuilt with effort."
+    },
+    "clean": {
+      "answer": "no",
+      "why": "The load torque of the robustness runs is given three ways (5 N.m at t = 0.2 s in the text, 10 N.m at t = 0.4 s in Fig 16's caption, 5 N.m at t = 0.3 s in the captions of Figs 17 and 18), the torque panels of Figs 17 and 18 show no load step at all, and the abstract reports 10 N.m together with 50% parameter variation."
+    }
+  },
+  "evidence": [
+    {
+      "quote": "is able to withstand 50% parameter variation and loading torque of 10 N.m",
+      "where": "Abstract, page 1",
+      "note": "This is the main robustness claim. The two parameter-variation runs are Figs 17 and 18, whose captions say 5 N.m, and whose torque panels stay between about -2 and +2 N.m for the whole 0 to 0.6 s run with no step at t = 0.3 s (read on the rendered pages 20 and 21)."
+    },
+    {
+      "quote": "Fig 17. Scenario (5): Parameter variation (50% increase)—With 5 N.m load applied at t = 0.3s.",
+      "where": "Figure 17 caption, page 20",
+      "note": "Fig 14, captioned the same way for scenario 2, shows the step plainly: the torque traces rise from about 0 to 5 N.m at t = 0.3 s and the load-torque line sits at 5 N.m after it. In Figs 17 and 18 there is no step and no load-torque line above zero."
+    },
+    {
+      "quote": "Fig 18. Scenario (6): Parameter variation (50% decrease)—With 5 N.m load applied at t = 0.3s.",
+      "where": "Figure 18 caption, page 21",
+      "note": "Same as Fig 17: on the rendered page the torque panel oscillates about 0 N.m across the whole 0 to 0.6 s run, with no step at t = 0.3 s."
+    },
+    {
+      "quote": "erence (from +100 rad/s to -100 rad/s) is used and a load torque of 5 N.m is applied at t = 0.2 s",
+      "where": "Section Reference speed inversion with a load torque, page 17",
+      "note": "Fig 16's torque panel steps from about 5 to about 10 N.m at t = 0.4 s, and the speed reversal is at t = 0.2 s, so neither the value nor the time in this sentence matches the figure."
+    },
+    {
+      "quote": "Fig 16. Scenario (4): Reference reversal tracking—With 10 N.m load applied at t = 0.4s.",
+      "where": "Figure 16 caption, page 19",
+      "note": "Three statements for one run: 5 N.m at 0.2 s in the section text, 10 N.m at 0.4 s in this caption, 10 N.m in the discussion on page 18."
+    },
+    {
+      "quote": "parameter values are decreased by 50% and increased by 50% of their nominal values in the fifth and sixth scenario respectively",
+      "where": "Section PMSM parameter variation with a load torque, page 18",
+      "note": "Fig 17 is labelled Scenario (5): Parameter variation (50% increase) and Fig 18 Scenario (6): Parameter variation (50% decrease), and the discussion follows the figures, so the two scenarios are named here in the opposite order."
+    },
+    {
+      "quote": "of FOC, FBL, BSC and SMC shows that the nonlinear controllers perform well under varying...aerodynamic loads during flight",
+      "where": "Abstract, page 1",
+      "note": "No aerodynamic or hinge-moment load model appears anywhere in the paper; every load is a constant step torque of 5 or 10 N.m applied to the generic PMSM of Table 1, and the paper states it treats the motor rather than the actuator."
+    },
+    {
+      "quote": "The results are represented in Fig 16 which shows better performance characteristics of the SMC as compared to BSC, FBLC and FOC.",
+      "where": "Section Reference speed inversion with a load torque, page 17",
+      "note": "The discussion of the same figure on page 18 says BSC performs the best in that run."
+    },
+    {
+      "quote": "0.7 ms. SMC takes 1.7 s to settle",
+      "where": "Discussion, page 18",
+      "note": "The whole run is 0.5 s long and the zoom inset of Fig 16 spans t = 0.4 to 0.402 s, so 1.7 s cannot be a settling time there and reads as a typing slip for 1.7 ms; Table 2 gives SMC 4.5 ms and BSC 14 ms, the opposite ranking to this sentence."
+    },
+    {
+      "quote": "Finally, the control law was obtained as follows:",
+      "where": "Eq (28), page 11 (equation read on the rendered page)",
+      "note": "The printed u_q contains a term Ff divided by id, times wr. From Eq (21) the q-axis back-EMF term is Ff divided by Lq, times we, that is p.Ff/Lq = 171.4 per second with Table 1; dividing the flux by a current is a different quantity, and Step-1 sets the reference direct current to zero. The same term appears in Eq (27)."
+    },
+    {
+      "quote": "As the reference is a step function, the reference of the direct current is given as follows:",
+      "where": "Eq (26), page 11 (equation read on the rendered page)",
+      "note": "The equation that follows gives i*q, the quadratic current, not the direct current. Solving Eq (25) with Eq (24) gives i*q = 2/(3.p.Ff).(J.Kw.ew + F.w + Tr) = 1.389 x (...), while Eq (26) prints 2/(3.p2.Ff) = 0.347 with p.Tr inside, a factor of 4 apart at p = 4 unless w is read as electrical speed, which Eqs (21) and (23) do not."
+    },
+    {
+      "quote": "Table 2. Performance comparison of three PMSM vector controllers.",
+      "where": "Table 2, page 22",
+      "note": "The table lists four controllers: FOC, FBLC, BSC and SMC."
+    },
+    {
+      "quote": "Chiel HJ, Thomas PJ. Special issue on applied neurodynamics: from neural dynamics to neural engineering.",
+      "where": "References [16], page 23",
+      "source_url": "https://doi.org/10.1088/1741-2552/8/6/060201",
+      "source_quote": "Special issue on applied neurodynamics: from neural dynamics to neural engineering",
+      "note": "The reference exists and is an editorial in the Journal of Neural Engineering; it is cited at [13, 15, 16] in support of the continuous approximation sliding mode design for the PMSM drive."
+    },
+    {
+      "quote": "Setlak L, Ruda E. Review, Analysis and Simulation of Advanced Technology Solutions of Selected Components in Power Electronics Systems (PES) of More Electric Aircraft.",
+      "where": "References [3], page 22",
+      "source_url": "https://api.crossref.org/works?query.bibliographic=Review+Analysis+and+Simulation+of+Advanced+Technology+Solutions+of+Selected+Components+in+Power+Electronics+Systems+of+More+Electric+Aircraft",
+      "source_quote": "No match found",
+      "note": "Not indexed in Crossref, which is normal for a 2015 conference volume; it is cited three times, including for Fig 1. Two other items, a 2010 small journal and a 2000 symposium proceedings, are likewise not in Crossref, and the two textbooks cited are real books that Crossref does not index."
+    },
+    {
+      "quote": "All data is available",
+      "where": "Data Availability Statement, page 1",
+      "note": "The PLOS article page and the printable PDF both answer HTTP 200, and the article carries no supporting information file, so no Simulink model or code is shared. The sliding-surface scaling factor, the width of the continuous approximation, and the inverter, PWM and solver settings are not stated either."
+    }
+  ],
+  "looked_at": "Full text, both tables and all eighteen figures, with pages 10, 11, 15, 16, 19, 20 and 21 rendered and read as images; recalculated the FOC gains from Table 1 and checked Eqs (4) to (11) and (21) to (28) against the stated model; eight distinctive sentences searched in Europe PMC open-access full text and Crossref, with no match anywhere but this paper, which covers open access only and so is not proof of originality; twenty references looked up in Crossref, fourteen confirmed, the six others being two textbooks, two conference proceedings and two small journals that Crossref does not index; Crossref update-to and the PLOS article page checked for a retraction or correction, none; the PLOS article and printable PDF links tried with curl, both 200, no supporting information. One web search was used to look for an earlier four-way comparison.",
+  "agent": "claude-opus-5-5",
+  "date": "2027-01-01",
+  "picked": "chosen"
+}
