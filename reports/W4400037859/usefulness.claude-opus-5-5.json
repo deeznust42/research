@@ -1,0 +1,98 @@
+{
+  "paper": "W4400037859",
+  "check": "usefulness",
+  "result": "scored",
+  "summary": "Gives GPR and ELT models, tuned by GA and PSO, that predict torrefied-pellet durability (%) and mass loss (%) from proximate, ultimate and torrefaction data gathered from published studies, plus partial dependence plots for every input. Missing: the dataset size is never stated, data are \"available on request\" with no code, and Table 4 pairs R2 of 0.9994 and 0.7036 with RMSE of 6.4271e-15 and 5.3559e-15, while the selected durability model's testing RMSE (7.7665e-05) is three orders of magnitude below its training RMSE (0.0785).",
+  "tests": {
+    "new": {
+      "answer": "partly",
+      "why": "Durability is not modelled this way in the closest earlier work, but mass loss is the complement of solid yield, already predicted with ML by Onsree and Tippayawong (2021), cited here as [15], and by Chen et al. on the mass-loss severity index (2022), not cited; the GPR/ELT plus GA/PSO pipeline repeats the authors' cited [20] and [23]."
+    },
+    "matters": {
+      "answer": "partly",
+      "why": "Torrefied-pellet producers, co-firing plants and pelletizer designers are named as users and durability is a real quality metric, but the need is asserted rather than shown, and with no dataset size, no data and no code released, nobody outside the group could act on the result."
+    },
+    "proven": {
+      "answer": "partly",
+      "why": "Taken at face value the tables do show GPR fitting durability and mass loss, but the abstract and conclusion claim reduced carbon emissions, nutrient delivery, water retention and support for biodiversity, none of which is measured; the external check is four points taken from three published studies."
+    },
+    "open": {
+      "answer": "no",
+      "why": "The data availability statement is \"Data will be made available on request.\"; there is no data file, no code, no named software and not even the number of data points, so nobody outside the group can take the work up."
+    },
+    "clean": {
+      "answer": "no",
+      "why": "Table 4 reports R2 below 1 beside RMSE values of order 1e-15 for the same model and split, and within one row a smaller RMSE is paired with a smaller R2, which cannot both hold; the selected durability model also has a testing RMSE three orders of magnitude below its training RMSE. Sixteen references exist, no retraction, eight sentences searched gave no match."
+    }
+  },
+  "evidence": [
+    {
+      "quote": "GPR-PSO demonstrates excellent accuracy in predicting durability (%), achieving a training R2 score of 0.9469 and an RMSE value of 0.0785. GPR-GA exhibits exceptional performance in predicting mass loss (%), achieving a training R2 value of 1 and an RMSE value of 9.7373e-05.",
+      "where": "Abstract, page 1",
+      "note": "The main claim: the two selected models predict durability and mass loss accurately."
+    },
+    {
+      "quote": "ELT             0.9994           6.4271e-15       0.6015              8.9877e-15      1                1.0498e-13          0.6034         3.5951e-14",
+      "where": "Table 4, durability ELT row, page 7",
+      "note": "R2 here is defined in Eq. (1) as the squared correlation of predicted and actual values. A training RMSE of 6.4271e-15 means predicted equals actual to machine precision on any scale, which forces R2 = 1, not 0.9994. In the same row the GA column has a smaller RMSE (6.4271e-15 vs 1.0498e-13) but a smaller R2 (0.9994 vs 1), and the testing columns have a smaller RMSE (8.9877e-15 vs 3.5951e-14) with a smaller R2 (0.6015 vs 0.6034). RMSE and R2 on the same data cannot be ordered in opposite directions."
+    },
+    {
+      "quote": "ELT             0.9841           6.9227e-15       0.7036              5.3559e-15      1                1.5352e-14          0.5473         5.2488e-14",
+      "where": "Table 4, mass loss ELT row, page 7",
+      "note": "Same problem: RMSE 6.9227e-15 with R2 0.9841, and testing RMSE 5.3559e-15 with R2 0.7036. Read on the rendered page 7 image as well as in the extracted text, so this is not garbled extraction."
+    },
+    {
+      "quote": "Durability (%)       GPR             0.9702           0.0621           0.7242              0.0820          0.9469           0.0785              1              7.7665e-05",
+      "where": "Table 4, durability GPR row, page 7",
+      "note": "For GPR-PSO, the model the paper selects, the testing RMSE (7.7665e-05) is about 1,000 times smaller than the training RMSE (0.0785) and the testing R2 (1) is higher than the training R2 (0.9469). The same pair is printed inside Fig. 3 panels A and b, where the training scatter visibly departs from the parity line by several percentage points while the testing panel is a single straight line."
+    },
+    {
+      "quote": "Data will be made available on request.",
+      "where": "Data availability, page 14",
+      "note": "No repository, no supplementary file, no code and no named software anywhere in the paper."
+    },
+    {
+      "quote": "the performance of the ML models, increasing the number of data points",
+      "where": "Section 5, page 13",
+      "note": "The number of data points in either dataset is never stated anywhere in the paper, so the 80/20 split and the reported errors cannot be placed in context."
+    },
+    {
+      "quote": "both GA and PSO agreed on the importance of H (%), N (%), FC (%), Ash",
+      "where": "Section 4.1, page 5",
+      "note": "Table 2 on page 6 lists the PSO column for durability GPR as H (%), N (%), FC (%), Temperature (C), Time (min), without Ash (%), and Fig. 4 shows PDPs for only those five features. Text and table disagree."
+    },
+    {
+      "quote": "97.23             97.5263        0.2962",
+      "where": "Table 5, page 7",
+      "note": "97.5263 - 97.23 = 0.2963, and 0.2963/97.23 x 100 = 0.3047 %. The entry 0.2962 is the absolute difference, not a percentage, while the other three rows are relative percentages (0.004/17.6 x 100 = 0.0227). Secondary number."
+    },
+    {
+      "quote": "ash content at 5.05 %, and volatile matter (VM%) at 58.82 %",
+      "where": "Section 2.2, page 4",
+      "note": "The same sentence gives fixed carbon 41.63 % for the durability dataset: 41.63 + 5.05 + 58.82 = 105.50, above 100 for a proximate analysis. The corresponding means for the mass loss dataset, 19.41 + 0.53 + 80.10 = 100.04, do sum to 100. Secondary number; mixed reporting bases across the source studies would also produce this."
+    },
+    {
+      "quote": "Additionally, they contribute to sustainable agriculture by reducing carbon emissions, improving cost-effectiveness, and aiding in the design and development of pelletizers. This optimization not only increases energy density and grindability but also enhances nutrient delivery efficiency, water retention, and reduces the carbon footprint. Consequently, these outcomes support biodiversity and promote sustainable agricultural, ecosystem, and environmental practices.",
+      "where": "Abstract, page 1",
+      "note": "Nothing in the paper measures emissions, cost, energy density, grindability, nutrient delivery, water retention or biodiversity. Section 6 discusses them without data."
+    },
+    {
+      "quote": "Machine learning application to predict yields of solid products from biomass torrefaction",
+      "where": "Table 1 and reference [15], pages 2 and 14",
+      "note": "Closest earlier work for the mass loss target: solid yield is 100 % minus mass loss, and this paper is cited in Table 1 but the gap statement does not account for it.",
+      "source_url": "https://doi.org/10.1016/j.renene.2020.11.099",
+      "source_quote": "Machine learning application to predict yields of solid products from biomass torrefaction"
+    },
+    {
+      "quote": "a noticeable gap exists in predicting two",
+      "where": "Section 1, pages 2-3",
+      "note": "A comparative ML study of the mass-loss-based torrefaction severity index was published in 2022 and is not cited.",
+      "source_url": "https://doi.org/10.1016/j.apenergy.2022.119689",
+      "source_quote": "A comparative analysis of biomass torrefaction severity index prediction from machine learning"
+    }
+  ],
+  "looked_at": "Full text read end to end, including all seven figures and five tables; pages 3, 4 and 7 rendered at 110 dpi and read as images to confirm Table 4, Table 5, Fig. 1, Fig. 2 and Fig. 3 against the extracted text. Recalculated in Python: the Table 5 error column (four rows), the proximate-analysis means for both datasets, and the R2/RMSE consistency of all eight Table 4 rows. Eight distinctive sentences searched through Crossref and Europe PMC full text: no matches; Europe PMC indexes open-access full text only, so this is not proof the passages are original. Sixteen references looked up in Crossref, all found with matching titles, journals and years. Crossref retraction check on the DOI: no update-to notice. Six related-work searches for the closest earlier papers. No data or code link exists to test; the article DOI resolves to the open-access Elsevier page (HTTP 200). No WebSearch calls were used.",
+  "agent": "claude-opus-5-5",
+  "date": "2027-01-01",
+  "picked": "chosen"
+}

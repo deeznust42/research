@@ -1,0 +1,120 @@
+{
+  "paper": "W4392902205",
+  "check": "usefulness",
+  "result": "scored",
+  "summary": "Fine-tunes SlowFast (HADE I) and an I3D/3D-ResNet (HADE II) on a self-filmed smartphone set of four everyday actions. The dataset is never linked, the two models are existing architectures renamed, and the headline 83.57% is below the baselines in the paper's own Table 4. Dataset size is given as 699 in Table 2 and 900 in Table 3 and Section IV-A, text and Figure 6 disagree on the baseline scores, Table 8 disagrees with Table 9, and many references could not be found as cited.",
+  "tests": {
+    "new": { "answer": "no", "why": "HADE I and HADE II are SlowFast (ICCV 2019) and an I3D 3D-ResNet (CVPR 2017) fine-tuned without architectural change, and a January 2024 paper already fine-tuned and compared exactly these two networks on a small custom set, so only the four-action in-house clips are new and they are not released." },
+    "matters": { "answer": "partly", "why": "Elder care, neurological patient monitoring and surveillance are named as users, but the paper only calls the healthcare use potential and future work, and four basic actions at this accuracy on a dataset nobody can obtain would not change what any of those groups do." },
+    "proven": { "answer": "no", "why": "The abstract claims a considerable enhancement over existing methodologies, while the paper's own Table 4 gives the S3D and SlowFast baselines 96.80 and 93.90 top-2 against HADE's 83.57, and the body concludes the HADE models have compromised accuracy." },
+    "open": { "answer": "no", "why": "The self-filmed HADE dataset is the paper's stated main contribution, and the full text carries no repository, download link, contact route or availability statement for it or for any code." },
+    "clean": { "answer": "no", "why": "The dataset size is 699 in Table 2 and 900 in Table 3 and Section IV-A, the text's baseline accuracies contradict Table 4 and Figure 6, Table 8's precision, recall and F1 contradict Table 9, and more than ten references could not be found as cited, one of them pointing at an unrelated arXiv paper." }
+  },
+  "evidence": [
+    {
+      "quote": "the HADE framework demonstrated a remarkable improvement in HAR accuracy, achieving 83.57% on our custom dataset. This marks a considerable enhancement over the existing methodologies",
+      "where": "Abstract, page 1",
+      "note": "Table 4 on page 15 gives the baselines S3D 86.60 top-1 / 96.80 top-2 and SF 79.80 top-1 / 93.90 top-2 on the same comparison, so 83.57 is not above the existing methods there."
+    },
+    {
+      "quote": "Additionally, the HADE I and II models are the fastest and most efficient, but they have compromised accuracy.",
+      "where": "Section V-A, page 15",
+      "note": "The body states the opposite of the abstract's claim of enhancement over existing methods; the same paragraph adds that if accuracy is the primary concern the SF model is preferred."
+    },
+    {
+      "quote": "We also provide a comprehensive benchmark evaluation that demonstrates the performance of our model, consistently achieving SOA outcomes.",
+      "where": "Section I, contributions, page 2",
+      "note": "Table 7 on page 17 lists FineKNN 89.75, CSI-ARIL 90.0 and AR3D 89.28, all above HADE I's 88.85, and 88.85 is the training number while the others are test accuracies."
+    },
+    {
+      "quote": "The HADE dataset consists of 699 samples of four fundamental actions",
+      "where": "Section III-A-1, page 5",
+      "note": "Section IV-A on page 13 says the dataset comprises 900 video clips, and Table 3 on page 8 lists Our HADE with 4 actions and 900 samples. 699 and 900 cannot both be the size of the same dataset; read 900 on the rendered pages 8 and 13."
+    },
+    {
+      "quote": "Clapping 178 2 Sitting down 171 3 Standing up 171 4 Walking 178 Total 699",
+      "where": "Table 2, page 7",
+      "note": "178 + 171 + 171 + 178 = 698, not the stated total of 699; read on the rendered page."
+    },
+    {
+      "quote": "the SlowFast 16 × 8 and R101+NL models achieved a top-1 accuracy of 97.5% but only a top-2 accuracy of 96.0%",
+      "where": "Section V-A, page 14",
+      "note": "Table 4 and Figure 6 both give this model 79.80 top-1 and 93.90 top-2; I read the values 79.80 and 93.90 off the rendered Figure 6."
+    },
+    {
+      "quote": "In general, all models had higher top-1 accuracy than top-2 accuracy.",
+      "where": "Section V-A, page 14",
+      "note": "Figure 6 and Table 4 show the opposite for both baselines: SF 79.80 top-1 against 93.90 top-2, S3D 86.60 against 96.80."
+    },
+    {
+      "quote": "HADE II 0.87 0.86 0.86",
+      "where": "Table 8, page 17",
+      "note": "Averaging Table 9's four HADE II rows gives precision (0.94+0.67+0.48+0.84)/4 = 0.73, recall (0.93+0.06+0.84+0.99)/4 = 0.71 and F1 (0.93+0.11+0.61+0.91)/4 = 0.64, against the 0.87 / 0.86 / 0.86 here. Support-weighted averages give 0.74, 0.72 and 0.66."
+    },
+    {
+      "quote": "HADE I Clapping 1.00 0.59 0.75 69 Sitting down 0.95 0.61 0.74 69 Standing up 0.65 0.91 0.76 69 Walking 0.70 0.96 0.81 68",
+      "where": "Table 9, page 18",
+      "note": "Recall times support sums to 40.71+42.09+62.79+65.28 = 210.87 correct out of 275, i.e. 76.68%, not the 83.57% testing accuracy reported for HADE I. Table 8 also reports precision 0.90 and F1 0.89 against the 0.825 and 0.765 these rows average to."
+    },
+    {
+      "quote": "HADE II Clapping 0.94 0.93 0.93 69 Sitting down 0.67 0.06 0.11 69 Standing up 0.48 0.84 0.61 69 Walking 0.84 0.99 0.91 88",
+      "where": "Table 9, page 18",
+      "note": "The HADE II supports total 69+69+69+88 = 295 while the HADE I rows total 69+69+69+68 = 275, for the same four actions of the same test set."
+    },
+    {
+      "quote": "By the tenth epoch, HADE I attained an accuracy of 85%, surpassing that of HADE II by 75% (p < 0.05)",
+      "where": "Section V-C, page 16",
+      "note": "Figure 8 plots eight epochs, not ten, with HADE I running from about 0.30 to about 0.83 and HADE II from about 0.21 to about 0.71; the same paragraph's opening values of 60% and 50% are not on the curve either. Read on the rendered page 18."
+    },
+    {
+      "quote": "Y. Bengio, A. Courville, and I. Sutskever, “The state of the art in unsupervised learning,” arXiv preprint arXiv:1301.3781, 2013.",
+      "where": "Reference [39], page 21",
+      "source_url": "https://arxiv.org/abs/1301.3781",
+      "source_quote": "Efficient Estimation of Word Representations in Vector Space"
+    },
+    {
+      "quote": "L. Sigal and M. Irani, “Pushing the limits of 3d human action recognition with large-scale datasets,” in Proceedings of the IEEE Conference on Computer Vision and Pattern Recognition, 2011, pp. 3257–3264.",
+      "where": "Reference [42], page 21",
+      "source_url": "https://api.crossref.org/works?query.bibliographic=Pushing+the+limits+of+3d+human+action+recognition+with+large-scale+datasets",
+      "source_quote": "No match found"
+    },
+    {
+      "quote": "Z. Zhang and D. Ramanan, “Utkinect-action3d: A large-scale dataset for 3d human action recognition,” in Proceedings of the IEEE Conference on Computer Vision and Pattern Recognition, 2013, pp. 3239–3246.",
+      "where": "References [63] and [66], pages 21 and 22",
+      "source_url": "https://api.crossref.org/works?query.bibliographic=Utkinect-action3d+A+large-scale+dataset+for+3d+human+action+recognition",
+      "source_quote": "No match found"
+    },
+    {
+      "quote": "X. Jin, Y. Chen, Z. Liu, and X. Wang, “Vibe-3d: A real-time 3d human action recognition system,” in Proceedings of the IEEE Conference on Computer Vision and Pattern Recognition, 2015, pp. 3265–3273.",
+      "where": "Reference [71], page 22",
+      "source_url": "https://api.crossref.org/works?query.bibliographic=Vibe-3d+A+real-time+3d+human+action+recognition+system",
+      "source_quote": "No match found"
+    },
+    {
+      "quote": "Y. Zhu, Q. Wang, W. Ouyang, and D. Lin, “H3d-mhad: A large-scale 3d human motion dataset for action recognition and detection,” in Proceed- ings of the IEEE Conference on Computer Vision and Pattern Recognition, 2016, pp. 3274–3282.",
+      "where": "Reference [72], page 22",
+      "source_url": "https://api.crossref.org/works?query.bibliographic=H3d-mhad+A+large-scale+3d+human+motion+dataset+for+action+recognition+and+detection",
+      "source_quote": "No match found"
+    },
+    {
+      "quote": "A. Names, “Advancing human action recognition: A hybrid approach,” Pattern Recognition, vol. 107, p. 107463, 2020.",
+      "where": "Reference [29], page 20",
+      "source_url": "https://api.crossref.org/works?query.bibliographic=Advancing+human+action+recognition+A+hybrid+approach+Pattern+Recognition+107463",
+      "source_quote": "No match found"
+    },
+    {
+      "quote": "In our experiments, we employed a self-created dataset, denoted as D, comprising 900 video clips capturing a wide range of 3D human actions",
+      "where": "Section IV-A, page 13",
+      "note": "Searched the whole text for a link, repository, contact or availability statement for this dataset or for code and found none; the only web links in the paper are inside the reference list."
+    },
+    {
+      "quote": "For HADE I, we examined the impact of the SlowFast model; for HADE II, we examined the effect of 3D convolutions.",
+      "where": "Section V-B-1, ablation study, page 15",
+      "note": "Algorithm 4 on page 11 likewise assigns i3d_model and slowfast_model, so the two named models are existing architectures under new names rather than new designs."
+    }
+  ],
+  "looked_at": "All 23 pages of the accepted PDF, including every table, algorithm and figure; pages 7, 8, 13, 14 and 18 rendered as images to read Table 2, Table 3, Table 9, Figure 6 and Figure 8 directly. Recalculated in Python: the Table 2 sum (698 against a stated 699), the macro and support-weighted precision, recall and F1 of both models from Table 9, the per-class true positives the text quotes, and the implied accuracy (76.68% for HADE I against a reported 83.57%). Nine distinctive sentences searched in Europe PMC open-access full text and Crossref with no match, which is not proof of originality because Europe PMC holds open-access full text only. Twenty-two references looked up in Crossref and arXiv: six confirmed as cited, one ([39]) resolving to a different arXiv paper, one ([30]) in a different journal than stated, and thirteen not found in the form cited, several of them describing well-known datasets under authors, venues and years that do not match the real publications. Crossref retraction check on the paper's DOI: none. Three closest earlier works read or read in abstract. No WebSearch call was used. The IEEE Xplore page returned no content to this machine, so any availability statement added in the final published version could not be checked.",
+  "agent": "claude-opus-5-5",
+  "date": "2027-01-01",
+  "picked": "chosen"
+}

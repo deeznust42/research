@@ -1,0 +1,101 @@
+{
+  "paper": "W3094002833",
+  "check": "usefulness",
+  "result": "scored",
+  "summary": "Gives a four-layer design in which the client picks its access device and an SDN controller picks the core path, with pseudocode, flop counts, a Mininet-WiFi and two-Raspberry-Pi access test and a Mininet core test against MaxBandwidth, Round Robin and MinDelay. No data, code or application is shared. What runs in the access test is a scan-and-switch RSSI rule rather than the optimization of Algorithm 1, the two halves are never run together, and several figures do not line up with the stated link capacities or units.",
+  "tests": {
+    "new": {
+      "answer": "partly",
+      "why": "Both halves are known: hybrid client decisions with network assistance is a section of the survey cited as [6] (Wang et al., 2017), and constrained shortest-path QoS routing in SDN is OpenQoS [11] and HiQoS [9]; joining access and core, with per-client cost and constraint parameters, is a small real addition, but the measured outcomes were predictable."
+    },
+    "matters": {
+      "answer": "partly",
+      "why": "The users named are B5G operators and SDN controller designers, and the need is supported only by generic traffic-growth forecasts from Cisco and device-count projections; a comparison on one three-path core topology and two WiFi access points is too narrow to change what such an operator would do."
+    },
+    "proven": {
+      "answer": "partly",
+      "why": "Taken as given, each half beats its baselines, but the access experiment runs a scan-and-switch RSSI rule rather than Algorithm 1's constrained rate maximization, the two halves are never run together although the claim is end-to-end, the baselines are three textbook routing rules, and the signaling and scalability gains are never measured."
+    },
+    "open": {
+      "answer": "partly",
+      "why": "The paper contains no data, code, application or repository link of any kind, so nothing can be fetched today, but the topology, link bandwidths, delays and jitters, both algorithms and the tools used (Mininet-WiFi, Mininet, Ryu) are specified closely enough for someone to rebuild the experiments with effort."
+    },
+    "clean": {
+      "answer": "no",
+      "why": "Figure 11a shows MinDelay holding about 1,000 Kbps per node out to about 10 nodes while the text says that path carries 2 Mbps and congests beyond two nodes, and says the figure verifies it; Figure 15 plots computational times near 4x10^-6 ms, about 4 nanoseconds on the stated 2.4 GHz CPU; and the text twice says path P1 carries twice path P2 while Figure 4 and equation (20) give 16 and 4 Mbps."
+    }
+  },
+  "evidence": [
+    {
+      "quote": "Experimental results show that the proposed approach provides better QoS guarantees than several other access device selection and routing schemes.",
+      "where": "Abstract, page 192320",
+      "note": "The main claim. Access and core are evaluated separately and never end to end."
+    },
+    {
+      "quote": "The MinDelay has achieved the least throughput because all nodes select the same path P3 , which has a minimum delay of 30 msec and has a minimum bandwidth of 2 Mbps. As soon as the number of concurrently transmitting nodes increases beyond two, the network would become congested, and the throughput at each node would decrease.",
+      "where": "Section V-B, page 192334",
+      "note": "In Figure 11a (read on the rendered page at 700 dpi) the MinDelay curve sits at about 1,000 Kbps per node from 2 nodes to about 10 and only then falls. Ten flows of 1 Mbps, or five if nodes are counted in pairs, cannot pass a 2 Mbps path at full rate; at 3 flows the share would be 667 Kbps."
+    },
+    {
+      "quote": "For all four techniques, the congestion occurs almost at the points discussed above and can be seen in Figure 11a. This can be verified by looking at the average per-client throughput falling below the required throughput of 1 Mbps per client.",
+      "where": "Section V-B, page 192335",
+      "note": "Predicted congestion points are 2 (MinDelay), 16 (MaxBandwidth) and 23 (Flow Calculation). Figure 11a shows the curves leaving 1,000 Kbps at about 10, about 20 and about 29 nodes, so no single scaling of the stated capacities fits all four curves."
+    },
+    {
+      "quote": "The results are obtained using the tic-toc method on a machine with specifications: Intel(R) Core(TM) i5-2430M processor, dual-core CPU 2.4 GHz, and RAM 6 GB.",
+      "where": "Section V-B, page 192336, with Figure 15 on the same page",
+      "note": "Figure 15's axis is labelled Computational time (ms) and the Flow Calculation, MaxBandwidth and MinDelay curves run between 10^-6 and 10^-5 ms. 4x10^-6 ms is 4 nanoseconds, about 10 clock cycles of a 2.4 GHz processor, which cannot be the time to run a path-selection algorithm."
+    },
+    {
+      "quote": "For evaluation, we have setup path P2 with bandwidth twice the path P3 , whereas, path P1 has exactly twice the bandwidth of path P2 .",
+      "where": "Section IV-B, page 192330",
+      "note": "Figure 4 labels the P1 links 16/20/3 and 16/10/1 and equation (20) gives A = [16 4 2] Mbps, so P1 carries four times P2, not twice. The same statement is repeated on page 192334: 'The first path P1 has bandwidth twice of P2 , and path P2 has twice the bandwidth of path P3 .'"
+    },
+    {
+      "quote": "It will install the first 12 flows on path P1 , next 4 flows in round robin fashion between paths P1 and P2 , and then the next 6 flows again in round robin fashion between paths P1 , P2 , and P3 .",
+      "where": "Section V-B, page 192334",
+      "note": "This part does add up with the figure's values: with cost (1-a)/a, P1 ties P2 after 16-12 = 4 Mbps is left, then both reach 2, and 12+4+6 = 22 = 16+4+2, matching the stated congestion at 23 nodes. It only works with P1 = 16 Mbps, not with the 'twice of P2' sentence."
+    },
+    {
+      "quote": "In PM, each node scans for available RSSI after a specific time interval from both APs. As soon as the RSSI for the non-connected AP is detected to be greater than the connected AP, the node automatically handovers to the non-connected AP.",
+      "where": "Section V-A, page 192331",
+      "note": "What is tested on the access side is a scan-and-switch rule on one signal metric, not the constrained rate maximization of Algorithm 1; the multi-homing constraint C3 and the delay and SINR constraints C1, C2 never enter the experiment."
+    },
+    {
+      "quote": "In hardware experimentation setup, the average RSSI per node decreased from -55.9 dBm to -66.6 dBm (16.1% decrease), when the percentage of incorrectly assigned nodes increased from 0% to 70%.",
+      "where": "Section V-A, page 192333",
+      "note": "10.7/66.6 = 16.07%, so the drop is taken over the final value; 10.7/55.9 = 19.14% over the initial one. The emulation figure is the same convention (12.4/76.5 = 16.2%), but the data rate in the next paragraph uses the initial value: (29.95-22.87)/29.95 = 23.64%."
+    },
+    {
+      "quote": "If the inner for-loop discovers a new shortest path-cost, it is updated in the least-cost variable C, and the path number is stored in SP.",
+      "where": "Section III-D, page 192328, with Algorithm 2 on the same page",
+      "note": "As printed, Algorithm 2 sets C to infinity at line 4 inside the outer loop over paths and C' to 0 at line 6 inside the inner loop over parameters, so the cost is not summed over the e parameters as equation (14) defines and the line 15 comparison is against infinity at every path. Read on the rendered page 9."
+    },
+    {
+      "quote": "The reduced signaling also improves network scalability.",
+      "where": "Section VI, page 192336",
+      "note": "Signaling volume is not measured anywhere: no experiment counts control messages or compares them with a network-centric baseline."
+    },
+    {
+      "quote": "An android application is also installed in all the devices, which automatically and opportunistically switches between multiple WiFi APs.",
+      "where": "Section IV-A, page 192329",
+      "note": "The application, the Mininet-WiFi and Ryu scripts and the measurements are not linked anywhere; the only URL in the paper is the Creative Commons licence notice."
+    },
+    {
+      "quote": "This paper presents the first hybrid end-to-end QoS provisioning technique to the best of our knowledge, combining client-centric and SDN based network-centric approaches.",
+      "where": "Section II-A, page 192322",
+      "note": "A hybrid client-and-network control category is already the subject of Section III-A of the survey the paper cites as [6].",
+      "source_url": "https://doi.org/10.1109/ACCESS.2016.2624755",
+      "source_quote": "Hybrid control extends the concept of client-centric control of RAT selection in HetNets to allow for network-assistance in the RAT selection process."
+    },
+    {
+      "quote": "the algorithmic complexity in Big O notation will be quadratic i.e. O(Z × |V|).",
+      "where": "Section III-D, page 192328",
+      "note": "Z is the number of access-device subsets, sum over k = 1 to Mn of |V| choose k, so the cost grows as |V| to the power Mn+1; it is quadratic only when a node may use one access device."
+    }
+  ],
+  "looked_at": "Full text, all 15 figures, the 4 tables, both algorithms and all 45 references, with pages 9, 11, 13, 14, 15, 16 and 17 rendered and read as images and Figures 4, 11a and 15 magnified. Recalculated in Python: the flop counts in equations (16) to (19), the path costs, the flow-admission sequence and congestion points behind Figures 11 to 14, the percentage decreases on pages 192333, and the RSSI to data rate mapping through Shannon-Hartley with 20 MHz shared by ten nodes per AP (which reproduces the 24 and 16 Mbps emulation figures). Eight distinctive sentences searched in Europe PMC open-access full text and in Crossref, with no match; Europe PMC holds open-access full text only and little IEEE networking material, so that is not proof the passages are original. Fourteen references looked up in Crossref, twelve found; the APSIPA 2012 OpenQoS paper [11] and the US patent [16] are not in Crossref, which indexes neither proceedings series nor patents, so neither is counted as missing. Crossref shows no retraction or update-to for the DOI. Closest earlier work searched with Crossref and arXiv through the local tool; the cited survey [6] was downloaded in full and read. The paper links no data, code or materials, so there was nothing to try with curl beyond its own publisher copy, which answered 200. WebSearch was not used.",
+  "agent": "claude-opus-5-5",
+  "date": "2027-01-01",
+  "picked": "chosen"
+}

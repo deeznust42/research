@@ -1,0 +1,110 @@
+{
+  "paper": "W4308527186",
+  "check": "usefulness",
+  "result": "scored",
+  "summary": "Gives nine WEDM runs on AISI 1045 steel (current, voltage, pulse-on time in an L9 array) and reports the best setting as 16 A, 50 V, 100 us, with current the only significant factor. The S/N ratios, level means and three ANOVA tables all recompute correctly from Table 9. But the main effects plots in Figures 7 and 8 are drawn from MRR values that do not match Table 9, the announced confirmation run is reported with no data, and the direction claimed for pulse-on time is the opposite of the paper's own level means.",
+  "tests": {
+    "new": {
+      "answer": "no",
+      "why": "It is the L9 Taguchi plus ANOVA recipe of the papers it cites (Mohamed and Lenin on Al 6082, Gavisiddesha et al. on Al6061/SiC, Deshmukh et al. on AISI 4140) with the workpiece swapped to AISI 1045, and the only significant outcome, higher current giving higher MRR, is one the paper itself says was already reported for AISI 1045 by Mohammadumar et al. and Patel et al."
+    },
+    "matters": {
+      "answer": "partly",
+      "why": "A real audience is named, automotive WEDM shops cutting timing chain sprockets, but the result is one unreplicated L9 on one DK7725 machine with molybdenum wire, and its only supported advice, use the highest current, is already standard practice."
+    },
+    "proven": {
+      "answer": "partly",
+      "why": "Taken as given, the data do support current as the dominant factor (p = 0.026, recomputed correctly), but the paper claims more: the confirmation run and its industry approval are asserted with no reported measurement, and causal mechanisms are given for voltage and pulse-on time, which its own ANOVA found insignificant at p = 0.780 and p = 0.604."
+    },
+    "open": {
+      "answer": "partly",
+      "why": "The nine MRR results, the factor levels, the machine model and the wire specification are all printed in a free CC BY article, so the experiment could be rebuilt with effort, but the Data Availability Statement is 'Not Applicable' and the weights, machining times and density behind Equation (1) are never reported, so no MRR value can be rechecked."
+    },
+    "clean": {
+      "answer": "no",
+      "why": "Figures 7 and 8, which the text uses as evidence for the optimum, plot level means between 0.079 and 0.160 around a grand mean of about 0.112, while the same level means computed from Table 9 run from 0.225 to 0.534 around a grand mean of 0.377, and the abstract's headline 0.7112 lies above the whole figure axis. Ten references were looked up and nine found."
+    }
+  },
+  "evidence": [
+    {
+      "quote": "Based on the results, the current is the most crucial control variable in this investigation. Moreover, ... the maximum material removal rate obtained was 0.7112 mm3 /min with the obtained optimized ... values of current (I) = 16 A, voltage (V) = 50 V, and pulse-on time (Ton) = 100 µs.",
+      "where": "Abstract, page 1",
+      "note": "The main claim. Quoted around the journal's citation sidebar, which splits these lines in the PDF text. The 0.7112 is simply the best of the nine runs in Table 9 (Experiment 6), not a separately reported measurement at the chosen setting."
+    },
+    {
+      "quote": "Figures 7 and 8 show the main effect plot for means and S/N ratios. Thus, a combined analysis of Table 11 and Figures 7 and 8 shows that I = 16-amp, V = 50-volt, and pulse-on time = 100 µs were observed as the optimum parameters to reach the maximum MRR for the timing chain sprocket.",
+      "where": "Section 3, page 10",
+      "note": "Read on page 11 rendered at 300 dpi, Figure 7 plots current means 0.079, 0.097 and 0.160, pulse-on time means 0.082, 0.134 and 0.120, voltage means 0.122, 0.117 and 0.096, and a grand mean line at about 0.112. The same means from Table 9 are current 0.2247, 0.3723, 0.5344; pulse-on time 0.3024, 0.4477, 0.3812; voltage 0.4372, 0.3499, 0.3443; grand mean 0.3771. The ratio between the two sets is not constant (0.26 to 0.35), so it is not a unit conversion, and Figure 7's top value, 0.160, is below Table 9's lowest run, 0.211."
+    },
+    {
+      "quote": "For instance, for Experiment 2, for a pulse-on-time of 75 µs, current of 12 A, and voltage of 55 V, the MRR obtained is 0.3165 mm3 /min for the timing chain sprocket.",
+      "where": "Section 2.4, page 8",
+      "note": "Anchors the magnitude of the Table 9 data set: 0.3165 for run 2 and 0.211 to 0.7112 across the nine runs, against a Figure 7 axis that stops at 0.16."
+    },
+    {
+      "quote": "Similarly, as the pulse-on time increased, the MRR decreased.",
+      "where": "Section 3, page 12",
+      "note": "The paper's own numbers show the opposite over the first step: mean MRR from Table 9 is 0.3024 at 75 µs, 0.4477 at 100 µs and 0.3812 at 150 µs, and Table 11's S/N level means (-10.639, -7.932, -8.775) peak at 100 µs as well. Table 12 also gives pulse-on time p = 0.604."
+    },
+    {
+      "quote": "A confirmation run was also conducted using the optimal set, which was approved by the automobile manufacturing industry.",
+      "where": "Section 3, page 10",
+      "note": "No measurement, MRR value or comparison with a predicted value from that run appears anywhere in the paper, and Section 1 announces that Section 4 concludes 'with the optimal input parameter settings along with validation'."
+    },
+    {
+      "quote": "The impact of increased current for increased MRR in the case of AISI 1045 medium carbon steel was also supported by Mohammadumar et al. [42] and Patel et al. [47].",
+      "where": "Section 3, page 12",
+      "note": "The one statistically significant result here is stated by the paper itself to have been reported already for this same material, by reference 42 (wire EDM of AISI 1045) and reference 47 (die sinking EDM of AISI 1045)."
+    },
+    {
+      "quote": "Data Availability Statement: Not Applicable.",
+      "where": "Back matter, page 12",
+      "note": "No data, code or materials are shared beyond the tables printed in the article itself."
+    },
+    {
+      "quote": "[Initial Weight of workpiece(g) − Final Weight of Workpiece(g)]",
+      "where": "Equation (1), Section 2.4, page 8",
+      "note": "The initial and final weights, the machining times and the density used are not reported anywhere, so none of the nine MRR values in Table 9 can be recomputed from the paper."
+    },
+    {
+      "quote": "655                   0.5123",
+      "where": "Table 10, last row, page 10",
+      "note": "Table 5 gives 55 V for the same run (150 µs, 16 A), and Table 11's voltage level means only reconcile with 55 V. Checked on the page rendered at 130 dpi, so it is in the typeset article, not a text extraction artefact. A secondary number."
+    },
+    {
+      "quote": "0.411      −7.732",
+      "where": "Table 10, row 5, page 10",
+      "note": "20 x log10(0.411) = -7.7232, not -7.732. Table 11's level means (-7.932 for 100 µs, -8.637 for 12 A, -9.484 for 60 V) reproduce only with -7.7232, so the table entry is a digit slip in a secondary number."
+    },
+    {
+      "quote": "Revealing the WEDM Process Parameters for the Machining of pre and heat-treated titanium (Ti-6Al-4V) alloy",
+      "where": "Reference 27, page 13",
+      "source_url": "https://api.crossref.org/works/10.3390/ma14092292",
+      "source_quote": "Revealing the WEDM Process Parameters for the Machining of Pure and Heat-Treated Titanium (Ti-6Al-4V) Alloy",
+      "note": "The cited article exists; its title reads 'Pure', not 'pre'. A typo in a reference."
+    },
+    {
+      "quote": "Singh, H.; Garg, R. Effects of process parameters on material removal rate in WEDM. J. Achiev. Mater. Manuf. Eng. 2009, 32, 70–74.",
+      "where": "Reference 29, page 13",
+      "source_url": "https://search.crossref.org/?q=Effects+of+process+parameters+on+material+removal+rate+in+WEDM",
+      "source_quote": "No match found",
+      "note": "The only one of the ten references looked up that Crossref does not return. The Journal of Achievements in Materials and Manufacturing Engineering is a real journal whose 2009 issues are not deposited there, so this is counted as not indexed rather than missing."
+    },
+    {
+      "quote": "Table 1. Chemical properties for 1045 medium carbon steel",
+      "where": "Table 1, page 4",
+      "source_url": "https://www.azom.com/article.aspx?ArticleID=6130",
+      "source_quote": "Carbon, C 0.420 - 0.50 % Iron, Fe 98.51 - 98.98 % Manganese, Mn 0.60 - 0.90 % Phosphorous, P ≤ 0.040 % Sulfur, S ≤ 0.050 %",
+      "note": "The values match the AZoM page, which is reference 44 and is credited under Table 2; Table 1 instead points to reference 43, the authors' own paper on fused deposition modelling. The source is credited in the paper, but the table points at the wrong entry."
+    },
+    {
+      "quote": "The application area chosen for this study is the automotive sector, where an AISI 1045 medium carbon-steel-based ‘timing chain sprocket’ was chosen as a case study for which the MRR was to be maximized using WEDM.",
+      "where": "Section 2, page 5",
+      "note": "A named sector and a named part, which is why 'matters' is not a no; the acknowledgements also name a tool and die centre that provided the machine."
+    }
+  ],
+  "looked_at": "All 14 pages, every table and both main effects plots, with pages 10 and 11 also rendered as images at 130 and 300 dpi to confirm the printed figures and table entries. Recomputed in Python: all nine S/N ratios, all nine level means for both MRR and S/N, Table 11's deltas and ranks, the three ANOVA tables (sums of squares, mean squares, F ratios, p values, percentage contributions) and the molybdenum wire mass from its diameter and length. Ten distinctive sentences searched in Europe PMC full text and Crossref; only this article came back. Ten references looked up in Crossref; nine found, one not indexed. Retraction checked in Crossref and Europe PMC: none. Tried the MDPI PDF and article links, the DOI and the AZoM reference link. Also read the authors' own earlier Research Square preprint of this work. Limits: Europe PMC holds open access full text only, so the empty sentence searches are not proof that a passage is original, and no WebSearch call was used; the supplementary table file of the preprint was not opened.",
+  "agent": "claude-opus-5-5",
+  "date": "2027-01-01",
+  "picked": "chosen"
+}

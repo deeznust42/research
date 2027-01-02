@@ -1,0 +1,109 @@
+{
+  "paper": "W4404756798",
+  "check": "usefulness",
+  "result": "scored",
+  "summary": "Gives a five-class fundus classifier that concatenates MobileNetV2 and EfficientNetB0 features and adds an XGBoost head, trained on 65,871 images pooled from five public Kaggle sets and three private ones. The headline 98% accuracy is not carried by the paper's own confusion matrix, which totals 3,513 correct of 3,662 (95.9%), and Table 9 reports an accuracy of 1.0 beside a sensitivity of 99.50. Table 3's column totals add to 66,681, not the 65,871 printed. The pooled dataset and the code are not released, and the green-channel preprocessing is never ablated.",
+  "tests": {
+    "new": {
+      "answer": "partly",
+      "why": "Fusing two ImageNet CNNs and adding a boosted-tree head is a standard recipe and the 'Fluorescence Imaging Simulation' is green-channel scaling long used in fundus work, so what the closest papers (Sait 2023, Appl. Sci. 13, 11437; Umer 2023, Expert Syst. 40, e13232; Fang 2023, 10.1007/s11042-023-15296-y) lack is only the wider class mix, and no ablation isolates any new part."
+    },
+    "matters": {
+      "answer": "partly",
+      "why": "Low-cost prescreening for eye disease in places short of ophthalmologists is a real need the cited literature documents, but nothing here would change what a screening service does: the pooled dataset is not released, the model is never tested on a held-out external set, and the one cross-dataset test reuses training images."
+    },
+    "proven": {
+      "answer": "no",
+      "why": "The main claim of 98% accuracy is contradicted by the paper's own confusion matrix (3,513 of 3,662 correct, 95.9%, macro recall 92.1%), the one outside-dataset test in Experiment 3 uses the EDC set that Table 3 already lists among the training data, and the preprocessing step the paper calls its first contribution is never compared with and without."
+    },
+    "open": {
+      "answer": "partly",
+      "why": "The five public Kaggle and DiaRetDB1 sources in Table 3 are named with links and four of them still resolve, but the pooled Multiple-EYE dataset, the three private sets (14,170 images) and all code are not shared: the statement is that data will be available on request."
+    },
+    "clean": {
+      "answer": "no",
+      "why": "Table 9 gives an accuracy of 1.0 beside a sensitivity of 99.50, which cannot both hold; Table 3's column totals add to 66,681 against the printed 65,871, and its [56] row reads 1637+1637+1637=4101; the confusion matrix and Table 8 disagree on the headline accuracy; epochs are 10 in Table 5 and 100 in Section 7; a contribution says 10,000 photos where the rest of the paper says 65,871."
+    }
+  },
+  "evidence": [
+    {
+      "quote": "The system was trained on 65,871 fundus images from the collected datasets, achieving a 98% classification accuracy.",
+      "where": "Abstract, page 1",
+      "note": "The confusion matrix in Figure 11 (read on the page rendered from the PDF) holds 355, 11, 3, 1, 0 / 30, 942, 2, 12, 13 / 5, 0, 1800, 0, 0 / 11, 27, 1, 251, 5 / 4, 12, 0, 12, 165. That is 3,662 test images with 3,513 on the diagonal: 3513/3662 = 95.93%, and the mean per-class recall is 92.11%, not the 98% accuracy and 97.3% sensitivity of Table 8."
+    },
+    {
+      "quote": "CAD-EYE                 97.3%                97.9%              98%                 98%",
+      "where": "Table 8, page 19",
+      "note": "Sensitivity 97.3% is the recall over all classes, but the per-class recalls read off Figure 11 are 95.95, 94.29, 99.72, 85.08 and 85.49, mean 92.11."
+    },
+    {
+      "quote": "CAD-EYE EDC 99.50 99.68 99.95 99.98 1.0",
+      "where": "Table 9, page 21",
+      "note": "An accuracy of 1.0 means every test image was classified correctly, which forces sensitivity, specificity, recall and F1 to 1.0 as well; here sensitivity is 99.50 and F1 99.95. The text for the same experiment says 99%."
+    },
+    {
+      "quote": "Furthermore, by utilizing the EDC dataset outlined in Table 9, we achieved a remarkable 99% accuracy on the validation and training datasets.",
+      "where": "Section 7.3, page 20",
+      "note": "99% here against 1.0 in Table 9 and Table 10 for the same run."
+    },
+    {
+      "quote": "1637             -                -                1637             1637           4101",
+      "where": "Table 3, row [56], page 12",
+      "note": "1637 + 1637 + 1637 = 4911, not 4101. Summing the five class columns over all eight rows gives 30,242 + 23,475 + 9040 + 1937 + 1987 = 66,681, while the printed grand total is 65,871; the 810 gap is exactly 4911 - 4101."
+    },
+    {
+      "quote": "In this work, the researchers compiled a substantial dataset consisting of 10,000 photos",
+      "where": "Section 1.2, page 5",
+      "note": "Every other statement of the dataset size, including the abstract and Table 3, says 65,871."
+    },
+    {
+      "quote": "In total, there were 65,871 photos within the dataset, and 9393 of the photos were used in order to evaluate the system.",
+      "where": "Section 3.1, page 11",
+      "note": "The confusion matrix of Figure 11 covers 3,662 images, not 9,393."
+    },
+    {
+      "quote": "In this work, we assessed the efficiency of our proposed CAD-EYE technique using the eye disease classification (EDC) dataset [56] that was investigated.",
+      "where": "Section 7.3, page 20",
+      "note": "Table 3 lists the same Kaggle sources among the data used to train the system, so Experiment 3 is scored on images the model was trained on. Kaggle's public metadata for gunavenkatdoddi/eye-diseases-classification gives the classes as Normal, Diabetic Retinopathy, Cataract and Glaucoma with about 1000 images each, where Table 3 enters 1637 per class."
+    },
+    {
+      "quote": "This work is the first to introduce a Fluorescence Imaging Simulation algorithm into multi-eye classification research. The image processing algorithm along with the proposed feature fusion model allowed the model to achieve higher accuracies than reported systems",
+      "where": "Section 1.2, page 5",
+      "note": "No experiment runs the system with and without this step, so the contribution it is credited with is not measured. The step itself is G' = 2.0 x G with the blue channel zeroed."
+    },
+    {
+      "quote": "Using the fit function, the model is trained for 10 epochs.",
+      "where": "Table 5, step 8, page 15",
+      "note": "Section 7 says: The CAD-EYE model was trained for 100 epochs. Figures 10 and 12 run to epoch 100."
+    },
+    {
+      "quote": "To combine features using element-wise multiplication, a feature transform layer is added.",
+      "where": "Section 3, page 9",
+      "note": "Section 4 says element-wise summation was used to combine features extracted from both models, while Equation (7) and Table 5 step 4 concatenate; Equation (7) also concatenates X_M with X_M rather than with X_E."
+    },
+    {
+      "quote": "The results show that CAD-EYE was able to achieve 97% accuracy, which is higher than the best other models by 10%.",
+      "where": "Section 9, page 22",
+      "note": "Table 8 gives CAD-EYE 98% and the best other model, DenseNet-169, 90%, a gap of 8 points."
+    },
+    {
+      "quote": "The data will be available upon request from the authors for research purposes.",
+      "where": "Data Availability Statement, page 23",
+      "note": "No repository or code link appears anywhere in the paper. The five public sources in Table 3 are reachable: the four Kaggle pages return a browser check to curl but all four resolve through Kaggle's public metadata endpoint, while the Papers with Code link for DiaRetDB1 now redirects to huggingface.co/papers/trending."
+    },
+    {
+      "quote": "To the best of the authors' knowledge, this is the first attempt to develop an automated system for the accurate classification of multi-eye diseases.",
+      "where": "Section 9, page 22",
+      "note": "The paper itself compares against [58], a 2023 four-class eye disease classifier, and Crossref returns earlier multi-class fundus classifiers such as 10.1007/s11042-023-15296-y (2023), which is not cited."
+    },
+    {
+      "quote": "Figure 7. Images and cataract extracted features.",
+      "where": "Figure 7 caption, page 16",
+      "note": "The fifth class is called contrast in the abstract, the text and Table 3, but cataract in this caption and on both axes of the confusion matrix in Figure 11."
+    }
+  ],
+  "looked_at": "Full text, all ten tables and Figures 1 to 12, with Table 3, Figure 11 and Table 9 read on pages rendered from the PDF and re-extracted with pdftotext -raw; the confusion matrix, Table 3 and the Table 8 and 9 metrics recalculated in Python; 8 distinctive sentences searched in Europe PMC open-access full text and Crossref, where only this paper matched, which is not proof of originality since Europe PMC indexes open-access full text only; 14 references looked up in Crossref, 12 found, the two not indexed there being the Turkish-language [43] and the journal note [33]; a Crossref update-to retraction check; the four Kaggle links, the Papers with Code link and the WHO link tried with curl, and the Kaggle datasets confirmed through Kaggle's public metadata endpoint after the pages answered with a browser check. WebSearch was not used.",
+  "agent": "claude-opus-5-5",
+  "date": "2027-01-01",
+  "picked": "chosen"
+}

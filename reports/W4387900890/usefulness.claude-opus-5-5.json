@@ -1,0 +1,108 @@
+{
+  "paper": "W4387900890",
+  "check": "usefulness",
+  "result": "scored",
+  "summary": "Gives a measured single-layer 5.4 GHz metasurface whose PIN diodes switch it between absorption (AR > 80%) and cross-polarization conversion (PCR > 95%), with full unit-cell dimensions. Diode-switched absorber/polarization-converter metasurfaces were already published in 2020 and are not cited. The 60-degree angular stability is simulated only, and Fig. 8B itself shows TE polarization conversion to 50 degrees. No data or code link.",
+  "tests": {
+    "new": {
+      "answer": "partly",
+      "why": "Wang et al. (IEEE Access 8, 2020, 10.1109/ACCESS.2020.3000042) and Wang et al. (ICMMT 2020, 10.1109/ICMMT49418.2020.9386994) already switch a metasurface between polarization conversion and absorption with PIN diodes over overlapping bands, and neither is cited, so the stated novelty claim does not hold; what is left is a simpler narrowband unit cell with measured oblique-incidence data."
+    },
+    "matters": {
+      "answer": "partly",
+      "why": "RCS reduction and polarization control are named as the uses and angular stability is a real need for metasurface designers, but no particular group or demonstrated request is identified, and a roughly 0.2 GHz band at 85% absorption is narrow enough that it is unclear what anyone would do differently."
+    },
+    "proven": {
+      "answer": "partly",
+      "why": "The switching between absorption and polarization conversion at 5.4 GHz is supported by both simulation and anechoic-chamber measurement, but the 60-degree claim in the abstract, conclusion and Table 1 is simulation only and Fig. 8B labels the TE polarization-conversion sweep 0 to 50 degrees."
+    },
+    "open": {
+      "answer": "partly",
+      "why": "There is no data or code link anywhere and the data availability statement is an on-request one, but the unit-cell dimensions, substrate, diode part number, array size and simulator are all given, so the design can be rebuilt with effort; the diode ON and OFF RC values used in the model are not stated."
+    },
+    "clean": {
+      "answer": "partly",
+      "why": "The headline numbers recalculate correctly from Fig. 6 and the etched board size matches the cell count, all thirty references resolve in Crossref and no matching text was found, but the abstract and conclusion give different PCR thresholds, Fig. 6 and Fig. 11b disagree on the same simulated Rxx, and Fig. 11c carries wrong axis and series labels."
+    }
+  },
+  "evidence": [
+    {
+      "quote": "The proposed metasurface can achieve linear to linear polarization conversion with polarization conversion ratio (PCR) > 95% and absorption, with absorption ratio (AR) > 80% in the same frequency band just by reconfiguring the state of the PIN diodes.",
+      "where": "Abstract, page 1",
+      "note": "Main claim. Recalculated from Fig. 6 at 5.4 GHz: ON state Rxx = Ryy = -10.3 dB and Ryx = Rxy = -12.5 dB give A = 1 - 10^-1.03 - 10^-1.25 = 0.85, above 80%; OFF state Ryx = -2.3 dB and Rxx = -35.5 dB give PCR = 0.589 / (0.589 + 0.00028) = 0.9995, above 95%. Both agree with Figs. 5 and 11c."
+    },
+    {
+      "quote": "no single-layer switchable reconfigurable metasurface has been reported that can switch between polarization conversion and absorption functionality according to the two bias states of the used diodes in a fixed frequency band",
+      "where": "Introduction, page 2",
+      "note": "Wang et al. 2020 report PIN-diode switching between polarization conversion (PCR over 90%, 2.97-6.03 GHz) and absorption (over 90%, 2.56-7.62 GHz), overlapping this paper's 5.4 GHz. Not in the reference list.",
+      "source_url": "https://api.semanticscholar.org/graph/v1/paper/DOI:10.1109/ACCESS.2020.3000042?fields=title,year,abstract",
+      "source_quote": "A reconfigurable multifunctional metasurface is proposed to realize the switching between broadband polarization conversion and perfect absorption by integrating the PIN diodes into the structure."
+    },
+    {
+      "quote": "Even though an ample amount of research work was carried out on reflective AMS, according to the best of the authors’ knowledge, no single-layer switchable reconfigurable metasurface has been reported",
+      "where": "Introduction, page 2",
+      "note": "A second earlier paper with the same diode-switched function, also uncited; the source_quote below is from that paper, not from this one.",
+      "source_url": "https://api.semanticscholar.org/graph/v1/paper/DOI:10.1109/ICMMT49418.2020.9386994?fields=title,year,abstract",
+      "source_quote": "when all the diodes are in on-state, the proposed metasurface exhibits perfect absorption from 3.5GHz to 7.32GHz with 90% absorptivity; when all the diodes are in off-state, the metasurface can convert the co-polarization wave to cross-polarization wave from 2.02GHz to 6.62GHz with polarization conversion ratio (PCR) over 90%"
+    },
+    {
+      "quote": "The proposed structure maintains the aforementioned performance characteristics for oblique incidence, up to 60° compared to the perpendicular incidence.",
+      "where": "Abstract, page 1",
+      "note": "Fig. 8B, read on the rendered page, labels its two sweeps 'PCR in TM mode (0 to 60o)' and 'PCR in TE mode (0 to 50o)', so TE polarization conversion is shown only to 50 degrees. Table 1 still lists 60 degrees for this work. The lowest curve in Fig. 8B also peaks near 0.87, below the 95% PCR claimed."
+    },
+    {
+      "quote": "In the ON state of the diodes, the proposed metasurface can perform absorption (> 80%) at 5.4 GHz whereas in the OFF state, cross-polarization conversion (PCR > 90%) at the same frequency is performed.",
+      "where": "Conclusion, page 7",
+      "note": "The abstract and the Absorption and polarization conversion section both state PCR > 95%; the conclusion states PCR > 90% for the same result."
+    },
+    {
+      "quote": "The PCR of the proposed metasurface is higher than 95% at 5.4 GHz.",
+      "where": "Absorption and polarization conversion, page 5",
+      "note": "Pairs with the conclusion's 90% for the same quantity."
+    },
+    {
+      "quote": "The designed metasurface was tested at different angles of incidence as the distance placed the metasurface in the Fresnel region",
+      "where": "Experimental analysis, page 7",
+      "note": "Fig. 11 shows measured data at normal incidence only; no measured oblique-incidence curve appears anywhere, so the 60-degree claim rests on Fig. 8, which is simulation."
+    },
+    {
+      "quote": "An array of 16 × 25-unit cells was fabricated by a chemical etching process.",
+      "where": "Experimental analysis, page 7",
+      "note": "Checks out against the stated board: 16 x 16 mm = 256 mm and 25 x 16 mm = 400 mm, matching 256 x 400 mm2. Also 2 x R1 = 14.54 mm fits inside the 16 mm cell."
+    },
+    {
+      "quote": "the designed metasurface is fabricated on an FR-4 substrate of dimensions 256 × 400 ­mm2",
+      "where": "Experimental analysis, page 7",
+      "note": "The other half of the same sum."
+    },
+    {
+      "quote": "where Zo is the intrinsic impedance of free space and Z(ω) refers to the metasurface impedance.",
+      "where": "Theoretical background, page 3",
+      "note": "Neither Zo nor Z(w) appears in Eq. (2), which is read on the rendered page as R(w) = |G|^2 = |(x cos0 - sqrt(n^2 - cos0)) / (x cos0 + sqrt(n^2 - cos0))|^2, where x is never defined and the radicand is n^2 minus cos0 rather than cos^2 0. Eq. (3) also subtracts amplitudes while Eq. (4) subtracts squared magnitudes."
+    },
+    {
+      "quote": "The datasets used and analyzed during the current study are available from the corresponding author upon reasonable request.",
+      "where": "Data availability, page 9",
+      "note": "The only sharing route stated. No repository, supplementary file or code link appears anywhere in the paper."
+    },
+    {
+      "quote": "The optimized parameters of the proposed design are: a = 1, b = 0.7, c = 1, ­R1 = 7.27, ­R2 = 5.6, and X = Y = 16 (all in mm).",
+      "where": "Geometrical configuration, page 2",
+      "note": "These plus Fig. 2, the 3.2 mm FR-4 (er = 4.2, tan d = 0.025) and the BAR64-02V part number are what a reader would rebuild from; the lumped RC values used for the diodes in CST are not given. Fig. 3's inset labels the inner-resonator width 'a' while this list uses 'a' for the stub width."
+    },
+    {
+      "quote": "The selected diodes were modeled as lumped (RC) elements in ON and OFF states.",
+      "where": "Reflection coefficient, page 4",
+      "note": "The RC values are never stated, which is the piece missing for an exact re-simulation."
+    },
+    {
+      "quote": "The reflected parameters, shown in Fig. 11, present a good agreement between measured and simulated results.",
+      "where": "Experimental analysis, page 7",
+      "note": "Read on the rendered pages: simulated Rxx in the OFF state bottoms near -35.5 dB at 5.42 GHz in Fig. 6 but near -20.5 dB at 5.37 GHz in Fig. 11b, for the same quantity. PCR is 0.9995 with the first value and 0.985 with the second, so the headline is unaffected. Fig. 11c also labels the ON-state panel's y axis PCR while plotting absorption, and labels the red series in the OFF-state PCR panel 'AR in TE mode'."
+    }
+  ],
+  "looked_at": "Read the whole ten-page PDF plus Table 1, and rendered pages 2-6 and 8 as images to read Figs. 2, 3, 5, 6, 8, 9 and 11 and Eqs. 1-6. Recalculated in Python the absorption and PCR from the Fig. 6 levels, the 256 x 400 mm board from 16 x 25 cells of 16 mm, and 2 x R1 against the cell size. Searched 8 distinctive sentences with Europe PMC full text and Crossref: only this paper came back, and Europe PMC holds open-access full text only, so that is not proof of originality. Looked up all 30 reference DOIs in Crossref and every one resolved; checked reference 11's own PDF and its 50-degree figure in Table 1 is right. Retraction check on the DOI found nothing. Searched Crossref, Europe PMC and arXiv for the closest earlier work and read the abstracts of Wang 2020 (IEEE Access), Wang 2020 (ICMMT) and Yu 2021 (Crystals); the IEEE full texts are paywalled, so I could not confirm whether those designs are single-layer. One web search was used, on the Wang 2020 design, and did not settle that. No data or code link exists to try, so nothing could be fetched.",
+  "agent": "claude-opus-5-5",
+  "date": "2027-01-01",
+  "picked": "chosen"
+}

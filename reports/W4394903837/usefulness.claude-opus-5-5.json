@@ -1,0 +1,106 @@
+{
+  "paper": "W4394903837",
+  "check": "usefulness",
+  "result": "scored",
+  "summary": "Puts the Prandtl constitutive law into the standard cilia-driven channel-flow model, reduces it with the wave frame plus long-wavelength and low-Reynolds approximations, solves it with Matlab bvp4c and plots velocity, temperature, pressure and streamlines. The closest earlier papers run the same framework with other fluid models. Missing: the discussion and the conclusions give opposite effects of the magnetic field near the walls, the abstract's scaling-group transformation is nowhere in the paper, and no temperature boundary condition is given.",
+  "tests": {
+    "new": {
+      "answer": "no",
+      "why": "The same envelope model, wave frame, long-wavelength and low-Reynolds reduction and pumping and trapping plots appear in Shaheen and Nadeem 2017 (Sisko fluid, 10.1016/j.rinp.2016.12.023), Sadaf and Nadeem 2020 (curved channel, 10.1139/cjp-2018-0715) and Ishtiaq et al. 2022 (Jeffrey, tapered channel, 10.3390/math10122007); only the fluid model is swapped and the trends are the usual ones."
+    },
+    "matters": {
+      "answer": "partly",
+      "why": "Artificial-cilia microfluidics and lab-on-a-chip designers are named as users and the cited literature does show that need, but the output is dimensionless trend curves for one idealised model, with no comparison against a Newtonian or other non-Newtonian case, so nobody would design differently because of it."
+    },
+    "proven": {
+      "answer": "partly",
+      "why": "The numerical solution and most plotted trends are consistent with the figures, but the abstract claims a reduction by a scaling group of transformations that the paper never performs, no limiting case or earlier result is reproduced as a check, and the conclusion that more boluses appear for longer cilia is not visible in Figs. 14a and 14c, which show the same number."
+    },
+    "open": {
+      "answer": "partly",
+      "why": "There is no data or code link anywhere, and no availability statement; the governing equations, wall conditions and parameter values are printed so the velocity and pressure results could be recoded with effort, but a parameter used in every figure caption is undefined and no temperature boundary condition is stated, so the figures cannot be reproduced as published."
+    },
+    "clean": {
+      "answer": "no",
+      "why": "The discussion says the magnetic field has the opposite behaviour near the walls to its effect in the middle, where velocity decreases, while the conclusions say velocity decreases near the walls: two places disagree on one of the four headline results. Twelve references were looked up and all but a 1967 conference item exist, and there is no retraction."
+    }
+  },
+  "evidence": [
+    {
+      "quote": "The intention of our theoretical study is to inspect the physical and computational aspects of applied magnetic [fi]eld on Prandtl (non-Newtonian) ciliated [fl]uid [fl]ow, that moves through a uniform ciliated channel.",
+      "where": "Abstract, page 2",
+      "note": "The main claim. The square brackets mark ligatures that the text extraction drops."
+    },
+    {
+      "quote": "On the peristaltic walls, however, the magnetic [fi]eld exhibits the opposite behaviour.",
+      "where": "Discussion of the results, page 12",
+      "note": "The preceding sentence says velocity decreases in the middle, so this says it increases near the walls."
+    },
+    {
+      "quote": "Velocity pro[fi]le for Magnetic parameter decreases near the walls of the ciliated channel.",
+      "where": "Summary of the work, first bullet, page 13",
+      "note": "This says velocity decreases near the walls; page 12 says the opposite happens there. The two statements cannot both hold."
+    },
+    {
+      "quote": "no attempt has been made to investigate how an induced magnetic [fi]eld may a[ff]ect cilia-driven Prandtl [fl]uid [fl]ow in a tapered channel",
+      "where": "Introduction, page 3",
+      "note": "The stated gap is an induced field in a tapered channel, but Eq. (2) carries an applied field term and Eq. (5) is a uniform channel; the induced-field tapered-channel case was published in 10.3390/math10122007 (2022) for Jeffrey fluid and is not cited."
+    },
+    {
+      "quote": "Equations are transformed into ODEs using a scaling group of transformations.",
+      "where": "Abstract, page 2",
+      "note": "No group or similarity transformation appears anywhere; the reduction is the wave-frame transformation (9) with the long-wavelength and low-Reynolds-number approximation, which is what the Summary on page 13 says."
+    },
+    {
+      "quote": "ln terms of stream function, the reliable boundary restrictions are distinct as",
+      "where": "Lead-in to Eqs. (24) and (25), page 7",
+      "note": "On the rendered page Eq. (24) sets the stream function to -F/2 at y = h and Eq. (25) to F/2 at y = -h, so the flux comes out as (-F/2) - (F/2) = -F, the negative of the F the conditions are meant to define."
+    },
+    {
+      "quote": "Boundary value challenge Equations 22 and 23 are solved. BVP4c is a built-in Matlab function that generates the intended numerical results.",
+      "where": "Page 7, after Eq. (25)",
+      "note": "Eq. (23) is second order in temperature, but no temperature boundary condition is given anywhere in the paper, while Fig. 5 on page 8 plots temperature running from 0 at y = -1 to about 1 at y = 1."
+    },
+    {
+      "quote": "Consequential non dimensional amounts are expressed as",
+      "where": "Lead-in to Eq. (10), page 5",
+      "note": "Eq. (10) defines x, u, y, v, t, wave number, p, Re, h, gamma1, stress, shear rate, M and gamma2, but never beta, which is given a value in all eleven figure captions; the wave number is defined but never given a value. Also, with stress scaled by a/(mu c) and shear rate by c/a, gamma2 comes out as Ac^2/(6C^3 a^2 mu), while Eq. (10) prints Ac^2/(6C^3 a mu), which is not dimensionless."
+    },
+    {
+      "quote": "More trapped boluses are shown for the larger values of cilia length paramter.",
+      "where": "Summary of the work, fourth bullet, page 13",
+      "note": "Fig. 14a (cilia length 0.10) and Fig. 14c (0.25) on page 11 each show five boluses above and five below the centre line; the count is the same, as it must be since the wall wave has period 1 in x."
+    },
+    {
+      "quote": "It is also shown in Fig. 8, pressure gradient increases throughout domain for the larger values of the Hartmann number",
+      "where": "Discussion of the results, page 13",
+      "note": "Fig. 8 is a pressure rise versus flow rate plot; the pressure gradient for the Hartmann number is Fig. 9. Two further cross-references are off by the same kind of shift: Eq. (21) is said to come from Eqs. (16) and (17) instead of (17) and (18), and Eqs. (22) and (23) from Eqs. 18 and 19 instead of 21 and 19."
+    },
+    {
+      "quote": "By assuming various cilia whipping designs that Sleigh observed [29]",
+      "where": "Problem design, page 5",
+      "note": "Reference [29] is Akbar, Tripathi, Khan and Beg 2017; Sleigh is reference [16]."
+    },
+    {
+      "quote": "Fig. 14 (a, b, c), Stream lines sketch for cilia length",
+      "where": "Caption under Fig. 14, page 11",
+      "note": "On the rendered page two panels are both labelled Fig. 14a, for cilia length 0.10 and 0.20, and none is labelled 14b; the caption also lists a single fixed cilia length of 0.57 while the panels vary it."
+    },
+    {
+      "quote": "Blood [fl]ow of MHD non-Newtonian nano[fl]uid with heat transfer and slip e[ff]ects: Application of bacterial growth in heart valve",
+      "where": "References [32] and [34], pages 16 and 17",
+      "note": "The same reference is listed twice, under two numbers."
+    },
+    {
+      "quote": "Miller, C. E. (1967, January). An investigation of the movement of Newtonian liquids initiated and sustained by the oscillation of mechanical cilia. In Aspen Emphysema Conference (Vol. 10, pp. 309-321).",
+      "where": "Reference [17], page 15",
+      "source_url": "https://api.crossref.org/works?rows=8&query.bibliographic=Miller+An+investigation+of+the+movement+of+Newtonian+liquids+initiated+and+sustained+by+the+oscillation+of+mechanical+cilia+Aspen+Emphysema+Conference",
+      "source_quote": "No match found",
+      "note": "Conference proceedings of that period are often not indexed; the other eleven references looked up all exist, so this is not counted against the paper."
+    }
+  ],
+  "looked_at": "Full text of the 17-page open copy linked for this article (the Research Square version, which is the only open full text; the journal version lists 44 references to this one's 36), including every equation and all 14 figures read as rendered page images because the text extraction drops ligatures and Greek letters. Checked the non-dimensionalisation and the stream-function flux conditions by hand, counted boluses and wall wavelengths in Figs. 13 and 14 from the rendered images, compared abstract, discussion, conclusions and figure annotations against each other, searched 8 distinctive sentences for matching text (no hits; Europe PMC covers open-access full text only, so that is not proof of originality), looked up 12 references and a retraction check in Crossref and Europe PMC, and read the three closest earlier papers' records. The paper has no data or code links to try. No WebSearch calls were used.",
+  "agent": "claude-opus-5-5",
+  "date": "2027-01-01",
+  "picked": "chosen"
+}

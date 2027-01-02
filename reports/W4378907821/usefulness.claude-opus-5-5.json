@@ -1,0 +1,132 @@
+{
+  "paper": "W4378907821",
+  "check": "usefulness",
+  "result": "scored",
+  "summary": "Gives laboratory measurements on 70 marble cores from seven quarries and a side-by-side run of seven models predicting UCS from moisture content, P-wave and rebound number, with the ANN best. The recipe follows papers it cites that already compared ANN with Ridge, Lasso and Elastic Net for rock strength. Data and code are on request only. Section 3 and Table 3 give different Support Vector Machine numbers, the same page calls SVM both worst and third best, and a Lasso RMSE is not the square root of its MSE.",
+  "tests": {
+    "new": {
+      "answer": "no",
+      "why": "It is the recipe of papers it cites with the rock swapped to marble: Hassan and Arman (2021, its ref 71) already compared ANN with Ridge, Lasso and Elastic Net for rock strength, Matin et al. (2018, ref 52) already did index-variable selection for UCS by random forest, and its ref 43 (Sustainability 2022) already used the same correlation-matrix selection and R2/MAE/MSE/RMSE comparison."
+    },
+    "matters": {
+      "answer": "partly",
+      "why": "Non-destructive estimates of marble UCS are genuinely wanted by mining and tunnel engineers, and the paper sets out why core testing is slow and unreliable on jointed rock, but it names only field professionals, and since no equation, model file or data is released nobody can act on the result."
+    },
+    "proven": {
+      "answer": "partly",
+      "why": "Table 3 does show ANN and XG Boost ahead, but the comparison is weak: the ANN used a 70/15/15 split while the other six used 80/20, so the headline 0.9995 comes from a different test set of about ten cores, the study is 70 samples of one rock type, and nothing is checked outside that set."
+    },
+    "open": {
+      "answer": "no",
+      "why": "The Data Availability Statement offers the data from the corresponding author on request, there is no code or trained model anywhere, the publisher's article page lists no supplementary file, and the only links in the paper are its own DOI and the journal home page."
+    },
+    "clean": {
+      "answer": "no",
+      "why": "Section 3 and Table 3 give entirely different Support Vector Machine results (MSE 187.2607 and 111.4614 against 0.3022 and 0.2595), the same page calls SVM both the worst model and the third best, the Lasso testing RMSE 1.2555 is not the square root of its MSE 3.5788, and Table 1 gives the void ratio a mean of 1.15 above its own maximum of 0.012."
+    }
+  },
+  "evidence": [
+    {
+      "quote": "The results show that the ANN model had the best performance indicators, with values of 0.9995, 0.2634, 0.0694, and 0.1642 for R2 , RMSE, MSE, and MAE, respectively.",
+      "where": "Abstract, page 1",
+      "note": "The main claim. These four numbers match the Artificial Neural Network testing row of Table 3 (0.9995, 0.1642, 0.0694, 0.2634), and Table 3 is internally consistent there: sqrt(0.0694) = 0.2634, and 1 - 0.0694/12.10^2 = 0.99953 against the reported 0.9995."
+    },
+    {
+      "quote": "Similarly, for the Support Vector Machine, the R2 , MAE, MSE, and RMSE were 0.9826, 9.4444, 187.2607, and 13.68, respectively, for the training data set, and for the testing data set, the value of R2 , MAE, MSE, and RMSE were 0.9573, 6.5449, 111.4614, and 10.5575, respectively.",
+      "where": "Section 3.2, page 19",
+      "note": "Table 3 on the same page gives the Support Vector Machine 0.9987, 0.3649, 0.3022, 0.5498 for training and 0.9983, 0.2891, 0.2595, 0.5094 for testing. The testing MSE differs by a factor of 429 (111.4614 / 0.2595) and the training MSE by a factor of 620. Two places disagree on one of the seven compared results. Read on the rendered page."
+    },
+    {
+      "quote": "Support Vector Machine                  0.9987    0.3649   0.3022    0.5498   0.9983   0.2891   0.2595    0.5094",
+      "where": "Table 3, row 3, page 19",
+      "note": "The other half of the disagreement above. This row is self-consistent: sqrt(0.3022) = 0.5497 and sqrt(0.2595) = 0.5094, and 1 - 0.2595/12.10^2 = 0.99823 against the reported 0.9983."
+    },
+    {
+      "quote": "Figure 15 shows us a graph between the predicted values and actual values having the correlation coefficient (R2 = 0.9573).",
+      "where": "Section 3.2, page 17",
+      "note": "The figure it points to prints 'Coefficient of determination = 0.9983' inside the plot, and Table 3 also gives 0.9983. Sentence and figure read on the rendered page 17."
+    },
+    {
+      "quote": "while the Support Vector Machine model showed the lowest predicted performance on the testing and training data sets",
+      "where": "Section 3.2, page 19",
+      "note": "The same page ends with the ranking 'ANN > XG Boost Regressor > SVR > Random Forest Regressor > Lasso > Elastic Net > Ridge', which puts SVM third of seven, and in Table 3 the lowest training R2 is Ridge at 0.9876 while SVM is 0.9987."
+    },
+    {
+      "quote": "Lasso                     0.9887    1.3670   3.0666    1.7512   0.9755   1.8918   3.5788    1.2555",
+      "where": "Table 3, row 5, page 19",
+      "note": "Testing MSE 3.5788 gives sqrt(3.5788) = 1.8918, so the testing RMSE cannot be 1.2555; 1.8918 is printed in the MAE column instead. A mean absolute error can never exceed the root mean square error on the same predictions. The other thirteen train/test cells in Table 3 satisfy RMSE = sqrt(MSE) to four decimals."
+    },
+    {
+      "quote": "while they were 0.9995, 0.6420,0.0694, and 0.2634 on testing data, respectively",
+      "where": "Section 3.2, page 19",
+      "note": "The order given in the sentence is R2, MAE, MSE, RMSE, so this puts the ANN testing MAE at 0.6420, while Table 3 and the abstract both give 0.1642."
+    },
+    {
+      "quote": "void ratio (e)             70.00        1.15             3.03                80.25     0.00   0.0034    0.012",
+      "where": "Table 1, row 8, page 10",
+      "note": "The mean 1.15 and the sum 80.25 (80.25 / 70 = 1.146) both sit far above the reported maximum of 0.012, which cannot happen for 70 non-negative values. The reported median 0.0034 is consistent with the maximum and with the porosity column. Read on the rendered page 10."
+    },
+    {
+      "quote": "porosity (η)              70.00        0.36              0.24                25.28    0.00      0.34     1.20",
+      "where": "Table 1, row 7, page 10",
+      "note": "Every one of the seven figures in this row repeats the water absorption row above it (70.00, 0.36, 0.24, 25.28, 0.00, 0.34, 1.20) exactly. The other nine rows of Table 1 all check out: each sum divided by 70 returns the stated mean."
+    },
+    {
+      "quote": "the latest artificial intelligence techniques, such as the XG Boost algorithm, Random Forest (RF), Elastic Net (EN), Lasso, and Ridge, have not been adequately explored for effective prediction of UCS",
+      "where": "Section 1 Introduction, page 3",
+      "source_url": "https://doi.org/10.3390/app11115207",
+      "source_quote": "In this study, six algorithms, namely, the classical best subsets, three regularization techniques, and artificial neural networks with two application-programming interfaces (Keras on TensorFlow and Neural Net) were used to determine the best predictive model for the BTS.",
+      "note": "That 2021 paper, Hassan and Arman, is this paper's own reference 71 and compared Elastic Net, Ridge, Lasso and neural networks for rock strength on 48 samples with ten-fold cross-validation, reaching the same kind of result (the neural network won)."
+    },
+    {
+      "quote": "the literature highlights that there has been no analysis of input variables using statistical methods to identify the most suitable input variables",
+      "where": "Section 1 Introduction, page 3",
+      "source_url": "https://doi.org/10.1016/j.asoc.2017.06.030",
+      "source_quote": "Variable selection and prediction of uniaxial compressive strength and modulus of elasticity by random forest",
+      "note": "That 2018 paper is this paper's own reference 52, and the sentence describing it two paragraphs earlier lists the same index variables used here, including water content, P-wave velocity and rebound numbers."
+    },
+    {
+      "quote": "The data that support the findings of this study are available from the corresponding author upon reasonable request.",
+      "where": "Data Availability Statement, page 21",
+      "note": "No data, code or model link appears anywhere in the paper; the only web addresses in the whole PDF are its own DOI, the Creative Commons licence and the journal home page. The publisher's article page, fetched with curl, lists no supplementary file."
+    },
+    {
+      "quote": "The data were classified into three classes: training (70%), testing (15%), and validation (15%).",
+      "where": "Section 2.2, page 8",
+      "note": "Every other model is described differently, for example 'For the Support Vector Machine, the model was executed on the training set (80%) and the testing set (20%).' So the winning testing R2 of 0.9995 is measured on about ten cores while the other six models are measured on about fourteen."
+    },
+    {
+      "quote": "Each group consisted of 10 samples that were tested for various geo-mechanical properties of marble.",
+      "where": "Section 2.1, page 3",
+      "note": "Seven groups of ten gives 70, which matches the N total of 70.00 in every row of Table 1 and the sentence in the discussion about 'the given 70 sample data set'. The whole comparison therefore rests on 70 cores of one rock type."
+    },
+    {
+      "quote": "The outcomes of this research will provide a theoretical foundation for field professionals in the prediction of the strength parameters of rock for an effective and sustainable design of engineering structures.",
+      "where": "Section 5 Conclusions, page 21",
+      "note": "This is the only statement of who the work is for. No named industry, site or practice is given, and no fitted equation, weight file or code is supplied that such a reader could apply."
+    },
+    {
+      "quote": "Shahani and Zheng [47] predicted UCS using dry-density Brazilian tensile strength (BTS) and the point load index as input variables using ANNs and a multilinear regression model (MLRM).",
+      "where": "Section 1 Introduction, page 2",
+      "source_url": "https://doi.org/10.1016/j.ijrmms.2019.03.006",
+      "source_quote": "Effects of thermal treatment on physical and mechanical properties of Valdieri Marble-NW Italy",
+      "note": "Reference 47 in the list is that Vagnon et al. paper on thermal treatment of marble, not a Shahani and Zheng prediction study. Reference 51, cited for a random forest model of self-compacting concrete, is likewise listed as Prabakar et al., 'Influence of fly ash on strength behavior of typical soils'."
+    },
+    {
+      "quote": "A type of supervised learning known as Support Vector Machines (SVMs) was first proposed by Vapnik et al. in 1997 [68].",
+      "where": "Section 2.2, page 6",
+      "source_url": "https://doi.org/10.1016/j.eswa.2009.03.024",
+      "source_quote": "Determinants of behavioral intention to mobile banking",
+      "note": "Reference 68 is that 2009 mobile banking study, and the reference list gives its journal as 'J. Agric. Food Res.' while its volume and pages, 36, 11605-11616, are those of Expert Systems with Applications. Reference 69, cited for SVM quadratic programming, is a review of soybean proteins, and reference 65, cited for XGBoost being the top machine-learning library, is a meta-analysis of exercise therapies for Parkinson's disease."
+    },
+    {
+      "quote": "the Artificial Neural Network gave the most accurate prediction on the training and testing data sets (99%)",
+      "where": "Section 3.2, page 19",
+      "note": "Taken with Table 3 this is the result the paper stands on, and Table 3 does support the ordering ANN then XG Boost. Three of the seven models, including the ANN, score higher on testing than on training, which is what a test set of about ten samples allows."
+    }
+  ],
+  "looked_at": "All 24 pages including every table, figure and the reference list, with Table 1, Table 3 and Figures 14-15 read on pages rendered at 110 dpi; Table 3 recalculated in Python (RMSE against sqrt of MSE, R2 against the UCS variance from Table 1) and every Table 1 row checked as sum divided by 70; 12 distinctive sentences searched on Crossref and Europe PMC open-access full text, no match anywhere; 14 references looked up, 12 found and 2 (an ISRM draft method and a 2016 IJCTA article) not indexed; retraction checked on Crossref update-to and on the publisher's page; the data statement, the DOI and the publisher's article page tried with curl. Europe PMC holds open-access full text only, so the empty sentence searches are not proof that the wording is original, and no WebSearch call was used.",
+  "agent": "claude-opus-5-5",
+  "date": "2027-01-01",
+  "picked": "chosen"
+}

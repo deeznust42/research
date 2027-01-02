@@ -1,0 +1,118 @@
+{
+  "paper": "W3029914960",
+  "check": "usefulness",
+  "result": "scored",
+  "summary": "Gives wind tunnel static coefficients, full balance and velocity calibration tables and a flight log for a 0.5 m flying wing micro aerial vehicle, plus a proposed score for ranking ten reflexed airfoils. The scores in Table 2 do not follow from Equation (2) and Table 1, and two constants in that equation are not the values Table 1 marks. The drag polar is written with the Oswald factor 0.512 in place of the measured slope 0.2391, and the 6-DOF model is written down but never solved or compared with the flights said to validate it.",
+  "tests": {
+    "new": {
+      "answer": "partly",
+      "why": "Wind tunnel data and a flight log for this particular vehicle are not in the closest earlier work, but Kandath et al. 2018 (Micromachines 9, 111) already built a 6-DOF fixed wing MAV model from wind tunnel tests and flew it, Reid 2006 developed reflexed airfoils for MAVs and Bronz 2015 optimised a tailless MAV planform; none are cited, and what is left new is a weighted score."
+    },
+    "matters": {
+      "answer": "partly",
+      "why": "Designers of flying wing micro aerial vehicles are a named audience and the paper argues such data is absent from the open literature, but wing area, aspect ratio, mean aerodynamic chord and the mass properties are never printed, so the coefficients cannot be carried straight into another design."
+    },
+    "proven": {
+      "answer": "no",
+      "why": "The abstract says the flights validate the selection procedure and the modeling technique, yet only one airfoil was ever built and flown, so nothing tests the ranking, and Equations (20)-(25) are written down and then left, with no trim solution, simulation, eigenvalues or comparison against the flight records."
+    },
+    "open": {
+      "answer": "partly",
+      "why": "There are no data files, no code and no availability statement, but the article is CC BY, Figure 2 is a dimensioned drawing, Appendix C prints the whole angle sweep for one airfoil and Appendix B the flight log, so parts of the work could be rebuilt with effort."
+    },
+    "clean": {
+      "answer": "no",
+      "why": "Main numbers disagree with each other: the drag polar uses 0.512 where the paper's own fit gives 0.2391, Equation (20) carries the elevon drag derivative on the angle of attack term, the three pitching terms of Equation (24) cannot share one scale factor, and Table 2's values do not follow from Equation (2) and Table 1."
+    }
+  },
+  "evidence": [
+    {
+      "quote": "FWMAV flew many successful stable flights in which intended mission profile was accomplished, thereby validating the proposed airfoil selection procedure, modeling technique and proposed design.",
+      "where": "Abstract, page 1",
+      "note": "This is the main claim. One vehicle with one airfoil was flown, so the ranking of the other nine airfoils is never put to a test, and no output of the 6-DOF model is compared with the flights."
+    },
+    {
+      "quote": "In this scenario, 6-DoF equations of motion for flying wing micro aerial vehicles are stated in",
+      "where": "Section 6, page 18",
+      "note": "The section ends here. After Equations (20)-(25) there is no trim solution, no time history, no eigenvalue or mode analysis and no comparison against the flight records of Appendix B, so the modeling technique the abstract calls validated is never exercised."
+    },
+    {
+      "quote": "Induce drag coefficient factor (K) of 0.2391 and Ostwald’s efficiency factor (e) of 0.512 were calculated.",
+      "where": "Section 4.2, page 13",
+      "note": "The fit box inside Figure 6c gives Slope 0.2391, so K = 0.2391. From Figure 2 the span is 499.87 mm, root chord 250 mm and tip chord 131.56 mm, giving S = 0.0954 m2 and AR = 2.62; then 1/(pi x 0.2391 x 2.62) = 0.508, which is the 0.512 quoted as e. So 0.512 is the Oswald factor, not K."
+    },
+    {
+      "quote": "drag polar equation is presented as CD = 0.015 + 0.512(CL )2 .",
+      "where": "Section 4.2, page 13",
+      "note": "The drag polar is CD = CD0 + K(CL)^2, so with the paper's own K this should read 0.015 + 0.2391(CL)^2. As printed it overstates induced drag by a factor of 2.14 at every lift coefficient."
+    },
+    {
+      "quote": "Value of K was found to be 0.512",
+      "where": "Figure 6c caption, page 14",
+      "note": "The caption names 0.512 as K while the text on page 13 names 0.2391 as K and 0.512 as e, and the fit box drawn inside the same figure reads Slope 0.2391. Two places disagree on the induced drag factor."
+    },
+    {
+      "quote": "u̇ = rv − qw − (0.015 + 0.000857α + 0.00055δe) · (",
+      "where": "Equation (20), page 18",
+      "note": "Section 4.2 gives CD = 0.015 + 0.0004a and Section 5 gives CD = 0.005 + 0.000857 x de, so 0.000857 is the elevon derivative. Here it sits on the angle of attack term, while the elevon term carries 0.00055, a number that appears nowhere else in the paper. Read on the page rendered at 125 dpi."
+    },
+    {
+      "quote": "0.3413 − 0.054α − 0.000714q − 0.026δe = 0.0005845q̇ − 0.0005817rp − 0.0000236( p2 − r2 )",
+      "where": "Equation (24), page 18",
+      "note": "All pitching terms are one coefficient times the same q.S.c, so they must share a scale factor. Against Cm0 = 0.01622, Cma = -0.0145 and Cmde = -0.00664 the factors are 0.3413/0.01622 = 21.0, 0.054/0.0145 = 3.72 and 0.026/0.00664 = 3.92. The constant term cannot be right whatever q.S.c is."
+    },
+    {
+      "quote": "|−0.0087|",
+      "where": "Equation (2), page 6",
+      "note": "Equation (2) divides each parameter by the best value of its Table 1 column. The Cm0 column runs from -0.000124 to -0.000859 and Table 1 marks -0.000042 in bold, so no value in it is 0.0087. The same equation uses 0.013 for Cd0 while the bold minimum of that column is 0.012 (HS-522)."
+    },
+    {
+      "quote": "column. This value was then used to calculate τ values using Equation (2) and shown in Table 2:",
+      "where": "Section 2.4, page 6",
+      "note": "Recomputing from Table 1: eta reproduces exactly for all ten airfoils (E387: 0.2x60.90 + 0.4x65.98 + 0.4x56.28 = 61.084) and Sigma is their mean, but tau does not. A search over all 1024 ways of splitting the ten terms into two groups, summed or multiplied, and six readings of the Cm0 term, left a best worst-case error of 17%."
+    },
+    {
+      "quote": "The vehicle was fabricated using hot wire machine with EPP styrofoam of density 50 Kg/m3 .",
+      "where": "Abstract, page 1",
+      "note": "Section 2.1 on page 3 says instead that the model was built from EPP foam with density 30 g/L using a CNC machine. The title block of the drawing in Figure 2 also reads 30 g/l. Density and machine both disagree with the abstract."
+    },
+    {
+      "quote": "Hence, in total, 100 experiments were conducted which generated 2300 values for 10 airfoils.",
+      "where": "Section 2.4, page 6",
+      "note": "The sweep runs from -5 to +18 degrees in one-degree steps, which is 24 angles, and Appendix C prints 24 columns. 24 x 10 x 10 = 2400, not 2300, and each experiment gives 24 points, not the 23 stated in the line before."
+    },
+    {
+      "quote": "where RMS value comes out to be 0.0144",
+      "where": "Section 3.2, page 9",
+      "note": "Table 5 lists 12 differences: nine of 0.01 and three of 0.02. Sum of squares = 9(1e-4) + 3(4e-4) = 0.0021; 0.0021/12 = 1.75e-4; the square root is 0.0132, not 0.0144."
+    },
+    {
+      "quote": "FWMAV successfully fulfilled its designed mission (Figure 1) and flew for 25 min until complete discharge of battery.",
+      "where": "Section 7, page 19",
+      "note": "The longest entry in the Appendix B flight log is 24 minutes, on 18 Jan 2020; no flight of 25 minutes is listed."
+    },
+    {
+      "quote": "The CLα was found to be 0.0552 per degree when values were taken till angle of attack of 8◦ .",
+      "where": "Section 4.1, page 13",
+      "note": "Equation (22) instead uses 0.0523, the Kuchemann estimate, with CL0 = 0.1, although Section 6 says the static coefficients come from the wind tunnel. With CL0 = 0.1 and a slope of 0.0523 the zero lift angle is -1.9 degrees, against the -0.3 degrees read from Figure 6a."
+    },
+    {
+      "quote": "Jana, S.; Kandath, H.; Shewale, M.; Bhat, M.S. Effect of propeller-induced flow on the performance of biplane",
+      "where": "Reference 46, page 31",
+      "note": "The same group's closest paper, in this very journal, is not among the 51 references, although it covers 6-DOF modeling of a fixed wing MAV from wind tunnel tests followed by flight trials.",
+      "source_url": "https://doi.org/10.3390/mi9030111",
+      "source_quote": "This paper presents the nonlinear six degrees of freedom dynamic modeling of a fixed wing micro air vehicle. The static derivatives of the micro air vehicle are obtained through the wind tunnel testing."
+    },
+    {
+      "quote": "Helmbold, H. Der unverwundene ellipsenflugel als tragende flanche. Jahrbuch 1942, I111–I113.",
+      "where": "Reference 38, page 30",
+      "note": "The only one of the 14 references looked up that Crossref does not hold; it is a 1942 German yearbook, which is normal for work of that age, and the title is a misspelling of 'Der unverwundene Ellipsenfluegel als tragende Flaeche'. The other 13 were all found.",
+      "source_url": "https://api.crossref.org/works?query.bibliographic=Der+unverwundene+Ellipsenfluegel+als+tragende+Flaeche+Helmbold",
+      "source_quote": "No match found"
+    }
+  ],
+  "looked_at": "Full text of all 31 pages including Tables 1-5, Appendix A, the Appendix B flight log, the Appendix C angle sweep and all 51 references; Figures 2, 4, 6 and 7 and Equations (2), (8)-(13) and (20)-(25) read on pages rendered at 115-140 dpi because the extracted text garbles them. Recomputed eta and Sigma for all ten airfoils (both reproduce exactly), searched 6144 candidate readings of Equation (2) for one that reproduces Table 2 (best worst-case error 17%), recomputed the Table 5 RMS, the five Table 4 velocity errors and the velocities from the manometer heights, and derived area, aspect ratio and the Oswald factor from the drawing in Figure 2. Eight distinctive sentences searched against Europe PMC open-access full text and Crossref: only this paper came back, and since Europe PMC indexes open-access full text only that is not proof the passages are original. Fourteen references looked up in Crossref, thirteen found. Retraction checked in Crossref update-to and Europe PMC: none. No web search was used, so no check was made of the XFLR5 user guide or other non-indexed sources. The publisher PDF link answers 403 to a command line request, which is bot filtering rather than a dead link; the article is open access and was read in full.",
+  "agent": "claude-opus-5-5",
+  "date": "2027-01-01",
+  "picked": "chosen"
+}
