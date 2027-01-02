@@ -1,0 +1,110 @@
+{
+  "paper": "W4378224604",
+  "check": "usefulness",
+  "result": "scored",
+  "summary": "Pulls three literatures on fixed-wing UAVs into one place: control algorithms sorted by flight phase (Tables 2 and 3), Kalman-family state estimators, and model/software/processor/hardware-in-the-loop simulation with FlightGear and X-Plane. Coverage is narrative only: no search method, no inclusion criteria and no comparative evaluation, which is the gap the paper itself says needs filling. The equations Section 3 refers to are absent, the estimator table the text promises is not in the paper, and the data is offered only on request.",
+  "tests": {
+    "new": {
+      "answer": "partly",
+      "why": "The control half covers the same ground as Nguyen et al. 2020 [48], Michailidis et al. 2020 [50] and Zuo et al. 2022 [51], which it cites; what those do not have is the walk through MIL/SIL/PIL/HIL stages and the FlightGear versus X-Plane comparison for fixed-wing UAVs, a small but real addition."
+    },
+    "matters": {
+      "answer": "partly",
+      "why": "Fixed-wing UAV control developers are a real audience and the paper backs its main advice with a list of about thirty cited works that designed GNC without any state estimator, but what a reader takes away (use estimators, run PIL and HIL before flying) is already standard practice, so little would change."
+    },
+    "proven": {
+      "answer": "partly",
+      "why": "The descriptive coverage claim is carried by the roughly one hundred papers actually discussed, but the abstract's \"in-depth analysis\" and the promise of a \"consolidated systematic review\" are not shown: no search strategy or inclusion criteria appear anywhere, Table 3 gives uncited generic pros and cons, and the one original result is a figure with no measured quantity."
+    },
+    "open": {
+      "answer": "no",
+      "why": "The Data Availability Statement offers the data only on request from the authors; no data, code, model or review protocol is posted, and the only two URLs in the paper point to the article's own DOI and to a cited thesis."
+    },
+    "clean": {
+      "answer": "partly",
+      "why": "No retraction, no matching text in eight sentence searches, and fifteen of seventeen references located, but Table 4 is referenced for two different contents, the equations Section 3 discusses do not appear in the paper, and one gap statement contradicts the paper's own Section 5.2."
+    }
+  },
+  "evidence": [
+    {
+      "quote": "This research not only examines the flight phases in which controllers and estimators are used for UAVs but also provides an in-depth analysis of the most recent and state-of-the-art control and estimate techniques for UAVs.",
+      "where": "Abstract, page 1",
+      "note": "The main claim. Section 3.1 and Section 4 are one-to-three-sentence descriptions of each cited work; no criteria, metrics or head-to-head comparison are applied."
+    },
+    {
+      "quote": "Data Availability Statement: The data can be acquired on reasonable request from the authors.",
+      "where": "Data Availability Statement, page 16",
+      "note": "Basis for the no on open. Nothing is posted: no dataset, code, Simulink model or review protocol. The only two links in the text are the article's own DOI and a cited thesis at repositorio-aberto.up.pt; both returned HTTP 200/302 when tried."
+    },
+    {
+      "quote": "These 12 coupled first-order differential Eqs accurately describe the motion of a UAV.",
+      "where": "Section 3, page 5",
+      "note": "No numbered equation appears anywhere in the 21 pages. Page 4 ends with \"as found in [73,74].\" and page 5 opens with the symbol list \"Where U,V and W are the translational velocities in the body axis.\", with no equation block between them; read on the rendered pages 4 and 5 and confirmed by a pdftotext -raw pass that finds no equation numbers."
+    },
+    {
+      "quote": "The various state estimators utilized in GNC of fixed-wing UAVs are summarised in Table 4.",
+      "where": "Section 4, page 9",
+      "note": "Table 4 is the simulator comparison, not an estimator table."
+    },
+    {
+      "quote": "Table 4. FlightGear and X-plane comparison.",
+      "where": "Table 4 caption, page 9",
+      "note": "Section 5.2 cites the same Table 4 for the simulator comparison (\"the detailed comparison between the most commonly used flight simulators is given in Table 4\"). The paper has four tables in all, so the estimator summary the text promises is not present."
+    },
+    {
+      "quote": "Additionally, the use of visualization techniques such as Xplane, FlightGear and Gazebo-ROS as alternative means of flight simulators is also non-existent.",
+      "where": "Section 6, page 13",
+      "note": "Section 5.2 of the same paper reviews nine works that use exactly these three: [37,127,128,133,134,135,136,137,139]."
+    },
+    {
+      "quote": "it is necessary to present a consol- idated systematic review that summarizes and discusses all such essential components",
+      "where": "Section 1.1, page 3",
+      "note": "No databases searched, date range, query or inclusion and exclusion criteria are reported anywhere in the paper, so the review cannot be repeated as a systematic one."
+    },
+    {
+      "quote": "Figure 10 shows the feedback servo lag that was found during the aforementioned work, providing further evidence for the necessity of employing SILS, PILS, and HILS before actual implementation/flight.",
+      "where": "Section 6, Illustration for Further Work, page 14",
+      "note": "Figure 10 is a north-east trajectory plot with an inset of one turn; no lag in seconds, no tracking error and no units of deviation are given in the text or the figure. Read on the rendered page 15."
+    },
+    {
+      "quote": "Authors of [125] also used UKF in their work.",
+      "where": "Section 4, page 9",
+      "note": "The two preceding sentences already describe [125] (De Marina et al., UKF with TRIAD); the same reference is introduced twice in a row."
+    },
+    {
+      "quote": "The study of the relevant literature review reveals that many GNC algorithms were developed and proposed without utilizing state estimators [22,78–80,82–84,86,89–102,105,108,109,126], Reviewing the pertinent literature, we find that many GNC algorithms were created and suggested without using state estimators",
+      "where": "Section 4, page 9",
+      "note": "The same finding is stated twice in one sentence, the second time as a paraphrase joined by a comma."
+    },
+    {
+      "quote": "Pokswat et al. [79] developed a Gain-Scheduled PID controller for a fixed-wing UAV.",
+      "where": "Section 3.1, page 5",
+      "note": "Reference [79] is by Poksawat, P.; the surname is misspelt in the text. A typo, listed only as one of the slips behind the partly."
+    },
+    {
+      "quote": "Chandar, E.A.S. A Review on Longitudinal Control Law Design for a Small Fixed-Wing UAV. Int. Res. J. Eng. Technol. (IRJET) 2022, 9, 197–202.",
+      "where": "Reference [52], page 18",
+      "source_url": "https://api.crossref.org/works?query.bibliographic=A+Review+on+Longitudinal+Control+Law+Design+for+a+Small+Fixed-Wing+UAV",
+      "source_quote": "No match found",
+      "note": "Not indexed in Crossref. IRJET is not a Crossref-deposited venue, so this is not evidence the reference is wrong."
+    },
+    {
+      "quote": "Emer, N.; Özbek, N. A survey on Kalman Filtering for Unmanned Aerial Vehicles: Recent Trends, Applications, and Challenges.",
+      "where": "Reference [68], page 18",
+      "source_url": "https://api.crossref.org/works?query.bibliographic=A+survey+on+Kalman+Filtering+for+Unmanned+Aerial+Vehicles+Recent+Trends+Applications+and+Challenges",
+      "source_quote": "No match found",
+      "note": "Not indexed in Crossref. A 2020 conference proceedings paper (ICENTE'20), a venue type Crossref often does not cover. The other fifteen references looked up were all found."
+    },
+    {
+      "quote": "Xiaoqian et al. [122] present the design of a Cubature Kalman Filter (CKF) and Unscented Kalman Filter (UKF) based attitude estimation algorithm for a fixed-wing unmanned aerial vehicle.",
+      "where": "Section 4, page 8",
+      "source_url": "https://api.crossref.org/works/10.1155/2022/7883851",
+      "source_quote": "The unscented Kalman filter (UKF) and cubature Kalman filter (CKF) were designed with different parameterizations of attitude",
+      "note": "Checked because the cited title names only an extended Kalman filter. The cited article's own abstract confirms it designs UKF and CKF and finds CKF more accurate, so the description in the review is correct."
+    }
+  ],
+  "looked_at": "All 21 pages of the PDF including the four tables and ten figures, with pages 4, 5 and 15 re-read as rendered images and a pdftotext -raw pass to confirm the paper contains no numbered equations. Eight distinctive sentences searched in Europe PMC open-access full text and Crossref: no matches, though Europe PMC indexes open-access full text only, so that is not proof of originality. Seventeen references looked up in Crossref: fifteen found, two not indexed. Crossref update-to checked: no retraction. Both URLs in the paper tried with curl. Five related surveys searched for the novelty check. Nothing could be recalculated: the paper reports no counts, percentages or test statistics.",
+  "agent": "claude-opus-5-5",
+  "date": "2027-01-01",
+  "picked": "chosen"
+}

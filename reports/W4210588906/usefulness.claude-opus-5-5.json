@@ -1,0 +1,105 @@
+{
+  "paper": "W4210588906",
+  "check": "usefulness",
+  "result": "scored",
+  "summary": "Gives the first interface-versus-intrachain comparison of hydrogen bond energy across 2724 protein–protein, 346 protein–peptide and 126 protein–DNA complexes, and finds protein–DNA interfaces uniquely balance strong and weak bonds; two annotation programs and two energy bandings agree. The headline minor-groove specificity finding is a subgroup result with no p value in the text, reported after the overall specificity comparison came back null. Table 1 and the text disagree on dataset sizes. No analysis code is released.",
+  "tests": {
+    "new": {
+      "answer": "yes",
+      "why": "The closest earlier work counts hydrogen bonds: Mandel-Gutfreund 1995 on 28 protein–DNA structures, Xu 1997 on 319 protein–protein, London 2010 on 103 protein–peptide, Rawat and Biswas 2011, and Lin and Guo 2019. None compares hydrogen bond energy distributions across complex types, and searching found no earlier paper that does."
+    },
+    "matters": {
+      "answer": "yes",
+      "why": "It names a group that can act on it, builders of protein–DNA docking scores and of model quality assessment, and the cited prior results (references 50-53) show a hydrogen bond energy term already improved those tasks, so a protein–DNA-specific energy pattern changes how they weight bonds."
+    },
+    "proven": {
+      "answer": "partly",
+      "why": "The cross-type comparison is carried by large non-redundant sets, two annotation programs, two energy bandings and wide percentage gaps. The minor groove claim is a subgroup result given with no p value in the text, reached after the overall specificity comparison was null, and the discussion promotes it to 'demonstrate'."
+    },
+    "open": {
+      "answer": "partly",
+      "why": "Inputs are public (PDB and seven published benchmarks) and the new dimer library is listed in the open-access Appendix S1, and the rcsb.org and NACCESS links answer, but no analysis code is released and no identifier list is given for the three pooled non-redundant sets, so it would have to be rebuilt from the culling step on."
+    },
+    "clean": {
+      "answer": "partly",
+      "why": "Table 1 gives 28 highly specific and 105 multi-specific complexes where the text gives 29 and 104. Against that, both equations check out, the interface energy percentages recompute to within a point, twelve references were looked up and all exist, nine sentences matched nothing earlier, and there is no retraction."
+    }
+  },
+  "evidence": [
+    {
+      "quote": "the interfacial hydrogen bonds in protein–DNA complexes displayed a unique energy distribution of strong and weak hydrogen bonds whereas majority of the interfacial hydrogen bonds in protein–protein and protein–peptide complexes are of predominantly high strength with low energy",
+      "where": "Abstract",
+      "note": "The main claim. It is supported by Figure 4B and Table 4, by HBPLUS as well as FIRST, and by a second energy banding (Table S4)."
+    },
+    {
+      "quote": "The difference between category I and IV HB percentage is much smaller in PD complexes (39% and 44.4%) than those in PP (19.9% and 64.7%), and PT (19.1% and 65.9%) complexes",
+      "where": "Section 3.3, Results",
+      "note": "Recalculated against the per-type figures in the same section. Section 3.2 puts interface BB-BB at about one-third of the intrachain 66%-69% (so ~22.5%) and the Mixed type at about half of interface HBs, leaving SC-SC ~27.5%. With the category I shares given for PD (BB-BB 43.1%, Mixed 43.8%, SC-SC 24.3%): 0.225x43.1 + 0.50x43.8 + 0.275x24.3 = 9.70 + 21.90 + 6.68 = 38.3%, against the 39% stated here. Consistent."
+    },
+    {
+      "quote": "Highly specific\t28",
+      "where": "Table 1, Number of complexes column",
+      "note": "Table 1 gives 28 highly specific and 105 multi-specific protein–DNA complexes, 133 in total."
+    },
+    {
+      "quote": "The HS dataset comprises 29 PD complexes with high binding specificity between protein and DNA whereas the MS dataset comprises 104 cases",
+      "where": "Section 2.1, Datasets",
+      "note": "29 and 104 here against 28 and 105 in Table 1, also 133 in total, so one complex sits in a different group in the two places. Filtering cannot explain it: the multi-specific count goes up, not down. The pooled figure of 126 non-redundant protein–DNA complexes follows from 171 either way, so no later number depends on which is right."
+    },
+    {
+      "quote": "No significant differences between HS and MS complexes were found in terms of energy categories (Figures S7 and S8)",
+      "where": "Section 3.4, Results",
+      "note": "The overall specificity comparison is null. The minor groove result that the abstract leads with is reached after this, from one of several subsets tested (major and minor groove, all HBs and sidechain-base HBs), with no correction for the number of comparisons."
+    },
+    {
+      "quote": "we observed a significant difference in the energy distributions in the minor groove for both HBall and HBSP between HS and MS complexes (Figure 7)",
+      "where": "Section 3.4, Results",
+      "note": "No p value is given in the text for this test, unlike the other comparisons in the same section, which are quoted to four digits. The chi-squared tests also pool hydrogen bonds across complexes, so bonds from the same structure are counted as independent."
+    },
+    {
+      "quote": "Our results further demonstrate that the minor groove HBs play more critical roles in conferring binding specificity than previously thought.",
+      "where": "Discussion, final sentence",
+      "note": "No binding specificity is measured anywhere in the paper; the evidence is a difference in hydrogen bond energy categories between two groups of crystal structures. The abstract states the same finding more carefully, as 'suggesting important role of minor groove in specific protein–DNA recognition'."
+    },
+    {
+      "quote": "with high p values (data not shown)",
+      "where": "Section 3.4, Results",
+      "note": "The major groove against minor groove comparison within each protein–DNA set is not shown."
+    },
+    {
+      "quote": "To the best of our knowledge, an HB energy‐based large‐scale comparison of macromolecular complexes has never been explored before.",
+      "where": "End of Section 1, Introduction",
+      "note": "The novelty claim. Searches of Crossref, Europe PMC and arXiv for earlier hydrogen bond energy distribution comparisons across complex types returned nothing before 2022; the only close matches are 2026 work from the same line."
+    },
+    {
+      "quote": "The data that support the findings of this study are available in the supplementary file and references cited in the paper. The PDB files are from https://www.rcsb.org.",
+      "where": "Data Availability Statement",
+      "note": "https://www.rcsb.org and the NACCESS page at http://www.bioinf.manchester.ac.uk/naccess/ both answer 200 to curl. The Wiley supplement answered 403 and the PMC copy served a reCAPTCHA page to this machine, which is an access limit here, not a dead link. No code or identifier list for the pooled non-redundant sets is offered.",
+      "source_url": "https://www.rcsb.org",
+      "source_quote": "HTTP 200"
+    },
+    {
+      "quote": "EHB=V05d0d12−6d0d10Fθϕφ",
+      "where": "Equation (1), Section 2.3",
+      "note": "Garbled in the machine-readable text but readable as E = V0[5(d0/d)^12 - 6(d0/d)^10]F. Checked: at d = d0 it gives V0(5 - 6) = -8 kcal/mol, matching the stated well depth of 8 kcal/mol, and it is the form of the cited Dahiyat and Mayo function. Equation (2), iSA = (SAP + SAL - SAC)/2, is also the standard definition."
+    },
+    {
+      "quote": "Mandel‐Gutfreund Y, Schueler O, Margalit H. Comprehensive analysis of hydrogen bonds in regulatory protein DNA‐complexes: in search of common principles. J Mol Biol. 1995;253(2):370‐382",
+      "where": "Reference 13",
+      "note": "One of twelve references looked up by DOI or title in Crossref and Europe PMC. All twelve were found, including reference 5, which carries no DOI.",
+      "source_url": "https://api.crossref.org/works/10.1006/JMBI.1995.0559",
+      "source_quote": "Comprehensive Analysis of Hydrogen Bonds in Regulatory Protein DNA-Complexes: In Search of Common Principles"
+    },
+    {
+      "quote": "A fine balance of strong and weak HBs helps transcription factors bind to conserved yet different sequences by allowing easier association and disengagement.",
+      "where": "Discussion",
+      "note": "One of nine distinctive sentences searched as an exact phrase in Europe PMC open-access full text. Every one returned this paper only. Europe PMC indexes open-access full text, so this is not proof that the passages are original.",
+      "source_url": "https://www.ebi.ac.uk/europepmc/webservices/rest/search?query=%22A+fine+balance+of+strong+and+weak+HBs+helps+transcription+factors+bind+to+conserved+yet+different+sequences+by+allowing+easier+association+and+disengagement%22",
+      "source_quote": "No match found"
+    }
+  ],
+  "looked_at": "The complete open-access full text from PMC (all sections, Tables 1-4, figure captions, funding, data availability and all 57 references). The publisher PDF and Appendix S1 would not download to this machine (Wiley returned 403, PMC served a reCAPTCHA), so the figure panel images and the supplementary tables were not seen; every percentage checked was taken from the prose, which quotes the figure values. Recalculated the protein–DNA interface category I share from the per-type shares, checked both equations, and followed the dataset counts from Table 1 through to the three pooled sets. Nine distinctive sentences searched as exact phrases in Europe PMC open-access full text, which covers open-access articles only, so no hit there is not proof of originality. Twelve references looked up by DOI or title in Crossref and Europe PMC, all found. Retraction checked in Crossref and Europe PMC: none. Three data and tool links tried with curl. Read the abstracts of the two closest earlier papers from the same group (Lin and Guo 2019, Corona and Guo 2016) and confirmed the other closest titles in Crossref; their full texts were not opened, and attempts to fetch them from Europe PMC timed out. No WebSearch calls were used.",
+  "agent": "claude-opus-5-5",
+  "date": "2027-01-01",
+  "picked": "chosen"
+}

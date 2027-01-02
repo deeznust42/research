@@ -1,0 +1,104 @@
+{
+  "paper": "W4404073094",
+  "check": "usefulness",
+  "result": "scored",
+  "summary": "Runs Google's PyDP over two public Kaggle healthcare datasets, reports differentially private counts at several epsilon values and times the queries, and both dataset links still work. What is missing: no new mechanism, no comparison with the other frameworks the introduction promises, no measurement of the privacy it claims, and several numbers that do not line up with each other, including two different actual counts for the same stated query and a ratio that does not match its own formula.",
+  "tests": {
+    "new": {
+      "answer": "no",
+      "why": "An existing library (PyDP) is applied to two public datasets and the headline outcome, more noise as epsilon falls, follows from the definition; the closest earlier work went further, e.g. Alnemari et al. 2017 on adaptive DP for range queries over healthcare data (10.1109/ichi.2017.49) and DPShield 2024 (10.3390/electronics13122333)."
+    },
+    "matters": {
+      "answer": "partly",
+      "why": "Health data custodians releasing aggregate statistics are a plausible audience and the query timings speak to them, but no such group's stated need is cited, and a custodian would not act differently after reading that smaller epsilon adds more noise."
+    },
+    "proven": {
+      "answer": "partly",
+      "why": "Tables 3 and 4 do show private counts close to the true counts for eight queries, but the abstract's claim of maximum privacy is never measured, and the promised evaluation against other differential privacy frameworks does not appear anywhere in Section 5."
+    },
+    "open": {
+      "answer": "partly",
+      "why": "Both Kaggle dataset links and the PyDP repository link load today, so the inputs can be obtained, but no analysis code or notebook is released and the availability statement sends readers to the corresponding author."
+    },
+    "clean": {
+      "answer": "no",
+      "why": "Two places give different actual counts for the same stated query, 5088 in Table 3 and 36 in Figures 7 and 8, and the displayed ratio 5088/5081 equals 1.00138, not the 0.999 reported."
+    }
+  },
+  "evidence": [
+    {
+      "quote": "Patients between age 60 and 70           5088",
+      "where": "Table 3, page 17",
+      "note": "Table 3 and Figure 4 give 5088 as the actual count for patients aged 60 to 70, and Figure 10 reports 5086 and Figure 12 reports 5084 for the same query under DP."
+    },
+    {
+      "quote": "In Figure 8, it can be seen that the actual count for the number of patients between ages 60 and 70 at the time of mammography with true values of history of breast biopsy is 36",
+      "where": "Section 5.4.1, page 18",
+      "note": "Figure 7, read on the rendered page 18, prints \"Actual Count for Number of Patients between age 60 and 70: 36\". No extra condition is stated, so the same query is given as 36 here and as 5088 in Table 3."
+    },
+    {
+      "quote": "we computed the ratios between the actual and estimated values. For instance, for the 60–70 patient age group, for which the actual value is 5088 and the estimated value is 5081, the ratio can be calculated as follows",
+      "where": "Section 5.4, page 17",
+      "note": "The equation that follows, read on the rendered page 17, is Ratio = Actual Value / Estimated Value = 5088/5081 approximately 0.999. Recomputed: 5088/5081 = 1.00138; 0.99862 is 5081/5088, the inverse. Figure 6 labels the same bar 99.86%."
+    },
+    {
+      "quote": "Here, s is the sensitivity of the function, and log represents the natural logarithm",
+      "where": "Section 4.1.2, page 11",
+      "note": "Equation (8) sets sigma squared = 2 s^2 log(1.25/delta) / epsilon^2, and Algorithm 2 line 4 matches it. The code shown in Figures 12 and 13, read on the rendered page 21, is std_dev = np.sqrt(2 * np.log(1.25 / privacy_budget)): epsilon stands where delta belongs and the division by epsilon is absent. For epsilon = 0.2, delta = 1e-5, s = 1 that gives sigma = 1.91 instead of 24.22."
+    },
+    {
+      "quote": "The likelihood density function of the Laplace distribution, which is employed in this mechanism for differential privacy, is represented by this expression",
+      "where": "Section 4.1.1, page 11",
+      "note": "Equation (4), read on the rendered page 11, is f(u) = (epsilon/2b) exp(-epsilon|u|/b), which integrates to epsilon rather than 1. Figure 1 on the same page plots the standard density, peaking at 0.5 for b = 1, i.e. 1/(2b)."
+    },
+    {
+      "quote": "A ratio less than 100% (e.g., ABILENE (98.80%) and YORK (97.84%)) indicates that the estimated value is lower than the actual value",
+      "where": "Section 5.5, page 24",
+      "note": "From Table 4, 40800/41712 = 97.8136%, not 97.84%. The other three ratios check out: 12508/12491 = 100.14%, 5254/5130 = 102.42%, 23570/23857 = 98.80%."
+    },
+    {
+      "quote": "the selected value for epsilon is ε = 0.2",
+      "where": "Section 5.4, page 16",
+      "note": "Figure 5, read on the rendered page 17, labels the very same four outputs (5081, 3035, 911, 3) with \"ε = 0.02\"."
+    },
+    {
+      "quote": "Additionally, we evaluate our approach against other differential privacy frameworks by showing how well it performs across a range of privacy parameter values, highlighting its robustness and adaptability in preserving data utility while guaranteeing strong privacy protections.",
+      "where": "Section 1, page 2",
+      "note": "Section 5 compares only the Laplace and Gaussian mechanisms within this implementation. No other framework is run or quoted for comparison anywhere in the paper."
+    },
+    {
+      "quote": "we propose a secure, privacy-preserving scheme for healthcare data to ensure maximum privacy of an individual while also maintaining their utility and allowing for the performance of queries based on sensitive attributes under differential privacy",
+      "where": "Abstract, page 1",
+      "note": "The main claim. Privacy is not measured anywhere: there is no attack, no re-identification test and no privacy-loss accounting across the repeated queries that are run on the same data."
+    },
+    {
+      "quote": "By employing differential privacy techniques on publicly available healthcare datasets to demonstrate the practical feasibility and effectiveness of preserving patient privacy",
+      "where": "Section 1, page 2",
+      "note": "First of the five stated contributions. The mechanism, the library and the datasets are all pre-existing; what is added is running them together."
+    },
+    {
+      "quote": "PyDP is a differential privacy project from Google in which all computation methods use Laplace noise only.",
+      "where": "Section 5, page 15",
+      "note": "The Laplace results come from PyDP; the Gaussian results come from the separate hand-written noise code in Figures 12 and 13, so the two sides of the mechanism comparison are not produced by the same implementation."
+    },
+    {
+      "quote": "Data are available upon request to the corresponding author.",
+      "where": "Data Availability Statement, page 28",
+      "note": "Counted against open. The two input datasets are separately cited as Kaggle links [47] and [48], which both returned HTTP 200 and the expected dataset pages on 2 January."
+    },
+    {
+      "quote": "The Breast Cancer Prediction Dataset used in this research is publicly available on Kaggle",
+      "where": "Section 5.3.1, page 16",
+      "note": "Checked: https://www.kaggle.com/datasets/haithemhermessi/breast-cancer-screening-data-set returns 200 and the page title \"Breast cancer prediction\". The COVID-19 dataset link and https://github.com/OpenMined/PyDP also return 200."
+    },
+    {
+      "quote": "The time increases from 0.06563 s to 0.35566 s, then to 7.34279 s due to the increase in conditions.",
+      "where": "Section 5.5.2, page 26",
+      "note": "A 112-fold rise across three queries, with no non-private baseline timing given for this dataset, so the overhead attributable to differential privacy cannot be separated from the cost of the filtering itself."
+    }
+  ],
+  "looked_at": "All 30 pages of the PDF including both tables of background, Tables 1 to 4, Figures 1 to 25 and all 50 references; pages 11, 17, 18, 19, 20 and 21 also rendered as images and read, because the figures carry text that pdftotext cannot extract. Recalculated in Python: the bias column and the sum of squared errors and MSE of Table 3 (558 and 139.5, both correct), all four ratios for Table 4, the 5088/5081 ratio, and the Gaussian sigma from Equation (8) against the code in Figures 12 and 13. Nine distinctive sentences searched as exact phrases in Europe PMC full text and Crossref: no matches, but Europe PMC indexes open-access full text only, so this is not proof that the passages are original, and no closed-access source could be checked. Fourteen references looked up in Crossref and all fourteen found. Crossref retraction check on 10.3390/fi16110407: no update-to, not retracted. Five links tried with curl (both Kaggle datasets, PyDP, data.cms.gov, the Rutgers thesis in [9]); all returned 200. Three closest earlier papers searched for and their records read. No WebSearch calls were used.",
+  "agent": "claude-opus-5-5",
+  "date": "2027-01-01",
+  "picked": "chosen"
+}

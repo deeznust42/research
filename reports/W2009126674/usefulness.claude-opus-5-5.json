@@ -1,0 +1,106 @@
+{
+  "paper": "W2009126674",
+  "check": "usefulness",
+  "result": "scored",
+  "summary": "Gives the first homology model of LPAR6 with oleoyl-LPA docked, and four more Pakistani families carrying two already-reported mutations. The transmembrane segments in Table 2 match UniProt P43657 residue for residue. No signalling or binding is measured, so the title's abnormal phospholipid signaling pathway rests on docking poses alone, and three of six mutants bind LPA more tightly than wild type in the paper's own table. Table 1 lists six mutations that are not the six modelled, and writes D248Y where its own cDNA change implies N248Y.",
+  "tests": {
+    "new": {
+      "answer": "partly",
+      "why": "Both mutations found were already reported, as the paper says. The closest earlier work is Khan 2011 in Clin Exp Dermatol on LPAR6 and LIPH in 17 Pakistani families, Shimomura 2008 in Nat Genet on P2RY5 disruption, and Azeem 2008 in Hum Genet. What is added is a first homology model of LPAR6 with LPA docked, a stock Modeller and AutoDock recipe whose outcome was largely predictable."
+    },
+    "matters": {
+      "answer": "partly",
+      "why": "Clinical geneticists screening LPAR6 in consanguineous families could use four more pedigrees and a candidate binding pocket, and a recurrent I188F in three of the four families is useful for screening, but no such group is named and nothing here is validated enough to change what anyone does."
+    },
+    "proven": {
+      "answer": "partly",
+      "why": "The families, pedigrees and two known mutations support the modest claim that these cases are LPAR6-related. The signalling claim in the title is never measured: there is no binding or signalling assay, Figure 5 is drawn from the literature, and in Table 3 three of the six mutants bind LPA more tightly than wild type."
+    },
+    "open": {
+      "answer": "partly",
+      "why": "The article and the S1 ligplot file download today (HTTP 200, 9.6 MB TIFF) and every input is public: template 4DJH, ligand NKP, Ensembl IDs, and full AutoDock settings. No coordinate file for any of the seven models is deposited, so the models themselves have to be rebuilt."
+    },
+    "clean": {
+      "answer": "partly",
+      "why": "The checkable numbers hold: all nine sequence segments in Table 2 match UniProt P43657 exactly, 344 residues give the stated 1032 bp, and 15 references looked up all exist, with no retraction. The slips are in Table 1, which writes D248Y where residue 248 is Asn, and lists six mutations that are not the six modelled."
+    }
+  },
+  "evidence": [
+    {
+      "quote": "The mutant receptors showed a complete shift in orientation of LPA at the binding site. In addition, hydropathy analysis revealed a significant change in the membrane spanning topology of LPAR6 helical segments.",
+      "where": "Abstract, page 1",
+      "note": "Main claim. The discussion narrows both halves: only four of six mutants shifted the ligand, and only one changed the topology."
+    },
+    {
+      "quote": "However, except D63V, other mutations failed to alter the topology of transmembrane helices.",
+      "where": "Discussion, page 8",
+      "note": "One of six, against the abstract's general statement about LPAR6 helical segments."
+    },
+    {
+      "quote": "Overall, total binding energy for LPAR6WT-LPA interaction was -7.94 Kcal/mol.",
+      "where": "Results, Docking analysis of LPAR6 and LPA, page 6",
+      "note": "Table 3 gives 28.4 for N248Y, 28.28 for L277P and 28.24 for S3T, which are -8.40, -8.28 and -8.24 once the minus sign is read (the minus comes out as 2 in the extracted text; confirmed on the rendered page 7). Three of six mutants therefore bind LPA 0.30 to 0.46 kcal/mol more tightly than wild type, and D63V at -7.78 and G146R at -7.87 differ from wild type by 0.16 and 0.07."
+    },
+    {
+      "quote": "LPAR6N248Y                0.274            28.4",
+      "where": "Table 3, page 7",
+      "note": "Read as -8.40 kcal/mol; more favourable than the wild-type -7.94 in the same table."
+    },
+    {
+      "quote": "These substitutions altered the affinity of LPAR6 receptor to LPA ligand",
+      "where": "Discussion, page 8",
+      "note": "The direction is not shown: the calculated affinities of N248Y, L277P and S3T are better than wild type, and no uncertainty is given for an AutoDock 4 score."
+    },
+    {
+      "quote": "a predicted 3D structure of LPAR6WT (D13-W307 residues) using human kappa opoid receptor (PDB ID: 4DJH) as template (27% sequence identity)",
+      "where": "Results, Binding orientation and interaction mode studies, page 6",
+      "note": "The model starts at residue 13, and the text adds that the mutated structures were modelled using the LPAR6WT structure, so a substitution at residue 3 is outside the modelled region."
+    },
+    {
+      "quote": "The four missense mutations (S3T, G146R, I188F, L277P) completely shifted the orientation of LPA at binding site of the receptor.",
+      "where": "Discussion, page 8",
+      "note": "S3T is one of the four, yet residue 3 lies before D13, the first residue of the model it was built from."
+    },
+    {
+      "quote": "c.742A.T                   D248Y",
+      "where": "Table 1, page 2",
+      "note": "c.742A>T changes the first base of codon 248. Asp codons are GAT and GAC, so a first-base A>T cannot start from Asp; Asn (AAT/AAC) to Tyr (TAT/TAC) is exactly A>T at the first base. UniProt P43657 has Asn at 248, and Tables 2 and 3 and the text all write N248Y."
+    },
+    {
+      "quote": "mutagenesis studies of six missense mutations (Table 1), including",
+      "where": "Introduction, page 1",
+      "note": "Table 1's six are S3T, D63V, G146R, I188F, E189K and D248Y, but the six modelled throughout are S3T, D63V, G146R, I188F, N248Y and L277P. E189K is never modelled, and L277P never appears in Table 1 although the discussion points to Table 1 for the families carrying it."
+    },
+    {
+      "quote": "R73, Y76, F77, N248, L251, Q258, V261, C263, R270, Y273, P274, L277 and C278 residues of LPAR6 were involved in LPA binding",
+      "where": "Results, Docking analysis of LPAR6 and LPA, page 6",
+      "note": "Table 3's wild-type row lists 11 residues, Y76, P77, R73, P274, Y273, N248, Y252, V269, L251, L277, V261: Q258, C263, R270 and C278 are in the text but not the table, Y252 and V269 in the table but not the text, and residue 77 is F in UniProt P43657 and is labelled F77 in Figure 3."
+    },
+    {
+      "quote": "The program automatically grouped potential receptor-ligand complex conformations into clusters based on their RMSD, using the default threshold (2.0 A RMSD).",
+      "where": "Materials and Methods, Molecular docking analysis, page 2",
+      "note": "About 140 words of this methods paragraph also appear in the 2013 PLOS ONE paper 10.1371/journal.pone.0070843, which is cited at the start of the same paragraph as Docking analysis was performed as described previously [20]. Credited reuse, so it is not counted against clean.",
+      "source_url": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC3744538/fullTextXML",
+      "source_quote": "The program automatically grouped potential receptor-ligand complex conformations into clusters based on their RMSD, using the default threshold (2.0 A RMSD)."
+    },
+    {
+      "quote": "In family A [3,6,21]",
+      "where": "Table 1, page 2",
+      "note": "Reference 21 is the UCSF Chimera paper, a visualisation tool, not a report of the D63V mutation. Reference 15 also gives BMC Bioinformatics 12: 339 for UCSF Chimera, where Crossref has volume 7 (10.1186/1471-2105-7-339)."
+    },
+    {
+      "quote": "All relevant data are within paper and its supporting information files.",
+      "where": "Data Availability, page 1",
+      "note": "Supporting information is one ligplot figure (S1, 9.6 MB TIFF, downloaded HTTP 200). No coordinates for the wild-type or the six mutant models are provided."
+    },
+    {
+      "quote": "Genotyping data showed linkage of all the 4 families to the LPAR6 gene.",
+      "where": "Results, Genotyping and mutation analysis, page 5",
+      "note": "No LOD scores, haplotypes or sequence traces are shown; the pedigrees in Figure 1 are the only genotype-related figure."
+    }
+  ],
+  "looked_at": "Full 9-page PDF, tables and figures, with pages 3, 4, 6 and 7 rendered and read as images for the pedigrees, Table 3 and Figures 2 and 3. Recalculated all six codon changes in Table 1 and checked the nine sequence segments in Table 2 character by character against UniProt P43657, plus 344 residues against the stated 1032 bp coding sequence. Eight distinctive sentences phrase-searched: one external match, to the paper cited at that spot as reference 20. Fifteen references looked up in Crossref and Europe PMC, all found; a retraction check on the DOI found none. Five links tried with curl: PLOS article, S1 supporting file, PDB 4DJH, PDB ligand NKP and UniProt P43657, all reachable. Three related-work searches for earlier LPAR6 modelling found none before 2014. No web search tool was used. Europe PMC indexes open-access full text only, so the empty phrase results are not proof that any passage is original.",
+  "agent": "claude-opus-5-5",
+  "date": "2027-01-01",
+  "picked": "chosen"
+}

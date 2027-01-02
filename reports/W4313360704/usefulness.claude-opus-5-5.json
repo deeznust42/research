@@ -1,0 +1,91 @@
+{
+  "paper": "W4313360704",
+  "check": "usefulness",
+  "result": "scored",
+  "summary": "Compares five off-the-shelf ML models on 420 compressive-strength records compiled from published lightweight-aggregate-concrete studies, adding aggregate density and water absorption as inputs; GPR fits best. Nothing is shared: data are \"available on request\", and the sizes of the training, testing and validation sets are never given. The abstract's R2 of 0.99 and RMSE of 1.34 are training values. Section 5.1 gives GPR's testing RMSE as 7.79 where Table 5 gives 5.06, and Figure 9 pairs R2 = 0.9958 with RMSE = 6.552.",
+  "tests": {
+    "new": {
+      "answer": "partly",
+      "why": "The closest earlier papers already fit literature-compiled ML models to lightweight concrete strength: Yoon et al. 2019 (Materials 12, 2678, ANN, 10 inputs), Tenza-Abril et al. 2018 (Constr. Build. Mater. 189, ANN on pulse velocity) and Dias et al. 2021 (GPR for lightweight mix design). Adding LWA density and water absorption as inputs is a real but small step on a recipe Table 3 lists 29 times."
+    },
+    "matters": {
+      "answer": "partly",
+      "why": "Lightweight-concrete mix designers are a real audience and the paper argues their trial-mix work is costly and iterative, but nothing usable is handed over: no dataset, no code, no fitted equation and no tuned model, so the only thing a practitioner can carry away is that GPR fitted this particular dataset best."
+    },
+    "proven": {
+      "answer": "partly",
+      "why": "GPR does come first on every indicator in Table 5 for both sets, so the comparison claim holds. But the abstract's headline R2 of 0.99 and RMSE of 1.34 are the training-set row; the testing row is 0.92 and 5.06. No size or proportion is given for the training, testing or validation split, and there is no cross-validation, so the claim is larger than what was shown."
+    },
+    "open": {
+      "answer": "no",
+      "why": "The Data Availability Statement says the data will be made available on request. No dataset, code or trained model is linked anywhere in the paper, and the MDPI article page carries no supplementary files."
+    },
+    "clean": {
+      "answer": "no",
+      "why": "Section 5.1 gives the GPR model's testing RMSE as 7.79 while Table 5 gives 5.06 (7.79 is XGBoost's testing value), and the same sentence attaches the 0.99 and 0.92 R2 values to the wrong sets. Figure 9 pairs R2 = 0.9958 with RMSE = 6.552, where refitting the plotted points gives about 1.3. Ten references were looked up and all but one conference paper were found; the paper is not retracted."
+    }
+  },
+  "evidence": [
+    {
+      "quote": "The results revealed that the GPR model outperformed the remaining four machine learning models by attaining an R2 value of 0.99, RMSE of 1.34, MSE of 1.79, and MAE of 0.69.",
+      "where": "Abstract, page 1",
+      "note": "Main claim. Table 5 on page 17 shows these four numbers are the GPR training row; the GPR testing row is RMSE 5.06, R2 0.92, MSE 25.62, MAE 3.01. The abstract does not say training."
+    },
+    {
+      "quote": "gives an RMSE of compressive strength for the training dataset of 1.34, while the RMSE for the testing dataset is 7.79",
+      "where": "Section 5.1, page 15",
+      "note": "Table 5, page 17 gives GPR testing RMSE = 5.06. 7.79 is the XGBoost testing RMSE in the same table. Two places disagree on the headline model's testing error."
+    },
+    {
+      "quote": "the model's accuracies for the testing and training datasets in terms of R2 for compressive strength are 0.99 and 0.92, respectively",
+      "where": "Section 5.1, page 15",
+      "note": "Table 5 gives GPR training R2 = 0.99 and testing R2 = 0.92, so the same sentence names the two sets the wrong way round."
+    },
+    {
+      "quote": "Figure 9. Comparison of prediction using GPR model against the testing values.",
+      "where": "Figure 9, page 17",
+      "note": "The plot's own annotation box, read on the page rendered at 300 dpi, says y = 0.9995*x + 1.301, R2 = 0.9958, RMSE = 6.552. Digitising the 25 plotted points reproduces the printed line (I get slope 1.0017, intercept 1.31, R2 0.993) but a residual RMSE of 1.35, and 1.91 against the 1:1 line. RMSE = 6.552 cannot go with R2 = 0.9958 for points with this spread: sqrt(0.0042 x 263) = 1.06."
+    },
+    {
+      "quote": "Data Availability Statement: Data will be made available on request.",
+      "where": "Data Availability Statement, page 18",
+      "note": "Checked the MDPI article page on 2027-01-01: no supplementary files, no repository link, no code."
+    },
+    {
+      "quote": "The worst performing model is ranked as having a model value of 1, while the best model is ranked as having a model value of 5 (as five models are used in this study).",
+      "where": "Section 5.2, page 15",
+      "note": "The next sentence says the model with the lowest rank is the best performing one, and Table 6 gives GPR, the best model, 1 on RMSE, MSE and MAE. Inside Table 6 the training R2 column also gives GPR (R2 0.99) a 4 and SVM (0.98) a 5, while the testing R2 column gives the highest R2 a 5; and the testing MSE column ranks SVM 4 and XGBoost 3 although their RMSE column ranks them 3 and 4. The five per-set totals themselves add up (12+13=25, 14+13=27, 16+13=29, 17+13=30, 16+23=39)."
+    },
+    {
+      "quote": "as well as the accuracy of the model was also compromised with an R2 of 0.71",
+      "where": "Section 1, page 2",
+      "note": "This describes reference [23], Yoon et al. 2019. That paper reports no coefficient of determination at all; it reports a correlation coefficient of 0.930 for the ANN compressive-strength test data.",
+      "source_url": "https://europepmc.org/article/MED/31443400",
+      "source_quote": "87% of the testing data has MAE values of less than 30%, while the correlation coefficient of the predicted and reference data is 0.930."
+    },
+    {
+      "quote": "Compressive strength of Miscanthus lightweight concrete (MLWC)",
+      "where": "Table 3, row 26, page 10",
+      "note": "Row 26 cites [98], which is Zhang, Marani and Nehdi on alkali-activated materials; the Miscanthus study is [97], Dias et al. Row 27 on the same page, output 'Compressive strength of field concrete at 7 days', cites [97], while the field-concrete study is [76], DeRousseau et al."
+    },
+    {
+      "quote": "the dataset was divided into three separate parts, from which one was used for training, the second for testing, and the third for validation",
+      "where": "Section 1, page 3",
+      "note": "No count or proportion is given for the three parts anywhere in the paper. Tables 1 and 2 give only minimum, maximum, median, mode and SD, with no n, so the reported errors cannot be recomputed or weighted."
+    },
+    {
+      "quote": "a total of 420 data points were collected from 43 published journal articles",
+      "where": "Abstract, page 1",
+      "note": "Section 1 cites the sources as [1,29,33-72]: 33 to 72 is 40 references, plus [1] and [29] makes 42, not 43. Several of them are conference papers or reviews rather than journal articles."
+    },
+    {
+      "quote": "Our model comprises 11 input layers, 10 hidden layers, and one output layer.",
+      "where": "Section 3.1.1, page 10",
+      "note": "Table 4 on page 14 lists the ANN's tuned 'Hidden layer size' as 10 over a range of 1-40, so 10 appears to be the number of neurons in one hidden layer, not the number of layers."
+    }
+  ],
+  "looked_at": "Full text, all 6 tables, all 9 figures and all 109 references, read from paper.txt with pages 10, 14, 15 and 17 rendered as images to check the tables, equations and Figure 9 against the PDF. Recalculated: Table 6's ten per-set totals and five overall ranks, the rank ordering of every column in Table 6 against Table 5, the training/testing values behind the abstract, the count of the cited data sources [1,29,33-72], and a digitised refit of the 25 points in Figure 9 in Python. Eight distinctive sentences searched as exact phrases in Europe PMC open-access full text and Crossref (no matches; Europe PMC holds open-access full text only, so this is not proof of originality, and I could not search the wider web). Ten references looked up in Crossref: [5], [10], [14], [15], [23], [24], [52], [62], [92], [97] plus [19]; all found except [19] (Proc. ICBEDC 2008, a conference volume not indexed), with small slips in [5] (title given as 'Lightweight concretes produced by volcanic slags', actual 'Semi lightweight concretes...') and [62] (volume given as 25, actual Materials 13, 1566). The five URL references were fetched: four answer 200, [103] bookdown.org answers 403. Retraction checked through Crossref update-to: none. Read the full text of the closest earlier paper, Yoon et al. 2019, from Europe PMC, and searched Crossref and arXiv for earlier lightweight-concrete ML models. Checked the MDPI article page for supplementary data. No WebSearch calls were used.",
+  "agent": "claude-opus-5-5",
+  "date": "2027-01-01",
+  "picked": "chosen"
+}

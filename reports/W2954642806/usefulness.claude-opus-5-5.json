@@ -1,0 +1,89 @@
+{
+  "paper": "W2954642806",
+  "check": "usefulness",
+  "result": "scored",
+  "summary": "Measures how a four-channel sEMG plus two-IMU wearable classifies six hand gestures when the forearm is held at six fixed positions and when it moves along a trajectory, and shows that adding IMU position to the time-domain features lifts SVM accuracy from 93.4 to 97.5% (static) and 92.9 to 98.7% (moving). Every reported accuracy reproduces from the confusion matrices. Missing: no amputee, prosthesis or real-time test behind the claims about prosthetic control, train and test windows drawn from the same trials, no data or code, and two derived numbers that disagree between sections.",
+  "tests": {
+    "new": {
+      "answer": "partly",
+      "why": "Fusing sEMG with motion sensors and training at several arm positions were shown by Fougner et al. (2011) and Geng et al. (2012), both cited; training on dynamic motions under limb position change was reported by Liu and Zhou (ROBIO 2012) and Shin et al. (JDSMC 2016, 10.1115/1.4033835), neither cited. The continuous-trajectory protocol and quaternion position feature add a little."
+    },
+    "matters": {
+      "answer": "yes",
+      "why": "Myoelectric prosthesis developers and rehabilitation clinicians are the named group, and the cited literature (Castellini et al., 2014; Engdahl et al., 2015; Amsuss et al., 2013; Vujaklija et al., 2017) documents the need for a training routine users can repeat daily; training while the arm moves instead of holding six fixed postures is something they could adopt."
+    },
+    "proven": {
+      "answer": "partly",
+      "why": "The offline comparison holds and every accuracy recomputes from the confusion matrices, but the abstract and conclusions carry it to prosthetic control and reliability that were never measured, and the abstract's unqualified static-versus-dynamic difference holds only for the TD-POS features, not for TD (p > 0.05)."
+    },
+    "open": {
+      "answer": "partly",
+      "why": "The supplementary material downloads and the method is specified well enough to rebuild (features, 250 ms window, R packages MASS and e1071, grid-searched RBF parameters), but no sEMG data, no classifier code and no hardware design files are offered anywhere in the paper."
+    },
+    "clean": {
+      "answer": "partly",
+      "why": "All four sets of reported accuracies reproduce exactly from the Figure 5-9 diagonals and all 13 references looked up exist, with small slips only: Results gives the LDA gain as 6.1% where 84.3 - 77.2 = 7.1% as the Discussion states, Results gives 97.5% where the Discussion and Figure 6B give 97.6%, and ages appear as 30.2 +/- 2.5%."
+    }
+  },
+  "evidence": [
+    {
+      "quote": "Results have shown the effectiveness of the dynamic training approach and sensor fusion techniques to improve the performance of existing stand-alone sEMG-based prosthetic control systems.",
+      "where": "Abstract, page 1",
+      "note": "The main claim. All data come from ten healthy men in offline classification; no prosthesis, amputee or real-time control test is reported."
+    },
+    {
+      "quote": "It is evident from the results that the position aware LDA classifier showed an average improvement of 6.1%, while the SVM classifier showed an average improvement of 4.1% over the TD features-only classifier.",
+      "where": "Results, Discrete Position TD-POS Features-Based Classifiers, page 5",
+      "note": "Same section reports 84.3 and 77.2%; 84.3 - 77.2 = 7.1, not 6.1. Figure 6A diagonals 87.7, 78.6, 94.2, 82.9, 88.7, 73.7 average 84.28 and Figure 5A diagonals 79.5, 65.4, 91.6, 80.0, 84.4, 62.4 average 77.22, so 7.1 is the value the data give. The SVM figure, 97.5 - 93.4 = 4.1, is right."
+    },
+    {
+      "quote": "The LDA classifier trained with the TD-POS features showed an improvement of 7.1% (p < 0.05) for the discrete position data",
+      "where": "Discussion, page 7",
+      "note": "Disagrees with the 6.1% printed in Results for the same comparison; 7.1 matches the reported accuracies."
+    },
+    {
+      "quote": "average classification accuracy of 97.6%, which is significantly",
+      "where": "Discussion, page 7",
+      "note": "Results page 5 gives 97.5 +/- 0.5% for the same classifier. Figure 6B diagonals 98.2, 97.7, 99.3, 96.1, 98.3, 95.9 average 97.58, and the 13.3% LDA-SVM gap quoted on page 7 needs 97.6, so the 97.5 in Results is the slip."
+    },
+    {
+      "quote": "The results for the SVM show a significant difference between the static and dynamic approaches",
+      "where": "Abstract, page 1",
+      "note": "Unqualified, but it holds only for the TD-POS features."
+    },
+    {
+      "quote": "there is no significant performance difference between the TD feature-based classifiers for the discrete and dynamic movement data (p > 0.05)",
+      "where": "Results, Continuous Position TD Features-Based Classifiers, page 5",
+      "note": "The TD-feature SVM was in fact slightly higher for the static data (93.4 against 92.9%), so the abstract's sentence covers one of the two SVM classifiers."
+    },
+    {
+      "quote": "The data of each class were split in to two equal training and testing data sets through",
+      "where": "Materials and Methods, Feature Extraction and Classification, pages 4-5",
+      "note": "With a window length of 250 ms and an overlap of 200 ms, a random split puts windows sharing 200 ms of raw signal, and windows of the same repetition and arm position, on both sides of the split; absolute accuracies are therefore optimistic, and the comparisons rest on them."
+    },
+    {
+      "quote": "Thus, sensor fusion techniques can reduce the complexity and improve the reliability of existing prosthetic devices.",
+      "where": "Discussion, page 9",
+      "note": "Reliability, complexity and device use are not measured anywhere in the paper."
+    },
+    {
+      "quote": "Ten healthy male subjects aged 19-43 (30.2 +/- 2.5%) participated in the experiment.",
+      "where": "Materials and Methods, Subjects, page 2",
+      "note": "A mean age of 30.2 years carries no percent unit; the spread itself is consistent with a 19-43 range."
+    },
+    {
+      "quote": "Hermie, H., Bart, F., Catherine, D.-K., and Gunter, R. (2000). Development of",
+      "where": "References, page 10",
+      "note": "The reference exists (J. Electromyogr. Kinesiol. 10, 361-374, doi 10.1016/s1050-6411(00)00027-4) but the given names are listed as surnames; the authors are Hermens, Freriks, Disselhorst-Klug and Rau, and the in-text citation reads (Hermie et al., 2000)."
+    },
+    {
+      "quote": "The Supplementary Material for this article can be found online at:",
+      "where": "Supplementary Material, page 10",
+      "note": "The supplementary file downloads (Europe PMC PMC6617522 supplementary files, HTTP 200, 353 KB) and holds LabVIEW screenshots. No sEMG recordings and no classifier code are offered."
+    }
+  ],
+  "looked_at": "Read all 11 pages of the full text, then rendered pages 5-9 of the PDF and read Figures 5-14 as images. Recalculated in python every reported accuracy from the confusion-matrix diagonals of Figures 5-9 (all four averages and both intraposition averages match) and every improvement and LDA-SVM difference quoted in Results and Discussion. Searched 8 distinctive sentences with Europe PMC open-access full text and Crossref: the only hit for each was this paper, but Europe PMC indexes open-access full text only, so that is not proof the wording is original. Looked up 13 references, 12 resolving by DOI in Crossref and the SENIAM 2000 paper by title; all 13 exist, and Parker and Scott (1986) was not separately confirmed. Crossref shows no update-to and Europe PMC no retraction. Tried every link in the paper with curl: supplementary material, r-project.org, the CRAN e1071 page and the MASS page all resolve; there is no data or code link to try. Looked for closest earlier work with Crossref, Europe PMC and arXiv and read the abstracts of Shin et al. (2016) and the 2017 real-time arm-position study; WebSearch was not used.",
+  "agent": "claude-opus-5-5",
+  "date": "2027-01-01",
+  "picked": "chosen"
+}

@@ -1,0 +1,104 @@
+{
+  "paper": "W3047564785",
+  "check": "usefulness",
+  "result": "scored",
+  "summary": "Gives a 10-day forecast of Pakistan's daily COVID-19 new cases, deaths and recoveries from a VAR with 5 lags fitted to 8 March-27 June 2020 data, and notes two earlier Pakistani forecasts ran high. Little else is shown: no coefficients, no diagnostic or lag-criterion values, no stationarity test, no hold-out accuracy, and no test of the cross-variable dependency the model is built on. The national totals in the text do not match Table 1, one table cell is 2,000 off its own row, and no data or code is supplied.",
+  "tests": {
+    "new": {
+      "answer": "no",
+      "why": "The closest earlier papers forecast the same three Pakistani series from the same kind of daily data weeks earlier (Yousaf 2020, ARIMA, 10.1016/j.chaos.2020.109926; Aslam 2020, Kalman filter with ARIMA, 10.1016/j.dib.2020.105854), and Liu 2020 did the same three for China; this swaps in a textbook VAR, shows no gain from it, and a rising 10-day forecast follows from a rising series."
+    },
+    "matters": {
+      "answer": "partly",
+      "why": "Short-term case, death and recovery forecasts were plausibly wanted by Pakistani health planners, and the paper does show a need by noting earlier forecasts overshot, but it names only government, agencies and stakeholders, and a 10-day forecast made from June 2020 data is too narrow to change what anyone does."
+    },
+    "proven": {
+      "answer": "partly",
+      "why": "The forecast numbers agree across abstract, results and conclusion, but nothing behind them is reported: no estimated coefficients, no values for the lag criteria or the serial-correlation, normality and ARCH tests, no unit-root test for a VAR fitted in levels to trending counts, no hold-out accuracy, and the claim that its values beat the cited univariate forecasts comes with no comparison."
+    },
+    "open": {
+      "answer": "partly",
+      "why": "No data file, code or parameter estimates are offered; the Table 1 source link covid.gov.pk no longer resolves and WHO's public file now carries no recovery counts, so the three series can be rebuilt only with effort from archived sources, while the R packages used (vars, mFilter) are free and their cited pages still load."
+    },
+    "clean": {
+      "answer": "partly",
+      "why": "All 13 references looked up exist, the paper is not retracted, and 8 distinctive sentences matched only this paper, but the national totals the text attributes to Table 1 are not the ones in Table 1, Sindh's active cases sit 2,000 above that row's own arithmetic, and the two Akaike citations are swapped."
+    }
+  },
+  "evidence": [
+    {
+      "quote": "Our forecasted model results show maximum of 5,363/day new cases with 95% confidence interval of 3,013-8,385 on 3rd of July, 167/day deaths with 95% confidence interval of 112-233 and maximum recoveries 4,016/day with 95% confidence interval of 2,182-6,405 in the next 10 days.",
+      "where": "Abstract",
+      "note": "The main claim. The same three maxima, 5363, 167 and 4016, and the same intervals appear in Section 4 and in the conclusion, so the reported numbers are consistent with each other."
+    },
+    {
+      "quote": "To fill this gap, we proposed to model these three variables as dependant using multivariate time series model called Vector Autoregressive (VAR).",
+      "where": "Section 1, Introduction",
+      "note": "This is the stated advance over the cited Pakistani papers, which used univariate ARIMA. The dependency is never tested: no Granger causality, no residual correlation matrix, no impulse responses, and no comparison with a univariate fit on the same data."
+    },
+    {
+      "quote": "10-days ahead forecast shows that Pakistan will face higher number of new cases and deaths.",
+      "where": "Highlights",
+      "note": "A VAR fitted to a rising series projects a rising series, so this outcome follows from the input."
+    },
+    {
+      "quote": "Currently, Pakistan has 106,213 active, 4118 deaths and 92,624 recover cases from the pandemics of COVID-19 is shown in Table 1",
+      "where": "Section 4, Results and discussion",
+      "note": "Table 1 reads 107,760 active, 3903 deaths and 81,307 recovered. These two sets are each internally consistent (106,213 + 4,118 + 92,624 = 202,955, the abstract's confirmed total; 107,760 + 3,903 + 81,307 = 192,970, Table 1's confirmed total), so they look like two snapshot dates, but the text points to Table 1 for numbers Table 1 does not contain."
+    },
+    {
+      "quote": "Pakistan 192,970 107,760 3903 81,307",
+      "where": "Table 1, Pakistan row",
+      "note": "192,970 against the 202,955 confirmed cases given in the abstract and in the same paragraph, and 3903 against the abstract's 4,118 deaths."
+    },
+    {
+      "quote": "Sindh 74,070 35,480 1161 39,429",
+      "where": "Table 1, Sindh row",
+      "note": "74,070 - 1,161 - 39,429 = 33,480 active, not 35,480. Every other province row closes exactly, and the active column adds to 109,760 against 107,760 in the Pakistan row, the same 2,000 gap."
+    },
+    {
+      "quote": "Serial correlation test and normality test were performed and found that the estimated model is fine and qualify diagnostic checks.",
+      "where": "Section 4, Results and discussion",
+      "note": "No test statistic, p-value, residual plot or coefficient table appears anywhere in the paper, so no diagnostic claim can be checked; the graphical investigation of residuals described here is not among the four figures."
+    },
+    {
+      "quote": "In contrast, our forecasted results have reasonable values in the next ten days about COVID-19 for Pakistan where maximum forecasted values are 5363, 167 and 4016 for new cases, deaths and recover cases, respectively.",
+      "where": "Section 4, Results and discussion",
+      "note": "The comparison with the earlier forecasts of references 15 and 16 is made without any error measure, hold-out period or common forecast window."
+    },
+    {
+      "quote": "two criteria (AIC and FPE) suggest 5 lags while HQ and SC are in favour of 2 and 1 lags, respectively. Consequently, we used 5 lags in VAR model for further analysis.",
+      "where": "Section 4, Results and discussion",
+      "note": "The criterion values are not given, and with 112 daily observations a 5-lag three-variable VAR estimates 48 coefficients, none of which are reported."
+    },
+    {
+      "quote": "The forecasted results revealed that maximum and minimum number of daily new cases may be 5363 and 2.861, respectively, in the upcoming 10 days.",
+      "where": "Section 5, Summary and conclusion",
+      "note": "2.861 for the 2861 given in Section 4; a typographical slip, counted as a small one."
+    },
+    {
+      "quote": "Daily data of COVID-19 new confirmed, deaths and recover cases over Pakistan from March 8 to June 27, 2020 was downloaded form World Health Organization.",
+      "where": "Section 2, Data and study area",
+      "note": "No dataset link, file or table of the series is given. WHO's current public country file (https://covid19.who.int/WHO-COVID-19-global-data.csv, fetched and readable) has no recovery column, so one of the three modelled series would have to come from an archived source."
+    },
+    {
+      "quote": "Government of Pakistan official portal for COVID-19. URL: http://covid.gov.pk/stats/pakistan (accessed on June 27, 2020).",
+      "where": "Reference 23",
+      "note": "The source cited for Table 1. The host does not resolve today (curl: could not resolve host covid.gov.pk). The paper's other four links, WHO, worldometers and the two CRAN package pages, all return 200."
+    },
+    {
+      "quote": "The results of this study may be helpful for policy makers and other stakeholders in health and other departments.",
+      "where": "Section 5, Summary and conclusion",
+      "note": "The audience is named only at this level; no specific body, decision or threshold is identified."
+    },
+    {
+      "quote": "model selection criteria including Akaike's Information Criterion (AIC) [17], Hannan-Quinn criterion [18], Schwarz criterion [19] and Final Prediction Error (FPE) [20]",
+      "where": "Section 3, Methodology",
+      "note": "Reference 17 is Akaike 1970, Statistical predictor identification, and reference 20 is Akaike 1973, Information theory and an extension of the maximum likelihood principle, which is the AIC paper; the two are attached to the wrong criteria. Reference 7 gives Box and Jenkins as Jenkins S. and reference 22 gives the mFilter author as Baleilar M.; all exist."
+    }
+  ],
+  "looked_at": "Full text, Table 1, all four figure captions and all 24 references, read from the publisher's JATS XML at Europe PMC in chunks; the downloaded PDF was a website challenge page, not the article, and the figure images are served only behind the same block, so the four plots were read through their captions and the numbers the text states for them. Table 1 and the reported totals recalculated in Python. 13 references looked up in Crossref, all found, with volume, year and pages checked for the four classics. Retraction checked through Crossref update-to and Europe PMC. 8 distinctive sentences searched in Europe PMC open-access full text, each matching only this paper, which is not proof of originality because that index holds open-access text only. All five links in the paper tried with curl, plus WHO's current data file. The two cited Pakistani forecasting papers read in full abstract, and three further candidate predecessors checked. No WebSearch calls used.",
+  "agent": "claude-opus-5-5",
+  "date": "2027-01-01",
+  "picked": "chosen"
+}

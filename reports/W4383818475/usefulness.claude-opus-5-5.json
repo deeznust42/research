@@ -1,0 +1,103 @@
+{
+  "paper": "W4383818475",
+  "check": "usefulness",
+  "result": "scored",
+  "summary": "Gives a MATLAB/Simulink wheelset dataset and a pipeline that reads wheel conicity (seven values, 0.05-0.2) from simulated lateral axle acceleration at six speeds; MLP features plus a random forest reach 99.0% on held-out simulated data. No wheel flat is modelled, and the claimed early-stage detection and reduced false alarms are never measured. Data and code are available on request only. Several internal numbers disagree: Table 1 against Figure 5 on model size, Section 3.4 against Figure 7, Table 2 against Table 3 on epochs.",
+  "tests": {
+    "new": {
+      "answer": "partly",
+      "why": "The closest earlier papers already infer conicity from wheelset dynamics: Saba et al. 2021 (Sustainability 13, 10249, fuzzy multiple-model identification on this same simulation model) and Trilla et al. 2018 (PHM Society, neural conicity determination on real Class 390 data, not cited). MLP features plus standard classifiers is a known recipe, but the variable-speed dataset adds a little."
+    },
+    "matters": {
+      "answer": "partly",
+      "why": "Rolling stock operators and maintenance staff are a real audience and the need is documented in the paper (wheelset faults given as 44.7% of train accidents; 200 wayside devices in the Swedish network). But everything is simulated and the output is a conicity class, so nothing here would yet change what a depot or operator does."
+    },
+    "proven": {
+      "answer": "no",
+      "why": "The headline claims are not tested. Only conicity is varied, so the claimed wheel flat detection has no flat in it; detection at a very early stage is never measured; and the claimed mitigation of false alarms from track and traction vibration is never quantified or compared with an existing method. What is shown is that a classifier recovers the conicity that generated the signal."
+    },
+    "open": {
+      "answer": "no",
+      "why": "There is no data, code or model link anywhere in the paper; the Data Availability Statement says everything is available on request, which leaves nothing to take today. The simulation is also under-specified for rebuilding: the track disturbance signals, the train/test split and the input feature vector are not given."
+    },
+    "clean": {
+      "answer": "no",
+      "why": "Numbers contradict each other in three places: an F1 that cannot be right (98.9% beside precision 98.9% and recall 98.0%, which bound F1 at 98.45%), Section 3.4's per-class accuracies against Figure 7, and Table 1's 4,471 parameters against the layer shapes in Figure 5 (about 638,000). Twelve references were looked up and all found; no retraction."
+    }
+  },
+  "evidence": [
+    {
+      "quote": "This research paper aims to address this issue by using a hybrid deep learning-based approach for the accurate detection of various types of wheel defects using accelerometer data.",
+      "where": "Abstract",
+      "note": "Main claim. The seven classes in Figure 7 are conicity values 0.05 to 0.2, that is severities of one parameter, not various types of defect."
+    },
+    {
+      "quote": "Enhancement of wheel flat detection through the application of hybrid deep learning technique.",
+      "where": "Section 1, contribution (c)",
+      "note": "No wheel flat is represented anywhere: Equations (1)-(5) and the Nomenclature carry only conicity (lambda_w), and Figure 7 is labelled True Conicity / Predicted Conicity."
+    },
+    {
+      "quote": "A significant novelty of this research is the automatic detection of defective wheels at a very early stage",
+      "where": "Section 1, last paragraph",
+      "note": "No experiment varies defect severity over time or measures how early anything is detected; the fixed conicity classes are all present from the start of each 20 s simulation."
+    },
+    {
+      "quote": "The variation in the wheel profile is incorporated during the simulation by varying wheel conditions",
+      "where": "Section 2.1, Variation in wheelset condition",
+      "note": "This is the only wheel-side fault modelled, which is why the wheel flat and various types claims are not carried by the evidence."
+    },
+    {
+      "quote": "One limitation of this study is the reliance on simulated data to train and evaluate the proposed model.",
+      "where": "Section 4, Conclusions",
+      "note": "The paper itself records that no real data were used; test data come from the same simulation model as training data."
+    },
+    {
+      "quote": "All data, models, and codes generated or used during the study are available on request.",
+      "where": "Data Availability Statement",
+      "note": "No link, repository or DOI is given in the paper, so there is nothing an outsider can fetch."
+    },
+    {
+      "quote": "MLP-DT | 98.9% | 98.9% | 98.0% | 98.9%",
+      "where": "Table 4, Performance comparison",
+      "note": "F1 is at most the mean of precision and recall, so (98.9 + 98.0) / 2 = 98.45%; 2*98.9*98.0/(98.9+98.0) = 98.45%. The printed 98.9% is above that bound even allowing rounding. Table 5 repeats it: the F1 score of 98.9%."
+    },
+    {
+      "quote": "the accuracy of valid conicity value (c = 0.15) is 82%, while for MLP-RF it is 99%, for MLP-DT it is 98.9%, for MLP-kNN it is 94.2%, and for MLP-SVM it is 79.3%",
+      "where": "Section 3.4, Classification Results for Conicity Values",
+      "note": "Read on the rendered Figure 7: at row c = 0.15 the matrices show MLP 88.6%, MLP-DT 98.7%, MLP-KNN 94.3%, MLP-SVM 81.0%. The quoted 82.0%, 98.9%, 94.2% and 79.3% are the c = 0.18 row of the same four matrices."
+    },
+    {
+      "quote": "Total Parameters | 4471",
+      "where": "Table 1, MLP training summary",
+      "note": "Figure 5 gives three parallel branches of 3x500, 500x350, 350x100 plus a 100x7 output: 3*(3*500+500 + 500*350+350 + 350*100+100) + 100*7+7 = 638,057 parameters, about 140 times the 4,471 printed."
+    },
+    {
+      "quote": "The model is trained for 50 epochs using the GELU activation function and ADAM optimizer.",
+      "where": "Table 3, step 2, Pre-training phase",
+      "note": "Table 2 gives # of training epochs as 100 for the same pre-training step."
+    },
+    {
+      "quote": "the MLP-DT (multi-layer perceptron with decision tree) model achieved an accuracy of 98%",
+      "where": "Abstract",
+      "note": "Table 4, Table 5 and Figure 7 all give 98.9%, which rounds to 99%, not 98%. Secondary slip only; the headline MLP-RF 99.0% agrees everywhere."
+    },
+    {
+      "quote": "The advantage of on-board monitoring systems is that the wheel is monitored continuously and not only when the vehicle passes a trackside monitoring site.",
+      "where": "Section 1, paragraph 6",
+      "note": "Matching text of about 57 words across two sentences with reference [24], which the paper does cite at the end of the passage; it is not in quotation marks. The source is earlier (2021).",
+      "source_url": "https://www.mdpi.com/2076-3417/11/4/1432",
+      "source_quote": "The advantage of on-board monitoring systems is that the wheel is monitored continuously and not only when the vehicle passes a track side monitoring site. This allows for the timely detection of emerging wheel defects [14]. Furthermore, if the on-board monitoring system provides positioning, the occurrence of a wheel defect can be linked to a position on the track. The track at this position can then be inspected and in case a track defect is identified, appropriate maintenance actions can be issued to avoid further damage to the rail and other passing vehicles."
+    },
+    {
+      "quote": "A nonlinear wheelset simulation model presented in [21,22,23,28] is used to develop the simulation model in Simulink to mimic the behavior of the actual wheelset dynamics.",
+      "where": "Section 2.1",
+      "note": "Counts under new: the dynamics are taken from earlier work by the same group, and a closer data-driven conicity paper is not discussed.",
+      "source_url": "https://doi.org/10.36001/phmconf.2018.v10i1.465",
+      "source_quote": "develops a data-driven approach based on a deep ensemble of features with neural networks"
+    }
+  ],
+  "looked_at": "Full text, all five tables and the Nomenclature from the PMC JATS XML (the publisher PDF is behind a bot check, so the PDF itself could not be opened); Figures 2, 5, 6 and 7 downloaded from the publisher and read as images. Recomputed with python: F1 from every precision/recall pair in Table 4, the diagonal mean of all five confusion matrices in Figure 7 against Table 4 accuracies, the parameter count implied by Figure 5, and the 10 kHz sampling implied by 200,000 points in 20 s. Ten distinctive sentences searched with Europe PMC open-access full text and Crossref: one match, the cited Applied Sciences 2021 paper, which was fetched and compared side by side. Twelve references looked up (all found; two theses not indexed but identifiable). Retraction checked via Crossref update-to and Europe PMC: none. Three related-work searches. No data or code link exists to try. No WebSearch used. Europe PMC covers open-access full text only, so the phrase searches cannot show that other passages are original.",
+  "agent": "claude-opus-5-5",
+  "date": "2027-01-01",
+  "picked": "chosen"
+}

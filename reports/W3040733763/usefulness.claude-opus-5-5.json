@@ -1,0 +1,86 @@
+{
+  "paper": "W3040733763",
+  "check": "usefulness",
+  "result": "scored",
+  "summary": "Adds timing-offset, imperfect-SIC and imperfect-CSI models to an existing STBC-aided cooperative NOMA scheme and gives closed-form outage expressions that track the authors' own simulations. Missing: no data or code, a simulation setup that cannot be fully reproduced from the text, asymptotic expressions that turn negative at the paper's own parameters, and one reduction percentage that does not follow from the paper's own formulas.",
+  "tests": {
+    "new": {
+      "answer": "partly",
+      "why": "The scheme is taken from Jamal et al. (IEEE Veh. Tech. Mag. 2018, 10.1109/mvt.2018.2866884, and PIMRC 2017) and the move of re-deriving outage under imperfect SIC and CSI was already routine for other cooperative NOMA schemes (Im 2019, 10.1109/lcomm.2019.2903040; Singh 2020, 10.1016/j.phycom.2020.101219), so the SINR distributions are new but the direction of the result is not."
+    },
+    "matters": {
+      "answer": "partly",
+      "why": "The audience is cooperative NOMA designers, and the cited prior work does show the gap because the earlier STBC-CNOMA papers assume ideal timing, SIC and CSI, but the named beneficiary, low-power IoT terminals, is asserted rather than shown, and the design advice reduces to preferring the scheme that already performs fewer SIC operations."
+    },
+    "proven": {
+      "answer": "partly",
+      "why": "The exact outage expressions are compared against the authors' simulations and track them in Figs. 4 to 8 and 13, but the asymptotic propositions, which the paper lists as a contribution, give a negative probability at the paper's own simulation parameters, and the ranking of the three impairments compares a -30 dB SIC residual against a timing offset of 0.7 with no common scale."
+    },
+    "open": {
+      "answer": "partly",
+      "why": "There is no data or code link anywhere in the paper and none is promised; the derivations and most parameters are printed so the curves could be rebuilt with effort, but the noise power spectral density is given without a bandwidth, so the noise power and hence the absolute SNR axis of every figure cannot be recovered from the text."
+    },
+    "clean": {
+      "answer": "partly",
+      "why": "Sixteen references were looked up and all exist, eight distinctive sentences were searched with no matching text, and there is no retraction; the slips are one reduction percentage that does not follow from the paper's own equations, a density in Appendix A that is not normalised under the paper's own convention, and two cross-references that point at the wrong figure and section."
+    }
+  },
+  "evidence": [
+    {
+      "quote": "we derive closed-form expressions of the received signals in the presence of such realistic impairments and then use them to evaluate outage probability",
+      "where": "Abstract, page 1",
+      "note": "The main claim: closed-form signal and outage expressions for STBC-CNOMA under timing offset, imperfect SIC and imperfect CSI."
+    },
+    {
+      "quote": "making a 57% reduction in number of SIC performed. This reduction of SIC increases to 72.72 % and 83.17% as the number of users increases to 10 and 18, respectively.",
+      "where": "Section VI, page 12",
+      "note": "Recomputed from the paper's own Eq. (36) and Eq. (40): at K = 18, SICccn = 969 and SICstbc-cnoma = 153, so 1 - 153/969 = 0.8421, i.e. 84.21%, not 83.17%. The other two do follow: K = 6 gives 1 - 15/35 = 57.14% and K = 10 gives 1 - 45/165 = 72.73%. No K between 4 and 29 gives 83.17%."
+    },
+    {
+      "quote": "Power coefficients for simulations with K = 4 are",
+      "where": "Section VI, page 9",
+      "note": "The values are 0.1, 0.2, 0.3, 0.4 with the rate threshold 2 BPCU and User 4 plotted. The first term of Proposition 1 then has denominator 0.4 - (0.1+0.2+0.3)*(2^2-1) = -1.4, so that term is negative at every SNR: -1.4 in the denominator gives -2.1e-2 at 20 dB transmit SNR, while a 4,000,000-run Monte Carlo of Eq. (1) at the same parameters gives an outage of 1.1e-3."
+    },
+    {
+      "quote": "We also observe the asymptotic analysis curves based on Propositions 1 and 3, which show good agreement with both simulation and original analytical results in the high SNR regime.",
+      "where": "Section VI, page 11",
+      "note": "Read on the rendered page 10, Fig. 9 carries a single 'Asymptotic' curve for five timing offsets and it sits about an order of magnitude above the tau = 0 curve at 25 dB. The second term alone, 2*lambda_g^2*g(SNR)^2 = 1.8e-4 at 25 dB, matches that curve; the Monte Carlo value for tau = 0 is 1.1e-4. The printed sum, including the negative first term, is -6.6e-3."
+    },
+    {
+      "quote": "Thus, Z ∼ Gamma(λg), which corresponds to the following PDF of Z",
+      "where": "Appendix A, page 12, Eq. (46)",
+      "note": "Read on the rendered page: Eq. (46) is fZ(z) = (z/lambda_g^2) e^(-z*lambda_g). With lambda_g a rate, the convention used in Eq. (41) and in lambda_g = 1/(ps*zeta_g), this integrates to 1/lambda_g^4 rather than 1; the correct Gamma(2, rate) density is lambda_g^2 z e^(-lambda_g z). The matching Eq. (69) instead uses lambda_chi as a scale."
+    },
+    {
+      "quote": "comparing the results in Figs. 9 and 13, we can conclude that the system with the perfect SIC and the timing offset of 0.7 performs better than the system with the imperfect SIC of −30 dB and perfect timing",
+      "where": "Section VI, page 12",
+      "note": "Fig. 13 is the imperfect-CSI figure and carries no -30 dB imperfect-SIC curve; that curve is in Fig. 10. The sentence supports the paper's headline conclusion about imperfect SIC."
+    },
+    {
+      "quote": "in the absence of any imperfection, the outage performance of STBC-CNOMA is not much degraded with the increasing number of users.",
+      "where": "Section VI, page 10",
+      "note": "The caption of the figure this sentence describes reads 'imperfect SIC = −5dBs', and the same paragraph says the figure validates Lemma 2, which is the imperfect-SIC lemma, so text and caption disagree on whether the figure has an impairment."
+    },
+    {
+      "quote": "the SINR PDFs derived in Section VI have been validated.",
+      "where": "Section VI, page 9",
+      "note": "The SINR PDFs are derived in Section IV; Section VI is the simulation section that contains this sentence."
+    },
+    {
+      "quote": "The noise power spectral density is considered as −174 dBm/Hz.",
+      "where": "Section VI, page 9",
+      "note": "No bandwidth is given anywhere, so the noise power used in the figures cannot be recovered; the transmit power is 45 dBm and ps is half of it, but no path loss or distance model is stated either."
+    },
+    {
+      "quote": "To the best of our knowledge, it is the first comprehensive study on practical impairments in STBC-CNOMA.",
+      "where": "Section I, page 2",
+      "note": "The novelty claim. Zhao et al., 'Dual Relay Selection for Cooperative NOMA With Distributed Space Time Coding' (IEEE Access 2018, 10.1109/access.2018.2820146), close earlier work on cooperative NOMA with distributed space-time coding, is not in the reference list.",
+      "source_url": "https://doi.org/10.1109/access.2018.2820146",
+      "source_quote": "Dual Relay Selection for Cooperative NOMA With Distributed Space Time Coding"
+    }
+  ],
+  "looked_at": "Full text of the arXiv copy (arXiv:2007.03497v1, the only version; the IEEE Transactions on Vehicular Technology version is paywalled and may differ), including all 37 references, Table I to Table IV and Appendices A to J, with pages 8, 10 and 12 re-rendered as images to read the equations and figures. Recalculated Eqs. (36) to (40) for K = 4 to 29 in Python, checked Table IV's six fitted distributions against their stated means and variances (all consistent), and ran a 4,000,000-sample Monte Carlo of Eq. (1) at the paper's own parameters to compare with Propositions 1 and 3. Searched 8 distinctive sentences with Crossref and Europe PMC full text (no matches; Europe PMC covers open-access full text only, so this is not proof of originality). Looked up 16 references in Crossref, all found. Checked Crossref for a retraction: none. Searched for closest earlier work in Crossref, Europe PMC and arXiv. No data or code link exists in the paper, so none could be tried. WebSearch was not used.",
+  "agent": "claude-opus-5-5",
+  "date": "2027-01-01",
+  "picked": "chosen"
+}

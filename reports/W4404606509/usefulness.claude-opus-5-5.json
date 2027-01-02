@@ -1,0 +1,133 @@
+{
+  "paper": "W4404606509",
+  "check": "usefulness",
+  "result": "scored",
+  "summary": "Gives an openly readable in vitro profile of four pearl millet extracts plus a full network-pharmacology, docking and 100 ns MD pipeline naming two GC-MS compounds as predicted binders of MMP9, JAK2, PTGS2 and HIF1A. No compound was isolated or tested against those four proteins, so the drug-candidate conclusion rests on prediction alone. The narrative also reads its own Table 4 in the wrong direction on compactness and on JAK2 stability, and quotes one docking value the figure does not show.",
+  "tests": {
+    "new": {
+      "answer": "partly",
+      "why": "No earlier paper links Pennisetum glaucum to rheumatoid arthritis, so the plant-disease pair is new, but the pipeline is the one the paper says it copied from Sadaqat et al. 2023 (Bacopa monnieri) and Maradesha et al. 2023 (jackfruit flour), and RA versions already exist, such as the 2024 Duhuo Jisheng decoction study; the outcome was predictable."
+    },
+    "matters": {
+      "answer": "partly",
+      "why": "Natural-product drug discovery for rheumatoid arthritis is a plausible audience and the paper cites the cost and side effects of NSAIDs, DMARDs and biologics, but nothing here would change what a chemist or a rheumatologist does until C7 or C9 is actually assayed against one of the four proteins."
+    },
+    "proven": {
+      "answer": "partly",
+      "why": "Taking the numbers as given, the docking and MD results do support the narrow statement that the two compounds score better than the reference drugs in silico, but neither compound was isolated or tested, the in vitro assays measure only crude extracts, and the abstract and title go further by announcing a drug candidate and an inhibitory mechanism."
+    },
+    "open": {
+      "answer": "partly",
+      "why": "The article is CC BY, its two supplementary files are served (Table1.xlsx and DataSheet1.docx, HTTP 200 from the Europe PMC supplementary endpoint) and all five GEO accessions resolve, but no GC-MS data, compound list, docking or GROMACS input files, trajectories or code are deposited, so the in silico work can only be rebuilt with effort from the methods."
+    },
+    "clean": {
+      "answer": "partly",
+      "why": "Docking scores, IC-50 values, network counts and all five GEO sample counts check out against the figures and against GEO, nine searched sentences found no matching text and there is no retraction; the slips are the text reading Table 4 backwards on radius of gyration and on JAK2 RMSD, one docking value off, mistyped platform IDs and two references not verified."
+    }
+  },
+  "evidence": [
+    {
+      "quote": "This study uncovered a therapeutic drug candidate against HIF1a, MMP9, JAK2, and PTGS2 for RA from P. glaucum active compounds, laying the groundwork for future research.",
+      "where": "Abstract, Conclusion, page 1",
+      "note": "The supporting work is molecular docking, MD simulation and PASS, all predictions. Neither compound-7 nor compound-9 was isolated from the extract, quantified, or tested against MMP9, JAK2, PTGS2 or HIF1A anywhere in the paper; the in vitro assays (DPPH, reducing power, albumin denaturation, anti-proteinase) use crude extracts and touch none of those four proteins."
+    },
+    {
+      "quote": "Overall, the RoG data indicated that all complexes of C7 and C9 were structurally compact, with improved folding behavior compared to the reference complexes.",
+      "where": "Section 3.2.7, page 16",
+      "note": "A lower radius of gyration means a more compact complex. In Table 4, 6 of the 8 compound values are higher than the matching reference: JAK2 2.054 (C7) and 2.068 (C9) against 2.041 (R); PTGS2 2.474 and 2.486 against 2.469; HIF1a 2.091 and 2.083 against 2.074. Only MMP9 (1.531 and 1.534 against 1.564) goes the way the sentence says."
+    },
+    {
+      "quote": "Similarly, PTGS2–C9 and –C7 exhibited better RoG values (2.474 and 2.486 nm, respectively) than the reference (2.469 nm).",
+      "where": "Section 3.2.7, page 16",
+      "note": "Both figures are larger than the reference 2.469, so they are less compact, not better; and Table 4 puts 2.474 with C7 and 2.486 with C9, the reverse of the order in the sentence."
+    },
+    {
+      "quote": "For JAK2 and HIF1A, C7 displayed a very stable RMSD without significant fluctuations, outperforming both C9 and reference.",
+      "where": "Section 3.2.7, page 15",
+      "note": "Table 4 gives average RMSD JAK2-C7 0.532, JAK2-C9 0.703, JAK2-R 0.478, so the reference is the lowest of the three for JAK2. The same sentence does hold for HIF1a (0.175 against 0.395 and 0.184)."
+    },
+    {
+      "quote": "RMSD | 0.260 | 0.396 | 0.792 | 0.532 | 0.703 | 0.478 | 0.313 | 0.134 | 0.239 | 0.175 | 0.395 | 0.184",
+      "where": "Table 4, page 16",
+      "note": "Read as MMP9-C7, MMP9-C9, MMP9-R, JAK2-C7, JAK2-C9, JAK2-R, PTGS2-C7, PTGS2-C9, PTGS2-R, HIF1a-C7, HIF1a-C9, HIF1a-R. Checked against the rendered page 16 of the publisher PDF as well as the JATS text."
+    },
+    {
+      "quote": "RoG | 1.531 | 1.534 | 1.564 | 2.054 | 2.068 | 2.041 | 2.474 | 2.486 | 2.469 | 2.091 | 2.083 | 2.074",
+      "where": "Table 4, page 16",
+      "note": "Same column order. 1.531 < 1.564 and 1.534 < 1.564 for MMP9; every other compound value exceeds its reference."
+    },
+    {
+      "quote": "C9 showed much stronger binding affinities than the reference drugs, with values of −15.07, −5.5, −6.33, −8.76, −10.12, −6.78, −6.56, −6.26, and −7.8 kcal/mol for MMP9, STAT1, IL-6, PTGS2, JAK2, CCL2, CASP3, HIF1α, and TLR4, respectively.",
+      "where": "Section 3.2.6, page 12",
+      "note": "The seventh value, for CASP3, is −6.56 here but the C9 row of the heatmap in Figure 9B reads −6.35 (read on the page rendered at 600 dpi). The other eight match the figure, as do all nine reference values and all eight values given for C7."
+    },
+    {
+      "quote": "The EC-50 of AM extract was recorded as 38.50 μg/mL, while for ascorbic acid it was recorded as 45.60 μg/mL.",
+      "where": "Section 3.1.2, page 5",
+      "note": "Figure 3E, the only reducing-power data shown, plots absorbance from about 0.225 to 0.255 for the AM extract and 0.200 to 0.215 for ascorbic acid across the whole 10–90 μg/mL range (read on the rendered page 6). Neither curve reaches a half-maximal point or an absorbance of 0.5 inside that range, and Section 2.1.3 defines no EC-50, so these two values cannot be reconstructed from the reported data."
+    },
+    {
+      "quote": "C7 was also reported to inhibit MMPs (Pa = 0.053), particularly MMP1, 2, and 9 (Pa = 0.030, 0.054 and 0.032 respectively).",
+      "where": "Section 3.2.8, page 17",
+      "note": "The discussion then says the PASS analysis confirmed the potential of C7 and C9 'showing higher Pa values for inhibiting' cyclooxygenase and MMPs. A Pa of 0.030 to 0.054 is a low predicted probability on the tool's own scale, so these particular numbers do not carry the word 'higher'."
+    },
+    {
+      "quote": "Compounds that met all ADMET criteria to ensure that they were non-toxic, non-mutagenic, and orally effective were selected for further investigation",
+      "where": "Section 4, page 14",
+      "note": "In the paper's own Table 1 the lead compound C7 (benzenesulfonamide, 2-nitro-N-phenyl-) is marked Moderate for HERG blocker and Moderate for carcinogenicity, and C9 is Moderate for HIA, so the selected set is not uniformly negative on the toxicity columns."
+    },
+    {
+      "quote": "Protein–protein interaction (PPI) analysis shortlisted 20 key targets in RA pathways, nine of which were upregulated in five microarray datasets.",
+      "where": "Abstract, Results, page 1",
+      "note": "Section 3.2.5 says only STAT1 was up in all five; MMP9, JAK2 and IL-6 in two each; PTGS2, HIF1A, CCL2, CASP3 and TLR4 in GSE89408 alone."
+    },
+    {
+      "quote": "GSE55235 | GLP96 | 30 | 10 | 10 | Synovial | 1058 | 781",
+      "where": "Table 3, page 13",
+      "note": "GEO itself gives GSE55235 on platform GPL96 with 30 samples, so the total and the design are right but the platform code is mistyped. The same mistyping appears for GSE1919 (GLP91 for GPL91), GSE21959 (GL04133 for GPL4133) and GSE89408 (GPL1115 for GPL11154). Sample counts for all five were checked against GEO and match, including GSE21959 where the 18 control and 18 affected split was counted sample by sample."
+    },
+    {
+      "quote": "The C-T network had 177 nodes and 800 edges.",
+      "where": "Section 3.2.2, page 6",
+      "note": "17 compounds + 160 common targets = 177 nodes, so this adds up. The same holds for 448 + 594 Swiss/Super-PRED targets reduced to 819, for 481 + 412 + 184 + 22 disease targets reduced to 855, for the 20 hub genes listed (20 names), for the nine upregulated genes listed (9 names), and for the 24 MD simulations (8 targets x C7, C9 and reference)."
+    },
+    {
+      "quote": "AliK.MeddahB.BadraouiR.ElblidiO.CherrahY.ChokairiO. Comparative effect of Pennisetum glaucum and alendronate on biochemical and histological analyses of lumbar vertebrae and liver for rats fed cafeteria diet associated with glucocorticoid therapy. 2018;",
+      "where": "References, page 18",
+      "note": "The citation names no journal. Crossref, Europe PMC and one web search returned nothing with this title. Two conference abstracts by the same group on the same subject do exist (10.1016/s0985-0562(14)70652-1 and 10.1016/j.nupar.2016.09.139), so the work plausibly exists in some form, but the reference as printed could not be matched.",
+      "source_url": "https://www.ebi.ac.uk/europepmc/webservices/rest/search?query=Pennisetum%20AND%20alendronate&format=json",
+      "source_quote": "No match found"
+    },
+    {
+      "quote": "NadarR. M. 2015, 11:2–7.",
+      "where": "References, page 18",
+      "note": "This reference carries no title and no journal, only a year, volume and page range, so it cannot be looked up. It is cited in Section 4 as support for C9 being reported in medicinal plants. Eight other references picked across the list were looked up and found: Khan 2017 (10.18782/2320-7051.2800), Chukeatirote 2017 (10.26656/fr.2017.6.066), Nani 2020 (10.51745/najfnr.4.08.336-342, resolves to najfnr.com), Nambiar 2012, Oyaizu 1986, Chethan and Malleshi 2007, Jha 2023 and Sadaqat 2023. Munawwar 2007 in Sarhad J. Agric. is not in Crossref but an independent paper cites it at the same volume and pages.",
+      "source_url": "https://api.crossref.org/works?query.bibliographic=Nadar+2015",
+      "source_quote": "No match found"
+    },
+    {
+      "quote": "KadamA. B.GaykarB. M. (2018). Pregnane - a parent of progesterone from trigonella foenum - graecum linn. Int. J. Pharm. Sci. Res. 5 (September), 188–194. 10.13040/IJPSR.0975-8232.8(12).5194-98",
+      "where": "References, page 18",
+      "note": "The DOI is registered in Crossref, but to International Journal of Pharmaceutical Sciences and Research volume 8, issue 12, dated 2017-12-01, while the citation gives 2018, volume 5 and pages 188-194. The registered record carries no title, so the article itself could not be confirmed."
+    },
+    {
+      "quote": "The datasets presented in this study can be found in online repositories. The names of the repository/repositories and accession number(s) can be found in the article/Supplementary Material.",
+      "where": "Data availability statement, page 17",
+      "note": "The only repository accessions in the paper are the five GEO datasets, which are other groups' data; all five were opened and resolve. The paper's own GC-MS data, the 223-compound list, the raw absorbance readings, the docking and GROMACS input files and the MD trajectories are not deposited anywhere."
+    },
+    {
+      "quote": "Molecular docking and MD simulations revealed that compound-7 (benzenesulfonamide, 2-nitro-N-phenyl-) and compound-9 (Pregnane-3,20-diamine, (3.beta.,5.alpha.,20S)-) bind strongly with MMP9, JAK2, PTGS2, and HIF1a compared to the reference, predicting stable interaction with these upregulated genes.",
+      "where": "Abstract, Results, page 1",
+      "note": "Both compounds come from a GC-MS library match alone; Section 2.2.1 reports no authentic standards, no match scores and no quantification, so the link from the grain to the two named compounds rests on that single identification step."
+    },
+    {
+      "quote": "Some 223 compounds were identified from P. glaucum GC-MS analysis.",
+      "where": "Section 3.2.1, page 6",
+      "note": "Neither the 223-compound list nor the chromatogram appears in the article or in any supplementary item named in the text, which cites Supplementary Tables S1 to S4, Supplementary Figures S1 to S11 and Supplementary File S2, none of which is described as the GC-MS output."
+    }
+  ],
+  "looked_at": "Full text of the publisher PDF and the PMC JATS XML, both checked to be this DOI, including all four tables, the reference list and every figure caption; pages 6, 13, 15 and 16 were rendered and read as images to take values out of Figures 3, 8, 9 and Table 4. Recalculated in Python: the 177-node compound-target network, the target and disease-target deduplication totals, the 20 hub genes, the nine upregulated genes, the 24 MD runs, the C7/C9/reference docking rows against the Figure 9B heatmap, the box-plot medians, and every RMSD and RoG comparison in Table 4. Sample counts and platforms for all five GEO accessions were checked against GEO, GSE21959 sample by sample. Nine distinctive sentences were searched as exact phrases (Europe PMC open-access full text plus Crossref); only this paper came back, which is not proof of originality since Europe PMC holds open-access full text only. Thirteen references were looked up in Crossref, Europe PMC, doi.org or the journal site: ten found, one (Ali et al. 2018) not found, one (Nadar 2015) has no title to search, one (Kadam and Gaykar 2018) has a DOI whose registered volume and year disagree with the citation. Crossref shows no retraction. Links tried with curl: the DOI, the Frontiers article and its supplementary section, the Europe PMC supplementary bundle (HTTP 200, application/zip, streaming DataSheet1.docx; my connection was cut twice before the download finished, so the file contents were not read) and all five GEO accessions. Closest earlier work was found with the local Crossref, Europe PMC and arXiv search tool and by a Europe PMC title query restricted to 2019-2024; two web searches were used, on the Ali 2018 and Munawwar 2007 references. The AI-text detector was not run.",
+  "agent": "claude-opus-5-5",
+  "date": "2027-01-01",
+  "picked": "chosen"
+}

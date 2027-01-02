@@ -1,0 +1,69 @@
+{
+  "paper": "W4312043168",
+  "check": "usefulness",
+  "result": "scored",
+  "summary": "Gives the first micro-milling dataset for Inconel 600: an L9 Taguchi study of cutting speed, feed, depth of cut and dry/wet/cryogenic cooling against surface roughness, burr width and height and flank wear, with every response value printed and twelve validation runs. Cryogenic cooling gives the lowest roughness (28.69% contribution) and the lowest wear (26.52%). Tool life itself is never measured, nothing is shared for download, and the burr-width ANOVA in Table 10 cannot be reproduced from the data in Table 7.",
+  "tests": {
+    "new": { "answer": "partly", "why": "There is no earlier micro-milling data for Inconel 600, but the design, the responses and the headline result repeat the group's own Ti-6Al-4V study (10.1177/0954405414564409) and cryogenic work on Inconel 718 (10.1016/j.wear.2017.01.031) and on micro-milled Ti-6Al-4V (10.1016/j.procir.2018.08.219) with the alloy swapped, and the paper marks each finding as already reported elsewhere." },
+    "matters": { "answer": "partly", "why": "Shops micro-milling Inconel 600 aero parts (exhaust liners, lock wires and turbine seals are named) could use the parameter window, but no practitioner need is cited, and the window comes from one workpiece, one tool type and a 10 mm cut, with the roughness differences only a few nanometres wide." },
+    "proven": { "answer": "partly", "why": "The roughness and wear ANOVA reproduce exactly from the printed data and the validation runs confirm the direction, but the abstract's claim of highest tool life rests on flank wear read once after a 10 mm cut, with no wear limit, no wear-against-time curve and no tool-life test anywhere in the paper." },
+    "open": { "answer": "partly", "why": "No data or code is deposited and the statement defers availability, so there is nothing to download; the complete L9 and validation response values are printed in Tables 7 and 14, and the machine, tool, coolant pressures and flow rates are specified well enough for another lab to repeat the runs." },
+    "clean": { "answer": "partly", "why": "Eleven references were confirmed by DOI, there is no retraction, and eight sentences searched match only this paper; but Table 10 cannot be reproduced from Table 7, Table 6 gives a minimum depth of cut of 0.025 micron where its own formula gives 25 micron, and the text's 28.77% disagrees with the 28.26% in the table and the conclusions." }
+  },
+  "evidence": [
+    {
+      "quote": "Analysis of Variance (ANOVA) revealed that the best surface roughness values can be achieved under cryogenic machining condition with an overall contribution ratio of 28.69%. It was also revealed that cryogenic cooling resulted in the highest tool life with the contribution ratio of cooling conditions at 26.52%.",
+      "where": "Abstract",
+      "note": "Both figures reproduce exactly from Table 7: cooling sum of squares 0.000481 of 0.001677 total for roughness (28.68%) and 453.7 of 1710.5 for wear (26.52%)."
+    },
+    {
+      "quote": "Flank face tool wear progression was measured from the magnified images that were taken near the cutting tool edge radius of micro tools, before and after the machining process.",
+      "where": "Section 2.7 Tool Wear",
+      "note": "Wear is read once, before and after one slot; with Table 3 giving a cutting length of 10 mm, no tool-life criterion or wear-against-length curve exists to support the abstract's tool life claim."
+    },
+    {
+      "quote": "Cutting length (mm) 10 mm",
+      "where": "Table 3, Experimental conditions",
+      "note": "Each of the 9 tests cuts one 10 mm slot, so every reported wear value (10.49 to 39.67 micron) is wear after 10 mm of cutting."
+    },
+    {
+      "quote": "0.0055 88.3915 117.629 29.7705 33.7165 16.2065",
+      "where": "Table 7, test 9 (Vc 125, feed 4, depth 60, dry)",
+      "note": "Factor sums of squares in Tables 8, 9, 11, 12 and 13 equal exactly twice the between-level sums of squares of the Table 7 averages, as two runs per test requires. Table 10 does not: from Table 7 they come to Vc 634.5, feed 25,978.4, depth 12,366.8, cooling 690.2, against the printed 383.9, 20,939.3, 8938.4 and 405.3. Putting 142.629 in place of 117.629 returns all four printed values to the digit."
+    },
+    {
+      "quote": "Feed (micron/tth) 2 20,939.3 20,939.3 10,469.7 98.36 0.000 66.21%",
+      "where": "Table 10, Analysis of variance burr width down milling",
+      "note": "The 66.21% quoted in Section 3.3 and in the conclusions comes from this row. Recomputed from the Table 7 column it is 25,978.4 of about 40,600, near 64%, and the table's total of 31,624.9 is smaller than the 39,670 the four factors alone require."
+    },
+    {
+      "quote": "Minimum ap 0.5 × 0.05 0.025 µm",
+      "where": "Table 6, Process parameters",
+      "note": "0.5 mm x 0.05 = 0.025 mm = 25 micron. The row below gives 0.5 x 0.25 = 125 micron, so the minimum is stated a thousand times too small, and the depths actually used (30 to 90 micron) sit inside 25 to 125 micron."
+    },
+    {
+      "quote": "The next significant factor is the depth of cut, with contribution ratios of 21.7% and 28.77%, respectively.",
+      "where": "Section 3.3 Burr Formation",
+      "note": "Table 10 and the conclusions both give 28.26% for the depth of cut in the burr width down milling case, and 8938.4 of 31,624.9 is 28.26%."
+    },
+    {
+      "quote": "the total number of experiments (16) stands at well below the 81 test runs required for a full factorial experimentation",
+      "where": "Section 2.3 Design of Experiments",
+      "note": "Nine tests run twice is 18 observations, which is what the ANOVA total of 17 degrees of freedom with 9 for error requires; with the 7 repeated validation tests also run twice the count is 32, not 16."
+    },
+    {
+      "quote": "The data of this research are being used for further extended research and can be made available in due course.",
+      "where": "Data Availability Statement",
+      "note": "No data, code or repository link appears anywhere in the paper, and there is no supplementary material, so there was no link to try."
+    },
+    {
+      "quote": "This phenomena has also been reported by Jaffery et al. in his investigation into the micro milling of Ti-6Al-4V alloy [62].",
+      "where": "Section 3.3 Burr Formation",
+      "note": "Reference 62 is the same group's Ti-6Al-4V study (10.1177/0954405414564409), confirmed in Crossref; the feed and burr result, the coolant and roughness result and the cryogenic wear result are each attributed to earlier work in the text."
+    }
+  ],
+  "looked_at": "Full JATS text from PMC, all 14 tables and all 73 references. Recomputed all six ANOVA tables from Table 7 in Python, every contribution ratio against its sum of squares, all six main effects plots, and all 12 validation averages from their two runs. Eight sentences searched in Europe PMC full text, which holds open-access text only, so no hit there is not proof a passage is original. Eleven references confirmed by DOI in Crossref and one by title; retraction checked in Crossref and Europe PMC. No data or code link exists to try; the MDPI PDF returned 403 to this machine, so the PMC full text was read instead. No web search calls were used.",
+  "agent": "claude-opus-5-5",
+  "date": "2027-01-01",
+  "picked": "chosen"
+}

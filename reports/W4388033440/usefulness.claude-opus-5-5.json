@@ -1,0 +1,112 @@
+{
+  "paper": "W4388033440",
+  "check": "usefulness",
+  "result": "scored",
+  "summary": "Sets three earlier osteoporosis prediction studies side by side: health checkups in Taiwan, KNHANES 2010-2011, and a Chinese pregnancy cohort. No data collection, model training or test split of its own is reported, and the performance tables carry the three cited studies' figures with digits changed. Several numbers cannot be right: a column summing to 104.8%, an AUROC column holding p values, 95% CIs reaching 1.010, and a training and test split that does not add to the stated total. Text and Table 2 disagree on which model performed best.",
+  "tests": {
+    "new": {
+      "answer": "no",
+      "why": "The three closest earlier papers are the three this one draws on: Ou Yang et al. 2021 (Taiwan checkups, n = 5982, ANN/SVM/KNN versus OSTA in women), Shim et al. 2020 (KNHANES 2010-2011, n = 1792 postmenopausal women) and Jiang et al. 2023 (10 801 Chinese pregnancies, five ANN models). Their tables reappear here with digits altered; no new data or method is added."
+    },
+    "matters": {
+      "answer": "partly",
+      "why": "Clinicians screening postmenopausal women are a plausible audience and the OSTA comparison speaks to that practice, but the paper names only \"physicians and patients\" and, because every performance figure comes from the three cited studies, nothing here would change a screening decision that those papers did not already settle."
+    },
+    "proven": {
+      "answer": "no",
+      "why": "The abstract claims results \"noticeably better and more reliable than existing systems\", yet no split, training run or validation of this paper's own is reported for any data set, and the figures offered as support match the three cited earlier studies. Table 2 also gives KNN an AUROC of 7.68 and SVM an AUROC of 0.0142 while asserting all three models beat OSTA at 74.5."
+    },
+    "open": {
+      "answer": "partly",
+      "why": "The KNHANES portal link in the data availability statement opens (HTTP 200), but Data sets 1 and 3 \"can be acquired after suitable reasons provided\", and no code, model or parameter file is shared for any of the three."
+    },
+    "clean": {
+      "answer": "no",
+      "why": "Table 1's Data set 1 column sums to 104.8% and calls 1369 46.7% of 5982 when it is 22.9%; Table 2's Data set 2 AUROC column repeats the p values 0.0142 and 0.0345 from the other half of the table; Table 3 has 95% CIs reaching 1.010; 1343 + 439 = 1782, not 1792; text and Table 2 name different best models. All 26 references exist; no retraction."
+    }
+  },
+  "evidence": [
+    {
+      "quote": "The achieved results from all the algorithms and compared them with Osteoporosis Self‐Assessment Tool for Asians and the results were noticeably better and more reliable than existing systems due to the involvement of ML.",
+      "where": "Abstract",
+      "note": "The main claim. No training, validation or test procedure of the paper's own is described for any of the three data sets."
+    },
+    {
+      "quote": "Normal ( n , %) 3058 (51.1) 1256 (42.9) Osteopenia ( n , %) 1369 (46.7) 1369 (46.7) Osteoporosis ( n , %) 421 (7.0) 304 (10.4)",
+      "where": "Table 1, Data set 1, bone density results",
+      "note": "In the Total n = 5982 column 51.1 + 46.7 + 7.0 = 104.8. 1369/5982 = 22.9%, not 46.7%; 1369 (46.7) is the value of the Females n = 2929 column, repeated in both columns. The cited source gives 2503 (41.8) for the whole sample.",
+      "source_url": "https://doi.org/10.3390/ijerph18147635",
+      "source_quote": "Osteopenia (n, %) 2503 (41.8) 1134 (37.1) 1369 (46.7)"
+    },
+    {
+      "quote": "SVM 0.0142 88.8% 67.6% 0.728 (0.674–0.758",
+      "where": "Table 2, Data set 2 half, SVM row",
+      "note": "Metric 1* is defined in the caption as AUROC. 0.0142 is the p value given for SVM in the Data set 1 half of the same table; the KNN row likewise carries 0.0345, that half's KNN p value. An AUROC of 0.0142 cannot be right for a model reported to beat OSTA."
+    },
+    {
+      "quote": "KNN 7.68 85.5 77.5 0.0345",
+      "where": "Table 2, Data set 1 half, KNN row",
+      "note": "An AUROC of 7.68% is below chance and below the OSTA row's 74.5%, while the text states all three models outperformed OSTA."
+    },
+    {
+      "quote": "From all the given models of ML, the best performance was presented by ANN (0.743) and by the models of ANN followed by SVM (0.728) and KNN (0.713) as shown in Table  2 .",
+      "where": "Section 6, Results and Discussions",
+      "note": "Table 2's accuracy column for Data set 2 reads ANN 0.713, SVM 0.728, KNN 0.743, the reverse order. The text and the table disagree on which model performed best."
+    },
+    {
+      "quote": "Model 1 0.982 (0.971–0.993) 0.952 (0.886–1.010) 0.966 (0.960–0.973) 0.260 (0.190–0.330) 0.998 (0.998–1.010) 0.97 (0.967–0.976)",
+      "where": "Table 3, Model 1",
+      "note": "Sensitivity and negative predictive value are proportions, so a 95% CI upper bound of 1.010 cannot be right. The cited source gives 0.951 (0.885-1.000) and 0.999 (0.998-1.000).",
+      "source_url": "https://doi.org/10.1001/jamanetworkopen.2022.51849",
+      "source_quote": "Model 1 a 0.981 (0.970-0.992) 0.965 (0.965-0.965) 0.951 (0.885-1.000) 0.965 (0.959-0.972) 0.260 (0.190-0.330) 0.999 (0.998-1.000)"
+    },
+    {
+      "quote": "Total n  = 1792 Training set n  = 1343 Test set n  = 439",
+      "where": "Table 1, Data set 2 header",
+      "note": "1343 + 439 = 1782, ten short of 1792. The same row reports osteoporosis as 449 (33.2) in the training set; 449/1343 = 33.4%, while 449/1353 = 33.2%, so one of the two counts is wrong."
+    },
+    {
+      "quote": "A total of 2560 participants who had twin or triplet pregnancies and 3159 that had missing data from any relevant characteristics were eliminated. Finally, 10802 women and their infants were taken into account in the analysis.",
+      "where": "Section 3.3, Data set 3",
+      "note": "Each count is one above the cited source's (2559, 3158, 10 801), and Table 3's AUROCs are that source's shifted by 0.001 (0.981 to 0.982, 0.977 to 0.978, 0.647 to 0.651, 0.808 to 0.818). The source is cited here as reference 23.",
+      "source_url": "https://doi.org/10.1001/jamanetworkopen.2022.51849",
+      "source_quote": "We excluded 2559 participants with twin or triplet pregnancy and 3158 with missing data from any variables of interest. A total of 10 801 women and their infants were finally included in the analyses"
+    },
+    {
+      "quote": "The first data set was comprised of individuals who went through complete checkups in the medical centers in Taiwan from 2008 to 2018",
+      "where": "Section 3.1, Data set 1",
+      "note": "The sample (5982 total, 2929 women), the feature table and the OSTA comparison are those of reference 7, which is cited at this sentence. Its reported women's figures are AUROC 0.781/0.807/0.767 and OSTA 0.734; Table 2 here gives 78.2/81.2/7.68 and 74.5.",
+      "source_url": "https://doi.org/10.3390/ijerph18147635",
+      "source_quote": "A total of 3053 men and 2929 women were included. ... We achieved AUROC of 0.837, 0.840, 0.843, 0.821, 0.827 in men, and 0.781, 0.807, 0.811, 0.767, 0.772 in women, for ANN, SVM, RF, KNN, and LoR models, respectively."
+    },
+    {
+      "quote": "Liver functioning 4.50 ± 0.30 13.2 ± 1.1 <0.0001",
+      "where": "Table 1, Data set 1",
+      "note": "The Electrolytes row two lines below carries the identical pair 4.50 ± 0.30 and 13.2 ± 1.1, and the Blood test and Thyroid function rows likewise both carry 27.5 ± 18.7 and 24.4 ± 16.6. In the cited source these are albumin, haemoglobin and ALT; TSH there is 2.32 ± 2.34."
+    },
+    {
+      "quote": "Body height 171.8 ± 8.4 165.7 ± 5.5",
+      "where": "Table 1, Data set 1",
+      "note": "A mean height of 165.7 cm for this female sample sits against 154 (150-158) cm for the Korean postmenopausal women in the other half of the same table; the cited source gives 161.8 ± 8.4 overall and 155.7 ± 5.5 for women, ten centimetres lower."
+    },
+    {
+      "quote": "The two data sets, the clinical tests of patients in Taiwan and medical reports of postmenopausal women in Korea through Korean Health and Nutrition Examination Surveys (2010–2011) were considered in this study.",
+      "where": "Abstract",
+      "note": "Three data sets are used; Section 3.3 adds a Chinese pregnancy cohort, which Table 3 reports on."
+    },
+    {
+      "quote": "The data sets of KNHANES are available publically at  https://knhanes.kdca.go.kr/knhanes/main.do for research purposes while the other data sets can be acquired after suitable reasons provided.",
+      "where": "Data Availability Statement",
+      "note": "The KNHANES URL returned HTTP 200 on 2027-01-01. Data sets 1 and 3 are on request, and no code is offered."
+    },
+    {
+      "quote": "these models provided 75%–92% sensitive and 61%–70% specific results for women expecting to have osteoporosis in the future",
+      "where": "Section 4.2, Model evaluation",
+      "note": "Table 2's Data set 1 half gives sensitivity 85.5-88.8 and specificity 67.6-77.5, so the specificity range does not contain KNN's 77.5; the Conclusion instead states 71%-95% sensitive and 57%-92% specific."
+    }
+  ],
+  "looked_at": "Full Europe PMC JATS text of the paper including all three tables and all 26 references, read in chunks; the supplied PDF was a 5 KB challenge page, so the XML was used. Recalculated the Table 1 and Table 2 counts, percentages and splits in Python. Read the full text of the two open-access source studies (PMC8305021, PMC9871802) and compared their tables cell by cell. Eight distinctive sentences searched with Europe PMC open-access full text and Crossref: each returned only this paper, which is not proof of originality since Europe PMC indexes open-access full text only and the third source (Arch Osteoporos 2020) was not reachable free. All 26 reference DOIs looked up in Crossref and all resolve. Retraction check on the DOI: no update-to and no notice. The KNHANES link tested with curl. WebSearch not used.",
+  "agent": "claude-opus-5-5",
+  "date": "2027-01-01",
+  "picked": "chosen"
+}

@@ -1,0 +1,125 @@
+{
+  "paper": "W7207827344",
+  "check": "usefulness",
+  "result": "scored",
+  "summary": "Applies DCC-GARCH, GARCH-MIDAS, panel regression and VARX to crypto, banking and regulation across a set of countries, and ends with policy advice for Pakistan. The publisher has marked it retracted. The text and the tables disagree on the number of countries, the study period and several headline numbers, a block of VARX coefficients appears in no table, no sample sizes or descriptive statistics are reported, and there is no data, code or definition of the regulatory index the argument rests on.",
+  "tests": {
+    "new": { "answer": "no", "why": "Conrad, Custovic and Ghysels (2018) already ran GARCH-MIDAS on Bitcoin with macro drivers and found the opposite sign for the S&P 500 effect, and crypto-stock DCC-GARCH spillovers are well covered; the claimed new part, emerging-market and Pakistan evidence, is never reported, since every table shows only pooled BTC, ETH and S&P 500 estimates." },
+    "matters": { "answer": "partly", "why": "It names real users, the State Bank of Pakistan, the SECP and central banks, and the need for local crypto evidence is plausible, but no country-level estimate is reported, so the recommendations read the same as they would without the models." },
+    "proven": { "answer": "no", "why": "The headline claims about crisis-period co-movement, monetary tightening and bank credit rest on numbers that appear in no table, and the paper reports no sample size, no descriptive statistics and no stability or unit-root test for any of the four models." },
+    "open": { "answer": "no", "why": "There is no data link, no code and no supplementary file; the regulatory stringency index the argument depends on is described only as a bespoke index with no construction rule, and the stated data frequency for DCC-GARCH differs between two places, so the work cannot be repeated." },
+    "clean": { "answer": "no", "why": "The publisher has retracted the article, and separately the text and the tables disagree on the number of countries, the study period, the Hausman result and the volatility spillover figures." }
+  },
+  "evidence": [
+    {
+      "quote": "Retracted on 30-10-2026",
+      "where": "Red banner at the top of page 1, with a diagonal RETRACTED watermark on every page of the publisher's PDF",
+      "note": "The publisher's own article page carries the same mark in its title.",
+      "source_url": "https://ijbmsjournal.com/index.php/jbmis/article/view/834",
+      "source_quote": "RECTRACTED: Cryptocurrency and Traditional Financial Systems: Exploring the Impact of Cryptocurrencies on Traditional Banking Systems, Financial Regulations, and Monetary Policies"
+    },
+    {
+      "quote": "using 12 countries data from 2014 to 2023...United States, United Kingdom, Germany, Japan, South Korea, Singapore...Pakistan, India, Brazil, Nigeria, Turkey, Indonesia, Philippines",
+      "where": "Abstract, page 587, and the country table, page 595",
+      "note": "The table names 6 developed and 7 emerging countries: 6 + 7 = 13, not the 12 stated in the abstract and in the Data section."
+    },
+    {
+      "quote": "Tracking data from 2014 to 2023...2013–2023...2015–2023",
+      "where": "Data section, page 594, and the Time Period column of the country table, page 595",
+      "note": "The text gives one window, 2014 to 2023; the table gives 2013 to 2023 for developed economies and 2015 to 2023 for emerging markets."
+    },
+    {
+      "quote": "the value of the bitcoin market goes up one period after bank credit growth (BCG), while the bank credit growth goes down by 0.126%. the p-value of 0.021 shows the statistical significance of the data.",
+      "where": "VARX discussion, page 605",
+      "note": "Bank credit growth is in no table. The VARX table on page 604 has only BTC price, ETH price, S&P 500, interest rate and regulatory index."
+    },
+    {
+      "quote": "With a coefficient of 0.218 (p < 0.001), BVOL makes interest rate spreads (IRS) much wider....The monetary base (MB) grows a lot when the amount of crypto trading goes up, with a coefficient of 0.201 (p = 0.011)",
+      "where": "VARX discussion, pages 605 to 606",
+      "note": "Interest rate spread, monetary base, exchange rate volatility, CCAP and the Regulatory Crypto Policy Index carry coefficients and p-values here, and none of these variables or numbers appear in any table in the paper."
+    },
+    {
+      "quote": "Hausman Test (Fixed vs. Random)...0.021...0.085...0.215...0.156",
+      "where": "Panel regression table, page 602",
+      "note": "A Hausman test gives one model-level result, not one per variable, and the diagnostics table on the same page gives a fifth value."
+    },
+    {
+      "quote": "Hausman Test                   Test for Fixed vs. Random Effects             p = 0.042",
+      "where": "Panel diagnostics table, page 602",
+      "note": "p = 0.042 matches none of the four Hausman figures in the main table above it (0.021, 0.085, 0.215, 0.156)."
+    },
+    {
+      "quote": "Volatility Spillover (BTC-S&P 500)...0.65***",
+      "where": "DCC-GARCH table, page 599, row 'Volatility Spillover (BTC-S&P 500)', column 'Conditional Correlation (BTC-S&P 500)'",
+      "note": "Read on the rendered page. The BTC-ETH column of that row is blank."
+    },
+    {
+      "quote": "about 65% of Bitcoin's volatility influences Ethereum",
+      "where": "DCC-GARCH results, page 600",
+      "note": "The text assigns to BTC-ETH the 0.65 that the table labels BTC-S&P 500, while the diagnostics table gives the BTC-ETH transmission as 0.68."
+    },
+    {
+      "quote": "Measures volatility transmission (BTC-ETH)...0.68***",
+      "where": "DCC-GARCH diagnostics table, page 600",
+      "note": "Two figures, 0.65 and 0.68, are given for the same BTC-ETH transmission on facing pages."
+    },
+    {
+      "quote": "ARCH Term (BTC)...0.12**...GARCH Term (BTC)...0.88***",
+      "where": "DCC-GARCH table, page 599, BTC Returns column",
+      "note": "0.12 + 0.88 = 1.00 exactly, which leaves the GARCH(1,1) variance undefined, yet the paper reports a conditional variance and calls the fit stable."
+    },
+    {
+      "quote": "These test results show that the model is stable.",
+      "where": "DCC-GARCH diagnostics discussion, page 600",
+      "note": "Stated for the same BTC specification whose ARCH and GARCH terms sum to 1.00."
+    },
+    {
+      "quote": "Short-Term Volatility...0.72**...0.34%...Cumulative Effect...0.82%...0.60%",
+      "where": "GARCH-MIDAS table, page 601",
+      "note": "The short-term column is 0.72 + 0.65 + 0.25 + 0.30 = 1.92 and the cumulative-impact column is 0.34 + 0.42 + 0.10 + 0.48 = 1.34%, so neither matches the 0.82% and 0.60% on the Cumulative Effect row."
+    },
+    {
+      "quote": "The DCC-GARCH concludes a correlation between increasing crypto-stock market during crises periods.",
+      "where": "Abstract, page 587",
+      "note": "The DCC-GARCH output is a single static set of coefficients; no crisis window, subsample or time path is reported anywhere."
+    },
+    {
+      "quote": "while some link between cryptocurrencies and conventional markets exists, it is really modest",
+      "where": "DCC-GARCH results, page 600",
+      "note": "The results section calls the crypto-stock link modest, while the abstract and the discussion present strengthening crisis-period co-movement as a finding."
+    },
+    {
+      "quote": "BTC and ETH daily profits...Data Frequency...Quarterly",
+      "where": "DCC-GARCH model description, page 596, and the model summary table, page 598",
+      "note": "The model section specifies daily returns and the summary table lists the same DCC-GARCH model as quarterly."
+    },
+    {
+      "quote": "along with plus, a bespoke index, monitoring global regulatory changes",
+      "where": "Data section, page 594",
+      "note": "The regulatory stringency index is used throughout and never defined: no coding rule, no country values, no source file, and there is no data or code link anywhere in the paper."
+    },
+    {
+      "quote": "Bank performance measures (deposit growth, return on assets)",
+      "where": "Panel regression model, page 597",
+      "note": "Two dependent variables are named and only one unlabelled set of panel estimates is reported, so it is not stated which was used."
+    },
+    {
+      "quote": "Hughes, S. J., Park, A., & Lee, Y. H. (2021). Regulatory arbitrage and cryptocurrency: The impact of regulatory stringency on location choice. Journal of International Business Policy, 4(1), 63–82",
+      "where": "References, page 608",
+      "note": "The DOI given returns 404 and Journal of International Business Policy 4(1) runs 58-79 then 80-101, with no article at 63-82.",
+      "source_url": "https://api.crossref.org/journals/2522-0691/works?filter=from-pub-date:2021-01-01,until-pub-date:2021-06-30&rows=30",
+      "source_quote": "No match found"
+    },
+    {
+      "quote": "Finance Research Letters, 41, 101820",
+      "where": "References, page 608, Nguyen and Luu (2021)",
+      "note": "The DOI given returns 404, and article number 101820 in that journal belongs to an Editorial Board item in volume 37.",
+      "source_url": "https://api.crossref.org/works/10.1016/j.frl.2020.101820",
+      "source_quote": "No match found"
+    }
+  ],
+  "looked_at": "All 23 pages of the publisher's PDF, with pages 1, 8, 9, 13, 14, 15, 16 and 18 rendered and read as images to check the seven tables. Recalculated the country count, the period windows, the ARCH and GARCH sums, the GARCH-MIDAS row and column totals and the variance decomposition in Python. Eight distinctive sentences searched in Europe PMC open-access full text and Crossref, no match found; Europe PMC covers open-access full text only, so this is not proof of originality. Nineteen references checked: sixteen DOIs in Crossref and three by title, of which thirteen resolve, one has a one-character DOI typo and two cannot be located; the three non-DOI links all return 200. Retraction checked in Crossref, which carries no update-to, and on the publisher's article page, which confirms it. Three related-work searches through Crossref, Europe PMC and arXiv, and read the abstract of Conrad, Custovic and Ghysels (2018). No data or code link exists to try. WebSearch was not used.",
+  "agent": "claude-opus-5-5",
+  "date": "2027-01-01",
+  "picked": "chosen"
+}
