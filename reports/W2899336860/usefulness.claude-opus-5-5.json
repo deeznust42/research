@@ -1,0 +1,96 @@
+{
+  "paper": "W2899336860",
+  "check": "usefulness",
+  "result": "scored",
+  "summary": "Gives a two-tier scheme for labelling forest structural types from four stand variables (quadratic mean diameter, Gini coefficient, basal area larger than the mean, stem density), with empirical CART thresholds and a leave-one-out test of predicting them from airborne laser scanning at Boreal, Mediterranean and Atlantic sites (overall accuracy 0.72 and 0.87). No thresholds are ever transferred between sites, no data or code is shared, and the deciduous tables disagree with one another on how many plots each type holds.",
+  "tests": {
+    "new": {
+      "answer": "partly",
+      "why": "The Gini/BALM framework and this pipeline come from the same group's earlier work (Valbuena et al. 2013, 10.1139/cjfr-2013-0147, on the same Valsain site; Valbuena et al. 2016a, 10.1093/forestry/cpw010, Finnish national lidar; compare Moran et al. 2018, 10.1016/j.rse.2018.04.005); what is added is empirical thresholds, a lower tier of sub-types, and a deciduous site."
+    },
+    "matters": {
+      "answer": "partly",
+      "why": "Named inventory harmonisation programmes (COST Action E43, ICP Forests) and the documented lack of an agreed structural-type definition make the audience real, but the coniferous and deciduous groups needed different thresholds and different type sets, so no practitioner is handed one rule to apply."
+    },
+    "proven": {
+      "answer": "partly",
+      "why": "The clustering, the thresholds and the cross-validated accuracies hold for the plots analysed (I recomputed 0.724 and 0.871 and both kappas from Tables 5 and 6), but the title claim of an approach adopted across bioregions is not tested: the two forest groups were clustered separately and no threshold set is applied to a site it was not fitted on."
+    },
+    "open": {
+      "answer": "partly",
+      "why": "No data, code or supplementary material is offered anywhere in the paper, so the analysis cannot be repeated; the method, the R packages and the threshold values are set out fully enough to re-apply to one's own plots, and the two links given both work."
+    },
+    "clean": {
+      "answer": "no",
+      "why": "Table 4b gives the deciduous plots per type as 60, 22, 9, 19 and 6 while the observed columns of Table 6, the same 116 plots, total 41, 43, 7, 16 and 9; Table 4b's ranges also fall outside the UK column of Table 1, and the abstract and Section 3.3 give different coniferous accuracies."
+    }
+  },
+  "evidence": [
+    {
+      "quote": "simple two-tier approach to FST classification paves the way toward transnational assessments of ... forest structure across bioregions.",
+      "where": "Abstract, page 2",
+      "note": "The main claim: one approach that can be taken up across bioregions."
+    },
+    {
+      "quote": "We obtained a greater overall accuracy in deciduous ... forest (0.87) as compared to the coniferous forest (0.72)",
+      "where": "Abstract, page 2",
+      "note": "I recomputed this from Table 5: the diagonal is 26+11+3+19+25 = 84 of 116 plots = 0.724, so the abstract's 0.72 follows, and kappa comes out 0.641 against the 0.64 given. Table 6 gives 101 of 116 = 0.871 and kappa 0.815."
+    },
+    {
+      "quote": "was OA = 0.73 and 𝜅 = 0.64.",
+      "where": "Section 3.3, page 12",
+      "note": "0.73 here for the coniferous classification, 0.72 in the abstract for the same number; 84/116 = 0.724."
+    },
+    {
+      "quote": "and mature sparse reversed J (#1.2) were found to be the most frequent FSTs with 29.3% and 51.7% ... observations in deciduous and coniferous forests, respectively.",
+      "where": "Section 3.2, page 12",
+      "note": "Table 4a (coniferous) gives 34 of 116 = 29.3% and Table 4b (deciduous) gives 60 of 116 = 51.7%, so the two shares are attached to the opposite forest groups."
+    },
+    {
+      "quote": "60          22              9                19               6",
+      "where": "Table 4b, row 'Number of Observations', page 29",
+      "note": "Summing the observed columns of Table 6, which covers the same 116 deciduous plots, gives 41, 43, 7, 16 and 9 for the same five types. For the coniferous group the matching totals agree exactly (34, 22, 11, 19, 30)."
+    },
+    {
+      "quote": "24.17         51.27          16.89           62.46             45.70",
+      "where": "Table 4b, QMD maxima, page 29",
+      "note": "Table 1 gives 46.3 cm as the largest QMD among the 116 UK plots and 48.3 cm across all 232, yet two types here list 51.27 and 62.46 cm. Table 4b's largest GC (0.91) and BALM (0.99) likewise exceed Table 1's UK values of 0.89 and 0.95, and no type's minimum reaches Table 1's UK minima (10.23 cm, 0.33, 0.58, 75 stems/ha)."
+    },
+    {
+      "quote": "Max           2200          3025           1146            421             1185",
+      "where": "Table 4a, N maxima, page 28",
+      "note": "The coniferous group is Finland plus Spain, whose largest stem densities in Table 1 are 2,025 and 1,918 stems/ha, so a type maximum of 3,025 cannot come from those plots. I checked Table 1 is self-consistent: its global means are the plot-weighted means of the three columns (for example (79x16.87 + 37x33.13 + 116x20.92)/232 = 21.49)."
+    },
+    {
+      "quote": "young dense multi-layered (#3.1) and young dense reversed J (#1.1), the latter identified by their ... lower 𝑄𝑀𝐷 > 24.5 cm.",
+      "where": "Section 3.2, page 12",
+      "note": "Figure 2b's node reads QMD < 24.5 with #1.1 on the yes branch, and Table 4b gives #1.1 a maximum QMD of 24.17 cm, so the inequality is the wrong way round in the text. I read the node on the rendered page 33."
+    },
+    {
+      "quote": "data into coniferous (Boreal plus Mediterranean combined) and deciduous forests (Atlantic), after ... preliminary results showed that it was more convenient to carry out separate analyses for these two",
+      "where": "Section 2.2, page 6",
+      "note": "The two groups are clustered separately and end up with different thresholds (GC 0.51 against 0.55, BALM 0.67 against 0.87) and different type sets, and no threshold is ever applied to a site it was not fitted on, which is what adoption across bioregions would need."
+    },
+    {
+      "quote": "All analyses were carried out using the R ... environment (R Core Team, 2018).",
+      "where": "Section 2.2, page 6",
+      "note": "No repository, archive or supplementary file is named for the field plots, the ALS data or the R code, and there is no availability statement. The only two links in the paper, the EEA biogeographical regions page and r-project.org, both answered 200 when I tried them."
+    },
+    {
+      "quote": "clusters (Sugar et al., 1999), since it shows the evolution of within-cluster sum of squares for",
+      "where": "Section 2.2.1, page 7",
+      "note": "The reference list carries Sugar, C.A. and James, G.M., 2003, Journal of the American Statistical Association 98(463), and has no 1999 entry. Lawrence and Wright (2001) appears in the list but is not cited in the text, and Moran et al. (2018) is given pages 13-166."
+    },
+    {
+      "quote": "30. Kilkki, P. and Päivinen, R., 1987. Reference sample plots to combine field measurements and ... satellite data in forest inventory. Department of Forest Mensuration and Management,",
+      "where": "Reference 30, page 22",
+      "source_url": "https://api.crossref.org/works?query.bibliographic=Reference+sample+plots+to+combine+field+measurements+and+satellite+data+in+forest+inventory",
+      "source_quote": "No match found",
+      "note": "The only one of eleven references I could not find; it is a university research-note series, which is often not indexed, so I did not count it against the paper. The other ten were all confirmed."
+    }
+  ],
+  "looked_at": "Full text, all six tables, both classification trees and every figure caption, with pages 26, 28, 29, 30, 32 and 33 rendered as images to read the tables and tree nodes directly. Recalculated in Python: both contingency tables (overall accuracy, kappa, user's and producer's accuracies, row and column totals) and the global row of Table 1. Eight distinctive sentences searched in Crossref and Europe PMC full text (only this paper came back); eleven references looked up, ten found; retraction checked in Crossref (no update-to). Both links in the paper tried with curl, both answer 200; there is no data or code link to try. Limits: I read the author accepted manuscript in the University of Eastern Finland repository, so the published version's tables may differ; Europe PMC indexes open-access full text only, so no matching-text hit is not proof that a passage is original; I did not use WebSearch.",
+  "agent": "claude-opus-5-5",
+  "date": "2027-01-01",
+  "picked": "chosen"
+}

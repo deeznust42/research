@@ -1,0 +1,86 @@
+{
+  "paper": "W3170370989",
+  "check": "usefulness",
+  "result": "scored",
+  "summary": "An NS-3 study of four clustering schemes, a Q-learning-style route update and four one- and two-UAV flight patterns for a post-disaster D2D network; the trajectory comparison is the added part and its percentages all recompute. Nothing is shared, and the carrier frequency, transmit power, bandwidth and noise power its own equations need are never given. The energy-efficiency values are labelled bps/J but are kilobytes per joule, the abstract's 42% gain appears nowhere in the body, and Equation (16) and Algorithm 1 weight the old value differently.",
+  "tests": {
+    "new": {
+      "answer": "partly",
+      "why": "The learning part follows the cost function of Kiani et al. 2015 (reference [51], 10.1155/2015/618072), and the clustering comparison extends the authors' own RAEE 2019 paper (reference [16]); Tata and Kadoch's 2014 D2D multipath routing for public safety (10.1109/ict-dm.2014.6918583) is not cited. The four fixed one- and two-UAV sweep patterns are the added piece and still tell you something."
+    },
+    "matters": {
+      "answer": "yes",
+      "why": "First responders and the designers of D2D public-safety networks are the named users, the need is documented by the cited survey of public safety communication after terrorist attacks (reference [3], 10.1016/j.phycom.2020.101109) and by the NATO SPS grant G5482 that funded the work, and the trajectory comparison is a concrete deployment choice for them."
+    },
+    "proven": {
+      "answer": "partly",
+      "why": "Taken as given, the simulations do support clustering beating Dijkstra on energy efficiency and two UAVs beating one. But no number of runs, seeds or spread is reported anywhere, differences as small as 2% are presented as findings, there is no comparison with any existing learning-based routing protocol despite the title, and the abstract's headline 42% is not the 45% or 29% the text reports."
+    },
+    "open": {
+      "answer": "partly",
+      "why": "Nothing is shared: the availability statement is 'Not applicable', there is no code, no topology file and no result data, and the single URL in the paper no longer resolves. Table 3 lists 19 parameters so an approximate rebuild is possible, but the carrier frequency, transmit power, bandwidth and noise power that Equations (1), (2) and (7) need are never given."
+    },
+    "clean": {
+      "answer": "partly",
+      "why": "Twelve references were looked up and all exist, there is no retraction, nine searched sentences turned up nothing elsewhere, and every percentage in Section 4.2 recomputes from the bar values. But the energy-efficiency values are labelled bps/J while they are kilobytes per joule, the abstract's 42% is 45% and 29% in the text, and Equation (16) and Algorithm 1 weight the old value differently."
+    }
+  },
+  "evidence": [
+    {
+      "quote": "The results showed an improvement of approximately 42% in EE of the clustering scheme when compared with non-clustering schemes.",
+      "where": "Abstract, page 1",
+      "note": "Main claim. The string 42 does not appear again anywhere in the paper."
+    },
+    {
+      "quote": "The clustering-K mean has a 29 and 45% higher EE as compared to clustering-energy and Dijkstra without UAV.",
+      "where": "Section 4, page 13",
+      "note": "The only energy-efficiency gains of clustering over non-clustering in the body are 29% and 45%, neither of which is the abstract's approximately 42%."
+    },
+    {
+      "quote": "Energy Efficeincy (bps/J)",
+      "where": "Figure 17d axis label, page 18",
+      "note": "The bars read 235.826 (TUOAO) and 5815.57 KB (Figure 17a), and residual energy is 25.0936 J (Figure 17c). 5815.57 / 235.826 = 24.66 J, and 24.66 + 25.09 = 49.75 J, which is the energy 100 nodes drawing 0 to 1 J start with. The same sum gives 50.43, 49.39 and 49.96 J for TUOAS, TUSA and SU. So the quantity is kilobytes per joule, not bps/J: 5815.57 KB in 250 s is 190.6 kbps, which over 24.66 J is about 7,730 bps/J, not 235.8."
+    },
+    {
+      "quote": "The EE of TUSA and SU is 23% and 27% lower when compared to TUOAO.",
+      "where": "Section 4.2, page 18",
+      "note": "Recomputed from the bars: (235.826 - 181.788) / 235.826 = 22.9% and (235.826 - 172.288) / 235.826 = 26.9%. The throughput (2.0%, 15.4%, 20.5%), dead node (7.0%) and residual energy (6.2%) comparisons in the same paragraph also recompute correctly."
+    },
+    {
+      "quote": "This means an action is taken after looking at the old, current, and future rewards as shown in Algorithm 1.",
+      "where": "Section 3.3, page 10",
+      "note": "Equation (16) weights the previous value by (1 - gamma), while the update line inside Algorithm 1 on the same page weights it by (1 - V); gamma is 0.8 and V is 0.4 in Table 3, so the two give different updates. Read on the rendered page 10 because the equation and algorithm text come out garbled in the extracted text."
+    },
+    {
+      "quote": "Similar to [51], we use a linear functional approximation for the cost function.",
+      "where": "Section 3.3, page 9",
+      "note": "Reference [51] is Kiani et al., Efficient Intelligent Energy Routing Protocol in Wireless Sensor Networks, 2015, confirmed at 10.1155/2015/618072. The learning component is an adaptation of it rather than a new method.",
+      "source_url": "https://doi.org/10.1155/2015/618072",
+      "source_quote": "Efficient Intelligent Energy Routing Protocol in Wireless Sensor Networks"
+    },
+    {
+      "quote": "The results show an improvement of up to 15% at 10 s when compared with the underlying scheme.",
+      "where": "Section 4.1, page 15",
+      "note": "The gain is quoted at the single most favourable instant; on the rendered Figure 11 the two curves are close together by 250 s, and the distance-only and energy-only variants of the same cost function run below plain clustering-K mean for most of the run, which the text does not discuss."
+    },
+    {
+      "quote": "This topology is obtained after running NS-3-based simulations for several rounds.",
+      "where": "Section 4, page 11",
+      "note": "This is the only statement about repetition. No number of runs, random seeds, averaging or spread is given anywhere, yet differences as small as 2% between schemes are reported as results."
+    },
+    {
+      "quote": "where the path loss exponent is assumed to be 2, f c is the carrier frequency, nw is the number of walls (taken as 1)",
+      "where": "Section 2, page 5",
+      "note": "No value for the carrier frequency is given in Table 3 or anywhere else, and neither is the transmit power Pt, the bandwidth B or the noise power No that Equations (2) and (7) need. Table 3 instead lists ETx and ERx of 50 nJ/bit, which appear in none of the equations."
+    },
+    {
+      "quote": "Data Availability Statement: Not applicable.",
+      "where": "Back matter, page 20",
+      "note": "No simulation code, topology or result data is offered. The only URL in the paper, in reference [50] for the WINNER II channel model, is http://www.ero.dk/93F2FC5C-0C4B-4E44-8931-00A5B05A331B, and curl returns 'Could not resolve host: www.ero.dk'."
+    }
+  ],
+  "looked_at": "Full text of the 22-page PDF including all equations, Tables 1 to 3, all 19 figures and the reference list, with pages 10, 13, 15 and 16 rendered as images to read the equations, Algorithm 1 and the figure curves. Recalculated all eight percentage comparisons in Section 4.2 from the bar values in Figure 17, and derived the units of the energy-efficiency metric from throughput, residual energy and EE for all four UAV schemes. Searched nine distinctive sentences (seven returned only this paper in Europe PMC open-access full text, two returned nothing); looked up twelve references, all of which exist (reference [20] in the International Journal of Computer Applications was not searched, as that journal is not indexed); checked Crossref and Europe PMC for a retraction, none. Tried the one URL in the paper, which does not resolve, and searched for the closest earlier work with Crossref, Europe PMC and arXiv. Limits: Europe PMC indexes open-access full text only, so the sentence searches cannot show a passage is original, and no WebSearch was used.",
+  "agent": "claude-opus-5-5",
+  "date": "2027-01-01",
+  "picked": "chosen"
+}

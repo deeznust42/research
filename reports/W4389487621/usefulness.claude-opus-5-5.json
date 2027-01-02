@@ -1,0 +1,110 @@
+{
+  "paper": "W4389487621",
+  "check": "usefulness",
+  "result": "scored",
+  "summary": "Gives a finger-texture (LBP plus SVM) and finger-vein (AlexNet/VGG transfer learning) identification system fused by a Mamdani fuzzy inference system, run on the authors' 185-subject NIR hand-image database and on HKPU and UTFVP, with an intensity-optimization step. The headline 99.62% comes from the in-house database and is set against figures other papers reported on different databases; on the two public databases it reaches 92.95% and 86.32%. Images were duplicated and augmented before the 80/20 split, and several reported metrics do not match the paper's own formulas.",
+  "tests": {
+    "new": {
+      "answer": "no",
+      "why": "The closest earlier papers already do this: the authors' own Electronics 2020 work fuses a CNN finger-vein score with a second hand trait through a Fuzzy Inference System on the same NIRHI database, Kim et al. (Sensors 2018, 18, 2296) fuse two traits from one NIR finger image at score level, and Yang et al. published finger-vein plus finger-texture fusion in 2009."
+    },
+    "matters": {
+      "answer": "partly",
+      "why": "Finger-vein and multimodal biometrics researchers are a real audience the paper engages with, but no practitioner group's stated need is cited, and a 0.11-point accuracy gain measured on an in-house database that outsiders cannot download would not change what anyone does."
+    },
+    "proven": {
+      "answer": "no",
+      "why": "The main claim is superiority over published systems, but the 99.62% is measured on the authors' own database while the cited 99.51% and 99.50% come from other databases, so there is no common benchmark; on the two shared public databases the system reaches only 92.95% and 86.32%, and duplicated and augmented copies of the same source images sit in both the training and the test split."
+    },
+    "open": {
+      "answer": "no",
+      "why": "The only asset the paper offers, the NIRHI database, is available on request through a form that must be signed by the researcher and an institutional legal officer; no code is released, and no download link is given for any of the three databases."
+    },
+    "clean": {
+      "answer": "no",
+      "why": "Table 8 lists an F1 of 99.60% where its own precision 98.12% and recall 99.47% give 98.79%; Table 5's False Negative Rate for NIRHI is 5.07 x 10-4 where the paper's Equations (3) and (7) make it 1 - 0.9695 = 0.0305; and Section 4.2.1 gives Approach 1 accuracies for HKPU and UTFVP that are Table 5's Approach 2 values. Sixteen references were found and it is not retracted."
+    }
+  },
+  "evidence": [
+    {
+      "quote": "The proposed multimodal biometric system demonstrates a better overall identification accuracy of 99.62% in comparison with 99.51% and 99.50% reported in the recent state-of-the-art systems.",
+      "where": "Abstract",
+      "note": "This is the main claim. The 99.62% is from Table 7, measured on the authors' own NIRHI database; the 99.51% and 99.50% were reported by references 26 and 28 on different databases, so the three numbers do not come from a shared benchmark."
+    },
+    {
+      "quote": "Proposed in this article | 99.62% | 98.12% | 99.47% | 99.60%",
+      "where": "Table 8, Section 6.1",
+      "note": "F1 from the paper's Equation (4): 2 x 98.12 x 99.47 / (98.12 + 99.47) = 98.79, not 99.60. The same sum on the row above, 2 x 97 x 100 / 197 = 98.48, rounds to the 98% listed there, so the formula is the intended one."
+    },
+    {
+      "quote": "False Negative Rate | 1.56 × 10−3 | 0.0012 | 0.0026 | 5.07 × 10−4 | 0.0043 | 0.0065",
+      "where": "Table 5, NIRHI row, Section 4.2",
+      "note": "Equations (3) and (7) make FNR = 1 - Recall. The same table's NIRHI recalls are 95.29, 93.40, 91.13, 96.95, 96.57 and 95.86 percent, so these six cells should be 0.0471, 0.0660, 0.0887, 0.0305, 0.0343 and 0.0414. The identity holds exactly elsewhere in the same table: HKPU Approach 1 gives 0.1807 = 1 - 0.8193 and 0.1099 = 1 - 0.8901, and UTFVP Approach 1 gives 0.1988 = 1 - 0.8012 and 0.2088 = 1 - 0.7912."
+    },
+    {
+      "quote": "For the HKPU database, 89.68%, 92.53% and 90.04% identification accuracies were observed through the transfer learning of AlexNet, VGG16 and VGG19 respectively.",
+      "where": "Section 4.2.1, Approach 1",
+      "note": "Table 5 gives 81.93%, 89.01% and 87.65% for HKPU under Approach 1; 89.68, 92.53 and 90.04 are its Approach 2 values. Section 4.2.2 then repeats the same three numbers for Approach 2, and the UTFVP paragraphs of 4.2.1 and 4.2.2 likewise both give 83.79, 82.25 and 85.08 while Table 5 lists 78.79, 79.12 and 80.70 for Approach 1. As written, the text shows no gain from the intensity optimization that the first contribution and the conclusions claim."
+    },
+    {
+      "quote": "True Negative Rate | 99.75% | 99.49% | 99.17% | 100% | 100% | 100%",
+      "where": "Table 5, NIRHI row, Section 4.2",
+      "note": "Equations (5) and (6) make TNR = 1 - FPR. The NIRHI FPRs in the row above are 4.59 x 10-4, 8.90 x 10-3 and 5.60 x 10-3, giving 99.954%, 99.110% and 99.440% for Approach 1, not 99.75, 99.49 and 99.17. Nine of the eighteen cells of Table 5 break this identity, by up to 1.64 points (UTFVP VGG19 Approach 2), while every row of Tables 3 and 4 satisfies it."
+    },
+    {
+      "quote": "For subject numbers 1–105, there are 24 images per subject, whereas for subject numbers 106–156, there are 12 images per subject, which were duplicated to obtain 24 images per subject.",
+      "where": "Section 3.1.2, HKPU database",
+      "note": "Identical copies of the same image are put into the pool. The same is done for UTFVP in Section 3.3.2: 'UTFVP images were duplicated to have 24 images per subject.'"
+    },
+    {
+      "quote": "For all three databases, the database was divided into training and testing images with ratios of 0.8 and 0.2, respectively. MATLAB 2021a’s ‘splitEachLabel’ function was used for the division of the databases into training and test images.",
+      "where": "Section 4.2, Finger Vein Biometric",
+      "note": "The split is applied after Section 3.3.2 has duplicated images and expanded each one into 23 shifted, flipped and rotated copies (552 per subject for HKPU and UTFVP, 2400 per subject for NIRHI). Duplicates and transformed copies of the same source image therefore fall on both sides of the split, so the reported identification accuracies cannot be read as performance on unseen images."
+    },
+    {
+      "quote": "In the acquired databases [31,32,33], we already had Finger Vein images. Therefore, no further preprocessing was required before feeding the images into the Finger Texture classification algorithm.",
+      "where": "Section 3.2.1, Preprocessing",
+      "note": "For HKPU and UTFVP both branches are fed the same finger-vein images, so the HKPU and UTFVP columns of Table 7 fuse two classifiers over one image set rather than two modalities."
+    },
+    {
+      "quote": "Multimodal | 99.62% | 92.95% | 86.32% | 98.12% | 91.30% | 83.86% | 99.47% | 91.49% | 83.93%",
+      "where": "Table 7, Section 5.3",
+      "note": "On the two databases that other groups also use, the fused system reaches 92.95% (HKPU) and 86.32% (UTFVP), below every system listed in Table 8. Fusion also lowers precision on HKPU, from 92.53% for the finger-vein branch alone to 91.30%."
+    },
+    {
+      "quote": "NIRHI database is available on request. The format of requisition form may be found in [3].",
+      "where": "Data Availability Statement",
+      "source_url": "https://www.mdpi.com/2079-9292/9/11/1916",
+      "source_quote": "The dataset maintained may be provided if requested by submitting through email a scanned copy of the signed form attached in Appendix A . The form must be signed by the requesting research personnel, as well as the legal officer of the researcher’s institution.",
+      "note": "Followed the statement to reference 3 and read its On-Request Dataset section: the database needs a form countersigned by an institutional legal officer and emailed to the authors. No code is offered anywhere in the paper, and no URL is given for HKPU or UTFVP either."
+    },
+    {
+      "quote": "It may be deduced from [Table 4] that sample sizes of 24 images and 10 images per subject are optimal sample sizes for the HKPU and UTFVP databases, respectively, for the Finger Texture algorithm.",
+      "where": "Section 7, Conclusions",
+      "note": "Table 4 gives UTFVP accuracies of 62.88% at 12 images, 72.27% at 10 and 77.27% at 8, and Section 6.1 itself calls 77.273% the best UTFVP value, so the best sample size in the table is 8, not 10."
+    },
+    {
+      "quote": "In this acquired database [32,33], we found images for 110 subjects. For each subject, there are 24 images per subject.",
+      "where": "Section 3.1.3, UTFVP database",
+      "note": "Section 3.3.2 says 'Initially, per subject, the number of images was 24 and 12 for the HKPU and UTFVP databases, respectively', Section 4.1.3 says '12 images for each of the 110 subjects', and Table 4 uses UTFVP sample sizes of 12, 10 and 8, so the paper states both 24 and 12 native images per UTFVP subject."
+    },
+    {
+      "quote": "S. A. Haider et al. [3] proposed a multimodal biometric system based on intrinsic biometric modalities. They employed Finger Veins, Hand Geometry and Pulse Response as the modalities of focus.",
+      "where": "Section 2, Related Works",
+      "source_url": "https://doi.org/10.1145/1631272.1631444",
+      "source_quote": "Personal authentication using finger vein pattern and finger-dorsa texture fusion",
+      "note": "Reference 3 is the authors' own 2020 paper: same NIRHI database, same score-level fusion by a Fuzzy Inference System, with a CNN for finger veins. This paper swaps in LBP plus SVM finger texture. Fusing finger vein with finger texture was already published by Yang et al. in 2009 and again in 2014 (doi 10.1007/978-3-319-12484-1_30), and AlexNet transfer learning for finger veins by Fairuz et al. in 2018 (doi 10.1109/iccce.2018.8539256); none of the three is cited."
+    },
+    {
+      "quote": "We employed transfer learning using pre-trained AlexNet [34], VGG16 [35] and VGG19 [36] to obtain classification results for Finger Vein images.",
+      "where": "Section 3.3.3, Size Conversion and Transfer Learning",
+      "source_url": "https://doi.org/10.1007/s11263-015-0816-y",
+      "source_quote": "ImageNet Large Scale Visual Recognition Challenge",
+      "note": "Reference 36 is the ImageNet Large Scale Visual Recognition Challenge paper by Russakovsky et al., not a VGG19 paper; VGG19 is described in reference 35 (Simonyan and Zisserman) alongside VGG16. A small slip, listed here rather than under new."
+    }
+  ],
+  "looked_at": "Full JATS text from Europe PMC (PMC10748327) read end to end, all nine tables and Figures 3, 10 and 14 rendered as PNGs from MDPI and looked at. Recomputed in Python: F1 from precision and recall for all fifteen result rows of Tables 3 and 4 (all agree) and for Table 8; TNR against 1 - FPR and FNR against 1 - Recall for all eighteen cells of Table 5; the augmentation counts (23 x 24 = 552 and 4 x 600 = 2400, both agree). Eight distinctive sentences searched with Europe PMC open-access full text and Crossref: the only hit for each was this paper, which is not proof of originality, because Europe PMC indexes open-access full text only. Sixteen references resolved by DOI in Crossref, all sixteen found with matching titles and journals. Retraction checked through Crossref update-to and the PMC is-retracted flag: none. Three Crossref, Europe PMC and arXiv searches for the closest earlier work. The data statement was followed to the On-Request Dataset section of the 2020 Electronics paper, and the MDPI, HKPU and UTFVP pages were fetched with curl (all 200, but none is cited as a link in the paper). Limits: the downloaded PDF was a challenge page, so the publisher's typeset PDF was not read and figure values were taken from the rendered PNGs; the EER values Table 9 attributes to references 19 and 20 could not be verified, because Europe PMC would not return those full texts; no WebSearch calls were used.",
+  "agent": "claude-opus-5-5",
+  "date": "2027-01-01",
+  "picked": "chosen"
+}

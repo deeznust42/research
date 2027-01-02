@@ -1,0 +1,79 @@
+{
+  "paper": "W2944011800",
+  "check": "usefulness",
+  "result": "scored",
+  "summary": "Carries the standard graph-energy toolkit over to the inverse sum indeg (ISI) matrix: ISI energy formulas for cycles, complete, complete bipartite and star graphs and for duplication and double graphs, bounds specialised from earlier degree-based-energy work, a Coulson-type integral, and families of noncospectral equienergetic graphs. The formulas hold when recomputed. Theorem 3 (an integer ISI energy must be even) is contradicted by the paper's own Theorem 7 at K4, and the lower bound of Theorem 14 is larger than the same theorem's upper bound.",
+  "tests": {
+    "new": {
+      "answer": "partly",
+      "why": "Zangi et al. (2018) already defined the ISI matrix, its energy and the k-regular rule E_ISI = (k/2)E(G), from which Theorems 6, 7, 8 and Corollary 1 follow in a line; Theorems 12 and 15 instantiate general results of Das et al. (2018), and the equienergetic families mirror Ramane et al. (2004). The explicit formulas and the tree conjecture are still new."
+    },
+    "matters": {
+      "answer": "partly",
+      "why": "The plausible users are spectral and chemical graph theorists, who can use the closed formulas and the tree conjecture, but no group is named and the chemical payoff is only asserted: nothing in the paper links ISI energy to any measured molecular property."
+    },
+    "proven": {
+      "answer": "partly",
+      "why": "The formulas and the equienergetic constructions are correctly derived and match the eigenvalues I recomputed for C4-C10, Kn, Km,n, and the duplication and double graphs of P3. But two stated results are not carried by their proofs: Theorem 3's proof only shows E_ISI = 2(sum of positive S-eigenvalues), and Theorem 14's proof bounds (E_ISI)^2, not E_ISI."
+    },
+    "open": {
+      "answer": "na",
+      "why": "A pure theory paper with no data, code or materials; every proof is in the text. The only unreported item is the numerical testing behind Conjecture 1, which anyone can redo."
+    },
+    "clean": {
+      "answer": "no",
+      "why": "Theorem 3 says an integer ISI energy must be even, while Theorem 7 gives E_ISI(K4) = (4-1)^2 = 9, which I confirmed from the S-eigenvalues 4.5, -1.5, -1.5, -1.5; and Theorem 14's lower bound is 4.76 for K3, above both the true value 4 and that theorem's own upper bound 4.24. Ten-plus references checked and none shown missing, no retraction, eight sentences searched with no match."
+    }
+  },
+  "evidence": [
+    {
+      "quote": "We give ISI energy formula of some graph classes. We also obtain",
+      "where": "Abstract, page 1",
+      "note": "The main claim: formulas, bounds and equienergetic graphs. The formulas check out; one of the bounds does not."
+    },
+    {
+      "quote": "an integer then it must be an even positive integer.",
+      "where": "Theorem 3, Section II, page 2",
+      "note": "Theorem 7 of the same paper gives E_ISI(K4) = (4-1)^2 = 9, an odd integer. Computed directly: S(K4) = 1.5 A(K4), eigenvalues 4.5, -1.5, -1.5, -1.5, sum of absolute values 4.5 + 3 x 1.5 = 9."
+    },
+    {
+      "quote": "Theorem 7: EISI (Kn ) = (n − 1)2 .",
+      "where": "Theorem 7, Section III, page 3",
+      "note": "(n-1)^2 is odd for every even n: 9 for K4, 25 for K6. Theorem 8 likewise gives E_ISI(K3,3) = 2 x 9^(3/2)/6 = 9, confirmed from the eigenvalues 4.5, 0, 0, 0, 0, -4.5."
+    },
+    {
+      "quote": "n|2| n ≤ EISI (G) ≤ nQ,",
+      "where": "Theorem 14, Section IV, page 5",
+      "note": "Read on the rendered page as n|T|^(2/n) <= E_ISI(G) <= sqrt(nQ), T = det S(G). For K3: T = 2, Q = 6, so n|T|^(2/n) = 3 x 2^(2/3) = 4.76, above the theorem's own upper bound sqrt(18) = 4.24 and above E_ISI(K3) = 4. The proof ends at (E_ISI)^2 >= n|T|^(2/n), i.e. E_ISI >= sqrt(n)|T|^(1/n) = 2.18."
+    },
+    {
+      "quote": "τ2 (G) ≥ τ2 (P4 ) = 43 > 0",
+      "where": "Proof of Lemma 3, Section II, page 3",
+      "note": "Printed as 4/3 on the rendered page. S(P4) has off-diagonal weights 2/3, 1, 2/3 and eigenvalues 4/3, 1/3, -1/3, -4/3, so the second largest is 1/3; 4/3 is the largest. The lemma's conclusion still holds."
+    },
+    {
+      "quote": "Theorem 5 (Zangi et al. [26]): Suppose G is an n-vertex",
+      "where": "Section III, page 3",
+      "note": "The earlier rule E_ISI = (k/2)E(G) for k-regular graphs. Theorems 6 and 7 and Corollary 1 follow from it in a line, which is why the new test is only partly met."
+    },
+    {
+      "quote": "[11] R. Balakrishnan, ‘‘The energy of a graph,’’ Linear Algebra Appl., vol. 387,",
+      "where": "References, page 6",
+      "note": "The text reads 'In 1978, the energy of a simple graph is defined by Gutman [11]', but reference [11] is a 2004 paper by another author. The reference itself exists (10.1016/j.laa.2004.02.038)."
+    },
+    {
+      "quote": "Now we gave the following result based on numer-",
+      "where": "Section IV, page 5",
+      "note": "Conjecture 1 rests on numerical testing; no code or output is reported, though it is easy to redo."
+    },
+    {
+      "quote": "The energy of a graph has wide range of applications in",
+      "where": "Conclusion, Section VI, page 6",
+      "note": "The chemical payoff is asserted; no property of any molecule is predicted or measured from ISI energy in the paper."
+    }
+  ],
+  "looked_at": "Full text of the seven-page PDF, every theorem and proof, the figure and the reference list, with pages 3, 4 and 5 rendered as images to read fractions and exponents that pdftotext garbles. Recomputed S-eigenvalues and ISI energies in Python for K3, K4, K5, K3,3, K2,3, K3,4, K1,5, C4 to C10, P3, P4 and the duplication and 2-double graphs of P3, and compared them with Theorems 3, 6, 7, 8, 9, 10, 14, 15 and Remark 1. Searched eight distinctive sentences in Europe PMC open-access full text and Crossref: no match anywhere, but Europe PMC indexes open-access full text only, so that is not proof of originality. Looked up twelve references: seven confirmed in Crossref, Zangi et al. confirmed with one web search; Ramane et al. (Kragujevac J. Math. 26), Das and Elumalai (MATCH 77), Vukicevic (Croat. Chem. Acta 83) and Zhou and Trinajstic (Acta Chim. Slov. 57) are in journals Crossref does not index and their sites did not respond from this machine, so none is counted missing. Crossref update-to checked: no retraction. Found the authors' own arXiv preprint 1905.03948 of the same paper. Could not read Das et al. (Linear Algebra Appl. 554, paywalled), the Zangi et al. PDF or an MDPI follow-up paper: both were blocked from this machine.",
+  "agent": "claude-opus-5-5",
+  "date": "2027-01-01",
+  "picked": "chosen"
+}

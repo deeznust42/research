@@ -1,0 +1,86 @@
+{
+  "paper": "W2073799089",
+  "check": "usefulness",
+  "result": "scored",
+  "summary": "Simulates three CDS topology-construction protocols (CDS-Rule K, EECDS, A3) under static, dynamic and hybrid maintenance on five metrics, draws five design guidelines, and proposes CCDS. Useful point: rankings flip between construction and maintenance. But residual energy, one of the headline metrics, is reported two different ways: the text says A3 has the most under static maintenance while the conclusion says the opposite, and Fig. 3(b) and Fig. 6(b) give different curves for the same dynamic runs. No data, code or pseudocode is provided.",
+  "tests": {
+    "new": {
+      "answer": "partly",
+      "why": "The closest earlier papers cover much of it: the A3 paper (Globecom 2008, cited as [11]) compares A3 with EECDS and CDS-Rule-K, and Wightman and Labrador's LATINCOM 2009 paper (not cited) compares construction protocols under static and dynamic maintenance in the same simulator; the hybrid case and shared metrics still add a little."
+    },
+    "matters": {
+      "answer": "partly",
+      "why": "The audience is real and named in effect - people designing CDS-based topology control protocols for sensor networks - and the five guidelines plus the construction/maintenance ranking flip would change how such a protocol is evaluated. But the need is asserted rather than shown, prior comparative work already existed, and everything is one teaching simulator with no deployment or hardware link."
+    },
+    "proven": {
+      "answer": "partly",
+      "why": "The comparison is run and the claim that no protocol wins on all metrics is carried by the figures, but CCDS is said to perform 'considerably and consistently better' while its energy overhead in Fig. 6(c) is above A3 from 150 nodes on, and no spread is given for the 50 runs."
+    },
+    "open": {
+      "answer": "partly",
+      "why": "The paper contains no data, code or materials link to try - none at all - and the third-party Atarraya simulator's host (csee.usf.edu) did not resolve when tried. The simulation setup is specified well enough (600m x 600m, 42m range, 1 J per node, 50 runs, 10% energy threshold) to redo the baseline comparison with effort, but CCDS is prose only: no pseudocode, no timeout or wakeup-timer values."
+    },
+    "clean": {
+      "answer": "no",
+      "why": "Two places disagree on a main result: Section III says A3 has the most residual energy under static maintenance while the conclusion says EECDS and CDS-Rule K do, and dynamic-maintenance residual energy is drawn twice with different values and a flipped ranking in Fig. 3(b) and Fig. 6(b). Sixteen references exist, no retraction, no matching text found."
+    }
+  },
+  "evidence": [
+    {
+      "quote": "We show that CCDS provides considerably better performance than existing protocols in most operational scenarios.",
+      "where": "Abstract, page 1",
+      "note": "The paper's main claim about the new protocol."
+    },
+    {
+      "quote": "This process allows A3 protocol to have more residual energy when compared with EECDS and CDS-Rule K protocol as shown in Fig.3(a).",
+      "where": "Section III-C-2, page 5",
+      "note": "Static maintenance: A3 highest. Read off Fig. 3(a) on the rendered page: at 50 nodes A3 about 0.117, EECDS about 0.103, CDS-Rule K about 0.078; at 250 nodes 0.029, 0.021, 0.009."
+    },
+    {
+      "quote": "On the other hand, EECDS and CDS-Rule K, although consume higher energy than A3, achieve better residual levels that extend the overall network lifetime.",
+      "where": "Section VI Conclusion, page 8",
+      "note": "The opposite ranking to the sentence above, stated without limiting it to dynamic maintenance. The two statements cannot both hold for the static case."
+    },
+    {
+      "quote": "We evaluated the CCDS protocol with dynamic topology maintenance on the performance metrics defined earlier.",
+      "where": "Section V-B, page 8",
+      "note": "Same dynamic runs as Section III: Fig. 6(a), 6(c) and 6(d) repeat Figs. 1(b), 2(b) and 4(b) point for point. But residual energy differs: read on the rendered pages, at 250 nodes Fig. 3(b) gives CDS-Rule K about 0.031, A3 about 0.054, EECDS about 0.066, while Fig. 6(b) gives CDS-Rule K about 0.103, EECDS about 0.095, A3 about 0.066; at 50 nodes CDS-Rule K is 0.154 in Fig. 3(b) and 0.180 in Fig. 6(b). The values do not match Fig. 3(c) (hybrid) either."
+    },
+    {
+      "quote": "For CDS-Rule K, the number of messages starts decreasing with increase in the number of nodes as shown in Fig. 1(b).",
+      "where": "Section III-C-1, page 4",
+      "note": "Read on the rendered page, the CDS-Rule K curve in Fig. 1(b) rises from about 3x10^4 at 50 nodes to about 1.7x10^6 at 200 nodes and is flat at about 1.65x10^6 at 250; it does not decrease with node count."
+    },
+    {
+      "quote": "For instance, EECDS forms a maximal independent set and then nodes form a CDS which is more energy efficient than A3.",
+      "where": "Section IV, Guideline 2, page 6",
+      "note": "The conclusion states the reverse: 'A3 consumes less amount of energy due to its low message overhead', and Fig. 2(a)-(c) show A3 with the lower energy overhead in every maintenance mode."
+    },
+    {
+      "quote": "To the best of the authors’ knowledge, there are no existing studies on comparison of topology control protocols.",
+      "where": "Section II, page 2",
+      "note": "The paper's own reference [11] compares A3 with EECDS and CDS-Rule-K, and an earlier paper by those authors compares construction protocols under static and dynamic maintenance.",
+      "source_url": "https://doi.org/10.1109/latincom.2009.5305014",
+      "source_quote": "Topology maintenance: Extending the lifetime of wireless sensor networks"
+    },
+    {
+      "quote": "We demonstrate through simulations that CCDS performs considerably and consistently better than EECDS, A3 and CDS-Rule K protocols in most operational scenarios.",
+      "where": "Section I, page 2",
+      "note": "Read on the rendered page, Fig. 6(c) shows CCDS energy overhead above A3 at 150, 200 and 250 nodes (about 0.53 vs 0.53, 0.56 vs 0.48, 0.565 vs 0.50), so 'consistently better' is not what the figures show."
+    },
+    {
+      "quote": "Each reported result is averaged over 50 simulation runs and the data packet size equals 25 bytes with no packet loss at the data link layer.",
+      "where": "Section III-A, page 3",
+      "note": "No spread, error bars or intervals are reported anywhere for these 50 runs."
+    },
+    {
+      "quote": "Static\nDynamic\nHybrid\nCDS RuleK\n109.8456964",
+      "where": "Table I, page 5",
+      "note": "Convergence times are printed to ten significant figures for an average of 50 stochastic runs; CCDS in Table II is 3.344072933. Precision only, the comparison itself is consistent with the text."
+    }
+  ],
+  "looked_at": "Full 14-page accepted manuscript (City Research Online copy) read in chunks, plus both tables and all seven figures read as 300-600 dpi renderings of the PDF pages, since the figures hold no extractable numbers. Recalculated nothing numeric beyond cross-reading figure values, as the paper reports no sums or statistics. Nine distinctive sentences searched (Europe PMC open-access full text and Crossref): no match found, and Europe PMC covers open-access full text only, so this is not proof of originality. Sixteen of the eighteen references looked up in Crossref and all found ([13], a USC/ISI technical report, and nothing else, was not checked). Retraction checked through Crossref update-to: none. The paper gives no data or code link, so there was none to try; the Atarraya simulator host csee.usf.edu did not resolve and a SourceForge project page returned 404. Closest earlier work found with Crossref and two web searches; the abstracts of the A3 (Globecom 2008) and LATINCOM 2009 papers are paywalled and were read only through search records, so their exact content is second hand.",
+  "agent": "claude-opus-5-5",
+  "date": "2027-01-01",
+  "picked": "chosen"
+}

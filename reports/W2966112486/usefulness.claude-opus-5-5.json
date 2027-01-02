@@ -1,0 +1,89 @@
+{
+  "paper": "W2966112486",
+  "check": "usefulness",
+  "result": "scored",
+  "summary": "Applies the Sorce-Wald second-order gedanken experiment to the one five-dimensional charged rotating (minimally gauged supergravity) black hole, and reaches the expected result: the final inequality is a perfect square, so no over-extremalization under non-linear accretion. The extra claim that a singly rotating hole is safe at linear order when the particle's angular momentum beats its charge is not contained in the equation it is drawn from, and several displayed numbers do not follow from the paper's own formulas.",
+  "tests": {
+    "new": {
+      "answer": "partly",
+      "why": "Method and outcome are those of Sorce and Wald (Phys. Rev. D 96, 104014) and An et al. (Phys. Rev. D 97, 104007, five-dimensional Myers-Perry), with the metric swapped for the charged rotating supergravity solution, and the authors call the outcome expected; it does cover what the closest papers, Shaymatov et al. (Eur. Phys. J. C 79, 585) included, do not: charge with two rotations."
+    },
+    "matters": {
+      "answer": "partly",
+      "why": "The audience is the group redoing this gedanken experiment black hole by black hole, and the cited 2017-2020 stream of papers shows that line of work is active. But this is one more confirmation in that catalogue, and the single part that would change how anyone reads the problem, the charge-versus-rotation threshold, does not survive checking."
+    },
+    "proven": {
+      "answer": "partly",
+      "why": "The headline claim is carried: Eqs. (68) and (70) are written as perfect squares, so f(lambda) cannot go negative at second order. The abstract's second claim is not: Eq. (69) carries the particle's angular momentum and charge with the same sign, so it holds no threshold at which angular momentum beating charge protects the horizon, and only eight numerical values are offered for it."
+    },
+    "open": {
+      "answer": "partly",
+      "why": "It is a theory paper with no data and it says so, and the main derivation can be followed. But the coefficients N1 to N8 that Eq. (67) and the non-linear step rest on are never written down, and no notebook or code for the numerical evaluations is given, so those steps cannot be redone by a reader."
+    },
+    "clean": {
+      "answer": "no",
+      "why": "Eq. (38) does not follow from Eq. (37) (the sqrt(3)Q^2 term changes sign), the horizon potential in Eq. (47) disagrees with the paper's own Eq. (16) (0.5234 against 1.3228 at M=1, Q=0.5), alpha = 0.01 does not go with J = 0.322011 (Eq. (60) gives 0.092 there), and the eight quoted f(lambda) values do not follow from Eq. (69). Twelve references all exist; no retraction; no matching text found."
+    }
+  },
+  "evidence": [
+    {
+      "quote": "not be overspun under non-linear accretion and thereby respecting WCCC",
+      "where": "Abstract, page 1",
+      "note": "Main claim. It is carried by Eqs. (68) and (70), which are written as a squared bracket plus higher-order terms, so the quantity cannot be negative."
+    },
+    {
+      "quote": "single rotation WCCC is however also respected for linear accretion when angular momentum of ... accreting particle is greater than its charge",
+      "where": "Abstract, page 1",
+      "note": "Second claim. In Eq. (69) the particle terms enter as (3*pi*J*dJ + 4Q(2M+sqrt(3)Q)dQ) subtracted from alpha^2, so raising dJ at fixed dQ lowers f(lambda) just as raising dQ does; the expression holds no threshold in dJ versus dQ, only a dependence on the size of both."
+    },
+    {
+      "quote": "96M 2 δM < 54π (Jφ + Jψ ) (δJφ + δJψ ) + 72Q2 δM ... + 144M QδQ + 72 3 Q2 δQ ,",
+      "where": "Eq. (37), page 5 (read on the rendered page)",
+      "note": "Dividing this by 24(4M^2-3Q^2) gives the angular-momentum coefficient 9*pi*J/(4(4M^2-3Q^2)) printed in Eq. (38), but a charge coefficient 3(2MQ + sqrt(3)Q^2)/(4M^2-3Q^2), with a plus sign."
+    },
+    {
+      "quote": "3 2M Q − 3Q2",
+      "where": "Eqs. (38), (47), (48), (62), (63), (64) and (67), pages 5 to 8 (read on the rendered pages 5 and 9)",
+      "note": "Printed as 3(2MQ - sqrt(3)Q^2)/(4M^2-3Q^2), while Eq. (37) gives a plus. Eq. (16) of the same paper, evaluated on the metric (1) at an extremal state with M=1, Q=0.5 (mu=8M/3pi, q=4Q/sqrt(3)pi, r+^2=q), gives Phi+ = 1.32278, equal to 3(2MQ + sqrt(3)Q^2)/(4M^2-3Q^2) = 1.32278, not to 3(2MQ - sqrt(3)Q^2)/(4M^2-3Q^2) = 0.52337. The same check on Omega+ reproduces Eq. (46) exactly, at two parameter sets and for both equal and single rotation."
+    },
+    {
+      "quote": "Jφ + Jψ = 0.322011 for the given value α = 0.01",
+      "where": "Section IV C 1, page 9",
+      "note": "By Eq. (60) with M=1, Q=0.5, f(0) = 32 - 27*pi*(0.322011)^2 - 72*(0.25) - 24*sqrt(3)*(0.125) = 0.008459, so alpha = f(0)^(1/2) = 0.0920, not 0.01. Solving the same equation for alpha = 0.01 gives Jphi + Jpsi = 0.322164."
+    },
+    {
+      "quote": "for Q = 0.5, Jψ = 0.322011, δQ = 0.003, and α = ... 0.01 with λ = 0.1, we get f (λ) = −0.00048 < 0.",
+      "where": "Section IV D 1, page 9",
+      "note": "Eq. (69) with these numbers gives f = 0.01^2 - 1.96901*(4*0.5*(2+sqrt(3)*0.5)*0.003)*0.01*0.1 = +6.614e-05, not -0.00048. The sign cannot be repaired by rescaling the prefactor: the constant that would give -0.00048 here is 33.7, and it then gives f = -2.4e-06 for the next case, where the paper reports +0.000041."
+    },
+    {
+      "quote": "δQ = 0.003, δJψ = 0.0001, and α = 0.01 with ... λ = 0.1 leads to f (λ) = −0.0002445",
+      "where": "Section IV D 1, page 10",
+      "note": "Same Q, Jpsi, alpha, lambda and dQ as the case just above, with dJpsi raised from 0 to 0.0001. In Eq. (69) that term is subtracted, so f must fall by 1.96901*3*pi*0.322011*0.0001*0.01*0.1 = 6.0e-07; the two quoted values instead rise by 2.355e-04, more than twice alpha^2."
+    },
+    {
+      "quote": "single rotation for linear accretion obeys WCCC so long ... as δQ < δJψ, and the opposite is true for δQ ≥ δJψ",
+      "where": "Section IV D 1, page 10",
+      "note": "This threshold is read off the eight numerical values; Eq. (69), from which they are said to come, is linear in dJpsi and dQ with both coefficients of the same sign, and no values of its constants reproduce the eight numbers (solving for them from three of the cases returns a negative alpha^2)."
+    },
+    {
+      "quote": "Here the function Ni is related to the black hole param...eters in a complicated way.",
+      "where": "Section IV C 2, page 9",
+      "note": "N1 to N8 carry the whole second-order step in Eq. (67) and are never given, so that step cannot be checked or redone."
+    },
+    {
+      "quote": "This clearly shows f (λ) > 0 always.",
+      "where": "Section IV C 2, page 9",
+      "note": "Eq. (68), like Eq. (70), is a squared bracket plus higher-order terms, so positivity does follow; this is the part of the paper that is supported."
+    },
+    {
+      "quote": "through work [36] leading to the expected result that",
+      "where": "Section I, page 2",
+      "note": "The paper's own framing of the outcome as the expected one, which is why new is partly rather than yes."
+    }
+  ],
+  "looked_at": "Full text of the 11-page paper including every equation, both figures and the reference list, read in four chunks; pages 5, 9 and 10 also read as rendered images (pdftoppm) where the extracted text was garbled. Eqs. (3), (5), (7), (16), (36), (37), (38), (46), (47), (60), (66), (69) and (70) recomputed in Python, with the horizon potential and angular velocity checked directly against the metric (1) at two parameter sets and for both two rotations and single rotation. The published Eur. Phys. J. C version (SCOAP3 copy via INSPIRE) was compared with the arXiv text: the same equations and the same eight numbers appear in both. Eight distinctive sentences searched for matching text in Europe PMC full text and Crossref, no match (Europe PMC holds open-access full text only, so this is not proof of originality, and one Crossref call came back HTTP 429). Twelve references looked up in Crossref, all twelve found. Crossref update-to checked: no retraction. Closest earlier work searched in Crossref and arXiv and their abstracts read (Sorce and Wald 2017, An et al. 2018, Shaymatov et al. 2019 and 2020, Revelar and Vega 2017). No data or code to try: the published version states the manuscript has no associated data. No WebSearch calls used.",
+  "agent": "claude-opus-5-5",
+  "date": "2027-01-01",
+  "picked": "chosen"
+}

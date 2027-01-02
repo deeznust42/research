@@ -1,0 +1,101 @@
+{
+  "paper": "W2997477147",
+  "check": "usefulness",
+  "result": "scored",
+  "summary": "Gives closed-form thermodynamics and critical-point formulas for a Kerr-AdS black hole with a perfect fluid dark matter term, plus scalar quasinormal modes for the static case. Every equation and both tables reproduce exactly when recomputed. What is missing: the title promises a rotating black hole but the instability analysis drops rotation and the cosmological constant; one printed equation has a term with the wrong power of the horizon radius; and a stated divergence of the equation of state does not exist for the parameters plotted.",
+  "tests": {
+    "new": {
+      "answer": "partly",
+      "why": "The closest earlier papers are Xu, Hou, Wang, Liao (Adv. High Energy Phys. 2019, 2434390) on a static charged PFDM black hole, Xu, Hou, Wang (Class. Quantum Gravit. 35, 115003), which supplied the rotating metric, and Altamirano et al. (Galaxies 2, 89) on Kerr-AdS criticality; the rotating PFDM case is a first and adds analytic critical-point formulas, but the outcome was the expected one."
+    },
+    "matters": {
+      "answer": "partly",
+      "why": "Workers on black hole thermodynamics with dark matter backgrounds can reuse Eqs. (12)-(14) and the tables directly, and later papers do extend this line, but the paper motivates itself with galaxy rotation curves and gravitational wave detectors and never connects any of its numbers to either, so nobody outside that small theory group would act differently."
+    },
+    "proven": {
+      "answer": "partly",
+      "why": "The thermodynamic claims hold: recomputing Eq. (6) and Eq. (11) independently reproduces every critical value in Tables I and II, and subcritical isotherms really do oscillate. But the title says instability of a rotating black hole while the quasinormal mode section drops rotation and the cosmological constant, and no mode frequencies are tabulated, so that half cannot be checked."
+    },
+    "open": {
+      "answer": "partly",
+      "why": "The analytic results can be rebuilt from the paper alone, and recomputing them reproduced both tables, but no code is shared and the quasinormal frequencies behind Figs. 12-14 appear only as plots with no table of values, so that part would have to be regenerated from scratch."
+    },
+    "clean": {
+      "answer": "partly",
+      "why": "Small slips only: a term in Eq. (16) is missing a factor of the horizon radius, the captions of Figs. 6 and 7 swap the left and right panels, and a claimed divergence of the equation of state does not occur for the plotted parameters; all eighteen references looked up exist, the tables and the other equations recompute exactly, and there is no retraction."
+    }
+  },
+  "evidence": [
+    {
+      "quote": "We show that the black hole admits a first order phase transition and, both rotation and perfect fluid dark matter parameters have a significant impact on the critical quantities.",
+      "where": "Abstract, page 1",
+      "note": "Main claim. Solving dP/dr+ = 0 and d2P/dr+2 = 0 for Eq. (6) in Python reproduces Table I: for a = 0.01, alpha = 0.001 I get Tc = 3.4231 and Pc = 20.749 against the paper's 3.423 and 20.75. Isotherms at 0.8Tc and 0.9Tc fall, rise and fall again, while 1.1Tc and 1.2Tc are monotonic, so the van der Waals reading of Fig. 2 is correct."
+    },
+    {
+      "quote": "0.01 0.03102 3.098",
+      "where": "Table II left, page 6",
+      "note": "Recomputed from Eq. (11) two ways. Numerically: rc = 0.031022, Tc = 3.0984, Pc = 454.26. From the analytic Eqs. (12)-(14): rc = 0.0310217, Tc = 3.09836, Pc = 454.256. The paper gives 0.03102, 3.098, 454.2. All nine rows of Table II agree to the digits printed."
+    },
+    {
+      "quote": "-0.4 0.31008 0.31077 4.1530",
+      "where": "Table II right, page 6",
+      "note": "Eqs. (12)-(14) give rc = 0.310084, Tc = 0.310769, Pc = 4.153 for a = 0.1, Lambda = -0.4, matching the printed row exactly."
+    },
+    {
+      "quote": "0.005 0.02482 4.455",
+      "where": "Table I right, page 4",
+      "note": "Putting the paper's own rc and Tc back into Eq. (6) gives P = 32.5879 against the printed Pc = 32.58. Every row of Table I reproduces this way to four figures."
+    },
+    {
+      "quote": "Heat capacity and Gibbs free energy are given, respectively, as",
+      "where": "Section III, page 6, introducing Eqs. (15) and (16)",
+      "note": "Eq. (15) checks out exactly: at r+ = 0.31, a = 0.1, Lambda = -0.1, P = 4.4459 it gives -0.62822954 and T dS/dT at fixed alpha gives -0.62822954. Eq. (16) as printed has the middle numerator term (Lambda a^2/3 - 1) with no factor of r+, which cannot be added to a term in r+^3; with r+ restored it equals M - TS to eight figures (0.12460598 both ways), while as printed it gives -0.048066613. Read on the rendered page 6 of the arXiv PDF and page 6 of the published PDF, which print it the same way."
+    },
+    {
+      "quote": "one finds that its denominator can be vanished for some values of the event horizon radius (we called largest ones as r+d) ... we find that the pressure is negative for r+ < r+d, and therefore, we study the positive pressure region, r+ > r+d",
+      "where": "Section III, page 4",
+      "note": "The denominator of Eq. (6) is 4 pi T (r+^2 + a^2) + r+ + 3 r+^3 / a^2, a sum of terms that are all positive for r+ > 0 and T > 0, so it cannot vanish. Scanning r+ from 1e-4 to 0.3 at 0.8Tc, Tc and 1.2Tc for the three parameter sets plotted in Fig. 2, the pressure is positive throughout and the denominator never changes sign."
+    },
+    {
+      "quote": "In the ensuing computations, we shall ignore cosmological constant and the rotation for simplicity reasons.",
+      "where": "Section IV, page 8",
+      "note": "The title is about instability of a rotating black hole, and the only dynamical stability analysis in the paper is for the static metric of Eq. (17) with no rotation and no cosmological constant. The abstract is careful about this; the title is not."
+    },
+    {
+      "quote": "The dashed line corresponds to 10T (right panel) and 105 T (left panel)",
+      "where": "Caption of Fig. 6, page 7 (the same wording in Fig. 7)",
+      "note": "On the rendered page the left panel's legend reads 10T and the right panel's reads 10^5 T, so the caption has the two panels the wrong way round in both figures."
+    },
+    {
+      "quote": "ωI < 0 depicting that black hole configuration is stable after perturbation",
+      "where": "Section IV, page 10",
+      "note": "No table of quasinormal frequencies is given anywhere in the paper, so this and the b dependence in Fig. 12 can only be read off the plots."
+    },
+    {
+      "quote": "by dimensional analysis, we proposed another relation for the pressure",
+      "where": "Section V, page 12",
+      "note": "The second pressure of Eq. (10) is called ad hoc by the authors and no first law or conjugate volume is stated for it, but the swallow-tail free energy they show does support the van der Waals reading they claim for it, and Eqs. (12)-(16) all recompute correctly."
+    },
+    {
+      "quote": "Influence of perfect fluid dark matter on the thermodynamic behavior of Reissner-Nordstrom-AdS black hole is investigated in Ref. [34].",
+      "where": "Section III, page 4",
+      "note": "Ref. [34] is Xu, Hou, Wang and Liao, Adv. High Energy Phys. 2019, 2434390, the closest earlier paper for the thermodynamic half; it is cited and its result is described, so this paper's step is the move from the static charged case to the rotating one."
+    },
+    {
+      "quote": "This manuscript has no associated data or ... No publishable data is involved",
+      "where": "Data Availability Statement, published version, page 11",
+      "note": "There is no data or code link in the paper to try. The analytic side is fully rebuildable from the printed equations, which is how every number above was checked."
+    },
+    {
+      "quote": "we shall use the sixth order Wentzel-Kramers-Brillouin (WKB) approximation method to calculate the quasinormal modes",
+      "where": "Section IV, page 9",
+      "source_url": "https://arxiv.org/abs/1912.13320",
+      "source_quote": "explore the effect of dark matter on the QNMs of massless scalar field and electromagnetic field perturbations in a black hole (BH) spacetime surrounded by perfect fluid dark matter (BHPFDM). Using the WKB approximation we show that the quasinormal mode spectra of BHPFDM deviate from those of Schwarzschild black hole",
+      "note": "Near-simultaneous independent work: this preprint appeared 25 December 2019, after this paper was received on 9 December 2019, and does scalar WKB quasinormal modes for the same static PFDM black hole. It is not in the reference list, but it was not available at submission, so it counts against how much of the mode analysis is new rather than against the citing."
+    }
+  ],
+  "looked_at": "Full text of both the arXiv v2 PDF and the published EPJC PDF, all 14 figures and both tables, with pages 4, 5, 6 and 7 rendered as images to read the equations and figure legends that the text extraction garbled. Recomputed in Python: the critical points of Eq. (6) (all eight rows of Table I), the critical points of Eq. (11) both numerically and from the analytic Eqs. (12)-(14) (all nine rows of Table II), Eq. (8) against T dS/dT, Eq. (9) and Eq. (16) against M - TS, Eq. (15) against T dS/dT at fixed alpha, the sign of the Eq. (6) denominator over the plotted range, and the shape of five isotherms. Eight distinctive sentences searched for matching text (Europe PMC full text and Crossref): no hits, but Europe PMC holds open-access full text only and this journal's text is not well covered there, so that is not proof of originality. Eighteen references looked up in Crossref by DOI or title: all eighteen exist. Retraction check on the DOI: none. The DOI and the publisher PDF link both resolve; the paper has no data or code links. Searched Crossref, Europe PMC and arXiv for the closest earlier work and read the abstracts of the three closest. The WebSearch tool was not used at all.",
+  "agent": "claude-opus-5-5",
+  "date": "2027-01-01",
+  "picked": "chosen"
+}

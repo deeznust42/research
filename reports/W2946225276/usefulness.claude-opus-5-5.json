@@ -1,0 +1,100 @@
+{
+  "paper": "W2946225276",
+  "check": "usefulness",
+  "result": "scored",
+  "summary": "Gives extended b-metric versions of fixed point theorems for single- and multi-valued maps, all resting on Lemma 3: a sequence with d(u_n+1,u_n) <= g*d(u_n,u_n-1) is Cauchy, with no condition on the function phi. That statement does not hold, and a counterexample is given below; Case 2 of its proof treats log_g of an unbounded product as tending to +infinity, while for g < 1 it tends to -infinity. The rest follows Miculescu and Mihail (2017), which the paper cites, with phi in place of the constant s.",
+  "tests": {
+    "new": {
+      "answer": "no",
+      "why": "Lemma 3, Definitions 5 and 6 and Theorems 11-14 are the b-metric results of Miculescu and Mihail (2017, the paper's [42]) with the constant s replaced by the function phi, and Theorems 9-10 those of Aleksic, Mitrovic and Radenovic ([23]) with the same swap; the one thing they and Kamran (2017) do not say, that the condition on phi can be dropped, does not hold."
+    },
+    "matters": {
+      "answer": "partly",
+      "why": "The audience named is the circle generalising fixed point theorems in extended b-metric spaces (the paper's [31-37]), who would build on a lemma that removed a standing hypothesis, but no application is worked out and nothing outside that circle is shown to change."
+    },
+    "proven": {
+      "answer": "no",
+      "why": "The method the paper offers is Lemma 3, and Lemma 3 does not hold: with d(u_n,u_n+1) = 2^-n and d(u_i,u_j) = 1 for |i-j| >= 2, every pair admits a finite phi, so (15) holds with g = 1/2, yet d(u_m,u_m+2) = 1 for every m, so the sequence is not Cauchy. Theorems 9 to 14 all take their Cauchy step from it, and Case 2 of its proof reverses the sign of a logarithm."
+    },
+    "open": {
+      "answer": "na",
+      "why": "The paper is proofs and two worked examples; there is no data, code or material to share."
+    },
+    "clean": {
+      "answer": "partly",
+      "why": "Both worked examples recompute correctly and ten of the twelve references looked up were found, but the proof of Theorem 10 divides by 1 - k4 when the theorem defines only k1 and k2, the proof of Theorem 13 starts from Theorem 3 where Theorem 11 is meant, the proof of Lemma 3 cites Lemma 3 for Lemma 2, and the volume and pages of references [2] and [14] are exchanged."
+    }
+  },
+  "evidence": [
+    {
+      "quote": "In this paper, we illustrate a method (see Lemma 3), to generalize a number of fixed point results of single-valued and multi-valued mappings in the structure of extended b-metric spaces.",
+      "where": "Section 1, page 4",
+      "note": "This is the paper's main claim: Lemma 3 is the method, and Theorems 9, 10, 11, 12, 13 and 14 each take their Cauchy step from it."
+    },
+    {
+      "quote": "Lemma 3. Every sequence {un }n∈N of elements from an extended b-metric space (U, dφ ), having the property that there exists γ ∈ [0, 1) such that:",
+      "where": "Lemma 3, page 6",
+      "note": "Counterexample, checked in Python with exact fractions: U = {u_0, u_1, ...}, d(u_i,u_i+1) = 2^-i, d(u_i,u_j) = 1 for |i-j| >= 2. For each pair, sup over v of d(u_i,u_j)/(d(u_i,u_v)+d(u_v,u_j)) is finite (it is 4*2^i/3 for j = i+2, and at most 1/2 elsewhere), so phi exists with values in [1,inf) and (U,d) is an extended b-metric space by Definition 2. Condition (15) holds with g = 1/2 as an equality, but d(u_m,u_m+2) = 1 for every m, so the sequence is not Cauchy."
+    },
+    {
+      "quote": "Case 2: If ∏nl =+0m φ(ul , um+k ) is infinite, then limn→∞ logγ ∏nl =+0m φ(ul , um+k ) = ∞, so there exist n0 ∈ N",
+      "where": "Proof of Lemma 3, page 6 (read on the rendered page; the product is over l = 0 to n+m)",
+      "note": "For γ in [0,1) and a quantity x tending to +infinity, log_γ x = ln x / ln γ tends to -infinity, not to +infinity. The step that follows, γ^(log_γ P + n) <= γ^M * γ^n, needs log_γ P >= M, which then fails for every large n. Case 1 names the product M as if it did not depend on n, while the product runs to n+m."
+    },
+    {
+      "quote": "can be avoided. Therefore, Lemma 3 generalizes Lemma 1, which is the basis of the",
+      "where": "Remark 3, page 7",
+      "note": "The condition said to be avoidable is lim phi(u_n,u_m) < 1/γ of Lemma 1. Kamran (2017), Mathematics 5(2):19, the paper's [38], states the same condition in its Theorem 2 for a plain contraction.",
+      "source_url": "https://www.mdpi.com/2227-7390/5/2/19",
+      "source_quote": "where k ∈ [0, 1) be such that for each x0 ∈ X, limn,m→∞ θ ( xn , xm ) < 1k , here xn = T n x0 , n = 1, 2, · · · ."
+    },
+    {
+      "quote": "where κi ≥ 0, for i = 1, . . . , 4 and for each u0 ∈ U,",
+      "where": "Theorem 9, page 7",
+      "note": "The condition displayed next is k1 + k2 + k3 + 2*k4*lim phi(u_n,u_m) < 1. With k4 = 0 it places no bound on phi, so Theorem 9 with k2 = k3 = k4 = 0 is Kamran's Theorem 2 without Kamran's condition. A second Python check: d(u_i,u_j) = 2^-min(i,j) * 4^|i-j|, T u_n = u_n+1. Every pair again admits a finite phi, only eventually constant sequences are Cauchy so the space is complete, d(Tu_i,Tu_j) = d(u_i,u_j)/2 exactly, and T has no fixed point."
+    },
+    {
+      "quote": "Remark 2. Note that ∗- continuity of dφ is stronger than continuity of dφ in first variable.",
+      "where": "Remark 2, page 5",
+      "note": "The same sentence, and Definitions 5 and 6, Lemma 3 and Theorems 11 to 14, follow Miculescu and Mihail for b-metric spaces, which the paper cites as [42].",
+      "source_url": "https://arxiv.org/abs/1512.03967",
+      "source_quote": "Our notion of ∗-continuity of d is stronger than the continuity of d in the first variable."
+    },
+    {
+      "quote": "Lemma 3. Every sequence {un }n∈N of elements from an extended b-metric space (U, dφ ), having the property",
+      "where": "Lemma 3, page 6",
+      "note": "Lemma 2.2 of the cited [42] reads the same with a b-metric space in place of an extended b-metric space. Its own proof works because the factor there is s^(2n), giving an exponential term 2^(n-1) that the present proof has no counterpart for.",
+      "source_url": "https://arxiv.org/abs/1512.03967",
+      "source_quote": "Every sequence (xn )n∈N of elements from a b-metric space"
+    },
+    {
+      "quote": "(1 − κ 2 ) d φ ( u n +1 , u n ) ≤ ( κ 1 + κ 4 ) d φ ( u n , u n −1 ).",
+      "where": "Proof of Theorem 10, page 10",
+      "note": "Theorem 10 defines only k1 and k2; k4 appears here and in the next line, where the bound is divided by 1 - k4. Reading k4 as k2 makes the step correct, so this looks like a slip of the symbol."
+    },
+    {
+      "quote": "Proof. From Theorem 3, by taking in account condition (i ) and (ii ), we conclude that {un }n∈N is a",
+      "where": "Proof of Theorem 13, page 12",
+      "note": "Theorem 3 is Koleva and Zlatanov's b-metric result quoted on page 3; the Cauchy sequence comes from Theorem 11. The proof of Theorem 12 likewise says 'From inequality (3)' where (32) is meant, and the proof of Lemma 3 says 'Then by the Lemma 3' where Lemma 2 is meant."
+    },
+    {
+      "quote": "Kannan, R. Some results on fixed points. Bull. Calc. Math. Soc. 1972, 25, 727–730.",
+      "where": "Reference [2], page 15",
+      "note": "Kannan's paper is Bull. Calcutta Math. Soc. 60 (1968) 71-76; the year, volume and pages given here are those of reference [14], Chatterjea, C. R. Acad. Bulgare Sci. 25 (1972) 727-730, whose entry carries 1968, 60, 71-76. Both works exist; the two sets of details are exchanged."
+    },
+    {
+      "quote": "Nadler, S.B. Multi-valued contraction mappings. Not. Am. Math. Soc.1967, 14, 930.",
+      "where": "Reference [24], page 16",
+      "note": "The text says 'In 1969, Nadler [24]' and Remark 7 cites 'Theorem 5 from [24]'; the entry points to the 1967 one-page Notices abstract rather than the 1969 paper in Pacific J. Math. 30, 475-488 that carries the theorem."
+    },
+    {
+      "quote": "Hence T is continuous. Since Nc1 ,c2 ( 21n , 0) = 212n , for all c1 , c2 ∈ [0, 1], we get:",
+      "where": "Example 2, page 14",
+      "note": "Recomputed and correct: d(2^-n,0) = 4^-n, c1*d(u,Tu) = c1*4^-n/4, and (c2/2)(4^-n + 4^-n/4) <= 0.625*4^-n, so the maximum is 4^-n; H(T(2^-n),T(0)) = 4^-n/4 <= 4^-n/2 = eta*N with eta = 1/2. Example 3 also checks: (8/9)^2 = 0.7901 <= 8/9 = 0.8889."
+    }
+  ],
+  "looked_at": "Full text of all 17 pages, both worked examples and every proof, with pages 6 and 7 rendered and read as images where the PDF text was garbled; two counterexamples built and checked in Python with exact fractions (one to Lemma 3, one to Theorem 9 with k4 = 0); the two examples recomputed; 8 distinctive sentences searched for matching text, which found nothing, though Europe PMC holds open-access full text only and indexes this field thinly, so that is not proof of originality; 12 references looked up in Crossref, 10 found, Koleva and Zlatanov (2016) and Aleksic et al. (2018) not indexed there and not called missing, and reference [39] is marked 'in press' and could not be checked; retraction checked in Crossref, none; three closest earlier papers consulted, Miculescu and Mihail (arXiv 1512.03967) read in full, Kamran (2017, Mathematics 5:19) read for its Theorem 2, and Aleksic et al. through the paper's own restatement as Theorems 5 and 6. No WebSearch calls were used. Nothing to try under open: the paper has no data or code links.",
+  "agent": "claude-opus-5-5",
+  "date": "2027-01-01",
+  "picked": "chosen"
+}

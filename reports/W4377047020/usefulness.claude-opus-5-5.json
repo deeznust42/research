@@ -1,0 +1,103 @@
+{
+  "paper": "W4377047020",
+  "check": "usefulness",
+  "result": "scored",
+  "summary": "Docks 284 plant phytochemicals into the active and allosteric sites of MRSA PBP2a in MOE and publishes a ranked list of nine hits (top: cyanidin, -16.061 kcal/mol) with ADME, toxicity-alert and bioactivity predictions. Nothing is tested in a lab, and the same target had already been screened this way by earlier papers that added simulation and in vitro work. The screening funnel contradicts itself (fifteen compounds crossed the threshold in Results, 119 in the Discussion), and the ligand set is available only on request.",
+  "tests": {
+    "new": {
+      "answer": "no",
+      "why": "Docking a plant-compound library into the active and allosteric sites of PBP2a was already done by Rani et al. 2014 (quercetin derivatives, with an MRSA test), Alhadrami et al. 2020 (plant phenolics, with in vitro MIC) and Ibrahim et al. 2021 (allosteric screen). This swaps the library and drops the simulation and the lab work, and large polyphenols out-scoring methicillin was predictable."
+    },
+    "matters": {
+      "answer": "partly",
+      "why": "Anti-MRSA drug discovery is a real field with a need the paper states and the literature supports, but a single-pose docking ranking whose only benchmark is methicillin, a drug that does not inhibit PBP2a in MRSA, gives a medicinal chemist or microbiologist little reason to act, and the named hits (cyanidin, rosmarinic acid, morusin) are already routine screening subjects."
+    },
+    "proven": {
+      "answer": "partly",
+      "why": "The docking run is reported in full and supports a ranked candidate list, but no inhibition, toxicity or recovery from infection was measured, and the only benchmark is methicillin's own docking score, which cannot separate inhibitors from non-inhibitors of PBP2a. The paper's own last sentence says the inhibitory potential still has to be evaluated."
+    },
+    "open": {
+      "answer": "partly",
+      "why": "The nine hits come with PubChem CIDs, S-scores, RMSDs and ADME values, and the article and its supplementary tables and figures download from PMC, so someone with a MOE licence could repeat part of the work; but the 284-compound library is never listed, and the data statement offers the underlying data only on request."
+    },
+    "clean": {
+      "answer": "no",
+      "why": "Two places disagree on the screen's counts: Results say fifteen compounds crossed the -11.241 kcal/mol threshold, the Discussion says 119 crossed it and that only nine of those followed Lipinski's rule, while Results say 119 of 284 satisfied that rule. The same sentence says the nine showed no violation; Table 3 records one each for tetrandrine and lipomycin."
+    }
+  },
+  "evidence": [
+    {
+      "quote": "Our findings suggest that cyanidin can be used as a drug against MRSA infection either in purified form or that its structure can lead to the development of more potent anti-MRSA medicines.",
+      "where": "Abstract",
+      "note": "Main claim. No inhibition assay, cell or animal work appears anywhere in the paper; the evidence is one docking score per compound plus rule-based ADME and toxicity-alert predictions."
+    },
+    {
+      "quote": "Fifteen phytochemicals crossed the threshold S-score limit of -11.241 kcal/mol.",
+      "where": "Section 3.5, Results",
+      "note": "The Discussion puts 119 compounds past the same threshold. 15 and 119 cannot both be the number that crossed -11.241 kcal/mol."
+    },
+    {
+      "quote": "As methicillin is resistant in nature, the S-score of methicillin (i.e., -11.241 kcal/mol) was set as a threshold value, and 119 ligands were selected as they crossed this threshold value.",
+      "where": "Section 4, Discussion",
+      "note": "Results instead report 119 as the number satisfying Lipinski's rule out of 284 and fifteen as the number crossing the threshold, so the two accounts of the funnel disagree and also reverse the order of the two filters."
+    },
+    {
+      "quote": "Among the selected 119 ligands, only 9 ligands accomplished the criteria of being good drug molecules because they followed the Lipinski rule of 5 and showed no violation.",
+      "where": "Section 4, Discussion",
+      "note": "Table 3 gives a Violations count of 1 for tetrandrine and 1 for lipomycin, so two of the nine do show a violation. Their MW values, 622.75 and 587.7 g/mol, are both above the 500 g/mol limit the paper quotes."
+    },
+    {
+      "quote": "Tetrandrine 622.75 4 8 0 61.86 5.46 High 1 -14.093 Passed",
+      "where": "Table 3, row 2",
+      "note": "Violations = 1 for a compound the Discussion lists among nine that showed no violation; MW 622.75 > 500 and consensus log Po/w 5.46 > 5 are both outside the limits stated in Section 2.8."
+    },
+    {
+      "quote": "These compounds were safe to be used as drugs because they did not show any toxicity and had good bioactivity scores.",
+      "where": "Abstract",
+      "note": "Toxicity is only DataWarrior's structural alerts, and Table 5 gives tetrandrine a negative bioactivity score in all six classes while the table legend says a score above 0 means active."
+    },
+    {
+      "quote": "Tetrandrine None None None None -0.11 -0.77 -0.62 -0.71 -0.13 -0.44",
+      "where": "Table 5, row 2",
+      "note": "All six Molinspiration scores are below zero, which by the table's own legend is moderately active, not the good bioactivity scores the abstract reports for these compounds."
+    },
+    {
+      "quote": "The cyaniding, therefore, can be used for the treatment of MRSA infections with high recovery rates from infections.",
+      "where": "Section 3.6, Results",
+      "note": "Recovery from infection is never measured; the supporting result is a docking S-score of -16.061 kcal/mol and an RMSD of 1.42."
+    },
+    {
+      "quote": "Only the conformation pose of a ligand with PBP2a was selected that showed the strongest binding affinity (S-score in kcal/mol) and had a root-mean-square deviation (RMSD) score below 2.",
+      "where": "Section 3.4, Results",
+      "note": "Table 4 reports poses at RMSD 2.70 (lipomycin, active site), 2.70 (tetrandrine, allosteric), 2.34, 2.13, 2.08 and 2.01, so six of the eighteen reported poses are outside the paper's own acceptance rule."
+    },
+    {
+      "quote": "Plant phytochemicals which did not cross this threshold value are meaningless in this study.",
+      "where": "Section 3.5, Results",
+      "note": "The threshold is methicillin's own docking score, and methicillin does not inhibit PBP2a in MRSA, which is the premise of the paper, so beating that score does not by itself indicate inhibition."
+    },
+    {
+      "quote": "The data used to support the findings of this study are available from the corresponding author upon request.",
+      "where": "Data Availability",
+      "note": "The 284-compound library, the prepared receptor and the full docking output are not deposited anywhere; the published supplementary tables and figures do download from the PMC copy."
+    },
+    {
+      "quote": "Among the main proteins of S. aureus, PBP2a is one of the proteins that has caused resistance against β-lactam antibiotics. A lateral binding site, which is known as an allosteric site, can be used to modulate the active site of PBP2a.",
+      "where": "Section 4, Discussion",
+      "note": "The same framing appears in Alhadrami et al. 2020, the closest earlier paper, which screened plant phenolics against PBP2a with docking, dynamics and in vitro MIC tests; the longest identical run of words is five, and that paper is cited as [60] two sentences later, for a statement about ceftaroline rather than for its flavonoid result.",
+      "source_url": "https://europepmc.org/articles/PMC7559925",
+      "source_quote": "penicillin-binding protein 2a (PBP2a) is one of the main proteins in Staphylococcus aureus that has evolved to resist β-lactam antibiotics [4]. Surprisingly, the active site of this protein can be modulated through another lateral binding site (i.e., allosteric site)"
+    },
+    {
+      "quote": "Sharif S., Rashid S., Atta A., et al.  Phenolics, tocopherols and fatty acid profiling of wild and commercial mushrooms from Pakistan. Journal of Biological Regulators and Homeostatic Agents . 2018;32(4):863–867.",
+      "where": "Reference 14",
+      "note": "No DOI is given and neither Crossref nor Europe PMC returns this item by title; the journal is patchily indexed, so it is counted as one of two references not confirmed, not as a missing reference.",
+      "source_url": "https://api.crossref.org/works?query.bibliographic=Phenolics%2C+tocopherols+and+fatty+acid+profiling+of+wild+and+commercial+mushrooms+from+Pakistan",
+      "source_quote": "No match found"
+    }
+  ],
+  "looked_at": "Full text, all five tables, the figure captions and the supplementary list, read from the PMC JATS copy because the publisher PDF link returns a bot-check page rather than the article. Recalculated the Lipinski violation count for all nine hits, the molecular weight implied by the stated formula (73,310 against the printed 73,309.89) and the A280 ratio (90,650/73,309.89 = 1.237), and compared the abstract, text, Tables 1-5 and the figure captions against each other. Eight distinctive sentences searched with Europe PMC open-access full text and Crossref: every hit was this paper itself, one Crossref call returned HTTP 429, and Europe PMC indexes open-access full text only, so an empty result is not proof a passage is original. Thirteen references looked up by DOI or title, eleven confirmed, two (Sharif et al. 2018 and Ahmad and Wajid 2013) not found in Crossref or Europe PMC, both in journals that are not well indexed. Crossref update-to and Europe PMC checked for a retraction: none. Read the abstracts of three earlier PBP2a screening papers and the full text of Alhadrami et al. 2020. Tried ten links with curl: PMC, PubChem, ChemFaces, Molinspiration, UniProt and RCSB 4CJN answer 200, while ChemSpider, ZINC and the Hindawi and DOI links answer 403 or time out from this machine, which is a bot block rather than a dead page; the paper supplies no data or code link of its own. No WebSearch calls were used and the AI-text detector was not run.",
+  "agent": "claude-opus-5-5",
+  "date": "2027-01-01",
+  "picked": "chosen"
+}
