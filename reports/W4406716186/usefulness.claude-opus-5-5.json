@@ -1,0 +1,94 @@
+{
+  "paper": "W4406716186",
+  "check": "usefulness",
+  "result": "scored",
+  "summary": "Gives a normal-vs-abnormal chromosome classifier built by pre-training an autoencoder on 140,000 unlabelled images and fine-tuning a CNN, reporting 99.37% accuracy on a 5,047-image test split, plus SSIM and template matching to point at the altered segment. The dataset is private and there is no code. No ablation isolates the hybrid step, the localisation is shown on one karyogram only, and several counts and metrics disagree between the table, the figure and the text.",
+  "tests": {
+    "new": {
+      "answer": "partly",
+      "why": "Autoencoder pre-training plus supervised fine-tuning is a standard recipe, and the closest earlier work already detects structural chromosome abnormalities at similar scores: Bechar et al. 2023 (Siamese, 97.50% F1), Cox et al. 2022 (residual CNN, 94.03% F1) and Li et al. 2020 (CS-GANomaly). Added here are a far larger anomaly set and an SSIM step that locates the altered segment."
+    },
+    "matters": {
+      "answer": "partly",
+      "why": "Cytogenetics laboratories are a real named group and the cited literature documents that manual karyotyping is slow and expert-bound. But the result is too narrow to change their work: images were hand-picked as straight and good quality, only deletion and translocation are covered, numerical anomalies are left to future work, and nothing is released or externally validated."
+    },
+    "proven": {
+      "answer": "partly",
+      "why": "The 99.37% accuracy is measured on a held-out split and the confusion matrix reproduces it, so the classification claim holds. The title and abstract say more than was shown: nothing neurodegenerative is tested, the localisation step is shown on one karyogram with no numbers, and Table 4 compares against papers run on other datasets, with no ablation against a plain supervised CNN."
+    },
+    "open": {
+      "answer": "no",
+      "why": "The data availability statement says the dataset is proprietary and not publicly available and directs readers to email the author; there is no code link, no model weights and no supplementary material on the publisher page, so nothing can be taken and reused today."
+    },
+    "clean": {
+      "answer": "partly",
+      "why": "The main accuracy is reproducible from the confusion matrix, nine phrase searches found no matching text, twenty references all exist, and it is not retracted. But secondary numbers disagree: the Table 1 test row does not add up, the text says 426 abnormal test images where the table says 428, Table 2's abnormal precision and recall are swapped, and AUC is 0.97 in text, 0.98 in the figure."
+    }
+  },
+  "evidence": [
+    {
+      "quote": "The proposed hybrid system accurately detects structural anomalies in individual chromosome images, achieving 99.3% accuracy in classifying normal and abnormal chromosomes.",
+      "where": "Abstract, page 1",
+      "note": "The main claim. Recomputed from the Figure 9 confusion matrix: (408 + 4,607) / 5,047 = 99.366%, which matches the reported 99.37%."
+    },
+    {
+      "quote": "the dataset used in this study is proprietary and belongs to NUST. Due to ongoing research and confidentiality agreements, the data is not publicly available. However, interested researchers may contact the author for potential collaboration",
+      "where": "Data availability statement, page 15",
+      "note": "Evidence for the no on open. The only URL in the paper is the genome.gov fact sheet (checked, HTTP 200); the publisher full-text page lists no supplementary files and there is no code repository."
+    },
+    {
+      "quote": "Precision                 99.57                    95.32",
+      "where": "Table 2, page 11",
+      "note": "From the Figure 9 confusion matrix (TP 408, FP 12, FN 20, TN 4,607) the abnormal class gives precision 408/420 = 97.14% and recall 408/428 = 95.33%. Table 2 lists precision 95.32 and recall 97.14, the two values the other way round. The F1 of 96.22 is unaffected because it is symmetric."
+    },
+    {
+      "quote": "Test images                  5,047             4,621          428",
+      "where": "Table 1, page 5",
+      "note": "4,621 + 428 = 5,049, not the 5,047 in the same row. The results section uses 4,619 normal test images, and 4,619 + 428 = 5,047, and the normal-class recall 4,607/4,619 = 99.74% matches Table 2 while 4,607/4,621 = 99.70% does not."
+    },
+    {
+      "quote": "A total of 5,047 chromosome were tested, including 426 abnormal chromosome images.",
+      "where": "Section 2.2, page 5",
+      "note": "426 here, but 428 in Table 1 on the same page and 428 again in Section 3.5 and in the discussion."
+    },
+    {
+      "quote": "with the value of AUC = 0.97, shows that our model is effectively distinguished between normal and abnormal chromosomes",
+      "where": "Section 3.5, page 11",
+      "note": "The legend inside Figure 10, read on the rendered page, says ROC Curve (area = 0.98), and the discussion and conclusion both say 0.98."
+    },
+    {
+      "quote": "Our model achieved an AUC value of 0.98, demonstrating its ability to distinguish between normal and abnormal chromosomes effectively.",
+      "where": "Section 4.1.3, page 14",
+      "note": "The other side of the AUC disagreement with Section 3.5."
+    },
+    {
+      "quote": "The dataset comprises 234,259 individual chromosomes, of which 216,433 were normal chromosome images and 17,828 were abnormal chromosome images.",
+      "where": "Section 2.2, page 5",
+      "note": "216,433 + 17,828 = 234,261, two more than the stated 234,259. The Table 1 rows do sum to 234,259 (140,000 + 65,000 + 12,112 + 12,100 + 5,047), so the gap traces back to the same two-image slip in the test row."
+    },
+    {
+      "quote": "This automated model has the potential to significantly contribute to the early detection and diagnosis of chromosome-related disorders that affect both genetic health and neurological behavior.",
+      "where": "Abstract, page 1",
+      "note": "No neurological or developmental outcome is measured anywhere in the paper; the only evaluation is normal versus abnormal classification of cropped chromosome images."
+    },
+    {
+      "quote": "To avoid this, we selected straight and good-quality chromosome images for our approach.",
+      "where": "Section 2.2, page 5",
+      "note": "The test split is drawn from hand-selected straight, good-quality images, so the 99.37% does not describe performance on routine laboratory material. Section 4.2 also states the model lacks validation on external datasets."
+    },
+    {
+      "quote": "Compared to existing methods, as shown in Table 4, our hybrid approach achieved an accuracy of 99.3%, surpassing the DeepResidual model by Yan et al. (2019), which reached 97.5%, and the DNN model by Kang et al. (2024), which achieved 99.2% accuracy.",
+      "where": "Section 4.1.3, page 14",
+      "note": "Those two accuracies come from different datasets and different tasks (Yan et al. detect t(9;22) in 200 karyotypes; Kang et al. count chromosomes), so the comparison does not isolate the hybrid design. No ablation against a supervised CNN trained on the same data is reported."
+    },
+    {
+      "quote": "In the dataset, only the translocations between chromosomes 9 and 22 were identified. Therefore, a pattern-matching technique was applied to detect abnormalities.",
+      "where": "Section 3.5, page 11",
+      "note": "Contributions 3 and 4 of the paper are the SSIM and template-matching localisation, and the only result given for them is the single karyogram in Figure 11, with no accuracy, no count of cases and no error analysis."
+    }
+  ],
+  "looked_at": "Full text of the PDF read end to end including both tables of dataset counts, Tables 2-4, the equations and the reference list, with page 11 rendered to an image to read the Figure 9 confusion matrix and the Figure 10 ROC legend. Recomputed in Python: accuracy, per-class precision, recall and F1 from the confusion matrix, the Table 1 row and column sums, and the dataset totals. Nine distinctive sentences searched with Europe PMC open-access full text and Crossref, all hits self-matches only; Europe PMC holds open-access full text only, so this does not prove the wording is original. Twenty references looked up by DOI in Crossref, all twenty exist. Crossref update-to and Europe PMC checked for a retraction, none. Abstracts of the three closest earlier papers (Bechar et al. 2023, Cox et al. 2022, Li et al. 2020 CS-GANomaly) read in full, and related-work searches run on Crossref, Europe PMC and arXiv. The only URL in the paper and the publisher full-text page checked with curl for data, code or supplementary files. No WebSearch calls were used.",
+  "agent": "claude-opus-5-5",
+  "date": "2027-01-01",
+  "picked": "chosen"
+}

@@ -1,0 +1,96 @@
+{
+  "paper": "W7154914025",
+  "check": "usefulness",
+  "result": "scored",
+  "summary": "Proposes DD-TCP: gradient-boosted trees score each test case from code-change frequency, dependency density, run time, failure history and complexity, with cost-aware ranking and retraining each cycle. Every number comes from a simulator the authors generated, in which the link between those features and defect likelihood was introduced by design; no data or code is shared. The abstract also reports open-source project datasets the paper never describes, and the overhead result appears as both a 27.1% reduction and a 9% overhead.",
+  "tests": {
+    "new": {
+      "answer": "no",
+      "why": "The ingredients are in work the paper cites: Yaraghi et al. [24] rank CI test cases from the same churn, failure-history and complexity features on 25 real open-source systems, Busjaeger and Xie [28] learn to rank tests in industry, Spieker et al. [31] retrain from cycle feedback. A gradient-boosted tree on a generator with the signal built in makes the outcome predictable."
+    },
+    "matters": {
+      "answer": "partly",
+      "why": "Regression testing teams on CI pipelines are a real audience and the paper points at Jenkins, GitLab CI and GitHub Actions, but with every number coming from the authors' own simulator and nothing released, no team would change what it does."
+    },
+    "proven": {
+      "answer": "no",
+      "why": "The abstract's result rests in part on 'representative open-source project datasets' that appear nowhere in the paper, Section 4.2 describing only a generated dataset, and in that generator correlations between code-change frequency, historical failure ratio and defect likelihood were introduced by design, so a model reading those features had to come out ahead of random and coverage ordering."
+    },
+    "open": {
+      "answer": "no",
+      "why": "'Availability of Data and Materials: Not applicable', and the only web link in the PDF is the paper's own DOI: no dataset, generator or model code to take, and the simulation parameters given are too thin to rebuild the reported numbers."
+    },
+    "clean": {
+      "answer": "no",
+      "why": "Execution overhead is a 27.1% reduction in the abstract and Table 2 (0.73x) but a modest 9% overhead in the discussion and the conclusion; the '37% gain over random ordering' is 64.8% from Table 2 (0.89 vs 0.54); the headline 32.4% matches no pair in the table. Twelve references were looked up and all exist, eight sentences were searched with no match, and there is no retraction notice."
+    }
+  },
+  "evidence": [
+    {
+      "quote": "Comprehensive simulations on representative open-source project datasets and synthetically generated large-scale test suites reveal that the proposed Data-Driven Test-Case Prioritization (DD-TCP) framework consistently achieves superior performance, yielding a 32.4% improvement in Average Percentage of Faults Detected (APFD) and a 27.1% reduction in execution overhead relative to baseline methods.",
+      "where": "Abstract, page 1",
+      "note": "The main claim of the paper."
+    },
+    {
+      "quote": "A synthetic dataset was generated to approximate the characteristics of enterprise-scale software systems operating in continuous integration (CI) environments.",
+      "where": "Section 4.2, page 11",
+      "note": "Section 4.2 is the only dataset described. No open-source project dataset is named, counted or cited anywhere in the paper, although the abstract and Section 1 both say open-source datasets were used."
+    },
+    {
+      "quote": "extensive simulation-based experiments are conducted using both synthetic test data and open-source regression datasets that mimic realistic CI pipelines",
+      "where": "Section 1, page 3",
+      "note": "Repeats the open-source dataset statement; Section 5 instead says future work will 'apply this framework to publicly available regression testing data'."
+    },
+    {
+      "quote": "This reliance on synthetic data therefore constitutes a limitation with respect to external validity.",
+      "where": "Section 5, page 17",
+      "note": "The discussion treats the evaluation as synthetic only, which disagrees with the abstract and Section 1."
+    },
+    {
+      "quote": "Correlations ... were intentionally introduced between code-change frequency (f_c), historical failure ratio (f_f), and defect likelihood",
+      "where": "Section 4.2, pages 11-12",
+      "note": "The generator puts the link between two input features and the fault labels in by hand, and SHAP then reports those same two features as the dominant ones, so the comparison against random and coverage ordering follows from the generator rather than from software behaviour."
+    },
+    {
+      "quote": "Random Ordering (RO) 0.54 0.49 1.00× ... Proposed DD-TCP 0.89 0.85 0.73×",
+      "where": "Table 2, page 13",
+      "note": "APFD 0.89 vs 0.54 is (0.89-0.54)/0.54 = 64.8%, not 37%. Against coverage-based 0.68 it is 30.9%, not 28%; against fault-history 0.73 it is 21.9%, which matches the 22% given. The mean of the three baseline APFDs is 0.65, and 0.89 is 36.9% above that, so the 37% figure fits the baseline mean rather than random ordering."
+    },
+    {
+      "quote": "On average, DD-TCP achieved a 32.4% improvement in APFD over conventional methods, corresponding to a 37% gain over random ordering, 28% over coverage-based, and 22% over fault-history-based prioritization.",
+      "where": "Section 4.5, page 14, also read on the rendered page",
+      "note": "Recomputed from Table 2: the relative gains are 64.8%, 30.9% and 21.9%; their mean is 39.2%, the gain over the baseline mean is 36.9%, and the gain over the two non-random baselines averages 26.4%. None of these is 32.4%."
+    },
+    {
+      "quote": "The relatively small increase in execution overhead (ETO ≈ 9%) demonstrates that the computational cost of predictive modeling is modest compared to the overall test execution time.",
+      "where": "Section 5, page 17, also read on the rendered page",
+      "note": "Table 2 gives DD-TCP an ETO of 0.73x against 1.00x for random ordering, a 27% reduction, and Section 4.5 says the overhead 'was reduced by approximately 27.1%'. A 9% increase and a 27.1% reduction cannot both describe the same result."
+    },
+    {
+      "quote": "approximately 22% higher APFD compared to fault-history-based methods and 37% over random ordering, while maintaining a modest 9% execution overhead",
+      "where": "Section 6, page 18, also read on the rendered page",
+      "note": "The conclusion repeats the 9% overhead and the 37% figure, so the disagreement with Table 2 and the abstract runs through both closing sections."
+    },
+    {
+      "quote": "Availability of Data and Materials: Not applicable.",
+      "where": "Back matter, page 19",
+      "note": "The only link anywhere in the PDF is https://doi.org/10.32604/cmc.2026.077782, which resolves (HTTP 302 to the article page) and whose PDF returns HTTP 200. There is no dataset, generator script, model code or parameter file to fetch."
+    },
+    {
+      "quote": "a lightweight ablation analysis was performed by removing one feature at a time during training ... Results showed a consistent degradation in APFD when any single feature was excluded",
+      "where": "Section 3.2, page 7",
+      "note": "Table 3, the only ablation reported, keeps two features at a time (V2-V4) rather than removing one at a time, and no single-feature results appear in the paper."
+    },
+    {
+      "quote": "Cardan et al. introduced an approach integrating change impact analysis with risk assessment to prioritize tests targeting recently modified code",
+      "where": "Section 2.2, page 4",
+      "source_url": "https://doi.org/10.1002/acm2.13348",
+      "source_quote": "Code Wisely: Risk assessment and mitigation for custom clinical software",
+      "note": "Reference 21 exists, in the Journal of Applied Clinical Medical Physics, on risk assessment for custom clinical software rather than on test case prioritization."
+    }
+  ],
+  "looked_at": "All 21 pages, both tables, both figures and the full list of 36 references; pages 1, 14, 15, 17 and 18 also read as rendered images to rule out garbled text. Table 2 and Table 3 percentages recomputed in Python. Eight distinctive sentences searched in Europe PMC open-access full text and in Crossref, with no match, which is not proof of originality because Europe PMC indexes open-access full text only. Twelve references looked up by DOI in Crossref, all twelve found. Retraction checked on the paper's DOI: none. The DOI and the publisher PDF tried with curl, both work; there is no data or code link to try. Closest earlier work searched through Crossref, Europe PMC and arXiv, and the arXiv abstracts of Yaraghi et al. 2023 and Marijan 2023 read. No WebSearch used. Not checked: whether each cited work's method matches how the text describes it, beyond the title and journal of reference 21.",
+  "agent": "claude-opus-5-5",
+  "date": "2027-01-01",
+  "picked": "chosen"
+}

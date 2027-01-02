@@ -1,0 +1,114 @@
+{
+  "paper": "W4399692807",
+  "check": "usefulness",
+  "result": "scored",
+  "summary": "Gives a 24-country emerging and frontier market test of financial reporting quality (FRQ) and investment efficiency, 99,997 firm-years over 1998-2022, adding financial constraints and risk-taking as moderators. The positive association is broad. But the baseline R-squared cannot follow from the paper's own correlations, one count column does not sum to N, about twelve cited works are missing from the reference list, and the text calls coefficients significant that the tables show are not.",
+  "tests": {
+    "new": {
+      "answer": "partly",
+      "why": "Chen, Hope, Li and Wang (2011) already showed FRQ raises investment efficiency in emerging markets and that the relation grows with bank financing; Biddle et al. (2009) supplied the investment model and Naeem and Li (2019) the financing-constraints link. The added parts are frontier markets, listed rather than private firms, and risk-taking as moderator."
+    },
+    "matters": {
+      "answer": "partly",
+      "why": "Accounting researchers working on emerging and frontier markets get a 24-country benchmark where only single-country studies existed. But the implications name only 'investors', 'managers' and 'policymakers and regulators' in general terms, and nothing in the paper says what any of them would do differently."
+    },
+    "proven": {
+      "answer": "partly",
+      "why": "The positive FRQ-investment efficiency association survives controls, alternative proxies, sub-samples and GMM. But the abstract says causal relationships are tested, while the 2SLS second stage leaves FRQ insignificant in two of four columns and the only instrument is a time-invariant common-law country dummy whose exclusion from investment efficiency is never argued."
+    },
+    "open": {
+      "answer": "partly",
+      "why": "The paper has no data or code link anywhere, and the accounting data come from the Refinitiv Eikon DataStream subscription. Appendices A and B do give every model, index formula and the sample filter, so someone holding that subscription could rebuild the sample with effort."
+    },
+    "clean": {
+      "answer": "no",
+      "why": "The baseline R-squared of 0.1951 cannot follow from the paper's own correlation of 0.007 between IE and FRQA in a regression the table says has one regressor, no controls and no fixed effects; FC1's counts sum to 100,032 against an N of 99,997; and in three places the text calls coefficients significant that the same tables report unstarred with t below 1.6."
+    }
+  },
+  "evidence": [
+    {
+      "quote": "Findings show that (i) FRQ of firms in emerging and frontier markets positively affects investment efficiency, (ii) the affirmative impact of FRQ on investment efficiency is higher when firms are facing more financial constraints, (iii) and when managerial risk-taking is lower",
+      "where": "Abstract, Findings, page 1",
+      "note": "The main claim of the paper."
+    },
+    {
+      "quote": "R-squared 0.1951 0.1534 0.2016 0.2046 0.2020 0.2051",
+      "where": "Table III, page 23 of the manuscript (PDF page 24)",
+      "note": "Models 1 and 2 have one regressor, no controls and the row 'Country/Industry/Year FE No No Yes Yes Yes Yes', so R-squared must equal the squared correlation of IE with FRQ. Appendix C gives that correlation as 0.007 for FRQA and 0.013 for FRQR, i.e. R-squared 0.000049 and 0.000169. Reaching 0.1951 would need a correlation of 0.4417. Recomputed with python3."
+    },
+    {
+      "quote": "(3) FRQA 0.007 ... (4) FRQR 0.013",
+      "where": "Appendix C: Correlation Matrix, column (1) IE, page 33 of the manuscript",
+      "note": "These same SDs and correlations are mutually consistent elsewhere: with SD(FRQA)=.477, SD(FRQR)=3.42 and corr(FRQA,FRQR)=0.182 from Table II and Appendix C, the implied corr(FRQT,FRQR) is 0.9912 against the 0.991 printed. So the correlation matrix is not the part that is off."
+    },
+    {
+      "quote": "First, we regress FRQ measures without using any control variables (models 1-2), and later we add twelve control variables (models 3-4) followed by another four variables (models 5-6)",
+      "where": "Section 4.2 Baseline Results, page 11 of the manuscript",
+      "note": "Confirms models 1-2 are single-regressor regressions, so the R-squared of 0.1951 and 0.1534 cannot be right as the table stands."
+    },
+    {
+      "quote": "FC1 41,648 41.6% 58,384 58.3%",
+      "where": "Table II, Panel B: Dichotomous Variables, page 22 of the manuscript",
+      "note": "41,648 + 58,384 = 100,032, but N is 99,997 everywhere else, a gap of 35. The five other rows of Panel B each sum to exactly 99,997 (45,319+54,678; 68,200+31,797; 67,062+32,935; 32,254+67,743; 82,332+17,665). The printed shares also give 41.65% and 58.39%, not 41.6% and 58.3%."
+    },
+    {
+      "quote": "Next, we mainly focus on the interaction term coefficient between FRQA/FRQR and FC1/ FC2 and observe that it is statistically significant (p<.05 or .10) and positively associated with IE",
+      "where": "Section 4.2, page 11 of the manuscript",
+      "note": "Table IV Panel A column (3) reports FRQ*FC1 as 0.0281 ... (0.5989), with no stars. This is the test of H2, the second headline finding, so text and table disagree about it. Read on the rendered page."
+    },
+    {
+      "quote": "The coefficient of FC1/FC2 is negative and statistically significant (p<.05 or .10)",
+      "where": "Section 4.2, page 11 of the manuscript",
+      "note": "Table IV Panel A column (2) reports FC2 as -0.0035 with t (-0.2929) and no stars."
+    },
+    {
+      "quote": "All of the specifications show that various measures of FRQ are still significantly and positively associated with IE and IEC",
+      "where": "Section 4.4 Robustness checks, page 13 of the manuscript",
+      "note": "Table VI Panel A column (7) reports FRQR as 0.8797 with t (1.5013) and no stars; Panel C column (3) reports FRQ as 0.0130 with t (1.4153) and columns (5) and (7) as 1.3435 and 1.2549, none starred."
+    },
+    {
+      "quote": "Second-stage estimation using FRQH confirms our findings",
+      "where": "Section 4.5 Endogeneity Test, page 13 of the manuscript",
+      "note": "Table VII reports the second-stage FRQH coefficient as 0.0251 with t (1.1365) in column (2) and 0.0180 with t (0.8131) in column (4), neither starred; the other two carry one star. The instrumented estimate is therefore weaker than the text says."
+    },
+    {
+      "quote": "The Hansen-J over-identification test confirms model validity",
+      "where": "Section 4.5 Endogeneity Test, page 13 of the manuscript",
+      "note": "Appendix F, the system GMM table, reports only Observations, R-squared, CONTROLS, Wald Chi-sq and Prob > Chi-sq. No Hansen-J statistic appears there or anywhere else in the paper."
+    },
+    {
+      "quote": "In Panel B, the coefficients for RT1 and RT2 are both positive and statistically significant",
+      "where": "Section 4.3 Additional analysis, page 13 of the manuscript",
+      "note": "Table V Panel B, Under_Inv column (2), reports RT1 as 0.0297 with t (1.5090) and no stars."
+    },
+    {
+      "quote": "In Panel A, coefficients of FC2 are negative and significant, showing an increment in underinvestment",
+      "where": "Section 4.3 Additional analysis, page 12 of the manuscript",
+      "note": "Table V Panel A, Under_Inv column (9), reports FC2 as -0.0094 with t (-0.5223) and no stars; only column (3) is starred."
+    },
+    {
+      "quote": "Prior literature uses the basis of agency and information asymmetry for exploring the relation between financial constraints and investment efficiency and presents mixed results (e.g., Benlemli and Bitar, 2018; Huang, 2022; Lai and Liu, 2018; Lara, Usma and Penalva, 2016; Naeem and Li, 2019; Stoffman et al., 2022)",
+      "where": "Section 2.0 Literature Review, page 5 of the manuscript",
+      "note": "Benlemli and Bitar (2018) has no entry in the reference list. Eleven more cited works are also absent from it: Lara et al. (2020), Jose and Bhaduri (2024), Yang et al. (2024), Fazzari et al. (1988), Baker et al. (2003), Faccio, Marchica and Mura (2011), Meng et al. (2023), Liu and Wu (2023), Cohen and Zarowin (2010), Zang (2012) and McNichols and Stubben (2008). Each surname appears once in the whole PDF, in the citation only."
+    },
+    {
+      "quote": "Another investigation by Jose and Bhaduri (2024) uncovers a significant negative association between share pledging and investments, with the detrimental effects being more pronounced in financially constrained firms. Additionally, Yang et al. (2024) discovered that oil price uncertainty harms inefficient investment",
+      "where": "Section 2.0 Literature Review, page 7 of the manuscript",
+      "note": "Neither Jose and Bhaduri (2024) nor Yang et al. (2024) appears in the reference list on pages 16 to 21."
+    },
+    {
+      "quote": "Appendix D presents the results of our first additional analysis. ... Appendix E displays the results of this division.",
+      "where": "Section 4.3 and 4.4, pages 12 and 13 of the manuscript",
+      "note": "The first additional analysis is the aggregate FRQT measure and the division is the split sample, but the appendix headings are 'Appendix D: Split Sample Analysis' and 'Appendix E: Aggregate measure of FRQ and its Relationship with Investment Efficiency'. The two cross-references are swapped."
+    },
+    {
+      "quote": "Causal relationships are tested using fixed-effect regression analysis, several additional tests and robustness checks are applied using alternative proxies, and concerns for endogeneity are addressed using 2SLS and system GMM analysis",
+      "where": "Abstract, Design/methodology/approach, page 1",
+      "note": "The only instrument is COM, a time-invariant dummy for common-law versus civil-law countries, described in Appendix A. The paper never argues that legal origin affects investment efficiency only through FRQ, and Table VII carries no fixed-effects row."
+    }
+  ],
+  "looked_at": "Full 37-page PDF read end to end, including Tables I to VII and Appendices A to F, with Tables II, III, IV, V, VI, VII and Appendix F read from rendered page images because the watermark scrambles the pdftotext output. Recalculated with python3: the bivariate R-squared implied by Appendix C correlations against Table III, the implied coefficient from the reported SDs, every Table II Panel B row against N, Appendix B's 517,567 - 417,570 = 99,997, and the mutual consistency of the Table II SDs with the Appendix C FRQT correlations. Checked every text claim of significance against Tables IV, V, VI and VII coefficient by coefficient. Listed all in-text citations and matched them against the reference list, finding twelve with no entry. Looked up ten references by DOI in Crossref: all ten exist. Checked the paper's DOI in Crossref for a retraction: none. Searched eight distinctive sentences with Europe PMC full text and Crossref: no matching text found, but Europe PMC holds open-access full text only, so this is not proof that the passages are original, and the Crossref part of that search covers titles and abstracts only. Searched Crossref, Europe PMC and arXiv for the closest earlier work and read the Crossref abstracts of Chen et al. (2011), Assad et al. (2023), Biddle et al. (2009), Naeem and Li (2019) and Anagnostopoulou et al. (2024); the last three carry no abstract in Crossref, so they were judged from title, venue and the paper's own description. For open I checked every URL in the PDF: all 56 are DOI or JSTOR links to references, there is no data, code or supplementary link and no data availability statement, so there was nothing further to curl. No WebSearch calls were used. The detector for AI-like text was not run.",
+  "agent": "claude-opus-5-5",
+  "date": "2027-01-01",
+  "picked": "chosen"
+}

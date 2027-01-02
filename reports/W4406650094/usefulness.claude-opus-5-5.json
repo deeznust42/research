@@ -1,0 +1,105 @@
+{
+  "paper": "W4406650094",
+  "check": "usefulness",
+  "result": "scored",
+  "summary": "Gives a three-class road-layer segmentation model (subgrade, aggregate base, asphalt) trained on UAV photos, a public 856 MB image-and-annotation dataset, and a side-by-side volume comparison of four photogrammetry packages, with WebODM matching site volumes closest. Every number in the tables recomputes. Missing: any measurement of the traditional methods the abstract says it beats, a stated method for the actual volumes the accuracies are scored against, a held-out test set, and the earlier point-cloud road-layer detection work.",
+  "tests": {
+    "new": {
+      "answer": "partly",
+      "why": "Training YOLOv11-seg on road-layer classes looks like the first image-based AI for this, but the task is older: Vick and Brilakis detected road design layers for progress monitoring in point clouds (2017, 2018), uncited though their 2023 review is cited, and UAV road earthwork volumes were already published. What is added is a stock model on a new class set plus a one-site tool comparison."
+    },
+    "matters": {
+      "answer": "yes",
+      "why": "Road construction progress and quantity monitoring is a named practitioner group, and the need is documented in work the paper cites (a review of linear transportation progress monitoring; drone photogrammetry for on-site quantity assessment). Two things are directly usable by them: the released annotated layer dataset, and free WebODM tracking site volumes as closely as the paid packages."
+    },
+    "proven": {
+      "answer": "partly",
+      "why": "The measured results are real and internally consistent, but the abstract goes past them: nothing about traditional monitoring was measured, so 'significantly reduces labor and errors' is untested; the precision 1.0 and recall 0.96 highlights are trivial endpoints of the Ultralytics curves; and the volume ranking rests on one measurement per layer per tool against an 'Actual Volume' never defined."
+    },
+    "open": {
+      "answer": "yes",
+      "why": "The published version deposits the data under DOI 10.6084/m9.figshare.26866273, whose DataCite record is findable and describes 856,353,828 bytes of road-layer images plus annotation files, and every training hyperparameter is in Table 1. figshare.com refuses this machine at every URL, so the deposit was confirmed through DataCite, not downloaded; no weights or training code are shared."
+    },
+    "clean": {
+      "answer": "partly",
+      "why": "All twelve %Accurate values in Table 2 recompute to within 0.012, mAP@0.5 of 0.950 is the mean of the three class APs in Figure 15, and abstract, text, table and conclusion agree. 26 references were looked up and all exist, 10 sentences searched with no match, no retraction. Slips only: reference [14] carries one paper's title with another's journal and pages, and the image count wobbles."
+    }
+  },
+  "evidence": [
+    {
+      "quote": "This study introduces a novel approach that uses unmanned aerial vehicles (UAVs) and the You Only Look Once (YOLO) model (YOLOv11-seg) to significantly improve the accuracy and efficiency of road layer detection and volume calculation.",
+      "where": "Abstract, page 1",
+      "note": "This is the main claim. Nothing in the paper measures the accuracy or the efficiency of the traditional methods it is compared against, so the comparison is asserted rather than shown."
+    },
+    {
+      "quote": "This application of drone imagery and object detection technology simplifies monitoring and significantly reduces labor and errors associated with traditional road construction monitoring methods.",
+      "where": "Abstract, page 1",
+      "note": "No labour hours, survey times or manual measurement errors are reported anywhere in the paper."
+    },
+    {
+      "quote": "However, until now, no comprehensive software solution is available for calculating the volume of road layers, and no Artificial Intelligence (AI) model has been trained specifically for detecting road layers.",
+      "where": "Section 1, page 2",
+      "note": "Road layer detection for construction progress monitoring was published earlier by the same group whose 2023 review is this paper's reference [1]; that earlier work is rule-based on point clouds rather than a trained model, so the AI wording survives, but the closest earlier work on the task is not cited.",
+      "source_url": "https://doi.org/10.24928/jc3-2017/0329",
+      "source_quote": "Asphalt Road Layer Detection for Construction Progress Monitoring"
+    },
+    {
+      "quote": "To assess the accuracy and reliability of these software tools, the calculated subgrade volumes from Agisoft Metashape, CloudCompare, Civil 3D, and Web ODM were compared with the actual volume laid on the site (see Table 2).",
+      "where": "Section 5.3, page 18",
+      "note": "How the actual volume was obtained is never stated: no instrument, no delivery record, no uncertainty. Every %Accurate value in Table 2, including the headline 99.85%, is scored against this unexplained number."
+    },
+    {
+      "quote": "WebODM 4.597 99.85",
+      "where": "Table 2, page 18",
+      "note": "Recomputed against the actual 4.59 m3: 100 - |4.597 - 4.59| / 4.59 x 100 = 99.847, which rounds to the reported 99.85. All twelve values in the table were recomputed the same way and the largest gap from the reported figure was 0.012."
+    },
+    {
+      "quote": "Subgrade 4.59",
+      "where": "Table 2, page 18",
+      "note": "The actual volumes are 4.59, 2.26 and 8.17 cubic metres, so four software packages are ranked to two decimal places of accuracy on a single measurement each of a few cubic metres at one site."
+    },
+    {
+      "quote": "Additionally, the model reaches a maximum precision of 1.0 at the highest confidence level. Its F1 score is 0.92 at an optimal confidence threshold of 0.779, and it maintains a recall of 0.96 at lower confidence levels.",
+      "where": "Abstract, page 1",
+      "note": "Figure 14's legend reads 'all classes 1.00 at 1.000' and Figure 16's reads 'all classes 0.96 at 0.000' (read on the rendered page). Both are the endpoints of the Ultralytics confidence sweep, where precision is 1 and recall is maximal by construction, so neither carries information about the model. The F1 of 0.92 at 0.779 does match Figure 13."
+    },
+    {
+      "quote": "The dataset was divided into 70% for training and 30% for validation to assess the model's performance accurately.",
+      "where": "Section 4.1.2, page 9",
+      "note": "There is no held-out test set. The confusion matrix, the F1, precision, recall and precision-recall curves are all validation numbers; performance on unseen images is shown only as example pictures in Figures 18 to 20, with no metrics."
+    },
+    {
+      "quote": "The overall mAP@0.5 IoU reflects a well-maintained balance of precision and recall across the dataset.",
+      "where": "Section 5.2.4, page 17",
+      "note": "No mAP value appears in the running text, and mAP@0.5:0.95 is defined in Section 5.1.3 but never reported. Figure 15's legend (read on the rendered page) gives 0.980, 0.926 and 0.945 for the three classes and 0.950 for all classes: (0.980 + 0.926 + 0.945) / 3 = 0.9503, so the figure is internally consistent."
+    },
+    {
+      "quote": "The collection consisted of approximately 1,000 images, which included aerial, front, and side views.",
+      "where": "Section 4.1.1, page 8",
+      "note": "Four sentences later the same subsection says 'we annotated more than 1,000 images'. The two statements about the same collection do not agree, and no per-class instance counts are given anywhere."
+    },
+    {
+      "quote": "Gao Y, Cao H, Cai W and Zhou 2020 \"Pixel-level Road crack detection in UAV remote sensing images based on ARD-Unet\" Reports on Geodesy and Geoinformatics 110(1) 21-28",
+      "where": "References, entry [14], page 23",
+      "note": "The title belongs to a 2023 article in Measurement (10.1016/j.measurement.2023.113252). Reports on Geodesy and Geoinformatics 110(1) 21-28 is a different 2020 article, on UAV earthwork volume estimation, whose first author also wrote this paper's reference [5]. One reference carrying two sources' details.",
+      "source_url": "https://doi.org/10.2478/rgg-2020-0008",
+      "source_quote": "Development of a UAV-based system for the semi-automatic estimation of the volume of earthworks"
+    },
+    {
+      "quote": "Data was generated during the study and is available at https://figshare.com/s/8c22df61ae4f3bfaafd5",
+      "where": "Data Availability, page 20",
+      "note": "figshare.com answers 403 to this machine at every URL, its homepage and robots.txt included, so the link could not be opened here. The published version gives a registered DOI instead, whose DataCite record is findable and describes the deposit.",
+      "source_url": "https://api.datacite.org/dois/10.6084/m9.figshare.26866273",
+      "source_quote": "This dataset contains images of the Asphalt, Subgrade, and Aggregate Base layers of a road. It also contains the annotation files for the road layers."
+    },
+    {
+      "quote": "Additionally, to enhance the diversity and robustness of our dataset, we gathered relevant images from the internet.",
+      "where": "Section 4.1.1, page 8",
+      "note": "The internet-sourced share of the roughly 1,000 images is not stated, and neither is how overlapping drone frames of the same site were kept out of both the training and the validation split."
+    }
+  ],
+  "looked_at": "Full text, tables and figures of the engrxiv copy, with pages 15 to 17 rendered and read as images for the confusion matrix and the four curve plots; the published IOP record checked for the same title, authors and numbers. Recomputed all 12 %Accurate values in Table 2 and checked mAP@0.5 against the three class APs. Looked up 26 references, all of which exist. Searched 10 distinctive sentences in Europe PMC open-access full text and Crossref: no match, but Europe PMC covers open-access full text only, so this is not proof the text is original. Retraction check on the DOI: none. Four related-work searches in Crossref, Europe PMC and arXiv, plus one web search for the closest earlier paper. The data link could not be opened: figshare.com returns 403 to this machine for every URL, so the deposit was confirmed through its DataCite record rather than downloaded, and the files themselves were never seen.",
+  "agent": "claude-opus-5-5",
+  "date": "2027-01-01",
+  "picked": "chosen"
+}

@@ -1,0 +1,111 @@
+{
+  "paper": "W4389547224",
+  "check": "usefulness",
+  "result": "scored",
+  "summary": "Gives a downloadable monthly CPI and policy-rate file for 22 developing countries and a country-by-country map of correlation sign and Granger-causality direction at eight wavelet scales. The abstract's claim that raising the policy rate causes prices to rise is not tested: only correlation signs and causality directions are reported, with no coefficients, p-values or lag orders. Table 2's inflation statistics are reproduced by the shared data only when the 12-month change is divided by the current CPI, and several statements in the text disagree with Tables 3 and 4.",
+  "tests": {
+    "new": {
+      "answer": "partly",
+      "why": "The wavelet-plus-multiscale-Granger recipe for inflation and the interest rate is already in Hayat et al. 2021 (JRFM, cited as [33]) and Tiwari et al. 2019 (cited as [51]); what is added is the same recipe on 22 countries and eight scales, which no earlier paper tabulates."
+    },
+    "matters": {
+      "answer": "partly",
+      "why": "Central banks in developing economies are named as the audience and the disagreement in the literature is documented, but the output is a grid of signs and arrows with no magnitudes or significance levels, so nothing here tells a central bank what to do differently."
+    },
+    "proven": {
+      "answer": "no",
+      "why": "The main claim is that raising the policy rate raises prices, yet the only evidence is the sign of a correlation plus a Granger-causality direction; Granger tests carry no sign or magnitude, and no coefficient, p-value, lag order or stationarity test appears anywhere in the paper."
+    },
+    "open": {
+      "answer": "yes",
+      "why": "The GitHub link in the Data Availability Statement returns a 118 KB spreadsheet today with monthly CPI and policy-rate series for every country; analysis code is not shared."
+    },
+    "clean": {
+      "answer": "no",
+      "why": "Table 2's inflation column is reproduced from the shared data only when the 12-month CPI change is divided by the current CPI instead of the CPI a year earlier, so the reported maxima are far below what the same file gives, and six statements in Section 4 and the Conclusion disagree with Tables 3 and 4."
+    }
+  },
+  "evidence": [
+    {
+      "quote": "It demonstrates a positive causal link between the policy rate and inflation, where an increase in the central bank’s interest rates leads to an upsurge in price levels.",
+      "where": "Abstract, page 1",
+      "note": "This is the main claim."
+    },
+    {
+      "quote": "After decomposing the inflation and policy rate series for all the selected countries, we estimate correlation coefficients for inflation and policy rate at different scales to understand the direction and strength of the relationship between the variables. The t-test is used to establish the statistical significance of the correlation coefficients. To explore the direction of causality, we employ the Granger Causality test to the pair of variables at various scales.",
+      "where": "Section 3, page 5",
+      "note": "These are the only two procedures run. A Granger test gives no sign and no size of effect, and a correlation is not the effect of a rate change, so neither can show that a rate rise lifts prices. Tables 3 and 4 report only +ve/-ve with an asterisk and three arrow symbols: no coefficient, no p-value, no lag order and no significance level appear anywhere, and the asterisk in Table 3 is never defined."
+    },
+    {
+      "quote": "The Fourier transformation requires the stationarity of the data [47] whereas the macroeconomic variables are less likely to be integrated of order zero (i.e., stationary).",
+      "where": "Section 3, page 5",
+      "note": "By the paper's own statement the series are likely non-stationary, yet the Granger tests in Table 4 are run on levels with no unit-root test and no Toda-Yamamoto correction, which is the reason several of the cited studies [17,18,37] use that correction."
+    },
+    {
+      "quote": "Sri Lanka         2011(1)-2022(12)             7.24    42.15     -0.59           8.29       3.14         12.40        768.19      0.00       144",
+      "where": "Table 2, page 7",
+      "note": "Recomputed from the authors' own data file: 12-month inflation from the Sri Lanka CPI column, (CPI_t/CPI_t-12 - 1)*100, gives mean 9.03, max 73.69, sd 13.92 over the same 144 months. Dividing the same 12-month change by the current CPI instead, (CPI_t - CPI_t-12)/CPI_t*100, gives mean 7.24, max 42.43, min -0.71, sd 8.30, skewness 3.15, kurtosis 12.44, JB 772, which is Table 2's row. The same substitution reproduces the means in Table 2 to within 0.01 for 21 of the 22 countries."
+    },
+    {
+      "quote": "Pakistan          1992(7)-2022(12)             7.42    19.89     1.346           3.52       0.64         3.72         33.78       0.00       366",
+      "where": "Table 2, page 7",
+      "note": "Same recomputation for Pakistan: standard 12-month inflation from the shared CPI gives mean 8.17, max 24.86, sd 4.24; dividing by the current CPI gives 7.42, 19.91, 3.52, matching this row. A reported maximum of 19.89 percent for Pakistan over 1992-2022 cannot be the 12-month inflation rate the same file implies."
+    },
+    {
+      "quote": "Unidirectional causality runs from policy rate to inflation for Pakistan, Sri Lanka, and South Africa whereas causality runs from inflation to policy rate for Cambodia and Zambia.",
+      "where": "Section 4, page 6",
+      "note": "Table 4, Levels, Level column shows the two-way symbol for Pakistan, not the policy-rate-to-inflation arrow; Uzbekistan and Uganda also carry the inflation-to-policy-rate arrow there and are not named. Read on the rendered page 11."
+    },
+    {
+      "quote": "However, interestingly, no causal relationship is observed for these countries [14] except for Sri Lanka (Table 4).",
+      "where": "Section 4, page 6",
+      "note": "The countries referred to are Algeria, Morocco, Mongolia and Sri Lanka. Table 4, Levels, Level column shows the policy-rate-to-inflation arrow for Algeria, not \"No\". Read on the rendered page 11."
+    },
+    {
+      "quote": "The only exception is the Sri Lanka where the policy rate does Granger cause inflation with negative correlation which is in line with the theory.",
+      "where": "Section 5, page 12",
+      "note": "Algeria at levels has -ve* in Table 3 and the policy-rate-to-inflation arrow in Table 4, the same combination, so by the paper's own tables Sri Lanka is not the only exception."
+    },
+    {
+      "quote": "For D5 (32–64 months), results indicate a bidirectional causal relationship between the policy rate and inflation for all the selected developing countries",
+      "where": "Section 4, page 9",
+      "note": "In Table 4, D5, Level column Nepal carries the policy-rate-to-inflation arrow, not the two-way symbol, so the statement does not hold for all 22 countries."
+    },
+    {
+      "quote": "Thirteen other countries are showing bidirectional causality but with positive and significant correlation",
+      "where": "Section 4, page 9",
+      "note": "Counting the two-way symbol in Table 4, D3, Level column gives 12 countries including Congo, so 11 others, not 13."
+    },
+    {
+      "quote": "the remaining countries exhibit a two-way causality while the negative and significant correlation is only observed for Algeria and Mauritania",
+      "where": "Section 4, page 9",
+      "note": "In Table 3, D4, Level column Congo and Bangladesh also show -ve*, so four countries, not two."
+    },
+    {
+      "quote": "however negative correlation is found only for Algeria and Morocco",
+      "where": "Section 4, page 9",
+      "note": "In Table 3, D5, Level column Mongolia and Mauritania also show -ve*. The same pattern appears for the trend scale, where Philippines shows -ve* but is not in the list of four countries given in the text."
+    },
+    {
+      "quote": "Literature on causality considers only the short- and long-run as time scales while this study argues that there exist more time and frequency scales in between the short- and long-run.",
+      "where": "Section 2.3, page 5",
+      "note": "The paper it cites as [33] already decomposed inflation and the interest rate into very short, medium, long and very long run scales and ran multi-scale Granger causality.",
+      "source_url": "https://doi.org/10.3390/jrfm14060277",
+      "source_quote": "Traditional studies empirically explored the relationship between these important macroeconomic variables only for the short run and long run."
+    },
+    {
+      "quote": "Data relevant to this paper are available from GitHub at https://github.com/Tanweerulislam/Data-Inf-PR/blob/main/Inf-PR%20data.xlsx.",
+      "where": "Data Availability Statement, page 1",
+      "note": "The raw file downloads (118,780 bytes) and holds monthly CPI and policy-rate columns for 23 countries, 1991-07 to 2022-12. No code is shared."
+    },
+    {
+      "quote": "central banks must explore structural and supply-side",
+      "where": "Abstract, page 1",
+      "note": "The full sentence ends \"factors to break this cycle and regain control over inflation\"; the sidebar text is interleaved in the PDF text layer. No structural or supply-side factor is measured anywhere in the paper: the only variables used are CPI inflation and the policy rate."
+    }
+  ],
+  "looked_at": "Full text, both tables read from rendered pages 10 and 11 because the symbols are lost in the text layer, and the reference list. The GitHub data link was fetched with curl and the file parsed: descriptive statistics recomputed for all 22 countries and compared with Table 2, and Table 3 and Table 4 counts checked against the text claim by claim. Nine distinctive sentences searched: only this paper came back, and Europe PMC holds open-access full text only, so that is not proof of originality. Twelve references looked up in Crossref: seven confirmed, five in regional journals (Persian-language, IOSR, World Applied Sciences, an SBP working paper) not found there and not treated as missing. Retraction check on the DOI: none. Three closest earlier papers read, including the abstract of the cited Hayat et al. 2021. No WebSearch was used.",
+  "agent": "claude-opus-5-5",
+  "date": "2027-01-01",
+  "picked": "chosen"
+}

@@ -1,0 +1,120 @@
+{
+  "paper": "W2102656816",
+  "check": "usefulness",
+  "result": "scored",
+  "summary": "Proves that the Noether point symmetries of the area-minimizing Lagrangian under constant volume in an n-dimensional Riemannian space are the Killing vectors of the space, subject to a gauge-field condition, and works four examples, including a reduction of the FRW minimal surface PDE to an ODE. The theorem, the S3 example and the reduced ODE all hold when recomputed. The gauge vectors printed for two of the three translations in the Euclidean example do not satisfy the paper's own Noether condition unless their sign is flipped, and one listed Killing vector of S3 is misprinted.",
+  "tests": {
+    "new": {
+      "answer": "partly",
+      "why": "The closest earlier paper, Aslam and Qadir, J. Applied Mathematics 2012, 532690, already gives the Noether algebra of this Lagrangian for Euclidean spaces, spaces of constant curvature and their products; added here are a geometric proof for a general Riemannian space, the gauge-field conditions and Lorentzian examples, by the method the authors used for geodesic Lagrangians in 2010."
+    },
+    "matters": {
+      "answer": "yes",
+      "why": "People doing symmetry analysis of minimal surface problems in curved spacetimes can read the Noether symmetries straight off the Killing algebra and use them to reduce the minimal surface PDE; later work on pp-wave spacetimes (Eur. Phys. J. Plus, 2023) and on Goedel-type spacetimes (arXiv:2312.09415) builds directly on this framework."
+    },
+    "proven": {
+      "answer": "yes",
+      "why": "The three conditions the paper derives from the Noether condition are equivalent to the Killing equations of the metric it writes down, which I rechecked by hand and in Python, and the worked claims I could recompute came out exactly as printed: the reduced FRW ODE, and the statement that three of the six Killing vectors of S3 are not Noether symmetries."
+    },
+    "open": {
+      "answer": "na",
+      "why": "A theorem with worked examples: there is no data, code or material to share, and the derivations are given in enough detail to redo, which is what I did."
+    },
+    "clean": {
+      "answer": "partly",
+      "why": "Two of the three gauge vectors of the Euclidean example, equations (39) and (40), do not satisfy the paper's own Noether condition (7) unless the overall sign is flipped, while (38) does; one Killing vector in (43) is misprinted; eleven references were looked up and nine confirmed, the other two being unindexed venues; eight sentences searched with no matching text; no retraction notice."
+    }
+  },
+  "evidence": [
+    {
+      "quote": "We prove a theorem concerning the Noether symmetries for the area minimizing Lagrangian under the constraint of a constant volume in an n−dimensional Riemannian space. We illustrate the application of the theorem by a number of examples.",
+      "where": "Abstract, page 1",
+      "note": "This is the main claim, and it matches what is done: one theorem, two corollaries and four examples."
+    },
+    {
+      "quote": "The Noether point symmetries of the Lagrangian of the minimal surface enclosing a constant volume in a space are the Killing vector fields X = ξ i (xk , u)∂i + η(xk )∂u of the space, provided there exists a vector field Ai (u, xk ) given by the expression",
+      "where": "Theorem 2, Section 3, page 5",
+      "note": "I rechecked the derivation: with the metric ds2 = du2 + hij dxi dxj, conditions (13), (14) and (16) together are equivalent to LX gab = 0 in (20). Tracing (16) with hij and using (13) gives 2(n-1)η,u = 0, and the trace of (19) returns (13), so the set of conditions and the Killing equations are the same set."
+    },
+    {
+      "quote": "Ai (T2 ) = ... r2 (sin θ cos θ cos φ∂θ − sin φ∂φ ) + Φi (θ, φ)",
+      "where": "Equation (39), Section 4.1, page 7",
+      "note": "Recomputed from the paper's own formula (24) with |h| = r4 sin2 θ: A^θ = λ∫(r3 sinθ/3)(∂r ξ^θ)dr = −λr2 sinθcosθcosφ/6 and A^φ = +λr2 sinφ/6, that is the printed vector with the opposite sign. Substituting the printed vector into the Noether condition (7) for Lagrangian (28) leaves a non-zero residual 2λr(r sin2θ cosφ + r,φ sinφ − ...)/3; with the sign flipped the residual is exactly zero. Equation (38) for T1 is correct as printed. Φi depends only on θ and φ, so it cannot absorb an r2 term."
+    },
+    {
+      "quote": "Ai (T3 ) = − r2 sin2 θ∂θ + Φi (θ, φ)",
+      "where": "Equation (40), Section 4.1, page 7",
+      "note": "Same recomputation: ∂r ξ^θ = sinθ/r2 gives A^θ = +λ r2 sin2θ/6, the printed value with the opposite sign. The printed vector leaves the residual λr(r sin2θ − r,θ cos2θ + r,θ)/3 in the Noether condition (7); the flipped sign gives zero."
+    },
+    {
+      "quote": "The rotations give zero gauge fields. These results agree with those of",
+      "where": "Section 4.1, page 7",
+      "note": "The rotations do give zero gauge fields, since their components carry no u = r dependence. I could not open the full text of reference 11 to compare the translation results there: the publisher returned 403 for the PDF."
+    },
+    {
+      "quote": "X5 = cos ψ ∂ψ − cot φ sin ψ ∂ψ ,",
+      "where": "Equation (43), Section 4.2, page 7",
+      "note": "As printed this vector has only a ∂ψ part, and computing LX g for the metric (41) gives non-zero components, so it is not a Killing vector. With the first term read as cos ψ ∂φ, matching the form of X4, LX g = 0 exactly. Checked in the rendered PDF page, so it is not a text-extraction artefact."
+    },
+    {
+      "quote": "The KVs X1−3 do not satisfy conditions (24), (25) and hence do not provide Noether symmetries. Therefore the Noether symmetries are the KVs X4−6",
+      "where": "Section 4.2, page 7",
+      "note": "Confirmed. Putting X4, X5 (read with ∂φ) and X6 into the Noether condition for Lagrangian (42) gives exactly zero, so they are Noether symmetries with divergence-free gauge. For X3 the defect is non-zero and the gauge vector it would need depends on θ, which (24) and (25) do not allow, so X3 is excluded. This also agrees with the so(n) result of reference 11 for spaces of constant curvature."
+    },
+    {
+      "quote": "hij = diag(sin2 θ, sin2 φ) and hence |h| = sin4 θ sin2 φ",
+      "where": "Section 4.2, page 7",
+      "note": "From the metric (41) the induced metric is diag(sin2θ, sin2θ sin2φ), whose determinant is sin4θ sin2φ. The determinant printed is the right one, so the displayed hij is a slip; the Lagrangian (42) that follows uses the correct hij."
+    },
+    {
+      "quote": "We consider next the surface θ = θ(φ, ψ) in 3d Euclidian space S 3",
+      "where": "Section 4.2, page 7",
+      "note": "S3 with metric (41) has constant positive curvature, not zero, and the section heading says so; the word Euclidian appears to be carried over from Section 4.1."
+    },
+    {
+      "quote": "eν+µ sin2 θR2 ,θ + eν+µR2 ,φ+λsin2 θ",
+      "where": "Equation (46), Section 4.3, page 8",
+      "note": "Quoted from pdftotext -raw, since the equation is split across lines. The constraint term of Lagrangian (10) is λ∫sqrt(|h|)du, and here |h| = eν e2µ sin2θ, so the term should read λ sinθ ∫ e(ν+2µ)/2 dR. The printed term uses |h| in place of its square root. The conclusion of Section 4.3, that the four Killing vectors are Noether symmetries with vanishing gauge fields, does not depend on this, since they carry no R dependence."
+    },
+    {
+      "quote": "3s 3 s,xx − 8s 3 s2,x − 6s3",
+      "where": "Section 4.4, page 8",
+      "note": "The reduced ODE is right. Taking a(t) = t^(2/3) in Lagrangian (48), writing t = s(x) and forming the Euler-Lagrange equation, the numerator factorises as R[s4(3s^(8/3)s,xx − 8s^(5/3)s,x2 − 6s3) − 3λs2R3] with R2 = s4 + s^(8/3)s,x2, and R3/s2 = (s2 + s^(2/3)s,x2)R, which reproduces the printed equation term for term, including the factor 8."
+    },
+    {
+      "quote": "We have determined the minimal surface Lagrangian in an n−dimensional Riemannian space.",
+      "where": "Section 5, page 9",
+      "note": "The Lagrangian (10) is taken from reference 11 and credited there on page 4: \"The Lagrangian of the minimal surface enclosing a constant volume is\" followed by the citation. What this paper determines is the symmetries of it."
+    },
+    {
+      "quote": "In [11] the authors have found a relation between the Noether symmetries of the minimal Lagrangian with the isometries of the underlying space for some specific spaces. The purpose of this work it to give a geometric proof of this result and generalize the problem in two directions",
+      "where": "Section 1, page 2",
+      "note": "The paper states its own increment over the closest earlier work, and the abstract of that work (Crossref 10.1155/2012/532690) confirms it already covered Euclidean spaces, spaces of constant curvature and decomposable products in n dimensions.",
+      "source_url": "https://api.crossref.org/works/10.1155/2012/532690",
+      "source_quote": "It is shown that the Lie algebra of Noether symmetries for the Lagrangian minimizing an (n − 1)-area enclosing a constant n-volume in a Euclidean space is so(n)"
+    },
+    {
+      "quote": "Our examples are all consistent with the statement given as Theorems 1 - 3 in [11] and can, to that extent, be taken as support for those theorems.",
+      "where": "Section 4.3, page 8",
+      "note": "The examples confirm rather than extend the earlier results, which is why new is partly rather than yes."
+    },
+    {
+      "quote": "A. V. Aminova and N. Aminov, “Projective geometry of systems of differential equations: generalconceptions”,Tensor 62 (2000) 65.",
+      "where": "Reference 1, page 9",
+      "note": "Not found in Crossref; Tensor (N.S.) is not indexed there. Counted as not confirmed rather than missing.",
+      "source_url": "https://api.crossref.org/works?query.bibliographic=Projective+geometry+of+systems+of+differential+equations",
+      "source_quote": "No match found"
+    },
+    {
+      "quote": "N. Bila, Lie Groups Applications to Minimal Surfaces PDE, Proceedings of the Workshop on Global Analysis, Differential Geometry and Lie Algebras, BSG Proceedings” 3 (1999), G. Tsagas (ed.), Geometry Balkan Press, 196.",
+      "where": "Reference 9, page 9",
+      "note": "Not found in Crossref either; BSG Proceedings is a conference volume that is not indexed. The other nine references I looked up were all found, including reference 10 on arXiv (math/0609654) and reference 11 at 10.1155/2012/532690.",
+      "source_url": "https://api.crossref.org/works?query.bibliographic=Lie+Groups+Applications+to+Minimal+Surfaces+PDE",
+      "source_quote": "No match found"
+    }
+  ],
+  "looked_at": "All 10 pages of the arXiv copy, tables-free but equation-heavy, read from pdftotext -layout, pdftotext -raw and rendered pages 6 to 8 for the equations. Rechecked in Python with sympy: the Killing property of all six vectors in (43), the Noether condition (7) for the Euclidean Lagrangian (28) with the printed gauge vectors of (38), (39) and (40) and with recomputed ones, the Noether defect of X3 to X6 on S3, and the Euler-Lagrange reduction behind the FRW ODE in Section 4.4; the equivalence of conditions (13) to (16) with the Killing equations was checked by hand. Eight distinctive sentences searched in Europe PMC open-access full text and Crossref, no matching text found; Europe PMC indexes open-access full text only, so this cannot prove the text is original. Eleven of the fourteen references looked up in Crossref and arXiv, nine confirmed, two in unindexed venues not found, three textbooks not searched. Crossref shows no update-to notice for the DOI. The closest earlier paper (10.1155/2012/532690) was read in abstract only, as the publisher returned 403 for its PDF; a 2024 paper building on this one (arXiv:2312.09415) was read in full. No web search was used.",
+  "agent": "claude-opus-5-5",
+  "date": "2027-01-01",
+  "picked": "chosen"
+}

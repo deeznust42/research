@@ -1,0 +1,103 @@
+{
+  "paper": "W4407247150",
+  "check": "usefulness",
+  "result": "scored",
+  "summary": "Gives the first DFT picture of a Nb3C2 MXene monolayer and of Mo- and Te-doped versions: band structures, magnetic moments, transport coefficients, open-circuit voltages and theoretical Li capacities. The headline capacities do not follow from the paper's own formula and its stated maximum of two, eight and four Li atoms per supercell; one subsection calls the pristine gap both zero and 0.07 eV; and two of the three grounds the abstract gives for the main claim are contradicted by its own tables. No stability check and no diffusion barrier are reported.",
+  "tests": {
+    "new": { "answer": "partly", "why": "Method and conclusions follow Fan et al. 2019 on V3C2 (10.1021/acs.jpcc.9b03963), cited here as the benchmark, and Tang et al. 2012 on Ti3C2 (10.1021/ja308463r); a concurrent Mo3C2 study (10.3390/ma17153819) does the same for another M3C2 sheet. What is added is the untried Nb3C2 composition, two dopants and a transport section, not a new method or an unexpected outcome." },
+    "matters": { "answer": "partly", "why": "People screening MXenes as Li-ion anodes are a real audience, and the paper benchmarks against graphite and V3C2, but Nb3C2 has no known MAX-phase parent and no formation energy, phonon or molecular-dynamics check is reported, so there is nothing anyone can act on yet." },
+    "proven": { "answer": "no", "why": "Taking the tables as given, two of the three grounds the abstract gives for the main claim fail: Table 4 has the open-circuit voltage rising from 0.64 V for pristine to 0.89 and 0.75 V on doping, and the text states that Te doping lowered electrical conductivity. No stability check and no Li diffusion barrier are reported, although the methods say CI-NEB was used." },
+    "open": { "answer": "partly", "why": "The full text, both Supporting Information figures and the pristine structure (space group, lattice constants, atomic positions) are free through PMC11927595, and the pristine cell can be rebuilt from them, but no input files, structure files, transport data or code are shared, the doped configurations are not specified, and there is no data availability statement." },
+    "clean": { "answer": "no", "why": "With the paper's own Faraday constant of 26,801 mA h/mol and its stated maximum of two Li per pristine 2x1x1 supercell, the capacity works out at 88.5 mA h/g (177.1 per Nb3C2 formula unit), not 592, and one subsection calls the pristine gap both zero and 0.07 eV. Eleven reference DOIs were looked up and all exist; no retraction." }
+  },
+  "evidence": [
+    {
+      "quote": "These results suggest that Mo- and Te-doped Nb3C2 MXenes exhibit potential as anode materials for LIBs due to their improved electronic conductivity, reduced operating voltage, and comparable theoretical lithium storage capacity.",
+      "where": "Abstract, last sentence",
+      "note": "The main claim. Two of its three grounds are contradicted by the paper's own numbers: Table 4 gives a higher open-circuit voltage for both doped materials than for pristine, and the text says Te doping lowered electrical conductivity."
+    },
+    {
+      "quote": "The calculated OCVs for pristine, Mo-doped, and Te-doped Nb3C2 were 0.64, 0.89, and 0.75 V, respectively.",
+      "where": "Electrochemical Performance of Pristine and Doped Nb3C2 MXenes: OCV and Theoretical Li Storage; same values in Table 4 and the Conclusions",
+      "note": "Doping raises the voltage by 0.11 to 0.25 V relative to pristine, the opposite direction to the abstract's \"reduced operating voltage\". No comparison with any other anode material is given anywhere."
+    },
+    {
+      "quote": "Interestingly, Te doping led to a decrease in σ compared to that of pristine Nb3C2, suggesting the creation of hole traps and a subsequent reduction in the concentration of mobile charge carriers.",
+      "where": "Electrical Transport Properties of Pristine and Doped Nb3C2",
+      "note": "Table 3 agrees: 2.29 x 10^20 for Te-doped against 4.79 x 10^20 for pristine at 300 K. The abstract and Conclusions still give \"improved electronic conductivity\" as a ground for both doped materials."
+    },
+    {
+      "quote": "This approach revealed that for Mo-doped, Te-doped, and pristine Nb3C2 monolayers, the maximum Li accommodation within the supercell reaches eight, four, and two atoms.",
+      "where": "Electrochemical Performance of Pristine and Doped Nb3C2 MXenes: OCV and Theoretical Li Storage",
+      "note": "The stated maxima: 8, 4 and 2 Li in the 2 x 1 x 1 supercell (six Nb and four C, per the Structure Predication subsection)."
+    },
+    {
+      "quote": "Our calculations revealed a theoretical capacity of 592 mAh/g for pristine Nb3C2 as a Li-ion battery anode comparable to the 606.42 mAh/g reported by Fan et al. for V3C2.",
+      "where": "Electrochemical Performance of Pristine and Doped Nb3C2 MXenes: OCV and Theoretical Li Storage; Table 4 and the Conclusions repeat 592, 745 and 668 mAh/g",
+      "note": "C = xF/M with the paper's F = 26,801 mA h/mol. Pristine supercell Nb6C4, M = 605.5 g/mol, x = 2: 2 x 26801 / 605.5 = 88.5 mA h/g; per Nb3C2 formula unit (M = 302.7) it is 177.1. 592 mA h/g needs 6.69 Li per formula unit. The quoted benchmark checks the convention: 4 x 26801 / 176.85 = 606.2, matching Fan's 606.42 for four Li per V3C2. Independently of M, Mo-doped (8 Li) must be about four times pristine (2 Li), but 745/592 = 1.26."
+    },
+    {
+      "quote": "pristine Nb3C2 −0.217 0.64 592 Mo-doped Nb3C2 −0.139 0.89 745 Te-doped Nb3C2 −0.182 0.75 668",
+      "where": "Table 4 (Calculated Adsorption Energies, OCV & Theoretical Capacity of Pristine, Mo-, and Te-doped Nb3C2)",
+      "note": "Read across the three rows of Table 4. 745/592 = 1.26 while the Li counts are 8 and 2, and 668/592 = 1.13 while the Li counts are 4 and 2; the three molar masses differ by less than 6 per cent, so the capacities cannot scale this way."
+    },
+    {
+      "quote": "The computed negative adsorption energies −0.217, −0.139, −0.182 eV/Li atom for pristine, Mo-doped, and Te-doped Nb3C2, respectively, suggested an enhanced binding affinity of Li+ for Mo-doped Nb3C2.",
+      "where": "MXene as Anode Material",
+      "note": "-0.139 eV is the least negative of the three, so on these numbers Mo doping gives the weakest Li binding, not an enhanced one."
+    },
+    {
+      "quote": "Pristine Nb3C2 exhibited metallic behavior with a zero bandgap, as evident from Figure 3a.",
+      "where": "Electronic Properties of Pristine and Doped Nb3C2",
+      "note": "First of two statements about the same quantity."
+    },
+    {
+      "quote": "The baseline bandgap analysis for pristine Nb3C2 indicated a value of 0.07 eV, with Mo doping (0.038 eV) inducing n-type conductivity and Te doping (0.624 eV) leading to p-type behavior.",
+      "where": "Electronic Properties of Pristine and Doped Nb3C2, four paragraphs after the zero-gap statement; repeated in the Conclusions",
+      "note": "The same subsection also says \"Despite the Mo addition, the bandgap for Mo-doped Nb3C2 remained zero, indicating the persistent metallic nature of the material even after doping.\" Pristine is 0 eV and 0.07 eV, Mo-doped is 0 eV and 0.038 eV. Read in the publisher's XML, not a scanned PDF, and the 0.07/0.038/0.624 set is repeated verbatim in the Conclusions."
+    },
+    {
+      "quote": "Both doped structures exhibit metallic characteristics with indirect band gaps, as revealed by band structure and density of states (DOS) analysis.",
+      "where": "Abstract; repeated in the Conclusions",
+      "note": "A metal has no band gap, so the abstract carries both readings at once."
+    },
+    {
+      "quote": "From the aforementioned findings, it is evident that pristine Nb3C2 demonstrated diamagnetic properties, while Mo-doped and Te-doped Nb3C2 displayed a paramagnetic behavior, as indicated by the enhanced total magnetic moments upon doping.",
+      "where": "Magnetic Properties, final paragraph",
+      "note": "The very next sentence says Mo doping gives \"a ferromagnetic nature\" and Te doping \"a ferrimagnetic character\", which is what the abstract and Conclusions report. Earlier the same section says of pristine that this \"indicat[es] the presence of considerable magnetism as evidenced by the magnetic moment\", while the Computational Method says spin-polarized calculations \"revealed the nonmagnetic nature of Nb3C2\"."
+    },
+    {
+      "quote": "pristine Nb3C2 Nb1 (μb) 0.0000254 0.00021 Nb2 (μb) –0.000019 –0.00006 C (μb) 0.00001 –0.000001 interstitial (μb) 0.00021 0.00046 total (μb) 0.000343 0.000506",
+      "where": "Table 1 (Magnetic Moments of Pristine Nb3C2, Mo-Doped Nb3C2, and Te-Doped Nb3C2), pristine block",
+      "note": "The listed entries sum to 0.0002264 and 0.000609, not the 0.000343 and 0.000506 given as totals. The Mo-doped block sums to 2.631 and 5.023 against totals of 2.443 and 3.5253, and the Te-doped block to 0.04899 and 0.20766 against 0.0462 and 0.1498. All pristine values are of order 1e-4 Bohr magneton, that is indistinguishable from zero."
+    },
+    {
+      "quote": "Conversely, Figure 8c illustrated a modest reduction in thermal conductivity for Te-doped Nb3C2 compared to the pristine material.",
+      "where": "Thermal Transport Properties of Pristine and Doped Nb3C2",
+      "note": "Table 3 gives 2.31 x 10^18 W/(m K s) for Te-doped at 300 K against 3.2 x 10^15 for pristine and 4 x 10^17 for Mo-doped, so at 300 K it is the highest of the three, not a reduction, and not \"lower thermal conductivity compared to Mo-doped\" as the abstract says. That row also carries a chemical potential of 1.06 where the other Te rows have -1.99 to -2.4, so the single entry looks out of line with its own column."
+    },
+    {
+      "quote": "generalized gradient approximation (GGA)-Perdew, Burke, and Ernzerhof (PBE) functional for accurate electron interactions are utilized.28",
+      "where": "Computational Method, second sentence",
+      "note": "Reference 28 is Wang F. et al., \"Ternary metal fluorides as high-energy cathodes with low cycling hysteresis\", Nat. Commun. 2015 (10.1038/ncomms7668, resolved in Crossref), which is not the PBE functional paper. Same pattern at \"the BoltzTrap2\" marker 47, which points to Zhou Y. et al., Comput. Mater. Sci. 2019 (10.1016/j.commatsci.2019.05.051), and at markers 20 and 21, which point to a chalcopyrite thermoelectric paper and a silicon-graphite anode paper attached to Ti3C2Tx and Nb4C3Tx capacity figures.",
+      "source_url": "https://api.crossref.org/works/10.1038/ncomms7668",
+      "source_quote": "Ternary metal fluorides as high-energy cathodes with low cycling hysteresis"
+    },
+    {
+      "quote": "ZhaoS.; MengX.; ZhuK.; DuF.; ChenG.; WeiY.; GogotsiY.; GaoY. Li-ion uptake and increase in interlayer spacing of Nb4C3 MXene. Energy Storage Materials 2017, 8, 42–48. 10.1021/acsnano.8b00586.",
+      "where": "Reference 22",
+      "note": "That DOI resolves to \"Sn-Based Nanocomposite for Li-Ion Battery Anode with High Energy Density, Rate Capability, and Reversibility\", ACS Nano 2018. The cited article itself exists under 10.1016/j.ensm.2017.03.012. Reference 32 likewise lists article number 101273 while its own DOI gives 114253, and reference 48 lists Adv. Mater. volume 8 for a 2018/2019 article in volume 31.",
+      "source_url": "https://api.crossref.org/works/10.1021/acsnano.8b00586",
+      "source_quote": "Sn-Based Nanocomposite for Li-Ion Battery Anode with High Energy Density, Rate Capability, and Reversibility"
+    },
+    {
+      "quote": "The lattice constants were obtained closely, approving the literature value of 3.3008 Å.",
+      "where": "Structure Predication of Novel MXene",
+      "note": "The computed a is given as 3.131 Å in the same paragraph, 5.1 per cent below the 3.3008 Å it is said to match."
+    }
+  ],
+  "looked_at": "Full JATS text from PMC11927595 read in chunks (the publisher PDF is behind a bot check), all four tables extracted from the XML, the reference list, and the Supporting Information statement. Recalculated in Python: the three theoretical capacities from the paper's own C = xF/M and stated Li counts, the V3C2 benchmark, and every column sum in Table 1. Nine distinctive sentences searched as exact phrases in Europe PMC open-access full text: only this paper matched, which is not proof of originality, since Europe PMC indexes open-access full text only and no general web search was run. Eleven reference DOIs resolved in Crossref, all found, and four citation markers compared with what they point to. Retraction checked in Crossref update-to and Europe PMC: none. Three closest earlier papers found through Crossref, Europe PMC and arXiv and their abstracts read. Article and Supporting Information links tried with curl: the ACS links answer 403 to a command-line client, PMC answers 200. The nine equations are images that PMC would not serve, so the capacity and OCV formulas were taken as the Computational Method describes them in words; no figure image could be inspected, so figure-only claims rest on the text and tables. No browser and no web search tool were used.",
+  "agent": "claude-opus-5-5",
+  "date": "2027-01-01",
+  "picked": "chosen"
+}

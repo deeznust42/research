@@ -1,0 +1,106 @@
+{
+  "paper": "W4407449410",
+  "check": "usefulness",
+  "result": "scored",
+  "summary": "Runs an ensemble Kalman filter on the PCC voltage in Simulink and flags islanding when the measured-minus-estimated residual crosses 0.5, on the IEEE-13 bus and UL-1741 test systems. The headline numbers do not hold together: the abstract claims detection under 1.5 ms, while Figure 14(b) plots detection time on a Time (s) axis at about 0.15 s and the conclusion repeats 0.15 seconds. No count of simulated events is given to support 99.5%, there is no comparison with the EKF and UKF schemes it resembles, and no data, code or model is shared.",
+  "tests": {
+    "new": {
+      "answer": "no",
+      "why": "The closest earlier papers already run a Kalman-family observer on the PCC voltage and threshold the residual: Singh et al. (UKF, 2023, not cited), Larik et al. (EKF, IET GTD 2024, cited here only for the test bed) and Mumtaz et al. (median filter, IET RPG 2023); this swaps in the ensemble variant with no comparison against any of them."
+    },
+    "matters": {
+      "answer": "partly",
+      "why": "Designers of protection for grid-connected PV and wind DG are a real audience and the paper's own cited literature shows the need, but a 0.5 threshold on a residual whose scale is never stated, with no comparison against the EKF, UKF or median-filter schemes already published, is too narrow to change what they do."
+    },
+    "proven": {
+      "answer": "no",
+      "why": "The main claim is 99.5% accuracy with a response under 1.5 milliseconds; no count of simulated events appears anywhere to support 99.5% (seven illustrative cases are shown), and the paper's own Figure 14(b) plots detection time on a Time (s) axis with bars near 0.15 s, which the conclusion repeats."
+    },
+    "open": {
+      "answer": "no",
+      "why": "No data, code or Simulink model is offered and there is no availability statement; the ensemble size N, the noise covariances and the sampling rate are never given, and equation (2), the only statement of the process model, has volts on the left and volts squared on the right."
+    },
+    "clean": {
+      "answer": "no",
+      "why": "The abstract's response time under 1.5 milliseconds disagrees with the conclusion's within 0.15 seconds and with Figure 14(b), and Section V-F gives a third value of less than 5 milliseconds. Fourteen references were looked up and all exist, the paper is not retracted, and eight sentence searches found no matching text."
+    }
+  },
+  "evidence": [
+    {
+      "quote": "Simulations in MATLAB Simulink demonstrate a detection accuracy of 99.5% with a response time under 1.5 milliseconds.",
+      "where": "Abstract, page 1",
+      "note": "The main claim of the paper."
+    },
+    {
+      "quote": "Extensive MATLAB Simulink simulations confirm the scheme’s ability to detect islanding within 0.15 seconds with over 99.5% accuracy.",
+      "where": "Section VI Conclusion, page 11",
+      "note": "0.15 seconds is 100 times the 1.5 milliseconds given in the abstract for the same quantity."
+    },
+    {
+      "quote": "The proposed scheme detects almost all events in less than 5 milliseconds with an impressive accuracy rate of 99.5% as illustrated in FIGURE 14 (a and b).",
+      "where": "Section V-F, page 11",
+      "note": "A third value for the same response time: 1.5 ms in the abstract, 5 ms here, 0.15 s in the conclusion."
+    },
+    {
+      "quote": "FIGURE 14. (a) Accuracy, (b) operating time, and (c) NDZ analysis of proposed scheme.",
+      "where": "Figure 14 caption, page 11",
+      "note": "Read on the rendered page: panel (b) is titled Detection Time Analysis with a Time (s) axis running 0 to 0.3. Measured in pixels against its own tick labels (111.7 px per 0.1 s), the three bars are about 0.15 s, 0.20 s and 0.30 s. This agrees with the conclusion's 0.15 seconds and not with 1.5 milliseconds."
+    },
+    {
+      "quote": "The proposed scheme operates rapidly to detect the islanding events in less than 1.5 milliseconds.",
+      "where": "Section I, contribution 3, page 2",
+      "note": "The same 1.5 ms figure is stated as a contribution, so the disagreement is with the paper's headline result and not with a passing remark."
+    },
+    {
+      "quote": "Several such cases were simulated and tested, however due to lack of space two such cases are illustrated.",
+      "where": "Section V-A, page 8",
+      "note": "No total number of simulated events is given here or anywhere else, so the 99.5% accuracy has no denominator; seven case figures are shown in all (Figures 6 to 13)."
+    },
+    {
+      "quote": "The proposed scheme utilized the novel hybridization of DEKF and the IoT devices in designing islanding detection scheme.",
+      "where": "Section I, contribution 1, page 2",
+      "note": "A Kalman-family observer producing a residual from the PCC voltage for islanding detection in MATLAB/Simulink was already published by Singh et al. in 2023, which this paper does not cite.",
+      "source_url": "https://doi.org/10.1155/2023/8887455",
+      "source_quote": "This method utilizes the unscented Kalman filter (UKF) to assess the voltage signal captured at the DG position."
+    },
+    {
+      "quote": "Island -1 scenario when both PV and wind based DGs are islanded simultaneously at 0.3 ms in balanced load generation conditions.",
+      "where": "Figure 7 caption, page 8",
+      "note": "Measured on the rendered page, the axis labelled Time (milliseconds) spans 0.1 to 0.5 in 845 px and one cycle of the plotted PCC voltage is 35.1 px, i.e. one cycle per 0.0166 axis units, which is a 60 Hz waveform only if the axis is seconds. The same millisecond labelling is used for every event time in Section V."
+    },
+    {
+      "quote": "2 ∗ Vt(n+1) = 2Vt sin (ω) Vt + e",
+      "where": "Section II-B, equation (2), page 3",
+      "note": "Volts on the left and volts squared on the right, and sin of an angular frequency rather than of a phase. This is the only statement of the process model the observer propagates, checked on the rendered page so it is not PDF garbling."
+    },
+    {
+      "quote": "Initialize the ensemble size, N",
+      "where": "Section II-C, DEKF pseudo code, page 4",
+      "note": "No value of N is given anywhere, nor the process noise covariance Q, the measurement noise covariance R or the sampling rate, so the observer cannot be rebuilt from the paper."
+    },
+    {
+      "quote": "the NDZ, which denotes areas where the scheme may fail to detect islanding, was notably reduced to 0.005",
+      "where": "Section V-F, page 11",
+      "note": "Read on the rendered page, Figure 14(c) puts the Islanding Detected bar at 0.01 on the NDZ Value axis (153 px against 78.5 px per 0.005); 0.005 is the height of the Non-Islanding Detected bar."
+    },
+    {
+      "quote": "In the Island-3 scenario, the proposed islanding detection scheme was tested under the islanding of wind-based DG units.",
+      "where": "Section V-C, page 9",
+      "note": "The two figures for this scenario, Figures 10 and 11, are captioned PV based DGs is islanded; the wind case is Island-2."
+    },
+    {
+      "quote": "the various parameters during the NDZ analysis for UKF is depicted in TABLE 1",
+      "where": "Section III, page 6",
+      "note": "The observer used throughout the paper is the DEKF; UKF appears only in this sentence."
+    },
+    {
+      "quote": "The paper proposed an active islanding detection method for microgrids with multiple parallel-connected inverters using high-frequency signal injection [8]",
+      "where": "Section I, page 1",
+      "note": "Reference [8] is 'Investigating critical model input features for unitary air conditioning equipment'; the high-frequency signal injection paper is [9]. References [4] and [14] are likewise solar-collector and big-data papers attached to islanding claims. All of them exist."
+    }
+  ],
+  "looked_at": "All 13 pages including Table 1, every equation and all 14 figures, with Figures 1, 3, 4, 7, 13 and 14 read as rendered page images. Measured in pixels: the Figure 7 time axis (cycle length against axis range), the Figure 14(b) bar heights against its Time (s) ticks and the Figure 14(c) bar heights against its NDZ ticks. Recalculated Table 1's UL-1741 RLC resonance (3.193 mH with 3.174 mF gives 50.0 Hz) and its R against the stated active power percentages. Eight distinctive sentences searched for matching text, no hit; Europe PMC holds open-access full text only, so this is not proof the text is original. Fourteen references looked up by DOI in Crossref, all found. Crossref retraction check on the paper's DOI, none. Three closest earlier papers found with the local search tool; their abstracts were read in Crossref, but the Hindawi and Authorea full texts both returned HTTP 403, so they were not read in full. There is no data or code link in the paper to try. No WebSearch calls were used.",
+  "agent": "claude-opus-5-5",
+  "date": "2027-01-01",
+  "picked": "chosen"
+}

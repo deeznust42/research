@@ -1,0 +1,101 @@
+{
+  "paper": "W4410499802",
+  "check": "usefulness",
+  "result": "scored",
+  "summary": "Compares PCA, ICA, a plain autoencoder and a 3D residual autoencoder against a shallow autoencoder whose encoder has two parallel dense layers, on Pavia Center, Salinas and KSC, after down-sampling every class to the smallest one. The gain over the plain autoencoder is 0.1 to 0.5 points, and on Salinas the model is below PCA and ICA, which the abstract does not say. No data or code link. Tables 7 and 10 give different KSC results for the proposed model, and several class accuracies are below the smallest value the class sizes allow.",
+  "tests": {
+    "new": {
+      "answer": "partly",
+      "why": "The closest earlier work already does autoencoder-based spectral reduction on these scenes: Pande and Banerjee's 3D residual autoencoder (IGARSS 2020), used here as a baseline, their attention and GRU autoencoders, and Bai et al.'s two-stage stacked autoencoder. Added here are a parallel second dense branch and class-balanced down-sampling, and the comparison still tells you something."
+    },
+    "matters": {
+      "answer": "partly",
+      "why": "Land-cover mapping from hyperspectral scenes is a plausible audience, but no group is named and no need is documented. The gain over a plain autoencoder is 0.1 to 0.5 accuracy points on two scenes and negative on the third, measured on an artificially down-sampled balanced subset, which is too narrow to change what anyone does."
+    },
+    "proven": {
+      "answer": "partly",
+      "why": "The Pavia Center ordering holds across all three classifiers, but the abstract's general claim is contradicted by the paper's own Table 8, where the proposed model's Kappa (91.07) and OA (91.98) on Salinas sit below PCA, ICA and the unreduced data, and the second stated contribution, balanced training, is never compared against unbalanced training anywhere."
+    },
+    "open": {
+      "answer": "partly",
+      "why": "The three scenes are standard public benchmarks, and Table 2, Algorithm 1, the 90/10 split, 1000 epochs and the target dimensions are given, so the work could be rebuilt with effort. But the paper gives no data or code link, omits layer widths and learning rate, and states that the data is available from the corresponding author on request."
+    },
+    "clean": {
+      "answer": "no",
+      "why": "Tables 7 and 10 disagree on the proposed model's KSC Decision Tree result, Table 14 gives 81.60 for that same configuration under SVM where Tables 7 and 10 give 35.44, the Pavia Decision Tree Kappa of 73.71 for PCA does not fit its own OA of 94.41, several KSC class accuracies are smaller than one pixel of those classes, and the reported AA does not match the mean of the class accuracies above it."
+    }
+  },
+  "evidence": [
+    {
+      "quote": "Results demonstrate that the D-Path-AE outperforms both linear dimensionality reduction models and Naïve AE, achieving an Overall Accuracy of up to 98.31% on the Pavia Center dataset using the KNN classifier, indicating superior classification capabilities.",
+      "where": "Abstract, page 1",
+      "note": "The main claim. On Salinas (Table 8) the model is below PCA, ICA and the unreduced data on Kappa and OA, and on KSC with KNN (Table 7) it is below both the unreduced data and the plain autoencoder."
+    },
+    {
+      "quote": "Kappa     78.56          69.83   79.40   75.68        79.21      79.52 ... OA        80.29          72.26   81.02   78.16        81.63      81.60 ... AA        81.33          72.29   82.69   71.29        75.52      75.67",
+      "where": "Table 7, page 12",
+      "note": "The D-Path-AE column for the KSC Decision Tree: Kappa 79.52, OA 81.60, AA 75.67."
+    },
+    {
+      "quote": "Kappa                                          22.48    78.15     77.63 ... OA                                             35.44    80.45     79.88 ... AA                                             16.37    72.40     73.78",
+      "where": "Table 10, page 14",
+      "note": "Same model, same dataset, same Decision Tree: Kappa 77.63, OA 79.88, AA 73.78, against 79.52, 81.60 and 75.67 in Table 7. Both were read on the rendered pages as well."
+    },
+    {
+      "quote": "KSC            81.55                               80.62                              81.60                              78.21",
+      "where": "Table 14, SVM section, page 15",
+      "note": "The third column is the proposed configuration (two parallel encoder layers, one decoder layer), so 81.60 is its KSC accuracy under SVM; Tables 7 and 10 give 35.44 for that same setting, a gap of 46 points. The same column repeats 91.98 for Salinas and 97.89 for Pavia under all three classifiers, while Tables 6 and 8 give three different values per dataset."
+    },
+    {
+      "quote": "Kappa     93.24          73.71   93.52   96.52      96.45      97.03",
+      "where": "Table 6, Decision Tree, page 12",
+      "note": "The PCA entry is Kappa 73.71 with OA 94.41. The test set is balanced over 9 classes, so pe = 1/9 and kappa = (0.9441 - 0.1111) / (1 - 0.1111) = 93.71%. All 17 other rows of Tables 6, 7 and 8 match that formula within 1.3 points; this one is 20.00 points below it."
+    },
+    {
+      "quote": "2         willow swamp                         0.03     78.41     75.21 ... 7         hardwood swamp                       0.42     67.91     62.33",
+      "where": "Table 10, KSC class-wise scores, page 14",
+      "note": "Per-class accuracy is TP/(TP+FN) by equation 10, so its denominator is the class size. Table 4 gives willow swamp 243 pixels and hardwood swamp 105, so the smallest non-zero values possible are 1/243 = 0.41% and 1/105 = 0.95%. The reported 0.03% and 0.42% correspond to 0.07 and 0.44 of a pixel. Six of the 13 SVM entries are below their class minimum."
+    },
+    {
+      "quote": "AA                                             16.37    72.40     73.78",
+      "where": "Table 10, page 14",
+      "note": "The 13 SVM class accuracies listed above this row are 42.01, 0.03, 0.02, 0.12, 0.21, 0.03, 0.42, 0.21, 11.21, 9.82, 0.03, 5.03 and 71.51. They sum to 140.65, and 140.65/13 = 10.82, not 16.37. Table 7 gives 16.32 for the same cell."
+    },
+    {
+      "quote": "We reduced the dimensions of Pavia Center dataset to 25 from 104, KSC 40 from 167, and Salinas 50 from 204.",
+      "where": "Results and experiments, page 11",
+      "note": "The Dataset section of the same paper says Pavia Center \"includes images with about 102 spectral bands\" and that the KSC data used \"consists of 176 spectral bands\"."
+    },
+    {
+      "quote": "Wadstromer et al.9 used PCA for reducing the dimensionality of remote sensing HSI scenes.",
+      "where": "Introduction, page 2",
+      "note": "Reference 9 is \"Zhu, L., Chen, Y., Ghamisi, P. & Benediktsson, J. A. Generative adversarial networks for hyperspectral image classification\", which is not a PCA study; the stacked-autoencoder report by those authors is reference 27. Crossref confirms reference 9 exists as cited (10.1109/tgrs.2018.2805286)."
+    },
+    {
+      "quote": "From the table, it is shown that again, D-Path-AE outperforms both linear models and the data with actual dimensions.",
+      "where": "Results and experiments, page 11",
+      "note": "For KSC with KNN, Table 7 gives OA 81.75 for the unreduced data and 80.45 for D-Path-AE, and Kappa 80.27 for the plain autoencoder against 78.15."
+    },
+    {
+      "quote": "2. Using balanced HSI data to train AE thus making AE learn different classes equally.",
+      "where": "Introduction, contributions, page 3",
+      "note": "Every reported experiment is run on the down-sampled balanced data, so no comparison against training on the unbalanced data appears anywhere; this contribution is not tested."
+    },
+    {
+      "quote": "The data that support the findings of this study are available from the corresponding author upon reasonable request.",
+      "where": "Data availability, page 20",
+      "note": "No data or code link is given anywhere in the paper, so there was no link to try. The three scenes are standard public benchmarks and the architecture is given in Table 2 and Algorithm 1."
+    },
+    {
+      "quote": "Niclas, N. & Gustafsson, D. Non-Linear Hyperspectral Subspace Mapping using Stacked Auto-Encoder (2016).",
+      "where": "Reference 27, page 20",
+      "note": "Not found in Crossref; technical reports are often not indexed, and this is the only one of 11 references looked up that did not resolve. The body text cites it as \"Wadstromer et al.\", which is the surname of the report's first author.",
+      "source_url": "https://api.crossref.org/works?query.bibliographic=Non-linear+hyperspectral+subspace+mapping+using+stacked+autoencoder",
+      "source_quote": "No match found"
+    }
+  ],
+  "looked_at": "Full text, all 14 tables, the references and the figure captions, with pages 12, 14 and 15 also read as rendered images to rule out garbled table text. Kappa recomputed from OA for all 18 rows of Tables 6, 7 and 8 on the balanced test sets; AA recomputed from the class-wise rows of Tables 9, 10 and 11; every per-class accuracy in Table 10 tested against the class sizes in Table 4; Tables 9, 10, 11, 13 and 14 compared against Tables 6, 7 and 8. Eight distinctive sentences searched in Europe PMC full text and Crossref, with no hit outside this paper; Europe PMC indexes open-access full text only, so that is not proof the passages are original. Eleven references looked up in Crossref, ten found. Crossref and Europe PMC checked for a retraction: none. Three searches for the closest earlier work. The paper gives no data or code link, so none could be tried; the public benchmark page at ehu.eus answered HTTP 403 to this machine. WebSearch was not used.",
+  "agent": "claude-opus-5-5",
+  "date": "2027-01-01",
+  "picked": "chosen"
+}

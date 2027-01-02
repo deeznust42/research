@@ -1,0 +1,100 @@
+{
+  "paper": "W4404959627",
+  "check": "usefulness",
+  "result": "scored",
+  "summary": "Gives a weighted ranking of six barriers to women's transition from higher education to empowerment in Pakistan, printing all 25 survey items with their full response distributions. Every index recomputes correctly, but the item means behind them are the same 399-respondent survey already published by the same authors in Social Sciences 13: 514, and each index is an arithmetic rescaling of those means. The abstract describes a survey of 500 women; Table 1 shows 399 respondents, 67 of them male. Data are request-only.",
+  "tests": {
+    "new": { "answer": "no", "why": "The 25 item means in Table 2 are the ones already published in Table 5 of the same authors' Rana et al. 2024b on the same 399-respondent survey, and each factor's index equals the sum of its squared item means divided by their sum, so it carries no information those means did not; the FSE recipe itself is taken from Deng et al. 2021 and Zhou and Xu 2020." },
+    "matters": { "answer": "partly", "why": "A real audience is plausible and partly evidenced (the British Council Safe4All grant names Pakistani higher education), but the six indices span only 3.631 to 3.942 with no uncertainty or test given, and the recommendations are generic, so the ranking gives that audience little to act on." },
+    "proven": { "answer": "partly", "why": "The six indices follow from the reported membership functions and I reproduced all of them, but the abstract claims qualitative as well as quantitative data while Section 3.2 describes a quantitative approach only, and Section 3.5 says weights came from expert consultation while Table 2's weights are simply each item's mean divided by its category total." },
+    "open": { "answer": "partly", "why": "No data or code link is offered and the dataset is request-only, but Table 2 prints all 25 survey items with the full five-point response distribution behind every number, so the published analysis can be rebuilt; respondent-level data and the cross-tabulations cannot." },
+    "clean": { "answer": "partly", "why": "Every factor weight, item weight, membership function and index recomputes correctly and all Table 1 frequencies sum to 399, but the abstract and Section 3.4 describe a survey of 500 women while Table 1 shows 399 respondents of whom 67 are male, Section 3.6's description of the sample is contradicted by Table 1, and 416 of 500 is 83.2%, not 79.8%." }
+  },
+  "evidence": [
+    {
+      "quote": "These traditional norms and patriarchal structures (index 3.942) significantly hinder women's educational and professional progress.",
+      "where": "Abstract, page 1",
+      "note": "Main claim. Recomputed from the Table 2 level-1 membership functions: 0.017x1 + 0.070x2 + 0.157x3 + 0.476x4 + 0.282x5 = 3.942, and all six indices reproduce (family 3.840, freedom 3.820, violence 3.705, economic 3.695, gendered 3.631)."
+    },
+    {
+      "quote": "The value of family-related concerns (14.83), for instance, is calculated by adding the mean scores of the four variables that make up this category: 2.65, 4.29, 4.05, and 3.84.",
+      "where": "Section 4.2, page 9",
+      "source_url": "https://doi.org/10.3390/socsci13100514",
+      "source_quote": "I believe that females should not engage in higher education because their role should focus on the family 2.65 ... Educated parents advocate higher education and professional careers for their daughters 4.29 ... Time constraints due to domestic responsibilities ... 4.05 ... Parents often have different professional and life aspirations for their daughters and sons 3.84",
+      "note": "All 25 'Overall Mean' values in Table 2 match Table 5 of Rana et al. 2024b, the same authors' earlier paper on the same 399-respondent survey, which the paper cites only as literature. The index also equals sum(mean^2)/sum(mean) per factor: family (2.65^2+4.29^2+4.05^2+3.84^2)/14.83 = 3.815, sociocultural 3.932, freedom 3.820, violence 3.722, economic 3.685, gendered 3.636, matching the published 3.840, 3.942, 3.820, 3.705, 3.695, 3.631 to within the table's two-decimal rounding."
+    },
+    {
+      "quote": "Note: M-W = Mann-Whitney test. Items in Bold are categories of the barriers.",
+      "where": "Table 2 note, page 11",
+      "source_url": "https://doi.org/10.3390/socsci13100514",
+      "source_quote": "Note: M-W = Mann-Whitney test.",
+      "note": "No Mann-Whitney test appears anywhere in this paper; the note belongs to Table 5 of the earlier paper, where the test column exists."
+    },
+    {
+      "quote": "Data were collected through a survey of 500 women across various regions of Pakistan, with a valid response rate of 79.8% (N = 399)",
+      "where": "Abstract, page 1",
+      "note": "Table 1 reports 399 respondents, of whom 67 (16.8%) are male, so the analysed sample is neither 500 nor all women."
+    },
+    {
+      "quote": "Male 67 16.8",
+      "where": "Table 1, Gender, page 9",
+      "note": "67 + 332 = 399. 67/399 = 16.79%, so the percentage is right; it is the abstract's description of the sample as 500 women that does not match."
+    },
+    {
+      "quote": "This inclusive approach, with a total of 500 women participating in the survey, was sufficient to provide a reliable and comprehensive overview of the barriers faced by women in Pakistan.",
+      "where": "Section 3.4, page 6",
+      "note": "Section 3.8 says 500 questionnaires were distributed, 416 returned and 399 analysed, and Table 1 shows 67 male respondents."
+    },
+    {
+      "quote": "Out of the 500 distributed questionnaires, 416 were returned, achieving a 79.8% response rate, with 399 deemed suitable for analysis.",
+      "where": "Section 3.8, page 7",
+      "note": "416/500 = 83.2%. 79.8% is 399/500, the valid rate, so the figure is attached to the wrong count."
+    },
+    {
+      "quote": "most respondents were from rural areas, had completed secondary education, and were unemployed",
+      "where": "Section 3.6, page 7",
+      "note": "Table 1 has no rural or urban variable, gives bachelor's degree as the largest education group (218, 54.6%) with no secondary-education row, and puts unemployed at 144 of 399 (36.1%), a plurality rather than most."
+    },
+    {
+      "quote": "By integrating qualitative and quantitative data, this research identifies six primary barriers",
+      "where": "Abstract, page 1",
+      "note": "Read against Section 3.2, which describes one quantitative survey; no qualitative data collection or analysis is described anywhere."
+    },
+    {
+      "quote": "This study employed a quantitative approach, utilising Fuzzy Synthetic Evaluation (FSE) to assess and prioritise identified barriers systematically.",
+      "where": "Section 3.2, page 6",
+      "note": "The counterpart to the abstract's claim of integrated qualitative and quantitative data."
+    },
+    {
+      "quote": "Each barrier was assigned a weight based on its perceived importance, as determined by preliminary analyses and expert consultations.",
+      "where": "Section 3.5, page 6",
+      "note": "Table 2's weights are each item's mean divided by the sum of the means in its category, as Equation (2) states: 2.65/14.83 = 0.179, 4.29/14.83 = 0.289, 4.05/14.83 = 0.273, 3.84/14.83 = 0.259, and the six factor weights are 14.83/93.63 = 0.158, 15.72/93.63 = 0.168, 14.51/93.63 = 0.155, 14.71/93.63 = 0.157, 15.26/93.63 = 0.163, 18.60/93.63 = 0.199. No expert judgement enters the arithmetic."
+    },
+    {
+      "quote": "This was measured using the Intraclass Correlation Coefficient (ICC), which yielded a value of 0.82.",
+      "where": "Section 3.7, page 7",
+      "note": "Offered as agreement among experts on the weights, but the weights in Table 2 are computed from respondent means. The Cronbach's alpha named in the same paragraph is never reported."
+    },
+    {
+      "quote": "The data presented in this study are available on request from the corresponding author due to privacy issues.",
+      "where": "Data Availability Statement, page 15",
+      "note": "No data or code link exists to try. Table 2 does print all 25 items and their five-point response shares, which is what the published numbers rest on."
+    },
+    {
+      "quote": "The MF of family-related issues generated is (0.073, 0.073, 0.141, 0.406, 0.314)",
+      "where": "Section 4.2, page 12",
+      "note": "Table 2 and Equation (8) both give 0.075 as the second value, and 0.075 is what the item weights produce (0.179x0.21 + 0.289x0.02 + 0.273x0.05 + 0.259x0.07 = 0.0752), so the text repeats 0.073 in error."
+    },
+    {
+      "quote": "Mujahid, Nooreen, and Naeem uz Zafar. 2022. Economic growth-female labour force participation nexus: An empirical evidence for Pakistan. The Pakistan Development Review 51: 565-86.",
+      "where": "References, page 17",
+      "source_url": "https://doi.org/10.30541/v51i4iipp.565-586",
+      "source_quote": "Economic Growth-Female Labour Force Participation Nexus: An Empirical Evidence for Pakistan, The Pakistan Development Review, 2012",
+      "note": "The reference exists but is dated 2012, not 2022; volume 51 and pages 565-586 match. Wynen et al. is likewise dated 2018 for a 2015 article in Public Personnel Management 44: 375-400."
+    }
+  ],
+  "looked_at": "Full text, both tables, all nine equations and the whole reference list, read in chunks from the layout text of the PDF. Recomputed in Python: all 6 factor weights, all 25 item weights, 2 complete level-1 membership function vectors, all 6 significance indices, and every Table 1 frequency and percentage against N = 399. Downloaded the authors' Rana et al. 2024b from MDPI and compared the two papers word for word with a 12-word overlap scan, which showed the 25 item means, the survey items, Table 1 and the table note are shared. Searched 8 distinctive sentences in Europe PMC full text and Crossref with no match, noting that Europe PMC covers open-access full text only, so no hit there is not proof a passage is original. Looked up 11 references in Crossref: 10 found, and Abbasi et al. 2019 in a local journal is not indexed there, which is the main limit on this check. Checked Crossref update-to for a retraction of this paper and of the PLOS ONE reference: none (the PLOS ONE paper has a correction, not a retraction). No data or code link exists to try with curl; the MDPI article page answered 403 to curl but the PDF downloaded. No WebSearch calls were used.",
+  "agent": "claude-opus-5-5",
+  "date": "2027-01-01",
+  "picked": "chosen"
+}

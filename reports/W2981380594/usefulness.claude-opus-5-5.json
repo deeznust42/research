@@ -1,0 +1,104 @@
+{
+  "paper": "W2981380594",
+  "check": "usefulness",
+  "result": "scored",
+  "summary": "Carries nine variable-importance indices from linear regression over to PLS regression as filter rules, compares them with LW, VIP, SMC and SR on one simulated set and on PDHS children, and lists 32 factors tied to child nutrition. By the paper's own equations some of the nine are the same ranking up to a positive constant (Dimp and EcoLW, PFS and TFS), and thresholds are data quantiles, yet Table 1 and Figure 5 report them as different. The panel of selected-factor counts the simulated claim rests on is not printed.",
+  "tests": {
+    "new": {
+      "answer": "partly",
+      "why": "The nine indices are known linear-regression importance measures (Pratt, Thomas, standardized coefficient, mean value decomposition, level importance, contribution, economic importance) with the coefficient swapped for the PLS loading weight; next to Mehmood 2012, Mehmood 2011 and Tran 2014 that swap plus a quantile threshold grid adds little, and several indices rescale the loading weight."
+    },
+    "matters": {
+      "answer": "partly",
+      "why": "People who set filter thresholds in PLS regression are a real audience, but the reported outcome is that the new indices match rather than beat LW and VIP, and the nutrition findings rest on 50 children, so little would change in practice."
+    },
+    "proven": {
+      "answer": "partly",
+      "why": "The comparison was run and reported, but the abstract's claim that DIMP is more efficient on accuracy is not what Table 1 shows (VIP 0.361, LW 0.352, SLW 0.345 against DIMP 0.343), and the simulated-data claim that three proposed methods select fewer factors rests on a figure panel that is not printed."
+    },
+    "open": {
+      "answer": "partly",
+      "why": "The PDHS link in reference [2] resolves and the 2012-13 dataset page loads, but the data need a registered request, no code is given, and the list of the 137 factors and the preprocessing that took 96 children down to 50 are not published."
+    },
+    "clean": {
+      "answer": "no",
+      "why": "Equations (7) and (8) both define a factor's index as its loading weight times its standard deviation divided by a quantity that is the same for every factor, and thresholds are quantiles of each method's own index, so Dimp and EcoLW must select the same factors, yet Table 1 reports 0.343 and 0.316 with standard errors of 0.003 and Figure 5 puts their selected-factor medians about twice apart."
+    }
+  },
+  "evidence": [
+    {
+      "quote": "Dispersion importance (DIMP) factor selection index for PLSR is observed to be a more efficient method regarding accuracy and number of selected factors.",
+      "where": "Abstract, page 1",
+      "note": "The main claim of the paper."
+    },
+    {
+      "quote": "This set of quantiles is used as threshold for the corresponding method.",
+      "where": "Section II-A, page 2",
+      "note": "Thresholds are quantiles of each method's own index values, and quantiles scale with the index, so multiplying an index by a positive constant cannot change which factors it selects."
+    },
+    {
+      "quote": "In regression analysis, dispersion importance measures the variance attributed to predictor variable (x)",
+      "where": "Section II-F-7, equation (7), page 3",
+      "note": "Equation (7) reads Dimp = wx sigma_x / sigma_y (read on the rendered page 3). sigma_y is the same for every factor, so Dimp ranks factors by w_j sigma_j."
+    },
+    {
+      "quote": "where e2 is the mean square error.",
+      "where": "Section II-F-8, equation (8), page 3",
+      "note": "Equation (8) divides w_j sigma_j by the square root of e^2 + sum_j (w_j sigma_j)^2, which is the same for every factor, so EcoLW ranks factors by w_j sigma_j exactly as Dimp does. Table 1 (page 5, read on the rendered page) still gives Dimp 0.343 and EcoLW 0.316, both with standard error 0.003 and p < 0.001, and the lower panel of Figure 5 (page 7) puts Dimp near 37 factors and EcoLW near 72."
+    },
+    {
+      "quote": "where R2 is the proportion of sample variance explained.",
+      "where": "Section II-F-2, equation (2), page 3",
+      "note": "Equation (2) is equation (1) divided by R2, one number for the whole model, so PFS and TFS rank factors identically. Table 1 is consistent with that (PFS 0.170, TFS 0.171), but the real-data results are not."
+    },
+    {
+      "quote": "The TFS indicated unacceptable results identifying the set of selected factors having only one factor on average",
+      "where": "Section III-B, page 7",
+      "note": "In the lower panel of Figure 5 (page 7) the TFS box sits near 10 factors and the PFS box near 25, although by equations (1) and (2) the two indices order the factors the same way and the thresholds are quantiles."
+    },
+    {
+      "quote": "panel illustrated the number of influential factors being selected by these FS measures",
+      "where": "Figure 2 caption, page 5",
+      "note": "Only one panel is printed on page 5, the accuracy boxplot; the promised panel of selected-factor counts for the simulated data is absent, and no table carries those counts either."
+    },
+    {
+      "quote": "SLW, DIMP and AEcoLW are found to select fewer factors compared to all other methods",
+      "where": "Section III-A, page 5",
+      "note": "This simulated-data claim is supported only by the Figure 2 panel that is not printed."
+    },
+    {
+      "quote": "The sample consists of 96 children belonging to urban area of Punjab region",
+      "where": "Section II-B, page 2",
+      "note": "The score plot in the upper panel of Figure 4 (page 6), from which outliers are removed, holds far more points than 96: counting connected marks in a 300 dpi rendering of that panel gives at least 465 separate marks."
+    },
+    {
+      "quote": "Hence 70% samples of each data set are included in the training set and the rest 30% are in test set.",
+      "where": "Section II-G, page 4",
+      "note": "Section III-A says of the same 150 simulated samples: 'The constructed data is then split into test and training sets with sizes 100 and 50 respectively', which is two thirds and one third, and names the larger part the test set."
+    },
+    {
+      "quote": "All the proposed FS methods are based on FS algorithm for linear regression.",
+      "where": "Section II-F, page 3",
+      "note": "Each proposal replaces the linear-regression coefficient with the PLS loading weight."
+    },
+    {
+      "quote": "The recommended factors contain key information for the nutritional status of children and could be useful in related research.",
+      "where": "Abstract, page 1",
+      "note": "The audience for the applied half is named only as related research; the 32 factors come from 50 children and are reported as coefficients without standard errors or intervals (Table 2, page 8)."
+    },
+    {
+      "quote": "Available: https://dhsprogram.com/data",
+      "where": "Reference [2], page 9",
+      "note": "Checked with curl: the link redirects to https://dhsprogram.com/data/ with HTTP 200 and the Pakistan 2012-13 dataset page also loads, but the files need a registered request, and no code or variable list is given."
+    },
+    {
+      "quote": "https://wiki.q-researchsoftware.com/wiki/driver(importance)analysis",
+      "where": "Reference [25], page 9",
+      "note": "Checked with curl: HTTP 404, so the source given for the factor contribution index cannot be read at that address."
+    }
+  ],
+  "looked_at": "Full text, both tables and all six figures, with pages 3, 5, 6, 7 and 8 also read as rendered images because the tables and equations are printed as graphics; Table 1 checked against Figure 2 and Figure 5; the Figure 4 score plot counted by connected marks at 300 dpi; equations (1) to (14) worked through by hand, and the accuracy, sensitivity, F1, AIC and BIC definitions are standard and correct; Table 2 counted and it holds 32 rows, matching the 32 factors claimed. 11 distinctive sentences searched in Europe PMC open-access full text and Crossref: one hit, a 2025 paper that came five years later. 14 references looked up in Crossref and all were found except the 1987 Pratt conference paper, which Crossref does not index. Crossref checked for a retraction: none. The DHS data link and the reference [25] wiki link tried with curl. Three closest earlier papers checked (Mehmood 2012 review, Mehmood 2011, Tran 2014 sMC). Limits: Europe PMC holds open-access full text only, so the sentence searches cannot show any passage is original; the paywalled reference works were not read, so the ported formulas were not compared with their sources line by line; no web search was used.",
+  "agent": "claude-opus-5-5",
+  "date": "2027-01-01",
+  "picked": "chosen"
+}

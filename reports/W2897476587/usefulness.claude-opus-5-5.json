@@ -1,0 +1,76 @@
+{
+  "paper": "W2897476587",
+  "check": "usefulness",
+  "result": "scored",
+  "summary": "Gives closed-form expressions for twelve degree-based topological indices of the Tickysim SpiNNaker Model sheet, with the vertex and edge partitions in Tables 1-3. Rebuilding the graph and recomputing reproduced every formula exactly for m, n at least 5. The graph is the ordinary m by n triangular grid, and the same recipe and index list had been applied to near-identical lattice families earlier. Small slips: a sign in the PM1 exponent, two mistyped edge counts, and no stated range for m and n.",
+  "tests": {
+    "new": {
+      "answer": "no",
+      "why": "The sheet is the ordinary m by n triangular grid, and the closest earlier papers run the same edge-partition recipe over the same index list on near-identical lattices: Javaid and Rehman 2017 on rhombus type silicate and oxide networks (not cited), Siddiqui and Gharibi 2016 on mesh derived networks, Gao and Siddiqui 2017 on triangulene networks. Every formula follows from the partition table."
+    },
+    "matters": {
+      "answer": "partly",
+      "why": "A sub-field that computes indices of interconnection networks does exist, and a 2019 paper extended this same object with Ev-degree and Ve-degree indices, so the audience is real. But the uses listed in Section 2 are all chemical (boiling points, alkanes, pi-electron energy), none of which transfers to a chip interconnect, and no practitioner is named who would act on these numbers."
+    },
+    "proven": {
+      "answer": "yes",
+      "why": "I rebuilt the TSM sheet as a graph in Python and brute-forced every index. Tables 1, 2 and 3 and all twelve closed forms (first general Zagreb, general Randic, general sum-connectivity, ABC, GA, ABC4, GA5, hyper-Zagreb, PM1, PM2 and both Zagreb polynomials) match exactly at m = n = 12 and for every m, n at least 5 I tried, and the abstract claims nothing beyond computing them."
+    },
+    "open": {
+      "answer": "na",
+      "why": "There is no data, code or material to share: the paper is a derivation, and Tables 1 to 3 plus the standard index definitions are enough to repeat all of it, which is what I did."
+    },
+    "clean": {
+      "answer": "partly",
+      "why": "Every index formula recomputes correctly, 12 references looked up were confirmed and there is no retraction notice. The slips are small: PM1 is printed with 5 to the power 4m - 4n - 20 where the line above gives 10 to the power 4m + 4n - 20, the edge total is printed as 3mn - 2m - 2m + 1, one partition is called m edges where Table 2 says 4, and Theorems 4 and 5 state no range for m and n."
+    }
+  },
+  "evidence": [
+    {
+      "quote": "In this paper, we compute\n degree-based topological indices of the Tickysim SpiNNaker Model (TSM) sheet.",
+      "where": "Abstract, page 1",
+      "note": "Main claim. Rebuilding the graph (vertices (i,j), edges to (i+1,j), (i,j+1), (i+1,j+1)) reproduced Tables 1-3 exactly and all twelve closed forms: at m = n = 12, 385 edges, ABC4 = 98.637380 and GA5 = 382.397101 both ways."
+    },
+    {
+      "quote": "These applications and writing survey\ninspired us to investigate some new substance diagrams and process their topological indices",
+      "where": "Section 2, page 3",
+      "note": "The recipe, not a new question. The same indices were computed for rhombus shaped silicate and oxide lattices a year earlier; that paper is not cited.",
+      "source_url": "https://doi.org/10.1139/cjc-2016-0486",
+      "source_quote": "Topological indices of rhombus type silicate and oxide networks"
+    },
+    {
+      "quote": "=252047376 26mn−6 m−6 n−8 × 33mn−8 m−8 n+21 × 54 m−4 n−20",
+      "where": "Theorem 6 item 2 and its proof, pages 9 and 10",
+      "note": "The line directly above reads (10)4m+4n−20, which contributes 5 to the power 4m + 4n − 20, not 4m − 4n − 20. Multiplying out all 385 edge terms at m = n = 12 matches the +4n version exactly. Read on the rendered page 10, so the sign is in the PDF and not a text-extraction artefact."
+    },
+    {
+      "quote": "The number of edges of the TSM sheet graph is 3mn − 2m − 2m + 1",
+      "where": "Proof of Theorem 1, page 4",
+      "note": "Table 2 totals 3mn − 2m − 2n + 1, and the brute-force count gives 385 at m = n = 12, which is 3(144) − 24 − 24 + 1. The second 2m should be 2n."
+    },
+    {
+      "quote": "The second edge partition E2 ( TSM) contains m edges uv, where ζ (u) = 3,",
+      "where": "Proof of Theorem 6, page 9",
+      "note": "Table 2 gives 4 edges of type (3,4), the computation that follows uses 4, and the brute-force count gives 4 for every m and n."
+    },
+    {
+      "quote": "polynomials M1 ( G, x ), M1 ( G, x ).",
+      "where": "Conclusions, page 11",
+      "note": "The second one is M2 ( G, x ), which is Theorem 6 item 5."
+    },
+    {
+      "quote": "The fifth geometric-arithmetic index GA5 of the Tickysim SpiNNaker Model sheet is given by",
+      "where": "Theorem 5, page 8",
+      "note": "No condition on m and n is stated. At m = 4, n = 12 the formula gives 111.3162 while the graph gives 111.3892, because Table 3 only holds from m, n = 5 up; from there the two agree to machine precision."
+    },
+    {
+      "quote": "then studying their topological indices, which will be quite auxiliary to understanding their\nunderlying topology.",
+      "where": "Conclusions, pages 11 and 12",
+      "note": "The only claim of usefulness. No field or kind of practitioner is named, and the applications set out in Section 2 are chemical."
+    }
+  ],
+  "looked_at": "Full text, all three tables, Figure 1, and pages 4, 9 and 10 rendered as images to read the equations. Rebuilt the TSM sheet in Python and brute-forced Tables 1-3 and all twelve indices for every m, n from 3 to 15. Eight distinctive sentences searched (Crossref titles and abstracts plus Europe PMC open-access full text), with one extra web search on the SpiNNaker description paragraph; no match found anywhere, but Europe PMC holds open-access full text only, so that is not proof the wording is original. 18 references looked up and 12 confirmed; the 6 not confirmed are in journals Crossref does not index well (Indian Journal of Chemistry, Iranian Journal of Mathematical Chemistry, MATCH, Optoelectronics and Advanced Materials), so I did not count them as missing. Retraction checked in Crossref: none. Three related earlier papers found and their titles and scope read. The paper has no data or code links; the publisher page refuses automated requests, but the open-access PDF was readable.",
+  "agent": "claude-opus-5-5",
+  "date": "2027-01-01",
+  "picked": "chosen"
+}

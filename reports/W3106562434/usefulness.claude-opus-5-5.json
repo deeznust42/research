@@ -1,0 +1,81 @@
+{
+  "paper": "W3106562434",
+  "check": "usefulness",
+  "result": "scored",
+  "summary": "Tunes ANFIS with three metaheuristics (TLBO, firefly, harmony search) for regression test suite optimization and ships both test histories as downloadable spreadsheets. It is the same pipeline, objectives and two small case studies as the group's earlier GA/PSO-ANFIS work with the optimizer swapped, and a closely related earlier ANFIS paper is uncited. Baselines are copied from other papers, not rerun. The Siemens size reductions cannot be computed from 4130 test cases, and Table 8 and Fig 7 disagree on FA-ANFIS.",
+  "tests": {
+    "new": {
+      "answer": "no",
+      "why": "The same ANFIS pipeline, the same four objectives and the same two case studies as Anwar et al. 2019 (GA-ANFIS, PSO-ANFIS, cited as [39]) and Anwar and Ahsan 2014 ([17]), with TLBO, FA and HS swapped in as tuners; each pairing already exists in other fields (TLBO-ANFIS is cited as [24]), and Anwar, Ahsan and Catal's earlier ANFIS test suite reduction paper is not cited."
+    },
+    "matters": {
+      "answer": "partly",
+      "why": "Regression testers are a real audience and the cost of running large suites is documented, but the result rests on a 33-case date program and one 539-line lexical analyzer, and the paper itself defers industrial validation to future work, so nobody would change practice on it."
+    },
+    "proven": {
+      "answer": "partly",
+      "why": "On the two case studies the reported tables do support the narrow claim that TLBO-ANFIS and HS-ANFIS cut suite size with no loss of fault detection, but the comparison against six existing methods reuses numbers taken from other published papers instead of rerunning them, and no repetitions, variance or significance tests are reported."
+    },
+    "open": {
+      "answer": "yes",
+      "why": "Both supporting files download today: S1 Data is an 11 KB xlsx with the 33 Previous Date Problem test cases and S2 Data a 510 KB xls whose sheet holds all 4130 Siemens Print Tokens rows; the MATLAB code is not shared."
+    },
+    "clean": {
+      "answer": "partly",
+      "why": "Eleven of twelve references looked up exist, no matching text was found for eight searched sentences and there is no retraction, but the second case study's size reductions do not fit a 4130-case suite, Table 8 and Fig 7 differ on FA-ANFIS, reference 12 is printed twice inside one entry and an execution time sentence points at Table 6 instead of Table 7."
+    }
+  },
+  "evidence": [
+    {
+      "quote": "it is concluded that the proposed method ... effectively reduces the size of regression test suite without a reduction in the fault detection ... rate",
+      "where": "Abstract, page 1",
+      "note": "The main claim (the abstract's two columns interleave a copyright notice in the extracted text). It is tested only on the two case studies below."
+    },
+    {
+      "quote": "It consists of 4130 test cases.",
+      "where": "Section 5.1 Case studies, page 12",
+      "note": "Table 8 reports the Siemens size reductions as 54.54, 57.57 and 67.67 per cent. With 4130 test cases a reduction is a whole number of cases over 4130: 4130 x 0.5454 = 2252.5, and the neighbouring whole numbers give 54.53 (2252/4130) and 54.55 (2253/4130), so 54.54 is not reachable; the same holds for 57.57 (2377 gives 57.55, 2378 gives 57.58) and 67.67 (2794 gives 67.65, 2795 gives 67.68). All three are exactly 54/99, 57/99 and 67/99, the grid of the 33-case first study, where 57.57 = 19/33 also appears in Table 8."
+    },
+    {
+      "quote": "Fig 7. Comparison results for SPT.",
+      "where": "Fig 7, page 18",
+      "note": "Read on the page rendered at 300 dpi. In the size-reduction chart the zero line is at y=444.5 px and gridlines are 60 px per 20 points; the TLBO and HS bars (tops 284 and 275 px) read 53.5 and 56.5 against their Table 8 values of 54.54 and 57.57, but the FA-ANFIS bar (top 254 px) reads about 64 and sits just below the MOGA bar, while Table 8 gives FA-ANFIS 67.67, above MOGA."
+    },
+    {
+      "quote": "Moreover, only one study is available that has used ANFIS for dealing with multi-objective regression test suite optimization problem. In order to compare and validate the effectiveness of our proposed ANFIS based approach, we have used the same objectives.",
+      "where": "Section 4.2 Mathematical model, page 11",
+      "note": "An earlier ANFIS study of the same problem is absent from the reference list: Anwar, Ahsan and Catal, Neuro-Fuzzy Modeling for Multi-Objective Test Suite Optimization, Journal of Intelligent Systems, which also benchmarks against fuzzy logic, MOGA, NSGA-II and MOPSO.",
+      "source_url": "https://doi.org/10.1515/jisys-2014-0152",
+      "source_quote": "we designed and implemented an expert system for TSR problem by using neuro-fuzzy modeling-based approaches"
+    },
+    {
+      "quote": "The results of these approaches are taken from already published papers that have used the same optimization objectives for regression test suite optimization",
+      "where": "Section 6 Benchmarking and validation, page 17",
+      "note": "The six comparison methods were not rerun here, so the comparison rests on numbers produced under other setups."
+    },
+    {
+      "quote": "In this context, it can be said that the size of case studies is slightly small to perform a realistic evaluation.",
+      "where": "Section 7 Discussion, page 19",
+      "note": "The paper's own statement of the limit on its evidence."
+    },
+    {
+      "quote": "For comparing the experimental and industrial results, the application and validation of proposed approach can be done on industrial projects.",
+      "where": "Section 8 Conclusion, page 19",
+      "note": "Industrial use is left to future work, so no practitioner group is shown acting on the result."
+    },
+    {
+      "quote": "All relevant data are within the paper and its Supporting Information files.",
+      "where": "Front matter, Data Availability Statement, page 1",
+      "note": "Both files fetched with curl on 2027-01-01: S1 Data 11,373 bytes (xlsx, 33 rows of test history) and S2 Data 522,240 bytes (xls, 4130 rows). No code link anywhere in the paper."
+    },
+    {
+      "quote": "Faults Seeding is employed for the insertion of 6 faults in the original program.",
+      "where": "Section 5.1 Case studies, page 12",
+      "note": "Table 8 gives FA-ANFIS a 25 per cent loss in fault detection rate on this program, which would be 1.5 of the 6 seeded faults; the paper does not define how the per-test-case rate DF/TF is aggregated over a suite, so this could not be settled either way."
+    }
+  ],
+  "looked_at": "Full PDF text including all eight tables, the reference list and the two supporting data files, with Figs 6 and 7 read from pages rendered at 130 and 300 dpi and bar heights measured in pixels against the gridlines; recalculated the reported size reductions against the 33 and 4130 test cases in S1 and S2 Data; eight distinctive sentences searched (Europe PMC open-access full text and Crossref, which found only this paper, so no-match is not proof of originality since the likely sources are non-open-access IEEE and Springer papers); twelve references looked up in Crossref, of which ten matched, one (a thesis-style entry with no year or venue) and one local journal paper are not indexed there; retraction checked via Crossref update-to and Europe PMC; both supporting data links downloaded with curl; three closest earlier papers read at abstract level through Crossref. One web search was used on a passage about algorithm-specific parameter tuning and returned no source, so no conclusion was drawn from it.",
+  "agent": "claude-opus-5-5",
+  "date": "2027-01-01",
+  "picked": "chosen"
+}

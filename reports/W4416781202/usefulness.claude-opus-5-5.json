@@ -1,0 +1,89 @@
+{
+  "paper": "W4416781202",
+  "check": "usefulness",
+  "result": "scored",
+  "summary": "Gives a 12-point sweep of current THD for a simulated 100 kW PV plus 60 kWh battery microgrid in four supply modes, with and without a shunt active filter and a tuned-LC hybrid filter (Tables 2-5), and an hourly rule that picks the lowest-THD source and adds filtering only in non-compliant hours. The filter trends are plausible, but the running text, the tables and the figures give different numbers for the same runs, a headline reduction does not follow from the numbers quoted beside it, and no model, code or filter component values are shared.",
+  "tests": {
+    "new": {
+      "answer": "partly",
+      "why": "The closest earlier work it cites already pairs PV-battery microgrids with active or hybrid compensation and optimization (Reguieg 2025 Renew. Energy 241:122358; Devassy and Singh 2021 IEEE TIE 68:4027), so what is added is an hourly source-plus-filter escalation rule and a THD sweep per mode, while the per-scenario outcomes are the expected ones."
+    },
+    "matters": {
+      "answer": "partly",
+      "why": "Engineers sizing filters for grid-tied PV and battery microgrids could use the source-filter pairing table, but no such group's stated need is shown, the framing is SDG-7 in general, and the guidance comes from one simulation model whose filter values are never given."
+    },
+    "proven": {
+      "answer": "partly",
+      "why": "The static sweeps do support the pairing claims, but the advertised optimization layer is shown only as four hourly line charts with no schedule, no weights, no convergence data and no comparison against the plain lowest-THD rule it would have to beat."
+    },
+    "open": {
+      "answer": "partly",
+      "why": "The THD results themselves are readable in Tables 1-6, but the Simulink model, the genetic-algorithm code, the load and irradiance profiles and every filter component value are absent, and the supplementary information files the data statement points to are not attached to the article."
+    },
+    "clean": {
+      "answer": "no",
+      "why": "A headline reduction does not follow from the two numbers printed beside it and mixes a voltage THD with a current THD, one scenario reports about 20% distortion for a case it says carries a shunt active filter while the same point is 4.6% with that filter elsewhere, and the running text disagrees with Tables 2-5 and with Fig. 54 on result after result."
+    }
+  },
+  "evidence": [
+    {
+      "quote": "This optimization framework secures full hourly THD compliance, enhances microgrid power quality, and supports reliable renewable integration, thus advancing UN SDG-7.",
+      "where": "Abstract",
+      "note": "The main claim. The hourly part rests on Figs. 54-57 only; no schedule, fitness value or baseline comparison is reported."
+    },
+    {
+      "quote": "BESS with SAPF achieves a 76% reduction in worst-case THD (16.01 to 2.62%)",
+      "where": "Results and discussion, paragraph introducing Table 6",
+      "note": "16.01 to 2.62 is a reduction of 83.6%, not 76% ((16.01-2.62)/16.01 = 0.836). The companion figure in the same sentence, 24.43 to 2.85, does check out at 88.3%."
+    },
+    {
+      "quote": "Worst-case current THD under heavy non-linear loading, and its reduction via SAPF and hybrid filtering.",
+      "where": "Table 6 caption",
+      "note": "For BESS discharge the pre-filter entry is 16.01, which Table 4 lists as the inverter VOLTAGE THD at 12 kW linear and 48 kW non-linear; the current THD there is 11.43, and 2.62 is the current value after SAPF. Read on the published Table 4 image."
+    },
+    {
+      "quote": "In this scenario, the linear load is 30 kW, and non-linear load is 30 kW, and a Shunt Active Power Filter (SAPF) is connected with it.",
+      "where": "Special scenario: effect of different irradiance levels on %TDD with SAPF",
+      "note": "The same paragraph reports distortion \"shifting from 20.44 to 18.79%\" and Fig. 39 plots about 20.4 to 18.8. For 30 kW plus 30 kW with SAPF the paper reports 4.68% in the scenario text and Table 3 lists 4.63. Distortion referred to rated demand cannot be four times the value referred to the fundamental."
+    },
+    {
+      "quote": "The input voltage and current’s %THD after connecting SAPF are 2.63% and 1.96%, respectively",
+      "where": "BESS discharge mode, Scenario-3, page with Fig. 43",
+      "note": "Table 4 gives 2.12 (voltage with SAPF) and 1.28 (current with SAPF) for the same 30 kW plus 30 kW row. Read on the published Table 4 image."
+    },
+    {
+      "quote": "Solar PV operates at a medium scale, with its THD always below the grid and above BESS.",
+      "where": "Power quality optimization in microgrid operation modes, discussion of Fig. 54",
+      "note": "In Fig. 54 the PV curve is above the grid curve from about hour 9 to hour 13 and again from hour 17 to hour 21, reaching about 27.4% against the grid's 25.5% at the load peak. The source-allocation advice in the same section rests on this ordering. Read on the published Fig. 54 image."
+    },
+    {
+      "quote": "The THD of all sources is drastically reduced during low-load periods, such as between the 12th and 14th hours.",
+      "where": "Power quality optimization in microgrid operation modes, discussion of Fig. 54",
+      "note": "The same paragraph places the largest non-linear load peak at about hour 12, and in Fig. 54 hour 12 is the maximum of all three curves while the minimum is at hour 15."
+    },
+    {
+      "quote": "total harmonic distortion comes out to be 24.86%, more than 5%",
+      "where": "Grid-tied solar PV system without BESS, Scenario-3",
+      "note": "Table 2 lists 24.99 for the same 30 kW plus 30 kW row; the rest of that scenario is 13.19 against 13.15 and 3.87 against 3.86, and the pattern repeats in Scenario-1 (1.23 against 1.27) and Scenario-4 (45.79 against 45.49, 26.68 against 26.35, 8.16 against 8.14, 4.76 against 4.78). Read on the published Table 2 image."
+    },
+    {
+      "quote": "when the irradiance level drops from 1000 to 800 W/m2, the %THD of grid current rises from 4.05% to 8%, and then THD starts to fluctuate at 7%",
+      "where": "Conclusion",
+      "note": "For that scenario the results section reports \"shifting from 4.03 to 3.73%\" and Fig. 25 plots about 4.04 down to 3.67. The 8% and 7% values appear nowhere else in the paper; the results show the plotted quantity going down, not up."
+    },
+    {
+      "quote": "All data generated and analyzed during this study are included in this published article and its supplementary information files.",
+      "where": "Data availability",
+      "note": "The article page carries no supplementary information section or file; the only occurrence of the word on it is this sentence. The usable data are Tables 1-6 in the article."
+    },
+    {
+      "quote": "wi chosen (e.g. w1 > w2) to enforce IEEE 519 constraint priority.",
+      "where": "Coordination and decision logic (optimization layer), Fitness function",
+      "note": "The five fitness weights are never given numerically, and no convergence curve, chosen schedule or comparison against simple hourly selection of the lowest-THD source is reported, so the optimization claim cannot be checked."
+    }
+  ],
+  "looked_at": "Full text from the publisher's JATS XML (the downloaded PDF was a block page), Tables 1-6 with Tables 2-5 read as the published table images, Figs. 25, 39, 54, 56 and 57 and ten equation images read from the publisher's image server; reductions, load splits and percentages recalculated in python3; the single-diode, Clarke, p-q, inverse p-q, SoC, tuned-filter and fitness equations checked by hand; 8 distinctive sentences searched (Europe PMC open-access full text and Crossref), no text found elsewhere; 14 references looked up and all 14 found; retraction checked in Crossref update-to and Europe PMC; three related-work searches; the data statement, the article page and the two web links in the reference list tried with curl. Europe PMC holds open-access full text only, so the empty phrase searches are not proof of originality, and no web search engine was used.",
+  "agent": "claude-opus-5-5",
+  "date": "2027-01-01",
+  "picked": "chosen"
+}

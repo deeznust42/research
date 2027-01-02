@@ -1,0 +1,96 @@
+{
+  "paper": "W4414556353",
+  "check": "usefulness",
+  "result": "scored",
+  "summary": "Gives a buildable bench machine that wraps three PLA filaments around a continuous glass yarn and draws them into 1.75 mm composite filament, with gear and nozzle dimensions, a speed-synchronisation relation, and tensile, SEM, TGA, DSC and EDS data. The filament is never printed, the fibre volume fraction is only 2.8%, and the claimed preserved fibre continuity and strong interfacial bonding are asserted rather than measured. Several secondary numbers disagree with the figures. Data only on request.",
+  "tests": {
+    "new": {
+      "answer": "partly",
+      "why": "The closest earlier papers already built devices for this material: Yu et al. (ref 48) a multi-roll melt-impregnation mould and Wang et al. (ref 49) a filament preparation device with optimised temperature and speed; Chen et al. (ref 52) optimised printing of the same CGF-PLA. The gear-driven wrapping head is not in those, but its only measured outcome is the rule-of-mixtures gain they predict."
+    },
+    "matters": {
+      "answer": "partly",
+      "why": "Labs that make their own continuous-fibre filament instead of buying a Markforged-type system are a real audience, and the paper cites the limits of melt impregnation as the need. But the audience is named only as aerospace, automotive and industrial sectors, and at 2.8% fibre and 146.75 MPa, never printed, the result is too narrow to change what such a lab does."
+    },
+    "proven": {
+      "answer": "partly",
+      "why": "The tensile comparison holds: the reported averages match the per-sample values in Figs. 12 and 13, and the composite reaches 94% of the rule-of-mixtures strength. The abstract and conclusions go further, claiming preserved fibre continuity, strong interfacial bonding and suitability for FDM printing, while nothing was printed and the body reports pull-out and debonding."
+    },
+    "open": {
+      "answer": "partly",
+      "why": "There is no data or code link to try: the article carries only its licence link, has no supplementary files, and the datasets are offered on request. The setup itself is described well enough to rebuild with effort (gear teeth 20 and 44, holes 14 mm from centre, nozzle 4 mm to 1.75 mm, 165 degrees C, motor speeds, fan distance and speed), but no drawings, CAD files or raw curves are shared."
+    },
+    "clean": {
+      "answer": "partly",
+      "why": "Main numbers survive recalculation, but secondary ones slip: the fibre average 3508.3 MPa is not the mean of the three values in Fig. 12b (3524.0), the fibre volume fraction from the measured areas is 2.73% not 2.8%, the cross-section implies a 1.97 mm filament against a stated 1.75 mm, the strain-to-failure sentence reverses Fig. 12, and reference 17 is a wind-turbine paper. No retraction."
+    }
+  },
+  "evidence": [
+    {
+      "quote": "The experimental results demonstrated a significant improvement in tensile strength (146.75 MPa) and Young’s Modulus (4.95 GPa) at a fiber volume fraction of 2.8% for the composite filament and these values were in Line with the theoretical results.",
+      "where": "Abstract",
+      "note": "Main claim. Recalculated from the per-sample labels: composite UTS (174 + 163 + 129 + 121) / 4 = 146.75 MPa and composite modulus (4.83 + 4.89 + 5.03 + 5.06) / 4 = 4.95 GPa, both as stated (figure labels read on Figs. 12c and 13c). The body uses 4.96 GPa for the same average."
+    },
+    {
+      "quote": "Fiber: UTS = 3508.3 MPa (Average of the UTS values of 3 GF samples tested and mentioned in Fig. 12b)",
+      "where": "Results and discussions, Fig. 16 paragraph",
+      "note": "Fig. 12b labels the three fibre samples 3451, 3504 and 3617 MPa (read on the figure). 3451 + 3504 + 3617 = 10,572 and 10,572 / 3 = 3524.0 MPa, not 3508.3. The 3508.3 value is the one carried into the theoretical strength Sc = 156.84 MPa."
+    },
+    {
+      "quote": "Area of fiber = 83270.92 μm2. ... Area of composite = 3050190.73 μm2",
+      "where": "Experimental setup, after Fig. 11",
+      "note": "83270.92 / 3050190.73 = 0.02730, i.e. 2.73%, while the paper states FVF = 0.028 = 2.8% and uses 0.028 in both rule-of-mixtures sums. With 0.0273 the theoretical strength is 154.4 MPa rather than 156.84 MPa."
+    },
+    {
+      "quote": "Figure 8 shows the produced composite filament which was perfectly uniform and flexible having a cross-sectional diameter of 1.75 ± 0.05 mm.",
+      "where": "Materials and methods, after Table 3",
+      "note": "The composite cross-section measured in Fig. 11 is 3,050,190.73 μm2, which is a circle of diameter sqrt(4 x 3050190.73 / pi) = 1971 μm = 1.97 mm, 13% wider than 1.75 ± 0.05 mm, and that area is the denominator of the fibre volume fraction."
+    },
+    {
+      "quote": "the strain-to-failure of the composite was generally lower than that of neat PLA but higher than that of bare fibers",
+      "where": "Results and discussions, after Fig. 13",
+      "note": "In Fig. 12 (read on the figure) the composite curves run to about 0.05 to 0.16 strain, neat PLA fractures at about 0.024 to 0.052 and the fibres at about 0.05 to 0.065, which is the opposite order to the sentence."
+    },
+    {
+      "quote": "Zhao et al.17 and Ming et al.18 suggested an FDM-based method that includes ultraviolet (UV) aid and a dual-curing procedure to produce CFRP.",
+      "where": "Introduction, paragraph 2",
+      "note": "Reference 17 as listed (Appl. Sci. 8(6), 957, 2018) is a vertical-axis wind turbine study, not a UV-assisted FDM one. The reference exists; it does not support the sentence citing it.",
+      "source_url": "https://doi.org/10.3390/app8060957",
+      "source_quote": "Variable Pitch Approach for Performance Improving of Straight-Bladed VAWT at Rated Tip Speed Ratio"
+    },
+    {
+      "quote": "Scanning electron microscopy analysis of the fractured composite samples showed sufficient polymer impregnation and strong interfacial bonding.",
+      "where": "Abstract",
+      "note": "The body of the same paper reports the opposite tendency: partial fibre pull-out, debonding along the interface, microvoids of about 8 to 10 μm, and that bonding may be suboptimal."
+    },
+    {
+      "quote": "the absence of surface treatment on the glass fiber could have led to suboptimal bonding, resulting in a reduced modulus in experimental observations",
+      "where": "Results and discussions, after Fig. 17",
+      "note": "Sits against the abstract's strong interfacial bonding; the measured modulus is 12.37% below the rule-of-mixtures value by the paper's own calculation."
+    },
+    {
+      "quote": "The thermal characterization by differential scanning calorimetry and Thermogravimetric analysis validated the composite filament’s suitability for FDM printing.",
+      "where": "Abstract",
+      "note": "Nothing was printed. The paper itself lists printing as future work: the performance of the filament in an actual 3D printer with respect to printability, nozzle clogging, and interlayer adhesion can be analyzed in the future."
+    },
+    {
+      "quote": "a novel setup was designed and fabricated to produce CFRP filament such that it eliminated the issue of fiber breakage and other limitations mentioned above",
+      "where": "Introduction, last paragraph",
+      "note": "No measurement of fibre breakage or continuity appears anywhere: no burn-off, no fibre count, no length-wise inspection and no comparison with the melt-impregnation route the claim is made against."
+    },
+    {
+      "quote": "The absence of significant peaks from glass fiber elements, like Si, Al, Ca, Mg, which dominate E-glass composition, in the analyzed matrix area indicates that the polymer uniformly surrounds the fibers rather than leaving voids or unimpregnated regions.",
+      "where": "Results and discussions, after Fig. 23",
+      "note": "One matrix-only area was analysed, where no fibre elements would appear whether or not impregnation elsewhere is uniform; Fig. 19 in the same paper reports voids of about 8 to 10 μm."
+    },
+    {
+      "quote": "The datasets used and/or analyzed during the current study are available from the corresponding author on reasonable request.",
+      "where": "Data availability",
+      "note": "Tried for links: the article has no supplementary files and no data, code or repository URL; the only external link in the full text is the Creative Commons licence."
+    }
+  ],
+  "looked_at": "Full text, all five tables and Figs. 11, 12, 13, 16, 17, 18, 19, 20, 21 and 23 read as images, plus all 15 equation images, fetched from the open-access copy because the publisher PDF would not download here. Recalculated in Python: every group average, the fibre volume fraction from the two measured areas, both rule-of-mixtures values and percentage differences, and all 12 rows of Table 2 (these match). Nine distinctive sentences searched in Europe PMC open-access full text, each returning only this paper; that index holds open-access text only, so it is not proof the wording is original. Twelve references looked up in Crossref, all found. Crossref retraction check: none. Searched Crossref, Europe PMC and arXiv for the closest earlier work and read the abstracts of refs 48, 49, 52 and 53. No data or code links exist to try. WebSearch was not used.",
+  "agent": "claude-opus-5-5",
+  "date": "2027-01-01",
+  "picked": "chosen"
+}
