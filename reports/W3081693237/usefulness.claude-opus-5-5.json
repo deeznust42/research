@@ -1,0 +1,100 @@
+{
+  "paper": "W3081693237",
+  "check": "usefulness",
+  "result": "scored",
+  "summary": "Gives a downloadable UML profile (UMLPDA) and an Acceleo model-to-text engine that generate Angular2 frontend and GraphQL backend code for serverless apps, with three case studies on AWS AppSync. The repository is live and holds the profile, engine source and all three case studies. The efficiency claim rests on one student per arm (90 vs 200 hours), and the conclusion's \"high accuracy\" is never measured. Reference and stereotype-name typos, and Bootstrap documentation wording reused without citing Bootstrap.",
+  "tests": {
+    "new": {
+      "answer": "partly",
+      "why": "The UML-profile-plus-Acceleo recipe is the authors' own, already applied to serverless in Samea et al. 2019 (UMLPMSC, 10.1145/3316615.3316636, cited [12]), and Perez-Palacin et al. 2019 (10.1007/s10270-019-00730-3, cited [36]) gives a UML profile for data-intensive cloud apps; new here is only the stereotype set for GraphQL types, resolvers and subscriptions."
+    },
+    "matters": {
+      "answer": "partly",
+      "why": "Developers of data-driven serverless applications are named as the audience and the profile and engine are genuinely downloadable, but the need is asserted rather than shown and the result is narrow: one target stack (Angular2 with AWS AppSync), an incomplete UI element set, no rules for four GraphQL types, and manual fixing of imports still required."
+    },
+    "proven": {
+      "answer": "partly",
+      "why": "The case studies and the public repository do show that models can be turned into deployed Angular2/GraphQL applications, but the claim of simpler development rests on a single student in each arm (90 vs 200 hours, training included, different training content, no repetition), and the conclusion's \"high accuracy\" is backed by no accuracy measurement."
+    },
+    "open": {
+      "answer": "yes",
+      "why": "The GitHub link given in the Data Availability Statement and reference [49] answers today and holds the Papyrus profile, the Acceleo transformation engine source, a user manual, and all three case studies including the Movies Application that the paper leaves out for space."
+    },
+    "clean": {
+      "answer": "partly",
+      "why": "Small slips only: reference 29 is dated 2107, reference 38 names the wrong journal, one stereotype is called StorageTransitionProtocolConverter in three places and StorageSystemProtocolConverter in eight, and some UI stereotype descriptions follow Bootstrap 4 documentation wording while Bootstrap is nowhere cited; counts check out, all fifteen references exist, not retracted."
+    }
+  },
+  "evidence": [
+    {
+      "quote": "The results show that the proposed framework enables to develop the data-driven applications with simplicity.",
+      "where": "Abstract, page 1",
+      "note": "Main claim. The only quantitative support is the two-student time comparison on page 28."
+    },
+    {
+      "quote": "In order to evaluate the effectiveness of our approach, two students (student A and student B) from Software Engineering department with appropriate programming background were selected.",
+      "where": "Discussion on the effectiveness of proposed approach, page 28",
+      "note": "One person per arm, so no variation between people can be separated from the effect of the method."
+    },
+    {
+      "quote": "student A has taken 90 hours for the development of a complete case study (including the training time). At the same time, student B has taken 200 hours for the development of same case study through conventional programming style (low level implementation).",
+      "where": "Discussion on the effectiveness of proposed approach, page 28",
+      "note": "90 vs 200 hours is one observation against one. Training time is inside both totals and the two trainings covered different material, so the 110-hour gap cannot be attributed to the profile alone."
+    },
+    {
+      "quote": "the corresponding transformation engine automatically generates the target code with high accuracy",
+      "where": "Conclusions, page 29",
+      "note": "No accuracy figure, error count or comparison against hand-written code appears anywhere in the paper; the word accuracy occurs only in this sentence."
+    },
+    {
+      "quote": "The link for the open source code is: https://github.com/umlpda/UMLPDA.git.",
+      "where": "Data Availability Statement, page 1",
+      "note": "Tried with curl: HTTP 200. The repository holds UMLPDA Profile/ServerlessDDProfile (6.4 MB .uml), UMLPDA-te/org.eclipse.acceleo.module.ServerlessDDApp, UserManual.pdf, casestudy.pdf and SampleCaseStudies with RealTimeChatApp, EventsCalendarApp and MoviesApplication."
+    },
+    {
+      "quote": "Container stereotype is used to center and horizontally pad the contents of the site.",
+      "where": "User interface concepts, page 9",
+      "note": "Matching text of about ten words with the Bootstrap 4 grid documentation. Bootstrap predates the paper and is not in the reference list, which cites Angular [19] and GraphQL [14] but no CSS framework. Well below the forty-word line.",
+      "source_url": "https://getbootstrap.com/docs/4.0/layout/grid/",
+      "source_quote": "Containers provide a means to center and horizontally pad your site's contents."
+    },
+    {
+      "quote": "Grid stereotype defines the layout and aligns the contents by adding a series of rows and columns.",
+      "where": "User interface concepts, page 9",
+      "note": "Same pattern: the wording follows the Bootstrap 4 grid page, which is not cited.",
+      "source_url": "https://getbootstrap.com/docs/4.0/layout/grid/",
+      "source_quote": "Bootstrap's grid system uses a series of containers, rows, and columns to layout and align content."
+    },
+    {
+      "quote": "It consists of seventeen stereotypes, eight enumeration types and two base classes.",
+      "where": "User interface concepts, page 9",
+      "note": "Counted the named stereotypes: Elements, Container, Grid, Card, InputGroup, Input, TextArea, Button, Badge, ListGroup, CustomElement, FormControl, Jumbotron, Text, Icon, DataBinding, DOM_Manipulation = 17, and the enumerations TextWeight, GridOption, ContainerType, FormType, ContentType, ButtonTheme, BindingTypes, Display = 8. Both agree."
+    },
+    {
+      "quote": "StorageTransitionProtocolConverter stereotype by querying the Amazon DynamoDB Events Table",
+      "where": "Behavioral model for events calendar application, page 27",
+      "note": "The stereotype is defined on page 14 and listed in Table 4 as StorageSystemProtocolConverter. The second spelling appears three times in this section and the first eight times elsewhere; the repository profile uses one name only."
+    },
+    {
+      "quote": "Suh W, Henclewood D, Guin A, Guensler R, Hunter M, Fujimoto R. Dynamic data driven transportation systems. Multimedia Tools and Applications. 2107; 76(23):25253-69.",
+      "where": "Reference 29, page 31",
+      "note": "The paper exists (10.1007/s11042-016-4318-x, Multimedia Tools and Applications 76(23):25253-25269) but is dated 2017, not 2107. Reference 38 likewise names the Journal of Networks and Computer Applications; the journal is the Journal of Network and Computer Applications. Typos in two of the fifteen references looked up; all fifteen exist.",
+      "source_url": "https://api.crossref.org/works/10.1007/s11042-016-4318-x",
+      "source_quote": "Dynamic data driven transportation systems"
+    },
+    {
+      "quote": "the transformation rules for other types in the backend GraphQL API schema such as Input, Union, Interface and ComplexObject types have not been provided yet",
+      "where": "Movies application, page 28",
+      "note": "Four of the eight GraphQL schema stereotypes defined on pages 11 and 12 have no transformation rule, so the engine covers part of the profile it publishes."
+    },
+    {
+      "quote": "the proposed work in this article is the first attempt towards the data-driven applications development in a serverless cloud computing environment through a model-driven approach",
+      "where": "Introduction, page 2",
+      "note": "Novelty claim. The closest earlier work found: the authors' own UMLPMSC profile for event-driven serverless applications (cited [12]), the DICE UML profile for data-intensive cloud applications (cited [36]), and Farre et al. 2019 on GraphQL schema generation from models (not cited, published 20 October 2019, a week after this paper was submitted)."
+    }
+  ],
+  "looked_at": "Full text of all 32 pages including Tables 1-4, both worked case studies, the limitations paragraph, the two-student comparison and all 49 references; pages 2, 17 and 22 also rendered as images to check the tables and figures against the text, and pdftotext -raw re-run to rule out a hyphenation artifact in the stereotype name. Recounted the 17 user-interface stereotypes and 8 enumerations against the text, and the 7 behavioural state stereotypes. Tried the one data/code link (GitHub) with curl and listed the repository tree through the GitHub API. Searched 10 distinctive sentences with Europe PMC full text and Crossref: every hit was this paper itself. Looked up 15 references in Crossref; all 15 exist, 2 carry typos. Checked Crossref update-to and Europe PMC for a retraction: none. Searched Crossref, Europe PMC and arXiv for the closest earlier work on UML profiles, model-driven serverless development and GraphQL schema generation. Limits: Europe PMC indexes open-access full text only, so no hit there is not proof a passage is original; vendor documentation (Bootstrap, AWS AppSync, Angular) is not in any of those indexes, and I compared the Bootstrap pages by hand with curl but could not search them as a corpus; the Internet Archive refused my requests, so I could not read the 2019-2020 AWS AppSync documentation that Fig 2 credits to [23]; no web search was used.",
+  "agent": "claude-opus-5-5",
+  "date": "2027-01-01",
+  "picked": "chosen"
+}

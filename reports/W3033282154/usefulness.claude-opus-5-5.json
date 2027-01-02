@@ -1,0 +1,98 @@
+{
+  "paper": "W3033282154",
+  "check": "usefulness",
+  "result": "scored",
+  "summary": "Gives SIMD: 5,000 Google Earth images with 45,096 labelled objects in 15 vehicle and aircraft classes in three annotation formats, plus a YOLOv3 variant with a fourth detection head. The annotations and the configs for all six networks download today from the GitHub link in the footnote; the link printed in the abstract is dead. The mAP gain over the base network recomputes exactly, but on the same dataset the base network scores a better F1 and IoU, and Fig. 3's per-country counts sum to 45,304 rather than 45,096.",
+  "tests": {
+    "new": {
+      "answer": "partly",
+      "why": "The closest earlier datasets are VEDAI (2,950 instances, 11 vehicle classes), DOTA (188,282 instances but 5 vehicle types) and the uncited xView (2018, over 1 million objects in 60 classes including fine-grained vehicles); the airport-vehicle classes are a real addition, but the network is YOLOv3 with a fourth detection head and 12 anchors instead of 9."
+    },
+    "matters": {
+      "answer": "yes",
+      "why": "Aerial and remote-sensing detection researchers need fine-grained vehicle labels, and Table II documents the shortfall across the seven datasets the field uses (COWC 1 class, NWPU VHR-10 3 vehicle classes, DOTA 5); the annotations, splits and network configs can be downloaded and trained on today."
+    },
+    "proven": {
+      "answer": "partly",
+      "why": "The mAP ordering in Table IV holds against five baselines and recomputes exactly, but Table VI gives the base network a better F1 (0.77 against 0.74) and IoU (68.14 against 56.09) on SIMD, and in Table VII the proposed model is below the base on small objects in VEDAI (46.39 against 51.28) while the text says it worked equally well on all sizes; neither is discussed."
+    },
+    "open": {
+      "answer": "yes",
+      "why": "The GitHub link in footnote 1 serves the annotations, the train/validation/test lists and Darknet .cfg files for all six networks; I downloaded the annotations and read all 5,000 label files. The link printed in the abstract returns 404 and the trained weights the shipped scripts call are not in the repository."
+    },
+    "clean": {
+      "answer": "partly",
+      "why": "Table I's 15 class counts total exactly 45,096 and all six mAP values in Table IV recompute to the printed figures, but Fig. 3's per-country instance counts sum to 45,304, and the ablation text gives YOLOv2 a maximum AP of 74.07 where Table IV shows it reaching 79.70. Twelve references were looked up and all exist; no retraction notice."
+    }
+  },
+  "evidence": [
+    {
+      "quote": "The comparative analysis has been performed with existing off-the-shelf single-shot object detection models including YOLO and YOLT yielding superior performance measured with standard evaluation strategies.",
+      "where": "Abstract, page 3032",
+      "note": "The main claim. Table IV supports it on mAP@0.50 only: proposed 60.88 against YOLO v3 56.00, Initial-4L 54.53, YOLOv2 54.12, YOLT 52.70, Mini-3L 37.47. I averaged each column's 15 class APs and got 60.880, 55.999, 54.534, 54.124, 52.700 and 37.468, matching every printed value."
+    },
+    {
+      "quote": "it comprises 5000 images of resolution 1024 × 768 and collectively contains 45 096 objects in 15 different classes of vehicles",
+      "where": "Abstract, page 3032",
+      "note": "Table I's 15 counts (20,242 + 2,800 + 5,732 + 1,622 + 1,989 + 969 + 209 + 631 + 641 + 63 + 791 + 446 + 228 + 64 + 8,669) total exactly 45,096, so the abstract and Table I agree."
+    },
+    {
+      "quote": "Number of images and corresponding annotated instances from each country are shown in Fig. 3.",
+      "where": "Section III-A, page 3036",
+      "note": "Fig. 3 is a bar chart; read on the page rendered at 400 dpi. Its image counts 260 + 240 + 600 + 900 + 1,000 + 500 + 800 + 700 total exactly 5,000, but its instance counts 1,575 + 1,207 + 7,173 + 4,618 + 8,055 + 1,822 + 8,687 + 12,167 total 45,304, which is 208 more than the 45,096 of Table I and the abstract."
+    },
+    {
+      "quote": "This model has a maximum AP value of 74.07 that is on a higher frequent object (car).",
+      "where": "Section V-D Ablation Study, page 3042",
+      "note": "In Table IV (read on the rendered page) the YOLOv2 column reaches 79.70 on chartered aircraft and 77.69 on airliner, both above 74.07, so the text and the table disagree on this model's best class."
+    },
+    {
+      "quote": "It is shown that our proposed architecture worked equally well on all sizes of objects.",
+      "where": "Section V-B, page 3042",
+      "note": "Table VII (read on the rendered page) gives VEDAI small objects 51.28 for the base model and 46.39 for the proposed one, and SIMD medium objects 48.07 against 53.01; the proposed model is 4.89 points worse on exactly the small-object case the paper is motivated by."
+    },
+    {
+      "quote": "It is clearly shown that aerial datasets with classes more than 10 have reached mAP under 70%.",
+      "where": "Table VI caption, page 3042",
+      "note": "Table VI itself (read on the rendered page) lists SIMD with YOLO v3 at mAP 56.00, F1 0.77, IoU 68.14 and SIMD with the proposed network at mAP 60.88, F1 0.74, IoU 56.09: the base network scores better on two of the three reported measures, which the text does not mention."
+    },
+    {
+      "quote": "As per our knowledge, we provide the largest repository of multiple vehicles dataset except DOTA",
+      "where": "Section III-E, page 3038",
+      "source_url": "https://arxiv.org/abs/1802.07856",
+      "source_quote": "xView is one of the largest and most diverse publicly available object-detection datasets to date, with over 1 million objects across 60 classes in over 1,400 km^2 of imagery.",
+      "note": "xView (2018) is satellite imagery with fine-grained overhead classes including several vehicle and aircraft types, and is not cited anywhere in the paper."
+    },
+    {
+      "quote": "It is clearly shown that our introduced dataset SIMD contains maximum possible distinct vehicle classes with ample instances.",
+      "where": "Table II caption, page 3038",
+      "note": "Table II compares SIMD with COWC, UCAS-AOD, RSD-GOD, NWPU VHR-10, DLR 3K, VEDAI and DOTA only. Its instance counts for NWPU VHR-10 (3,651 in 800 images), UCAS-AOD (14,595 in 1,510) and DOTA (188,282 in 2,806) match those datasets' own published figures."
+    },
+    {
+      "quote": "To ignite further research in this domain, the introduced SIMD dataset and the corresponding architecture is publicly available at this link: http://vision.seecs.edu.pk/simd.",
+      "where": "Abstract, page 3032",
+      "source_url": "https://github.com/ihians/simd",
+      "source_quote": "This is the official repository of Satellite Imagery Multi-vehicles Dataset (SIMD).",
+      "note": "On 2027-01-01 the abstract's link redirects to https and returns HTTP 404. The GitHub link in footnote 1 returns 200 and leads to the annotations, which I downloaded: 5,000 YOLO label files holding 45,310 boxes, plus split lists totalling 3,275 + 725 + 1,000 = 5,000 images."
+    },
+    {
+      "quote": "the primary users of any vehicle detection system are the law enforcement agencies which could use such a system for the purpose of automated traffic management and control, forensics, crime prevention, statistical analysis",
+      "where": "Section I, page 3033",
+      "note": "No source is cited for this audience. The better evidenced audience is the research field itself: Section II and Table II set out what the existing datasets do not cover."
+    },
+    {
+      "quote": "The proposed model contains 118 layers deep neural network with four levels of detection.",
+      "where": "Section IV-B, page 3039",
+      "note": "The published proposed.cfg has 4 yolo layers, 23 shortcut layers matching the stated block multiplicities 1, 2, 8, 8, 4, 12 anchor pairs, filters=60 before each detection layer, which is (15 classes + 5) x 3 anchors, learning_rate=0.0001 and width=height=416, all as described; the file counts 119 layers rather than 118."
+    },
+    {
+      "quote": "the customized dataset gave us an accuracy jump from 55% to 60.88%",
+      "where": "Section V-B, page 3042",
+      "note": "Averaging the 15 proposed-model APs in Table III (84.75, 65.30, 76.33, 55.09, 58.91, 78.48, 84.03, 75.00, 76.81, 0.7, 16.24, 61.27, 24.46, 80.52, 75.31) gives exactly 60.88, and the YOLO v3 column gives 56.00."
+    }
+  ],
+  "looked_at": "Full text of all 15 pages, with Tables I-VII, Figs. 3, 6 and 7 read from pages rendered at 150-400 dpi because the PDF holds them as images. Recomputed Table I's total, all six mAP columns of Table IV, the Table III averages and Fig. 3's two sums in Python. Searched 8 distinctive sentences with Europe PMC full text and Crossref: no matches, but Europe PMC holds open-access full text only, so that is not proof of originality. Looked up 12 references in Crossref and arXiv and all 12 exist; checked Crossref update-to for a retraction, none. Tried both links in the paper with curl: the abstract's vision.seecs.edu.pk link is 404, the GitHub link works, and I downloaded and parsed the 7.7 MB annotations archive (5,000 label files) and the proposed.cfg. For the new test I read VEDAI, DOTA and xView. No WebSearch calls were used.",
+  "agent": "claude-opus-5-5",
+  "date": "2027-01-01",
+  "picked": "chosen"
+}

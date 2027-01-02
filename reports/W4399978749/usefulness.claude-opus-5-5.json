@@ -1,0 +1,113 @@
+{
+  "paper": "W4399978749",
+  "check": "usefulness",
+  "result": "scored",
+  "summary": "Gives 24 square columns of 50% fired-clay brick aggregate concrete confined with hemp fiber ropes at three strength grades, with full result tables and a 154-row hemp-confinement dataset in Appendix A. Every analytical model value in Tables 6 to 8 and every percentage in Table 4 recalculates. The closest earlier work, the same group's 2023 cylinder study on the same concrete and the same rope, is not cited. The text says the neural network dataset holds 142 specimens while Appendix A lists 154, and no network settings or code are given.",
+  "tests": {
+    "new": {
+      "answer": "partly",
+      "why": "The same rope, epoxy, mix quantities and model comparison appear in Polymers 2023, 15, 844 by four of the same authors, on cylinders of the same 50% brick aggregate concrete, and that paper is not cited; the square shape with a 13 mm corner comes from Hussain et al. [31]. Three strength grades of square specimens are new data, but the recipe and the direction of the outcome are not."
+    },
+    "matters": {
+      "answer": "partly",
+      "why": "Low-cost rope confinement for brick aggregate concrete has an active literature the paper cites, so the audience is plausible, but no user group is named, the Research Significance section only offers potential impact on future construction practices, and 150 by 300 mm unreinforced stubs with no durability or moisture testing of a natural fiber would not change what a practitioner does."
+    },
+    "proven": {
+      "answer": "partly",
+      "why": "Table 4 carries the 181% and 564% headline figures and I reproduced all 108 model predictions in Tables 6 to 8, but each configuration is the average of two specimens with no scatter reported, and the statement that confinement restores the strength of natural aggregate concrete rests on another paper's specimens because none were cast here."
+    },
+    "open": {
+      "answer": "partly",
+      "why": "The article is open access and carries the mix design, the result summary and the full neural network dataset, so the experiment can be rebuilt with effort, but there is no code, no layer count, epochs or seed, no per-specimen data and no sources for the Appendix A rows, so the reported R2 of 0.97 cannot be reproduced."
+    },
+    "clean": {
+      "answer": "partly",
+      "why": "All 108 model predictions and all Table 4 percentages recalculate, eight phrase searches returned only this paper, nine of ten references check out and there is no retraction; against that, the text says 142 dataset specimens while Appendix A lists 154, brick density is 145 kg/m3, six figure captions cite the wrong models, and reference [13] is a drought paper cited for aggregate strength."
+    }
+  },
+  "evidence": [
+    {
+      "quote": "the compressive strength and strain were enhanced by up to 181% and 564%, respectively",
+      "where": "Abstract, page 1",
+      "note": "Main claim. Table 4 gives low-strength concrete 6.13 to 17.24 MPa and strain 0.0075 to 0.0498; I computed 17.24/6.13 - 1 = 181.2% and 0.0498/0.0075 - 1 = 564.0%, so both figures hold."
+    },
+    {
+      "quote": "A dataset comprising 142 specimens strengthened with hemp FRP was extracted from the literature",
+      "where": "Abstract, page 1; repeated in Section 6, page 18 and conclusion 5, page 20",
+      "note": "Appendix A lists 154 data rows: 8 on page 20, 43 on page 21, 42 on page 22, 42 on page 23 and 19 on page 24. 8 + 43 + 42 + 42 + 19 = 154, which is 12 more than 142. I counted each page from pdftotext and read pages 20, 21 and 24 as rendered images to confirm."
+    },
+    {
+      "quote": "SR13-LS-CBA-1H 9.78 10.15 0.0153 0.0359",
+      "where": "Table 6, page 14",
+      "note": "Back-solving the lateral pressure from the Triantafillou row gives fl = 0.96, 1.92 and 2.89 MPa for one, two and three layers. With fco = 6.13 MPa that reproduces Legeron and Paultre exactly: (1 + 2.4 x (0.96/6.13)^0.70) x 6.13 = 10.15 MPa and (1 + 35 x (0.96/6.13)^1.20) x 0.0075 = 0.0359. I checked all 108 stress and strain values in Tables 6 to 8 this way and every one matches."
+    },
+    {
+      "quote": "these bricks have a compressive strength of 6.26 MPa, 12.3% water absorption, and 145 kg/m3 density",
+      "where": "Section 3.2, page 5, also read on the rendered page",
+      "note": "A fired-clay solid brick is roughly 1,400 to 1,900 kg/m3; 145 kg/m3 is below the density of water. The figure is not used in any calculation in the paper, so it is a secondary number."
+    },
+    {
+      "quote": "it is suggested that the proposed hemp FRR confinement can restore the strength of the recycled brick aggregate to an extent that matches or surpasses the corresponding strength of the natural aggregate concrete",
+      "where": "Section 4.1, page 9",
+      "note": "The comparison is to the 37.0% and 58.6% reductions reported by Joyklad et al. [36], not to any specimen of this study."
+    },
+    {
+      "quote": "this study did not include specimens constructed with natural aggregates",
+      "where": "Section 3.1, page 4",
+      "note": "No natural aggregate control was cast, so the natural aggregate comparison above is indirect."
+    },
+    {
+      "quote": "It introduces a novel approach by utilizing square-shaped specimens constructed with these recycled aggregates to evaluate the effectiveness of hemp fiber-reinforced ropes (FRR)",
+      "where": "Section 2 Research Significance, page 3",
+      "source_url": "https://doi.org/10.3390/polym15040844",
+      "source_quote": "the main objective of this study was to develop analytical expressions to predict the stress-strain curves of HFRP-confined waste brick aggregate concrete",
+      "note": "Polymers 2023, 15, 844, by four of the same authors, tested hemp ropes on 16 cylinders of 50% fired-clay brick aggregate concrete with the same rope (2.1 mm, 137.4 MPa, 3.5%), the same epoxy (50 MPa tensile, 75 MPa flexural, 2.5% elongation), the same mix quantities (cement 242 and 444, aggregates 605 and 504) and the same family of analytical models. It is not in the reference list of this paper."
+    },
+    {
+      "quote": "Figure 14. Stress result comparison of low-strength concrete group [40-45].",
+      "where": "Figure 14 caption, page 16",
+      "note": "The six models compared are references [41] to [46]; [40] is Qi et al. on pultruded GFRP-wood composite columns, which is not in the comparison. Figures 15 to 19 carry the same range."
+    },
+    {
+      "quote": "the models by Legeron and Paultre [40] and Akiyama et al. [46]",
+      "where": "Conclusion 4, page 20",
+      "note": "Legeron and Paultre is reference [42] everywhere else in the paper, including Table 5 and Tables 6 to 8."
+    },
+    {
+      "quote": "McKee, T.B.; Doesken, N.J.; Kleist, J. Analysis of Standardized Precipitation Index (SPI) data for drought assessment. Water 1993, 26, 1-72.",
+      "where": "Reference [13], page 24",
+      "source_url": "https://api.crossref.org/works?query.bibliographic=Analysis+of+Standardized+Precipitation+Index+SPI+data+for+drought+assessment+McKee+Doesken+Kleist",
+      "source_quote": "No match found",
+      "note": "Cited in the introduction for the statement that below a 30% replacement ratio the difference between recycled and natural aggregate concrete compressive strength is minimal. A drought index paper does not cover that, and no journal article matching this description was found in Crossref."
+    },
+    {
+      "quote": "Previously, it was observed that the confined square specimens without rounded corners failed due to the sharp edges [16].",
+      "where": "Section 3.1, page 3",
+      "note": "Reference [16] is Medina et al. on mixed recycled aggregate in recycled concrete, which does not cover confined square specimens or corner radii."
+    },
+    {
+      "quote": "Table 1. Specimens designations and their strengthening detail.",
+      "where": "Table 1, page 4",
+      "note": "The three group labels in the table read Group 1, Group 1 and Group 3; the medium-strength set is labelled Group 1 rather than Group 2. The 12 rows of 2 specimens each still add to the 24 stated in the abstract."
+    },
+    {
+      "quote": "Employing the train_test_split function from sci-kit-learn, the dataset underwent partitioning into training and testing subsets, with an 80/20 ratio allocation.",
+      "where": "Section 6, page 18",
+      "note": "No layer count, neuron count, activation, epochs, learning rate or random seed is given, and no score on the held-out 20% is reported."
+    },
+    {
+      "quote": "an R2 value of 0.97 suggests an excellent performance of the ANN model",
+      "where": "Section 6, page 18",
+      "note": "Figure 20a holds nine points and Figure 20b is labelled Data Points from This Study, so the 0.97 is over this study's nine confined specimens. Three of those have unconfined strength 6.13 MPa, below the lowest unconfined strength in Appendix A, 10.02 MPa, so the model is predicting outside its training range there."
+    },
+    {
+      "quote": "The original contributions presented in the study are included in the article, further inquiries can be directed to the corresponding author.",
+      "where": "Data Availability Statement, page 20",
+      "note": "No repository, code or per-specimen data. The article itself is open access and holds Tables 1 to 8 and Appendix A; the MDPI article page answered 200 to curl, while the versioned PDF link in the index record answered 404."
+    }
+  ],
+  "looked_at": "Full text, all 8 tables, all 20 figures and Appendix A, read from paper.txt and from pdftotext -raw, with pages 5, 19, 20, 21 and 24 rendered and looked at. Recalculated in Python all 108 stress and strain predictions in Tables 6 to 8 from the equations in Table 5, and every percentage in Table 4 and Section 4.2. Counted Appendix A row by row for each page. Searched 8 distinctive sentences in Europe PMC open-access full text and Crossref: each returned only this paper, but Europe PMC holds open-access full text only, so that is not proof the passages are original. Looked up 10 references in Crossref: 8 found, [36] in Suranaree J. Sci. Technol. is not indexed there (a local journal, probably real), [13] not found as described. Crossref shows no update-to and no retraction. Read the full text of the closest earlier paper, Polymers 2023, 15, 844, from Europe PMC and compared it word by word against this paper: the only runs of 12 or more shared words are reference-list entries and MDPI licence boilerplate. Also checked the records of Hussain et al., Buildings 2021, 11, 355 and Hussain et al., Constr. Build. Mater. 2020, 263, 120093. Tried the MDPI links with curl. Made no WebSearch calls and did not run tools/ai_text.py.",
+  "agent": "claude-opus-5-5",
+  "date": "2027-01-01",
+  "picked": "chosen"
+}

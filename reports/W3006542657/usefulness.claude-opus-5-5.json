@@ -1,0 +1,114 @@
+{
+  "paper": "W3006542657",
+  "check": "usefulness",
+  "result": "scored",
+  "summary": "Gives explicit stability conditions for a higher-order repetitive controller stabilized by a linear phase lead compensator, and a worked second-order design for a grid-connected two-level converter with all plant parameters in Table 1. The performance results, however, are reported for a zero-phase tracking error compensator, not the phase lead compensator of the title, and the claims of complete disturbance rejection and lower computational burden are not matched by the numbers shown.",
+  "tests": {
+    "new": {
+      "answer": "partly",
+      "why": "The phase lead compensator and this derivation are Zhang et al. 2010 (10.1002/cta.572) for conventional RC; the higher-order controller, weight method and same converter are the authors' own ACC 2016 paper (10.1109/acc.2016.7526859); Li and Ye 2018 already gives second-order RC under frequency variation with experiments. Writing the conditions out for the higher-order case adds a little."
+    },
+    "matters": {
+      "answer": "partly",
+      "why": "The audience is concrete: designers of grid-connected inverter current loops facing about 1% grid frequency drift, with the 5% current THD limit named as the bar. But the result that is actually demonstrated is the one already in Li and Ye 2018, and the phase lead design that would be the new thing is never shown to change what a designer would do."
+    },
+    "proven": {
+      "answer": "no",
+      "why": "The abstract attributes the measured robustness to the phase lead compensation, but every performance result is labelled for the ZPTE compensator, the phase lead stability condition is admitted to be unsatisfiable with nothing put in its place, harmonics are said to be completely removed while 2.18% and 3.7% THD are reported, and the computational burden is never measured."
+    },
+    "open": {
+      "answer": "partly",
+      "why": "No data, code, model or materials link appears anywhere in the paper and there is no availability statement, so there was nothing to try; the simulation could be rebuilt with effort from Table 1 and equations 17 to 24, but which stabilizing compensator and which Kr produced the reported results is not stated."
+    },
+    "clean": {
+      "answer": "partly",
+      "why": "Slips that do not reach the bar for no: equation 23 divides 20000 by 50 and writes 40 while Table 1 gives 400, the two gain margins quoted for the same loop differ by more than a constant gain of 3 allows, reference 27 is cited both as the phase lead source and as an IEEE standard, and the conclusion says three-phase while the prototype is single-phase. 12 of 14 references found."
+    }
+  },
+  "evidence": [
+    {
+      "quote": "Simulation and experimental results show that the HORC designed using the phase lead compensation is robust to frequency variation in reference/disturbance and system uncertainties.",
+      "where": "Abstract, page 1",
+      "note": "This is the main claim. The reported results are labelled for the ZPTE compensator instead."
+    },
+    {
+      "quote": "The zero-phase tracking error (ZPTE) compensator is used to see its effectiveness with HORC.",
+      "where": "Section IV-B, page 6",
+      "note": "Table 2 row 3 is headed '2nd order repetitive controller with ZPTE Compensator' and Figure 20's bars are labelled '2nd order RC' (read on the rendered pages 8 and 9). No result anywhere is identified as the phase lead compensator Gx(z) = Kr z^m."
+    },
+    {
+      "quote": "The Kr is selected to be 0.8 for fast error convergence.",
+      "where": "Section IV-B, page 6",
+      "note": "Two stabilizing compensators and two gains are designed for the same second-order controller in the same section, and the results do not say which was used."
+    },
+    {
+      "quote": "By this reasoning, Kr is selected as 0.3.",
+      "where": "Section IV-B-2, page 7",
+      "note": "This is the phase lead gain; 0.8 in the same section is the ZPTE gain."
+    },
+    {
+      "quote": "It should be noted that Requirement 2 is complicated to achieve for a broad range of frequency.",
+      "where": "Section III, page 5",
+      "note": "Requirement 2 of Theorem II is the derived stability condition. Section IV-B-1 repeats that the chosen m = 2 does not satisfy it across the range, and no alternative stability argument is given for the realised design."
+    },
+    {
+      "quote": "Whereas, the HORC completely removes harmonics even in the presence of grid frequency variations.",
+      "where": "Section V, page 9",
+      "note": "Table 2 reports 2.18% output current THD at 49.5 Hz and Figure 20 reports 3.7% for the same controller (read on the rendered pages 8 and 9), so harmonics are reduced, not removed."
+    },
+    {
+      "quote": "The designed HORC successfully removes the variations, and it shows less computational burden.",
+      "where": "Section VI Conclusion, page 9",
+      "note": "No measurement of computation or memory appears in the paper. The second-order generator of equation 21 uses two delay lines of N and 2N samples where the conventional one uses a single N-sample line."
+    },
+    {
+      "quote": "However, it fails when the grid frequency changes by 1%.",
+      "where": "Section V, page 9",
+      "note": "Said of the conventional odd harmonic RC about the measured results, but Figure 20 shows 4.95% for that controller at 49.5 Hz, below the 5% line drawn in the same figure (read on the rendered page 9)."
+    },
+    {
+      "quote": "N is evaluated by the following expression.",
+      "where": "Section IV-B, page 6",
+      "note": "Equation 23 immediately below reads N = 20000/50 = 40 (read on the rendered page 6). 20000/50 = 400, and Table 1 lists 'Samples in one period' N = 400, with sampling frequency 20 kHz and grid frequency 50 Hz."
+    },
+    {
+      "quote": "Converter transfer function frequency response showing 19.1 dB gain margin, 81.2 degrees phase margin, and 398 Hz bandwidth of the system.",
+      "where": "Figure 8 caption, page 5",
+      "note": "Figure 9 is the same loop with the constant Gc(z) = 3 added. A constant gain moves the gain margin by exactly 20*log10(3) = 9.54 dB, giving 19.1 - 9.54 = 9.56 dB."
+    },
+    {
+      "quote": "It gives 7.11 dB of gain margin, 52.9 degrees of phase margin and 1.62 kHz of the system bandwidth.",
+      "where": "Figure 9 caption, page 5",
+      "note": "19.1 - 7.11 = 11.99 dB, which would need a gain of 3.98, not the stated 3. Recomputing from Table 1 with equation 17 and a half-sample hold gives 17.9 dB and 8.3 dB."
+    },
+    {
+      "quote": "According to the standards provided by the institution of electrical and electronics engineers (IEEE) in [27], the current THD must be smaller than 5%.",
+      "where": "Section V, page 8",
+      "note": "Reference 27 is listed as M. Jamil, 'Design and analysis of odd-harmonic repetitive control for three-phase grid-connected voltage source inverter', Rev. Electr. Eng., 2013, and the same number is cited in Section III as the source of the phase lead compensator. No IEEE standard appears in the reference list."
+    },
+    {
+      "quote": "The grid frequency variation of 1% is permitted.",
+      "where": "Section V, page 8",
+      "note": "Listed twice, as conditions 3) and 4) of the simulation set-up."
+    },
+    {
+      "quote": "The designed scheme was applied to the current control of two-level three-phase grid-connected converter.",
+      "where": "Section VI Conclusion, page 9",
+      "note": "Section IV, Table 1 and Figure 19 are a single-phase converter; Figure 19's caption reads 'Laboratory prototype of two-level single-phase grid inverter'."
+    },
+    {
+      "quote": "Due to limited bandwidth, it is also a trivial task to stabilize the conventional RC.",
+      "where": "Abstract, page 1",
+      "note": "The body argues the opposite throughout; reads as a dropped negative."
+    },
+    {
+      "quote": "The details can be found in ref [29].",
+      "where": "Section IV-B, page 6",
+      "note": "Reference 29 is Rashid and Jamil, 'Design of higher order repetitive controller for non minimum phase plants', ACC 2016, doi 10.1109/acc.2016.7526859, the closest earlier work and by an overlapping author group; the weight method and the two-level converter study are taken from it."
+    }
+  ],
+  "looked_at": "Read the full PDF text including the appendix derivation and the reference list, and rendered pages 3, 5, 6, 8 and 9 as images to read Table 1, Table 2, Figures 3, 8, 9, 19 and 20 and equation 23, which the text layer garbles or omits. Recomputed with python3: the weight conditions of equations 4 to 7 for the second and third order generators (both satisfy them), N = 20000/50 = 400 against equation 23's 40 and Table 1's 400, the gain margin shift 20*log10(3) = 9.54 dB between Figures 8 and 9, and the Bode response of equation 17 from the Table 1 component values with and without a half-sample hold delay. Searched 8 distinctive sentences for matching text with Crossref and Europe PMC full text: no hit; Europe PMC covers open-access full text only and does not index IEEE or IET, so this is not proof the passages are original. Looked up 14 references: 12 found in Crossref, including 9, 11, 13, 19, 21, 22, 25 and 29; the two 2013 'Rev. Electr. Eng.' items, 27 and 28, are not in Crossref and one web search did not confirm them, so I cannot say they are missing. Reference 1 is listed as IROS 2005 while Crossref has IROS 2004, same venue city. Checked Crossref update-to for the DOI: no retraction. For new, searched Crossref, Europe PMC and arXiv for phase lead compensated and high-order repetitive control and read the abstracts of 10.1002/cta.572 and 10.1049/iet-pel.2017.0808; 10.1109/acc.2016.7526859 has no abstract in Crossref and I could not open the full text. For open, there is no data, code or materials link anywhere in the paper to try.",
+  "agent": "claude-opus-5-5",
+  "date": "2027-01-01",
+  "picked": "chosen"
+}

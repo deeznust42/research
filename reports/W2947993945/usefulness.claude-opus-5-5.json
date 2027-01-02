@@ -1,0 +1,108 @@
+{
+  "paper": "W2947993945",
+  "check": "usefulness",
+  "result": "scored",
+  "summary": "Gives a bandwidth-aware variant of AODV (BARS) that carries residual bandwidth and queue size in RREQ/RREP and feeds a rate back to the source, with NS2 results and two pseudocode algorithms anyone can reimplement. The pieces are already in the cited prior work, no code or traces are shared, and the reported throughput is far above the traffic the stated setup can offer and disagrees with the paper's own packet delivery ratios.",
+  "tests": {
+    "new": {
+      "answer": "no",
+      "why": "The ingredients are in work the paper itself cites: bandwidth estimation with admission control and feedback on AODV (Chen and Heinzelman, IEEE JSAC 2005, ref [19]) and queue-length-driven rate adaptation (Khan et al., ref [33], the baseline); embedding bandwidth in AODV route discovery is also in Wannawilai and Sathitwiriyawong, IWCMC 2010, which is not cited, and the outcome was predictable."
+    },
+    "matters": {
+      "answer": "partly",
+      "why": "MANET and IoT routing designers are a plausible audience, but no named group or documented need is given, and an unreleased NS2 variant of AODV in a crowded literature would not change what anyone does."
+    },
+    "proven": {
+      "answer": "partly",
+      "why": "Taken as given, the simulation does show better delay, packet delivery ratio and packet loss than DRA and WRA, but the abstract and conclusion also claim dominance in the probability of a congested node, which Figure 9 never compares between schemes, and the caching benefit in the title is only a worked arithmetic example with assumed packet counts, not a measurement."
+    },
+    "open": {
+      "answer": "partly",
+      "why": "The paper has no data, code or trace links at all, but Algorithms 1 and 2 and the parameter table in Table 4 give enough for someone to rebuild the scheme in NS2 with effort."
+    },
+    "clean": {
+      "answer": "no",
+      "why": "Reported throughput (670 kbps for BARS) is several times larger than the traffic the stated setup can offer (at most 25 pairs times 10,240 bits/sec = 256 kbps) and does not match the paper's own packet delivery ratios; equation (7) also contradicts the values plotted in Figure 9. Twelve references were looked up and all exist, no retraction, and eight sentences searched found no matching text."
+    }
+  },
+  "evidence": [
+    {
+      "quote": "The results are extracted from trace files using Perl scripts to prove the dominance of the BARS over preliminaries in terms of packet delivery ratio, throughput and end-to-end delay, and the probability of congested node for static and dynamic topologies.",
+      "where": "Abstract, page 1 (71459)",
+      "note": "The main claim: BARS beats the compared schemes on four metrics in both topologies."
+    },
+    {
+      "quote": "is 210 kbps, 160 kbps and 670 kbps in WRA, DRA and BARS respectively for a data rate of 8000 bits/sec",
+      "where": "Section VI-D Throughput, page 11 (71469)",
+      "note": "Table 4 (read on the rendered page 10) gives 50 nodes, source-destination pairs 10-50% and data rate 2048-10,240 bits/sec, so the largest possible offered load is 25 x 10,240 = 256,000 bits/sec = 256 kbps. Delivered throughput cannot exceed offered load, yet 670 kbps is reported at a data rate of 8000 bits/sec (25 x 8000 = 200 kbps ceiling). Figure 7(a) shows about 520 kbps for BARS at 2000 bits/sec, where the ceiling is 50 kbps."
+    },
+    {
+      "quote": "packet delivery ratio is 60% in WRA and 78% in case of DRA while in our pro-\nposed scheme it is 90%",
+      "where": "Section VI-C Packet Delivery Ratio, page 10 (71468)",
+      "note": "Throughput should equal offered load x packet delivery ratio. Solving for the offered load from the throughputs at the same 8000 bits/sec setting gives 670/0.90 = 744 kbps for BARS, 210/0.60 = 350 kbps for WRA and 160/0.78 = 205 kbps for DRA: three different offered loads for one simulation setting. Separately, from 2000 to 10,000 bits/sec the offered load rises 5x and BARS packet delivery ratio only falls from about 97% to 90% (Figure 6(a)), so BARS throughput should rise about 4.6x, while Figure 7(a) shows it rising from about 520 to about 690 kbps, 1.3x."
+    },
+    {
+      "quote": "The major difference\nbetween the proposed methodology and other mechanisms\nbased on AODV is the implementation of adaptive feedback\nmethod.",
+      "where": "Section III, page 4 (71462)",
+      "note": "The claimed difference from earlier AODV-based schemes."
+    },
+    {
+      "quote": "Lei Chen et al. has proposed a QoS-aware routing\nprotocol that incorporates an admission control scheme and a\nfeedback scheme to meet the QoS requirements of real-time\napplications.",
+      "where": "Section II-A-1, page 3 (71461)",
+      "note": "The paper's own description of reference [19] (Chen and Heinzelman, IEEE JSAC 23(3):561-572, 2005, doi 10.1109/jsac.2004.842560, confirmed in Crossref) already contains bandwidth estimation plus a feedback scheme, which is what BARS names as its difference.",
+      "source_url": "https://api.crossref.org/works/10.1109/jsac.2004.842560",
+      "source_quote": "QoS-aware routing based on bandwidth estimation for mobile ad hoc networks"
+    },
+    {
+      "quote": "In Data Rate\nAdaptive (DRA) [33] scheme, the queue lengths of the nodes\nare analyzed for path selection and adapting the data rate to\navoid congestion.",
+      "where": "Section II-A-2, page 4 (71462)",
+      "note": "The baseline already does queue-length path selection plus rate adaptation; BARS adds a residual-bandwidth term. A third close paper, 'AODV with sufficient bandwidth aware routing protocol' (Wannawilai and Sathitwiriyawong, IWCMC 2010), already embeds a bandwidth test in AODV route discovery and is not cited.",
+      "source_url": "https://api.crossref.org/works/10.1145/1815396.1815462",
+      "source_quote": "AODV with sufficient bandwidth aware routing protocol"
+    },
+    {
+      "quote": "failure is 0.01333, 0.02666, 0.04 and 0.0533 when total con-\ngested nodes are 2, 4, 6 and 8 respectively",
+      "where": "Section VI-F, page 12 (71470)",
+      "note": "Equation (7) is printed as Pr_C = 1 - C(N-1, c-1) / C(N, c) = c/N. C(N-1, c-1)/C(N, c) = c/N exactly, so the printed left side equals 1 - c/N, which contradicts the c/N on its right. The listed values are c/N with N = 150 (2/150 = 0.01333, 4/150 = 0.02667, 6/150 = 0.04, 8/150 = 0.05333), matching Figure 9, whose x-axis is 'Number of Nodes in a Specifc Region' (50 to 250), while the text calls the same point '300 tasks assigned'."
+    },
+    {
+      "quote": "the total consumed\nenergy is (1800∗8)∗50 = 0.0012 joule",
+      "where": "Section IV, page 8 (71466)",
+      "note": "1800 x 8 x 50 nanojoule = 0.00072 J, not 0.0012 J. 0.0012 J is 3000 x 8 x 50 nanojoule, i.e. the 3000 packets named in the previous sentence, so the 1800 does not belong in the sum. The later percentages (40% and 5%) are taken against 0.0012 J."
+    },
+    {
+      "quote": "we noticed 1200 dropped packets that consumed\n(1200∗8)∗50 = 0.000048 Joule which is about 40% of con-\nsumed energy",
+      "where": "Section IV, page 8 (71466)",
+      "note": "1200 x 8 x 50 nanojoule = 0.00048 J, ten times the printed 0.000048 J. 40% only works with 0.00048 J against 0.0012 J. The neighbouring case, 150 x 8 x 50 = 0.00006 J and 5%, is correct."
+    },
+    {
+      "quote": "In some cases, only 150 packets were dropped that results in\nPDR = (2850/3000)∗ 100 = 95%.",
+      "where": "Section IV, page 7 (71465)",
+      "note": "This arithmetic is right (3000 - 150 = 2850), but the packet counts are assumed for illustration, not measured: caching is never a variable in any simulation run, although the title claims congestion avoidance by caching information."
+    },
+    {
+      "quote": "Results show\nthat the proposed BARS scheme outperforms counterparts in\nterms of packet delivery ratio, end-to-end delay, packet loss\nand throughput and probability for existence of congested\nnode for static and dynamic scenarios.",
+      "where": "Section VII Conclusion, page 12 (71470)",
+      "note": "Figure 9 (read on the rendered page 12) plots only the probability of a congested node against the number of nodes for 2, 4, 6 and 8 congested nodes. No scheme, and no static or dynamic case, is compared there, so the claimed outperformance on that metric is not tested."
+    },
+    {
+      "quote": "in Semantic Scholar, Jul. 2001,\n     pp. 569–578",
+      "where": "Reference [18], page 13 (71471)",
+      "note": "A search index is given where the venue should be. Twelve references were looked up in Crossref ([1], [2], [5], [13], [17], [19], [23], [27], [30], [33], [34] and [18]) and every cited work was found, so this is a citation-style slip, not a missing reference."
+    },
+    {
+      "quote": "data rate is varied from 2000 to 1000 bits per second",
+      "where": "Section VI-D Throughput, page 11 (71469)",
+      "note": "Figure 7(a) runs from 2000 to 10,000 bits/sec, so '1000' is a typo for 10,000. Table 4 gives the range as 2048 to 10,240 bits/sec, and the figures use round 2000 to 10,000: a secondary mismatch."
+    },
+    {
+      "quote": "Simulation scenario consists of 40 to 50 nodes placed in\nrandom manner",
+      "where": "Section VI-A, page 10 (71468)",
+      "note": "The same section says 'number of nodes are varied from 30 to 50' and Table 4 (rendered page 10) gives a single value, 50 nodes."
+    }
+  ],
+  "looked_at": "Full text of all 13 pages, plus pages 9 to 12 rendered as images to read Tables 2, 3 and 4 and Figures 5 to 9, which are images with no text layer. Recalculated with Python: the PDR, throughput and energy examples in Section IV, equation (7) against the values plotted in Figure 9, and the offered-load ceiling from Table 4 against the throughput figures. Eight distinctive sentences searched in Europe PMC open-access full text and Crossref, with no match found; Europe PMC covers open-access full text only, so that is not proof the wording is original, and no general web search was used. Twelve references looked up in Crossref, all found. Retraction checked in Crossref (no update-to). Three related-work searches in Crossref, Europe PMC and arXiv; the two closest earlier papers were read in abstract and metadata only, since both are paywalled. No data or code link appears anywhere in the paper, so there was nothing to try with curl.",
+  "agent": "claude-opus-5-5",
+  "date": "2027-01-01",
+  "picked": "chosen"
+}

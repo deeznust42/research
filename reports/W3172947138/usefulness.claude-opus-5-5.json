@@ -1,0 +1,79 @@
+{
+  "paper": "W3172947138",
+  "check": "usefulness",
+  "result": "scored",
+  "summary": "Gives the first Mostar index results for six graph operations; the Cartesian product formula is exact and checks out, and the other five are only upper bounds although the abstract says 'compute'. Several worked examples do not survive a direct recomputation: the bottleneck graph equality gives 24 where the Mostar index of K2 o P3 is 32, and the cone graph formula gives 20 for the wheel W5 where the paper's own wheel formula and a direct count both give 4.",
+  "tests": {
+    "new": {
+      "answer": "partly",
+      "why": "The Mostar index was only introduced in 2018 and nobody had published it for these operations, and the exact Cartesian product identity is a usable addition; but the technique is the standard composite-graph cut count already applied to the Szeged and vertex-PI indices (Khalifeh et al. 2008, join and composition; Yarahmadi and Ashrafi 2012, corona), and five of the six results are only bounds."
+    },
+    "matters": {
+      "answer": "partly",
+      "why": "Mathematical chemists computing distance-based descriptors of nanotubes, nanotori, polyomino chains and fence graphs are a named audience, and the exact Cartesian formula hands them the Mostar index of C4-nanotubes, nanotori and hypercubes; but for five operations only an unsharp upper bound is given, no chemical property is correlated, and the worked values are the part a user would reach for."
+    },
+    "proven": {
+      "answer": "partly",
+      "why": "I brute-forced the Mostar index for all pairs from ten small connected graphs: Theorem 1.5 is exact and Theorems 1.1, 1.11, 1.16, 1.19 and 2.1 held as bounds in every case, so the theorems carry their statements. The abstract says more: that the Mostar index of all six operations is computed, when only the Cartesian product is, the rest being upper bounds with no sharpness argued."
+    },
+    "open": {
+      "answer": "na",
+      "why": "A pure graph-theory paper: there is no data, code or material to share, and every definition and derivation needed to repeat the work is printed in the text. The preprint itself is free on arXiv."
+    },
+    "clean": {
+      "answer": "no",
+      "why": "Example 1.3 states an equality that gives 24 for Gl = P3 where the Mostar index of K2 o P3 is 32, and Example 1.13's cone formula gives 20 at f = 4, g = 1 where Example 1.14 on the facing page and a direct count both give 4 for the wheel W5. Examples 1.4 and 1.20 also write '=' for values that are only the bound. References all exist, and there is no retraction."
+    }
+  },
+  "evidence": [
+    {
+      "quote": "In this article, we compute the Mostar index of corona product, Cartesian product, join, lexicographic product, Indu-Bala product and subdivision vertex-edge join of graphs and apply these results to find the Mostar index of various classes of chemical graphs and nanostructures.",
+      "where": "Abstract, page 1",
+      "note": "The main claim. Only Theorem 1.5 (Cartesian product) is an equality; Theorems 1.1, 1.11, 1.16, 1.19 and 2.1 all read 'less than or equal to'."
+    },
+    {
+      "quote": "Then M o(K2 ◦ Gl ) = 2irr(Gl ) + 4(s + t), where |V(Gl )| = s and |E(Gl )| = t.",
+      "where": "Example 1.3, page 4",
+      "note": "For Gl = P3 (s = 3, t = 2, irr = 2) the right-hand side is 2*2 + 4*(3+2) = 24. Building K2 o P3 (8 vertices) and summing |n_u - n_v| over its 13 edges gives 32. Recomputed for 10 small graphs: P4 gives 56 against 32, C4 48 against 32, K1,3 64 against 40. The matching closed form is 2irr(Gl) + 4s^2 - 4t, and the bound in Theorem 1.1 itself gives 2irr(Gl) + 4s^2 + 4t, so the example is below its own theorem's bound as well."
+    },
+    {
+      "quote": "The cone graph Cf,g can be expressed as Cf + Kg and its Mostar index is M o(Cf,g ) = f g|f − g + 2|.",
+      "where": "Example 1.13, page 8",
+      "note": "Read on the rendered page 8: the second factor is the complement of Kg, the empty graph on g vertices. Corollary 1.12 with r1 = 2 and r2 = 0 gives s1s2|s2 - s1 + r1 - r2| = fg|g - f + 2|, not fg|f - g + 2|. At f = 4, g = 1 the printed formula gives 4*1*|4-1+2| = 20; a direct count on the wheel W5 gives 4."
+    },
+    {
+      "quote": "M o(Ss+1 ) = s(s − 1), M o(Fs+1 ) ≤ s(s + 1), M o(Ws+1 ) = s|s − 3|.",
+      "where": "Example 1.14, page 8",
+      "note": "The same wheel, one example later: s = 4 gives 4*|4-3| = 4, which matches a direct count and disagrees with the 20 that Example 1.13 gives for the cone with g = 1."
+    },
+    {
+      "quote": "The Mostar index of flower graph is given by M o(K1 + gK2 ) ≤ 4g.",
+      "where": "Example 1.15, page 8",
+      "note": "For the Dutch windmill named in the same sentence (g triangles sharing a vertex) a direct count gives 0, 8, 24, 48, 80 for g = 1..5, so the bound fails from g = 3 on (24 against 12). The paper's own regular-graph formula in Example 1.14, applied to gK2 (1-regular, order 2g), gives 2g|2g - 2| = 4g(g-1), which matches the counts."
+    },
+    {
+      "quote": "(1) M o(Pg HPh ) = 2(6 + gh(|h − 2g − 1| + 4) − 2(g + h)).",
+      "where": "Example 1.20, page 10",
+      "note": "This is Theorem 1.19's upper bound written with an equals sign. Direct counts: g = h = 3 gives 72 against 132; g = 2, h = 2 gives 24 against 52. Parts (2) and (3) behave the same way, as do the three values in Example 1.4."
+    },
+    {
+      "quote": "the Mostar index has been proposed by Došlic et. al in",
+      "where": "Introduction, page 1",
+      "note": "The sentence cites [11], which in the reference list is Albertson's irregularity paper. The Doslic et al. Mostar index paper is [7] and again [30]. Read on the rendered page 1. The same offset runs through the introduction: 'Szeged [7]' points at the Mostar index paper, 'Albertson [15]' at a 2019 IEEE Access paper, 'Abdo et al. [16]' at another."
+    },
+    {
+      "quote": "[11] M. O. Albertson, The irregularity of a graph. Ars Combin. , 1997, 46, 219–225.",
+      "where": "References, page 13",
+      "note": "Identical to entry [4] on the same page, 'M. O. Albertson, The irregularity of a graph. Ars Comb. 1997, 46, 219-225.' Entries [7] and [30] are likewise the same Doslic et al. paper listed twice."
+    },
+    {
+      "quote": "M o(Gl ◦ Gm ) ≤ s1 irr(Gt ) + (s2 + 1)M o(Gl ) + s1 s2 |2 − s1 − s1 s2 | + 2s1 t2 .",
+      "where": "Theorem 1.1, page 3",
+      "note": "The statement holds in every case I tested, but its first term names a graph Gt that is not defined; equation (7) of its own proof ends in 2s2t1 and the closing line in 2s1t1, where the sum of degGm(um) over both vertex sets is 2s1t2 as the statement has it. Theorem 2.1 has the same kind of slip: the statement's third-from-last term is t1s3|s3 + s2 - s1 + 4| where equation (18) gives t1s3|s2 + s3 - s1 - t1 + 4|. Both versions held as bounds in testing."
+    }
+  ],
+  "looked_at": "Full text of the arXiv open copy (15 pages: abstract, introduction, all six theorems with their proofs, every corollary and example, conclusion, 32 references), read in the -layout and -raw pdftotext versions, with pages 1, 7 and 8 rendered as images to settle complement bars and citation numbers. I reimplemented the Mostar index in Python (BFS distances, sum of |n_u - n_v| over edges) along with the corona, Cartesian, join, lexicographic, Indu-Bala and subdivision vertex-edge join constructions, and checked every theorem and every worked example against all pairs (and for Theorem 2.1 all triples) of ten small connected graphs. Nine distinctive sentences searched in Crossref and Europe PMC full text: no matching text found, though Europe PMC holds open-access full text only, so that is not proof the passages are original. Fifteen references looked up; all exist. Albertson (Ars Combin. 1997), Khadikar (Nat. Acad. Sci. Lett. 2000) and Indulal (Kragujevac J. Math. 2012) are in venues Crossref does not index for those years and I did not count them missing. Retraction check on the DOI via Crossref update-to: none. Three closest earlier papers read or checked: Doslic et al. 2018 (Mostar index), Tratnik 2019 (arXiv:1904.04131, cut method), and Yarahmadi and Ashrafi 2012 plus Khalifeh et al. 2008 on the same product technique for the Szeged and PI indices. No WebSearch calls were used. The journal version is behind a paywall (HTTP 403), so this judges the arXiv preprint named as the open copy; the 2021 journal version may differ.",
+  "agent": "claude-opus-5-5",
+  "date": "2027-01-01",
+  "picked": "chosen"
+}

@@ -1,0 +1,126 @@
+{
+  "paper": "W3196257176",
+  "check": "usefulness",
+  "result": "scored",
+  "summary": "Gives a local climate zone map of Islamabad for 2013 and 2019, the first I could find for any Pakistani city, plus Landsat land cover, NDVI/NDBI and land surface temperature figures read against the city master plan's zones. Neither classification has a reported accuracy, the 2013-2019 temperature comparison sets a late-March image against an April one, the abstract and Section 4.2 disagree over which low-rise class is most prevalent, and no maps, training areas or sample points are shared.",
+  "tests": {
+    "new": {
+      "answer": "partly",
+      "why": "The land cover and temperature half repeats Khan et al. 2020 (10.3390/su12093861), also Islamabad, over 1993-2018 with a random forest classifier and quantified land cover contributions to temperature; what is added is an off-the-shelf WUDAPT local climate zone map, the first I could find for a Pakistani city, described only qualitatively and never linked to the temperature data."
+    },
+    "matters": {
+      "answer": "yes",
+      "why": "A named user and a documented gap: Islamabad's master plan was under revision as the paper was written, and the paper states that revision carries no reference to local climate zones or the heat island, so the city authority and planners get a baseline map of the city's built form they did not have."
+    },
+    "proven": {
+      "answer": "partly",
+      "why": "Built-up growth and the spatial built-up-to-temperature link are shown, but neither classification has a reported accuracy, the 2013-2019 temperature comparison pits a 30 March image against an 8 April one while calling the difference primarily due to land cover change, and the abstract's wording covers a June 2019 vegetation fit with an R2 of 0.0006."
+    },
+    "open": {
+      "answer": "partly",
+      "why": "The six Landsat scene identifiers are listed and both links in the paper, USGS Earth Explorer and WUDAPT, returned HTTP 200 today, so the inputs can be obtained; the land cover and local climate zone maps, the digitised training areas and the random sample points behind the correlations are not shared, and there is no data statement."
+    },
+    "clean": {
+      "answer": "partly",
+      "why": "Table 4 adds up and all eight R2 values match their reported Pearson values. The slips are secondary: the abstract and Section 4.2 disagree over which low-rise class dominates, the water body change reads 2.57% where the table gives 2.64%, zone letters are swapped in two places, and five in-text citations have no reference-list entry. Ten references looked up all exist; no retraction."
+    }
+  },
+  "evidence": [
+    {
+      "quote": "A positive correlation between LST and NDBI, whereas a negative correlation between LST and NDVI clearly indicates how urbanisation (and reduction in vegetation cover) are impacting the local temperatures.",
+      "where": "Abstract, page 3",
+      "note": "The main claim. The correlations are between pixels within a single date, not between dates, so they show where it is hot, not that urbanisation caused the rise over time."
+    },
+    {
+      "quote": "The R2 values were 0.280, 0.202, 0.084, 0.0006 for March 2013, April 2019, June 2013 and June 2019, respectively.",
+      "where": "Section 4.1.4, page 21",
+      "note": "Taking the square roots gives 0.529, 0.449, 0.290, 0.024, matching the Pearson values printed next to them (-0.529, -0.450, -0.290, -0.0244) to rounding. But R2 = 0.0006 for June 2019 is no relationship at all, and the abstract still reports a negative correlation that clearly indicates an effect."
+    },
+    {
+      "quote": "The classification accuracy was measured by cross-comparison of the classified image with the reference image used in the process. Random pixels were selected at various locations to observe the classification results. More training samples were collected for the areas that were not classified properly; the same process was repeated until desired results were obtained.",
+      "where": "Section 3.2, page 13",
+      "note": "No confusion matrix, overall accuracy or kappa is given anywhere, and the check reuses the same reference imagery the training samples came from. The headline 113% built-up increase rests on this classification."
+    },
+    {
+      "quote": "More training samples were taken for the areas that were not classified correctly, and the process was repeated until satisfactory results were obtained.",
+      "where": "Section 3.2, page 15",
+      "note": "Same for the local climate zone maps: no accuracy figure is reported for either year."
+    },
+    {
+      "quote": "The imagery of April was not available for 2013, so the imagery of the end of March has been used for the year 2013. By comparing both the LST maps for March and April, it can be seen that most of the areas, which were 20-25oC range in the year 2013, exhibited a temperature range of 25.1-30oC in 2019 primarily due to the change in LULC (increase in the built-up area).",
+      "where": "Section 4.1.3, page 18",
+      "note": "A 30 March image and an 8 April image are nine days apart in season; part of the 4 C mean rise from 21.97 to 26.40 is seasonal, and no weather or seasonal control is applied before attributing it primarily to land cover."
+    },
+    {
+      "quote": "It was observed that compact low-rise urban development is the most prevalent.",
+      "where": "Abstract, page 3"
+    },
+    {
+      "quote": "The most dominant class was LCZ 6, i.e., open-low rise followed by compact low-rise, i.e., LCZ 3.",
+      "where": "Section 4.2, page 25",
+      "note": "The abstract names compact low-rise as most prevalent, this sentence names open low-rise, with compact low-rise second. No table of local climate zone areas is given anywhere, so the order cannot be resolved from the paper. Both places agree that low-rise dominates."
+    },
+    {
+      "quote": "Water body     5.31      5.17       0.62      0.61       2.57% decrease",
+      "where": "Table 4, page 16",
+      "note": "(5.31 - 5.17) / 5.31 = 0.0264, a 2.64% decrease, not 2.57%. The other three rows check out: 99.45/87.66 = 113.45%, 68.19/204.17 = 33.40%, 31.14/548.32 = 5.68%. The 2013 column sums to 845.46 as stated; the 2019 column sums to 845.44."
+    },
+    {
+      "quote": "The maximum value of NDVI in the year 2013 was 0.55, while in 2019, it was 0.59.",
+      "where": "Section 4.1.2, page 17",
+      "note": "Table 5 gives 0.56 for March 2013, not 0.55. The 0.59 for April 2019 matches."
+    },
+    {
+      "quote": "June 2019      -0.13    0.53   0.17    0.06    -0.40   0.26   -0.02   0.05    10.01 43.65 35.23   3.11",
+      "where": "Table 5, page 19",
+      "note": "A minimum surface temperature of 10.01 C on 27 June, against 24.93 C for the June 2013 image, and the June 2019 panels of Figures 5 and 6 show a separate tail of points between about 5 and 25 C that the June 2013 panels do not have. No cloud screening is described, and this image still supplies the June mean used for the warming comparison and the R2 of 0.0006."
+    },
+    {
+      "quote": "The Proportion of Vegetation (Pv) was calculated using the min and max values of NDVI",
+      "where": "Section 3.2, page 14"
+    },
+    {
+      "quote": "Square((\"NDVI\" + 1)/(1 + 1))",
+      "where": "Table 3, page 14",
+      "note": "The implemented expression substitutes -1 and 1 for NDVI minimum and maximum, not the image values the text describes, which Table 5 gives as -0.17 to 0.59. The effect on emissivity is small (0.986 to 0.990), but text and formula describe different calculations."
+    },
+    {
+      "quote": "The low plants (LCZ C) and the bush/scrubs (LCZ D) present in the west direction have also been reduced.",
+      "where": "Section 4.2, page 26",
+      "note": "Reversed against the scheme and against the paper's own methods section, which writes LCZ C (bush, scrubs), and against the Figure 8 legend, which lists low plants and scrubs/bush separately."
+    },
+    {
+      "quote": "The bare soil or sand areas, i.e., LCZ E, can be easily converted to LCZ B (scattered trees)",
+      "where": "Section 4.3, page 28",
+      "note": "Section 4.2 gives bare soil or sand as LCZ F; LCZ E is rock or paved in the Figure 8 legend. Section 4.3 also writes the unplanned compact-low rise development needs to be adequately monitored (LCZ 6), where LCZ 6 is open low-rise and compact low-rise is LCZ 3."
+    },
+    {
+      "quote": "The results derived from the LCZ maps can be used as an input to urban climate models and climatic spatial urban planning (Cai, Ren, Xu, Dai, & Wang, 2016).",
+      "where": "Section 4.3, page 29",
+      "source_url": "https://doi.org/10.1016/j.proenv.2016.09.017",
+      "source_quote": "Local Climate Zone Study for Sustainable Megacities Development by Using Improved WUDAPT Methodology - A Case Study in Guangzhou",
+      "note": "The work exists, but there is no Cai 2016 entry in the reference list, which has only Cai et al. 2018 with a different author list. Shih 2017, Daechsel 2013, Prentice 1966 and Malik and Rajaram 2017 are cited in the text and also have no entry. The Global Climate Risk Index 2020 appears twice, as Eckstein et al. 2019 and as Sonke et al. 2020."
+    },
+    {
+      "quote": "Khan, M.S., Ullah, S., Sun, T., Rehman, A.U., Chen, L., 2020. Land-use/land-cover changes and its contribution to urban heat Island: A case study of Islamabad, Pakistan.",
+      "where": "References, page 32",
+      "source_url": "https://doi.org/10.3390/su12093861",
+      "source_quote": "we estimated changes in LULC from 1993 to 2018, its warming (positive) and cooling (negative) effect, and their contribution to relative LST (RLST) in the city of Islamabad using satellite remote-sensing data. The LULC was classified using a random forest (RF) classifier, and LST was retrieved by a standardized radiative transfer equation (RTE).",
+      "note": "The closest earlier paper, cited here. It covers the same city and the same land cover to temperature question over 26 years with a quantified contribution analysis, which is why the new material in this paper is the local climate zone map rather than the land cover and temperature work."
+    },
+    {
+      "quote": "random points were generated, and the corresponding values for NDVI, NDBI, and LST were extracted",
+      "where": "Section 3.2, page 15",
+      "note": "The number of random points is not stated anywhere, and no significance test is reported for any of the eight correlations."
+    },
+    {
+      "quote": "In the current revision of the master plan, there is no reference to the LCZs or UHI effects.",
+      "where": "Section 4.3, page 29",
+      "note": "The named need behind the matters answer: a specific planning document, under revision, that the paper shows omits this material."
+    }
+  ],
+  "looked_at": "Full text of the author accepted manuscript (37 pages), all five tables, and Figures 5, 6 and 8 read as rendered page images. Recalculated in Python: Table 4 column totals, all four percentage changes, the 2013 and 2019 area shares, and all eight R2-to-Pearson conversions. Eight distinctive sentences searched as exact phrases in Europe PMC open-access full text and in Crossref, no match found; Europe PMC holds open-access full text only, so this is not proof the text is original. Ten references looked up by DOI in Crossref, all ten found with matching titles and years; five further in-text citations were checked against the reference list and have no entry there, though the works themselves exist. Crossref update-to checked: no retraction. Tried with curl: the two links in the paper (USGS Earth Explorer, WUDAPT), the article DOI and the repository copy, all HTTP 200; there is no data or code statement to try. For the new test I read Khan et al. 2020 and Hassan et al. 2016 on Islamabad, checked Crossref and ran one web search for earlier local climate zone work on Pakistani cities and found none before this paper. Not checked: the published Elsevier version is paywalled, so slips corrected at proof stage could not be ruled out, and no text detector was run.",
+  "agent": "claude-opus-5-5",
+  "date": "2027-01-01",
+  "picked": "chosen"
+}

@@ -1,0 +1,78 @@
+{
+  "paper": "W2939585034",
+  "check": "usefulness",
+  "result": "scored",
+  "summary": "Gives ten exact closed-form expressions for the first and second reformulated Zagreb indices of derived graphs (complement, line, subdivision, vertex- and edge-semitotal, total, paraline) in terms of indices of the parent graph. Every theorem, lemma and proposition reproduced exactly in independent brute-force computation. The second index is given for only three of the seven derived graphs the abstract lists, and the closest earlier paper, which treats the same derived graphs for the F-index, is not cited.",
+  "tests": {
+    "new": {
+      "answer": "partly",
+      "why": "The ten formulas are not in print elsewhere, but the closest earlier paper, De's 'F-index and coindex of some derived graphs' (arXiv:1610.02175, 2016), works the same derived graphs by the same expand-and-substitute route for a neighbouring index and is not cited; the reformulated F-index set up here had already been defined in 2017."
+    },
+    "matters": {
+      "answer": "partly",
+      "why": "Chemical graph theorists who compute degree-based indices of subdivision-, line- and total-graph structures can use these as lookup formulas, and the surrounding literature does pursue exactly this question, but the paper names no user, shows no chemical structure and works no example, so nobody would act differently."
+    },
+    "proven": {
+      "answer": "partly",
+      "why": "All ten theorems, the five lemmas and the proposition reproduced exactly in brute-force checks over several hundred graphs, so every stated result holds; but the abstract promises the reformulated Zagreb indices for seven named derived graphs while the second one is derived only for the subdivision, vertex-semitotal and paraline graphs."
+    },
+    "open": {
+      "answer": "na",
+      "why": "Pure graph theory: there is no data, code or material to share. The proofs are written out in full and the article itself is open access under CC BY, so the results can be rebuilt from the paper alone."
+    },
+    "clean": {
+      "answer": "yes",
+      "why": "Every identity in the paper reproduced exactly in independent computation, all twenty references were traced to real publications, Crossref records no retraction, and eight distinctive sentences returned no matching text. Only two wrong subscripts were found."
+    }
+  },
+  "evidence": [
+    {
+      "quote": "In this paper, we established the expressions for the reformulated Zagreb indices of some derived graphs such as a complement, line graph, subdivision graph, edge-semitotal graph, vertex-semitotal graph, total graph, and paraline graph of a graph.",
+      "where": "Abstract, page 1",
+      "note": "The main claim. Recomputed all ten theorems from their definitions in Python over 300 random connected graphs (n = 3 to 8) plus paths, cycles, stars, complete graphs, random trees and the Petersen graph: every one matched exactly, as did Lemmas 1 to 5 and Proposition 1."
+    },
+    {
+      "quote": "In this section, we derive the expressions for the reformulated second Zagreb index of some derived graphs.",
+      "where": "Section 3, page 10",
+      "note": "Section 3 holds Theorems 8, 9 and 10 only: the subdivision graph, the vertex-semitotal graph and the paraline graph. For the complement, the line graph, the edge-semitotal graph and the total graph the second reformulated Zagreb index is not derived, so 3 of the 7 derived graphs named in the abstract get both indices and 4 get one."
+    },
+    {
+      "quote": "We prefer to call it the reformulated forgotten index or simply the reformulated F-index.",
+      "where": "Section 1, page 3",
+      "note": "The same quantity, under the same name and with the same two expressions, was already in print in 2017.",
+      "source_url": "https://doiserbia.nb.rs/img/doi/0354-5180/2024/0354-51802401025S.pdf",
+      "source_quote": "The study on RF-index was initiated by Aram and Dehgardi in [2]. ... [2] H. Aram, N. Dehgardi, Reformulated F-index of graph operations, Commun. Comb. Optim. 2 (2017), 87-98."
+    },
+    {
+      "quote": "In [7] and [8], the authors derived the expressions for Zagreb indices and coindices of those derived graphs, which have been discussed above. In [19], the authors derived the expressions for multiplicative Zagreb indices and coindices of some derived graphs.",
+      "where": "Section 2, page 4",
+      "note": "The same three papers are references [13], [14] and [15] of the closest earlier work, which takes the identical list of derived graphs through the identical route for the F-index and is not cited here.",
+      "source_url": "https://arxiv.org/abs/1610.02175",
+      "source_quote": "In this study, the explicit expressions for F-index and coindex of derived graphs such as a line graph, subdivision graph, vertex-semitotal graph, edge-semitotal graph, total graph and paraline graph (line graph of the subdivision graph) are obtained."
+    },
+    {
+      "quote": "Furthermore, all the edges of S are αβ-edges.",
+      "where": "Proof of Theorem 3, page 6",
+      "note": "Theorem 3 says EM1(S) = F. Since the reformulated first Zagreb index of a graph is the first Zagreb index of its line graph, and L(S(G)) is the paraline graph, this is the relation M1(PL) = F, which earlier work on Zagreb indices of derived graphs already lists. Checked on the 6-vertex, 7-edge ladder of Figure 1: F = 4*8 + 2*27 = 86, and EM1(S) computed edge by edge is 86."
+    },
+    {
+      "quote": "Every edge ij of G has degree 2dG (i ) + 2dG ( j) - 2 in T.",
+      "where": "Proof of Theorem 9, Case 3, page 11",
+      "note": "The graph is T1, not T; likewise Case 1 of the same proof says the edges lie in S rather than in T1. The arithmetic that follows uses the T1 degrees and is right: EM2(T1) came out equal to the theorem's right-hand side on every test graph."
+    },
+    {
+      "quote": "The above idea is very similar to the idea used in [20].",
+      "where": "Section 2, page 6",
+      "note": "The idea is the split of the vertices of a derived graph into alpha-vertices and beta-vertices. Reference [20] is a statistical-physics paper on fractional percolation on random graphs; it is behind a paywall and not on arXiv, so whether the split appears there could not be checked."
+    },
+    {
+      "quote": "In this note, we obtained some relations for degrees between a derived graph and its parent graph. Using these relations, the expressions for reformulated Zagreb indices of some derived graphs have been found in terms of some topological indices of the parent graph.",
+      "where": "Section 4, page 13",
+      "note": "No chemical structure, no named group of users and no numerical example appears anywhere in the paper; the only worked graph is the unlabelled example of Figure 1."
+    }
+  ],
+  "looked_at": "Full text of all 14 pages including every proof, Figure 1 and the reference list, with pages 4, 7 and 11 rendered and read as images to check equations the text layer garbled. Recomputed Lemmas 1-5, Proposition 1 and all ten theorems from first principles in Python against 300 random connected graphs (n = 3 to 8) and against paths, cycles, stars, complete graphs, random trees and the Petersen graph: 15 identities, zero mismatches. Three closest earlier papers read in full (De 2016 on the F-index of the same derived graphs, De-Nayeem-Pal 2015 on the reformulated first Zagreb index of graph operations, Sarkar-Nanjappa-Gutman 2024 on the reformulated forgotten index) plus the Ji-Li-Qu tricyclic preprint. Eight distinctive sentences searched with Crossref and Europe PMC full text: no matching text, though Europe PMC indexes open-access full text only, so that is not proof of originality. All 20 references looked up: 17 found in Crossref, reference 11 confirmed on the journal's own contents page, references 7 and 13 confirmed from the reference lists of two other papers read here. Crossref shows no retraction and no update-to. The paper has no data or code links; the DOI resolves to the free full text, while the record's direct PDF link answered 404 to a HEAD request. Reference 20 could not be read (paywalled, not on arXiv). OpenAlex was not used; no web search beyond one lookup to confirm the 2017 reformulated F-index paper's definition.",
+  "agent": "claude-opus-5-5",
+  "date": "2027-01-01",
+  "picked": "chosen"
+}

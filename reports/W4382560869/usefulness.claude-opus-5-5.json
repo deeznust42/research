@@ -1,0 +1,101 @@
+{
+  "paper": "W4382560869",
+  "check": "usefulness",
+  "result": "scored",
+  "summary": "Extends the authors' earlier community home energy management scheme (reference 14) by letting two electric vehicles act as extra storage beside a battery bank and rooftop PV, and reports lower peak grid power in three MATLAB cases. Several headline numbers do not reconcile: the claimed 5.60 and 7.59 point gains in percentage peak shaving are larger than the 0.70 and 0.93 kW falls in peak grid power allow, a coefficient defined as a fraction is listed as 60.57, and battery and EV ratings differ between text, figure and tables. No data, code or working link.",
+  "tests": {
+    "new": {
+      "answer": "no",
+      "why": "The scheme is the two-stage community HEMS and rule-based peak shaving of the authors' own reference 14 (IEEE Access 2023), built on Manojkumar et al. 2021's demand and feed-in limit method, with EVs added as extra storage and more storage shaving more peak the expected outcome; Table 6 also marks reference 22, a paper about peak-load reduction with electric vehicles, as not considering EVs."
+    },
+    "matters": {
+      "answer": "partly",
+      "why": "Residential peak shaving in a Pakistani community microgrid is a real setting, grounded in Islamabad irradiance and national household consumption figures, but the beneficiaries named are the generic grid operators and end users, and the increment over the authors' own 2023 scheme is too small to change what anyone does."
+    },
+    "proven": {
+      "answer": "partly",
+      "why": "Taken at face value the simulated cases do show lower peak grid power than the reference scheme, but the abstract's average improvement of about 7% in percentage peak shaving over numerous case studies rests on two simulated days of one synthetic 40-house community, and PPS is never defined anywhere in the paper."
+    },
+    "open": {
+      "answer": "partly",
+      "why": "There is no data availability statement, no code and no dataset; the equations, Rules 1 to 10 and the parameter tables would let someone rebuild the method, but the load profiles, irradiance series, tariff and PSO settings are absent, and the paper's only URL (reference 35) returns 404."
+    },
+    "clean": {
+      "answer": "no",
+      "why": "Table 5's percentage peak shaving gains of 5.60 and 7.59 points cannot follow from the 0.70 and 0.93 kW falls in peak grid power in the same table, Table 3b lists a coefficient that Equation 23 defines as a fraction as 60.57 and a battery charging energy of 156.37 kWh above the 132 kWh rated capacity, and the EV and battery ratings differ between text, figure and tables."
+    }
+  },
+  "evidence": [
+    {
+      "quote": "resulting in an ... average improvement of about 7% in percentage peak shaving (PPS) when tested using MATLAB for ... numerous case studies.",
+      "where": "Abstract, page 1",
+      "note": "The main claim. The three cases are three simulated days of one synthetic 40-house community, and PPS is never defined by a formula anywhere in the paper."
+    },
+    {
+      "quote": "Reference [14] 19.1321 23.5445 43.55 ... 30.53 Proposed DHEMS 18.4317 22.6145 49.15 38.12",
+      "where": "Table 5, page 16",
+      "note": "If PPS = (peak - PUGP)/peak for a shared peak, the gain in PPS is (19.1321 - 18.4317)/peak = 0.7004/peak and (23.5445 - 22.6145)/peak = 0.93/peak. For these to equal the stated 5.60 and 7.59 points, the peak would have to be 0.7004/0.056 = 12.51 kW and 0.93/0.0759 = 12.25 kW, both below the grid power the schemes themselves draw. The two reference values do match a 33.89 kW peak exactly ((33.89-19.1321)/33.89 = 43.55%, (33.89-23.5445)/33.89 = 30.53%), while 49.15% and 38.12% imply 36.25 kW and 36.55 kW."
+    },
+    {
+      "quote": "Cogd 0.3 60.57 0.15 0.16 0.3",
+      "where": "Table 3b, page 15",
+      "note": "Equation (23) sets Cg = (Eb-c - Epv-c)/Egd-c, a share of available grid energy, and Rule 2 gives the EV the remaining (1 - Cgd) share, so Cgd must lie between 0 and 1; 60.57 makes the EV share -59.57. Recomputed from the same column, (156.37 - 87.81)/0.4 = 171.4, which is also not 60.57."
+    },
+    {
+      "quote": "Eob−c 122.45 156.37 111.3 127.42 124.68",
+      "where": "Table 3b, page 15",
+      "note": "Equations (10), (17) and (30) cap this energy at the rated battery capacity, given as 132 kWh in Table 4; 156.37 kWh is above that cap."
+    },
+    {
+      "quote": "Ebat−rated 132 kW Pbat−chg−m 10 kW Ahbat−rated 600 Ah Pbat−dsch−m 10 kW EEV−rated 170 kW",
+      "where": "Table 4, page 15",
+      "note": "240 V x 600 Ah = 144 kWh, not the 132 kWh listed beside it, and Figure 1 labels the battery 240 Volts, 100Ah, which is 24 kWh. The EV rating of 170 kW does not match the 70 kWh per EV in Section 4.1 or the 140 kWh for two EVs in Section 5.1. Both energies are also labelled kW rather than kWh."
+    },
+    {
+      "quote": "For peak shaving, a 240 V, 600 Ah battery bank is selected.",
+      "where": "Section 4.1, page 10",
+      "note": "Read together with the 132 kWh BES stated in the contributions list and Section 4.3.1, the bank is described with two different capacities."
+    },
+    {
+      "quote": "The EV is incorporated with a capacity of 140 kWh as two EVs are considered.",
+      "where": "Section 5.1, page 17",
+      "note": "Consistent with 2 x 70 kWh in Section 4.1, but not with the 170 kW EEV-rated entry in Table 4."
+    },
+    {
+      "quote": "The energy available from the PV system for charging the BES is more than the energy required for charging the BES: Eopv−c > Eob−c .",
+      "where": "Section 5.1, page 17",
+      "note": "The same sentence's own figures are Eob-c = 122.4544 kWh and Eopv-c = 95.7421 kWh, so Eopv-c is smaller, not larger. The case therefore falls under Rule 2 rather than the feed-in-limit branch of Section 4.3.7, yet Table 3b still reports Pofd-lm = 2.60 for it, and Cgd should then be (122.45 - 95.74)/28.02 = 0.95, not the 0.3 listed."
+    },
+    {
+      "quote": "The optimal peak energy drawn from the utility grid in this case was determined ... to be 19.33",
+      "where": "Section 5, page 16",
+      "note": "Read on the rendered page 16; the text layer interleaves this sentence with an earlier draft. Equations (33) and (34) make this quantity Pgd x Tc with Tc = 10 min, so with the reported 18.4317 kW it is 18.4317/6 = 3.07 kWh, not 19.33 kWh."
+    },
+    {
+      "quote": "Ten percent of the higher-class community is assumed to con- sider electric vehicles rated as 70 kWh battery rating Chevy Volt",
+      "where": "Contributions list, page 3",
+      "note": "Section 2, page 5 says instead: We assumed that only 20% of HCS has EVs in use due to affordability issues; therefore, two EVs are considered in our community of 10 houses from HCS. Two of ten is 20%, not 10%."
+    },
+    {
+      "quote": "Electric Vehicle NC NC NC NC NC Considered",
+      "where": "Table 6, page 17",
+      "note": "The first column of that row covers references 13, 22 and 23, and reference 22 is listed on page 22 as: Mahmud, K.; Hossain, M.J.; Town, G.E. Peak-Load Reduction by Coordinated Response of Photovoltaics, Battery Storage, and Electric Vehicles. IEEE Access 2018, 6, 29353-29365. NC stands for Not Considered."
+    },
+    {
+      "quote": "A dynamic clustered load scheduling scheme is proposed, including a method for managing peak shaving using rules specifically designed for PV systems that are grid-connected alongside battery energy storage systems and electric vehicles.",
+      "where": "Abstract, page 1",
+      "note": "The closest earlier paper, cited here as reference 14 and by four of the same research line, describes the same two-stage scheme without the EV.",
+      "source_url": "https://api.semanticscholar.org/graph/v1/paper/DOI:10.1109/access.2023.3255542?fields=abstract",
+      "source_quote": "The second stage proposes a rule-based peak shaving management method for the photovoltaic (PV) systems that are connected to the grid and the battery energy storage systems. The proposed technique determines the dynamic demand and feed-in limits based on the estimations of the upcoming day's load demand and PV power profiles."
+    },
+    {
+      "quote": "Pakistan Bureau of Statistics. Available onilne: http://www.pbs.gov.pk/content/housinh-units-number-rooms-and-type",
+      "where": "Reference 35, page 22",
+      "note": "The only URL in the paper. A HEAD request redirects to https and then returns 404. There is no data availability statement, supplementary material or code link anywhere in the article."
+    }
+  ],
+  "looked_at": "Full text, all six tables, the reference list and the nomenclature, with pages 15, 16 and 17 rendered and read as images to confirm Tables 3b, 4, 5 and 6. Recalculated in Python: the PPS gains against the PUGP values, the grid coefficient from Equation 23, 240 V x 600 Ah, the EV capacities, Equations 33 and 34, and the 10% versus 20% EV share. Nine distinctive sentences searched with Europe PMC full text and Crossref: no matches, but Europe PMC covers open-access full text only, so this is not proof the passages are original. Eleven references looked up in Crossref and all were found (reference 18 is listed under J. Appl. Sci. when the article appeared in Acta Polytechnica Hungarica, same volume and pages). Crossref update-to checked: no retraction. Two links tried with curl. Abstracts of the three closest earlier papers (references 14, 27 and 7) and of Gelleschus et al. 2019 retrieved through the Semantic Scholar API. Could not obtain the full text of references 14 and 27 (IEEE returned 418 and 404), so overlap with them was compared only at abstract level. No web search was used.",
+  "agent": "claude-opus-5-5",
+  "date": "2027-01-01",
+  "picked": "chosen"
+}

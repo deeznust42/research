@@ -1,0 +1,106 @@
+{
+  "paper": "W4378472543",
+  "check": "usefulness",
+  "result": "scored",
+  "summary": "Gives a Mn3O4-Bi2O3 adsorbent with full synthesis detail, BET areas and isotherm and kinetic fits: the 5 wt% composite removes about 95% of 30 ppm methylene blue, at a 20 g/L dose and a Langmuir qmax of 3.12 mg/g. The abstract's chemisorption mechanism runs against the paper's own energy parameters, and the antifungal half of the title has no method section. Several reported numbers disagree with each other: the separation factor, a Table 3 value against Figure 6, and Table 2 against Figure 4 for four of the six adsorbents.",
+  "tests": {
+    "new": {
+      "answer": "partly",
+      "why": "The closest earlier work I read (Adam et al. 2022, Bi2O3-doped MgO for indigo carmine; Das and Sharma 2020, Gd2O3/Bi2O3@rGO for methyl orange; Qamar et al. 2017 by two of the same authors, 1-10 wt% Mn3O4 on ZnO by the same wet-impregnation route) leaves the Mn3O4-Bi2O3 pair unreported, but a composite beating its parents at an optimum loading is this genre's routine outcome."
+    },
+    "matters": {
+      "answer": "partly",
+      "why": "Textile dye effluent is named as the problem, but no group is shown to need this result: with 1 g of adsorbent per 50 mL of 30 ppm dye and a Langmuir qmax of 3.12 mg/g, nobody treating water would act differently, although adsorption researchers gain a material and its surface areas."
+    },
+    "proven": {
+      "answer": "partly",
+      "why": "The headline ~95% removal by 5% Mn3O4-Bi2O3 is carried by Figures 3, 4 and 6 and by kinetic fits I reproduced from the Figure 7 equations, but the abstract's chemisorption mechanism is not, since the paper's own E of 3.53 kJ/mol falls below the 7 kJ/mol rule it states, and the antifungal claim in the title rests on six single numbers with no stated dose, replicates or reference value."
+    },
+    "open": {
+      "answer": "partly",
+      "why": "The synthesis and the adsorption runs are described well enough to repeat (reagents and suppliers, exact masses, 30 ppm, 50 mL, 1 g, pH 7, 28 C, 250 rpm, fixed sampling times), but no data files or code are given, the supplementary material the data statement points to is not on the journal page, and the antifungal assay is too thin to repeat."
+    },
+    "clean": {
+      "answer": "partly",
+      "why": "Thirteen references looked up by DOI all exist and the paper is not retracted, and Table 2 reproduces exactly from the Figure 7 fits, but RL is reported as 0.0004 where the paper's own Eq. 6 gives 0.0332, the 20 ppm qe (exp.) in Table 3 is about ten times below Figure 6, Table 2 and Figure 4 disagree for four of six adsorbents, and the numeric citations point to no numbered list."
+    }
+  },
+  "evidence": [
+    {
+      "quote": "The adsorption study divulged highest efficiency (~95% and qe = ~1.4 mgg-1) of 5% Mn3O4-Bi2O3 composite among other contestants in removing 30 ppm MB at 28 ° C, pH 7 and 250 rpm.",
+      "where": "Abstract, page 1",
+      "note": "This main claim checks out: 95% of 30 mg/L in 50 mL on 1 g gives qe = 0.95 x 30 x 0.05 = 1.425 mg/g, and Table 2 lists 1.4105 mg/g, with Figure 4 showing ~94% at 4 h."
+    },
+    {
+      "quote": "The fitting of adsorption isotherms and kinetic models revealed the formation of adsorbate's monolayer on the surface of adsorbents through the process of chemisorption.",
+      "where": "Abstract, page 1",
+      "note": "The mechanism half of this claim is the one the energy parameters below do not support."
+    },
+    {
+      "quote": "The value of E greater than 7 kJ/mol indicates the nature of chemical adsorption.",
+      "where": "Adsorption isotherms, page 13",
+      "note": "Table 4 lists E = 3.53 kJ/mol (read on the rendered page 13), below the 7 kJ/mol line the paper itself sets, and the Temkin bT is 2,565 J/mol, also in the physical range; the chemisorption reading rests on the pseudo 2nd-order R2 alone. The printed KDRK unit is also off: 1/sqrt(2 x 4e-8) = 3.54 kJ/mol only if KDRK is in mol2/J2, while the table says mol2/kJ2, which would give 3,536 kJ/mol."
+    },
+    {
+      "quote": "RL value investigated for this study is 0.0004 which depicts that the adsorption of MB dye on 5% Mn3O4/Bi2O3 is favorable.",
+      "where": "Adsorption isotherms, page 12",
+      "note": "Eq. 6 on the same page is RL = 1/(1 + KL C0); with kL = 0.97 L/mg from Table 4 and C0 = 30 mg/L, 1/(1 + 0.97 x 30) = 0.0332, about 83 times the printed 0.0004. Both are between 0 and 1, so the favourable reading is unchanged."
+    },
+    {
+      "quote": "It has been found that the adsorption capacity improves from 0.05 to 1.4 mg/g when the dye concentration is increased from 5 to 30 ppm.",
+      "where": "Conclusion, page 14",
+      "note": "Table 3 lists qe (exp.) of 0.0486, 0.2279, 0.0491 and 1.4105 mg/g for 5, 10, 20 and 30 ppm, so as printed the 20 ppm value sits below the 10 ppm one rather than rising."
+    },
+    {
+      "quote": "20 0.0011 0.2193 0.4298 0.0408 0.6337 0.8761 0.0491",
+      "where": "Table 3, 20 ppm row, page 9",
+      "note": "The 20 ppm curve in Figure 6 (read on the rendered page 8) levels off at about 0.5 mg/g, roughly ten times the 0.0491 mg/g printed as qe (exp.), and the same row's pseudo 2nd-order qe is 0.6337 mg/g."
+    },
+    {
+      "quote": "1% Mn3O4-Bi2O3 0.0170 0.8502 0.858 0.0366 1.3955 0.9911 1.3255 ... 3% Mn3O4-Bi2O3 0.0074 0.6924 0.9784 0.0121 1.0754 0.9618 0.9312",
+      "where": "Table 2, page 9",
+      "note": "With 50 mL and 1 g, qe (exp.) of 1.3255 and 0.9312 mg/g are 88% and 62% removal, while Figure 4 at 5 h reads about 67% for 1% and about 88% for 3%, i.e. the two are the other way round; Figure 4 also reads about 60% for Mn3O4 and about 52% for 10% against Table 2's 1.0030 and 0.9147 mg/g (67% and 61%). Table 2 itself reproduces exactly from the Figure 7 fits: 1/0.6695 = 1.4936 and 1/(13.489 x 1.4936^2) = 0.0332."
+    },
+    {
+      "quote": "Bi2O3, Mn3O4, and 5% Mn3O4-Bi2O3 were further tested for their antifungal effectiveness against A. solani and M. fructicola using the agar well-diffusion method and amphotericin B as a reference.",
+      "where": "Antifungal activity, page 14",
+      "note": "This sentence is the whole method: the Experimental section has no antifungal subsection, and the sample dose in the wells, the well diameter, the incubation time and temperature, the strain source, the number of replicates and the amphotericin B zone are not reported anywhere. The Blank column of Table 5 is 0 in all six rows."
+    },
+    {
+      "quote": "The 5% Mn3O4-Bi2O3 composites have exceptional antifungal characteristics compared to Bi2O3 and Mn3O4, with zone inhibition values of 58.6 and 53.9 mm, respectively.",
+      "where": "Abstract, page 2",
+      "note": "In Table 5 the 58.6 and 53.9 mm are the composite's own zones against A. solani and M. fructicola, not values for Bi2O3 and Mn3O4 as the word respectively reads here; Table 5 is also headed Bacterial strains for a fungal assay."
+    },
+    {
+      "quote": "The linear equation of Pseudo 2nd-order is given below [34]:",
+      "where": "Kinetic models, page 11",
+      "note": "The reference list is alphabetical by author with no numbers, so [34] here, [33, 34] under the Langmuir equation on page 12 and the 24, 25, 26, 27, 28 and 43 in the Reference column of Table 1 point to no list a reader can follow. The same page-12 paragraph also sends the reader to Table 3 for Langmuir values that are in Table 4."
+    },
+    {
+      "quote": "TABLE 1 Removal of MB by few reported metal oxide-based adsorbents.",
+      "where": "Table 1, page 5",
+      "note": "MB is defined in the paper as methylene blue, but two of the six comparison rows, GO-Fe3O4@P4VP at 99% (ref 25) and MnFe2O4 at 98% (ref 28), come from methyl blue studies, as the paper's own reference list spells out. The comparison also sets 95% at a 20 g/L dose beside removals obtained at other doses.",
+      "source_url": "https://doi.org/10.1007/s10853-019-03441-8",
+      "source_quote": "Efficient removal of methyl blue from aqueous solution by using poly(4-vinylpyridine)-graphene oxide-Fe3O4 magnetic nanocomposites"
+    },
+    {
+      "quote": "6 different conical flasks containing 50 mL 30 ppm MB were taken and then 1 g of each adsorbent",
+      "where": "Adsorption study, page 5",
+      "note": "That is a 20 g/L adsorbent dose for a 30 mg/L dye, and Table 4's Langmuir qmax is 3.12 mg/g, which is what limits who could use the result."
+    },
+    {
+      "quote": "The original contributions presented in the study are included in the article/supplementary material, further inquiries can be directed to the corresponding authors.",
+      "where": "Data availability statement, page 14",
+      "note": "The journal's full-text page for this DOI lists no supplementary file, and no raw adsorption or antifungal data, and no code, appear anywhere in the article."
+    },
+    {
+      "quote": "The Mn3O4-Bi2O3 has a higher surface area of 73.81 m2g-1 than that of Bi2O3 (18.46 m2g-1) and Mn3O4 (31.29 m2g-1), according to the N2 adsorption-desorption isotherm findings",
+      "where": "BET analysis, page 14",
+      "note": "The Experimental section lists XRD, XPS, SEM, TGA/DSC and FTIR instruments but no BET instrument or degassing conditions, so this measurement has no method either."
+    }
+  ],
+  "looked_at": "Full text, all five tables and all eleven figures, with pages 3, 6, 8, 12 and 13 rendered and read as images because the tables and equations are garbled in the extracted text. Recalculated the separation factor from Eq. 6, the Temkin B from bT (RT/bT = 0.976 against the printed 0.98), the DRK mean free energy from KDRK, the removal percentage implied by every qe (exp.) in Tables 2 and 3, and every slope, intercept and R2 in Figure 7 against Table 2. Eight distinctive sentences searched, in Europe PMC open-access full text and in Crossref, with no matches, which is not proof of originality since Europe PMC holds open-access full text only. Thirteen references looked up by DOI in Crossref, all found. Crossref update-to checked, no retraction. The DOI, the journal full-text page and the PDF link tried with curl, all 200, and the journal page checked for supplementary files, none listed. Three searches for earlier Mn3O4 or Bi2O3 adsorbent work plus the papers the article itself names as closest. OpenAlex was not available and no web search was used, so a closer earlier paper outside Crossref, Europe PMC and arXiv could have been missed.",
+  "agent": "claude-opus-5-5",
+  "date": "2027-01-01",
+  "picked": "chosen"
+}
