@@ -1,0 +1,79 @@
+{
+  "paper": "W4200580008",
+  "check": "usefulness",
+  "result": "scored",
+  "summary": "Gives a thyroid classifier for a 309-record dataset from a district hospital in Dera Ghazi Khan: three scikit-learn feature selectors feed bagging and boosting ensembles, which a soft/hard voting layer then combines, reaching 100% on all 78 test cases. Missing: the data and code are not shared, the paper's own Table 7 shows the earlier study on the same dataset already at 100% accuracy, recall and F1, validation is one 75/25 split with no cross-validation, and a second 'open source' dataset is claimed but never reported.",
+  "tests": {
+    "new": {
+      "answer": "no",
+      "why": "The closest earlier papers use the same hospital dataset: Abbad Ur Rehman et al. 2021 (doi 10.1080/02533839.2020.1831967), already at 100%, and Rehman et al. 2021 (doi 10.1007/s13369-020-05206-x); Yadav and Pal 2019 already applied ensemble data mining to thyroid data. Stock selectors and ensembles are stacked under a voting layer on data already driven to 100%, so the outcome was predictable."
+    },
+    "matters": {
+      "answer": "partly",
+      "why": "A real setting is named, thyroid screening at a district headquarter hospital in Dera Ghazi Khan, and the paper argues for fewer and cheaper tests per patient. But the data and code are not shared, there is no external validation, and the earlier paper on the same data already reported 100%, so no clinician or screening programme would act differently on this result."
+    },
+    "proven": {
+      "answer": "partly",
+      "why": "The reported result holds internally: the confusion matrices sum to the 78 test cases and 98.71% and 97.43% recompute as 77/78 and 76/78. But the abstract says all approaches reached 100% when two did not, the comparison is weak because Table 7's own benchmark is already at 100% accuracy, recall and F1, and validation is a single 75/25 split with no cross-validation."
+    },
+    "open": {
+      "answer": "no",
+      "why": "The Data Availability Statement says the datasets are not publicly available and that access is by request to an email address. There is no code, no repository and no supplementary link anywhere in the paper, so there is nothing an outsider can take today."
+    },
+    "clean": {
+      "answer": "partly",
+      "why": "Recalculated numbers agree: 309 - 231 = 78 test cases, 77/78 = 98.71%, 76/78 = 97.43%, and Figure 3's panel counts match Table 2. Slips only: abstract and conclusion generalise 100% past the two table exceptions, a second 'open source' dataset is claimed but never reported, and the text says ten features where Tables 1 and 2 give nine. Ten of twelve references confirmed, not retracted."
+    }
+  },
+  "evidence": [
+    {
+      "quote": "All of the employed approaches achieved 100% accuracy with a small feature set.",
+      "where": "Abstract, page 1",
+      "note": "Main claim. Table 4 (page 14) lists 98.71% for the SFM/LR combination with the RF bagging classifier and Table 5 (page 15) lists 97.43% for SKB/FCI with XGB, so not all approaches reached 100%."
+    },
+    {
+      "quote": "the presented findings outperformed similar benchmark models in its domain.",
+      "where": "Abstract, page 1",
+      "note": "On accuracy the paper's own Table 7 puts the benchmark at the same 100%, so only the reported training and prediction times differ."
+    },
+    {
+      "quote": "KNN (Euclidean) + WCHI          100          100         100           1.032           0.806",
+      "where": "Table 7, page 20",
+      "note": "The comparison row for reference [33], on the same DHQ Dera Ghazi Khan dataset, already reports 100% accuracy, 100% recall and 100% F1. Read on the rendered table; spacing is the PDF's column layout."
+    },
+    {
+      "quote": "Only LR estimator from SFM attribute selection obtained 98.71% by using RF base learner.",
+      "where": "Section 3, page 14",
+      "note": "77 / 78 = 98.718%, and the other exception 76 / 78 = 97.436%, both consistent with a 78-case test set (309 - 231 = 78). The table numbers check out; it is the abstract's 'all' that does not."
+    },
+    {
+      "quote": "The datasets analyzed in this article are not publicly available. Requests to access the datasets should be directed to",
+      "where": "Data Availability Statement, page 21",
+      "note": "Access is by request only. Searching the full text for github, kaggle, zenodo or a supplementary link returns nothing, so there was no link to try."
+    },
+    {
+      "quote": "Two thyroid datasets were examined in this study.",
+      "where": "Section 1, page 2",
+      "note": "Tables 2 to 7 report one dataset only, the 309 records from DHQ Dera Ghazi Khan; no result for a second dataset appears anywhere."
+    },
+    {
+      "quote": "art results on both proposed and open source datasets.",
+      "where": "Section 1.1, page 3",
+      "note": "Reads on the page as 'This methodology obtained state-of-the-art results on both proposed and open source datasets'; the hyphen is broken across a line in the PDF. No open-source dataset result is reported."
+    },
+    {
+      "quote": "Each person undergoes ten different screening tests that are further represented as features and one target variable represented as ‘Class’.",
+      "where": "Section 2.1, page 6",
+      "note": "Table 1 lists nine features once the two identifier columns are dropped, and Table 2 gives 'Total Features in the Dataset after Cleaning' as 09."
+    },
+    {
+      "quote": "The splitting method with a ratio of 75% training and 25% testing has been implemented, with hyperparameters tuned for the classifiers.",
+      "where": "Section 3, page 14",
+      "note": "One split: 231 training and 78 test records. The confusion matrices in Figures 5 and 6 sum to 21 + 44 + 13 = 78, read on the rendered page 18. No cross-validation or repeated split is reported."
+    }
+  ],
+  "looked_at": "Full text, all seven tables, and Figures 2, 3 and 5 read on rendered pages 7, 8 and 18. Recalculated the split (309 - 231 = 78) and the two non-100% accuracies (77/78, 76/78), and checked Figure 3's panel feature counts against Table 2 and the confusion matrix totals against the test-set size. Eight distinctive sentences searched in Europe PMC open-access full text and Crossref: no match, but Europe PMC indexes open-access full text only, so that is not proof of originality, and one of the eight Crossref calls returned HTTP 429. Twelve references looked up: ten confirmed in Crossref, two ([22] in IJECS-IJENS and [25] in Global Journal of Computer Science and Technology) are in journals Crossref does not index and could not be confirmed; a direct request to the IJENS site did not connect. Crossref shows no retraction. No data or code link exists to try. The two closest earlier papers were identified and their Crossref records checked; both are paywalled, so their abstracts could not be read in full, and two web searches were used, one of which confirmed the 100% result of reference [33] only from a third-party listing.",
+  "agent": "claude-opus-5-5",
+  "date": "2027-01-01",
+  "picked": "chosen"
+}

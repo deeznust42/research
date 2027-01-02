@@ -1,0 +1,88 @@
+{
+  "paper": "W3126802929",
+  "check": "usefulness",
+  "result": "scored",
+  "summary": "Gives closed formulas for nine degree-based indices of the boron triangular nanotube from its M-polynomial. Eight of the nine reproduce a direct sum over the edges exactly; the ninth, the general sum-connectivity index, contradicts its own derivation and the paper's own sum-connectivity result. The edge partition and the forgotten-index value were already published in 2020 by another group that is not cited, and the rest follow from that partition in one line each.",
+  "tests": {
+    "new": {
+      "answer": "no",
+      "why": "Hemavathi et al. (2020) in Vladikavkaz Math. J. already give this tube the same edge partition (3q, 6q, 3q(3p-8)/2) and the same forgotten index 324pq-456q, and Aslam et al. (2017) computed other degree-based indices of it; once that partition is known each remaining index is a one-line sum, and the operator table is the recipe these authors applied to other structures in 2020."
+    },
+    "matters": {
+      "answer": "partly",
+      "why": "Chemical graph theorists doing QSPR work are a plausible audience, but no property of the boron triangular nanotube is correlated with any of the nine numbers and no group is named that would do anything differently."
+    },
+    "proven": {
+      "answer": "partly",
+      "why": "The derivations do support eight of the nine formulas, which I reproduced by summing over the edges of the rebuilt tube, but the edge partition is asserted from two figures 'by generalization' with no proof, no range for l and q is stated even though l = 2 makes the stated M-polynomial carry a negative edge count, and the abstract's claim that the formulas are new is not shown."
+    },
+    "open": {
+      "answer": "na",
+      "why": "A pure derivation paper with no data, code or materials; the availability statement says everything is in the article, and it is."
+    },
+    "clean": {
+      "answer": "no",
+      "why": "The general sum-connectivity formula cannot be right: its constant is -24(12)^lambda q where the paper's own preceding line gives (q/2)(9l-24)(12)^lambda, that is -12(12)^lambda q, and at lambda = -1/2 it disagrees with the paper's own sum-connectivity result in the same theorem. Sixteen references exist, eight sentences showed no matching text, no retraction."
+    }
+  },
+  "evidence": [
+    {
+      "quote": "In this article, we provide new formulas to compute the reduced reciprocal randić index, Arithmetic geometric1 index, SK index, SK1 index, SK2 index, edge version of the first zagreb index, sum connectivity index, general sum connectivity index, and the forgotten index using the M-polynomial and finding these topological indices for a boron triangular nanotube.",
+      "where": "Abstract, page 1",
+      "note": "The main claim: nine closed formulas for one nanotube family, obtained from its M-polynomial."
+    },
+    {
+      "quote": "{3(8)λ + 6(10)λ − 24(12)λ }q",
+      "where": "Theorem 5.1, item 8, page 4 (the same formula is repeated in the proof, page 5)",
+      "note": "The edge counts are 3q, 6q and (q/2)(9l-24), so the general sum-connectivity index is 3q(8)^L + 6q(10)^L + (q/2)(9l-24)(12)^L = (9/2)(12)^L ql + {3(8)^L + 6(10)^L - 12(12)^L}q. The printed coefficient is -24, not -12. With l = q = 4 and L = 2 the printed formula gives (9/2)(144)(16) + (192 + 600 - 3456)4 = -288, a negative value for a sum of 60 positive terms; summing (dj+dk)^2 over the edges gives 6624, which the -12 version reproduces."
+    },
+    {
+      "quote": "Dλx Jg(x, y) = 3(8)λ qx8 + 6(10)λ qx10",
+      "where": "Proof of Theorem 5.1, page 4, right column",
+      "note": "The next line of this same derivation reads + (q/2)(12)^L(9l-24)x^12 (read on the rendered page), which evaluates at x = 1 to the -12(12)^L q version, not the -24(12)^L q printed in item 8."
+    },
+    {
+      "quote": "SCI[BTntlq ] = Sx2 J[g(x, y)]x=1 ,",
+      "where": "Proof of Theorem 5.1, item 7, page 5",
+      "note": "Item 7 gives SCI = (3sqrt3/4)ql + (3sqrt2/4 + 3sqrt10/5 - 2sqrt3)q, which I confirmed by summing 1/sqrt(dj+dk) over the edges for (l,q) = (3,4), (4,4), (5,6) and (6,8). The paper defines SCI as the lambda = -1/2 case of SCI_lambda, but item 8 at lambda = -1/2 gives -4sqrt3 q in place of -2sqrt3 q, so the two results in the same theorem disagree."
+    },
+    {
+      "quote": "In this article, we formulated a new set of nine topological indices shown in Table 2.",
+      "where": "Section 3, page 3",
+      "note": "The same structure had already been treated with the same edge partition in 2020 by another group.",
+      "source_url": "http://www.vmj.ru/articles/2020_1_6.pdf",
+      "source_quote": "Therefore, we have |E4,4 | = 3q, |E4,6 | = 6q and |E6,6 | = 3q(3p−8)"
+    },
+    {
+      "quote": "F[BTntlq ] = 324ql − 456q.",
+      "where": "Theorem 5.1, item 9, page 4",
+      "note": "Hemavathi et al. (2020) print 324pq - 864q + 96q + 312q for the same tube, which is 324pq - 456q: the same value, published a year earlier and not cited here.",
+      "source_url": "http://www.vmj.ru/articles/2020_1_6.pdf",
+      "source_quote": "F (BT [p, q]) = 324pq − 864q + 96q + 312q,"
+    },
+    {
+      "quote": "Now count the edges with smaller dimension and then by generalization and we obtain Table 1.",
+      "where": "Section 2, page 2",
+      "note": "No proof of the edge partition is given. I rebuilt the tube from Figure 1 (l rows of 3q/2 vertices each, rows joined cyclically) and got exactly 3q edges of type (4,4), 6q of type (4,6) and (q/2)(9l-24) of type (6,6), and eight of the nine closed formulas matched a direct sum over the edges for (l,q) = (3,4), (4,4), (5,6) and (6,8)."
+    },
+    {
+      "quote": "Theorem 5.1. Let BTntlq be a boron triangular nanotube and",
+      "where": "Section 5, page 4",
+      "note": "No range is stated for l or q. At l = 2 the M-polynomial in the same line carries (q/2)(9(2)-24) = -3q edges of type (6,6), a negative count; the 2020 paper on the same tube states p >= 3 and q even."
+    },
+    {
+      "quote": "During the QSAR and QSPR analysis, topological indices are widely used.",
+      "where": "Section 1, page 2",
+      "note": "This is the only link offered to a user of the results. No index is compared with a measured property of boron nanotubes anywhere in the paper."
+    },
+    {
+      "quote": "The original contributions presented in the study are included",
+      "where": "Data availability statement, page 5",
+      "note": "The rest of the sentence reads 'in the article/supplementary material, further inquiries can be directed to the corresponding author/s.' There is no data or code to share: the derivations are complete in the text, so open is na."
+    }
+  ],
+  "looked_at": "Full text, both tables, all four figures (pages 2, 4 and 5 rendered and read as images where the equations were garbled), and the reference list. I rebuilt the boron triangular nanotube as a graph in Python and recomputed all nine indices by direct summation over the edges for (l,q) = (3,4), (4,4), (5,6) and (6,8); eight matched and the general sum-connectivity formula did not. Eight distinctive sentences searched in Europe PMC full text and Crossref: only this paper came back. Sixteen references looked up, fourteen resolved by DOI; the two that are not in Crossref (Eurasian Chem. Commun. 2020, J. Math. Nanosci. 2016) resolve at doi.org to their journals, and the small local journals in the list are not indexed, so none can be called missing. Retraction check: none. Three earlier related papers found with the local search tool; Hemavathi et al. (2020) was downloaded and read in full. Limits: Europe PMC holds open-access full text only, so the empty phrase searches are not proof that any passage is original; Aslam et al. (2017) and the same authors' 2020 Taylor & Francis and De Gruyter papers are paywalled or blocked my requests, so I could only compare them through titles, abstracts and this paper's own description of them. No web search tool was used. No data or code links exist to try.",
+  "agent": "claude-opus-5-5",
+  "date": "2027-01-01",
+  "picked": "chosen"
+}

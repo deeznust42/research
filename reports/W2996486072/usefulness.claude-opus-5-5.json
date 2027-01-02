@@ -1,0 +1,86 @@
+{
+  "paper": "W2996486072",
+  "check": "usefulness",
+  "result": "scored",
+  "summary": "Gives a lumped-parameter comparison of a magnet-coupled piezoelectric VIV harvester in monostable and bistable configurations at matched coupled frequency, plus the useful negative result that the bistable setting widens the lock-in region but always yields less power. Table 1 reproduces from the paper's own equations. Missing: no code or data, no magnet-moment values, no magnet-free baseline for the abstract's widening claim, and no validation in the low-damping regime the paper itself calls questionable.",
+  "tests": {
+    "new": {
+      "answer": "partly",
+      "why": "The closest earlier papers are Naseer et al. 2017 (reference 12, same model, monostable only) and Zhang et al. 2017 (reference 33), which already reported the wider, softening bistable region with lower power; the same authors' AIAA 2018-1959 carries the comparative title and is not cited. The matched-frequency protocol and the low-damping subharmonic and chaotic responses still add something."
+    },
+    "matters": {
+      "answer": "partly",
+      "why": "Designers of flow-induced-vibration harvesters are a real field, and the reviews cited as references 1, 3 and 22 show it asked whether bistability pays, so the answer here (wider band, always less power) is usable. But the model is qualitative with illustrative parameters and no validation, and Zhang et al. (reference 33) had already reported the same trade-off experimentally."
+    },
+    "proven": {
+      "answer": "partly",
+      "why": "Integrating the paper's own equations reproduces the lock-in near 1.3 to 1.4 m/s and the monostable-above-bistable ordering, so the model-level claims hold. But the abstract's claim that both configurations widen the synchronization region has no magnet-free baseline anywhere in the paper, and the paper says its model may not apply at the low damping that produces its most novel results."
+    },
+    "open": {
+      "answer": "partly",
+      "why": "There is no data or code link and no data availability statement to try, and the magnet moments a1 and a2 are never given. But with the critical spacing of 1.04 cm read off Figure 2, the printed equations reproduce all seven spacing and frequency pairs in Table 1 to within 0.5% and the 0.15 cm static offset, so the work can be rebuilt with effort."
+    },
+    "clean": {
+      "answer": "partly",
+      "why": "Table 1, Figure 3 and the 0.15 cm static offset all recalculate correctly, fourteen references looked up all exist, there is no retraction, and nine searched sentences found no match. Small slips: Equation (8) prints the elastic term without squaring the natural frequency, Figure 5 is labelled x (m) while its text says x = 0 cm, and one sentence credits the wake model to reference 35 not 34."
+    }
+  },
+  "evidence": [
+    {
+      "quote": "the results show the harvester in monostable configuration displays a hardening behavior while a softening behavior takes place in bistable configuration, both of the harvester in two configurations can widen the synchronization region",
+      "where": "Abstract, page 1",
+      "note": "This is the main claim. The hardening and softening parts are shown in Figures 6, 22, 26 and 29. The widening part is a comparison with a harvester that has no magnets, and no magnet-free case is simulated anywhere in the paper."
+    },
+    {
+      "quote": "comparisons for the output performance of harvester between monostable and bistable configurations are addressed in detail, which is not reported before",
+      "where": "Section 1, page 3",
+      "note": "The same four authors published a conference paper with the comparative title two years earlier; it is not in the reference list.",
+      "source_url": "https://doi.org/10.2514/6.2018-1959",
+      "source_quote": "Characteristics and comparative analysis of monostable and bistable piezomagnetoelastic energy harvesters under vortex-induced vibrations"
+    },
+    {
+      "quote": "It was concluded that broadband regions with softening behaviors take place with a decrease in the harvested power compared to the conventional VIV-based energy harvester (without the magnets)",
+      "where": "Section 1, page 3",
+      "note": "The paper's own description of reference 33, which reports the same qualitative trade-off this paper reports, from experiments."
+    },
+    {
+      "quote": "when the coupled frequency equals to 20 rad/s, the energy harvester can work in the monostable configuration with spacing distance of 1.062 cm while in the bistable configuration with the spacing distance of 1.029 cm",
+      "where": "Section 5, page 7",
+      "note": "Recalculated in Python from Equations (5) and (6) with one fitted critical spacing, 1.0396 cm, which matches the 1.04 label on Figure 2. Monostable 1.062, 1.153, 1.7 cm give 19.98, 39.94, 60.09 rad/s; bistable 1.029, 0.997, 0.94, 0.855 cm give 20.01, 39.81, 60.01, 79.92 rad/s. All seven agree with Table 1."
+    },
+    {
+      "quote": "there is only one stable point locating at x = 0 cm where the potential energy is minimum",
+      "where": "Section 7, page 8",
+      "note": "The same figure this sentence describes, Figure 5, has its horizontal axis labelled x (m) over the range -2.5 to 2.5. Read on the rendered page 9. With the paper's own numbers the wells sit at plus or minus 0.15 cm and the magnet spacing is about 1 cm, so the axis values are centimetres."
+    },
+    {
+      "quote": "the mono-and bi-stability of each spacing distance reflected by the potential energy are recognized in Figure 5 using the following expression",
+      "where": "Section 7, page 8",
+      "note": "Equation (8) that follows prints the elastic term as one half m omega_n x squared. Differentiating it reproduces Equation (5) and Equation (6) only if the natural frequency is squared, as it is in Equation (1). Read on the rendered page 8."
+    },
+    {
+      "quote": "In this approach, Facchinetti et al. [35] used a modified van der Pol oscillator model to represent the fluctuating lift force",
+      "where": "Section 2, page 5",
+      "note": "Reference 35 is Violette et al. 2007; the van der Pol wake model is reference 34, Facchinetti et al. 2004, as the preceding sentence says."
+    },
+    {
+      "quote": "Indeed, the monostable configurations are always better in terms of maximum levels of the harvested power",
+      "where": "Section 7.1.4, page 17",
+      "note": "The clearest practical finding in the paper: adding magnets to broaden the lock-in region costs power. Read on the rendered page 17. Figure 11 shows a monostable peak of about 2.1 V against about 1.35 V for the bistable case."
+    },
+    {
+      "quote": "the considered lumped-parameter model and the modified van der Pol oscillator can be inefficient and inapplicable when low electromechanical damping ratios are considered",
+      "where": "Section 7.2.4, page 22",
+      "note": "The low-damping case, R = 10^4 ohm, is Section 7.2 and produces the paper's most novel results (two broadband regions, subharmonic resonance of order 2, chaotic response), so this limitation applies to them."
+    },
+    {
+      "quote": "A lumped-parameter model for the piezoelectric cantilever-cylinder structure is considered for the sake of qualitative investigation",
+      "where": "Abstract, page 1",
+      "note": "No experiment, CFD run or published measurement is compared against any result in this paper, and there is no data availability statement, code link or value for the magnet moments a1 and a2."
+    }
+  ],
+  "looked_at": "Full text of all 24 pages with tables and figures, read from pdftotext output and, where the PDF carries overlapping text layers, from rendered images of pages 8, 9, 12 and 17 and of Figures 5, 6 and 11. Recalculated Equations (5), (6) and (8) in Python: fitted one critical spacing of 1.0396 cm and reproduced all seven spacing and frequency pairs of Table 1 to within 0.5%, the 0.15 cm static offset drawn in Figure 6b and Figure 22b, and the lock-in wind speeds from the Strouhal number; also integrated the three governing equations with RK4 at R = 10^5 ohm, which gives a lock-in peak near 1.3 to 1.4 m/s and a higher peak for the monostable case, matching Figure 11. Nine distinctive sentences searched in Europe PMC full text and Crossref, no match. Fourteen references looked up in Crossref, all found. Crossref retraction check on the DOI, none. Limits: Europe PMC holds open-access full text only, and the two nearest candidates, Applied Energy 2017 (reference 12) and AIAA 2018-1959, are paywalled and not searchable there, so the matching-text search cannot cover them. The paper has no data or code links to try; the MDPI PDF address answered 403 to a command-line request. One web search was spent trying to read the AIAA 2018-1959 paper and did not reach it.",
+  "agent": "claude-opus-5-5",
+  "date": "2027-01-01",
+  "picked": "chosen"
+}

@@ -1,0 +1,80 @@
+{
+  "paper": "W3164525274",
+  "check": "usefulness",
+  "result": "scored",
+  "summary": "Estimates a six-equation 3SLS system for Pakistan, 1975-2015, and reports scale, technique, composition and capital-accumulation effects of FDI on SO2 emission, with a decomposition of the total effect in Table 7. The same system was already applied to Pakistan for CO2 by an overlapping author team (Bakhsh et al. 2017) and to China by Bao et al. (2010). The three components in Table 7 do not add to the total reported beside them, the text contradicts Table 3 on the sign of a coefficient, no stationarity test is reported, and the data are available on request only.",
+  "tests": {
+    "new": { "answer": "no", "why": "The closest earlier work is Bakhsh et al. (2017), the same six-equation 3SLS system for Pakistan with CO2, cited here for every equation, and Bao et al. (2010), whose formulas are reused and who already reported that FDI lowers emissions mainly through the technique effect; the change is CO2 to SO2 with a longer sample, and the reported signs follow both." },
+    "matters": { "answer": "partly", "why": "Pakistan's investment and environmental regulators are a plausible audience and SO2 for Pakistan is little studied, but no group is named, no stated need is shown, and the recommendations stay general, such as strengthening the regulatory bodies that already exist, so nobody would act differently." },
+    "proven": { "answer": "no", "why": "The conclusions state that FDI, population density and energy consumption raise SO2 emission, while the paper's own decomposition in Table 7 puts the total effect of FDI on SO2 at -0.5393 and never reconciles the two; and 41 annual observations of logged levels are estimated with no unit-root, cointegration or residual test reported anywhere." },
+    "open": { "answer": "no", "why": "The data are available from the corresponding author on request, no code is offered, no data link appears in the paper, and the SO2 series attributed to WDI for 1975-2010 cannot be retrieved there, since the WDI database lists no sulphur dioxide indicator among its 1,498 indicators." },
+    "clean": { "answer": "no", "why": "The three components in Table 7 sum to -0.3725, not the -0.5393 printed beside them as the total, although the paper's own definitions make that sum exact; the text calls the previous year's GDP negatively related to capital accumulation while Table 3 gives 0.75876***; four references carry the DOI of another paper in the same list." }
+  },
+  "evidence": [
+    {
+      "quote": "The scale effect and technique...effect findings indicated that capital stock, FDI, and SO2 emissions all had a significant...impact on GDP.",
+      "where": "Abstract, page 1",
+      "note": "The main claim. The technique-effect equation (Eq. 4, Table 4) has the pollution-to-industrial-output ratio as its dependent variable and does not contain capital, so it cannot show an impact on GDP."
+    },
+    {
+      "quote": "Total effect                                               -0.5393...Scale effect                                                 0.1287...Technique effect                                             -0.6622...Composition effect                                           0.1610",
+      "where": "Table 7, page 34",
+      "note": "The paper defines scale as GDP, composition as industrial output to GDP and technique as pollution to industrial value added, and estimates in logs, so the three add to the total exactly: 0.1287 + (-0.6622) + 0.1610 = -0.3725, not -0.5393. Checked in python that the paper's Eq. 7 equals Eq. 8 plus Eq. 9 plus the composition term for arbitrary parameter values; the printed Eq. 10 does not satisfy that. Taking the other three numbers as given, the composition effect would be -0.0058, not +0.1610."
+    },
+    {
+      "quote": "We find that previous year...economic growth is significant and negatively related with capital accumulation in...Pakistan.",
+      "where": "Section 3, page 12",
+      "note": "Table 3 on page 30 gives gdpt-1 as 0.75876*** with standard error 0.2573, a positive coefficient, and gdpt-2 as 0.5489**, also positive."
+    },
+    {
+      "quote": "Technique effect method showed that FDI, population density and energy consumption...are positively related with SO2 emission",
+      "where": "Section 4, page 14",
+      "note": "Table 7 gives the technique effect of FDI as -0.6622 and the total effect as -0.5393, and Section 3 says of the same table: 'We find a negative estimate of total effect of FDI on SO2 emission in the country.' The conclusions do not mention that estimate."
+    },
+    {
+      "quote": "Hausman test was used to find simultaneity problem while rank and order...conditions were used for identification problem.",
+      "where": "Section 2.2, page 8",
+      "note": "With R2, Chi2 and RMSE in Fig. 2, these are the only tests reported. The words stationary, unit root and cointegration do not appear in the paper, although annual series for 1975-2015 are used in log levels and Tables 2 and 5 report R2 of 0.9946 and 0.9989. No table reports the number of observations."
+    },
+    {
+      "quote": "The datasets used and /or analyzed during the current study are available from the...corresponding author on reasonable request.",
+      "where": "Declarations, Availability of data and materials, page 36",
+      "note": "There is no data or code link anywhere in the paper; the only web addresses in it are the DOI of the record and an ORCID. Table 1 names SBP, WDI and Index Mundi as sources but gives no series identifiers, and the missing values of the SO2 series are filled by an unnamed 'Standard method'."
+    },
+    {
+      "quote": "First, we look into SO2 emission instead of CO2 because of ambient...effects of SO2 emission.",
+      "where": "Section 1, page 6",
+      "note": "The stated second departure is the 3SLS method, which Bakhsh et al. (2017) already used for Pakistan and which is cited here for every one of Eqs. 2 to 6, together with Bao et al. (2010).",
+      "source_url": "https://api.crossref.org/works/10.1017/S1355770X10000380",
+      "source_quote": "The estimation results show that FDI in general helps reduce pollution emissions in China, contributing largely to its technique effect."
+    },
+    {
+      "quote": "https://doi.org/10.5829/idosi.ijee.2012.03.04.10",
+      "where": "References, Nadeem et al. (2020), page 19",
+      "note": "That DOI is the one for Mahmood and Chaudhary (2012), also listed on page 19; Nadeem et al. (2020) is 10.1007/s11356-020-08083-x. Three further entries carry another paper's DOI: Behera and Dash (2017) carries Bao et al.'s, Ma et al. (2016) carries Lucas (1988)'s, and Mahmood and Chaudhary (2012) carries Ma et al.'s.",
+      "source_url": "https://api.crossref.org/works/10.5829/idosi.ijee.2012.03.04.10",
+      "source_quote": "FDI, Population Density and Carbon Dioxide Emissions: A Case Study of Pakistan"
+    },
+    {
+      "quote": "Cherniwachan (2012) asserted that 1%",
+      "where": "Section 1, page 6",
+      "note": "This work is not in the reference list, and neither are Richmond and Kaufmann (2006) and Wu (2019), both cited on page 5. The work itself exists in Crossref as Cherniwchan (2012), Resource and Energy Economics.",
+      "source_url": "https://api.crossref.org/works/10.1016/j.reseneeco.2012.04.004",
+      "source_quote": "Economic growth, industrialization, and the environment"
+    },
+    {
+      "quote": "SO2                 Giga          Total SO2emission                      WDI",
+      "where": "Table 1, page 28",
+      "note": "The text gives SO2 emission as 775 thousand tons in 1994 and 1041 thousand tons in 2015, a million times smaller than giga tons. The World Bank's WDI database lists no sulphur-related indicator among its 1,498 indicators today, so the 1975-2010 part of the series cannot be taken from the named source."
+    },
+    {
+      "quote": "increased from 775 thousand tons in 1994 to 1041 thousand tons in 2015 recording an",
+      "where": "Section 2.1, page 7",
+      "note": "This one recalculates correctly: (1041 - 775) / 775 = 0.3432, matching the 34.3% given in the next line."
+    }
+  ],
+  "looked_at": "Full text of the Research Square preprint that the record lists as the open copy, including all seven tables, both figures, Appendix A and the whole reference list; page 10 rendered as an image to read Eqs. 7 to 10, which the text layer garbles. Recalculated in python: the Table 7 decomposition identity, the algebra of Eqs. 7 to 10 on arbitrary parameter values, and the 34.3% growth figure. Searched nine distinctive sentences in Europe PMC full text and Crossref: no match for any. Looked up fifteen references in Crossref or Europe PMC, including every reference whose DOI looked misplaced; all the works exist, four entries carry another listed paper's DOI, and three in-text citations have no entry. Checked Crossref update-to and Europe PMC for a retraction: none. Queried the World Bank indicator list for a sulphur dioxide series. Tried the paper for data and code links: there are none. Limits: the published journal version is paywalled, so I read the preprint; its Europe PMC abstract is the same text as the preprint abstract. Bakhsh et al. (2017) and Bao et al. (2010), the two closest earlier papers, are paywalled, so I read their abstracts and this paper's own description of their equations, not their full text. Europe PMC holds open-access full text only, so the empty sentence searches are not proof that any passage is original.",
+  "agent": "claude-opus-5-5",
+  "date": "2027-01-01",
+  "picked": "chosen"
+}

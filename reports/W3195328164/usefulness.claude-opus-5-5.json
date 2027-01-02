@@ -1,0 +1,108 @@
+{
+  "paper": "W3195328164",
+  "check": "usefulness",
+  "result": "scored",
+  "summary": "Gives a change of coordinates that puts the kinematic-plus-dynamic model of a differential-drive robot into a normal form with one-dimensional internal dynamics, and a two-step backstepping law for both path tracking and parking. The algebra of Sections 2-4 recomputes, and a rebuild of the closed loop reproduces the circular tracking. The posture-stabilization theorem is weaker than stated: its main step is asserted without a derivation, one sub-claim fails for initial conditions it admits, and the printed derivative of the virtual control is only a partial one.",
+  "tests": {
+    "new": {
+      "answer": "partly",
+      "why": "The closest earlier work already does both tasks on this robot: Rudra et al. 2016 (block backstepping with integral action, plus hardware) and Wang et al. 2019 (with experiments); Moghanni-Bavil-Olyaei et al. 2019 puts block backstepping on a nontriangular normal form. New here: a decoupling matrix that never goes singular, and one-dimensional internal dynamics."
+    },
+    "matters": {
+      "answer": "partly",
+      "why": "The named audience is control researchers on underactuated nonholonomic systems, and the work it cites ([5,16-19]) does leave asymptotic stabilization of the internal dynamics open, so there is something to build on. But no practitioner need is shown, there is no hardware, and the tracking run holds the heading reference spinning at 5 rad/s, unrelated to the path it follows."
+    },
+    "proven": {
+      "answer": "partly",
+      "why": "Theorems 1 and 2 recompute step by step and my rebuild of the closed loop reproduces the circular tracking of Figure 3. Theorem 3 does not hold up: part (ii) is a single sentence with no derivation, and the step that trajectories never cross zero is false for initial conditions the theorem admits, where Equation (62) then divides by zero."
+    },
+    "open": {
+      "answer": "partly",
+      "why": "No data, code or model files are shared and there is no availability statement, but the model, both control laws, the gains and the initial conditions are all printed; I rebuilt the closed loop from them and got circular-tracking errors of the same order as Table 3."
+    },
+    "clean": {
+      "answer": "partly",
+      "why": "Small slips: M(q) is printed without the symmetry the text claims for it, Equation (58) prints a sum where a product is needed, two reference years are one out, and Table 1's inertia does not fit a robot of that size. Table 2's heading rate does not fit the circle of Equation (74). Nine sentences searched with no matching text, 13 of 16 references found, not retracted."
+    }
+  },
+  "evidence": [
+    {
+      "quote": "asymptotic posture stabilization and trajectory tracking are achieved in semi-global regions",
+      "where": "Abstract, page 1",
+      "note": "The main claim. Tracking is carried by Theorems 1 and 2 and by the simulations; stabilization rests on Theorem 3."
+    },
+    {
+      "quote": "yields exponential convergence of systems (67)-(68) to originate from any initial configuration",
+      "where": "Theorem 3, page 14",
+      "note": "The set admitted is every state in R5 with the orientation xi1(0) nonzero."
+    },
+    {
+      "quote": "Since condition C1. ensures that the eigenvalues are real, trajectories of both ξ 1 and ξ 2 never cross zero (origin)",
+      "where": "Proof of Theorem 3 (i), page 14",
+      "note": "With the paper's own gains k1=2.5, k2=6, condition C1 gives (k1+k2)^2-4(1+k1k2)=8.25>0 and eigenvalues 5.686 and 2.814. Starting from xi1(0)=1, xi2(0)=-10, which the theorem admits, xi1(t)=2.5019e^-5.686t-1.5019e^-2.814t, which is zero at t=0.178 s. Equation (62) divides by k1 xi1 there."
+    },
+    {
+      "quote": "Since V is negative definite along the trajectories of closed-loop systems (67) and (68).",
+      "where": "Proof of Theorem 3 (ii), page 15",
+      "note": "V is defined in Equation (73) but its derivative is never written down or signed, so the exponential convergence claimed in Theorem 3 is not derived. Note the quote drops the dot over V."
+    },
+    {
+      "quote": "Similarly, the control law u2 (Equation (54)) can be expressed in original coordinates",
+      "where": "Section 4, page 13 (formula read on the rendered page)",
+      "note": "The formula printed next defines phi2dot as the partial derivative with respect to eta_e alone, while phi2 = -k3 eta_e/(xi2r - k1 xi1e) also depends on xi1e. Equations (49)-(56) need the total time derivative. Integrating Equations (59)-(60) with Equations (61)-(63), (69) exactly as printed, from (-5,-5,90 deg) with Table 2's gains, drives theta and y to zero but x away from it (-4.6 m at 3 s, -99.6 m at 12 s); substituting the full time derivative instead brings x, y and theta to zero in about 4 s, as Figure 7 shows."
+    },
+    {
+      "quote": "xr (t) = cos(0.05t)",
+      "where": "Equation (74), page 15",
+      "note": "This circle has a tangent heading rate of 0.05 rad/s, while Table 2 sets the reference heading rate to 5 rad/s and Figure 4b shows the angular velocity settling at 5 rad/s. For these signals eta_r' - xi2r xi3r = 0.05, not 0, so the reference model of Equation (31) is not satisfied."
+    },
+    {
+      "quote": "5 (rad/s)",
+      "where": "Table 2, reference heading rate for trajectory tracking, page 18",
+      "note": "Rebuilding the loop with this value gives a position error that settles into a ripple of about 0.011 m rather than decaying; with 0.05 rad/s instead, the same rebuild drives the error below 1e-5 m."
+    },
+    {
+      "quote": "the asymptotic convergence of error trajectories (xe , ye , θe ) to zero to ensure successful",
+      "where": "Section 6.1, page 15",
+      "note": "Table 3 reports a nonzero steady error (0.0114 m in x, 0.0117 m in y) for the same run, and my rebuild reproduces a persistent ripple of that order."
+    },
+    {
+      "quote": "WMR physical parameters are selected to match with a real-world mobile robot",
+      "where": "Section 6.1, page 15",
+      "note": "Table 1 gives m = 4 kg and I = 2.5 kg m2 with a wheel separation 2L = 0.27 m. sqrt(2.5/4) = 0.79 m, a radius of gyration about six times the wheel separation, which a rigid body of that size cannot have."
+    },
+    {
+      "quote": "is a symmetric positive definite inertia matrix",
+      "where": "Section 2.2, page 5 (matrix read on the rendered page)",
+      "note": "The printed M(q) has -md sin(theta) in row 2 column 3 against -md cos(theta) in row 3 column 2, so it is not symmetric. It does not propagate: recomputing S_k' M S_k with the symmetric version gives exactly the M-bar = [[a2m+b2I, a2m-b2I],[a2m-b2I, a2m+b2I]] the paper reports (0.088234, -0.083234 for Table 1's values), and the printed version does not."
+    },
+    {
+      "quote": "simple proportional-derivative (PD) controllers because of the features of the regular backstepping technique",
+      "where": "Section 6.1, page 15",
+      "note": "The title and abstract call the method recursive integral backstepping, and no integral state appears in V1 to V5 or in Equations (57) and (58)."
+    },
+    {
+      "quote": "normal form using the backstepping technique has not been solved yet",
+      "where": "Section 1, page 3",
+      "source_url": "https://doi.org/10.1002/rnc.3485",
+      "source_quote": "to overcome the challenges posed by the tracking and the stabilization problem for a differential drive wheeled mobile robot (WMR)",
+      "note": "Reference [37], the paper's own baseline, already handles both tasks for the same robot with block backstepping plus integral action and a laboratory implementation. The claim here is narrower than it reads: what is new is the globally defined normal form, not the capability."
+    },
+    {
+      "quote": "det( ϕ M̄−1 B̄) =",
+      "where": "Equation (22), page 8",
+      "note": "Recomputed at three states with Table 1's values: 10.8 every time, equal to 2L/(r^2 m I) = 10.8. The claim that the decoupling matrix stays nonsingular holds, and the Jacobian of Equation (27) has determinant 2ab everywhere, so the diffeomorphism claim holds too."
+    },
+    {
+      "quote": "Ascencio, P.; Astolfi, A.; Parisini, T. Backstepping pde design: A convex optimization approach. IEEE Trans. Autom. Control 2017,",
+      "where": "Reference [26], page 22",
+      "source_url": "https://api.crossref.org/works/10.1109/tac.2017.2757088",
+      "source_quote": "Backstepping PDE Design: A Convex Optimization Approach",
+      "note": "Crossref dates this 2018 in volume 63. Reference [39] is dated 2018 and Crossref gives 2019. Both exist; the years are off by one."
+    }
+  ],
+  "looked_at": "Full text of all 22 pages, with pages 5, 13, 16 and 17 read as rendered images for the matrices, Equation (58) and the figures. Recomputed in Python: M-bar, C-bar, B-bar, det(beta) = 2L/(r^2 m I), the Jacobian of Equation (27), Equations (28), (36)-(58), (67)-(72) and the matrix exponential of Theorem 3, and the eigenvalue counterexample. Rebuilt and integrated the closed loop for circular tracking and for both parking runs, as printed and with the full virtual-control derivative. Nine sentences searched for matching text on Europe PMC open-access full text and Crossref, no hits, which is not proof of originality because Europe PMC holds open-access full text only. Sixteen reference lookups on Crossref: 13 found, the 3 others a 1983 book chapter and two PhD theses, which Crossref does not index. Retraction checked through Crossref update-to: none. No data or code link exists in the paper to try. One web search, on the standard unicycle chained-form coordinates.",
+  "agent": "claude-opus-5-5",
+  "date": "2027-01-01",
+  "picked": "chosen"
+}

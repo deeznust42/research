@@ -1,0 +1,103 @@
+{
+  "paper": "W2776509969",
+  "check": "usefulness",
+  "result": "scored",
+  "summary": "Sets the voltage-current threshold that separates primary and back-up protection zones in a simulated four-terminal VSC-HVDC grid with a Naive Bayes classifier instead of the linear discriminant analysis of the cited work, and reports 2.375 ms primary and 4.575 ms back-up clearing with 0.2 ms coordination. The threshold-line framework is taken from the cited papers and only the classifier changes. One fault case is shown, no classification accuracy is reported, the speed comparison is against another paper's numbers, and no model, data or code is shared.",
+  "tests": {
+    "new": {
+      "answer": "no",
+      "why": "The V-I threshold line, the zone layout and the time-coordination figure are credited to [14] and [19], and the paper presents its own contribution as swapping the linear discriminant analysis of [13]-[15] for a Naive Bayes classifier; the boundary in Eq. (12) is again a straight line on two clearly separated clusters, so the outcome follows."
+    },
+    "matters": {
+      "answer": "partly",
+      "why": "DC grid protection designers are a real audience and the cited CIGRE pre-standardization work shows the need for fast selective dc protection, but what is delivered is one threshold line fitted to one simulated line, with no misclassification rate reported, so it is too narrow to change what they do."
+    },
+    "proven": {
+      "answer": "partly",
+      "why": "Primary and back-up operation is shown for one fault (F3) in Figs. 8 and 9 and the timing chain adds up, but the abstract claims faults at different locations and times, the conclusion claims imperviousness to line and converter outages, neither is shown, and the speed comparison uses numbers quoted from another paper's system and a different breaker rather than a re-run."
+    },
+    "open": {
+      "answer": "partly",
+      "why": "No data, code or model link appears anywhere in the paper, but Tables I to III, the line lengths and Eq. (12) give enough for an approximate rebuild in PSCAD; the MMC submodule details, the positions of faults F1 to F8 and the classifier's training samples are missing."
+    },
+    "clean": {
+      "answer": "partly",
+      "why": "Twelve references were looked up and all but one conference paper exist, eight searched sentences matched nothing, and there is no retraction; the slips are small: 'within 1.15ms' does not match the paper's own 0.375 ms plus 2 ms, the Fig. 8 and 9 time axes are labelled ms but run ten times short, and reference [3] has the wrong volume and year."
+    }
+  },
+  "evidence": [
+    {
+      "quote": "Results show that relaying algorithm effectively detects the fault and expedite the primary protection operation. On malfunctioning of PP, BP is accelerated in a short delay of 0.2ms. Furthermore, the relaying algorithm provides faster protection compared to techniques available in the literature.",
+      "where": "Abstract, page 1",
+      "note": "The main claim. The supporting simulation is one line-line fault, F3 on line L31, at one instant."
+    },
+    {
+      "quote": "Thus, a protection algorithm with a better statistical technique, Naive Bayes classifier, is presented in this paper.",
+      "where": "Section I, page 2",
+      "note": "The contribution is stated as a change of classifier. The closest earlier papers are the ones the sentence follows: [13] Leterme, Azad and Van Hertem, 'A Local Backup Protection Algorithm for HVDC Grids', IEEE Trans. Power Del. 31(4), 2016; [15] Azad, Leterme and Van Hertem, 'Fast breaker failure backup protection for HVDC grids', Electric Power Systems Research, 2016; and [14] Abedrabbo and Van Hertem, 2016."
+    },
+    {
+      "quote": "The threshold voltage is calculated by substituting the measured current of R13 into",
+      "where": "Section III.B, page 3",
+      "note": "The equation that follows is the line ai + bv + c = 0 of Fig. 4, credited to [14]; Fig. 2's zone layout is credited to [14] and Fig. 3's time settings to [19], so the framework around the classifier is earlier work."
+    },
+    {
+      "quote": "subjected to line-line faults at different locations and time, to assess the designed protection schemes",
+      "where": "Abstract, page 1",
+      "note": "Only fault F3 at 1.4 is plotted (Figs. 8 and 9). Faults F1 to F8 are used in Section IV.B to fit the threshold line, and detection times for F1 and F8 are stated in the text without a figure or table."
+    },
+    {
+      "quote": "The relaying subsystem is impervious to grid operation changes such as line and converter outages.",
+      "where": "Section VI, page 6",
+      "note": "No line outage or converter outage case appears anywhere in the paper; the only disturbance simulated is the line-line fault F3."
+    },
+    {
+      "quote": "The fault current (1.0kA) is treated as 130% of normal load current (0.77kA)",
+      "where": "Section V.A, page 5",
+      "note": "Recalculated and it agrees: 0.77 x 1.3 = 1.001 kA, matching the rule ith = i13 + 0.3 i13 in Fig. 4. The back-up chain also agrees: 2.375 + 0.2 = 2.575 ms detection, plus the 2 ms hybrid breaker = 4.575 ms, the value in Table IV."
+    },
+    {
+      "quote": "1.15ms and fault current diminished to zero in 2.375ms. Where, 0.375ms used to detect the reflected wave while 2ms consumed to make faulty current zero via hybrid DCCB",
+      "where": "Section V.A, pages 5-6",
+      "note": "0.375 + 2 = 2.375, so by the paper's own breakdown the interruption instant is 0.375 ms, not 1.15 ms. Table IV gives a third value, 1.000 ms, for when the primary fault current starts to drop."
+    },
+    {
+      "quote": "Thus, CB13 clears the fault F during PP within 2ms at 1.6375s",
+      "where": "Section V.A, page 5",
+      "note": "The fault is applied at 1.4 in the same paragraph ('DC line-line fault (F3) is considered at 1.4ms'), so 1.6375 - 1.4 = 0.2375, exactly ten times smaller than the 2.375 ms claimed two sentences later. The x axes of Figs. 8 and 9 run 1.0 to 2.0 labelled T ( ms ) and show the whole event, so the figure time scale is off by a factor of ten. The same paragraph writes 1.4ms and then t = 1.43s for the same time base."
+    },
+    {
+      "quote": "F 3 - BP (1.08, 376)",
+      "where": "Fig. 7, page 5 (read on the rendered page)",
+      "note": "Eq. (12) is vth(t) = 80.5 iR(t) + 283.5, so at 1.08 kA the threshold is 80.5 x 1.08 + 283.5 = 370.44 kV. The labelled 376 kV is above that line, which is Zone 1, although this sample is used as the Zone 2 back-up sample; in the drawing the marker sits below the line."
+    },
+    {
+      "quote": "A protection scheme based on voltage is presented in [9] and [10], but long simulations are required to classify various thresholds.",
+      "where": "Section I, page 1",
+      "note": "Reference [10] is a 1936 paper on discriminant functions for taxonomic measurements, not a voltage-based protection scheme; its year is also left out of the reference list."
+    },
+    {
+      "quote": "R. A. Fisher, “The use of multiple measurements in taxonomic problems,” Ann. Eugen., vol. 5, no. 2, pp. 179-188.",
+      "where": "References [10], page 7",
+      "source_url": "https://doi.org/10.1111/j.1469-1809.1936.tb02137.x",
+      "source_quote": "THE USE OF MULTIPLE MEASUREMENTS IN TAXONOMIC PROBLEMS",
+      "note": "The reference exists (Annals of Eugenics, 1936); it does not support the sentence that cites it."
+    },
+    {
+      "quote": "“Technical guidelines and pre-standardization work for first HVDC grids,” IEEE Trans. Power Del., vol. 9, no. 1, pp. 327–335, Feb. 2013.",
+      "where": "References [3], page 6",
+      "source_url": "https://doi.org/10.1109/TPWRD.2013.2273978",
+      "source_quote": "Technical Guidelines and Prestandardization Work for First HVDC Grids",
+      "note": "Crossref gives IEEE Transactions on Power Delivery volume 29, number 1, pages 327-335, 2014; the cited volume 9 and year 2013 are wrong, the pages match."
+    },
+    {
+      "quote": "Operating time of Hybrid DCCB employed for NBC: 2ms",
+      "where": "Table IV, page 6",
+      "note": "The comparison rows for LDA come from [14], a different test system with a 1.5 ms breaker, so the table is not a like-for-like re-run; within the table the drop-to-zero interval is 1.375 ms for primary and 1.000 ms for back-up."
+    }
+  ],
+  "looked_at": "Full text of all seven pages, Tables I to IV, and Figs. 1 to 9, with pages 5 and 6 and Figs. 7 and 8 read as rendered images to check the equation signs, the figure annotations and the time axes. Recalculated with python: the 130% threshold current, Eq. (12) at both labelled samples in Fig. 7, the 0.375 + 2 = 2.375 ms and 2.375 + 0.2 + 2 = 4.575 ms timing chains, the Table IV intervals, and the figure time scale (factor of ten). Searched 8 distinctive sentences in Europe PMC open-access full text and in Crossref titles and abstracts; no matches, which is not proof of originality, because Europe PMC holds open-access full text only and covers this field thinly, and Crossref does not search full text. Looked up 12 references: 11 found in Crossref, and [14] (a 2016 HVDC conference paper) was not in Crossref and was not found in one web search, which for conference proceedings is expected. Crossref shows no retraction and no update-to for the paper's DOI, which resolves to IEEE Xplore. Searched for the closest earlier work with Crossref, Europe PMC and arXiv. No data, code or model link appears anywhere in the paper, so there was no link to try. I could not read [14] or [19] themselves, so the judgement on what is earlier work rests on the paper's own attributions.",
+  "agent": "claude-opus-5-5",
+  "date": "2027-01-01",
+  "picked": "chosen"
+}

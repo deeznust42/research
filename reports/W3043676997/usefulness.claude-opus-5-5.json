@@ -1,0 +1,89 @@
+{
+  "paper": "W3043676997",
+  "check": "usefulness",
+  "result": "scored",
+  "summary": "Gives a two-feature recipe for battery state-of-health from a discharge curve: the distance between two knee points and the arm length, fed to a cubic regression on cycle number, with per-cell accuracy of about 75.7 to 97.7 percent on six public NASA cells. The state-of-charge half of the method is never measured: no SOC number, error or figure appears anywhere, yet the conclusion states it gave the correct SOC percent. No earlier method is compared against, and Section 5 swaps which cells ran at 1.0 A and 2.0 A against both Table 1 and the conclusion.",
+  "tests": {
+    "new": {
+      "answer": "partly",
+      "why": "Extracting discharge-curve features and regressing SOH on the same NASA cells was already done by Xu et al. 2018 (10.1088/1757-899X/452/3/032067) and Deng et al. 2019 (10.1016/j.energy.2019.03.177), and Severson et al. 2019 used curve features for cycle life; the knee-point distance is a concrete addition, but none of these are cited or compared against."
+    },
+    "matters": {
+      "answer": "partly",
+      "why": "Battery management system designers are a real audience, but the method needs a full discharge curve, which the paper itself says rules out online use, so nobody would change practice on this result."
+    },
+    "proven": {
+      "answer": "no",
+      "why": "SOC estimation is one of the three stated contributions and the conclusion claims it produced the correct SOC percent, yet no SOC value, error or figure is reported anywhere in the paper, and the SOH side is reported with no baseline and with the accuracy metric defined against training-set values."
+    },
+    "open": {
+      "answer": "partly",
+      "why": "The six cells are named and the NASA repository is still public at data.nasa.gov, but the printed data link now redirects to a general NASA page, the knee-point notebook link asks for a login, and no code or fitted coefficients are given."
+    },
+    "clean": {
+      "answer": "partly",
+      "why": "Section 5 states the current and temperature pairing twice in a way that contradicts Table 1 and the conclusion, and the accuracy range quoted for the cold group leaves out the lowest bar in Figure 12, which reads about 75.7 percent; all ten references looked up exist and there is no retraction."
+    }
+  },
+  "evidence": [
+    {
+      "quote": "Extensive simulations have been carried out to evaluate the performance of the proposed method under different currents and temperatures.",
+      "where": "Abstract, page 1",
+      "note": "The evaluation is six cells from one public dataset, at two current and two temperature settings, with no comparison method."
+    },
+    {
+      "quote": "This technique has not only estimated the correct SOC% for a discharge cycle, but has also provided a decreasing trend with respect to all training cycles.",
+      "where": "Section 6, page 13",
+      "note": "No SOC number, error or figure appears anywhere in the paper; the twelve figures are discharge curves, a block diagram, the knee-point sketch, a feature plot, six contour plots and the accuracy bar chart."
+    },
+    {
+      "quote": "The overall curve is uneven and has higher peaks at the ends. The main reason for such abnormality is due to the sparsity of the dataset.",
+      "where": "Section 5, page 10",
+      "note": "This describes an SOC against SOH curve that is not shown in the paper."
+    },
+    {
+      "quote": "The first three batteries are modeled with a current level of 1.0 A and a temperature of 297.15 K. Similarly, the other three batteries are modeled with a current level of 2.0 A and a temperature of 277.15 K.",
+      "where": "Section 5, page 9",
+      "note": "Table 1 gives 2.0 A at 297.15 K for the first three cells and 1.0 A at 277.15 K for the other three, the opposite pairing."
+    },
+    {
+      "quote": "B0005       2.0 A       297.15 K",
+      "where": "Table 1, page 5",
+      "note": "Table 1 and the conclusion agree with each other and disagree with Section 5 on which cells ran at 1.0 A and which at 2.0 A."
+    },
+    {
+      "quote": "B0006 is a battery with 2.0 A and 297.15 K, whereas, B0047 is a battery with 1.0 A and 277.15 K",
+      "where": "Section 6, page 13",
+      "note": "Matches Table 1, so the two Section 5 sentences are the outliers."
+    },
+    {
+      "quote": "the accuracy of the three batteries (B0045-B0047) with a temperature of 277.15 K and a current of 2.0 A, has lower values (87.86% to 77.87%) in comparison to that of 297.15 K and 1.0 A batteries (93.08% to 98.00%)",
+      "where": "Section 5, page 12",
+      "note": "Measuring the bars of Figure 12 at 300 dpi against the 0 and 100 gridlines gives 97.7, 96.6, 93.1, 87.9, 75.7 and 77.6 percent; calibrating on the quoted 87.86 and 77.87 reproduces 93.12 for B0007, so B0046 at 75.7 falls below the stated lower bound of 77.87."
+    },
+    {
+      "quote": "where J is the cost or error function quantifying the RMSE of the model",
+      "where": "Section 4.4, page 9",
+      "note": "Equation (10) as printed is one over two m times the sum of squared errors, a halved mean squared error, not a root mean squared error; read on the rendered page 9."
+    },
+    {
+      "quote": "Thus, it can be concluded, for a particular value of the voltage, the SOC of the battery increases with the decrease in health, i.e., the battery loses charge faster when it has a low SOH.",
+      "where": "Section 5, page 10",
+      "note": "The two halves of the sentence point opposite ways, and no measurement is given for either."
+    },
+    {
+      "quote": "NASA-Battery Data-Set, National Aeronautics and Space Administration. Available online: Https://ti.arc.\nnasa.gov/tech/dash/groups/pcoe/prognostic-data-repository/battery (accessed on 12 May 2020).",
+      "where": "Reference 41, page 15",
+      "note": "Tried with curl on 2027-01-01: 301 to nasa.gov/ames/intelligent-systems/, a general page with no dataset; the same data is still public at https://data.nasa.gov/dataset/li-ion-battery-aging-datasets, which answered 200."
+    },
+    {
+      "quote": "Curve Knee Estimation, IBM-Wattson. Available online: Https://dataplatform.cloud.ibm.com/analytics/",
+      "where": "Reference 42, page 15",
+      "note": "Tried with curl on 2027-01-01: redirects to an IBM login and then answers 403, so the knee-point notebook the method extends cannot be read."
+    }
+  ],
+  "looked_at": "Full text, Table 1 and all twelve figures, with pages 9, 10, 11 and 13 rendered and read as images and the Figure 12 bars measured in pixels against the axis gridlines. Nine distinctive sentences searched for matching text through Crossref and Europe PMC full text (no hits; Europe PMC covers open-access full text only, so this is not proof of originality). Ten references looked up, all found, one of them on arXiv. Retraction checked through Crossref update-to: none. Three data and code links tried with curl, plus the current NASA dataset page. Three closest earlier papers found through Crossref, one of them (Xu et al. 2018) read in full. No WebSearch calls were used.",
+  "agent": "claude-opus-5-5",
+  "date": "2027-01-01",
+  "picked": "chosen"
+}

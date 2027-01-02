@@ -1,0 +1,106 @@
+{
+  "paper": "W4388288461",
+  "check": "usefulness",
+  "result": "scored",
+  "summary": "Gives a complete L9 Taguchi data set for turning Inconel 718 under dry, MQL and wet cooling: 18 measured values for tool wear rate, specific cutting energy and surface roughness, whose ANOVA reproduces exactly from the printed table. The design, equations and response set are those of the authors' cited 2019 study on Ti-6Al-4V, with the material and one coolant changed, and the outcomes match what the introduction already cites. Raw data is withheld, and the R-Sq figures in all three ANOVA tables disagree with their own sums of squares.",
+  "tests": {
+    "new": {
+      "answer": "no",
+      "why": "The L9 design, the tool wear rate and specific cutting energy equations, the two-cycle power method and all three responses are those of cited reference [19] (Khan et al., Mech. Sci. 2019) on Ti-6Al-4V under dry, wet and cryogenic conditions, with the workpiece material and one coolant changed; the introduction already cites MQL beating dry and wet during turning of Inconel 718 [12,23,25]."
+    },
+    "matters": {
+      "answer": "partly",
+      "why": "Process engineers turning Inconel 718 are a real audience, but Table 9 gives three mutually exclusive optima (best SCE at dry and f 0.15 mm/rev, best Ra at wet and f 0.05 mm/rev), so no single setting follows from the work, and the paper itself defers that to future multi-objective optimization."
+    },
+    "proven": {
+      "answer": "partly",
+      "why": "The 27% and 15% gains reproduce from Table 10 and every ANOVA figure recomputes from Table 5, but the abstract reads as though one optimum delivered all three gains, the 30% tool life gain cannot be rechecked because per-run flank wear is never reported, and the claim that sustainability rose 27% rests on specific cutting energy alone."
+    },
+    "open": {
+      "answer": "partly",
+      "why": "There is no data or code link and the statement defers the data to later, but all 18 measured responses, the parameter levels, the insert and the coolants are printed, and I rebuilt every sum of squares, F value and contribution ratio from Table 5; the raw flank wear and power readings are not available."
+    },
+    "clean": {
+      "answer": "partly",
+      "why": "Main-result numbers agree: 12 sums of squares, F values and contribution ratios recompute from Table 5 to the printed digits, 11 of 11 references were found and there is no retraction; secondary items slip: R-Sq in all three ANOVA tables conflicts with the sums of squares beside it, Table 3 labels cutting speed mm/rev, and Table 2 leaves out Nb and Ti."
+    }
+  },
+  "evidence": [
+    {
+      "quote": "By adapting the optimum machining conditions, specific cutting energy was improved by 27%, whereas surface roughness and tool wear were improved by 15% and 30%, respectively.",
+      "where": "Abstract, page 1",
+      "note": "The main claim. From Table 10, SCE 0.66 to 0.48 J/mm3 is 27.3% and Ra 0.20 to 0.17 micrometre is 15.0%, so two of the three reproduce. Table 9 shows the three optima are different parameter sets: SCE best at f 0.15, v 75, d 1, dry; Ra best at f 0.05, v 50, d 0.6, wet."
+    },
+    {
+      "quote": "Khan et al. optimized tool wear, specific cutting energy and surface roughness while machining titanium alloy (Ti-6Al-4V) under three different cutting conditions [19].",
+      "where": "Section 1, page 2",
+      "source_url": "https://doi.org/10.5194/ms-10-561-2019",
+      "source_quote": "In the present research the use of cooling conditions has been investigated as an input variable to analyze its effect on tool wear, specific cutting energy and surface roughness in combination with other input machining parameters of feed rate, cutting speed and depth of cut. Experimental design was based on Taguchi design of experiment. Analysis of Variance (ANOVA) was carried out to ascertain the contribution ratio of each input. Results showed the positive effect of coolant usage, particularly cryogenic, on process responses. Tool wear was improved by 33 % whereas specific cutting energy and surface roughness were improved by 10 % and 9 % respectively by adapting the optimum machining conditions.",
+      "note": "Reason for the no on new. Reference [19] is by three of the same authors and is cited here. I read it in full: same L9 array with the same 1 = dry coding note, the same Eq. (1) R = log(VB/1000tv), the same two-cycle Pcut = Pactual - Pair, the same ANOVA contribution ratios and the same confirmatory table. Wording is recast, not copied: outside the reference list, the affiliation and the standard ANOVA table legend, the longest run of identical words between the two bodies is eight (\"tool wear, specific cutting energy and surface roughness\")."
+    },
+    {
+      "quote": "Various researchers have observed significant improvements in results while machining under MQL in comparison with machining under dry and wet conditions [23,25].",
+      "where": "Section 1, page 3",
+      "note": "Also for new: the direction of the result is stated from the literature before the experiment, and [12] and [25] are MQL turning of Inconel 718 specifically."
+    },
+    {
+      "quote": "SD = 0.0365774, R-Sq = 97.80%, R-Sq (pred) = 91.19%",
+      "where": "Table 6, page 8",
+      "note": "From the sums of squares in the same row block, R-Sq = 1 - 0.012041/0.231467 = 0.9480, i.e. 94.80%, not 97.80%. SD does match: sqrt(0.012041/9) = 0.036577."
+    },
+    {
+      "quote": "SD = 0.323797, R-Sq = 98.91%, R-Sq (pred) = 96.65%",
+      "where": "Table 7, page 9",
+      "note": "1 - 0.944/1082.82 = 0.99913, i.e. 99.91%, not 98.91%. Table 8 on page 10 prints SD = 0.0348010, R-Sq = 98.57%, where 1 - 0.0109/12.5787 is also 99.91%. The leave-one-out predicted R-squared I computed is 99.65% for both, matching the printed decimals .65 in each."
+    },
+    {
+      "quote": "Table 5 displays the experimental findings of measured responses. All nine tests were repeated twice to ensure repeatability.",
+      "where": "Section 3, page 7",
+      "note": "Recomputed from these 18 values: every sequential sum of squares, mean square, F value and contribution ratio in Tables 6, 7 and 8 matches to the printed digits (e.g. Ra feed SS 10.8289 vs 10.8291; SCE cooling SS 686.831; R feed F 71.48), and all six best/worst rows of Table 9 follow from the smaller-the-better means."
+    },
+    {
+      "quote": "R was first converted into tool life (t in seconds), taking into consideration the",
+      "where": "Section 4.4, page 11",
+      "note": "The 30% tool life gain could not be rechecked: per-run flank wear VB is never tabulated. At a fixed ISO flank wear criterion and the same cutting speed of 75 m/min, the two R values in Table 10 give 10^(9.1220-9.0263) = 1.247, i.e. 25%."
+    },
+    {
+      "quote": "When machining was performed under optimum machining parameters, process sustainability was enhanced by about 27%.",
+      "where": "Section 5, page 12",
+      "note": "The 27% is the specific cutting energy difference in Table 10. Coolant volume, mist, tool consumption and disposal are not measured, so sustainability as a whole is not shown."
+    },
+    {
+      "quote": "Use of coolant showed a positive effect on process parameters, particularly MQL.",
+      "where": "Abstract, page 1",
+      "note": "Holds for tool wear and surface roughness, but not for specific cutting energy: Table 9 gives the best SCE condition as cooling condition 1 (dry), and the Table 5 means are dry 3.67, MQL 3.99 and wet 16.93 J/mm3."
+    },
+    {
+      "quote": "The data for this research are being used for further, extended research and can be made available in due course of time.",
+      "where": "Data Availability Statement, page 13",
+      "note": "No data or code link anywhere in the paper; the only links are the DOI and the journal page. The analysed responses are nevertheless printed in Table 5."
+    },
+    {
+      "quote": "Table 3. Input cutting parameters.",
+      "where": "Table 3, page 6",
+      "note": "The cutting speed column is headed (mm/rev) with values 25, 50 and 75; Tables 6 to 9 give the same factor as m/min. Read on the rendered page as well as in the text."
+    },
+    {
+      "quote": "Table 2. Inconel 718 chemical composition (wt%).",
+      "where": "Table 2, page 3",
+      "note": "The ten columns are Ni, Cr, FeCr, Mo, Co, Al, Si, Mn, Cu, C. Nb (about 5 wt%) and Ti (about 1 wt%) are absent, and the upper bounds sum to 55 + 21 + 15.65 + 3.3 + 1.0 + 0.85 + 0.35 + 0.35 + 0.3 + 0.08 = 97.88%. Read on the rendered page."
+    },
+    {
+      "quote": "Figure 4. Research methodology.",
+      "where": "Figure 4, page 6",
+      "note": "The figure's response boxes read tool wear, surface roughness and burr formation. Burr formation is not measured anywhere in this paper, and specific cutting energy, one of the three responses, is missing from the figure. Read on the rendered page; the figure text is not in the extracted text."
+    },
+    {
+      "quote": "Surface roughness of the work piece was measured with a TR 110 roughness tester meter having a range between 0.05–10 µm.",
+      "where": "Section 2.1, page 3",
+      "note": "The 15% surface roughness gain is 0.17 against 0.20 micrometre, a 0.03 micrometre difference on a hand-held gauge, and no repeat is reported for the confirmatory runs, although the nine initial runs were repeated twice."
+    }
+  ],
+  "looked_at": "Full text, all ten tables and the figures, with pages 3, 6, 8 and 11 rendered and read as images to check Tables 2, 3, 6, 9 and 10 and Figures 4 and 5 against the extracted text. Recomputed all three ANOVA tables, every F value, contribution ratio, standard deviation, R-squared and predicted R-squared, and all of Table 9, from Table 5 in Python; recomputed the Table 10 percentages. Eight distinctive sentences searched on Europe PMC open-access full text and Crossref: no matches. Read the closest earlier paper (reference [19], Mech. Sci. 2019) in full and compared its design, equations and abstract side by side; two further close papers ([12] Yazid 2011, [25] Tian 2023) were identified from search records only, not read in full. Eleven references looked up, all eleven found. Retraction checked in Crossref: none. No data or code link exists to try; the publisher PDF link refuses command-line requests but the open-access PDF itself was read. WebSearch was not used.",
+  "agent": "claude-opus-5-5",
+  "date": "2027-01-01",
+  "picked": "chosen"
+}

@@ -1,0 +1,76 @@
+{
+  "paper": "W1999434536",
+  "check": "usefulness",
+  "result": "scored",
+  "summary": "Gives a complete fixed-point classification, via Lambert W functions, of every possible behaviour of the Hubble parameter in an interacting entropy-corrected holographic dark energy model with a Hubble-radius cutoff, and reads off conditions for a late-time de Sitter state and for an inflation that can end. The derivations hold: equations (11) to (31), the appendix and both figures' root values were reproduced. There is no data or code. Two Planck-unit conversions in the first worked example disagree with the factor the paper itself uses four times on the next page.",
+  "tests": {
+    "new": {
+      "answer": "partly",
+      "why": "The energy density is Wei's ECHDE (Commun. Theor. Phys. 52 (2009) 743) and the interacting version is Jamil and Farooq's (JCAP 03 (2010) 001), both cited; what is added is the Lambert W classification of all Hubble behaviours and the result that phantom-quintessence crossing cannot occur, which those two and Khodam-Mohammadi (arXiv:1101.1632) do not give."
+    },
+    "matters": {
+      "answer": "partly",
+      "why": "Holographic dark energy model builders can use the explicit parameter conditions for each behaviour, but no group is named, the five parameters are never fixed by any observation, and the paper says the cases 'do not necessarily match with our present or early universe'."
+    },
+    "proven": {
+      "answer": "yes",
+      "why": "The claims are mathematical and are hedged as necessary rather than sufficient conditions; re-deriving (11), (13), (16), (18) to (25), (28) to (31) and the appendix Lambert W solution, and recomputing the roots behind both figures, reproduced what the paper states."
+    },
+    "open": {
+      "answer": "na",
+      "why": "Analytic theory with no data, code or materials to share; every step is in the text and the appendix, and the derivations and both figures' root values were rebuilt from them alone."
+    },
+    "clean": {
+      "answer": "partly",
+      "why": "Thirteen references were looked up and all exist, there is no retraction, and eight sentences were searched; but the two Planck-unit conversions for figure 1 disagree with the same conversion done correctly four times for figure 2, and one inequality on page 11 contradicts the reading given in its own brackets."
+    }
+  },
+  "evidence": [
+    {
+      "quote": "we study the behavior of Hubble parameter in the holographic dark energy model",
+      "where": "Abstract, page 1",
+      "note": "The main claim: the possible behaviours of H in this model, not a fit to observations."
+    },
+    {
+      "quote": "The inflation ends at H 2 = 0.02(≃ 0.6m2P )",
+      "where": "Section IV B, page 12",
+      "note": "The paper's own factor is m2P = 1/(8pi) = 0.03979, so 0.02 is 0.02/0.03979 = 0.503 m2P, not 0.6. The value 0.02 itself is right: solving A + Bu + Cu ln u = 0 for the stated parameters gives u = 0.02024."
+    },
+    {
+      "quote": "and (12) restricts H 2 to H 2 < 0.18(0.95m2P ).",
+      "where": "Section IV B, page 12",
+      "note": "0.18/0.03979 = 4.52 m2P, not 0.95. The bound 0.18 itself is right: for these parameters Omega_d in (11) reaches 0 at H 2 = 0.189."
+    },
+    {
+      "quote": "0.0150(= 0.377m2P )",
+      "where": "Section IV B, page 13",
+      "note": "Here the conversion is exact: 0.0150/0.03979 = 0.3770, and on the same page 0.0218 gives 0.5479 and 1.19 gives 29.9, all as printed. The factor used on page 13 is not the one used on page 12."
+    },
+    {
+      "quote": "(this corresponds to p ≥ 0 cases",
+      "where": "Section IV A, page 11",
+      "note": "The inequality just before this bracket is (lambda_m - 1) + lambda_d c2/(1 - c2) < 0, which equals p/(1 - c2) < 0 and so means p < 0, the opposite of the bracket; the same page gives 3p/(1 - c2) < 0 as the condition for H to fall to zero, which is the opposite behaviour to the one concluded here."
+    },
+    {
+      "quote": "where F (u) := A + Bu + Cu ln(u), and",
+      "where": "Section III, equations (23) and (24), page 7",
+      "note": "Putting (21) and (22) into the definition gives Hdot + H 2 = u(3f + 2g)/(2g), and A, B, C in (24) are exactly the coefficients of 3f + 2g, so (23) is short by a factor of two; since only the sign and the zeroes of F are used, and g > 0 is assumed, no conclusion changes."
+    },
+    {
+      "quote": "The corrections provided to the entropy-area relationship leads to the curvature correction in the Einstein-Hilbert action and vice versa",
+      "where": "Section I, page 2",
+      "source_url": "https://arxiv.org/abs/1002.1434",
+      "source_quote": "corrections provided to the entropy-area relationship leads to the curvature correction in the Einstein-Hilbert action and vice versa [17]. The corrected entropy is S = (A/4G)+ γ̃ ln(A/4G)+ β̃, where γ̃ and β̃ are constants of order unity.",
+      "note": "A 23-word run shared with an earlier paper by one of the same authors, which this paper cites two lines later as [14]; under the 40-word mark. The longest run shared with Wei's ECHDE paper (arXiv:0902.0129), also cited, is 19 words and is the standard statement of the entropy bound."
+    },
+    {
+      "quote": "−α(λm + λd + 1)",
+      "where": "Section IV B, equation (29), page 12",
+      "note": "Everywhere else the quantity is s = −(λd − λm + 1)α, as defined in (25), so the bracket inside the logarithm should read λd − λm + 1. For the example chosen, λm = 0, which makes the two equal, so figure 1 is unaffected."
+    }
+  ],
+  "looked_at": "Full text, appendix, both figures and all 27 reference entries, read from the PDF text and from rendered images of pages 4, 5, 6, 7, 11 and 12 where equations (3), (16), (23) and (29) were checked against the original. Re-derived (11), (13), (16), (18) to (25), (28) to (31) and the appendix Lambert W solution, and recomputed in Python the roots of F(u) and the range of Omega_d behind figures 1 and 2. Eight sentences searched with Europe PMC full text and Crossref: no hit, but Europe PMC holds open-access full text only and covers little of this field, so that is not proof of originality. The whole text was also compared word by word with the two nearest earlier papers (arXiv:1002.1434, arXiv:0902.0129); longest shared runs 23 and 19 words, both papers cited. Thirteen references looked up in Crossref, all found with matching volume and page; Crossref update-to checked, no retraction. The paper names no data, code or materials; the arXiv copy and the DOI both resolve.",
+  "agent": "claude-opus-5-5",
+  "date": "2027-01-01",
+  "picked": "chosen"
+}

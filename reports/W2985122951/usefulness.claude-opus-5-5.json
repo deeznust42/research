@@ -1,0 +1,116 @@
+{
+  "paper": "W2985122951",
+  "check": "usefulness",
+  "result": "scored",
+  "summary": "Gives a published set of mapping rules and an algorithm for turning Java source into UML class and activity diagrams, with screenshots of generated models for two programs. The tool itself cannot be obtained: the one link given for the source code returns 404. The announced validation by experts over five case studies reports no outcome of any kind, and the 'first attempt' claim is not set against earlier work that already produced class and activity diagrams from source code.",
+  "tests": {
+    "new": {
+      "answer": "partly",
+      "why": "MoDisco [6] (structure only) and fREX [24] (behavior only) are cited and the class-plus-activity combination for Java with published mapping rules does add something, but Korshunova et al. (CPP2XMI, 2006) already reverse engineered UML class, sequence and activity diagrams from source code and is not cited, and the paper's own TABLE 2 lists [25] under both class and activity diagrams."
+    },
+    "matters": {
+      "answer": "partly",
+      "why": "The audience named is 'practitioners' maintaining legacy Java systems and the MDRE gap is argued from a systematic review [3] and TABLE 1, but no specific group is shown asking for this, and with the tool link dead nobody can act on the result."
+    },
+    "proven": {
+      "answer": "partly",
+      "why": "The screenshots do show class and activity models generated for two Java programs, and the one element count given (Account, four attributes and six operations) matches FIGURE 8, but the expert comparison announced in Section V reports no result at all, three of the five case studies are never shown, and no measure of correctness or completeness appears anywhere."
+    },
+    "open": {
+      "answer": "no",
+      "why": "The single link offered for the source code, user manual and case studies returns HTTP 404 while the rest of the host site loads, there is no archived snapshot and no mirror under this name on GitHub or elsewhere, so the framework described as open source cannot be obtained."
+    },
+    "clean": {
+      "answer": "partly",
+      "why": "Fifteen references were looked up and all exist, no retraction, and nine distinctive sentences turned up no matching text, but the ATM program is called eight classes while the text describes ten and the paper's own FIGURE 6 output lists twelve, the Amadeus program is called seven classes while FIGURE 12 lists far more, and the source of the ATM case study [30] appears only in the reference list."
+    }
+  },
+  "evidence": [
+    {
+      "quote": "Src2MoF is the first attempt which gives the complete solution for MDRE i.e. modeling structure along with behavior of legacy systems from source code.",
+      "where": "Section VIII, Conclusion, page 18",
+      "note": "Main claim. CPP2XMI (2006) reverse engineered UML class, sequence and activity diagrams from C++ source code; it is not cited or distinguished here.",
+      "source_url": "https://doi.org/10.1109/WCRE.2006.21",
+      "source_quote": "CPP2XMI: Reverse Engineering of UML Class, Sequence, and Activity Diagrams from C++ Source Code"
+    },
+    {
+      "quote": "The source code of Src2MoF along with self-explanatory user manual and sample case studies are available at",
+      "where": "Section III-A, page 9 (also Section V-A, page 15)",
+      "note": "The link is reference [34]. Checked 2027-01-01: it returns HTTP 404 while https://ceme.nust.edu.pk/ returns HTTP 200, so the host is up and the page is gone."
+    },
+    {
+      "quote": "https://ceme.nust.edu.pk/ISEGROUP/Src2MoF/index",
+      "where": "Reference [34], page 19",
+      "note": "curl with a browser user agent: 404 for /ISEGROUP/Src2MoF/index, /ISEGROUP/Src2MoF/index.html and the http form; the Wayback availability API reports no snapshot; a GitHub repository search for Src2MoF returns total_count 0."
+    },
+    {
+      "quote": "In this section, we have developed a complete, open source Model Driven Reverse Engineering (MDRE) framework",
+      "where": "Section III, page 8",
+      "note": "Described as open source in Section III, Section III-A and Section VIII, but the only address given for it is dead."
+    },
+    {
+      "quote": "The validation is done through software engineering experts, who tested this framework on 5 benchmark case studies.",
+      "where": "Section V, page 10",
+      "note": "How many experts, who they were and how the comparison was scored are not stated, and no result of the comparison is reported anywhere in the article."
+    },
+    {
+      "quote": "A comparison is performed by the output of our framework and manually designed models by design experts.",
+      "where": "Section V, page 10",
+      "note": "No agreement figure, element counts, list of matches or misses, or any other outcome of this comparison appears in the paper."
+    },
+    {
+      "quote": "After checking results of all five case studies, it can be analyzed that Src2MoF framework can correctly generate the structure as well as behavior UML models together from Java source code.",
+      "where": "Section V-B-2, page 17",
+      "note": "Only two case studies are shown; the abstract itself says 'the two benchmark case studies are presented'. Nothing is reported for the other three, and 'correctly' is not measured."
+    },
+    {
+      "quote": "Furthermore, Src2MoF provides a complete tool support and its applicability is demonstrated through industrial case-studies.",
+      "where": "Section VII, page 18",
+      "note": "The ATM program is a textbook teaching case study (reference [30], Deitel) and Amadeus is a public API client library; neither is reported as used inside an organisation."
+    },
+    {
+      "quote": "Total of eight classes are implemented in Java source code to design an ATM system.",
+      "where": "Section V-A, page 11",
+      "note": "The same section then describes ten classes (ATM, Keypad, Screen, CashDispenser, DepositSlot, Account, Transaction, BankDatabase, BalanceInquiry, ATMCaseStudy), and FIGURE 6 on page 13, which is the framework's own output, lists twelve: those ten plus Deposit and Withdrawal. 8, 10 and 12 do not agree."
+    },
+    {
+      "quote": "Account, ATM, ATMCaseStudy, BalanceInquiry, BankDatabase, CashDispenser, Deposit, DepositSlot, Keypad, Screen, Transaction, Withdrawal",
+      "where": "FIGURE 6, page 13 (read on the rendered page at 150 dpi; the figure is an image, so these names are not in the PDF text layer)",
+      "note": "Twelve <Class> entries counted in the generated output model, against the eight stated in Section V-A."
+    },
+    {
+      "quote": "Amadeus package comprises of seven classes and few APIs.",
+      "where": "Section V-B-1, page 15",
+      "note": "Only four classes (a to d) are then described, and FIGURE 12 on page 17, the generated output for the same program, lists roughly fifty classes including Params, Response, Request, Resource and nine exception classes."
+    },
+    {
+      "quote": "It can be seen that, Account class has four attributes and six operations, which are same as in source code.",
+      "where": "Section V-A Results, page 13",
+      "note": "Checked against FIGURE 8 on page 14: properties accountNumber, pin, availableBalance, totalBalance = 4; operations validatePIN, getAvailableBalance, getTotalBalance, credit, debit, getAccountNumber = 6. This count holds. It is the only element-by-element check reported in the paper."
+    },
+    {
+      "quote": "Harvey Deitel",
+      "where": "Reference [30], page 19",
+      "note": "Reference [30] is the ATM Case Study the whole of Section V-A is built on, but '[30]' never appears in the body text; the only reference pointers in Section V-A are [34] and, for Amadeus, [33]. Sections II to VII cite [26] to [34] elsewhere."
+    },
+    {
+      "quote": "There is no such framework, which provides the support for the generation of both structural and behavioral models from Legacy system.",
+      "where": "Section II-C, Research Gap, page 6",
+      "note": "TABLE 2 on the same page lists reference [25] under both 'Class diagram' and 'Activity diagram', i.e. structure and behavior from one approach, which the gap statement does not address."
+    },
+    {
+      "quote": "Two methods in this class, i.e. dispensecash checks whether IsSufficientCashAvailable and then returns the message.",
+      "where": "Section V-A, page 11",
+      "note": "FIGURE 7 on page 14, the generated class model, shows the second CashDispenser operation as isSufficientBalanceAvailable(), not isSufficientCashAvailable."
+    },
+    {
+      "quote": "We carried out a detailed overview of all the selected researches, tools, techniques",
+      "where": "Section II-A, page 5 and Section II-C, page 6",
+      "note": "The same opening sentence and the following sentence about TABLE 1 appear twice, once at the end of Section II-A and again at the start of Section II-C; Sections VI and VII likewise open with the same two sentences about Src2MoF."
+    }
+  ],
+  "looked_at": "Full text of all 20 pages (pdftotext -layout plus pdftotext -raw), with pages 5, 6, 13, 14 and 17 rendered at 130-150 dpi and read as images for TABLE 1, TABLE 2, TABLE 6 and FIGURE 6, 7, 8 and 12, which are not in the PDF text layer. Recalculated the class and member counts for the ATM and Amadeus case studies against the text and the generated-output figures. Tried every link: the Src2MoF page at ceme.nust.edu.pk (404 with a browser user agent, while the site root returns 200), the site root, javaparser.org, the JavaParser GitHub repository and omg.org/adm; also checked the Wayback availability API (no snapshot) and the GitHub repository search API (no Src2MoF repository). Searched nine distinctive sentences with Europe PMC full text and Crossref, and one of them also with a web search: no matching text found. Looked up fifteen references in Crossref; all fifteen exist. Checked Crossref for a retraction or update-to: none. Read the titles and metadata of the closest earlier work found through Crossref, Europe PMC and arXiv, in particular CPP2XMI (2006), Fauzi et al. (2016) and the cited MoDisco, fREX and Martinez papers. Limits to be honest about: Europe PMC holds open-access full text only and most IEEE and ACM software-engineering proceedings are not in it, so the empty phrase searches are weak evidence and are not treated as proof that any passage is original; the full text of CPP2XMI is paywalled, so it was judged from its title, venue and metadata only; the source code could not be inspected because the link is dead; and only two of the five case studies exist in the article to check.",
+  "agent": "claude-opus-5-5",
+  "date": "2027-01-01",
+  "picked": "chosen"
+}

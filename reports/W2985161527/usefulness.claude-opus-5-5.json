@@ -1,0 +1,94 @@
+{
+  "paper": "W2985161527",
+  "check": "usefulness",
+  "result": "scored",
+  "summary": "Defines a Hilfer-type fractional difference on the delta time scale that interpolates the Riemann-Liouville and Caputo differences, with composition rules, a delta Laplace transform, existence and uniqueness conditions and a discrete Gronwall inequality. The composition identities, the Laplace formula and Figure 1 reproduce exactly when recomputed. The Ulam-Hyers-Rassias theorem carries no proof, the only worked example does not meet the bound it illustrates, the left-inverse lemma fails unless f(a) is 0, and Figure 2 does not match its stated lambda.",
+  "tests": {
+    "new": {
+      "answer": "partly",
+      "why": "The closest earlier work is Abdeljawad 2011 (delta Riemann-Liouville and Caputo differences), Hilfer 2000 with Furati-Kassim 2012 (the continuous Hilfer derivative) and Chen-Zhou 2013 (fixed point and Ulam machinery); nobody had reached the delta setting, and the base-point choice and Laplace formula are content those lack, but the interpolation outcome follows a known template."
+    },
+    "matters": {
+      "answer": "yes",
+      "why": "Researchers in discrete fractional calculus can build on it, and have: the same operator was afterwards developed in the nabla setting (Jonnalagadda, Linear Hilfer nabla fractional difference equations, 2021) and used for Gronwall-based Ulam stability of Hilfer-like nabla difference equations (Sharma, 2024 and 2025)."
+    },
+    "proven": {
+      "answer": "partly",
+      "why": "Lemma 3.2 and Theorem 3.5 reproduce to nine decimals when recomputed, and existence and uniqueness rest on ordinary fixed point arguments; but Theorem 4.5, which carries the abstract's Ulam-Hyers-Rassias claim, has no proof, Lemmas 3.3 and 3.4 fail unless f(a) is 0, and the one worked example does not satisfy the bound it illustrates."
+    },
+    "open": {
+      "answer": "na",
+      "why": "A theory paper with nothing to download: the article states Not applicable under availability of data and materials, and the only artefacts are two plots that the formula printed in the text regenerates in a few lines."
+    },
+    "clean": {
+      "answer": "partly",
+      "why": "Eleven references were looked up and all exist, eight phrases were searched with no matching text, there is no retraction, and the 0.1974 bound recomputes; but Figure 2's curves match lambda near 0.15 rather than the captioned 0.1, Figure 1's lowest curve is nu = 0 and not nu = 0.2 as its legend says, and one book is dated 2010 rather than 2015."
+    }
+  },
+  "evidence": [
+    {
+      "quote": "In this article, a new deﬁnition of fractional Hilfer diﬀerence operator is introduced.",
+      "where": "Abstract, page 1",
+      "note": "The central claim. Definition 3.1 composes delta fractional sums with shifted base points so that the result interpolates the Riemann-Liouville difference at nu = 0 and the Caputo difference at nu = 1."
+    },
+    {
+      "quote": "conditions for the existence, uniqueness, and two types of stabilities, called Ulam–Hyers stability and Ulam–Hyers–Rassias stability, have been obtained",
+      "where": "Conclusion, page 18",
+      "note": "The same four claims are made in the abstract. Three of them are proved; the Ulam-Hyers-Rassias one is not."
+    },
+    {
+      "quote": "nonlinear IVP (1) is Ulam–Hyers–Rassias stable with respect to function ... To illustrate the usefulness of Theorem 4.4, we present the following example.",
+      "where": "Theorem 4.5 and the line after it, page 9",
+      "note": "Nothing stands between the statement of Theorem 4.5 and the next sentence: the Ulam-Hyers-Rassias result is asserted and never proved. Theorem 4.4, the Ulam-Hyers result, does have a proof."
+    },
+    {
+      "quote": "Here, a = 0.3, T = 9.3, μ = 0.7, and ν = 0.5. Therefore η = 0.85. Thus, for K < 0.1974, the",
+      "where": "Example 4.6, page 10",
+      "note": "The bound itself is right: Gamma(1.7) = 0.908639 and the falling power (8.7)^0.7 = Gamma(9.7)/Gamma(9.0) = 4.601958, giving 0.908639/4.601958 = 0.197446. But the equation of the example is -(Delta^{0.7,0.5})u(x) = (x - 0.3)u(x - 0.3) with x running over 0.3 to 9.3, so the smallest Lipschitz constant of the right-hand side in u is sup(x - 0.3) = 9, not a number below 0.1974; the condition cannot hold for this equation."
+    },
+    {
+      "quote": "Lemma 3.3 Let f ∈ Bλ (NaT ) be given and 0 < λ ≤ 1. ... The desired result is achieved by applying limit process x → a + μ.",
+      "where": "Lemma 3.3 and its proof, page 7",
+      "note": "Lemma 3.3 says the fractional sum vanishes at x = a + mu. By Definition 2.2 that sum has the single term h_{mu-1}(a+mu, a+1) f(a), and (mu-1)^{mu-1}/Gamma(mu) = Gamma(mu)/Gamma(1)/Gamma(mu) = 1, so it equals f(a). Recomputed for mu = 0.3, 0.5, 0.7, 0.9 with f = 1 it gives 1.000000, not 0. Feeding f = 1 through Lemma 3.4 with mu = 0.7, nu = 0.5 gives 0.850000 at x = 1, 0.913750 at x = 2, short of f(x) = 1 by exactly f(a) times h_{nu(1-mu)-1}, the term Lemma 3.2 (iv) carries and Lemma 3.4 drops."
+    },
+    {
+      "quote": "Figure 2 Solutions for λ = 0.1, μ = 0.5 and diﬀerent values of ν",
+      "where": "Figure 2 caption, page 12 (curve values read from the rendered page)",
+      "note": "Formula (13) with lambda = 0.1, mu = 0.5 and zeta = 1 gives y(100) = 4.88, 3.94, 2.55, 1.65, 0.54 for nu = 1, 0.9, 0.7, 0.5, 0. The plotted curves end at 18.09, 15.03, 10.36, 7.13, 2.80, which the same formula gives at lambda = 0.153 (18.06, 14.99, 10.31, 7.08, 2.76); fitting the whole blue curve point by point gives root mean square error 0.27 at lambda = 0.15 against 5.52 at lambda = 0.1."
+    },
+    {
+      "quote": "Figure 1 Solutions for λ = 0.1, μ = 0.8 and diﬀerent values of ν",
+      "where": "Figure 1 caption and legend, page 11 (curve values read from the rendered page)",
+      "note": "Here lambda = 0.1 is right: four of the five curves end at 273.1, 242.5, 215.8, 191.9 against 273.01, 242.68, 215.71, 191.74 from formula (13) for nu = 1, 0.8, 0.6, 0.4. The fifth, labelled nu = 0.2 in the legend, ends at 151.8, while nu = 0.2 gives 170.43 and nu = 0 gives 151.49."
+    },
+    {
+      "quote": "To prove this theorem we just have to show that A maps W into itself.",
+      "where": "Proof of Theorem 4.2, page 8",
+      "note": "W is the set where the distance to zeta*h_{eta-1} is at most M, but the chain that follows bounds the sum by L* times the norm of u and then replaces that norm by M, which W does not give. Continuity of g, which Brouwer's theorem needs, is not among the assumptions either."
+    },
+    {
+      "quote": "Goodrich, C.S., Peterson, A.C.: Discrete Fractional Calculus. Springer, Berlin (2010)",
+      "where": "Reference 9, page 19",
+      "note": "The book exists but was published in 2015 (Springer, Cham); Crossref lists its chapters under 2015. Ten other references were looked up and all were found with the years given."
+    },
+    {
+      "quote": "Availability of data and materials",
+      "where": "Back matter, page 18",
+      "note": "The entry under this heading is Not applicable. There are no data, code or material links anywhere in the article to try; the article itself is open access and its PDF downloads from link.springer.com."
+    },
+    {
+      "quote": "Now, from discrete form (12), we have the numerical formula",
+      "where": "Section 4, page 11",
+      "note": "The line after formula (13) sets u(a) equal to zeta*Gamma(n+eta)/(Gamma(eta)Gamma(n+1)), which depends on n although a is a single point; the next display rewrites the same quantity as the n-dependent first term of y(n), which is the reading under which the formula reproduces Figure 1."
+    },
+    {
+      "quote": "However, to the best of our knowledge no work is available for Hilfer fractional diﬀerence operator in the delta fractional setting.",
+      "where": "Introduction, page 2",
+      "note": "Searches of Crossref, arXiv and Europe PMC for a Hilfer-type or interpolating fractional difference operator turned up nothing earlier than this article; the nabla counterparts are from 2021 onwards."
+    }
+  ],
+  "looked_at": "Read the published version in full (Springer PDF, 20 pages, all 49 references) and compared it with arXiv v3, which lacks Theorems 4.4 and 4.5. Recomputed in Python: Lemma 3.2 (i) to (iv) and Theorem 3.5 (agree to nine decimals), Lemma 3.3 and 3.4 (fail unless f(a) = 0), the 0.1974 bound, and formula (13) against both figures after extracting their plotted points from the rendered pages. Searched 8 distinctive sentences (Europe PMC open-access full text and Crossref; no matching text, but that coverage cannot prove originality in this field). Looked up 11 references; all exist. Crossref retraction check: none. Abdeljawad 2011 and Chen-Zhou 2013, two of the closest earlier papers, could not be downloaded (publisher blocks), so they were judged from their records and from this article's account of them.",
+  "agent": "claude-opus-5-5",
+  "date": "2027-01-01",
+  "picked": "chosen"
+}

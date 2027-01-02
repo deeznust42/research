@@ -1,0 +1,114 @@
+{
+  "paper": "W4378831093",
+  "check": "usefulness",
+  "result": "scored",
+  "summary": "Gives a built, laboratory-measured two-port tri-band MIMO antenna on a 16 x 28 x 1.6 mm FR-4 board for 3.5, 5.5 and 6.5 GHz, with 37 strip dimensions tabulated, isolation better than 15 dB from orthogonal placement alone, and measured patterns, gain, efficiency, ECC, DG, TARC and CCL. Missing: no impedance bandwidth is stated anywhere, the back-side L-shaped strip credited with the 6.5 GHz band carries no dimensions, and the repeated \"entire operating band\" claims for gain, efficiency and CCL hold inside the shaded bands but not at their edges.",
+  "tests": {
+    "new": {
+      "answer": "partly",
+      "why": "The closest cited papers already place two elements orthogonally for self-isolation in compact sub-6 GHz MIMO (Oliveira 2021, 10.1049/mia2.12057; Paiva 2022, 10.3390/electronics11131943), so the isolation and ECC were predictable, but a tri-band 16 x 28 mm board reaching 6.5 GHz adds something; an equally close earlier two-element multiband MIMO is not discussed."
+    },
+    "matters": {
+      "answer": "partly",
+      "why": "Designers of compact sub-6 GHz 5G, WLAN and WiFi-6 device antennas are a real audience and the seven 2018-2022 designs in Table 2 show the need, but the deliverable is one optimized layout whose matched bandwidths are never reported and whose back-side strip is not dimensioned, so there is little for them to act on."
+    },
+    "proven": {
+      "answer": "partly",
+      "why": "A built prototype measured in an anechoic chamber does support the three resonances and the diversity metrics, but the abstract calls 3.49 dBi a laboratory measurement while Figure 14's measured gain curve reads about 3.41 dB at 5.5 GHz and peaks near 3.50 dB at 6.5 GHz, and the repeated \"entire operating band\" claims hold only inside the shaded bands."
+    },
+    "open": {
+      "answer": "partly",
+      "why": "There are no data, code or model files, only \"All the data is available in this study\", yet Table 1 gives 37 dimensions and Figures 1 and 5 give the geometry, so the top side could be rebuilt with effort; the back-side flipped L-shaped strip credited with the 6.5 GHz bandwidth has no dimensions anywhere."
+    },
+    "clean": {
+      "answer": "partly",
+      "why": "Recomputing DG from ECC with Equation (2) matches Figure 15, TARC stays below -10 dB across the shaded bands, all seven Table 2 comparison claims check out, 23 of 24 references were found and there is no retraction; the slips are a measured CCL near 0.62 bits/s/Hz at 3.60 GHz against \"below 0.4\", and a 4 x 4 correlation matrix printed for a two-port antenna."
+    }
+  },
+  "evidence": [
+    {
+      "quote": "The two-element MIMO multiband antenna was miniaturized to 16",
+      "where": "Abstract, page 1",
+      "note": "The main claim: a 16 x 28 x 1.6 mm two-port board covering 3.50, 5.50 and 6.50 GHz. The photograph in Figure 7 is held against a millimetre rule and the board spans about 28 mm, which agrees."
+    },
+    {
+      "quote": "High isolation (>15 dB) was attained with thorough testing without employing a decoupling scheme in the design.",
+      "where": "Abstract, page 1",
+      "note": "Supported. Reading Figure 10 against its axis ticks, the worst isolation inside the shaded 3.4-3.6 GHz band is about -15.7 dB, and it is below -19 dB in the 5 GHz and 6-7 GHz bands."
+    },
+    {
+      "quote": "Laboratory measurements resulted in a peak gain of 3.49 dBi and an efficiency of around 80% in the entire operating band.",
+      "where": "Abstract, page 1",
+      "note": "Figure 14 plots four curves. Reading them against the 0.5 dB ticks, the simulated gain is 2.24 at 3.5 GHz, 3.49 at 5.5 GHz and 3.41 at 6.5 GHz, while the measured gain is about 2.33, 3.41 and 3.50. The three quoted numbers are the simulated ones."
+    },
+    {
+      "quote": "The peak gain of around 3.49 dBi occurred at 5.5 GHz, while gain values of 2.24 dBi at 3.50 GHz and 3.41 dBi at 6.50 GHz were recorded.",
+      "where": "Section 4, page 12",
+      "note": "Same three numbers. By the measured curve in Figure 14 the highest measured gain is at 6.5 GHz, not 5.5 GHz."
+    },
+    {
+      "quote": "the CCL was below 0.4 bits/s/Hz in the entire operating band",
+      "where": "Abstract, page 1",
+      "note": "In Figure 17, read against the 0.1 bits/s/Hz gridlines, the measured curve is about 0.62 bits/s/Hz at 3.60 GHz, inside the shaded 3.4-3.6 GHz band, and above 0.4 from about 3.56 GHz. It is also above 0.4 at the edges of the other two shaded bands."
+    },
+    {
+      "quote": "the simulation and measured results of channel capacity loss were below 0.4 bits/s/Hz in the operating frequency bands",
+      "where": "Section 4, page 14",
+      "note": "Repeats the same claim. Inside the shaded bands the curves are 0.08-0.15 in the middle and cross 0.4 near the edges."
+    },
+    {
+      "quote": "It is evident in Figure 16 that TARC was below -10 dB in all the bands of operation.",
+      "where": "Section 4, page 13",
+      "note": "Checks out. Sampling the curve in Figure 16 every 4 pixels against the ticks gives a worst TARC of -12.0 dB in the 3.4-3.6 GHz band, -12.6 dB at the top of the 5 GHz band and -14.7 dB across 6-7 GHz."
+    },
+    {
+      "quote": "In Figure 15, it is notable that the value of the envelope correlation coefficient was below 0.04",
+      "where": "Section 4, page 13",
+      "note": "Checks out and the two curves agree with Equation (2): ECC 0.027 gives DG 9.864, ECC 0.039 gives DG 9.803, ECC 0.002 gives DG 9.990, and Figure 15 reads 9.86, 9.80 and 9.99 at those points."
+    },
+    {
+      "quote": "The observed radiation efficiency was higher than 80% throughout the operating band.",
+      "where": "Section 4, page 12",
+      "note": "Holds inside the bands (84-87%) but not at the left edge: at 3.40 GHz, the start of the shaded band, Figure 14 reads about 77% simulated and about 80% measured."
+    },
+    {
+      "quote": "an impedance bandwidth below -10 dB was achieved for 3.50 GHz, 5.50 GHz, and 6.50 GHz frequency bands",
+      "where": "Section 2, page 4",
+      "note": "True at those three frequencies. No numeric bandwidth is given here or anywhere else; reading Figure 4 against its ticks, the measured curve is about -8.1 dB at 3.40 GHz and about -6.3 dB at 6.00 GHz, both inside the shaded bands."
+    },
+    {
+      "quote": "higher gain than all those reported in the literature in the table",
+      "where": "Section 4, page 14",
+      "note": "Checks out against Table 2: 1.5-2.9, 2, 2, 2, 2.6, 2.5 and 3 dBi for [3] to [9] against 3.49 dBi. The claims about isolation, ECC, efficiency and size in the same sentence also match Table 2's own entries, including the size sums 48x48x1.6=3687, 25x25x1.57=981 and 16x28x1.6=717 cubic mm."
+    },
+    {
+      "quote": "The CCL of the proposed MIMO antenna was measured using Equation",
+      "where": "Section 4, page 13",
+      "note": "The matrix printed under that equation runs from alpha(1,1) to alpha(4,4), a 4 x 4 correlation matrix, although this antenna has two ports and needs a 2 x 2 one. The source given for the equation is the group's own four-element antenna paper, where 4 x 4 is right. Read on the rendered page 13."
+    },
+    {
+      "quote": "On the back side of the substrate, there was a partial ground structure and a flipped L-shaped strip, which provided a wide impedance bandwidth for the 6.5 GHz frequency.",
+      "where": "Section 2, page 3",
+      "note": "Figure 1b labels only GL and GW. The flipped L-shaped strip itself carries no label in Figure 1b and no matching row in Table 1, so its length, width and position are not given."
+    },
+    {
+      "quote": "Data Availability Statement: All the data is available in this study.",
+      "where": "Back matter, page 15",
+      "note": "No repository, no model file and no measured S-parameter file. Everything reusable is Table 1 and the geometry figures."
+    },
+    {
+      "quote": "The best possible alternative for this problem is to place the second element in a different orientation.",
+      "where": "Section 3, page 7",
+      "note": "The isolation mechanism. The same orthogonal, self-isolated arrangement is used in the cited [3], [5], [6] and [7], which is why this counts against new rather than against clean."
+    },
+    {
+      "quote": "indicating that the presented antenna is suitable for 5G, WLAN, and WiFi-6 applications",
+      "where": "Section 5, page 15",
+      "note": "Broader than what is shown. Reading Figure 10 against its ticks, the measured reflection coefficient of the two-element antenna is about -5.8 dB at 3.60 GHz, -7.2 dB at 5.70 GHz, -7.2 dB at 6.00 GHz and -7.8 dB at 7.00 GHz, all inside the bands the paper shades."
+    }
+  ],
+  "looked_at": "Full 16-page text, all 17 figures, both tables and the equations, read from the PDF and from pages rendered at 400-600 dpi. Figures 4, 10, 14, 15, 16 and 17 were digitised pixel by pixel against their own axis ticks to read gain, efficiency, S-parameters, ECC, DG, TARC and CCL; DG was recomputed from ECC with Equation (2) in Python. Table 2's seven comparison claims and its size products were recomputed. All 24 references were looked up; 23 were found in Crossref by title or DOI and reference [1], an ACES Journal 2019 paper that the reference list itself gives without a DOI, was not found there, which for that journal and year is expected. Retraction checked in Crossref and Europe PMC: none. Eight distinctive sentences were searched; the only full-text hits were this paper itself, and since Europe PMC indexes open-access full text only, that is not proof the wording is original. Three related earlier papers were searched out and compared. There is no data or code link to try; the publisher's PDF link and the DOI both answer 403 to a command-line request, but the open-access PDF itself is in hand. No web search was used.",
+  "agent": "claude-opus-5-5",
+  "date": "2027-01-01",
+  "picked": "chosen"
+}

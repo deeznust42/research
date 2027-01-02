@@ -1,0 +1,125 @@
+{
+  "paper": "W3207469092",
+  "check": "usefulness",
+  "result": "scored",
+  "summary": "Gives a usable recipe: a response-surface study of 16 lab mixes of silica fume and shredded face-mask fibre in one fat clay, with the full design matrix and four fitted equations printed, ending at an optimum of 7.9% SF and 1.2% FM. The models reproduce the data when refitted. Missing: the admixture itself came from the same authors' earlier paper, so only the optimisation is added; unused masks were tested, not waste; the raw data is on request; and several printed numbers disagree with the tables they come from.",
+  "tests": {
+    "new": {
+      "answer": "partly",
+      "why": "The same authors' Sci Total Environ 2021 paper (10.1016/j.scitotenv.2021.148746) already proposed and tested this silica-fume-plus-face-mask admixture on fat clay, and Gullu and Fedakar 2017 already applied response surface methodology to fibre-plus-ash soil stabilisers, so what is added is a known method over a published mixture, giving an optimum that was not known before."
+    },
+    "matters": {
+      "answer": "partly",
+      "why": "Road subgrade designers working in fat-clay areas are a plausible audience and the face-mask waste problem is well documented in the cited literature, but the paper names only 'the practitioners', and one soil, one curing time and unused masks cannot yet change what those practitioners do, as the paper itself concedes when it says disinfection protocols still need to be established."
+    },
+    "proven": {
+      "answer": "partly",
+      "why": "The four models do fit the reported runs (refitting Table 4 gives R-squared 0.996, 0.968, 0.898 and 0.992 against the paper's 0.99, 0.96, 0.899 and 0.99) and the optimum was re-tested, but the abstract says 'face mask waste' while unused masks were tested, the six centre-point runs carry identical values so repeatability is unknown, and the IB validation error exceeds what Eq. 9 gives."
+    },
+    "open": {
+      "answer": "partly",
+      "why": "There is no data or code link and the statement is 'available from the corresponding author on reasonable request', but the complete 16-run design and all four responses are printed in Table 4, the four models are printed as Eqs. 8 to 11, and the tests follow named ASTM standards, so the study can be rebuilt with effort while the stress-strain records behind it cannot be obtained today."
+    },
+    "clean": {
+      "answer": "partly",
+      "why": "The main result stands and 14 of 15 references looked up exist, but several secondary numbers do not agree with their own tables: the three grain-size fractions in Table 1 add to 110%, the text gives silica fume as 96% SiO2 where Table 2 gives 92%, the CBR mean in Table 5 does not match Table 4, and two of the four error percentages in Table 6 cannot be reproduced from the values beside them."
+    }
+  },
+  "evidence": [
+    {
+      "quote": "An ABA having 7.9% SF and 1.2% FM is observed to provide the highest strength and ductility for multiple applications",
+      "where": "Abstract, page 1",
+      "note": "The main claim. Refitting Table 4 in Python reproduces Eqs. 8 to 11 and their reported R-squared, and Table 6 shows the optimum was re-tested, so the modelling itself holds."
+    },
+    {
+      "quote": "The current study for the first time employs the RSM to determine the optimized mix design of SF and FM to propose a reasonable FM waste-based ABA for the balanced amelioration of the mechanical characteristics of fat clay.",
+      "where": "Introduction, final paragraph, page 3",
+      "note": "The admixture is not new here: it was introduced in the same authors' cited Sci Total Environ 2021 paper, whose abstract states the composite binary admixture 'not only improves the strength characteristics more than SF but also regulates the ductility and deformability of treated soil'. The optimisation is the addition.",
+      "source_url": "https://www.ebi.ac.uk/europepmc/webservices/rest/search?format=json&resultType=core&query=DOI:%2210.1016/j.scitotenv.2021.148746%22",
+      "source_quote": "a novel soil treatment method is proposed for the improvement of mechanical characteristics of fat clay by using FM as fiber reinforcement and silica fume (SF) as the cementitious agent in the form of a composite binary admixture (CBA)"
+    },
+    {
+      "quote": "Due to COVID-19 restriction, unused FMs were utilized in the current study.",
+      "where": "Materials and methods, Material characterization, page 4",
+      "note": "The title and abstract say 'COVID-19 face mask waste fibers', and the abstract claims the scheme would 'clean 43 Mg of FM waste', but no disinfected waste mask was tested. The paper states this openly."
+    },
+    {
+      "quote": "Clay content (%) 66 Silt content (%) 33 Sand content (%) 11",
+      "where": "Table 1, page 4",
+      "note": "66 + 33 + 11 = 110, and grain-size fractions of one soil must total 100. Most likely a typo in the sand figure; the CH classification and the rest of the study do not depend on it."
+    },
+    {
+      "quote": "The chemical analysis of SF showed that SF used in this study was predominantly composed of SiO2 (around 96%) followed by Cao and Na2O (Table 2).",
+      "where": "Materials and methods, Material characterization, page 4",
+      "note": "Table 2 gives silica fume as 92% SiO2, not 96%. Summing the Table 2 silica fume column gives 1.5 + 92 + 0.6 + 0.5 + 0.41 + 3.1 + 0.5 + 0.75 + 0.35 = 99.71, so 92 is the self-consistent figure and the 96% in the text is the one that is off."
+    },
+    {
+      "quote": "Silicon dioxide (SiO2) 46.8 92",
+      "where": "Table 2, page 4",
+      "note": "The table row the sentence above disagrees with: soil 46.8%, silica fume 92%."
+    },
+    {
+      "quote": "Error (%) - - 3.7 8.0 4.5 2.0",
+      "where": "Table 6, page 11",
+      "note": "From the same table, predicted qu 2481.2 against experimental 2380.0 is 101.2 kPa, which is 4.08% of the predicted value and 4.25% of the experimental one, not 3.7%; predicted ID 0.95 against experimental 0.97 is 2.1%, not 4.5%. Allowing for rounding of the printed two-decimal values the widest possible ID error is 3.17%. The CBR error of 2.0% and the IB error of 8.0% do check out."
+    },
+    {
+      "quote": "Predicted 7.9 1.2 2481.2 0.50 0.95 50.0 0.88",
+      "where": "Table 6, page 11",
+      "note": "Eq. 9 with SF = 7.9% and FM = 1.2% (coded A = -0.0125, B = 1) gives IB = 0.7 + 0.63(-0.0125) - 0.14 - 0.1(-0.0125) = 0.553, not the 0.50 printed here. Rounding of the printed coefficients cannot close a gap that size, so against Eq. 9 the experimental 0.45 is about 19% below the model rather than 8%."
+    },
+    {
+      "quote": "it was observed that the developed models can reasonably predict different responses with a fringe error (maximum error ≤ 8%).",
+      "where": "Results and discussions, Validation of ABA mix design, page 11",
+      "note": "The claim survives only for the Table 6 figures as printed and only at the favourable end of rounding; recomputing from Eq. 9 instead puts the brittleness-index error near 19%."
+    },
+    {
+      "quote": "Equation 11 0.99 0.99 0.81 47.9 1.77 40.86",
+      "where": "Table 5, page 10",
+      "note": "The CBR values in Table 4 average 670.7 / 16 = 41.92, not the 40.86 printed here. The other three response means in Table 5 match Table 4 exactly: qu 2021.975 against 2021.9, IB 0.7256 against 0.725, ID 0.8619 against 0.86."
+    },
+    {
+      "quote": "2 8 0.6 2121 0.71 0.91 43.1",
+      "where": "Table 4, page 6",
+      "note": "Runs 2, 3, 5, 7, 10 and 11 are the centre point and all six carry exactly the same qu, IB, ID and CBR. Identical replicates leave no pure-error estimate, so repeatability of the measurements cannot be judged from the paper."
+    },
+    {
+      "quote": "Fourteen experiments were designed with 6 central points and 8 axial points using FCCCD constraints.",
+      "where": "Materials and methods, Design of experiment, page 5",
+      "note": "Table 4 shows 6 centre points, 4 factorial corners (0,0), (0,1.2), (16,0), (16,1.2) and 4 axial points (0,0.6), (16,0.6), (8,0), (8,1.2). The 8 non-centre runs are not all axial, but the design itself is a correct two-factor face-centred composite."
+    },
+    {
+      "quote": "A good agreement along the 45° line was observed between actual and predicted IB values using Eq. 8",
+      "where": "Results and discussions, ABA mix design effect on IB, page 8",
+      "note": "Eq. 8 is the qu model; the brittleness-index model is Eq. 9. A cross-reference slip only."
+    },
+    {
+      "quote": "The datasets used and/or analyzed during the current study are available from the corresponding author on reasonable request.",
+      "where": "Data availability, page 14",
+      "note": "No data or code link anywhere in the paper. Table 4 does print all 16 runs and all four responses, and Eqs. 8 to 11 are given in full, so the fitted analysis can be reproduced; the stress-strain and CBR records cannot."
+    },
+    {
+      "quote": "using an optimized ABA mix design for a 1 km two-lane road, to stabilize 0.25 m thick and 18.5 kN/m3 of subgrade soil, 43 Mg and 281 Mg of FM and SF waste could be utilized, respectively",
+      "where": "Cleaning aspects, page 12",
+      "note": "These recompute cleanly: 43 / 0.012 = 3583 Mg and 281 / 0.079 = 3557 Mg of soil agree, 3557 x 0.10 = 356 Mg matches the cement figure given, and 79,032 kg C / 356 Mg = 222 kg C, 42,720 kWh / 356 = 120 kWh and 1174.8 GJ / 356 = 3.3 GJ per Mg of cement are all ordinary values for clinker."
+    },
+    {
+      "quote": "Rehman Z, Luo F, Wang T, Zhang G. Large-scale test study on the three-dimensional behavior of the gravel–concrete interface of a CFR dam. Int J Geomech. 2020;26(6):04020046.",
+      "where": "References, page 15",
+      "note": "The article exists at the DOI given but in volume 20, not volume 26. A wrong volume number.",
+      "source_url": "https://api.crossref.org/works/10.1061/(ASCE)GM.1943-5622.0001701",
+      "source_quote": "\"volume\":\"20\""
+    },
+    {
+      "quote": "Shehzad A, Khan AH, Rehman ZU. Characteristics of low plastic clay contaminated by industrial effluents. Int J Adv Struct Eng. 2015;4(3):138–147.",
+      "where": "References, page 15",
+      "note": "The only one of the 15 references looked up that Crossref does not return; the volume and year also sit oddly together for that journal. Local and lightly indexed journals often are not in Crossref, so this is not counted as missing.",
+      "source_url": "https://api.crossref.org/works?rows=4&query.bibliographic=Characteristics+of+low+plastic+clay+contaminated+by+industrial+effluents",
+      "source_quote": "No match found"
+    }
+  ],
+  "looked_at": "Full text, all six tables, both figure-equation sets and the reference list, read from the PMC JATS XML (PMC8520096) because the Springer PDF link returns a browser challenge page. Refitted all four models in Python from Table 4 and recomputed R-squared, response means, Table 5 sums of squares against F values, the Table 6 prediction errors, the Table 1 and Table 2 column sums, and the 1 km road mass, CO2 and energy figures. Eight distinctive sentences searched as exact phrases in Europe PMC open-access full text and Crossref: every hit was this paper itself. Fifteen references looked up in Crossref (14 found, one local-journal item not indexed) and a retraction check on the DOI (no update-to, PMC is-retracted no). Three closest prior papers identified and the authors' own 2021 Sci Total Environ abstract read in full. Tried the data statement (on request, no link) and the two URL references with curl: both are unreachable today. Limits: Europe PMC holds open-access full text only, so the phrase searches cannot show a passage is original; OpenAlex was not available; no web search was used; figures were read only as captions and the text describing them, since the XML carries no figure images.",
+  "agent": "claude-opus-5-5",
+  "date": "2027-01-01",
+  "picked": "chosen"
+}

@@ -1,0 +1,91 @@
+{
+  "paper": "W2908259400",
+  "check": "usefulness",
+  "result": "scored",
+  "summary": "Gives a distributed multi-agent Q-learning scheme in which each D2D user picks one of 15 uplink resource blocks on its own, simulated in a four-tier PPP HetNet, with fairness, per-device memory (1.757 KB) and decision-time numbers. It extends the authors' own two-tier conference paper. Everything rests on MATLAB simulation against two baselines the authors reimplemented; no code or data, no convergence curve and no optimal benchmark behind the claimed optimality, and the stated RB bandwidth does not fit the 30 MHz system bandwidth in Table 4.",
+  "tests": {
+    "new": {
+      "answer": "partly",
+      "why": "The closest earlier work is the authors' own CAMAD 2018 paper [19], the same scheme in two tiers, and AlQerm and Shihada's online learning [14], [26]; the four-tier and density sweeps and the fairness, memory and decision-time numbers do tell you something, but the mechanism is unchanged and earlier distributed Q-learning for interference control (Galindo-Serrano and Giupponi, 2010) is not cited."
+    },
+    "matters": {
+      "answer": "partly",
+      "why": "The plausible audience is 5G HetNet resource-allocation research and device-side radio resource management, and the per-device memory and decision-time figures are the kind an implementer would use, but no operator, standards group or deployment is shown to need this result, and nobody is shown who would act differently."
+    },
+    "proven": {
+      "answer": "partly",
+      "why": "What the figures support is narrower than what is claimed: Figures 5 to 9 do show the scheme ahead of DRC and Joint-RALA as the authors reimplemented them, but the paper claims optimality with no optimal or exhaustive-search benchmark, shows no convergence curve and no spread over the 10000 runs, and the abstract's no effect on coverage is in fact a small measured reduction."
+    },
+    "open": {
+      "answer": "partly",
+      "why": "No code, data or link is offered anywhere; Table 3's pseudo-code and Table 4's parameters make an approximate rebuild possible, but the cellular SINR threshold, the D2D pair radius and the exploration schedule (listed only as Dynamic) have no values, and the two comparison schemes were reimplemented by the authors and not released."
+    },
+    "clean": {
+      "answer": "partly",
+      "why": "The memory figure, the tier density relations and throughput against spectral efficiency all recalculate correctly, eleven references exist and there is no retraction; but 15 resource blocks of the stated 2160 KHz come to 32.4 MHz against the 30 MHz system bandwidth in Table 4, and Figure 9's cellular outage does not line up with Figure 10's coverage at Figure 8's 4 dB threshold."
+    }
+  },
+  "evidence": [
+    {
+      "quote": "The proposed scheme enables the D2D users to achieve higher throughput and SE, higher signal-to-interference-plus-noise ratio and low outage ratio for cellular users, and better computational time efficiency",
+      "where": "Abstract, page 1",
+      "note": "The main claim. Everything behind it is MATLAB simulation against two schemes the authors reimplemented."
+    },
+    {
+      "quote": "each resource block has 12 sub-carriers having bandwidth of 180 KHz each. Therefore, each RB has a bandwidth of 12 × 180 = 2160 KHz available",
+      "where": "Section V, page 8",
+      "note": "15 x 2160 KHz = 32400 KHz, more than the 30 MHz listed as Bandwidth of System in Table 4 (read on the rendered page). For comparison, an LTE resource block is 12 sub-carriers of 15 kHz = 180 kHz in total."
+    },
+    {
+      "quote": "The performance of proposed scheme is compared with other schemes to show its optimality in terms of Throughput, Spectral Efficiency, Mean SINR of cellular users, Outage ratios Coverage of the network and Computation time.",
+      "where": "Section VI, page 11",
+      "note": "The only comparisons are DRC [5] and Joint-RALA [27]. There is no optimal allocation, exhaustive search or upper bound anywhere, so optimality is not measured."
+    },
+    {
+      "quote": "are separately implemented in MATLAB under identical circumstances in terms of users and network",
+      "where": "Section V, page 8",
+      "note": "Both baselines are the authors' own reimplementations and neither is released, so the gap in Figures 5, 6, 13 cannot be checked by anyone else."
+    },
+    {
+      "quote": "it achieves better outage ratio compared to other schemes as shown in Figure 9",
+      "where": "Section V-B, page 9",
+      "note": "Figure 9 puts cellular outage at about 0.14 with no D2D users and about 0.18 for this scheme with 50, while Figure 10 at the 4 dB threshold marked in Figure 8 gives coverage of about 0.5 for the same network, i.e. outage near 0.5 (both read on the rendered page). No value for the cellular SINR threshold is given in Table 4, so the two cannot be reconciled from the paper."
+    },
+    {
+      "quote": "performs well in the dense multi-tier HetNets without affecting network coverage",
+      "where": "Abstract, page 1",
+      "note": "Figures 10 to 12 do show a reduction in coverage when 50 D2D users share the spectrum; the body calls it minimum reduction, which is the more careful wording."
+    },
+    {
+      "quote": "In our previous work [19], we proposed a learning based autonomous spectrum allocation scheme for two-tier HetNets",
+      "where": "Section I-B, page 3",
+      "note": "The extension is disclosed. The earlier conference paper describes the same distributed learning scheme, so what is added here is the extra tiers and the fairness, memory, decision-time and density analyses.",
+      "source_url": "https://doi.org/10.1109/CAMAD.2018.8514983",
+      "source_quote": "we present a distributed learning based spectrum allocation scheme in which D2D users learn the environment and autonomously select spectrum resources"
+    },
+    {
+      "quote": "The learning agents rely on their locally observed environment conditions to define their state at a particular time slot t because of no cooperation among themselves.",
+      "where": "Section IV-1, page 7",
+      "note": "The state in (14) is the agent's own index and the resource block it just chose, so it carries no measurement of the environment and the next state follows from the action alone."
+    },
+    {
+      "quote": "We simulated the proposed scheme using Monte Carlo technique comprising of 10000 simulation runs.",
+      "where": "Section V, page 8",
+      "note": "No spread, confidence interval or convergence curve is reported over these runs, and the simulation code is not shared."
+    },
+    {
+      "quote": "the memory space required for our scheme is 1800 bytes = 1.757 KB",
+      "where": "Section V-E, page 10",
+      "note": "15 states x 15 actions x 8 bytes = 1800 bytes, and 1800 / 1024 = 1.7578 KB. Both correct."
+    },
+    {
+      "quote": "A user-centric distributive decision making is proposed to shed off the processing load of base stations for resource allocation decisions.",
+      "where": "Section I-B, page 4",
+      "note": "This is the stated benefit and the closest the paper comes to naming who needs the result; no operator, deployment or standards need is documented."
+    }
+  ],
+  "looked_at": "Full text of all 13 pages, with Tables 2, 3 and 4 and Figures 4 to 15 read on pages rendered at 120 and 300 dpi because they are images in the PDF. Recalculated the resource block and system bandwidth, per-user throughput against the spectral efficiency bars and the CDF, the Q-table memory figure, the tier density relations and the mean SINR implied by the coverage CCDF. Eight distinctive sentences searched in Europe PMC full text and Crossref, no matches, which is not proof of originality since Europe PMC indexes open-access full text only. Eleven references looked up; all exist, one (European Wireless 2017) only through a single web search because it is not in Crossref. Crossref update-to retraction check: none. There is no data or code link to try; the one reference URL, the NGMN white paper, returns 404. OpenAlex was not used.",
+  "agent": "claude-opus-5-5",
+  "date": "2027-01-01",
+  "picked": "chosen"
+}

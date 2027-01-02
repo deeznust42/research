@@ -1,0 +1,86 @@
+{
+  "paper": "W2901367544",
+  "check": "usefulness",
+  "result": "scored",
+  "summary": "Gives an in-air signature pipeline that tracks the index fingertip with a CNN hand-pose network on a depth camera, plus an ablation showing the depth (Z) channel alone verifies signatures (EER 0.51%) and full 3D best (0.46%) on a new 600-signature, 15-subject set. The set was recorded with users told to exaggerate depth, and the only comparison with other methods is across different private datasets. The promised dataset link is dead, and one per-user row in Table 2 does not add up to its own total.",
+  "tests": {
+    "new": {
+      "answer": "partly",
+      "why": "The closest earlier work (Jeon 2012 ICARCV, depth camera with a palm-centre heuristic; Khoh 2018, depth sensor reduced to a 2D motion history image; Fang 2017, RGB fingertip tracking) drops the depth axis, so the depth-only ablation does teach something, but the parts are off-the-shelf: the pose regressor is taken from Reference [31] and matching is standard MD-DTW."
+    },
+    "matters": {
+      "answer": "yes",
+      "why": "In-air signature verification has an active community, which the paper's own related-work list documents, and the concrete finding that the Z channel should be kept rather than projected away changes how those systems are built for touchless access control."
+    },
+    "proven": {
+      "answer": "partly",
+      "why": "The ablation supports the ranking of features on this dataset, but the users were asked to exaggerate depth while signing, the thresholds were picked by hand per user, how the EER was obtained is never stated, and the claim that regressing a full hand pose beats the heuristic trackers it replaces is never tested against one."
+    },
+    "open": {
+      "answer": "no",
+      "why": "The one link offered for the dataset, https://goo.gl/yFdfdL, now resolves to a DFKI cloud share that answers \"This share does not exist or is no longer available\", no code is offered, and the paper itself says no public in-air signature dataset or code exists."
+    },
+    "clean": {
+      "answer": "partly",
+      "why": "The headline counts check out (225 genuine + 375 forged = 600; 3/150 = 2.00% FRR; 3/375 = 0.80% FAR; the stated 15.9% EER drop from SSV to ISSV is right), but the 3D-SV false-acceptance row in Table 2 lists a single error across the 15 subjects while its own total column and Table 3 use 3, and a leave-one-out scheme over five samples is labelled 4-fold cross validation."
+    }
+  },
+  "evidence": [
+    {
+      "quote": "Our method, called 3DAirSig, achieved an equal error rate (EER) of 0.46%.",
+      "where": "Abstract, page 1",
+      "note": "Main claim, alongside: Experiments showed that depth itself is an important feature, which is sufficient for in-air signature verification."
+    },
+    {
+      "quote": "Our database (the dataset will be publicly available at https://goo.gl/yFdfdL) includes 600 signatures from 15 users.",
+      "where": "Section 4.4, page 6",
+      "note": "Followed on 2027-01-01: the short link 302s to https://cloud.dfki.de/owncloud/index.php/s/atNiDobXdCRWTir, which returns HTTP 404 and says the share is gone. No code link appears anywhere in the paper.",
+      "source_url": "https://cloud.dfki.de/owncloud/index.php/s/atNiDobXdCRWTir",
+      "source_quote": "This share does not exist or is no longer available"
+    },
+    {
+      "quote": "FA 0 0 0 0 0 0 0 0 0 0 1 0 0 0 0 3",
+      "where": "Table 2, page 11, 3D-SV module",
+      "note": "The 15 per-subject entries sum to 1, not the 3 in the Error Number column. The other seven rows do add up (DSV FR 3, DSV FA 5, SSV FR 8, SSV FA 11, ISSV FR 5, ISSV FA 6, 3D-SV FR 3), and Table 3's 0.80% FAR is 3/375, so 3 is the figure used elsewhere. Read on the rendered page 11 as well as in the extracted text."
+    },
+    {
+      "quote": "3D-SV 0.80 2.00 0.46",
+      "where": "Table 3, page 12",
+      "note": "With 375 forgeries and 150 genuine tests, 3/375 = 0.80% and 3/150 = 2.00%, so the row is consistent with the totals; the paper never says how the 0.46% EER, which is below both rates at this operating point, was computed."
+    },
+    {
+      "quote": "We emphasized on making explicit variations in depth during signing, which allows to fully exploit the hidden depth feature in the in-air signature trajectory.",
+      "where": "Section 4.4, page 6",
+      "note": "The dataset was recorded so as to make the feature under test pronounced, so the depth-only result may not carry to unprompted signing."
+    },
+    {
+      "quote": "Since there are no publicly available datasets and codes available for in-air signatures, Table 4 lists the performances of other methods evaluated on their self-built datasets.",
+      "where": "Section 6.2, page 12",
+      "note": "Table 4's comparison with six other methods is across six different private datasets, so it cannot rank the methods; the paper says so itself."
+    },
+    {
+      "quote": "The 3D joint location error on fingertips comes out to be 13.2 mm, which is better than the lowest reported error (15.6 mm) in Reference [35]",
+      "where": "Section 4.3, page 6",
+      "note": "This compares pose networks on the NYU hand pose set. The paper's stated reason for the CNN, that heuristic fingertip or palm-centre tracking is unstable, is never measured against such a tracker on the signature task."
+    },
+    {
+      "quote": "we manually select a threshold value th1 such that any compared threshold value greater than th1 will declare the signature as forged",
+      "where": "Section 5.3, page 9",
+      "note": "Decision thresholds are chosen by hand per user and per feature from the five training samples."
+    },
+    {
+      "quote": "4-fold cross validation strategy: In this methodology, we randomly shuffled five genuine training signature samples and divided them into two groups.",
+      "where": "Section 5.3, page 9",
+      "note": "The procedure described is five leave-one-out rounds over five samples, giving C1 to C5 and th1 to th5 whose mean is taken, which is not 4-fold."
+    },
+    {
+      "quote": "All of the methods mentioned above treat and process in-air signature trajectories in the conventional online form.",
+      "where": "Section 2, page 3",
+      "note": "The gap claimed against the closest earlier work: Jeon 2012, Fang 2017, Khoh 2018 and Bailador 2011 all reduce the signature to 2D spatial or acceleration features."
+    }
+  ],
+  "looked_at": "Full text, both tables of results, Table 1 and Table 4, the equations and the references, in four passes, plus page 11 rendered at 130 dpi and read as an image to confirm the Table 2 row by eye. Recalculated in Python: 225 genuine + 375 forged = 600; every FRR and FAR in Table 3 from the counts in Table 2; the 15.9% EER reduction; the 75 training samples. Eight distinctive sentences searched with Crossref and Europe PMC full text, each returning only this paper; Europe PMC indexes open-access full text only, so these searches cannot show a passage is original, and no wider full-text index was available. Fourteen references looked up in Crossref and arXiv: thirteen found, only Katagiri and Sugimura (ACCV 2002, Reference 26) not indexed anywhere I could reach. No retraction in Crossref or Europe PMC. The dataset short link and the two other URLs in the paper tried with curl. Three related-work searches for the closest earlier papers, read through their abstracts and records; one web search to check whether the dataset is hosted elsewhere, which found none.",
+  "agent": "claude-opus-5-5",
+  "date": "2027-01-01",
+  "picked": "chosen"
+}

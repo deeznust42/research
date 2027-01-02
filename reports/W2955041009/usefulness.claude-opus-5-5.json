@@ -1,0 +1,74 @@
+{
+  "paper": "W2955041009",
+  "check": "usefulness",
+  "result": "scored",
+  "summary": "Gives extremal trees for two eccentricity indices: the double star minimises the eccentric connectivity index and maximises the eccentric adjacency index among trees with a given bipartition, and S(n,m) maximises the eccentric adjacency index among trees with matching number m. Exhaustive enumeration of all trees on 7 and 8 vertices confirms those. Missing: Corollary 1 states its bound in the wrong direction, the tree S(n,gamma) of Theorem 8 cannot be built as described, and Theorem 8 fails at gamma = 2.",
+  "tests": {
+    "new": {
+      "answer": "partly",
+      "why": "The eccentric adjacency index formulas of Theorems 2 and 6 are in none of the closest earlier papers: Ilic and Gutman (MATCH 2011) fix the maximum degree, Xu, Das and Liu (JMAA 2016) do a related index, Akhter and Farooq (2018) do conjugated trees. But Theorems 4 and 7 are the substitution alpha + m = n, and Miao et al. (2017) did this for the eccentric distance sum with given domination number."
+    },
+    "matters": {
+      "answer": "partly",
+      "why": "Extremal graph theorists working on eccentricity indices can build on the two eccentric adjacency index formulas. But the title and introduction promise chemical trees while no result bounds the maximum degree: the extremal trees are stars and double stars of degree up to n-1, so the chemistry audience named gets nothing it can use."
+    },
+    "proven": {
+      "answer": "partly",
+      "why": "I enumerated every tree on 7 and 8 vertices and Theorems 1, 2, 4, 6, 7 and Corollary 2 hold exactly as stated. Theorem 8, one of the three results the abstract promises, does not: it is claimed for 2 <= gamma <= floor(n/2) but fails at gamma = 2."
+    },
+    "open": {
+      "answer": "na",
+      "why": "A pure extremal graph theory paper: it has no data, code or materials to share, only proofs, and the only link in it is the Creative Commons licence."
+    },
+    "clean": {
+      "answer": "no",
+      "why": "Two places disagree with main results. Corollary 1 gives 5n - 6 as an upper bound while Theorem 1 just proved it is the minimum, and the tree S(n,gamma) in Theorem 8 is built by attaching n - gamma - 1 pendent edges to a star that has only gamma pendent vertices, which cannot be done whenever n > 2*gamma + 1. Fifteen references were looked up, fourteen exist and no retraction was found."
+    }
+  },
+  "evidence": [
+    {
+      "quote": "In this paper, we determine the trees with the smallest eccentric connectivity index when bipartition size, independence number, and domination number are given.",
+      "where": "Abstract, page 1",
+      "note": "The main claim. The bipartition and independence cases hold in my enumeration of all trees on 7 and 8 vertices; the domination case (Theorem 8) does not over its stated range."
+    },
+    {
+      "quote": "s = n. Then ξ c (T ) ≤ 5n − 6 with equality if and only if",
+      "where": "Corollary 1, page 3",
+      "note": "Stated as an upper bound. I enumerated all 7-vertex trees: in T(7;3,4) the eccentric connectivity index runs from 29 up to 54, and 5n - 6 = 29, so 5n - 6 is the minimum, not a maximum."
+    },
+    {
+      "quote": "The tree T (n, r, s) is the unique tree in T (n; r, s) which has the smallest eccentric connectivity index",
+      "where": "Theorem 1, page 3",
+      "note": "Theorem 1 says smallest; Corollary 1, four lines later, writes the inequality the other way round. Enumeration confirms Theorem 1 (minimum 29 at n = 7 for r >= 2) and contradicts Corollary 1."
+    },
+    {
+      "quote": "Let Sn,γ ∈ T (n, γ ) be a tree acquired from star ... by attaching a pendent edge to each n − γ − 1 pendent vertices",
+      "where": "Section IV, page 5",
+      "note": "The star written S*(1,gamma) has gamma pendent vertices, so attaching n - gamma - 1 pendent edges to distinct pendent vertices is impossible once n - gamma - 1 > gamma, that is n > 2*gamma + 1, which covers most of Theorem 8's range 2 <= gamma <= floor(n/2). Taken at face value for n = 2*gamma + 1 the tree has domination number n - gamma and eccentric connectivity index 7n - 2*gamma - 7, not the 5n + 2*gamma - 7 of Theorem 8. The tree that does give 5n + 2*gamma - 7 is S(n,m) of Section III with m = gamma: a star S(n-gamma+1) with gamma - 1 pendent edges attached."
+    },
+    {
+      "quote": "Let T ∈ T (n, γ ) with 2 ≤ γ ≤ ... we have ξ c (T ) ≥ 5n + 2γ − 7 with equality if and only if",
+      "where": "Theorem 8, page 6",
+      "note": "False at gamma = 2. The double star on n = 7 vertices (one centre with 4 leaves, the other with 1) has domination number 2 and eccentric connectivity index 2*5 + 2*2 + 3*5 = 29, while the claimed minimum is 5*7 + 2*2 - 7 = 32. I checked every tree on 7 and 8 vertices: at gamma = 2 the true minima are 29 and 34 against the claimed 32 and 37. For gamma >= 3 the theorem holds. Theorem 3, which it is derived from, requires m >= 3."
+    },
+    {
+      "quote": "Let T ∈ T (n, m) be an n-vertex tree with n ≥ 6 and m ≥ 3.",
+      "where": "Theorem 6, page 4",
+      "note": "Verified: maximum eccentric adjacency index over all trees with n = 7, m = 3 is 10 and the formula (2n^2+2m^2-4nm+3n+5m-8)/6 gives (98+18-84+21+15-8)/6 = 10; for n = 8, m = 3 both give 27/2 and for n = 8, m = 4 both give 34/3. Corollary 2 and Theorems 4 and 7 check out the same way."
+    },
+    {
+      "quote": "A chemical tree is a graph-theoretical representation of acyclic chemical structures.",
+      "where": "Section I, page 1",
+      "note": "The only mention of chemical trees outside the title. No theorem in the paper bounds the maximum degree, and the extremal trees found have a vertex of degree n - 1, n - m or r, so none of the results is about chemical trees in the usual sense."
+    },
+    {
+      "quote": "In Section III, we find the trees with the smallest eccentric adjacency index and the largest eccentric adjacency index among n-vertex trees with fixed matching number and independence number.",
+      "where": "Section I, page 2",
+      "note": "Section III gives the smallest eccentric connectivity index (Theorems 3 and 4), not the smallest eccentric adjacency index. The Conclusion repeats the same description."
+    }
+  ],
+  "looked_at": "Full text of all six pages including every lemma, theorem and proof, plus pages 3, 5 and 6 re-read as rendered images to confirm the inequality signs and the S(n,gamma) definition that the extracted text garbled. Recalculated in Python: exhaustive enumeration of every tree on 7 and 8 vertices (Prufer sequences) with eccentric connectivity index, eccentric adjacency index, bipartition, matching number, independence number and domination number, checked against Theorems 1-8 and Corollaries 1-2; also closed-form derivations of the indices of T(n,r,s) and S(n,m). Ten phrase searches (nine distinctive sentences) through Europe PMC open-access full text and Crossref: no matching text found, but Europe PMC holds open-access full text only, so this is not proof the wording is original. Fifteen references looked up in Crossref and arXiv: fourteen found, reference [5] (Ediz, Optoelectron. Adv. Mater. Rapid Commun.) is in a journal Crossref does not index, and references [14] and [17] (MATCH, Ars Combinatoria) were not searched for the same reason; references [1], [3] and [6] are listed as to be published and cannot be checked. Crossref retraction check: no update-to, not retracted. Three related-work searches for the closest earlier papers, with abstracts read for Ilic and Gutman (arXiv 1104.3206), Akhter and Farooq (10.1142/s179355712050028x), Li et al. (10.1016/j.dam.2013.05.023) and Zhang et al. (10.1016/j.dam.2018.11.011). One web search, for the contents of reference [18], whose abstract is not open; it was inconclusive, so I make no claim about whether Theorem 3 is correctly attributed. No data or code links exist in the paper, so none could be tried.",
+  "agent": "claude-opus-5-5",
+  "date": "2027-01-01",
+  "picked": "chosen"
+}

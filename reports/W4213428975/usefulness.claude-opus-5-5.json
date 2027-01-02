@@ -1,0 +1,105 @@
+{
+  "paper": "W4213428975",
+  "check": "usefulness",
+  "result": "scored",
+  "summary": "Gives per-subject accuracies for a CNN pre-trained on 16 fNIRS subjects and fine-tuned on new subjects of a public n-back dataset; the tables, their averages and the paired t-test all recompute exactly. But the Discussion states the headline result as 96.5% and 24.5% where the abstract, Results and Conclusion state 97.83% and 25.58%, and the stated 60:20:20 split of 26 participants does not fit two tables of ten subjects each. The claimed savings in training time, recalibration time and data are never measured, and no code is shared.",
+  "tests": {
+    "new": {
+      "answer": "partly",
+      "why": "Earlier work already ran a pre-trained CNN on fNIRS (Yang and Hong 2021, J. Alzheimers Dis. 10.3233/JAD-201163) and a subject-independent fNIRS CNN to cut calibration (Kwon and Im 2021, Front. Hum. Neurosci. 10.3389/fnhum.2021.646915), neither cited, so the claim that no such study exists is too strong, but the measured gain on this public n-back set still tells a reader something."
+    },
+    "matters": {
+      "answer": "partly",
+      "why": "fNIRS BCI builders do face the 20-30 min per-session calibration the paper cites, but what is delivered is an epoch-matched accuracy gain on one dataset, with neither calibration time nor the amount of target data measured, so it is too narrow to change what they do."
+    },
+    "proven": {
+      "answer": "partly",
+      "why": "The accuracy comparison is carried by the per-subject tables and a paired t-test I could reproduce exactly (t = 17.87, two-tailed p = 2.44e-8, df = 9), but the abstract's further claims of reduced training time, recalibrating time, computational resources and insufficient training data are never measured: no timings are reported and the amount of target training data is never varied."
+    },
+    "open": {
+      "answer": "partly",
+      "why": "The source recording is the public TU Berlin n-back dataset, which still downloads today, but the paper gives no data or code link, no availability statement, and does not say how the CNN input was built from the 36 channels."
+    },
+    "clean": {
+      "answer": "no",
+      "why": "The Discussion gives the headline result as a maximum accuracy of 96.5% and a 24.5% advantage where the abstract, Results and Conclusion give 97.83% and 25.58%, and the participant split described in the Methodology cannot be reconciled with the ten subjects listed in each of Tables 1 and 2."
+    }
+  },
+  "evidence": [
+    {
+      "quote": "outperformed the traditional CNN model on averaged accuracy by 25.58% in the exact duration of training time, reducing the training time, recalibrating time, and computational resources",
+      "where": "Abstract, page 1",
+      "note": "This is the main claim. Averaging Tables 1 and 2 gives 94.52% and 68.95% at 60 epochs, and 94.52 - 68.947 = 25.573, so 25.58 is right. No training time, recalibration time or resource use is reported anywhere in the paper; only epoch counts are compared."
+    },
+    {
+      "quote": "The results confirmed that the proposed technique successfully transferred the learned knowledge and achieved the maximum accuracy of 96.5% with 20 epochs earlier than the conventional DNN method.",
+      "where": "Discussion, page 9 (read on the rendered page as well as in the text layer)",
+      "note": "The Results section on page 6 says instead: \"The results show that the proposed technique successfully transferred the learned knowledge and achieved the maximum accuracy of 97.83%\". 97.83% is the largest entry in Table 1 (Subject 10, epoch 60); no 96.5% appears in either table. The two places disagree on the headline number."
+    },
+    {
+      "quote": "The proposed transfer learning method also outperformed the averaged accuracy achieved using the learned CNN model over the traditional CNN model by 24.5% in the same duration of training time.",
+      "where": "Discussion, page 9",
+      "note": "The abstract, the Results and the Conclusion all give this same figure as 25.58%, for example \"the novel learned CNN model (94.52%) over the traditional CNN model (68.94%) by 25.58%\". My recomputation from the tables gives 25.573. 24.5% matches nothing in the paper."
+    },
+    {
+      "quote": "The available dataset of 26 participants is divided into three subsets with an approximately 60:20:20 ratio",
+      "where": "Methodology, page 5",
+      "note": "16 participants train the source model and \"the remaining ten subject data\" go into two groups, yet Table 1 lists ten control subjects and Table 2 lists ten baseline subjects: 16 + 10 + 10 = 36, more than 26. A 60:20:20 split of 26 is about 16:5:5, so each group should hold about five subjects, not ten. The paired t-test has df = 9, i.e. ten pairs."
+    },
+    {
+      "quote": "We evaluated these assumptions by placing the remaining ten subject data into two groups and named them as the baseline and control groups.",
+      "where": "Methodology, page 5",
+      "note": "Read with the two ten-row tables, the allocation of the 26 participants cannot be worked out from the paper."
+    },
+    {
+      "quote": "Second, transfer learning minimizes the need for a large amount of data needed for training deep learning models for the target domain.",
+      "where": "Conclusion, page 10",
+      "note": "Every control-group and baseline-group subject is trained on the same amount of data; only the number of epochs is varied (10 to 60). The amount of target training data is never changed, so this assumption is stated as a result but not tested."
+    },
+    {
+      "quote": "Despite being getting popular, to the best of the authors’ knowledge, there is no study on applying transfer learning in fNIRS-based BCI.",
+      "where": "Introduction, page 2",
+      "note": "Earlier fNIRS work using transfer learning with a pre-trained CNN is not cited.",
+      "source_url": "https://europepmc.org/article/MED/33579839",
+      "source_quote": "Moreover, feature representation- and classification-based transfer learning (TL) methods were applied to identify MCI from HC through the input of connectivity maps with 30 and 90 s duration."
+    },
+    {
+      "quote": "Supplemental correspondence learning depends on the manual meaning of turn works that catch correspondence between the source and target spaces. Viable rotate capacities should utilize highlights that happen as often as possible in the two areas and have significant prescient characteristics. Each turn work is transformed into a linear classifier using information from the source and target spaces. From these turn classifiers, correspondences between highlights are found, and an inactive component space is found out.",
+      "where": "Introduction, pages 2-3",
+      "note": "Matching text: this passage runs sentence for sentence parallel to the 2016 J. Big Data survey under its own heading \"Symmetric feature-based transfer learning\", with words exchanged (pivot functions / turn works, features / highlights, latent feature space / inactive component space). No run of 40 identical words remains. The survey is reference 54 of this paper but is not cited at this paragraph; the paragraph ends with a citation to reference 52, another transfer learning survey, which I could not retrieve.",
+      "source_url": "https://journalofbigdata.springeropen.com/articles/10.1186/s40537-016-0043-6",
+      "source_quote": "Structural correspondence learning depends on the manual definition of pivot functions that capture correspondence between the source and target domains. Effective pivot functions should use features that occur frequently in both domains and have good predictive qualities. Each pivot function is turned into a linear classifier using data from the source and target domains. From these pivot classifiers, correspondences between features are discovered and a latent feature space is learned."
+    },
+    {
+      "quote": "The different studies tried to address these challenges by exploiting various methods and algorithms while maintaining accuracy and information transfer rate (ITR) in a significant",
+      "where": "Introduction page 2, repeated in Findings page 6",
+      "note": "A paragraph of about 150 words from the Introduction is printed again inside the Findings section, between the results and the Discussion."
+    },
+    {
+      "quote": "The two-tailed P-value (2.443e−8) is less than 0.0001 with the degree of freedom (DOF) = 9",
+      "where": "Results, statistical analysis, page 6",
+      "note": "Checked: pairing the 60-epoch columns of Tables 1 and 2 gives a mean difference of 25.573 with sd 4.526, t = 17.869 against the reported t = 17.8723, and a two-tailed p of 2.443e-8 for t = 17.8723 with df = 9. The statistics reproduce."
+    },
+    {
+      "quote": "a convolutional neural network (CNN) was used to classify three mental workloads (MWL) classes",
+      "where": "Proposed convolutional neural network model, page 3",
+      "note": "The Methodology says the classes are \"the n-back classes (0,2,3-back and rest)\", four of them, and the final dense layer in the Fig. 3 model summary has output shape (None, 4) with 260 parameters, which is 64 x 4 + 4 (read on the rendered page 5). Four, not three."
+    },
+    {
+      "quote": "The fNIRS raw data were acquired and sampled at 10 Hz",
+      "where": "Data pre-processing, page 4",
+      "note": "The Dataset section on page 3 says \"at a sampling rate of 10.4 Hz\" for the same recording. A secondary number that is off."
+    },
+    {
+      "quote": "Soni, A. N. Application and analysis of transfer learning-survey. Int. J. Sci. Res. Eng. Dev. 1(2), 272–278 (2018).",
+      "where": "Reference 52, page 11",
+      "note": "Fourteen of the fifteen references I looked up are in Crossref with the stated titles and years. This one is not indexed and the journal's volume 1 issue 2 page returns 404, so I could not confirm or rule it out; local journals are often not indexed. The paper also names Prettenhofer's work in the Introduction with no entry for it in the reference list, and cites reference 39 (the Shin dataset paper) for \"An extension of CSP, proposed by Samek et al.\".",
+      "source_url": "https://api.crossref.org/works?query.bibliographic=Application+and+analysis+of+transfer+learning+survey+Soni",
+      "source_quote": "No match found"
+    }
+  ],
+  "looked_at": "All twelve pages of the full text, both tables, and the Fig. 3 model summary and the Discussion read on pages rendered with pdftoppm. Tables 1 and 2 re-averaged in Python, the paired t-test and its p-value recomputed, and the Fig. 3 layer shapes and parameter counts recomputed (total 1,393,732 checks out). Nine distinctive sentences searched in Europe PMC open-access full text and Crossref; fifteen references looked up, fourteen confirmed in Crossref; the Crossref retraction record checked (no update-to); four data and article links tried with curl, including the TU Berlin n-back dataset page, which returns 200 and still offers the 26-subject download; the 2016 J. Big Data transfer learning survey fetched and read side by side with the Introduction. Limits: Europe PMC holds open-access biomedical full text only, so the empty sentence searches are not proof that a passage is original, and the computer-science surveys this paper draws on are likely outside it; reference 52 could not be confirmed either way; no WebSearch calls were used.",
+  "agent": "claude-opus-5-5",
+  "date": "2027-01-01",
+  "picked": "chosen"
+}

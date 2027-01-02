@@ -1,0 +1,98 @@
+{
+  "paper": "W2556339139",
+  "check": "usefulness",
+  "result": "scored",
+  "summary": "Gives a raw-pixel MDLSTM+CTC recogniser for printed Urdu Nasta'liq and the best number then reported on the public UPTI benchmark, 98% character accuracy, backed by a held-out test, 5-fold cross validation, five random re-splits and a training-size ablation. The abstract widens this to 'unconstrained Urdu Nasta'liq printed text' although only the clean synthetic UPTI renderings were used, and the claim that accuracy reaches 99.82% once space errors are ignored does not fit the paper's own Table 1 and Fig. 10. No code, model or splits are shared.",
+  "tests": {
+    "new": {
+      "answer": "partly",
+      "why": "The closest earlier papers are Naz et al. (2015a), MDLSTM with CTC and statistical features on the same UPTI split at 94.97%, Ul-Hasan et al. (2013), BLSTM on raw pixels on UPTI at 94.85%, and Naz et al. (2016) in Neurocomputing. This is largely the cross of the first two, but halving the error and locating what is left in the space class still tells the reader something those three do not."
+    },
+    "matters": {
+      "answer": "yes",
+      "why": "The named group is people building Urdu Nasta'liq OCR, and the cited literature (Lehal 2012; Hussain and Ali 2015; Akram et al. 2014 on adapting Tesseract) documents that no working recogniser for this writing style existed. The result moves a shared public benchmark and points that field at word segmentation as the next bottleneck."
+    },
+    "proven": {
+      "answer": "partly",
+      "why": "The 98% holds up: a held-out test, 5-fold cross validation and five random re-splits all average 2.0% error, and the ablation reaches 2.4% on only 2500 training lines, ruling out the larger training share as the reason for the gap. But the abstract claims 'unconstrained Urdu Nasta'liq printed text' while only clean synthetic UPTI lines were used, and every baseline number is quoted, not re-run."
+    },
+    "open": {
+      "answer": "partly",
+      "why": "No code, trained model or split files are offered, the paper gives no URL for its data, and the splits are the authors' own rather than standard ones. But the dataset is the public UPTI benchmark, the cited RNNLIB page still serves rnnlib.tar.gz, and every network parameter is in Table 2, so the system could be rebuilt with effort."
+    },
+    "clean": {
+      "answer": "partly",
+      "why": "Table 1, the Table 5 averages and Table 4's training column add up, ten references all exist, eight sentences matched nothing elsewhere, and there is no retraction. Against that, the 99.82% figure cannot be squared with the paper's own Table 1 and Fig. 10, Table 4's validation column does not sum, the quoted spread is not a standard deviation, and three statements carry the wrong reference."
+    }
+  },
+  "evidence": [
+    {
+      "quote": "MDLSTM attained a recognition accuracy of 98% for the unconstrained Urdu Nasta'liq printed text, which significantly outperforms the state-of-the-art techniques",
+      "where": "Abstract, page 1",
+      "note": "The main claim. The 98% is measured only on the clean synthetic text-lines version of UPTI; the degraded text-line and ligature versions the paper itself lists were not used, and no scanned document was tested."
+    },
+    {
+      "quote": "The number of insertion and deletion errors for “space” are 304 and 279 respectively. If the errors related to spaces are ignored, the accuracy goes up to 99.82%.",
+      "where": "Results and discussion, page 12",
+      "note": "Table 1 gives the test set as 173,029 characters, so 2.0% error is about 3,461 errors, while 99.82% accuracy allows only about 311. The space errors in Fig. 10 are 304 + 279 = 583, and the 16 non-space confusions in the same figure already total 88+79+65+61+52+50+49+46+41+40+37+36+33+32+25+24 = 758, more than twice the 311 that could remain. Fig. 10 read on the rendered page 12 of the publisher PDF."
+    },
+    {
+      "quote": "Label error 0.85 1.83...Deletions 0.22 0.48...Insertions 0.150 0.22...Substitutions 0.480 1.21",
+      "where": "Table 4, page 11",
+      "note": "The validation column does not sum: 0.48 + 0.22 + 1.21 = 1.91, not the 1.83 given as label error. The training column sums exactly: 0.22 + 0.150 + 0.480 = 0.85."
+    },
+    {
+      "quote": "we got an average recognition rate...The low standard deviation again indicates the stability of the recognition algorithm.",
+      "where": "Results and discussion, page 14",
+      "note": "The figure quoted there is 98 +/- 0.25%. The standard deviation of the five repeated-random error rates in Table 5 (2.32, 1.36, 2.0, 2.03, 2.29) is 0.39 by the sample formula and 0.35 by the population one; 0.25 is their mean absolute deviation, 1.28/5."
+    },
+    {
+      "quote": "Repeated random sub-sampling validation | 2.32 | 1.36 | 2.0 | 2.03 | 2.29 | 2.0",
+      "where": "Table 5, page 14",
+      "note": "Both averages in Table 5 are right: 2.32+1.36+2.0+2.03+2.29 = 10.0, and 1.7+1.86+1.75+2.29+2.4 = 9.99, each 2.0 when divided by 5."
+    },
+    {
+      "quote": "we also mention the work of Morillot et al. (2013a). They presented a segmentation free OCR system for recognition of clean as well as degraded ligatures images of Urdu Nasta'liq.",
+      "where": "Related work, page 5",
+      "note": "Morillot et al. 2013a in the reference list is a baseline-correction paper evaluated on French handwriting, not an Urdu system. The Urdu work described matches Sabbour and Shafait (2013), which is also in the reference list.",
+      "source_url": "https://doi.org/10.1117/1.JEI.22.2.023028",
+      "source_quote": "Experiments conducted on a large publicly available database (Rimes), with a BLSTM (bidirectional long short-term memory) recurrent neural network recognition system, show that our baseline correction approach highly improves performance"
+    },
+    {
+      "quote": "In ICDAR-2015, Chherawala et al. (2013) presented a scale invariant Pashto ligature recognition system using MDLSTM and reported 99% recognition rate.",
+      "where": "Related work, page 4",
+      "note": "Chherawala et al. (2013) in the list is 'Feature design for offline Arabic handwriting recognition: handcrafted vs automated'. The Pashto MDLSTM paper is Ahmad et al. (2015), ICDAR 2015, which is also in the list; the year given also disagrees with the venue named.",
+      "source_url": "https://doi.org/10.1109/icdar.2015.7333931",
+      "source_quote": "Scale and rotation invariant OCR for Pashto cursive script using MDLSTM network"
+    },
+    {
+      "quote": "achieved the highest results (91.4%) in the ICDAR 2009 competition on IFN/ENIT dataset (Mozaffari et al. 2008)",
+      "where": "Related work, page 4",
+      "note": "The reference attached is 'IfN/Farsi-database: a database of Farsi handwritten city names', a different dataset from IFN/ENIT."
+    },
+    {
+      "quote": "The novelty of this work in general is the use of MDLSTM for the first time for the Urdu Nasta'liq script recognition",
+      "where": "Background, page 3",
+      "note": "The paper's own related work narrows this to raw pixels: 'statistical features extracted and fed to MDLSTM in Naz et al. (2015a)', and Table 6 lists that 2015 MDLSTM system on the same dataset."
+    },
+    {
+      "quote": "the experiments show that the error rate becomes stable from 2500 text-lines as there are insignificant changes in the error rate when the training set size is increased further to 5000 and 6800",
+      "where": "Results and discussion, page 13",
+      "note": "This answers the obvious objection to Table 6, where the compared BLSTM systems used 46% of the data for training against 68% here: 2500 lines is below 46% of 10,000 and already gives 2.4% error against the 5.15% and 11.06% quoted for those systems."
+    },
+    {
+      "quote": "As no standard splits are defined in the dataset, we defined our own splits for experiments.",
+      "where": "Database, page 6",
+      "note": "The splits are not published with the paper, and no data, code or model link is given anywhere in it. Of the links it does carry, sourceforge.net/projects/rnnl/ answered 200 and still offers rnnlib.tar.gz, jang.com.pk, abbyy.com and the Wikipedia page answered 200, while www.MeOCRe.com does not resolve and footnote 3 is not a usable URL."
+    },
+    {
+      "quote": "Train set | 6800 | 6,35,107",
+      "where": "Table 1, page 6",
+      "note": "Table 1 is consistent: 6800 + 1600 + 1600 = 10,000 lines matching the stated 68/16/16 split, and 635,107 + 162,513 + 173,029 = 970,649 characters, the total given. The label count also checks: 38 basic plus 4 extra characters plus SPACE plus blank = 44."
+    }
+  ],
+  "looked_at": "Full text read from the publisher PDF (16 pages) and the PMC JATS XML, all six tables, with Fig. 10 read on a rendered image of page 12. Thirteen numeric checks redone in Python (table totals, split percentages, error-component sums, both Table 5 averages, the quoted standard deviation, the space-error arithmetic, the claimed error reduction). Ten references looked up in Crossref by DOI or title, all found, plus four more checked for the mis-citations. Eight distinctive sentences searched in Europe PMC full text and Crossref: only this paper came back. Crossref retraction check: none. Seven links tried with curl. Three closest earlier papers identified and their records read, and one web search used to confirm the 94.97% reported by Naz et al. (2015a). Limits: Europe PMC indexes open-access full text only, so the sentence searches cannot rule out matching text in paywalled work, and I could not read the authors' own closely related 2015 and 2016 papers, which are behind paywalls; the UPTI dataset itself has no URL in the paper, so I could not download it or re-run anything.",
+  "agent": "claude-opus-5-5",
+  "date": "2027-01-01",
+  "picked": "chosen"
+}

@@ -1,0 +1,83 @@
+{
+  "paper": "W3162286397",
+  "check": "usefulness",
+  "result": "scored",
+  "summary": "Gives an extra Bayesian 'mutual distillation' term for incremental learning on chest X-rays, with an ablation across five public datasets showing it adds 5-9 accuracy points and beats TAKD, CRD and iCaRL on all five. Tables 1-4 agree cell for cell. Missing: the claimed 'first attempt' is not first (continual learning on CXRs was published in 2020 and is not cited), the promised computational saving is never measured, scanner-independence is never tested on a held-out scanner, no code is released, and Eq. 4-5 are circular as written.",
+  "tests": {
+    "new": {
+      "answer": "partly",
+      "why": "The LMD term and its ablation are a real addition, but the 'first attempt' framing fails: Lenga et al., 'Continual Learning for Domain Adaptation in Chest X-ray Classification' (arXiv:2001.05922, 2020) and Zhang et al. (doi 10.1117/12.2581088, SPIE 2021, vendor-independent CXR) already did this and neither is cited; the rest is LwF/iCaRL-style distillation with one term added."
+    },
+    "matters": {
+      "answer": "partly",
+      "why": "Clinical screening of rare pathologies from few examples is a plausible need, but no named group or cited request is given, and Table 3 shows plain fine-tuning beating the proposed method on all five datasets by 5.40 to 13.93 percent, so no radiologist or vendor would act differently on this result today."
+    },
+    "proven": {
+      "answer": "partly",
+      "why": "The headline numbers (0.8405 accuracy, 0.8303 F1, beating three incremental baselines on all five datasets) are tested and the tables agree, but the abstract's 'significantly reducing the training and computational requirements' is never measured (no time, FLOPs or memory), scanner-independence is never tested on a held-out scanner, and results are single runs with no variance."
+    },
+    "open": {
+      "answer": "partly",
+      "why": "The one link in the paper, openi.nlm.nih.gov, returns HTTP 200, all five datasets are third-party public releases, and epochs, loss weights, tau, optimizer and hardware are given, but no code or model is released, the train/test splits and the order of incremental class additions are not stated, and Eq. 4-5 are written as identities."
+    },
+    "clean": {
+      "answer": "partly",
+      "why": "Small slips only: Table 3's Indiana MobileNet F1 of 0.6269 does not follow from its own TPR and PPV (2x0.6159x0.6072/1.2231 = 0.6115), and the 10.60% gap called 'accuracy' in Section 5.2 is the TPR gap, not the accuracy gap (8.17%). All 20 accuracy cells agree across Tables 1-4, 12 of 12 references exist, nine phrases found no matching text, no retraction."
+    }
+  },
+  "evidence": [
+    {
+      "quote": "We tested the proposed framework on five public CXR datasets containing different chest abnormalities, where it achieved an accuracy of 0.8405 and the F1 score of 0.8303, outperforming various state-of-the-art incremental learning schemes.",
+      "where": "Abstract, page 1",
+      "note": "Main claim. Table 4 does support it against TAKD, CRD and iCaRL on all five datasets; Table 1 error values are exactly 1 minus the Table 2/3 accuracies in all 20 cells."
+    },
+    {
+      "quote": "to the best of our knowledge, there is no incremental learning-driven image diagnostic framework (to date) that is specifically designed to screen pulmonary disorders from the CXRs",
+      "where": "Abstract, page 1",
+      "note": "Continual learning on chest X-rays across two CXR domains was published in January 2020 and is not cited.",
+      "source_url": "http://arxiv.org/abs/2001.05922",
+      "source_quote": "Especially in the context of chest X-ray classification, results have been reported which are on par, or even superior to experienced radiologists. ... we investigate techniques from the field of Continual Learning (CL) including Joint Training (JT), Elastic Weight Consolidation (EWC) and Learning Without Forgetting (LWF). Using the ChestX-ray14 and the MIMIC-CXR datasets, we demonstrate empirically that these methods ... mitigate effectively catastrophic forgetting for the source domain."
+    },
+    {
+      "quote": "This paper presents a first attempt towards utilizing incremental learning to periodically screen different pulmonary disorders from the CXRs irrespective of their scanner specifications.",
+      "where": "Section 2, contributions list, page 3",
+      "note": "Same point: earlier continual-learning-on-CXR work exists and is uncited."
+    },
+    {
+      "quote": "It also achieved a highly competitive performance compared to the conventional fine-tuning (transfer learning) approaches while significantly reducing the training and computational requirements.",
+      "where": "Abstract, page 1",
+      "note": "No training time, FLOPs, GPU-hours or memory figure appears anywhere in the paper; the only quantity reported is the fraction of training scans used."
+    },
+    {
+      "quote": "model only lags by 10.60% in terms of accuracy with the fine-tuning approach",
+      "where": "Section 5.2, page 10",
+      "note": "From Table 3, Indiana accuracy is 0.8405 against 0.9153 fine-tuning, a relative gap of (0.9153-0.8405)/0.9153 = 8.17%. 10.60% is the TPR gap: (0.9536-0.8526)/0.9536 = 10.59%. The MC, Shenzhen, JSRT and Zhang gaps in the text do match accuracy."
+    },
+    {
+      "quote": "0.6159 ... 0.6072 ... 0.6269",
+      "where": "Table 3, Indiana dataset, MobileNet column, page 9",
+      "note": "TPR 0.6159 and PPV 0.6072 give F1 = 2x0.6159x0.6072/(0.6159+0.6072) = 0.6115, not the 0.6269 printed. The other 24 F1 cells in Table 3 all match their own TPR and PPV to within 0.0001."
+    },
+    {
+      "quote": "Incrementally learned knowledge representations are generally non-mutually exclusive in nature",
+      "where": "Section 3.3.1, page 6",
+      "note": "Eq. 4 and Eq. 5 print the same expression p(lo(x), ln(y)|d = di) on the left and inside the sum on the right, so each reads as an identity rather than a marginalisation; read on the rendered page 6 of the PDF, so this is not a text-extraction artifact."
+    },
+    {
+      "quote": "S. Ryoo and H. J. Kim, “Activities Of The Korean Institute Of Tuberculosis,” Osong Public Health Research Perspect, 2014.",
+      "where": "Reference [42], page 15",
+      "note": "This reference exists (doi 10.1016/j.phrp.2014.10.007) but is cited throughout Section 4.1.3 as the source of the Shenzhen CXR dataset, which is released in reference [41], Jaeger et al., Quant Imaging Med Surg 2014.",
+      "source_url": "https://www.ebi.ac.uk/europepmc/webservices/rest/search?query=TITLE%3A%22Two%20public%20chest%20X-ray%20datasets%20for%20computer-aided%20screening%20of%20pulmonary%20diseases%22&format=json",
+      "source_quote": "Two public chest X-ray datasets for computer-aided screening of pulmonary diseases."
+    },
+    {
+      "quote": "It contains 662 CXR scans, from which 326 represent normal pathologies and 336 are tuberculosis affected.",
+      "where": "Section 4.1.3, page 7",
+      "note": "326 + 336 = 662, consistent. The MC (80 + 58 = 138), JSRT (100 + 54 = 154 nodule, + 93 = 247) and Zhang (1,349 + 3,883 = 5,232; 134 + 388 = 522) counts also all add up and match the original dataset releases."
+    }
+  ],
+  "looked_at": "Full text of the 15-page arXiv version including all four tables, both figures, the equations and all 46 references, plus page 6 rendered as an image to confirm Eq. 4-8 are not garbled. Recomputed in Python: all 25 F1 cells in Table 3 from their TPR and PPV (24 match, 1 does not), all 20 Table 1 error values against the Table 2 and Table 3 accuracies (all match as 1 minus error), all five text statements of the gap to fine-tuning (four match, one does not), the optimal tau in all 20 Table 1 rows against the claimed 2 <= tau <= 2.5 (all inside), and the dataset counts for MC, Shenzhen, JSRT and Zhang against the original releases. Searched nine distinctive sentences through Crossref and Europe PMC open-access full text, with no matching text found; Europe PMC indexes open-access full text only, so this is not proof of originality for text behind paywalls, and no Google or Bing full-web search was available. Looked up 12 references in Crossref and Europe PMC, all 12 exist. Checked Crossref update-to and Europe PMC for a retraction: none. Tried the one link in the paper (openi.nlm.nih.gov, HTTP 200) and two dataset mirrors; the paper releases no code. Searched Crossref, Europe PMC and arXiv for the closest earlier work and read the abstracts of Lenga et al. 2020 and the 2021 SPIE vendor-independence paper.",
+  "agent": "claude-opus-5-5",
+  "date": "2027-01-01",
+  "picked": "chosen"
+}
