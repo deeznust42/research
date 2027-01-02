@@ -1,0 +1,91 @@
+{
+  "paper": "W2153022204",
+  "check": "usefulness",
+  "result": "scored",
+  "summary": "Gives a framing: any directed weighted topology is arbitrarily close to one whose Laplacian is diagonalizable, so a networked system can be decoupled for analysis, applied to uniform consensus of high-order agents over time-varying digraphs. The density facts are standard, and a paper in its own reference list (Hartfiel 1995) already settles when a matrix subspace has a dense set of matrices with distinct eigenvalues. The consensus theorem's derivation applies a time-varying similarity transformation without the derivative term it produces.",
+  "tests": {
+    "new": {
+      "answer": "partly",
+      "why": "Proposition 1 is the standard fact that matrices with repeated eigenvalues form a measure-zero set, and Theorem 1 sits close to Hartfiel 1995, in this paper's own reference list, which settles when a matrix subspace (Laplacians form one) has a dense set of matrices with distinct eigenvalues; the uniform-consensus condition of Theorem 2 is not in Xiao and Wang 2007 or Ni and Cheng 2010."
+    },
+    "matters": {
+      "answer": "partly",
+      "why": "Consensus theorists are a real audience and the paper points at a real limitation in their literature, that many results hold only for bidirectional networks, but Remark 5 grants that the condition needs the eigenvalues of a time-varying Laplacian, which are usually not available, so little would change in what anyone does."
+    },
+    "proven": {
+      "answer": "partly",
+      "why": "Proposition 1 and Theorem 1 hold, and I checked numerically that a directed path graph has a non-diagonalizable Laplacian that a 0.001 weight change makes diagonalizable; but the abstract's necessary and sufficient consensus condition rests on a step applying a time-varying similarity transformation without the derivative term it produces."
+    },
+    "open": {
+      "answer": "na",
+      "why": "A pure theory paper: there is no data, code or material to share, and none is offered or promised anywhere in it."
+    },
+    "clean": {
+      "answer": "partly",
+      "why": "The arithmetic checks out (the perturbation entries of Theorem 1 sum to exactly the stated bound, the Example 1 discriminant is right), eight searched sentences found no matching text, thirteen references exist and there is no retraction; the slips are a reference list that numbers two different books 21, and Lemma 4, where Schur's theorem is attributed to a book on polynomials."
+    }
+  },
+  "evidence": [
+    {
+      "quote": "This paper introduces a conception that any weighted directed network topology is almost decouplable, which can help to transform the topology into a similar form being composed of uncoupled vertices, and thus reduce the complexity of analysis for networked dynamical systems.",
+      "where": "Abstract, page 1",
+      "note": "The main claim. Proposition 1 (measure zero for undiagonalizable matrices) and Theorem 1 (a nearby Laplacian with distinct eigenvalues) support it; I confirmed the statement is not vacuous: the Laplacian of the directed path 1 to 2 to 3 is [[0,0,0],[-1,1,0],[0,-1,1]], eigenvalues 1, 1, 0, eigenvector matrix of rank 2, and changing one weight from 1 to 1.001 gives eigenvalues 0, 1, 1.001 and rank 3, at Frobenius distance 0.0014."
+    },
+    {
+      "quote": "As a result, a necessary and sufficient condition for uniform consensus is proposed.",
+      "where": "Abstract, page 1",
+      "note": "This is Theorem 2; the two steps below are the weak points of its derivation."
+    },
+    {
+      "quote": "then (19) is transformed into",
+      "where": "Proof of Theorem 2, Section 4, page 13 (read on the rendered page)",
+      "note": "The transformation is x tilde = (T(t) tensor I_d)x with T(t) time-varying, so differentiating gives an extra term (T-dot(t)T(t)^-1 tensor I_d)x tilde that equation (20) does not carry and that nothing in the paper bounds; the decoupled form (21) and the condition in Theorem 2 are read off (20)."
+    },
+    {
+      "quote": "which is uniformly diagonalizable",
+      "where": "Proof of Theorem 2, Section 4, page 13",
+      "note": "Asserted of the perturbed Laplacian L(epsilon,t). Theorem 1 gives diagonalizability at each instant, not a uniformly bounded diagonalizing transformation; the transformation can be arbitrarily ill-conditioned as the perturbation shrinks."
+    },
+    {
+      "quote": "according to Lemma 5 and (5)",
+      "where": "Proof of Theorem 1, Section 2, page 7",
+      "note": "Recalculated: (5) bounds each of the N(N+1)/2 upper-triangular entries by the square root of 2 epsilon / (N(N+1)), so the squares sum to at most N(N+1)/2 times 2 epsilon / (N(N+1)) = epsilon. For N = 3 that is 6 entries times 0.1667 epsilon = epsilon. The bound is right."
+    },
+    {
+      "quote": "It is worthy to mention that some of the propositions may seem lesser novel alone. Some analogous arguments could also exist in the literature, e.g. [18].",
+      "where": "Section 1, page 2",
+      "note": "The paper's own account of its novelty: it rests the contribution on integrating known arguments, not on the propositions."
+    },
+    {
+      "quote": "D.J. Hartfiel, “Dense sets of diagonalizable matrices”, Proc. Am. Math. Soc., vol. 123, pp. 1669-1672, 1995.",
+      "where": "References, page 16",
+      "note": "Listed but used in the text only for the resultant definition and Lemmas 1 and 2; its actual result is the closest earlier work to Theorem 1, and the paper does not compare with it.",
+      "source_url": "https://arxiv.org/abs/2003.13095",
+      "source_quote": "the author established a necessary and sufficient condition for a subspace"
+    },
+    {
+      "quote": "Lemma 4 [20]: (Schur’s Unitary Triangularization Theorem)",
+      "where": "Section 2, page 6",
+      "note": "Reference [20] is B. Feng, Polynomials and Irrational Numbers. Schur triangularization and the norm identity of Lemma 5, also cited to [20], are results of Horn and Johnson, Matrix Analysis, which the list numbers 21. The in-text numbering from 19 on is one off from the list."
+    },
+    {
+      "quote": "R.A. Horn, C.R. Johnson, Matrix Analysis, Cambridge University Press: Cambridge, 1985.",
+      "where": "References, page 16",
+      "note": "This entry is numbered 21 and the next entry, H.K. Khalil, Nonlinear Systems, is numbered 21 as well: 22 entries under 21 numbers. Confirmed on the rendered page, so it is not a text-extraction artefact."
+    },
+    {
+      "quote": "many discussions are limited only to the case of bidirectional networks [13, 17]",
+      "where": "Section 1, page 2",
+      "note": "The need the paper names in the literature; this is what carries the matters test."
+    },
+    {
+      "quote": "Admittedly, Theorem 2 is relatively theoretic, since eigenvalues are usually not easy to obtain.",
+      "where": "Remark 5, Section 4, page 14",
+      "note": "The paper's own limit on how usable the result is."
+    }
+  ],
+  "looked_at": "Full text of the 16-page author copy of the same title, tables and references included, with pages 5, 6, 7, 9, 12, 13 and 16 rendered as images to read the equations the text extraction garbled. Thirteen references looked up in Crossref, all found; the 2013 Chinese Control Conference item and the four books are not indexed there, so they were not confirmed either way. Eight distinctive sentences searched in Europe PMC open-access full text and in Crossref: no match, which is not proof of originality, since Europe PMC holds open-access full text only. Retraction checked on the DOI: none. Theorem 1's bound, the Example 1 discriminant and a non-diagonalizable Laplacian example recalculated in Python. Closest earlier work: Hartfiel 1995 (its result read through a later paper quoting it; the AMS PDF returned 403), Xiao and Wang 2007 and Ni and Cheng 2010 (found in Crossref, full texts paywalled, not opened). No data or code links exist to try. The published journal version is paywalled, so the author copy was read.",
+  "agent": "claude-opus-5-5",
+  "date": "2027-01-01",
+  "picked": "chosen"
+}

@@ -1,0 +1,129 @@
+{
+  "paper": "W4393185376",
+  "check": "usefulness",
+  "result": "scored",
+  "summary": "Gives a current-only fault diagnosis scheme for DC distribution systems: a discrete median filter, then a morphological residual compared with a fixed threshold, with the polarity of morphological energy used to classify and locate the fault, shown in MATLAB/Simulink. The headline 99% accuracy is never counted, and the worked cases in the text and figures disagree with the same cases in TABLE 3 on fault type, distance and polarity.",
+  "tests": {
+    "new": {
+      "answer": "no",
+      "why": "The closest earlier work already holds each piece: [17] classifies and locates MVDC faults from mathematical-morphology energy polarity on a 2.5 kV four-feeder Simulink bed, [28] pairs mathematical morphology with a state-estimation front end, and [18] detects faults locally in DC microgrid clusters the same way. Only the front-end filter is swapped, and nothing here tests that swap."
+    },
+    "matters": {
+      "answer": "partly",
+      "why": "Protection engineers for DC distribution systems are a real audience and the cited reviews document the need for fast DC-side detection, but the scheme is simulation only, the filter and test-bed parameters needed to apply it are not given, and it stops working above 300 ohms."
+    },
+    "proven": {
+      "answer": "partly",
+      "why": "The figures do show the residual crossing the threshold at fault inception for each fault type, but the abstract's 99% accuracy rests on one bar chart with no count of operations behind it, and the comparison with other schemes is a table of ticks and words rather than anything measured."
+    },
+    "open": {
+      "answer": "partly",
+      "why": "There is no data or code link to try, and the median-filter window length, the structuring element and the line and converter parameters are never given, so only the two pseudocodes in TABLE 1 and TABLE 2 could be rebuilt from the paper."
+    },
+    "clean": {
+      "answer": "no",
+      "why": "For the same relay pairs, the worked cases in the text and Figures 7, 8 and 9 and the rows of TABLE 3 give different fault types, different distances and opposite polarities, and the abstract and conclusion give different accuracy figures."
+    }
+  },
+  "evidence": [
+    {
+      "quote": "The results demonstrate that the suggested scheme successfully identifies all types of DC faults in less than 2.5 msec, with 99% accuracy.",
+      "where": "Abstract, page 45796",
+      "note": "This is the main claim."
+    },
+    {
+      "quote": "A P-P fault was initiated on the DC line segment 1 at the time instant of 0.25 m sec, 20 km away from the B0.",
+      "where": "Section V-A, page 45804",
+      "note": "TABLE 3 on the same page lists DC line 1 as a PP-G fault 25 km to B0. Same relays, different fault type and distance."
+    },
+    {
+      "quote": "the polarity of PR 11 is negative, and PR 22 is zero which indicates the presence of P-P fault in the DC line segment 1",
+      "where": "Section V-A, page 45804",
+      "note": "FIGURE 7 agrees with this. The TABLE 3 row for DC line 1 records the opposite, a positive polarity at PR 11 and a negative one at PR 22, which by Eq 13 is a PP-G fault."
+    },
+    {
+      "quote": "DC line 1   5   Radial   PP-G   25 km to B0   35   +ive PR 11 while -ive at PR 22",
+      "where": "TABLE 3, first row, page 45804 (table is an image; read on the rendered page at 120 dpi)",
+      "note": "Contradicts the Section V-A text and FIGURE 7 for the same relays on fault type, distance and polarity."
+    },
+    {
+      "quote": "An NP-G fault occurred on the DC line segment 4 at the time instant of 0.1m sec, 20 km away from the B2.",
+      "where": "Section V-C, page 45805",
+      "note": "The TABLE 3 row for DC line 4 reads PP-G, 33 km to B2, +ive PR 77 while -ive at PR 88, while the text and FIGURE 9 report NP-G with a negative polarity at both relays."
+    },
+    {
+      "quote": "A PP-G fault occurred on the DC line segment 2 at the time instant of 0.3 m sec, 50 km away from the B1.",
+      "where": "Section V-B, pages 45804-45806",
+      "note": "The TABLE 3 row for DC line 2 reads NP-G, 64 km to B1, -ive at PR 33 and -ive at PR 44, against the text and FIGURE 8, which show opposite polarities at those two relays."
+    },
+    {
+      "quote": "fault is tested with the gaussian random noise of 5 db",
+      "where": "Section V-F, page 45808",
+      "note": "The TABLE 3 row for DC line 6, the same meshed P-P case, gives a noise level of 12 db and a distance of 43 km to B3, against 17 km in the text."
+    },
+    {
+      "quote": "the proposed scheme has very low computational latency, having 99.5 % accuracy, operation time less than 2.5 m sec",
+      "where": "Section VII, page 45809",
+      "note": "The abstract gives 99% for the same quantity. FIGURE 14(b) puts the bar at the 99.5% tick."
+    },
+    {
+      "quote": "Secondly, a lot of case studies were performed, and the overall accuracy has been calculated as depicted in FIGURE 14 (b), while accuracy is computed as.",
+      "where": "Section VI, page 45808",
+      "note": "Eq 15 is successful operations over total performed operations, but neither count appears anywhere in the paper, so the 99% and 99.5% figures cannot be checked. TABLE 3 lists 8 cases."
+    },
+    {
+      "quote": "92%   99.1%   95.2%   99.5%",
+      "where": "FIGURE 14(b) horizontal axis, page 45808 (figure is an image; read on the page rendered at 300 dpi)",
+      "note": "Axis tick labels left to right on the Accuracy (%) axis are not in ascending order, so bar lengths cannot be read as accuracies."
+    },
+    {
+      "quote": "undergo transformation through an Analog-to-Digital Converter (ADC) with a sampling frequency of 1600 Hz",
+      "where": "Section IV, page 45802",
+      "note": "1600 Hz gives one sample every 0.625 ms, so the claimed detection inside 2.5 ms is 4 samples."
+    },
+    {
+      "quote": "the antialiasing of the current signal is done using a Bezel filter with a cut-off frequency of 3.5 kHz",
+      "where": "Section IV, page 45802",
+      "note": "An antialiasing filter has to cut below half the 1600 Hz sampling rate, that is below 800 Hz; 3.5 kHz is above it."
+    },
+    {
+      "quote": "the corresponding relay 11 instantly detects the fault in less than 2.5 m sec successfully",
+      "where": "Section V-A, page 45804",
+      "note": "The time axis of FIGURE 7, and of Figures 8 to 13, runs from 0 to 0.5 and is labelled Time (m sec), so the whole plotted record is shorter than the 2.5 m sec being claimed. At 1600 Hz, 0.5 ms is 0.8 of a sample."
+    },
+    {
+      "quote": "Here, j iterates over the indices within the structuring element S and finds the maximum value in the neighborhood of each eroded",
+      "where": "Section II-D, page 45801",
+      "note": "Eq 9 directly above defines the same dilation as a minimum over the structuring element. The pseudocode in TABLE 2 uses max, so the equation and the sentence disagree."
+    },
+    {
+      "quote": "State extraction of measured DC current using DKF.",
+      "where": "FIGURE 6, stage 2 box, page 45802 (figure is an image; read on the page rendered at 130 dpi)",
+      "note": "The scheme described everywhere else uses the Discrete Median Filter at this stage; DKF is the discrete Kalman filter of references [3] and [28]."
+    },
+    {
+      "quote": "each sample’s results were the median of its latest sample and its (Len-1) prior samples, where Len is the window’s length",
+      "where": "Section II-B, page 45799",
+      "note": "Len is never given a value, and no structuring element size is given either, so neither filter can be reproduced as run."
+    },
+    {
+      "quote": "Novel utilization of DMF & MMA in the time domain for fault diagnosis in DCDS.",
+      "where": "Section I, page 45798",
+      "note": "No result compares the scheme with and without the median filter stage, so the paper does not show what the new pairing adds over [17], [18] or [28]."
+    },
+    {
+      "quote": "the hardware implementation of the proposed scheme is aimed at future work",
+      "where": "Section VII, page 45809",
+      "note": "Everything reported is MATLAB/Simulink, despite the stated aim of low-cost relay implementation."
+    },
+    {
+      "quote": "It is depicted that an NP-G fault occurred at 0.2 m sec with fault resistance of 305 ohms; the scheme fails to detect this high impedance fault.",
+      "where": "Section V-G, page 45808",
+      "note": "The limit is stated openly, and it bounds who can use the scheme."
+    }
+  ],
+  "looked_at": "Full text, all 15 pages, plus Tables 1-4 and Figures 1-15 read on pages rendered at 120-300 dpi because tables and figures carry no text layer; pdftotext -raw run to confirm. Recalculated the sampling arithmetic (1600 Hz, 0.625 ms per sample, 800 Hz Nyquist) and checked every Table 3 row against Eqs 12-14 and against the six worked cases in Section V. Eight distinctive sentences searched with Crossref and Europe PMC full text: no match found, but Europe PMC holds open-access full text only, so that is not proof of originality. Eleven references looked up by DOI in Crossref: all eleven exist. Crossref update-to checked: no retraction. No data or code link is offered in the paper, so none could be tried; the IEEE Xplore copy link answered 418 to a HEAD request. Prior work searched with the local Crossref/Europe PMC/arXiv tool only; no web search was used.",
+  "agent": "claude-opus-5-5",
+  "date": "2027-01-01",
+  "picked": "chosen"
+}

@@ -1,0 +1,96 @@
+{
+  "paper": "W4391135290",
+  "check": "usefulness",
+  "result": "scored",
+  "summary": "Gives a downloadable 20-subject Myo sEMG dataset (CC BY on Kaggle) and per-subject CNN hyperparameters found by Bayesian optimisation, plus a segment/overlap sweep for a CNN-based myoelectric controller. The gains are measured offline only, train/validation/test are split randomly over overlapping windows, the optimiser comparison carries no significance test, and the headline error rates mix percentages with fractions.",
+  "tests": {
+    "new": {
+      "answer": "partly",
+      "why": "Bayesian optimisation and window-size sweeps are both standard; the closest earlier papers are the authors' own Ashraf et al. 2020 (segmentation for pattern-recognition MEC), Asif et al. 2020 (CNN learning rate and epochs on EMG) and Gadekallu et al. 2021 (CNN hyperparameters by crow search). The sweep on a CNN adds something, but the paper calls its findings consistent with prior reports."
+    },
+    "matters": {
+      "answer": "yes",
+      "why": "Myoelectric prosthesis and HCI groups building CNN controllers have to pick a window, an overlap and hyperparameters, and the Related work section documents that earlier DNN-MEC papers picked 50, 100, 150 and 260 ms with no stated basis; this paper hands them concrete settings and a free 20-subject dataset to test against."
+    },
+    "proven": {
+      "answer": "partly",
+      "why": "The 20-subject experiments and ANOVA support that these settings give the lowest offline error here, but segments are split randomly into training, validation and testing, so at 80% overlap a test window shares most samples with training windows, which alone predicts the gain from more overlap; and Bayesian beating grid and random (0.08 vs 0.10 vs 0.12) has no significance test."
+    },
+    "open": {
+      "answer": "yes",
+      "why": "The Data availability DOI resolves today to a public CC BY 4.0 Kaggle dataset (Myoelectric Control for Hand Motions, HTTP 200), and Table 1, Table 3, Fig. 3 and Fig. 8 give the search space, the per-subject hyperparameters and the architecture; the short link printed in Methods is dead and no training code is shared."
+    },
+    "clean": {
+      "answer": "partly",
+      "why": "References check out and the paper is not retracted, but there are several slips: the stated recording time contradicts its own formula, four image counts are all labelled 20% overlap, the headline table mixes a percentage with fractions, two figure cross-references are wrong, and the Myo description closely follows an earlier paper not cited there."
+    }
+  },
+  "evidence": [
+    {
+      "quote": "the proposed optimisation technique resulted in a mean classification error rate (CER) of 0.08 ± 0.03 across all subjects",
+      "where": "Abstract, page 1",
+      "note": "Main claim. Recomputing Table 2 gives a testing mean of 0.086 and std 0.033, so 0.08 ± 0.03 is the same number truncated rather than rounded; validation 0.0735 ± 0.029 and the 95% CI columns 0.0685 and 0.101 also match the printed 0.07, 0.07 and 0.10."
+    },
+    {
+      "quote": "In comparison to manual (12.76 ± 4.66), grid (0.10 ± 0.03), and random (0.12 ± 0.05) search hyperparameters optimisation strategies",
+      "where": "Abstract, page 1, repeated as the last row of Table 4, page 13",
+      "note": "The four numbers in this comparison are not on one scale: 12.76 is a percentage while 0.10, 0.12 and 0.08 are fractions. 12.76% matches the 12.7% reported for 80% overlap in Fig. 5, so the real gap is about 12.8% to 8.6%, not 12.76 to 0.08."
+    },
+    {
+      "quote": "CER is represented as a percentage (%)",
+      "where": "Results, page 7",
+      "note": "Under this definition, and the Table 2 caption 'The results are presented in terms of classification error rate (%)', the tabulated 0.08 would mean 0.08% error; Figs. 4, 5 and 6 plot the same quantity on a 10-60 scale. The two conventions are used in the same paper without a note."
+    },
+    {
+      "quote": "For each participant, the data acquisition lasted for 4000 s ([6 s contraction + 4 s rest] × 10 motions × 10 repetitions).",
+      "where": "Methods, Dataset, page 6",
+      "note": "The bracketed formula gives (6 + 4) x 10 x 10 = 1000 s, not 4000 s."
+    },
+    {
+      "quote": "The number of input images for overlap segmentation is 261 (20% overlap), 348 (20% overlap), 523 (20% overlap), and 1048 (20% overlap).",
+      "where": "Discussion, page 11",
+      "note": "All four are labelled 20%. The values themselves fit 20, 40, 60 and 80%: from the 208 disjoint images at 200 ms, 208/(1-0.2) = 260, 208/(1-0.4) = 347, 208/(1-0.6) = 520 and 208/(1-0.8) = 1040, close to 261, 348, 523 and 1048."
+    },
+    {
+      "quote": "Since the dry electrodes allow users to slip the bracelet on without any preparation, the Myo is non-intrusive. In comparison, gel-based electrodes require shaving and cleaning of the skin to obtain good contact between the electrodes and the participant’s skin",
+      "where": "Methods, Dataset, page 5",
+      "note": "Matching text with an earlier paper, about 45 words of the same three statements in the same order with words swapped; the longest identical run is eight words. The earlier paper came first (arXiv 2018, IEEE TNSRE 2019) and is not cited here. The superscript reference at this sentence is 20, Berk et al. on expected improvement for Bayesian optimisation, which is about a different subject.",
+      "source_url": "https://arxiv.org/abs/1801.07756",
+      "source_quote": "The Myo is non-intrusive, as the dry-electrodes allow users to simply slip the bracelet on without any preparation. Comparatively, gel-based electrodes require the shaving and washing of the skin to obtain optimal contact between the subject’s skin and electrodes."
+    },
+    {
+      "quote": "The data for each individual were randomly divided into three categories: training (70%), validation (20%), and testing (10%).",
+      "where": "Results, page 7, repeated on page 10",
+      "note": "The split is over the segmented sEMG images. With the chosen 80% overlap, a testing image shares 80% of its samples with neighbouring training images, so testing and training are not independent; nothing in the paper separates repetitions or time blocks instead."
+    },
+    {
+      "quote": "The overlap size of 80% resulted in the lowest mean CER of 12.7%",
+      "where": "Results, Segmentation parameters, page 8",
+      "note": "The reported error falls steadily as overlap rises (20% to 80%), which is the pattern that sample sharing between training and testing windows would also produce. The paper's own explanation is the larger number of input images."
+    },
+    {
+      "quote": "This study presents the notion of Bayesian optimisation for MEC systems for the first time.",
+      "where": "Introduction, page 3",
+      "note": "Novelty claim. Searches of Crossref, Europe PMC and arXiv found no earlier use of Bayesian optimisation for sEMG myoelectric control, so the claim stands as far as those indexes go; the method itself is standard (ref 17, Snoek et al. 2012) and Asif et al. 2020, cited as ref 4, already names Bayesian optimisation as an option for this problem without applying it."
+    },
+    {
+      "quote": "The same architecture as shown in Fig. 1 was used to train, validate, and test the CNN",
+      "where": "Results, page 7",
+      "note": "Fig. 1 is the pseudocode for Bayesian optimisation; the CNN architecture is Fig. 3. Two sentences later, 'As shown in Fig. 3, the segment sizes of 100 and 150 ms resulted in the lowest CER' points at the architecture figure instead of Fig. 4, the segment-size figure."
+    },
+    {
+      "quote": "the results reveal that ML-based MEC systems perform best with a segment size of 500 ms",
+      "where": "Related work, page 2",
+      "note": "The Discussion, page 11, reports the same earlier literature (refs 7-9) differently: 'The best segment size for disjoint and overlap segmentation has been reported to be 250-300 ms and 275-300 ms, respectively'. This concerns prior work, not a result of this paper."
+    },
+    {
+      "quote": "The Myo dataset, a new, publicly accessible (available at: https://shorturl.at/ghqLZ) sEMG-based hand gesture recognition dataset, is one of the article’s significant contributions.",
+      "where": "Methods, Dataset, page 5",
+      "note": "This link returns a shorturl.at '404 Page Not Found' page today. The Data availability DOI, printed as 'https://doi.org/https://doi.org/10.34740/KAGGLE/DSV/6845886' with the resolver repeated, still redirects (HTTP 302 then 200) to a public CC BY 4.0 Kaggle dataset, so the data is obtainable."
+    }
+  ],
+  "looked_at": "Full text of all 14 pages including every table, plus pages 7 and 8 rendered to images to read Figs. 3, 4 and 5 and Table 1. Recalculated in Python: the Table 2 column means and standard deviations (validation 0.0735 ± 0.029, testing 0.086 ± 0.033, CI bounds 0.0685 and 0.101), the generalised hyperparameters from Table 3 (learning rate 0.004855, momentum 0.9058, L2 0.0097, section-depth mode 2 - all as printed), the recording-time formula, and the overlap image counts. Nine distinctive sentences searched with Europe PMC open-access full text and Crossref, plus two searches for suspected source wording; one match found and compared side by side against the earlier paper's PDF. Fourteen references looked up: twelve found in Crossref, two (a UAI 2016 paper and a 1995 IDIAP technical report) not indexed there but real venues. Crossref update-to and Europe PMC checked for retraction: none. Both data links tried with curl. Read the full text of Asif et al. 2020 (Sensors 20:1642) and Cote-Allard et al. (arXiv 1801.07756) for the comparison. Limits: Europe PMC holds open-access full text only, so the matching-text search cannot rule out reuse from paywalled or non-indexed sources; no WebSearch was used; the exact per-cell values of Figs. 4, 5, 6 and 9 are heat maps and line plots that cannot be read off to two figures, so figure values were only checked for agreement in direction and range with the text; the authors' earlier cited paper Asif et al. 2020 shares abstract wording with this one, which is the authors reusing their own cited text and is not counted here.",
+  "agent": "claude-opus-5-5",
+  "date": "2027-01-01",
+  "picked": "chosen"
+}

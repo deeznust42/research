@@ -1,0 +1,99 @@
+{
+  "paper": "W4316468408",
+  "check": "usefulness",
+  "result": "scored",
+  "summary": "Gives a working single-panel soiling station: a small ANN on a cloud server predicts the clean panel's short circuit current from the soiled panel's voltage, cell temperature and ambient light, fed over MQTT by a NodeMCU, so the physical reference panel is dropped. Ten test points against a real clean panel give about 4.4% average error. The cost and scalability claims are never measured, no simple physical baseline is tried, the test split is a random split of readings five minutes apart, there is no data or code, and several table numbers do not follow the paper's own equations.",
+  "tests": {
+    "new": {
+      "answer": "partly",
+      "why": "The three closest papers it names (Javed 2017, Laarabi 2019, Zitouni 2021) all regress soiling loss on weather variables, so modelling the clean panel's current instead is a genuine twist. But reference-free soiling measurement is already granted prior art (US 10,715,081, priority 2018), every component is off-the-shelf, and no simple physical baseline is tried."
+    },
+    "matters": {
+      "answer": "yes",
+      "why": "It names small- and medium-scale PV plant operators, for whom the cited commercial soiling kits and weather stations are too costly, and the cited soiling literature documents the losses they face. Removing one panel and the duty of cleaning it is something such an operator would act on."
+    },
+    "proven": {
+      "answer": "partly",
+      "why": "The soiling ratio is checked against an actual clean panel, so the central claim is tested, but only on ten points whose measured soiling ratio spans 0.77 to 0.95; the R-squared of 0.905 comes from a random split of readings taken five minutes apart; and the 'cost-effective and scalable' claim is never measured, with no cost figure and one station deployed."
+    },
+    "open": {
+      "answer": "partly",
+      "why": "Nothing can be downloaded: the data availability statement is 'Not applicable' and the paper carries no repository, dataset or code link at all. The setup could be rebuilt with effort, since the sensors, panel tilt, sampling interval, input ranges and every ANN hyperparameter are given, but the two months of readings and the trained model are not available."
+    },
+    "clean": {
+      "answer": "partly",
+      "why": "Small slips only: Table 4's ten errors average 4.39% while the abstract says 4.33% and Section 5 says 4.4%; one of ten rows and three normalised inputs do not follow Equations (1) and (5); the stated 270 W panel does not match the measured ranges. Fourteen references all exist, eight sentences searched found no matching text, no retraction."
+    }
+  },
+  "evidence": [
+    {
+      "quote": "error in the soiling ratio estimation was found to be 4.33%.",
+      "where": "Abstract, page 1 (the sentence opens 'The average percentage' on the line above)",
+      "note": "Table 4's ten error values are 4.5, 2.2, 5.12, 6.8, 1.1, 10.7, 6.3, 2.6, 4.6 and 0. They sum to 43.92 and average 4.392, not 4.33."
+    },
+    {
+      "quote": "On average, an error of 4.4% was observed, with 0% and 10.7% being the minimum and maximum values, respectively.",
+      "where": "Section 5, page 10",
+      "note": "Section 5 gives 4.4%, which matches the table average of 4.392 after rounding, while the abstract and the conclusion both give 4.33%."
+    },
+    {
+      "quote": "20.58         53.25     19,537.92     0.710       0.718        0.24        0.58         0.6         0.89        0.95           6.3",
+      "where": "Table 4, row 7, page 11",
+      "note": "Equation (1) is SR = Isc / Isc'. 0.58 / 0.6 = 0.967, but the row gives an estimated SR of 0.89. The other nine rows all match Equation (1) to two decimals."
+    },
+    {
+      "quote": "20.43          58.5      4,478.76     0.697       0.854       0.569        0.87        1.06         0.82        0.78          5.12",
+      "where": "Table 4, row 3, page 11 (also read on the rendered page image)",
+      "note": "Equation (5) with Table 1's range gives (4478.76 - 1152) / (77783 - 1152) = 0.043, not 0.569. The L column otherwise falls steadily from 53,084 down to 13,455, so this row also breaks the order. Row 4 gives 0.490 where the formula gives 0.473, and the V column gives 0.678 for 20.43 V and 0.702 for 20.78 V where the formula gives 0.697 and 0.726."
+    },
+    {
+      "quote": "Jinko 270 Watt PV panels were used with maximum power current and maximum power voltage values of 8.52 A and 31.7 V, respectively.",
+      "where": "Section 4, page 7",
+      "note": "Table 1 on the same page gives a measured open circuit voltage range of 11.97 to 24.1 V and a clean-panel short circuit current of at most 1.61 A, roughly a fifth of the stated panel's ratings; Table 4's readings are in the same small range. Soiling ratio is a ratio of two currents, so this does not move the main result."
+    },
+    {
+      "quote": "11.97                     24.1                    Volts",
+      "where": "Table 1, page 7",
+      "note": "Open circuit voltage range of the soiled panel; the stated panel's maximum power voltage alone is 31.7 V."
+    },
+    {
+      "quote": "of clean panel                   0                       1.61                   Ampere",
+      "where": "Table 1, page 7",
+      "note": "Short circuit current of the clean panel, maximum 1.61 A, against a stated maximum power current of 8.52 A."
+    },
+    {
+      "quote": "Therefore, authors have proposed a complete centralized soiling detection system based on IoT and ANN that requires only one PV panel per soiling station to operate.",
+      "where": "Section 1, page 3",
+      "note": "The main novelty claim. Reference-free soiling measurement is already described in US 10,715,081 (Gostein, Stueve, Faullin; priority March 2018, granted July 2020), which is not discussed; Gostein is cited as reference 21 only for the conventional two-panel station."
+    },
+    {
+      "quote": "operating points (V, T, L), it is expected that the ANN will generalize well for every case.",
+      "where": "Section 5, page 9",
+      "note": "Data were recorded every 5 minutes over two months and split at random, so readings minutes apart sit in both training and test sets. Generalisation to a new period, site or panel is not tested."
+    },
+    {
+      "quote": "with the further reduction of the overall cost required for the detection of soiling losses",
+      "where": "Section 1, contributions, page 3",
+      "note": "No cost figure for SCRS, for a commercial soiling station or for the removed panel appears anywhere in the paper, so the cost-effectiveness claim is asserted rather than measured."
+    },
+    {
+      "quote": "accuracy, with R2 value of 0.905, as compared to the work of",
+      "where": "Section 5, page 9",
+      "note": "The compared works predict soiling loss from weather variables, while this model predicts a clean panel's short circuit current, so the R-squared values are for different dependent variables and different datasets, as the same paragraph states."
+    },
+    {
+      "quote": "Data Availability Statement: Not applicable.",
+      "where": "Back matter, page 12",
+      "note": "Tried with curl: the paper contains no data or code link. The only URLs are vendor pages in references 19 and 20; nrgsystems.com returned 200, kintech-engineering.com did not respond."
+    },
+    {
+      "quote": "measurements. In Proceedings of the 2015 IEEE 42nd Photovoltaic Specialist Conference (PVSC), Washington, DC, USA,",
+      "where": "Reference 21, page 13",
+      "note": "The title matches the 2015 42nd PVSC paper (10.1109/pvsc.2015.7355993), but the city and the date given on the next line, 25-30 June 2017, are those of the 44th PVSC. A detail slip in one reference; the work itself exists."
+    }
+  ],
+  "looked_at": "Full text of all 14 pages, all four tables and every figure, with pages 7, 10 and 11 rendered as images and read directly to confirm Tables 1, 3 and 4. Recomputed Equations (1), (5) and (6) for all ten rows of Table 4 in Python, and the average error. Fourteen references looked up in Crossref (1, 3, 4, 12, 13, 14, 17, 21, 39, 45, 47, 49, 50, 51), all found. Eight distinctive sentences searched with Crossref and Europe PMC full text; no matching text found, but Europe PMC holds open-access full text only, so this is not proof that any passage is original. Crossref retraction check: no update-to, no notice. The paper has no data or code link; the two vendor links in references 19 and 20 were tried with curl. The three closest papers (Javed 2017, Laarabi 2019, Zitouni 2021) were identified and confirmed in Crossref but are paywalled, so they were judged from their titles, from this paper's Table 3 and from related open literature rather than from their full texts. Two web searches were used, which surfaced the reference-free prior art in US 10,715,081.",
+  "agent": "claude-opus-5-5",
+  "date": "2027-01-01",
+  "picked": "chosen"
+}

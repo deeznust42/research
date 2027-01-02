@@ -1,0 +1,107 @@
+{
+  "paper": "W2112975378",
+  "check": "usefulness",
+  "result": "scored",
+  "summary": "Gives closed forms for the density, pressure, Lambda and G of a modified Chaplygin gas with Lambda proportional to a power of the density and a time-dependent G, for three assumed scale factors, and plots them. The coincidence claim is not tested: the equation-of-state parameter depends only on the gas constants and not on the varying ones, and with the paper's own Fig. 1 values it is +1.25 at the present time T = 1. Eq. (12) for G does not satisfy the paper's own Eq. (8), and Figs. 9-12 use values for which the scale factor of Eq. (27) is not a real number.",
+  "tests": {
+    "new": {
+      "answer": "no",
+      "why": "Chakraborty and Debnath (arXiv 0705.4147) already put a modified Chaplygin gas with a time-dependent Lambda and G, and Arbab (arXiv 0711.1465, the paper's ref [62]) supplies the Lambda ansatz; only its exponent is freed here, and the late-time drift of the equation-of-state parameter to -1 follows from the gas alone, so the outcome was predictable."
+    },
+    "matters": {
+      "answer": "partly",
+      "why": "The audience, people building Chaplygin-gas dark-energy models, is real but only implied, and since the result does not depend on the varying constants it gives them nothing they would act on."
+    },
+    "proven": {
+      "answer": "no",
+      "why": "The main claim, that the model alleviates the coincidence problem by reaching an equation-of-state parameter of -1 at the present time, is not tested: nothing fits the free parameters, the Friedmann equation (4) is never imposed, and with the paper's own figure values the parameter is +1.25 at T = 1 in the first case and the second case has no real scale factor at T = 1 at all."
+    },
+    "open": {
+      "answer": "na",
+      "why": "It is an analytic model with no data, code or materials; the paper contains no link or availability statement of any kind."
+    },
+    "clean": {
+      "answer": "no",
+      "why": "Eq. (12) for G is not a solution of the paper's own Eq. (8), and it carries into Eqs. (17), (23), (29) and Figs. 2, 6, 10 and 14; the values in the Fig. 9 caption make the scale factor of Eq. (27) complex at every time; Figs. 13 and 15 cite themselves for their parameters; eleven references were looked up, nine exact and two with the wrong journal or page."
+    }
+  },
+  "evidence": [
+    {
+      "quote": "We also achieve a convergence of the parameter ω → −1, almost at the present time. Thus our model fairly alleviates the cosmic-coincidence problem which demands ω = −1 at the present time.",
+      "where": "Abstract, page 1",
+      "note": "This is the main claim."
+    },
+    {
+      "quote": "Model parameters are fixed at A = B = C = n = 2, ao = 1, γ = −0.5 and β = 1.",
+      "where": "Figure 1 caption, page 8 (Figs. 2-4 use the same values)",
+      "note": "With these values Eqs. (16) and (19) give ω = A − B/(x + Ca^−y) with x = B/(1 + A) = 2/3, a = T^2 and y = 3(1 + α)(1 + A) = 9(1 + α). At the present time T = 1 this is 2 − 2/(2/3 + 2) = +1.25 for each of the three α of Fig. 4 (0.3, 0.6, 1). Recomputed in python, ω passes 0 only at T = 6^(1/36) = 1.051 for α = 1, which is where Fig. 4 crosses the axis, and first reaches −0.99 near T = 1.2."
+    },
+    {
+      "quote": "Model parameters are fixed at A = B = C = 0.08, u = 1, v = 2, q = γ = −0.2 and β = 1.",
+      "where": "Figure 5 caption, page 14 (Figs. 6-8 use the same values)",
+      "note": "Eq. (21), a = (uT − v)^(1/(1+q)), has a negative base for every T < 2, so the present time T = 1 is outside this model. Recomputing Eqs. (22) and (25) gives ω = +0.05 at T = 2.5, −0.44 at T = 3 and −0.99 only near T = 5, which matches Fig. 8. Convergence happens about five present ages from now, not at the present time."
+    },
+    {
+      "quote": "It is found that the time-dependent constants coupled with the modified Chaplygin gas interpolate between the earlier matter to the later dark energy dominated phase of the universe.",
+      "where": "Abstract, page 1",
+      "note": "Eqs. (11) and (19) contain only A, B, C and α; β and γ, the parameters of the varying Λ and G, do not appear, so ω(T) is exactly what the same gas gives with Λ and G held constant. With A = 2 the early-time value is ω = A = +2, which is what Fig. 4 shows on the left, not the ω = 0 of matter."
+    },
+    {
+      "quote": "Note that we have assumed k = 0 in the above equations which is favored by the observational data.",
+      "where": "Section 2, page 4",
+      "note": "Eq. (4) is never used again. The scale factor is assumed in Eqs. (15), (21) and (27) and ρ, G and Λ then follow from Eqs. (6), (8) and (9), so Eq. (4) becomes an extra constraint among them that the paper does not check anywhere."
+    },
+    {
+      "quote": "Making use of Eqs. (9) and (11) in (8), the parameter G is determined to be",
+      "where": "Section 2, page 5, introducing Eq. (12)",
+      "note": "Eq. (8) is ρĠ + Λ̇/8π = 0, and with Eqs. (9) and (11) it integrates in one step to G = −3βγ ρ^−(1+γ)/(8π(1 + γ)), no hypergeometric function needed. Differentiating Eq. (12) numerically with β = 1, γ = −0.5, α = 1 and A = B = C = 2 gives 2.6e−12, 1.5e−07 and 2.1e−04 at a = 0.3, 0.5 and 0.7, where Eq. (8) requires 6.7e−03, 4.0e−02 and 1.3e−01; the elementary form matches Eq. (8) to eight digits at all three points. At small a, Eq. (12) grows as a^(yδ) where Eq. (8) asks for a^(y(δ−1)). The same expression is reused in Eqs. (17), (23) and (29) and plotted in Figs. 2, 6, 10 and 14. Read on the rendered page 5, not the text layer."
+    },
+    {
+      "quote": "Model parameters are fixed at A = B = C = 0.08, P = 1.5, D = 1 and γ = −0.2",
+      "where": "Figure 9 caption, page 19 (Figs. 10-12 use the same values)",
+      "note": "Eq. (27), a = [e^(−DPT) − 1]^(−1/P), needs e^(−DPT) > 1. With D = 1 and P = 1.5 the bracket is e^(−1.5T) − 1, which is negative for every T > 0, so a is not a real number anywhere on the plotted range. With P = −1.5 instead, the curves of Figs. 9-12 are reproduced (ω = −0.52 at T = 0.5 and −0.96 at T = 1 for α = 0.2), so the sign appears to be the slip."
+    },
+    {
+      "quote": "For negative values of P , we always get accelerated expansion of the universe.",
+      "where": "Section 3.3, page 12",
+      "note": "In Eq. (26) with P < 0 the term P a^P/(1 + a^P) tends to P at small a, so −ä/aH^2 tends to −1 − P, which is +0.5 for P = −1.5, i.e. early deceleration; with P > 0 it tends to −1 at small a and −1 − P at large a, i.e. acceleration throughout. This is the opposite way round from the sentence, and from the claim three lines earlier that the choice 'provides an early deceleration and late time acceleration'."
+    },
+    {
+      "quote": "Model parameters are fixed as in Fig. 13",
+      "where": "Figure 13 caption, page 25, and repeated in the Figure 15 caption, page 27",
+      "note": "Figure 13 refers to itself for its parameters, and Fig. 15 refers to Fig. 13 as well. Fig. 14 plots Eq. (17) with γ = −0.2 while Figs. 1-4, which plot the same equations, use γ = −0.5. No relation between T and the redshift z is given anywhere in the paper, so Figs. 13-15 cannot be redrawn from the text."
+    },
+    {
+      "quote": "[54] D.B. Guenther, Phys. Lett. B 498 (1998) 871.",
+      "where": "References, page 23",
+      "source_url": "https://doi.org/10.1086/305567",
+      "source_quote": "Testing the Constancy of the Gravitational Constant Using Helioseismology",
+      "note": "The volume, page and year match this 1998 paper in The Astrophysical Journal, not Physics Letters B."
+    },
+    {
+      "quote": "[15] J.C. Fabris and J. Martin, Phys. Rev. D 55 (1997) 55.",
+      "where": "References, page 18",
+      "source_url": "https://doi.org/10.1103/physrevd.55.5205",
+      "source_quote": "Amplification of density perturbations in fluids with negative pressure",
+      "note": "The volume and year match, but the page is 5205, not 55."
+    },
+    {
+      "quote": "Note that this is a general ansatz and can reduce to Chakraborty and Debnath [63] if γ = −1.",
+      "where": "Section 2, page 5",
+      "source_url": "https://arxiv.org/abs/0705.4147",
+      "source_quote": "to be time-dependent with or without the Gravitational Constant",
+      "note": "The closest earlier paper already puts a modified Chaplygin gas together with a time-dependent cosmological constant and a time-dependent G and follows both over the age of the universe; what is added here is a free exponent in the same ansatz."
+    },
+    {
+      "quote": "[64] H. Jing et al, Chin. Phys. Lett. 25 (2008) 347.",
+      "where": "References, page 24, cited for Eq. (10)",
+      "source_url": "https://arxiv.org/abs/hep-th/0205140",
+      "source_quote": "the equation of state of this ``modified Chaplygin'' gas can describe the current accelerated expansion of the universe",
+      "note": "The equation of state of Eq. (10) goes back to this 2002 preprint, which the paper does not cite."
+    }
+  ],
+  "looked_at": "Full text of the arXiv v3 copy, 27 pages, all sections, both ansatz sections and the reference list; Figs. 1, 4, 8 and 12 and the page carrying Eqs. (7)-(12) read as rendered images because the text layer garbles the equations. Recomputed in python: the density and equation-of-state parameter for all three scale factors at the figure parameters, reproducing Figs. 4, 8 and 12; the integration of Eq. (8), and a numerical derivative of Eq. (12) against it at three scale factors. Eight distinctive sentences searched with Europe PMC open-access full text and Crossref titles and abstracts, no hits, which is weak evidence here because physics journals are largely outside Europe PMC. Eight-word overlap check against the full text of the closest earlier paper (arXiv 0705.4147): nothing shared beyond the standard metric line and one eight-word phrase. Eleven references looked up in Crossref and arXiv, nine exact, two with a wrong journal or page. Retraction check on the DOI through Crossref update-to: none. Three earlier papers consulted: arXiv 0705.4147 in full, 0711.1465 and hep-th/0205140 by abstract. The paper carries no data, code, materials or availability statement, so there was no link to try. The published journal version was not reachable, so everything here is from the arXiv v3 copy, and WebSearch was not used.",
+  "agent": "claude-opus-5-5",
+  "date": "2027-01-01",
+  "picked": "chosen"
+}

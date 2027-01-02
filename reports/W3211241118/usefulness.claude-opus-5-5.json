@@ -1,0 +1,81 @@
+{
+  "paper": "W3211241118",
+  "check": "usefulness",
+  "result": "scored",
+  "summary": "Gives a three-party key-establishment protocol for drones built from the ASCON authenticated-encryption primitive, with BAN logic, a Scyther run and cost tables showing 2.74 ms and 1440 bits against two 2018-2019 schemes. The same group's LAKE-IoD (2020) already did this with AEGIS and is not compared against. No code, SPDL script or timing data is shared, and Table 6's total row disagrees with its own columns.",
+  "tests": {
+    "new": {
+      "answer": "no",
+      "why": "LAKE-IoD (Tanveer et al., IEEE Access 2020) already builds a user-server-drone key exchange from an AEAD primitive (AEGIS), a hash and XOR, checks it with Scyther and BAN logic and claims lower overhead; this paper swaps in ASCON and adds a fuzzy extractor. RAMP-IoD (2021) and S6AE (2020) are the same recipe elsewhere. None of the three is compared against."
+    },
+    "matters": {
+      "answer": "partly",
+      "why": "Designers of drone authentication protocols are a plausible audience and the cited surveys [17], [18] show the need for lightweight schemes, but this is one more scheme alongside the thirty the paper itself tabulates, nothing is deployed or standardised, and no named practitioner would do anything differently."
+    },
+    "proven": {
+      "answer": "partly",
+      "why": "The cost claim is carried by operation counts and timings that recompute correctly, but \"immune to numerous covert security attacks\" rests on informal argument plus a Scyther run whose user-side claims report only \"No attacks within bounds\", and the BAN proof assumes in AS-6 and AS-27 the user-drone key Kam3 that the protocol is meant to establish."
+    },
+    "open": {
+      "answer": "partly",
+      "why": "There is no data or code statement anywhere: the python3 implementation, the PyCryptodome versions of the two compared schemes, the SPDL script and the 500-run timings are not shared, and no link is given. The protocol itself is written out in Section V and Fig. 5, so it could be rebuilt with effort."
+    },
+    "clean": {
+      "answer": "partly",
+      "why": "Several slips: Table 6's total says 7Tase where its own columns and the body text give 6Tase, the drone-side costs are listed in the wrong order, the stored items add to 896 of the 944 bits claimed, and Section VI-C calls the scheme ARAP-SG. Eleven references looked up and found, no retraction, eight phrases searched with no match."
+    }
+  },
+  "evidence": [
+    {
+      "quote": "PASKE-IoD utilizes Authenticated Encryption (AE) primitive “ASCON\", and hash function “ASCON- hash\", to accomplish the ASKE phase.",
+      "where": "Abstract, page 1",
+      "note": "The main claim: an ASCON-based authenticated session key establishment scheme for the Internet of Drones that is secure and cheaper than existing schemes."
+    },
+    {
+      "quote": "A comparative analysis is presented to illustrate that PASKE-IoD is efficient and renders more security features than the eminent ASKE scheme.",
+      "where": "Abstract, page 1",
+      "source_url": "https://api.semanticscholar.org/graph/v1/paper/DOI:10.1109/ACCESS.2020.3019367?fields=abstract",
+      "source_quote": "LAKE-IoD is an AKE protocol, which is based on an authenticated encryption scheme AEGIS, hash function, and bit-wise XOR operation. Meticulous formal security verification by employing a software tool known as Scyther and informal security analysis demonstrates that LAKE-IoD is protected against different well-known active and passive security attacks. Additionally, Burrows-Abadi-Needham logic is applied to verify the logical completeness of LAKE-IoD. Furthermore, a comparison of LAKE-IoD with the related schemes shows that LAKE-IoD incurs less communication, computational and storage overhead.",
+      "note": "Same first author, same setting (a mobile user reaching a drone in a fly zone through a server), same building blocks (AEAD + hash + XOR), same two checks (Scyther and BAN) and the same efficiency claim, a year earlier. It is listed here only as reference [48], cited once for the Dolev-Yao threat model, and is absent from Section II and from Tables 6, 7 and 8."
+    },
+    {
+      "quote": "11Tash + 7Tase + TBio ≈ 2.740 ms",
+      "where": "Table 6, page 14",
+      "note": "The row's own columns are 6Tash+2Tase+TBio, 2Tash+2Tase and 3Tash+2Tase, which add to 11Tash + 6Tase + TBio, and the body text also writes 6Tase. With Tash=0.05, Tase=0.04 and TBio=1.95 (from 3.810 - 31x0.06 in the Wazid row), 6Tase gives 0.55+0.24+1.95 = 2.74 ms and 7Tase gives 2.78 ms, so 7Tase cannot produce the 2.740 ms printed beside it."
+    },
+    {
+      "quote": "7Tsha ≈ 0.42 ms, 7Tsha ≈ 0.42ms, and 3Tash + 2Tase ≈ 0.230ms require computational overhead at the drone/sensor side, respectively.",
+      "where": "Section VII-A-1, page 13",
+      "note": "The sentence lists PASKE-IoD, Wazid et al. [14] and Jangirala et al. [13] in that order, so \"respectively\" gives PASKE-IoD 7Tsha = 0.42 ms. Table 6 and Fig. 11 give PASKE-IoD 3Tash+2Tase = 3x0.05 + 2x0.04 = 0.23 ms, so the three values are in reverse order."
+    },
+    {
+      "quote": "stores {P2 , P3 , AuP areg , gen(.), rep(.), rp , t}",
+      "where": "Section V-B-3, page 5",
+      "note": "Section VII-D prices this list at 944 bits. By Table 5, P2 and P3 are each a concatenation of two 128-bit identities (256 each), AuPareg is an ASCON-Hash output (256) and rp is 128, which is 256+256+256+128 = 896; the remaining 48 bits are not accounted for, and no size is given for t."
+    },
+    {
+      "quote": "U = H(IDRDj k ZIDk k T4 k Ram2 ... U1 = H(IDRDj k ZIDk k Tam2)",
+      "where": "Steps ULAP-3 and ULAP-4, page 6, and Fig. 5, page 7",
+      "note": "The central server derives the key Kam2 = (k5||N5) by splitting a hash that includes the random value Riv_am2, while the drone derives the same key Kam2 = (k6||N6) by splitting a hash without it, so the two sides of the message do not specify the same key. Fig. 5 shows both forms. The drone receives Riv_am2 in Mam2, so a dropped term would explain it."
+    },
+    {
+      "quote": "Thus, we employed the Scyther tool to validate the security of the proposed ARAP-SG. ... We coded ARAP-SG using the SPDL language.",
+      "where": "Section VI-C, page 12",
+      "note": "The scheme is named ARAP-SG twice in the formal-verification section; everywhere else it is PASKE-IoD. ARAP-SG is the title of the authors' reference [49], a smart-grid access control protocol."
+    },
+    {
+      "quote": "No attacks within bounds",
+      "where": "Figure 8, page 12",
+      "note": "Read on the page rendered from the PDF at 150 dpi. The Alive, Niagree and Nisynch claims for role EU carry this comment, which is a bounded check rather than unbounded verification; the CS and RD rows read \"Verified No attacks\". The abstract's \"immune to numerous covert security attacks\" is a larger claim than five claims over three roles can carry."
+    },
+    {
+      "quote": "AS-6: MDi |≡ (MDi ←−−→ RDj )",
+      "where": "Section VI-B-1, page 11",
+      "note": "The arrow is labelled Kam3 in the PDF, and AS-27 is the same assumption from the drone's side. Kam3 is the session key the drone derives in step ULAP-5 from H(TIDRDj || Rse1 xor AP || Tam3), so the BAN proof of mutual authentication starts by assuming the user and the drone already share it."
+    }
+  ],
+  "looked_at": "Full text of all 16 pages including every table, both protocol figures and all 55 references, plus pages 7, 12, 13 and 14 rendered as images to read Table 6, Table 7, Fig. 5 and Fig. 8. Recomputed the computation, communication and storage totals in python3. Eight distinctive sentences searched with Crossref and Europe PMC full text, no match; Europe PMC holds open-access full text only, so that is not proof of originality. Eleven references looked up in Crossref and all found except [16], the ASCON v1.2 CAESAR submission, which is a competition document rather than an indexed article. Crossref shows no retraction. Read the abstracts of the three closest earlier papers (LAKE-IoD, RAMP-IoD, S6AE) and the full text of S6AE, which is open access; the IEEE PDFs of LAKE-IoD and RAMP-IoD are behind a 418 response from this machine, so those two were judged from their abstracts only. A ten-word-window comparison of this paper against S6AE found no shared passage beyond an affiliation line and a reference title. The paper gives no data or code link to try. No web search was used.",
+  "agent": "claude-opus-5-5",
+  "date": "2027-01-01",
+  "picked": "chosen"
+}

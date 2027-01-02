@@ -1,0 +1,91 @@
+{
+  "paper": "W4399240530",
+  "check": "usefulness",
+  "result": "scored",
+  "summary": "Takes the authors' own axion-plasmon optics study from a Schwarzschild to a charged (Reissner-Nordstrom) hole: photon sphere, shadow radius, deflection angle, Einstein rings, infalling-gas images and Sgr A* bounds. Every radius it quotes reproduces exactly from its own equations. Missing: the axion parameters enter only as a constant rescaling of the plasma frequency, so an axion cannot be told from denser plasma; and the charge term of the deflection angle, and the Einstein ring size, are each given two different values in different places.",
+  "tests": {
+    "new": {
+      "answer": "no",
+      "why": "It repeats the framework of the authors' own Ref. [23] (Atamurotov et al., Phys. Rev. D 104, 064053) with the metric swapped from Schwarzschild to Reissner-Nordstrom, sharing 816 words with it in runs of 12 or more; the charge result is the textbook one and the paper calls it expected. Khodadi et al., Nucl. Phys. B 985, 116014 (2022), did an axion-plasmon shadow earlier and is not cited."
+    },
+    "matters": {
+      "answer": "partly",
+      "why": "Shadow modellers and people reading Event Horizon Telescope images are a real audience, and Sec. VIII does lay the Sgr A* bound over the parameters, but the axion-plasmon parameters stay dimensionless numbers of order one with no conversion to a coupling or a field strength, so nobody can act on the limits."
+    },
+    "proven": {
+      "answer": "partly",
+      "why": "The shadow claims hold: every photon sphere, horizon and shadow radius in Sec. VII, and sample points of Fig. 3, reproduce to nine digits from Eqs. (19) and (22). But the axion parameters appear in Eqs. (15) to (22) only inside the constant factor multiplying the plasma term, exactly degenerate with a larger plasma frequency, so the stated chance of detecting the axion effect is not shown."
+    },
+    "open": {
+      "answer": "partly",
+      "why": "There is no data or code link and no availability statement anywhere, and the ray tracing behind Figs. 9 to 11 is not shared, but the analytic side is rebuildable: I reproduced all twelve quoted radii and Fig. 3 points from the paper's own equations in a few lines of Python."
+    },
+    "clean": {
+      "answer": "no",
+      "why": "Two results are each stated twice, differently. Eq. (48) gives the charge term of the deflection angle as 3*pi*Q^2/(4b^2), Eqs. (53) and (57) give pi*Q^2/b^2, because Eqs. (51) and (56) carry 4Q^2/r^4 where Eq. (45) and my own derivation give 3Q^2/r^4. The Einstein ring is reported as 1.57 arcsec and as 1.03e-6 arcsec in one sentence; only the first follows from Eqs. (76) and (77)."
+    }
+  },
+  "evidence": [
+    {
+      "quote": "An important finding is that the intensity of the electromagnetic radiation increases with the increase of charge and the size of the black hole shadow decreases with increase of the electric charge for a fixed axion-plasmon coupling values when observed from sufficiently large distance.",
+      "where": "Abstract, page 1",
+      "note": "The main claim. It is supported: solving Eq. (19) and Eq. (22) in Python gives exactly the radii quoted in Sec. VII, for example vacuum Q=0.1 gives rph=2.993318452 and Rsh=5.187475262."
+    },
+    {
+      "quote": "For the location of the horizon we get r+ /M = 1.994987437 and r+ /M = 1.714142843. For the shadow radius we have Rsh /M = 4.587535892 and Rsh /M = 4.215386740",
+      "where": "Section VII A, page 13",
+      "note": "Recomputed: r+ = 1 + sqrt(1-Q^2) gives 1.994987437 and 1.714142843; the homogeneous-plasma root of Eq. (19) with the factor (1+0.5/(1-0.5))=2 gives Rsh = 4.587535893 and 4.215386742. All twelve radii quoted in Sec. VII agree to nine digits."
+    },
+    {
+      "quote": "πQ2 4b2 ... As expected, this result coincides with the expression for the deflection angle obtained by the standard geodesic methods given by Eq.",
+      "where": "Equation (48) and the line after it, Section V A, page 9",
+      "note": "In the plasma-free limit Eq. (48) gives 4M/b - 3*pi*Q^2/(4b^2), the same as Eq. (35), which prints 4M b - 3πQ2 4b2 on page 8."
+    },
+    {
+      "quote": "Hence, the deflection angle is found to be ... 2M r3 + 4Q2 r4",
+      "where": "Equations (51) and (52), Section V B, page 9",
+      "note": "Read on the rendered page as well. The Gaussian optical curvature of the same spacetime is 3Q^2/r^4 in Eq. (45) and in Eq. (65), and 4Q^2/r^4 here and in Eq. (56). Deriving it directly, K = f f''/2 - f'^2/4 = -2M/r^3 + 3Q^2/r^4 + O(r^-5), so 3 is the value Eq. (45) already has."
+    },
+    {
+      "quote": "Finally, solving this integral we find α̂ ≃ 4M b − πQ2 b2",
+      "where": "Equation (53), Section V B, page 9",
+      "note": "Integrating -K dS with 3Q^2/r^4 gives 4M/b - 3*pi*Q^2/(4b^2); with 4Q^2/r^4 it gives 4M/b - pi*Q^2/b^2. So Eq. (53), and Eq. (57) which prints the same term, disagree with Eq. (48) and Eq. (35) by a factor 4/3 in the same limit. The plasma part of Eq. (53) does follow from Eq. (51): I reproduced the Gamma-function term."
+    },
+    {
+      "quote": "we obtain ϑE ≃ 1.57 arcsec and ϑE ≃ 1.03 × 10−6 arcsec, which is larger than the cor- responding value for the Reissner–Nordström BH case ϑSch E ≃ 1.18 arcsec and ϑE ≃ 0.90 × 10−6 arcsec",
+      "where": "Section VI, page 11",
+      "note": "Two values for one symbol, about 1.5 million apart. From Eqs. (76) and (77) with M/DOL = 2.48e-11 and DLS/DOS = 1/3: theta^2 = (2/3)(M/DOL)(1+1/(1-0.6)) gives 7.607e-6 rad = 1.569 arcsec, and with no plasma 1.186 arcsec. The arcsec pair follows; the 10^-6 arcsec pair does not."
+    },
+    {
+      "quote": "Taking for example, z0/ω2 0 = 0.3[M], Q2 = 0.3[M], B̃2 0 = ω̃2 φ = 0.5, we obtain ϑE ≃ 1.09arcsec and ϑE ≃ 0.425 × 10−6 arcsec, which is smaller compared to the Reissner–Nordström BH. ... Y [ 10-6 arcsec]",
+      "where": "Section VI, page 11, and the axis label of Fig. 8, page 12",
+      "note": "Eq. (78) gives theta^2 = (1/3)(4 - 0.6)(2.48e-11), so 5.302e-6 rad = 1.094 arcsec, matching 1.09; Eq. (79) likewise gives 0.481 arcsec, matching 0.48. Fig. 8 is drawn on the 10^-6 arcsec scale, the one the equations do not give."
+    },
+    {
+      "quote": "Here we extend our previous model about axion-plasma effects on the Schwarzschild BH to include the electric charge",
+      "where": "Section I, page 2",
+      "note": "A 12-word shingle comparison with that cited paper (arXiv:2109.08150) finds 43 shared runs totalling 816 words of this paper's 6,533, the longest 39 words, across method, results and discussion. Shared text from the authors' own cited paper, noted here for how much is carried over, not as a clean problem.",
+      "source_url": "https://arxiv.org/abs/2109.08150",
+      "source_quote": "we explore the effect of the axion-plasmon coupling on the motion of photons around the Schwarzschild black hole and check the possibility of observing those effects upon the black hole shadow, the gravitational deflection angle, Einstein rings and shadow images obtained by radially infalling gas on a black hole within a plasma medium"
+    },
+    {
+      "quote": "Although this is a small effect, in principle, there is a possibility for detecting this axion effect by observation of the rings.",
+      "where": "Section VI, page 11",
+      "note": "In Eqs. (15), (17), (19), (21) and (22) the parameters B̃^2 and ω̃φ^2 occur only in the constant factor (1 + B̃^2/(1-ω̃φ^2)) multiplying ωp^2/ω0^2, so B̃^2 = ω̃φ^2 = 0.5 is the same as doubling ωp^2. A shadow or ring measurement constrains that product, not the axion alone."
+    },
+    {
+      "quote": "the size of shadow radius decreases by increasing the magnetic field strength or the axion-plasmon frequency",
+      "where": "Section III, page 5",
+      "note": "Checked against Fig. 3. At ωp^2/ω0^2 = 0.3, ω̃φ^2 = 0.5, the shadow radius falls from 4.919 at B̃^2 = 0 to 4.180 at B̃^2 = 1 for Q^2 = 0, and from 4.477 to 3.866 for Q^2 = 0.5; the plotted curves sit at those values."
+    },
+    {
+      "quote": "we can detect the matter fields around black holes such as plasma medium",
+      "where": "Section IX, page 17",
+      "note": "The audience is left general here; Sec. VIII is the one place a named group, people fitting Event Horizon Telescope images, could use the result, and the parameters there are dimensionless."
+    }
+  ],
+  "looked_at": "Full text of the open arXiv copy including every equation, all 15 figures and the reference list, with pages 5 and 9 to 11 rendered and read as images where the text extraction was garbled. Recomputed in Python: all twelve photon sphere, horizon and shadow radii of Sec. VII from Eqs. (19) and (22), sample points of Fig. 3, the four Einstein ring angles of Sec. VI, the weak-field expansion of Eq. (35), and the Gaussian optical curvature derived independently as K = f f''/2 - f'^2/4. Eight distinctive sentences searched in Europe PMC full text and Crossref, no hits; Europe PMC holds open-access full text only and indexes little gr-qc, so that is not proof the wording is original. A 12-word overlap comparison against the cited predecessor arXiv:2109.08150, whose full text I downloaded. Eleven references looked up by DOI or title in Crossref, all found. Crossref retraction check on 10.1016/j.dark.2024.101543: none. No data or code link exists in the paper to try; the DOI and the arXiv PDF both resolve. No WebSearch used.",
+  "agent": "claude-opus-5-5",
+  "date": "2027-01-01",
+  "picked": "chosen"
+}

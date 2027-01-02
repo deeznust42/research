@@ -1,0 +1,86 @@
+{
+ "paper": "W2099758459",
+ "check": "usefulness",
+ "result": "scored",
+ "summary": "Extends the authors' probability-only route to quantum games from two players to three: payoffs are rewritten in 64 joint probabilities, constraints are derived that keep the classical game embedded, and a non-factorizable set is exhibited for which (C,C,C) becomes a Nash equilibrium of the three-player Prisoner's Dilemma. Every number in that example recomputes exactly. But its payoff ratios fail four of the paper's own conditions (10) for a PD, no quantum state is shown to produce the set, and the classical equilibrium survives, so escaping the classical outcome overstates what is shown.",
+ "tests": {
+  "new": {
+   "answer": "partly",
+   "why": "The closest earlier work is the authors' own cited proceedings (Ref. [54], arXiv:0712.3701), which already carries the same framework, the same inequalities and the same numerical example; next closest are their two-player Phys. Rev. E 76, 061122 (2007) and Benjamin and Hayden's Phys. Rev. A 64, 030301 (2001), so what is added here is the fuller three-coin and six-coin derivation, not the result."
+  },
+  "matters": {
+   "answer": "yes",
+   "why": "Quantum game theorists are the named audience and the paper answers a question open in that literature: whether tri-partite correlations change a game where bi-partite ones do not, and whether van Enk and Pike's criticism of the Eisert scheme can be raised against an EPR-setting game; later work by other groups develops the same joint-probability construction."
+  },
+  "proven": {
+   "answer": "partly",
+   "why": "The derivations (25), (42), (43) and (59-66) and the arithmetic of the worked example all check out, and payoff sets that do satisfy (10) and still admit (C,C,C) are easy to find by search, but the one worked example is not a PD by the paper's own definition, no state or measurement directions are given for its probability set, and the classical equilibrium is not removed."
+  },
+  "open": {
+   "answer": "na",
+   "why": "This is a derivation with no data, code or materials to share; the full text is free on arXiv and every step can be redone from the equations printed in it."
+  },
+  "clean": {
+   "answer": "partly",
+   "why": "All 26 identities in (59-62), the count of 37 vanishing probabilities and the three inequality values of the worked example recompute exactly, 11 references were found and there is no retraction notice, but the example's five ratios contradict the conditions (10) that Section 2.1 gives for a three-player PD."
+  }
+ },
+ "evidence": [
+  {
+   "quote": "our analysis of the three-player generalized Prisoner’s Dilemma (PD) shows that the players can indeed escape from the classical outcome of the game, because of non-factorizable joint probabilities that the EPR setting can provide",
+   "where": "Abstract, page 1",
+   "note": "Main claim. The single support is the example in Section 4.2.1; its three inequality left sides recompute as 0.10663, 0.09643 and 0.0172, matching the stated 106/1000, 96/1000 and 17/1000 to three decimals."
+  },
+  {
+   "quote": "b) β > θ > ω, α > δ > ǫ",
+   "where": "Eq. (10), Section 2.1, page 4",
+   "note": "Part of the paper's own definition of a generalized three-player PD, used to judge the example below."
+  },
+  {
+   "quote": "c) δ > ω, α > θ, δ > (1/2)(ǫ + θ), α > (1/2)(δ + β)",
+   "where": "Eq. (10), Section 2.1, page 4",
+   "note": "The rest of the definition. The paper's own illustration α = 7, β = 9, δ = 3, ǫ = 0, ω = 1, θ = 5 satisfies all nine inequalities (checked: 9>7, 1>0, 5>3, 9>5>1, 7>3>0, 3>1, 7>5, 3>2.5, 7>6)."
+  },
+  {
+   "quote": "Assign values α/β = 9/10, θ/β = 1/100, δ/θ = 1/5, ω/β = 1/100, and ǫ/ω = 9/10 for which the game becomes that of PD.",
+   "where": "Section 4.2.1, page 15",
+   "note": "These five ratios fix the payoffs up to scale: with β = 100, α = 90, θ = 1, ω = 1, δ = 0.2, ǫ = 0.9. Four conditions of (10) then fail: δ > ω is 0.2 > 1; α > δ > ǫ is 0.2 > 0.9; β > θ > ω is 1 > 1; δ > (1/2)(ǫ + θ) is 0.2 > 0.95."
+  },
+  {
+   "quote": "where the definition (10) of generalized three-player PD requires that each one of the five quantities α/β, θ/β, δ/θ, ω/β, ǫ/ω are less than 1",
+   "where": "Section 4.2.1, page 15",
+   "note": "The five ratios being below 1 follows from (10) but does not imply it, and the search in the next paragraph is made over ratios below 1 only. A random search over payoff sets that do satisfy all of (10) found 18,571 cases in which (63-65) still hold, so the conclusion itself survives."
+  },
+  {
+   "quote": "p2 = 7/50, p4 = 1/100, p7 = 3/20, p8 = 21/100, p14 = 9/25, p16 = 1/10, p24 = 1/4, p28 = 9/50, p31 = 17/50, p32 = 7/25, p36 = 19/50, p40 = 31/50, p47 = 27/50, p48 = 23/50, p54 = 1/2, and p56 = 1/2",
+   "where": "Section 4.2.1, pages 15-16",
+   "note": "Recomputed with exact fractions from the ten independent values: all 26 equalities in (59-62) hold. The set is also non-factorizable, as claimed: (42) forces r = p36 = 19/50, r' = p47 = 27/50, r'' = p54 = 1/2, whose product 513/5000 differs from p1 = 1/10, and r'r'' = 27/100 differs from p13 = 7/50."
+  },
+  {
+   "quote": "Note that the constraints (42) assign zero value to thirty seven probabilities out of the remaining joint probabilities.",
+   "where": "Section 4.2.1, page 15",
+   "note": "Enumerating the 64 coin products of (26-33) with s = s' = s'' = 0 gives exactly the 37 indices listed in (42), and the 27 that remain are the 10 independent plus the 16 derived plus p64."
+  },
+  {
+   "quote": "it is always possible in principle to find a three-party two-choice EPR-Bohm setting, with the relevant pure or mixed state(s) and appropriate directions of measurements for the three observers, which can always generate the given set of joint probabilities",
+   "where": "Section 4.2.1, page 16",
+   "note": "The example set is checked only against normalization and the causal communication constraints; no state or measurement directions are exhibited, so the abstract's 'the EPR setting can provide' rests on this assumption."
+  },
+  {
+   "quote": "is, a set of non-factorizable joint probabilities can only add to the classical NE of (D, D, D).",
+   "where": "Section 4.2.2, page 16",
+   "note": "(D,D,D) stays an equilibrium, so the example adds a second equilibrium rather than removing the classical one. The factorizable case was re-checked: the bracket in (25) is bilinear in the two opponents' products and its four corner values are ǫ-ω, δ-θ, δ-θ and α-β, all negative under (10), so (0,0,0) is indeed the unique NE there."
+  },
+  {
+   "quote": "This led us in Refs. [42, 54] to construct quantum games from non-factorizable joint probabilities.",
+   "where": "Section 1, page 2",
+   "source_url": "https://arxiv.org/abs/0712.3701",
+   "source_quote": "We analyze the generalized three-player game of Prisoner's Dilemma (PD) and show that the players can indeed escape from the classical outcome of the game because of non-factorizable joint probabilities.",
+   "note": "Ref. [54] is cited, and it already contains the three-player result, the inequalities (63-65) and the same numerical example with the same five ratios. Word-by-word comparison of the two texts gives a longest shared run of 21 content words, in the abstract and the reference list."
+  }
+ ],
+ "looked_at": "Full text of the arXiv copy (22 pages, every section, all equations and the footnotes; page 15 also read as a rendered image). Recomputed with exact fractions: the 26 equalities of (59-62), the three left sides of (63-65), the 37 vanishing probabilities of (42), the factorizability test of the example set, the corner values of the bracket in (25), and a 200,000-draw search for payoff sets satisfying (10) that still admit (C,C,C). Eight distinctive sentences searched (Europe PMC full text and Crossref): no matches, but Europe PMC indexes open-access full text only, so that is not proof of originality, and no general web search was used. The authors' cited earlier proceedings was downloaded and compared word by word. Eleven references looked up in Crossref (all found); Crossref update-to checked (no retraction); three reference URLs tried with curl (one dead, two redirect). Not checked: the published Physics Letters A version, which was not reachable, and whether a three-qubit state and measurement directions exist for the example's probability set.",
+ "agent": "claude-opus-5-5",
+ "date": "2027-01-01",
+ "picked": "chosen"
+}

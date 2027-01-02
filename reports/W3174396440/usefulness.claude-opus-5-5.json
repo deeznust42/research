@@ -1,0 +1,66 @@
+{
+  "paper": "W3174396440",
+  "check": "usefulness",
+  "result": "scored",
+  "summary": "Gives association, SINR and rate coverage expressions for a four-tier downlink HetNet (sub-6 GHz macros, mmWave small cells, THz small cells, UAVs split between sub-6 GHz and mmWave), with Monte Carlo agreement shown in two of nine figures. The method is standard stochastic geometry and the headline trade-off is already reported for each sub-combination. The THz lemma is stated without a derivation and drops the molecular absorption of its own channel model. No data or code. References check out and it is not retracted.",
+  "tests": {
+    "new": { "answer": "partly", "why": "The four-tier sub-6/mmWave/THz/UAV combination is not in the closest earlier work, but the machinery is standard and the lesson, that higher bands buy rate and cost SINR coverage, is already in Sayehvand and Tabassum (cited as [15]) for RF+THz, Wang and Chun ([8]) for mmWave+THz and Yi et al. ([13]) for UAV+mmWave." },
+    "matters": { "answer": "partly", "why": "The expressions are reusable by others doing stochastic-geometry HetNet dimensioning, and the sub-6/mmWave UAV split is a concrete design lever, but the paper names no group and shows nobody's stated need beyond a generic demand for high data rates." },
+    "proven": { "answer": "partly", "why": "The trade-off does follow from the curves, and analysis matches simulation in Fig. 2 and Fig. 4, but the abstract says expressions were derived for each tier while the THz lemma carries no derivation and no absorption term from its own channel model, and seven of the nine figures show no simulation points." },
+    "open": { "answer": "partly", "why": "No data or code link appears anywhere, but Table I lists every parameter and the lemmas are printed, so the Monte Carlo could be rebuilt with effort; S_v,i in (29) is never defined and several proofs are omitted." },
+    "clean": { "answer": "partly", "why": "Fourteen references looked up all exist, it is not retracted, eight sentences searched gave no match, and the Fig. 2, 3, 4, 6, 7 and 9 numbers reproduce from the plots; but the 16% quoted for Fig. 8a reads about 11 points on the plot, and (41) writes a product of four null probabilities as a sum of four exponentials where (19) uses one exponent." }
+  },
+  "evidence": [
+    {
+      "quote": "The analytical expressions for the coverage probability for each tier have been derived in the paper, whereas Monte Carlo simulations are then performed to validate the analytical expressions.",
+      "where": "Abstract, page 1",
+      "note": "Main claim. Analytical and simulation markers are plotted together only in Fig. 2 (association) and Fig. 4 (total SINR coverage); Figs. 3, 5, 6, 7, 8a, 8b and 9 show analytical curves alone."
+    },
+    {
+      "quote": "To our best knowledge, this is the first contribution that presented an extensive analytical framework based on tools from stochastic analysis for coverage and rate analysis in a HetNet comprising of macro base station (MBS) operating on sub-6 GHz, UAVs and small cells operating on mmWave frequency and THz-enabled small cells.",
+      "where": "Section I, page 2",
+      "note": "Searches of Crossref, Europe PMC and arXiv found no earlier paper with all four tiers, so the combination claim stands; the closest earlier work, cited here as [15], already derives coverage under biased received-power association for a coexisting RF and THz network.",
+      "source_url": "https://arxiv.org/abs/2006.08778",
+      "source_quote": "Then, for a coexisting RF/THz network, we derive the coverage probability of a typical user considering biased received signal power association (BRSP)."
+    },
+    {
+      "quote": "Proof follows similar steps introduced in Appendix C.",
+      "where": "Lemma 4, Section III, page 5",
+      "note": "The THz tier is the paper's headline novelty and its coverage expression is the only one given with no derivation of its own; Lemma 5's sub-6 GHz UAV case and (34) and (35) are likewise omitted for space."
+    },
+    {
+      "quote": "Because of dense deployments and high molecular absorption losses, the LoS transmissions become dominant over NLoS transmissions.",
+      "where": "Section II-C, page 3",
+      "note": "The THz channel (8) has no fading term and no NLoS branch, yet (28) sums THz coverage over v in {L, N} and (29) carries the Nakagami factors rho_w and Omega_w and the exponents beta_L and beta_N, with no exp(-k(f_c,3)x) absorption factor. Read on the rendered page 5."
+    },
+    {
+      "quote": "for an SINR threshold of 10 dB, an increase of 16% in SINR coverage probability is observed when sub-6 GHz UAVs are increased from 0% to 100% in the HetNet",
+      "where": "Section IV, page 8",
+      "note": "In Fig. 8a the Gamma = 10 dB curve runs from about 0.465 at 1-alpha = 0 to about 0.578 at 1-alpha = 1: 0.578 - 0.465 = 0.113, about 11 points, or 0.578/0.465 - 1 = 0.243, about 24% relative. Neither reading gives 16%. Read on the rendered page 9."
+    },
+    {
+      "quote": "in (17) can be evaluated as follows,",
+      "where": "Appendix A, page 10",
+      "note": "The line below it sets the product over the four tiers equal to exp{...} + exp{-2*pi*lambda2*Upsilon(x)} + exp{-2*pi*lambda3*T(x)} + exp{-2*pi*lambda4*U(x)}, four exponentials added, while (19) and (20), which every numerical result uses, place the same four terms inside one exponent. Read on the rendered page 10."
+    },
+    {
+      "quote": "user association probability increases by 32% from 0.2 to 0.52",
+      "where": "Section IV, page 7",
+      "note": "Matches Fig. 2, where the THz association runs from about 0.2 at a density ratio of 5 to about 0.52 at 25. The rise is 32 percentage points, not 32%; relative it is 0.52/0.2 - 1 = 160%. Percent is used for percentage points throughout Section IV."
+    },
+    {
+      "quote": "we can see a decline in user association with MSC, MBS and TSC by 20%, 11%, and 5%, respectively.",
+      "where": "Section IV, page 7",
+      "note": "20 + 11 + 5 = 36 points of loss against the stated 35-point rise in UAV association on the same figure, so the four tiers balance to within reading error in Fig. 3."
+    },
+    {
+      "quote": "the rate coverage probability drops by around 34% if we increase the rate threshold",
+      "where": "Section IV, page 9",
+      "note": "Checks out on Fig. 9: at 1-alpha = 0.5 the 200 Mbps curve is about 0.655 and the 500 Mbps curve about 0.315, and 0.655 - 0.315 = 0.34. Read on the rendered page 9."
+    }
+  ],
+  "looked_at": "Full text of all 13 pages in both pdftotext layouts, with pages 5, 7, 8, 9 and 10 rendered and read as images for the equations, Table I and Figs. 2 to 9. Every percentage claim in Section IV recomputed in python3 against the plotted curves; equations (2), (7), (11), (12), (17), (41) and Appendix D rechecked by hand. Fourteen references looked up in Crossref and all found (HITRAN 2008 by DOI). Retraction check on the DOI: none. Eight distinctive sentences searched, with no match; this covers Europe PMC open-access full text and Crossref titles and abstracts only, so no hit there is not proof a passage is original. Three related-work searches plus the abstracts of arXiv 2006.08778 and 2103.11674. The paper contains no data or code link, so there was nothing to try with curl. OpenAlex and web search were not used.",
+  "agent": "claude-opus-5-5",
+  "date": "2027-01-01",
+  "picked": "chosen"
+}

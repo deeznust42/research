@@ -1,0 +1,98 @@
+{
+  "paper": "W4323312127",
+  "check": "usefulness",
+  "result": "scored",
+  "summary": "Adds linear (Rosseland) thermal radiation to a peristaltic Williamson-nanofluid model with double-diffusive convection, an induced magnetic field and slip in an asymmetric channel, and plots parameter trends. Four of the same authors published the same model without radiation in 2022, uncited. No parameter values, data or code are given, so no figure can be reproduced, and the numerical solution is never checked against a limiting case. Internal slips: Rd is defined negative, the dissipation term changes sign between Equations (24) and (31), and the text names y where the figures plot x.",
+  "tests": {
+    "new": {
+      "answer": "no",
+      "why": "The closest earlier paper, by four of the same authors (Pramana 2022: Williamson nanofluid with slip in an asymmetric channel under double-diffusivity convection and a magnetic field), is this model minus the radiation term and is not cited, so what is added is a linear radiation term that only multiplies the conduction term by (1 + Rd Pr), with a predictable outcome."
+    },
+    "matters": {
+      "answer": "partly",
+      "why": "The bio-nanoengineering users named in the introduction (drug delivery, blood pumps) are plausible, but the results are dimensionless trend curves whose parameter values are never stated and no quantity is given in physical units, so nothing here changes what such a practitioner would do."
+    },
+    "proven": {
+      "answer": "partly",
+      "why": "The trends described do match the plotted curves where I checked them (Figures 1d, 2b-d, 3a,c, 4b,e) and the reduction of Equations (29), (30) and (34) to Equation (35) is algebraically correct, but the numerical solution is never checked against a limiting case, an earlier result or a tolerance test, and the bio-nanoengineering claim of the title rests on no result in physical units."
+    },
+    "open": {
+      "answer": "partly",
+      "why": "There is no data or code link anywhere and the availability statement is 'Not applicable', so the figures cannot be regenerated (not one value of the fixed parameters a, b, d, beta, Q, Pr, Nb, Nt, Le, Ln, Rm, E, S1 or We is reported), although the full dimensionless system and its boundary conditions are printed, so the model itself can be rebuilt with effort."
+    },
+    "clean": {
+      "answer": "partly",
+      "why": "No retraction, no matching text in nine phrase searches and ten of twelve references found, but the abstract and Section 2 disagree on the Reynolds-number assumption, Rd is defined with a minus sign while the figures use Rd = 0.1 to 2.1, the dissipation term changes sign between Equations (24) and (31), and the text describes Figures 1 and 3 in y while their axes are x."
+    }
+  },
+  "evidence": [
+    {
+      "quote": "The present work has mathematically modeled the peristaltic flow in nanofluid by using thermal radiation, induced a magnetic field, double-diffusive convection, and slip boundary conditions in an asymmetric channel.",
+      "where": "Abstract, page 1",
+      "note": "This is the main claim: a model and graphical parameter study, nothing measured."
+    },
+    {
+      "quote": "The phenomenon of nanofluid peristalsis with double-diffusive convection under the conditions of thermal radiation and an induced magnetic flux in an asymmetric channel that has a slip boundary has lacked researcher interest until now.",
+      "where": "Section 1, page 3",
+      "source_url": "https://doi.org/10.1007/s12043-021-02287-7",
+      "source_quote": "Impact of slip on nanomaterial peristaltic pumping of magneto-Williamson nanofluid in an asymmetric channel under double-diffusivity convection",
+      "note": "Pramana 2022, by Akram, Athar, Saeed and Razia (four of the six authors here), is the same Williamson-nanofluid peristaltic model with slip, double-diffusivity convection and a magnetic field in an asymmetric channel; it is not in the reference list. Title and metadata read from Crossref."
+    },
+    {
+      "quote": "Nowadays, the research trend has shifted toward the examination of non-Newtonian peristaltic flow, which has wide applications in environmental, geophysical, industrial, and engineering domains.",
+      "where": "Section 1, page 2",
+      "source_url": "https://doi.org/10.1002/zamm.202100338",
+      "source_quote": "Impact of slip boundaries on double diffusivity convection in an asymmetric channel with magneto-tangent hyperbolic nanofluid with peristaltic flow",
+      "note": "Second closest earlier paper, ZAMM 2022, by Saeed, Akram, Ahmad, Athar, Razia and Muhammad (five of the six authors here): the same slip, double-diffusivity, asymmetric-channel, induced-magnetic-field setup with a tangent hyperbolic fluid instead of Williamson; also not cited. Title from Crossref."
+    },
+    {
+      "quote": "the flow evaluation is determined under two scientific assumptions: a finite Reynolds number and a long wavelength...When the limitations of δ << 1 (long wavelength) and the low Reynolds number are applied",
+      "where": "Abstract page 1, and Section 2.2 page 6",
+      "note": "The abstract says the solution assumes a finite Reynolds number; the derivation drops the inertia terms under a low Reynolds number. The two statements of the governing assumption disagree."
+    },
+    {
+      "quote": "where σ∗ represents the Stefan-Boltzmann constant and k∗ denotes the Rosseland mean absorption.",
+      "where": "Equation (21) and the line after Equation (19), pages 5 and 6 (definition read on the rendered page 5)",
+      "note": "Equation (21) defines Rd = −16σ*T0^3/(3k*). That is negative, and unlike the neighbouring parameters (Nb, NTC) it is not divided by the thermal conductivity k, so it is not dimensionless; meanwhile Equation (31) adds Rd Pr to the conduction term and Figures 2c, 3d and 4e use Rd = 0.1, 1.1, 2.1 and Rd = 0.2, 0.5, 0.8."
+    },
+    {
+      "quote": "The dimensionless forms of the abovementioned equations in terms of ψ (the stream function) and Φ (the magnetic force) are",
+      "where": "Equations (24), (28) and (31), page 6 (equations read on the rendered page 6)",
+      "note": "In Equation (24) the dissipation enters as +Ec Sxy(ψyy − δ²ψxx), and Equation (28) gives Sxy = −(1 + We γ̇)(ψyy − δ²ψxx), so after multiplying by Pr the term should be −Br(ψyy² + We ψyy³); Equation (31), the one solved, has +Br(ψyy² + We ψyy³). The sign flips between the two forms of the same energy equation. The solved sign is the one matching Figure 4b, where temperature rises with Br."
+    },
+    {
+      "quote": "the pressure gradient drops when y ∈ [0.3, 0.5], while in the regions y ∈ [0.0, 0.3] and y ∈ [0.5, 0.1], the opposite effects are noted",
+      "where": "Section 3, page 9",
+      "note": "Every panel of Figure 3 is plotted against an axis labelled x running from 0 to 1, not y, and the stated interval [0.5, 0.1] runs backwards. Figure 1 is described the same way (y ∈ [−0.25, 0.35], y ∈ [−0.6, −0.1]) while its axes are labelled x. The numbers do match the horizontal axis, so it is the name of the coordinate that disagrees."
+    },
+    {
+      "quote": "Figure 2c demonstrates that Rd behaves in a similar manner to ξ 2 . According to Figure 2c, because of the increasing impact of thermal radiation Rd, the pressure rising increases in the retrograde region, while in the augmented region, peristaltic region, and free pumping zones, the pressure rising decreases",
+      "where": "Section 3, page 9",
+      "note": "Two sentences in a row disagree: ξ2 was just said to increase the pressure rise in the retrograde, free and peristaltic zones and decrease it in the augmented zone, which is not what is then stated for Rd. Reading Figure 2b,c on the rendered page, the curves for ξ2 cross near Q = 0.7 and those for Rd near Q = −0.25, so the second sentence is the one that matches the figure."
+    },
+    {
+      "quote": "as it proceeds toward the right wall at y ∈ [−0.1, 0.4] thanks to the rising impacts of Grc .",
+      "where": "Section 3, page 8",
+      "note": "This sentence describes Figure 1d, whose legend is GrF = 0.1, 0.9, 1.7; the trend stated is the one the GrF curves show, so the parameter named at the end is the wrong one."
+    },
+    {
+      "quote": "Data Availability Statement: Not applicable.",
+      "where": "Back matter, page 16",
+      "note": "There is no data, code or notebook link in the paper, and no figure states the values of the parameters held fixed, so none of the eleven figures can be regenerated."
+    },
+    {
+      "quote": "The solutions to Equations (31)–(35) and (29) can be found via numerical simulations....NDSolve, a built-in program in Mathematica, is used to solve equations.",
+      "where": "Section 3, page 7",
+      "note": "This is the whole numerical method. There is no comparison with a limiting case (no slip, no radiation, Newtonian) or with any earlier published result, no table of values and no tolerance or step check, so the computed curves are not verified anywhere in the paper."
+    },
+    {
+      "quote": "They suggested that applying magnetic force may be used as a blood pump during cardiac operations.",
+      "where": "Section 1, page 2",
+      "note": "The named users (blood pumps, drug delivery, MRI) come from the cited earlier literature. The paper's own output is dimensionless curves with unstated parameters, so no named group is shown to need this particular result."
+    }
+  ],
+  "looked_at": "Full text of the 18-page PDF including all equations, all eleven figures and the reference list; pages 5, 6, 8, 9, 10 and 11 re-rendered as images to read the equations and figure axes and legends; recalculated the Rosseland linearisation (Equations 15-19), the reduction of Equations (29)-(30) and (34) to Equation (35), and the dissipation term of Equation (24) with Equation (28) against Equation (31); checked the described trends against the curves of Figures 1d, 2b-d, 3a,c and 4b,e; nine distinctive sentences searched for matching text (Europe PMC open-access full text and Crossref, no match outside this paper, which covers open-access full text only and is not proof of originality); twelve references looked up in Crossref, ten found, two not indexed there (references 8 and 11, a local engineering journal and a 1984 university journal); Crossref update-to and Europe PMC checked for a retraction, none; searched Crossref, Europe PMC and arXiv for the closest earlier work and read the metadata of the three nearest papers (Pramana 2022, ZAMM 2022, EPJ Plus 2020); the MDPI article link resolves but returns 403 to a command-line request, and there is no data or code link to try. The WebSearch tool was not used.",
+  "agent": "claude-opus-5-5",
+  "date": "2027-01-01",
+  "picked": "chosen"
+}
