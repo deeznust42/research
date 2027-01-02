@@ -1,0 +1,93 @@
+{
+  "paper": "W2485286085",
+  "check": "usefulness",
+  "result": "scored",
+  "summary": "Gives tables of the Noether symmetries and first integrals of cylindrically symmetric static spacetimes, with Noether algebras of dimension 5, 6, 7, 8, 9, 11 and 17. Re-solving the paper's own determining equations confirms most classes, but the 24 claimed classes of six symmetries include two pairs with identical metric coefficients, several printed generators do not satisfy that system, and Table 5 drops metric factors that the other tables keep in the same conservation laws. Method and result closely follow the authors' earlier plane and spherical papers.",
+  "tests": {
+    "new": {
+      "answer": "partly",
+      "why": "The closest earlier papers classify these same spacetimes by isometries (Qadir and Ziad 1995) and by Ricci collineations (Qadir, Saifullah and Ziad 2003), so the Noether algebras and first integrals are added here, but the method and the list of dimensions repeat the authors' own plane (2013) and spherical (2015) papers with the symmetry class swapped, and the paper reports no new spacetime."
+    },
+    "matters": {
+      "answer": "partly",
+      "why": "Relativists computing geodesics and conserved quantities in cylindrically symmetric spacetimes can use the first integrals, and the same classification was taken up again in 2023, but the paper names no group, application or example of its own and says it recovers spacetimes already known from the isometry and homothety classification."
+    },
+    "proven": {
+      "answer": "partly",
+      "why": "Most listed classes do satisfy the determining system when it is re-solved, but no integration or exhaustiveness argument is shown anywhere for the word complete in the title, and the only check offered is the assertion that the metrics of reference 8 are recovered."
+    },
+    "open": {
+      "answer": "na",
+      "why": "A symbolic classification with no data, code or materials to share; the article itself is free to read under CC-BY at the publisher."
+    },
+    "clean": {
+      "answer": "no",
+      "why": "Rows 16 and 21 of Table 4 carry identical metric coefficients and so do rows 18 and 22, so the stated 24 different classes cannot all be different; several printed generators do not satisfy the paper's own Equation (13), and Table 5 gives conservation laws that disagree with the same quantities elsewhere in the paper."
+    }
+  },
+  "evidence": [
+    {
+      "quote": "Using this approach we recover all cylindrically symmetric static spacetimes appeared in the classification by isometries and homotheties.",
+      "where": "Abstract, page 1",
+      "note": "This is the main claim, together with the list in the conclusions: there may be 5, 6, 7, 8, 9, 11, and 17 Noether symmetries."
+    },
+    {
+      "quote": "There are 24 different classes given in Table 4 which are the only candidates for six Noether symmetries.",
+      "where": "Section 4, page 5",
+      "note": "Read on the rendered page 5: rows 16 and 21 of Table 4 both give nu = k ln(r/alpha), mu = 2 ln(r/alpha), lambda = 2 ln(r/alpha), and rows 18 and 22 both give nu = k ln(r/alpha), mu = k ln(r/alpha), lambda = l ln(r/alpha). Two pairs of rows are the same metric, so at most 22 of the 24 rows are different classes."
+    },
+    {
+      "quote": "There are 24 classes for six Noether symmetries, three classes of seven Noether symmetries,",
+      "where": "Section 10, Conclusions, page 14",
+      "note": "The same count of 24 is repeated in the conclusions. The counts for seven (3), eight (7), nine (4), eleven (1) and seventeen (1) do match the classes actually listed in Sections 5 to 9."
+    },
+    {
+      "quote": "Using Equation (12) in Equation (9) we get the following system of 19 partial differential equations (PDEs)",
+      "where": "Section 2, page 3, Equation (13)",
+      "note": "Re-deriving the Noether condition for the Lagrangian of Equation (12) with a computer algebra system reproduces all 19 equations, except that the theta-z equation comes out as b^2 e^mu eta^2_z + e^lambda eta^3_theta = 0 where Equation (13) prints a minus sign; the generators listed later fit the plus version. Substituting each printed generator into this system shows the failures recorded in the next items."
+    },
+    {
+      "quote": "The first integrals in each case are also given correspondingly in tabulated form.",
+      "where": "Section 10, Conclusions, page 14",
+      "note": "Read on rendered pages 5 and 6: in Table 5 the first integrals of rows 17 and 19 to 24 omit the factor (r/alpha)^k that Tables 6, 7, 8 and 15 keep for the same rotation and boost generators (for example row 19 gives phi5 = 2[t zdot - z tdot] where the metric factor (r/alpha)^2 belongs), rows 2 and 3 carry a factor b^2 that the matching rows of Table 3 do not, and rows 4, 5 and 6 print the t tdot term with e^(r/beta)/beta where the metric has e^(r/alpha)/alpha."
+    },
+    {
+      "quote": "The following are the additional five Noether symmetries for the Lagrangian of spacetime (42).",
+      "where": "Section 7, Class 4 of nine, page 12, Equation (43)",
+      "note": "Equation (43) prints Y2 = s^2 d/ds + s r d/dt with A2 = -r^2. Substituting it in Equation (13) leaves a non-zero remainder; s^2 d/ds + s r d/dr satisfies the system. The same d/dt appears in Equations (31) and (33). Table 19 then gives phi5 = s^2 L - r^2 - 2 s r^3 tdot / alpha^2, which follows the printed d/dt, whereas the symmetry that solves the system gives s^2 L + 2 s r rdot - r^2."
+    },
+    {
+      "quote": "For the values of functions µ(r ), ν(r ) or λ(r ) given in Table 2 the system (13) give us five Noether symmetries",
+      "where": "Section 3, Table 3 rows 13 to 16, page 5",
+      "note": "Read on the rendered page 5: the fifth symmetry in rows 13 to 16 is printed without an r component, for example row 13 gives Y1 = s d/ds + ((2-k)/4) theta d/dtheta + ((2-l)/4) z d/dz. With nu = 2 ln(r/alpha) this leaves 2 eta^1_r - xi_s = -1 in Equation (13); adding (r/2) d/dr makes it a symmetry, and the first integrals in those rows lack the matching r rdot term."
+    },
+    {
+      "quote": "The Minkowski spacetime is the only case having 17 Noether symmetries.",
+      "where": "Section 9, page 14",
+      "note": "All 13 additional generators of Equation (47) do satisfy Equation (13), and 17 is the known maximum for a flat four dimensional geodesic Lagrangian. In Table 21 the first integral for X3 = d/dr is printed as phi4 = 2[rdot - r]; with no gauge function for X3 the formula of Equation (15) gives 2 rdot."
+    },
+    {
+      "quote": "Using the Lagrangians of plane and spherical symmetric static spacetimes, complete lists of Noether symmetries and first integrals have been obtained [9,10].",
+      "where": "Section 1, page 1",
+      "note": "Reference 10 is the same method for spherical symmetry and reports dimensions 5, 6, 7, 9, 11 and 17; this paper reports 5, 6, 7, 8, 9, 11 and 17 for the cylindrical case.",
+      "source_url": "https://arxiv.org/abs/1309.3861",
+      "source_quote": "In particular we observe that spherically symmetric static spacetimes are categorized into six distinct classes corresponding to Noether algebra of dimensions 5, 6, 7, 9, 11 and 17."
+    },
+    {
+      "quote": "In this paper we classify the cylindrically symmetric static space-times according to Noether symmetries from their Lagrangian.",
+      "where": "Section 10, Conclusions, page 14",
+      "note": "No integration of the determining system and no exhaustiveness argument is given for the completeness claim. A later classification of the same spacetimes by an algorithmic method reports a different set of Noether algebra dimensions.",
+      "source_url": "https://www.mdpi.com/2073-8994/15/1/184",
+      "source_quote": "We have achieved a complete classification of static cylindrically symmetric spacetimes via their Noether symmetries. For this purpose, instead of the conventional method, we have used a new approach based on a Maple algorithm, which provided a number of metrics possessing different Noether algebras with dimensions 4, 5, 6 and 9."
+    },
+    {
+      "quote": "Symmetries play an important role in different areas of research, including differential equations and general relativity.",
+      "where": "Section 1, page 1",
+      "note": "The only stated use is help in finding solutions of the field equations; no field, practitioner group or worked example is named anywhere in the paper."
+    }
+  ],
+  "looked_at": "Full text of all 15 pages, every table and every equation, with pages 3, 5, 6, 11, 12, 13 and 14 rendered as images where the extracted text was unclear. The Noether determining system was re-derived with a computer algebra system and all 19 equations of Equation (13) were reproduced; every class of Tables 2 to 4 and of Sections 5 to 9, about 70 generators in all, was substituted back into it, and the first integrals of Tables 1, 3, 5, 19 and 21 were recomputed from Equation (15). Eight distinctive sentences were searched in Europe PMC full text and Crossref with no match, which is not proof of originality since Europe PMC indexes open-access full text only and this article is not in it. Twelve of the fifteen references were looked up in Crossref and all were found; the three books were not checked item by item. Crossref reports no retraction. There is no data, code or materials link to try; the publisher article page answers 200 and the full text is free. The two closest predecessor papers were read through their abstracts only, since the journal versions are paywalled; the 2023 re-classification of the same spacetimes was read in full at the publisher.",
+  "agent": "claude-opus-5-5",
+  "date": "2027-01-01",
+  "picked": "chosen"
+}

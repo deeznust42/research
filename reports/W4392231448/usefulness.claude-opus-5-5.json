@@ -1,0 +1,96 @@
+{
+  "paper": "W4392231448",
+  "check": "usefulness",
+  "result": "scored",
+  "summary": "Gives a worked lifecycle for medical devices (EAV): McHugh's agile V-model plus subsystem decomposition and separate plan-driven and agile requirement windows, with a full case study of a vibro-tactile therapy device, all 40 requirements tagged, and a process-by-process mapping to MDevSPICE. The requirement and test-metric arithmetic recomputes correctly. Missing: no comparison with any other model, the compliance mapping is the authors' own narrative against the reference model only, and the device results rest on three children and a figure where four of ten p values sit above 0.05.",
+  "tests": {
+    "new": { "answer": "partly", "why": "The model and the same therapy device are already in the authors' own 2022 conference paper, and hybrid plan-driven-plus-agile lifecycles mapped to MDevSPICE are in McHugh 2013 and Ozcan-Top 2017; what this paper adds is the requirement-level case study with every requirement tagged fixed or variable." },
+    "matters": { "answer": "yes", "why": "Medical device software organisations that must satisfy IEC 62304 are named, and the paper cites a survey of Irish device organisations where 50% use the V-model and 25% agile, which documents the lifecycle gap the model addresses." },
+    "proven": { "answer": "partly", "why": "The case study does show the model can be run end to end and the 52.5/47.5 requirement split is real data that recomputes, but nothing compares EAV with any other model, the complete-compliance claim rests on the authors' own narrative mapping to the reference model, and the abstract's statistical claims say more than Figs. 23 and 25 show." },
+    "open": { "answer": "partly", "why": "The requirement tables, the test-metric base data and the raw TAAPU scores are printed in the article, so the model itself can be rebuilt from the paper, but no code, device design files or questionnaire responses are shared and the one web link in the references does not load as cited." },
+    "clean": { "answer": "partly", "why": "Table 14, Table 17, Fig. 22 and the 52.5/47.5 split all recompute correctly and 14 of 15 references were found with no retraction, but Table 16 and Fig. 25 label whole counts as percentages, the abstract's P < 0.05 does not match the four of ten p values above the line in Fig. 23, and Table 14's SS3 defect columns do not balance." }
+  },
+  "evidence": [
+    {
+      "quote": "The mapping of the EAV model to the MDEVSPICE shows complete compliance.",
+      "where": "Abstract, Results",
+      "note": "The support for this is Table 2, a prose paragraph written by the authors for each MDevSPICE process reference model process; no independent assessment, assessor or base-practice rating is reported."
+    },
+    {
+      "quote": "In the future, we can map the EAV model to the PAM of MDEVSPICE, which will aid in a more thorough mapping of the Model to the regulatory requirements.",
+      "where": "Section 8, Conclusion",
+      "note": "The paper itself places the process assessment model mapping in future work, so complete compliance is asserted from the reference model alone."
+    },
+    {
+      "quote": "Further, device usability and efficiency metrics showed confidence of P < 0.05 and for device safety and efficiency, we conducted an experiment which shows significant improvement in selected parameters.",
+      "where": "Abstract, Results",
+      "note": "Fig. 23 is the only place p values appear in the paper, and four of its ten bars sit above the 0.05 line; no overall p value is reported anywhere."
+    },
+    {
+      "quote": "Graph showing Distribution of p values of SUS questionnaire with statistical threshold using red line. The Results are calculated using Pearson's Chi Square Test.",
+      "where": "Figure 23 caption",
+      "note": "Read on the figure image from the PMC CDN and measured in pixels: gridlines are 0.02 apart, the red line falls on 0.05 (row 292 against a 0 baseline at row 371.5), and questions 2, 4, 8 and 10 rise to about 0.057, 0.079, 0.068 and 0.097."
+    },
+    {
+      "quote": "The percentage of total number of sounds at pre and post intervention stage using TAAPU for different phonological processes.",
+      "where": "Table 16 caption",
+      "note": "The table image holds whole numbers from 3 to 11. Under the paper's own formula a percentage must be a multiple of 100/26 = 3.85, so an entry of 4 would mean 1.04 sounds; these are counts, not percentages. Read on the table image."
+    },
+    {
+      "quote": "The values of the phonological process fronting means percentage of fronting sounds which is calculated as",
+      "where": "Section 6.4, Results, before equation (1)",
+      "note": "Equation (1) divides the summed fronting sounds by 26 and multiplies by 100, which cannot produce the whole numbers printed in Table 16."
+    },
+    {
+      "quote": "Results of TAAPU test for phonological assessment of dysarthria patients showing percentage of improvement from pre to post intervention stage.",
+      "where": "Figure 25 caption",
+      "note": "Read on the figure and table images: every bar is exactly post minus pre of the Table 16 whole numbers (fronting P01 6 - 4 = 2, phonological disorders P01 11 - 4 = 7, depalatalization P03 9 - 7 = 2), so the figure plots count differences under a percentage label."
+    },
+    {
+      "quote": "Three participants of urdu language population, ages ranged from four to seven years were chosen for the application of device.",
+      "where": "Section 6.4, Participants",
+      "note": "Table 15 confirms three patients aged 4y3m, 7y2m and 5y2m. No control group and no statistical test of the pre/post change is reported."
+    },
+    {
+      "quote": "Thus, further trials to larger number of population can be designed to make the device therapy evidential based and to prove the complete effectiveness of the device.",
+      "where": "Section 6.4, Results",
+      "note": "The body calls the device evaluation a pilot that has yet to prove effectiveness, while the abstract reports significant improvement."
+    },
+    {
+      "quote": "Integration of systems engineering approach and handling of fixed and variable requirements through introduction of separate agile and plan driven windows for fixed and variable requirements is the main contribution of the proposed model.",
+      "where": "Section 2, Related work",
+      "source_url": "https://ieeexplore.ieee.org/abstract/document/9787446",
+      "source_quote": "An enhanced agile-V model for system engineering in complex medical device development",
+      "note": "Reference [23], by the same first three authors in 2022, already proposes an enhanced agile-V model for complex medical device development applied to the same wave therapeutic device; the text cites it here only as the strengths of the AV model."
+    },
+    {
+      "quote": "After detailed analysis, besides the strengths of the AV model [23], Fig. 3 shows some limitations which we address in our proposed model known as EAV-model.",
+      "where": "Section 3, Proposed system development life cycle",
+      "note": "The paper names McHugh's [11] and [21] as the model it enhances; it does not say that [23] is its own earlier version of the EAV model."
+    },
+    {
+      "quote": "we find out that overall 52.5% of requirements are agile and 47.5% are the requirements which demands for plan driven development",
+      "where": "Section 7, RQ01",
+      "note": "Recomputed in Python from the identifiers in Tables 4 to 8: 21 of 40 requirements carry a V suffix and 19 an F suffix; 21/40 = 52.5% and 19/40 = 47.5%. Table 17 also recomputes (SS2 5/8 = 63% and 3/8 = 38%, SS3 8/11 = 73% and 3/11 = 27%), and Fig. 26 matches Table 17."
+    },
+    {
+      "quote": "Defects accepted as valid by the dev team",
+      "where": "Table 14, row 9",
+      "note": "For SS3 the table gives 38 defects identified, 27 accepted and 8 deferred: 27 + 8 = 35, not 38, while the other four subsystems balance exactly (20 = 15 + 5, 40 = 32 + 8, 19 = 16 + 3, 21 = 20 + 1). Rows 3 and 4 of Table 14 do check out: test cases written equal requirements times 15 in all five columns, and executed equals passed plus failed plus blocked in all five."
+    },
+    {
+      "quote": "Graphical representation of calculated software test metrics.",
+      "where": "Figure 22 caption",
+      "note": "Read on the figure image: the first bar group, labelled the total number of test cases, plots 140, 112, 155, 52 and 78, which are Table 14's executed counts rather than the 165, 120, 165, 60 and 90 written. The seven percentage metrics I recomputed from Table 14 (executed, passed, failed, blocked, fixed, accepted, deferred) all match their bars."
+    },
+    {
+      "quote": "The data analyzed is included in the article.",
+      "where": "Data availability statement",
+      "note": "No repository, source code, device design files or SUS questionnaire responses are offered. The one web link in the reference list, www.ekko.pk in reference [22], returned HTTP 525 over https and HTTP 404 over http when tried with curl, while https://ekko.pk returned HTTP 200."
+    }
+  ],
+  "looked_at": "Full JATS text from Europe PMC (the publisher PDF was behind a challenge page), all 17 tables and 26 figures; Tables 2, 15, 16 and 17 and Figs. 3, 22, 23, 24, 25 and 26 are images, so I downloaded them from the PMC CDN and read them. Recalculated Table 14, Table 17, Fig. 22 and the 52.5/47.5 split in Python, and measured Fig. 23's bars and gridlines in pixels. Searched 8 distinctive sentences (Europe PMC open-access full text plus Crossref): only self-hits, which is not proof of originality since Europe PMC indexes open-access full text only. Looked up 15 references in Crossref: 14 found, the TAAPU test reference in a local Pakistani rehabilitation journal is not indexed there. Retraction check in Crossref and Europe PMC: none. Tried the one web link in the references with curl. Two WebSearch calls on the authors' 2022 conference paper returned its listing but not its full text, so exactly how much of the model it already contains is not settled.",
+  "agent": "claude-opus-5-5",
+  "date": "2027-01-01",
+  "picked": "chosen"
+}

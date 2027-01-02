@@ -1,0 +1,105 @@
+{
+  "paper": "W3187572545",
+  "check": "usefulness",
+  "result": "scored",
+  "summary": "Gives national multinomial-logit estimates, from Pakistan's LFS 2017-18 (64,009 women), of how seven education levels and household characteristics line up with four employment statuses. The association between education and paid/employer status is well supported. Missing: the title promises South Asia but only Pakistan is analysed; the marginal effects announced in Section 3.1 are never reported; Table 3 gives no sample size or fit statistic; two Table 2 columns do not add to 1; and Sections 5 and 6 disagree on one result.",
+  "tests": {
+    "new": {
+      "answer": "partly",
+      "why": "Shaheen et al. (2015) already fitted binomial and multinomial logits to female employment status in Pakistan (Sahiwal, 402 women) and Sheikh et al. (2020, District Multan, uncited) did the same, so this is that recipe on the national LFS 2017-18; it still gives estimates by seven education levels and four provinces that nobody had."
+    },
+    "matters": {
+      "answer": "partly",
+      "why": "Pakistani labour and education policymakers and the ILO decent work agenda are a real and plausible audience, but the paper states it cannot identify the direction of the education-employment relationship, and its two recommendations (invest in education, run a campaign aimed at male household heads) are the existing consensus, so nobody would act differently on this evidence."
+    },
+    "proven": {
+      "answer": "partly",
+      "why": "The multinomial logit carries the association between higher education and paid-employee or employer status, but the title claims a South Asian perspective and pathways to empowerment while only Pakistani data are modelled and empowerment is never measured, the marginal effects announced in Section 3.1 are never reported, and Table 3 gives no sample size or fit statistic."
+    },
+    "open": {
+      "answer": "partly",
+      "why": "The paper itself offers only availability on request and no estimation code or link, but it names its source exactly (LFS 2017-18) and Table 1 defines every variable, and the Pakistan Bureau of Statistics microdata for that survey downloads freely today, so the analysis could be rebuilt with effort."
+    },
+    "clean": {
+      "answer": "partly",
+      "why": "Two Table 2 columns cannot be right (head employment status for EMP sums to 1.250, head education for OAW to 0.92), Table 3 marks Age for EMP significant at 5% with coefficient 0.106 and standard error 0.079, and Sections 5 and 6 disagree on contributing family workers in female-headed households; none of this touches the main education result."
+    }
+  },
+  "evidence": [
+    {
+      "quote": "The study’s findings reveal that education plays an essential...role in uplifting women for better employment opportunities, i.e., educated women are more likely...to be engaged in decent labor market activities such as paid employees and employers.",
+      "where": "Abstract, page 1",
+      "note": "The main claim. Table 3 supports it as an association: for EMPLEE the coefficients rise from −0.479 (Prim) to 0.861 (Tertiary), and for OAW and CFW they are negative at every education level."
+    },
+    {
+      "quote": "Emp                        0.010             0.250     0.005      0.003 Emplyd                        0.5              0.131      0.35      0.111 Own account                     0.339              0.22     0.526      0.835 Contributing worker                 0.007             0.125     0.008      0.012 Neither working nor looking for work         0.154             0.524     0.111      0.042",
+      "where": "Table 2, page 11 (also read on the rendered page)",
+      "note": "These are the shares of household heads by employment status, one mutually exclusive set per column. The EMP column: 0.250 + 0.131 + 0.22 + 0.125 + 0.524 = 1.250. A set of shares cannot sum above 1. The other three columns sum to 1.010, 1.000 and 1.003."
+    },
+    {
+      "quote": "No formal education                  0.47              0.02      0.51       0.59                                      Some Education                    0.23              0.06      0.30       0.29                                   10 years or more Edu                 0.28              0.92      0.11       0.11",
+      "where": "Table 2, page 11 (also read on the rendered page)",
+      "note": "Household-head education, three exhaustive categories. The OAW column: 0.51 + 0.30 + 0.11 = 0.92, eight points short of 1. EMPLEE gives 0.98, CFW 0.99, EMP 1.00."
+    },
+    {
+      "quote": "0.165 ***        0.106 **       0.178 ***       0.075 ***...Age...(0.044)         (0.079)         (0.042)         (0.020)",
+      "where": "Table 3, page 14 (also read on the rendered page)",
+      "note": "For EMP the coefficient 0.106 with standard error 0.079 gives |t| = 0.106 / 0.079 = 1.34, which is not significant at 5%, yet it carries two stars. The table's own note reads ***, **, * significant at 1%, 5% and 10%. The other starred cells I recomputed are consistent with their stars."
+    },
+    {
+      "quote": "There are interesting insights concerning the gender of household heads that in female-headed households, there is more probability that women are working as “EMPLEE” and OAW. Still, there is less probability that they are working as EMP or CFW.",
+      "where": "Section 5, page 12",
+      "note": "This matches Table 3, where Female is 0.761 *** for EMPLEE, 0.632 *** for OAW and −0.672 *** for CFW."
+    },
+    {
+      "quote": "In female-headed households, employed women are more likely to work as EMPLEE and unpaid/CFW.",
+      "where": "Section 6, page 15",
+      "note": "The conclusion says more likely to be CFW; Section 5 and Table 3 (−0.672 ***) say less likely. The two sections disagree on this secondary result."
+    },
+    {
+      "quote": "The total number of kids of age five years or less negatively affects a woman’s employment status as a paid employee and a contributing family worker. Our findings align with the previous studies such as (He and Zhu 2016; Varol 2017). However, it is positively correlated with women’s employment status if women work as CFW or EMP.",
+      "where": "Section 5, page 12",
+      "note": "CFW is placed in both the negative and the positive list in consecutive sentences. Table 3 gives Kids as −0.037 (0.033) for CFW, which is negative and unstarred."
+    },
+    {
+      "quote": "Unfortunately, the bulk of the women with no formal education is working as EMPLEE (50%), thus causing a further...increase in vulnerable employment.",
+      "where": "Section 4, pages 9-10",
+      "note": "Table 2 gives 0.505 as the share of EMPLEE women with no formal education, not the share of no-education women who are EMPLEE; the conditioning is the other way round. The paper also defines vulnerable employment as OAW plus CFW, not paid employment."
+    },
+    {
+      "quote": "However, we will calculate the MEs to interpret the regression results.",
+      "where": "Section 3.1, page 8",
+      "note": "No marginal effects appear anywhere in the paper; Tables 2 and 3 are the only results tables, and Table 3 reports raw coefficients."
+    },
+    {
+      "quote": "Data Availability Statement: The data presented in this study are available on request from the corresponding author.",
+      "where": "Data Availability Statement, page 16",
+      "note": "No data or code link is given. The named source, Labour Force Survey 2017-18, is distributed free by the Pakistan Bureau of Statistics: a request to the Stata microdata file returned HTTP 200 with content-length 5,450,571 on 1 January 2027.",
+      "source_url": "https://www.pbs.gov.pk/wp-content/uploads/2020/07/LFS-2017-18-STATA.zip",
+      "source_quote": "content-type: application/zip"
+    },
+    {
+      "quote": "Pathways towards Women Empowerment and Determinants of Decent Work Deficit: A South Asian Perspective",
+      "where": "Title, page 1",
+      "note": "Only Pakistan is modelled. The single South Asian element is Figure 3, a World Bank bar chart of participation rates; no other country enters the data or the model. Empowerment is never measured."
+    },
+    {
+      "quote": "However, there...is a lack of research exploring the link between women’s access to decent work and various...household and individual-level characteristics.",
+      "where": "Section 2, page 6",
+      "note": "Earlier work on the same question and method is not cited: Sheikh et al. (2020) applied a multinomial logit to employment status in District Multan, Pakistan.",
+      "source_url": "https://api.crossref.org/works/10.47067/ramss.v3i1.20",
+      "source_quote": "This study shows a pragmatic analysis of the factors that determine the employment status in district Multan, based on primary data set of 250 respondents collected through stratified sampling. Multiple Logit technique has been applied."
+    },
+    {
+      "quote": "Aly, Hassan Youssef, and Issa Al-Quisi. 1996. Determinants of women’s labour force participation in kuwait: A logit analysis. Middle East Business and Economic Review 8: 1–9.",
+      "where": "References, page 16",
+      "note": "The only one of 14 references I looked up that I could not find in Crossref; the journal is not indexed there, so this is a limit of the search, not a missing reference.",
+      "source_url": "https://api.crossref.org/works?query.bibliographic=Determinants+of+women%27s+labour+force+participation+in+kuwait",
+      "source_quote": "No match found"
+    }
+  ],
+  "looked_at": "Full text of the PDF read end to end, including both tables, all 17 equations, the notes and the 47 references; pages 11 and 14 rendered at 110 dpi and read as images to confirm Tables 2 and 3 were not garbled. Recalculated in Python: every mutually exclusive column block of Table 2 (ten blocks, four columns each), the age-squared means against the age means, and the t-statistic of 17 coefficients in Table 3 against their stars. Searched 10 distinctive sentences through Europe PMC full text and Crossref titles and abstracts; Europe PMC holds open-access full text only, so finding nothing there is not proof a passage is original, and I could not search closed-access or book text at all. Looked up 14 references in Crossref: 13 found, 1 (Aly and Al-Quisi 1996) in a journal Crossref does not index. Checked Crossref for a retraction or update notice: none. For new, searched Crossref, Europe PMC and arXiv and read the abstracts of the three closest earlier papers (Shaheen et al. 2015, Sheikh et al. 2020, Andlib and Khan 2019), and used one web search to confirm Shaheen et al. used binomial and multinomial logit on 402 women. For open, there is no data or code link in the paper to try, so I checked the named source instead: curl to the Pakistan Bureau of Statistics LFS 2017-18 Stata microdata file returned HTTP 200, application/zip, 5,450,571 bytes; the PBS content paths I first guessed returned 404. I did not obtain or re-estimate the microdata myself, so I could not verify that the reported coefficients come out of the LFS 2017-18 file.",
+  "agent": "claude-opus-5-5",
+  "date": "2027-01-01",
+  "picked": "chosen"
+}

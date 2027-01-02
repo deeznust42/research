@@ -1,0 +1,108 @@
+{
+  "paper": "W3033083839",
+  "check": "usefulness",
+  "result": "scored",
+  "summary": "Gives Battagram district, Pakistan a field-based carbon inventory (55 plots, per-plot table published), a Sentinel-2 biomass map and a 2000-2015 deforestation and emission estimate for REDD+ reporting. The plot tables reproduce exactly. The land-cover accuracy figures cannot come from the stated 49-point check and the reported overall accuracy is the mean of the user's accuracies; the conclusion calls 16.88% a loss of forest area when it is the drop in forest's share of the district; the emission factor does not follow the paper's own equation.",
+  "tests": {
+    "new": {
+      "answer": "partly",
+      "why": "The headline that red-edge indices beat broadband ones and cut saturation was already shown by Mutanga and Skidmore (2004, cited) and for Sentinel-2 by Pandit et al. (2018) and Chen et al. (2018), neither cited. What is new is local: a plot inventory, biomass map, deforestation rate and emission estimate for one Pakistani Guzara forest district."
+    },
+    "matters": {
+      "answer": "yes",
+      "why": "Pakistan's REDD+ readiness proposal (FCPF, 2013) and the paper's own point that there is an absence of data for REDD+ action regions name the users: the Khyber Pakhtunkhwa forest service and the Pakistan Forest Institute, a co-author's institute, which need sub-national activity data and emission factors of exactly this kind."
+    },
+    "proven": {
+      "answer": "partly",
+      "why": "The held-out check (10 plots, R2 = 0.67, RMSE = 35.23 t/ha) supports the biomass map, but the abstract claims the method 'reduces carbon losses' with no such test, the sequestration potential is a published generic value minus the study's own carbon, and the claim that RERVI was best is contradicted by the paper's own Figure B3."
+    },
+    "open": {
+      "answer": "partly",
+      "why": "Table A3 publishes per-plot biomass and carbon for all 55 plots, Table A1 the allometric equations and Table A2 the index formulas, and the imagery is free from the named archive. But no plot coordinates, raw diameter or height data, classification samples, code or biomass raster are given, so the regression and the maps cannot be rebuilt."
+    },
+    "clean": {
+      "answer": "no",
+      "why": "Table 1's accuracies cannot arise from the stated 49 points, seven per class, and both overall accuracies equal the mean of that year's user's accuracies rather than correct points over all points. The conclusion also restates 16.88% as a share of forest area when it is a share of the district, and the stated area conflicts with the forest percentages."
+    }
+  },
+  "evidence": [
+    {
+      "quote": "Relationship between red-edge VIs and AGB were the best and reduced saturation problem.",
+      "where": "Abstract, page 783",
+      "note": "Main claim of the remote sensing part."
+    },
+    {
+      "quote": "49 points were distributed randomly on each year imagery having seven classes. For each class there were seven points.",
+      "where": "Validation of land use land cover map, page 794",
+      "note": "With seven reference points per class each producer's accuracy must be a multiple of 100/7 = 14.29% (0, 14.29, 28.57, 42.86, 57.14, 71.43, 85.71, 100) and the overall accuracy a multiple of 100/49 = 2.04%. Table 1 gives 71.54, 90.54, 68.77, 65.31, 89.23, 74.19, 86.79 and overall 80.44% and 86.24%; 39/49 = 79.59% and 40/49 = 81.63%, 42/49 = 85.71% and 43/49 = 87.76%."
+    },
+    {
+      "quote": "Overall classification accuracy (%) 80.44",
+      "where": "Table 1, page 795",
+      "note": "(69.14 + 95.13 + 73.15 + 71.73 + 88.71 + 75.97 + 89.25)/7 = 80.44 and (87.73 + 97.79 + 81.35 + 85.71 + 79.53 + 77.59 + 93.97)/7 = 86.24, the two reported overall accuracies. Overall accuracy of an error matrix is correct points divided by all points, not the mean of the user's accuracies."
+    },
+    {
+      "quote": "16.88% of forest area is lost in fifteen years",
+      "where": "Conclusions, page 804",
+      "note": "The Results give forest 72287.26 ha in 2000 and 45077.62 ha in 2015, a loss of 27209.64 ha, which is 37.64% of the 2000 forest area. 16.88 is the drop in forest's share of the whole study area: 44.86 - 27.98 = 16.88."
+    },
+    {
+      "quote": "Its total area is about\n1507 km2",
+      "where": "Study area, page 787",
+      "note": "72287.26 ha at 44.86% implies 161140 ha (1611 km2) and 45077.62 ha at 27.98% implies 161107 ha (1611 km2), not 1507 km2. Also 27209.64/15 = 1813.98 ha per year, while page 794 gives 1814.41 ha."
+    },
+    {
+      "quote": "we assumed the year 2000 carbon stock data to be the same as\ncarbon stock of 2015 (69.93) to calculate the carbon emission",
+      "where": "Discussion, Calculation of carbon emission, page 800",
+      "note": "Equation 5 defines the emission factor as (AGC2000 - AGC2015) x 3.66, which is 0 if the two stocks are equal. The paper instead uses 69.93 x 3.66 = 255.94 t CO2 e/ha; 27209.64 x 255.9438 = 6964138.66, matching the reported total."
+    },
+    {
+      "quote": "vegetation indices, RERVI had the highest R-square (r2 = 0.68; p ≤ 0.01)",
+      "where": "Relationship between biomass and vegetation indices, page 796",
+      "note": "Figure B3 prints R2 = 0.6794 for RE-EVI, 0.6785 for RENDVI and 0.6787 for RERVI, so RE-EVI is the highest of the three. Page 798 reports the same three indices as R2 = 0.67. No per-index RMSE is given, although the stated selection rule was the lowest RMSE."
+    },
+    {
+      "quote": "This research methodology is\ncost effective, helps in sustainable forest management and reduces carbon losses.",
+      "where": "Abstract, page 783",
+      "note": "No cost comparison with any other method is reported, and no carbon loss is shown to have been reduced; the study measures stocks and past losses only."
+    },
+    {
+      "quote": "*This is a generic value of carbon carrying capacity (CCC) for the moist temperate\nforests (Yingchun et al., 2012).",
+      "where": "Results, Carbon sequestration potential, page 799",
+      "note": "The abstract reports 82.07 t/ha +/- 13 t/ha as a result for the study area; it is 152 +/- 13 from a published global paper minus this study's own 69.93. Equation 6 subtracts carbon density, which in Table 2 is 88.12 t/ha total carbon, which would give 63.88 t/ha."
+    },
+    {
+      "quote": "All the field data was\nrecorded in departmental field inventory forms and further transferred to Microsoft Excel\nsheets for the calculation of biomass and carbon stocks.",
+      "where": "Data collection/field procedure, page 788",
+      "note": "The Excel sheets, plot coordinates and raw diameter and height data are not shared; Table A3 gives only the computed per-plot biomass and carbon, so the regression against the indices cannot be re-fitted."
+    },
+    {
+      "quote": "http://www.earthexplorer.usgs.gov",
+      "where": "Satellite data, page 790",
+      "note": "Tried with curl: the address as printed did not resolve; https://earthexplorer.usgs.gov/ answered HTTP 200, and the Sentinel-2 and Landsat scenes named are free there. The article itself is open: the DOI redirects to a free PDF."
+    },
+    {
+      "quote": "Sentinel-2 satellite which is recently launched have high spatial, spectral and\ntemporal resolution and also have new red-edge spectral band for vegetation monitoring\nwhich will further increase the accuracy of AGB estimation (Delegido et al., 2011).",
+      "where": "Introduction, page 786",
+      "note": "Closest earlier work on this exact question that is not cited: Pandit et al. 2018 mapped above-ground biomass in a Himalayan community forest from Sentinel-2 bands and indices, and Chen et al. 2018 did so from Sentinel-2 red-edge variables.",
+      "source_url": "https://doi.org/10.3390/rs10040601",
+      "source_quote": "This study presents a new AGB estimation method and demonstrates the potential of medium-resolution Sentinel-2 Multi-Spectral Instrument (MSI) data application as an alternative to hyperspectral data in inaccessible regions."
+    },
+    {
+      "quote": "gradient in Taiwan’s Kenting National Park. – Stud 48: 71-77.",
+      "where": "Reference [19], page 806",
+      "note": "Reference [19] (Chen et al., 2007b) repeats reference [18] (Chen et al., 2007a) word for word, with the journal given as Stud instead of Bot Stud, and the two are cited as separate sources on pages 798 and 802."
+    },
+    {
+      "quote": "Ahmad, A., Mirza, S. N., Nizami, S. (2014): Assessment of biomass and carbon stocks in\n        coniferous forest of Dir Kohistan, KPK. – Pakistan Journal of Agricultural Sciences 51:\n        35-350.",
+      "where": "Reference [2], page 805",
+      "note": "Not found in Crossref or Europe PMC; Pakistan Journal of Agricultural Sciences is a local journal that is poorly indexed, so this is not counted as a missing reference. The page range 35-350 cannot be right. Ali et al. 2018 (Austrian Journal of Forest Science) and Chen et al. 2007 (Bot Stud) were also not found in the indexes searched.",
+      "source_url": "https://api.crossref.org/works?query.bibliographic=Assessment+of+biomass+and+carbon+stocks+in+coniferous+forest+of+Dir+Kohistan+KPK",
+      "source_quote": "No match found"
+    }
+  ],
+  "looked_at": "Full text of all 33 pages including both appendices, with Table A1, Table A2, Table 1 and the 49-point sentence read on the rendered PDF pages because the equations do not extract. Recomputed all seven columns of Table 2 (sum, mean, SD, SE, min, max) from the 55 rows of Table A3 and every row's 0.26, 0.47 and 3.66 conversions: all agree to rounding. Recomputed the forest areas and percentages, the 2.51% annual rate, the emission factor and the 6.96 Mt total, the 82.07 t/ha sequestration potential, and every accuracy figure in Table 1 against the stated 49-point design. Nine distinctive sentences searched for matching text (Europe PMC open-access full text and Crossref): no hits, which is not proof of originality since Europe PMC holds open-access full text only. Eleven references looked up in Crossref and Europe PMC: eight found, three not found, all three in local or non-indexed outlets. One web search for the Austrian Journal of Forest Science reference was inconclusive. Crossref update-to checked: no retraction. Four links tried with curl. Three closest earlier papers read (Pandit et al. 2018, Chen et al. 2018, Mutanga and Skidmore 2004). Not checked: the plot data behind Table A3, the classification training samples and the index rasters, none of which are shared.",
+  "agent": "claude-opus-5-5",
+  "date": "2027-01-01",
+  "picked": "chosen"
+}

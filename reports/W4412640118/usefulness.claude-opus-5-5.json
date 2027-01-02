@@ -1,0 +1,93 @@
+{
+  "paper": "W4412640118",
+  "check": "usefulness",
+  "result": "scored",
+  "summary": "Gives a droop-PI primary plus sliding-mode secondary controller for a hybrid AC/DC shipboard microgrid, with Simulink cases and a small Jetson Nano bench rig. The headline percentages do not follow from the deviations quoted beside them, and the text, the waveform figures and the bar chart give three different peak frequency deviations. Voltage regulation is claimed but never plotted. No model, code, line impedances or droop coefficients are shared, so the simulation cannot be rebuilt.",
+  "tests": {
+    "new": { "answer": "no", "why": "Droop-PI primary with a sliding-mode secondary layer is the standard hierarchical recipe, already published for microgrids by Zhang (ISA Transactions 2016) and Sun (Systems Science and Control Engineering 2021) and by this same group for a PV islanded microgrid in 2022; only the shipboard label and the Jetson Nano board are swapped in, and SMC beating PI on transients is the expected outcome." },
+    "matters": { "answer": "partly", "why": "Shipboard power and cold-ironing designers are a plausible audience and the decarbonisation pressure is real, but no operator, class society or named practice is shown to need this, and a 2 kW bench rig with two light bulbs and a fan is too narrow to change what anyone does." },
+    "proven": { "answer": "partly", "why": "The figures do show smaller active power and frequency excursions under SMC, so the direction of the main result holds, but the abstract and conclusion also claim voltage regulation and a 45% improvement that are never measured: no voltage waveform or voltage deviation appears anywhere in the paper." },
+    "open": { "answer": "no", "why": "No model, code or measurement data is offered, inquiries are directed to the authors, and the parameter tables leave out the line impedances, droop coefficients, filter values and PV/BESS ratings needed to rebuild the simulation." },
+    "clean": { "answer": "no", "why": "The two headline percentages do not follow from the deviations quoted beside them, three parts of the paper give peak frequency deviations of 0.09, 0.33 and 0.95 Hz for the same comparison, and two of the reactive power subtractions disagree with both their own figures and their own inputs." }
+  },
+  "evidence": [
+    {
+      "quote": "that the proposed controller reduces the frequency deviation by up to 25.5% and power variation improved by 20.1% compared with conventional PI-based secondary control during load transition scenarios",
+      "where": "Abstract, page 1",
+      "note": "This is the main claim. Neither percentage follows from the numbers given for them in Section 4.1, and no voltage deviation is measured anywhere in the paper."
+    },
+    {
+      "quote": "the PI controller exhibited a peak frequency deviation of 0.33 Hz, whereas the proposed SMC controller maintained deviation within 0.2 Hz, corresponding to an improvement of approximately 25.5%",
+      "where": "Section 4.1, page 15",
+      "note": "(0.33 - 0.2) / 0.33 = 0.394, that is 39.4%, not 25.5%."
+    },
+    {
+      "quote": "power variations on the AC bus decreased from 4000 watts to 3000 watts under SMC, repre- senting around a 20% reduction",
+      "where": "Section 4.1, page 15",
+      "note": "(4000 - 3000) / 4000 = 0.25, that is 25%, not 20% (the abstract says 20.1%)."
+    },
+    {
+      "quote": "The maximum voltage drop using the PI controller is ... = 3.2 kW greater than the SMC-based controller, which is ... = 2.7 kW. Hence, ∆Pdroop = 1.1 kW.",
+      "where": "Section 4.1, page 15",
+      "note": "3.2 - 2.7 = 0.5 kW, not 1.1 kW. Figure 5 on the same page annotates 1.1 kW, and its traces sit at about 4.63 kW (PI) and 4.87 kW (SMC) before the transition, dipping to about 0.93 kW and 2.08 kW."
+    },
+    {
+      "quote": "in the case of SMC is ... = 1 kVar and with PI ... = 1.7 kVar. Hence, ∆Qdroop = 800 Var.",
+      "where": "Section 4.1, page 15",
+      "note": "1.7 - 1 = 0.7 kVar, that is 700 Var, not 800 Var. Figure 6, page 16, annotates the same comparison as 1.1 kVar (read on the rendered page)."
+    },
+    {
+      "quote": "in case of SMC is ... = 900 Var and with PI ... = 500 kVar. Hence, we observe ∆Qdroop = 500 Var.",
+      "where": "Section 4.2, page 17",
+      "note": "900 - 500 = 400 Var, not 500 Var, and Figure 10, page 18, annotates this comparison as 700 Var (read on the rendered page). The second value is also given in kVar."
+    },
+    {
+      "quote": "The SMC-based controller is smoothly controlled at 50 Hz, in contrast to the PI-based controller, which exhibits frequency changes",
+      "where": "Section 4.1, page 15, describing Figure 7",
+      "note": "In Figure 7, page 16, the SMC trace peaks at about 50.19 Hz, so it is not held at 50 Hz; the figure annotates the gap between the two traces as 0.1 Hz while the text quotes 0.09 Hz and 0.05 Hz (read on the rendered page)."
+    },
+    {
+      "quote": "The analytical error bars are shown in Figure 12.",
+      "where": "Section 4.3, page 17",
+      "note": "Figure 12c, page 19, reads peak frequency deviation about 0.95 Hz for PI and about 0.42 Hz for SMC, and Figure 12a reads about 3.28 kW and 0.80 kW; Section 4.1 gives 0.33 Hz and 0.2 Hz, and Figures 7 and 11 annotate 0.09, 0.05, 0.1 and 0.03 Hz for the same comparison (read on the rendered pages)."
+    },
+    {
+      "quote": "The simulation results demonstrated that the control framework significantly improves transient response and system stability under dynamic loading conditions, reducing voltage and frequency deviations by up to 45% compared with conventional PI-only methods.",
+      "where": "Section 6, page 24",
+      "note": "The abstract says 25.5% for frequency and 20.1% for power; 45% appears nowhere else, and no voltage deviation is plotted or tabulated in the paper."
+    },
+    {
+      "quote": "where µ = 0.05 serves to smooth control actions for real-time feasibility",
+      "where": "Section 2.3, page 6",
+      "note": "Table 1, page 12, lists the sliding manifold boundary as 0.6, while the text gives 0.05 in three places (Sections 2.3, 3.2 and page 13). Table 1 also calls beta the sliding surface gain and K0 the SMC gain, while Table A1 in Appendix A swaps the two descriptions."
+    },
+    {
+      "quote": "sgn(s) is replaced with a saturation function, introducing a boundary layer of thickness µ",
+      "where": "Section 3.2, page 13",
+      "note": "Equation (21) gives the control law with a saturation function, but Equation (40) on the next page gives the closed-loop law as the sign function again. Equation (46) also introduces a symbol that is defined nowhere, where the derivation needs the bound of Equation (35)."
+    },
+    {
+      "quote": "The proposed model adheres to the principles established in the maritime electri- cal architecture standards [21]",
+      "where": "Section 2.1, page 5",
+      "source_url": "https://doi.org/10.1177/0975425319832392",
+      "source_quote": "Blockchain and Trust in a Smart City",
+      "note": "Reference 21 is a smart-city blockchain article in Environment and Urbanization ASIA, not a maritime electrical standard. The same pattern appears for references 12 and 13, cited for distributed secondary control but listed as AI smart-city papers. All twelve references looked up exist."
+    },
+    {
+      "quote": "the novelty of this approach lies in its dual-layer structure: the PI-based primary layer enables decentralized voltage and frequency regulation and supports droop-based power sharing among distributed generators, while the SMC-based secondary layer acts as a supervisory controller to reject disturbances",
+      "where": "Section 1, page 4",
+      "source_url": "https://doi.org/10.1016/j.isatra.2015.11.027",
+      "source_quote": "A multi-mode operation control strategy for flexible microgrid based on sliding-mode direct voltage and hierarchical controls",
+      "note": "Sliding-mode secondary control under a droop primary layer is established; this 2016 paper and Sun 2021 (10.1080/21642583.2021.1989634) are not cited or compared with, and the group's own 2022 hierarchical robust droop paper is cited only beside a sentence about European seaport initiatives."
+    },
+    {
+      "quote": "Data Availability Statement: The original contributions presented in this study are included in the article. Further inquiries can be directed to the corresponding authors.",
+      "where": "Back matter, page 24",
+      "note": "No Simulink model, controller code or logged measurements are offered, and Tables 1 to 3 omit the line resistances and inductances, droop coefficients, filter values and PV/BESS ratings that Equations (1) to (19) need, so the simulation cannot be rebuilt from the article."
+    }
+  ],
+  "looked_at": "Full text, all 19 figures, Tables 1-3 and Appendix A, with pages 15, 16, 18 and 19 rendered as images to read the figure annotations and bar heights; percentages and subtractions recomputed in Python; nine distinctive sentences searched with Europe PMC full text and Crossref, no matching text found (Europe PMC indexes open-access full text only, so this is not proof of originality, and no general web search was run); twelve references looked up in Crossref, all found; Crossref retraction check on the DOI, none; the DOI and the publisher PDF link tried with curl; the closest earlier work searched through Crossref, Europe PMC and arXiv.",
+  "agent": "claude-opus-5-5",
+  "date": "2027-01-01",
+  "picked": "chosen"
+}

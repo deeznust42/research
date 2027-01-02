@@ -1,0 +1,86 @@
+{
+  "paper": "W3005306272",
+  "check": "usefulness",
+  "result": "scored",
+  "summary": "Gives general-dimension formulas for the Euclidean action, energy, entropy and temperature of Gauss-Bonnet-de Sitter black holes in an isothermal cavity, and maps the free-energy phase structure: Hawking-Page and small-large transitions set by the sign of the coupling, and a swallowtube when charged. Rebuilding it from its own equations, the first law holds and Figure 3's transition temperatures come back to three digits. Missing: the Smarr relation as printed leaves out the cavity surface term and does not balance, and several sign and index slips sit in the thermodynamic identities.",
+  "tests": {
+    "new": {
+      "answer": "partly",
+      "why": "The cavity and extended-phase-space method comes unchanged from Simovic and Mann (arXiv:1807.11875) and the Gauss-Bonnet cavity action from Wang, Yang and Ying (arXiv:1909.01275), and the swallowtube reappears; new here are the dependence on the sign of the coupling in six dimensions and the absence of the reentrant transitions and triple points of Gauss-Bonnet anti-de Sitter holes."
+    },
+    "matters": {
+      "answer": "yes",
+      "why": "De Sitter black hole thermodynamics is a working line of research that asks in print whether anti-de Sitter phase structure carries over, and this supplies the higher-curvature piece together with general-dimension expressions for the action, energy, entropy, temperature and conjugate variables that others working on cavity thermodynamics can reuse directly."
+    },
+    "proven": {
+      "answer": "yes",
+      "why": "The free energy carrying the abstract's claims is computed from the on-shell action, and rebuilding that computation from the paper's own equations reproduces the four Hawking-Page temperatures marked in Figure 3 (left) to three digits and satisfies the first law to numerical precision in five, six and seven dimensions."
+    },
+    "open": {
+      "answer": "na",
+      "why": "An analytic calculation with numerically generated plots: there is no data, code or material to share, and the equations given are complete enough that the energy, entropy, temperature and free energy can be rebuilt from them."
+    },
+    "clean": {
+      "answer": "partly",
+      "why": "Twelve references were looked up and all exist, and there is no retraction, but the Smarr relation in (3.11) and (4.4) leaves out the cavity surface term and does not balance when recalculated, the charged metric function (4.2) carries the opposite sign on the cosmological term to the uncharged (3.4), and Appendix A uses a different sphere volume from the main text."
+    }
+  },
+  "evidence": [
+    {
+      "quote": "In the uncharged case, we find both Hawking-Page and small-to-large black hole phase transitions, whose character depends on the sign of the Gauss-Bonnet coupling.",
+      "where": "Abstract, page 1",
+      "note": "The main claim. Rebuilding the energy, entropy, temperature and free energy in Python from equations (2.8), (2.9), (3.4), (3.7) and (3.8) supports it."
+    },
+    {
+      "quote": "One can also show that these variables satisfy the Smarr relation, which in this case reads:",
+      "where": "Section 3.1, page 8",
+      "note": "Recalculated. The energy (3.7) is a homogeneous function of degree D-3 in length (checked numerically to 15 digits), so Euler's theorem on the first law (3.9) gives (D-3)E = (D-2)TS - 2PV + (D-2)(sigma)A + 2(Phi)(lambda). Equation (3.11) omits the (D-2)(sigma)A term. At D=5, cavity radius 2, coupling 0.3, Lambda 0.3, horizon 0.5: left side 1.502509, right side of (3.11) 1.370413, missing term 0.132096. At D=5, cavity radius 3, coupling 0.1, Lambda 0.3, horizon 1.0: 3.524129 against 2.136437, missing term 1.387692 (39 percent). Same gap at D=6 and D=7, and adding the term closes it to 1e-9. The cited earlier paper [27] writes the same relation with the term in, as E = 2(TS - (lambda)A_c + PV) + (Phi)Q."
+    },
+    {
+      "quote": "however now the metric function takes the form",
+      "where": "Section 4, equation (4.2), page 12",
+      "note": "Read on the rendered page. Inside the square root (4.2) has minus r^D/L^2 where the uncharged (3.4) has plus r^D/L^2, so setting the charge to zero in (4.2) does not return (3.4). Solving (2.8) with (2.9) and the definition (3.5) gives the plus sign, which is the one (3.4) carries."
+    },
+    {
+      "quote": "Here, the pressure-volume term V dP appears since we are considering variations in the cosmological constant in the extended phase space, where the pressure is related to",
+      "where": "Section 3.1, equation (3.10), page 8",
+      "note": "Equation (3.10) reads P = -Lambda/8pi = (D-1)(D-2)/(16 pi L^2). With (3.5), Lambda = (D-1)(D-2)/(2L^2), the second expression should be negative; every figure uses negative pressures, for example P = -0.013 and P = -0.03."
+    },
+    {
+      "quote": "Here we present expressions for the conjugate variables derived from the first law for both uncharged and charged Gauss-Bonnet-de Sitter black holes.",
+      "where": "Appendix A, page 17",
+      "note": "Equations (6.3) to (6.6) carry Omega_(D-3), while the energy and entropy they come from (3.7) carry Omega_(D-2). Evaluating (6.3) at D=5, cavity radius 2, coupling 0.3, Lambda 0.3, horizon 0.8 gives 8.0416 with Omega_(D-3) and 12.63178 with Omega_(D-2); the volume that the first law fixes is -12.63178, so (6.3) matches only with Omega_(D-2), and with the opposite sign to the plus V dP written in (3.9), (4.3) and (6.1)."
+    },
+    {
+      "quote": "we have an everywhere positive thermodynamic volume as in the uncharged case",
+      "where": "Section 4.1, page 13",
+      "note": "With the first law exactly as displayed in (3.9) and (6.1), the quantity conjugate to P is negative over most of the region Figure 1 shades, for example -0.93 at horizon 0.3 and cavity 1.3, and -12.26 at horizon 1.0 and cavity 2.0 (D=5, coupling 0.1, Lambda 0.3). It is positive there under the sign convention of the cited [27], which writes the first law with a minus V dP."
+    },
+    {
+      "quote": "showing a Hawking-Page phase transition from radiation to a large black hole, where the free energy crosses",
+      "where": "Figure 3 caption, page 10",
+      "note": "Reproduced. Recomputing F = E - TS at D=5, cavity radius 2, coupling 0.3 puts the zero crossing at T = 0.1284, 0.1321, 0.1621 and 0.1922 for P = -0.013, -0.026, -0.034 and -0.038, matching the four red dots drawn at about 0.128, 0.133, 0.162 and 0.192."
+    },
+    {
+      "quote": "all of the qualitative features of the D = 5 black hole remain the same in higher dimensions",
+      "where": "Section 4.2, page 14",
+      "note": "No figure for a charged black hole above five dimensions is shown anywhere in the paper; the only higher-dimensional figure, Figure 4, is uncharged and six-dimensional. Figure 6, the charged free energy, does not state the charge used."
+    },
+    {
+      "quote": "This relation is broadly applicable as it holds for both asymptotically AdS and dS spacetimes, is valid in any dimension, and is also satisfied by more exotic objects like black rings and black branes",
+      "where": "Section 3.1, page 8",
+      "note": "Matching text of 34 words with the earlier paper cited here as [27], which shares two of the four authors and is referenced on the same page. Under the 40-word mark and credited, so recorded only for the record.",
+      "source_url": "https://arxiv.org/abs/1807.11875",
+      "source_quote": "This relation is broadly applicable as it holds for both asymptotically AdS and dS spacetimes, is valid in any dimension, and is also satisfied by more exotic objects like black rings and black branes"
+    },
+    {
+      "quote": "D. Kubiznak and R. B. Mann, P-V criticality of charged AdS black holes, JHEP 1207 (2012) 033,",
+      "where": "References [11] and [68], pages 18 and 20",
+      "note": "The same work is listed twice under two numbers, and so is Cvetic, Gibbons, Kubiznak and Pope, Phys. Rev. D84 (2011) 024037, at [3] and [54]. Both entries are correct; only the numbering repeats."
+    }
+  ],
+  "looked_at": "Full text of the 21-page arXiv version, every section, both figure pages and Appendix A, with equations (2.24), (3.1) to (3.11), (4.1) to (4.4) and (6.1) to (6.6) read on page images rendered at 110 dpi because the extracted text garbles them. Rebuilt the energy, entropy, temperature, free energy and the conjugate volume in Python from the paper's own equations and checked: the first law (holds to 1e-9), homogeneity of the energy, the Smarr relation in five, six and seven dimensions, Appendix A's volume formula, the sign of the thermodynamic volume over the region of Figure 1, and the four transition temperatures of Figure 3. Eight distinctive sentences searched through Crossref, Europe PMC full text and arXiv, no match; the full text of the closest earlier paper (arXiv:1807.11875) downloaded and compared word for word with this one, longest shared run 34 words. Twelve references looked up in Crossref, all found with the cited journal, volume and year. Crossref update-to checked: no retraction. Abstracts of the three closest earlier papers read. Limits: Europe PMC holds open-access full text only and no general web search was used, so the empty phrase searches are not proof that any passage is original; the conjugate variables sigma and Phi_GB were obtained from the first law numerically rather than by transcribing the long Appendix A expressions for them.",
+  "agent": "claude-opus-5-5",
+  "date": "2027-01-01",
+  "picked": "chosen"
+}
