@@ -1,0 +1,113 @@
+{
+  "paper": "W2063788664",
+  "check": "usefulness",
+  "result": "scored",
+  "summary": "Gives closed-form Bessel solutions for velocity, temperature and entropy generation of a CNT-water suspension in a peristaltic tube with a magnetic field; re-derived, they are correct. But the solutions contain no nanotube property, while six figures and two conclusions report SWCNT and MWCNT differing in velocity, pumping and streamlines. Part of the results text and a figure legend describe a copper-water fluid the model never defines, and about 95 words of the introduction match an encyclopedia article without credit.",
+  "tests": {
+    "new": {
+      "answer": "no",
+      "why": "Its own reference [18] (Souidi et al. 2009, entropy generation rate for a peristaltic pump) and the author's earlier CNT peristaltic MHD papers [13,14] already hold both halves of the recipe; moving it from a channel to a tube gives the predictable outcome that entropy peaks where the gradients are largest, at the wall, and vanishes on the axis."
+    },
+    "matters": {
+      "answer": "partly",
+      "why": "Peristalsis in the gut and in arteries is invoked in the opening, but no group is named that needs this result and no need is shown; the plausible users are other modellers who can build on the closed-form expressions."
+    },
+    "proven": {
+      "answer": "partly",
+      "why": "The headline claim holds: I re-derived Equations (22) and (24) and checked numerically that Equation (23) satisfies Equation (14), and entropy peaking at the wall follows directly. But conclusions (3) and (6), that pumping and trapped bolus differ between SWCNT and MWCNT, cannot be carried by solutions in which no nanotube property appears."
+    },
+    "open": {
+      "answer": "na",
+      "why": "A closed-form analytical paper with no data, code or materials to share; the article itself is free at the publisher under CC BY, although the nanoparticle volume fraction used for the figures is never stated."
+    },
+    "clean": {
+      "answer": "no",
+      "why": "Six figures and two conclusions report SWCNT and MWCNT differing in velocity, pressure and streamlines although Equations (22) and (24) depend only on the volume fraction; a figure legend and the results text describe a copper-water fluid absent from the model and Table 1; about 95 words of the introduction match an encyclopedia article without credit."
+    }
+  },
+  "evidence": [
+    {
+      "quote": "Exact analytical solution for velocity and temperature profile are obtained.",
+      "where": "Abstract, page 1 (1411)",
+      "note": "Checked: Equation (22) solves Equation (13) with Equations (15a,15b), and Equation (24) follows from F = 2p integral of rw dr, with the Bessel identity I2(x) = I0(x) - 2I1(x)/x. Equation (23) satisfies Equation (14) to six figures in Python for phi = 0.02, 0.06, 0.10 and M = 2, 4, provided T is read as (1 - phi)^2.5; with T as printed the residual is off by 5% to 22%."
+    },
+    {
+      "quote": "Entropy generation for peristaltic flow has not been explored so far, and to fill this gap the author has investigated the analysis of the peristaltic flow of a CNT suspension nanofluid in a plumb duct with entropy generation.",
+      "where": "Section 1, page 2 (1412)",
+      "note": "The same page cites work that already did this, nine sentences earlier."
+    },
+    {
+      "quote": "Souidi et al. [18] discussed the entropy generation rate for a peristaltic pump.",
+      "where": "Section 1, page 2 (1412)",
+      "note": "Reference [18] is Souidi, Ayachi and Benyahia, J. Non-Equilib. Thermodyn. 2009, 34, 171-194, doi 10.1515/jnetdy.2009.010, confirmed in Crossref."
+    },
+    {
+      "quote": "The magnitude of the pressure gradient for MWCNTs is more dominant as compared to SWCNTs.",
+      "where": "Section 5, page 6 (1416)",
+      "note": "Equation (24) gives dp/dz from M, F, h and phi only, and Equation (22) gives w from those and dp/dz. The only properties that tell SWCNT from MWCNT in Table 1 are cp, rho and k; rho drops out at low Reynolds number and cp and k enter only the temperature equation, so dp/dz and w are the same for both at equal phi."
+    },
+    {
+      "quote": "Pumping for MWCNTs is observed to be more rapid as compared to SWCNTs.",
+      "where": "Conclusions, point (3), page 12 (1422)",
+      "note": "Same point: pressure rise comes from Equations (24) and (26), which hold no nanotube property, yet Figures 4a and 4b draw separate SWCNT and MWCNT curves. Figures 2, 3b, 8, 9 and 10 do the same for velocity and streamlines. No volume fraction is given in any figure."
+    },
+    {
+      "quote": "It is seen that the size and number of the trapped bolus for SWCNTs is greater as compared to MWCNTs.",
+      "where": "Section 5, page 8 (1418)",
+      "note": "Streamlines follow from w in Equation (22), which again contains no nanotube property."
+    },
+    {
+      "quote": "Figure 3 depicts that with the addition of copper to the base fluid, the pressure gradually decreases.",
+      "where": "Section 5, page 6 (1416)",
+      "note": "The legend of Figure 3a, read on the rendered page 7 (1417), says Pure Water and Cu Water. Copper is in neither the model nor Table 1."
+    },
+    {
+      "quote": "However, with less copper in the fluid, the temperature substantially decreases inside the tube.",
+      "where": "Section 5, page 7 (1417)",
+      "note": "The figure it describes, Figure 5, is labelled SWCNT and MWCNT, and no copper property is defined anywhere in the paper."
+    },
+    {
+      "quote": "Table 1. Presents the thermal properties of the model.",
+      "where": "Table 1, page 7 (1417)",
+      "note": "The table holds three columns, Fluid Phase (Water), SWCNT and MWCNT, with cp 4719, 425, 796; rho 997.1, 2600, 1600; k 0.613, 6600, 3000. There is no copper row or column."
+    },
+    {
+      "quote": "Copper particles, if they are added to CNTs makes the stomach and arteries more flexible and flow can easily move in it.",
+      "where": "Section 5, page 6 (1416)",
+      "note": "No flexibility, stomach or artery quantity is computed anywhere in the paper."
+    },
+    {
+      "quote": "Carbon nanotubes (CNTs) are allotropes of carbon with a cylindrical nanostructure. Nanotubes have been constructed with length-to-diameter ratios of up to 132,000,000:1, significantly larger than for any other material. These cylindrical carbon molecules have unusual properties, which are valuable for ... nanotechnology, electronics, optics and other fields of materials science and technology. In particular, owing to their extraordinary thermal conductivity and mechanical and electrical properties, carbon nanotubes find applications as additives to various structural materials. For instance, nanotubes form a tiny portion of the material(s) in some (primarily carbon fiber) baseball bats, golf clubs, or car parts",
+      "where": "Section 1, pages 1-2 (1411-1412)",
+      "source_url": "https://en.wikipedia.org/w/index.php?title=Carbon_nanotube&oldid=627667858",
+      "source_quote": "Carbon nanotubes (CNTs) are allotropes of carbon with a cylindrical nanostructure. Nanotubes have been constructed with length-to-diameter ratio of up to 132,000,000:1, significantly larger than for any other material. These cylindrical carbon molecules have unusual properties, which are valuable for nanotechnology, electronics, optics and other fields of materials science and technology. In particular, owing to their extraordinary thermal conductivity and mechanical and electrical properties, carbon nanotubes find applications as additives to various structural materials. For instance, nanotubes form a tiny portion of the material(s) in some (primarily carbon fiber) baseball bats, golf clubs, or car parts.",
+      "note": "About 95 words in a row, differing only in ratios for ratio. The source revision is dated 2014-09-30, before this paper was received on 2014-10-12, and the passage stood in that article for years before. The paper marks the passage [9-16], which are research papers, and does not credit the encyclopedia. The ellipsis in the quote is a page header in the PDF text."
+    },
+    {
+      "quote": "In thermodynamics, entropy is a measure of the number of specific ways in which a thermodynamic system may be arranged, often taken to be a measure of disorder, or a measure of progress towards thermodynamic equilibrium.",
+      "where": "Section 1, page 2 (1412)",
+      "source_url": "https://en.wikipedia.org/w/index.php?title=Entropy&oldid=627693034",
+      "source_quote": "In thermodynamics, entropy (usual symbol S) is a measure of the number of specific ways in which a thermodynamic system may be arranged, commonly understood as a measure of disorder.",
+      "note": "Twenty-three words in a row match this 2014-09-30 revision; the clause after disorder differs from it."
+    },
+    {
+      "quote": "where the mean flow rate Q is given as:",
+      "where": "Section 4, page 6 (1416)",
+      "note": "Equation (24) is consistent with F = 2p times the integral of rw dr, as printed above it, but Equation (25), Q = F + (1/2)(1 + eps^2/2), is only consistent with F = integral of rw dr. The two differ by a factor of 2p, so the Q axis of Figure 4 cannot be read with both."
+    },
+    {
+      "quote": "Thermal properties of the fluid are defined as follows",
+      "where": "Equation (16), page 4 (1414)",
+      "note": "Read on the rendered page, the density line is rho_nf = (1 - phi) rho_f + phi rho_f, which collapses to rho_f for every phi; the second term should carry the nanotube density. It does not reach the results, since density drops out under the low Reynolds number assumption."
+    },
+    {
+      "quote": "Integrating Equation (26) over the interval [0,1], we can find the pressure rise given by the expression:",
+      "where": "Section 4, page 6 (1416)",
+      "note": "The expression being integrated is Equation (24); Equation (26) is the one this sentence defines. Equation (5) also carries a pressure gradient term that the component form, Equation (10), correctly omits, and Equation (6) has no left-hand side."
+    }
+  ],
+  "looked_at": "Full text, all ten figures, Table 1, the nomenclature and all 24 references, with pages 3, 4, 5, 6 and 7 rendered as images to read the equations and figure legends. Re-derived Equations (22), (23) and (24) and checked them numerically in Python against Equations (13), (14) and (15) at six parameter sets. Nine distinctive sentences searched in Europe PMC open-access full text and Crossref, two of them also on the web, which found the matching introduction passages. Ten references looked up in Crossref, all found; the 1965 master's thesis is not indexed, as expected. Retraction checked in Crossref (update-to: none). Three closest earlier papers found with the local search tool and their dates checked. Publisher page and DOI tried with curl: both live, CC BY, no data or code supplement. Europe PMC holds open-access full text only, so the empty phrase searches are not proof of originality, and I could not search subscription journals.",
+  "agent": "claude-opus-5-5",
+  "date": "2027-01-01",
+  "picked": "chosen"
+}

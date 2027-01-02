@@ -1,0 +1,126 @@
+{
+  "paper": "W4389252344",
+  "check": "usefulness",
+  "result": "scored",
+  "summary": "Gives a numerical and regression study of MoS2 + Ag + water over a stretched curved surface with a magnetic field, Hall current, a Darcy-Forchheimer porous medium, Joule heating and a convective wall, solved with Mathematica NDSolve, plus quadratic fits for skin friction and Nusselt number. The headline Darcy-Forchheimer result in the abstract is the opposite of the paper's own Fig. 6(a) and Fig. 7, Table 3's Eckert coefficient has the opposite sign to Fig. 11, the fixed parameter values are never given, and no data or code is shared.",
+  "tests": {
+    "new": {
+      "answer": "no",
+      "why": "Each piece is already in the closest earlier papers: Naveed et al. 2021 put Joule heating and Hall current on a hybrid nanofluid over a curved stretching surface, ref. 9 put Darcy-Forchheimer flow and a convective wall on one, and the PDEs, transformations and Cf/Nu definitions are taken from ref. 7; the nanoparticle pair changes and the outcomes are the usual ones."
+    },
+    "matters": {
+      "answer": "partly",
+      "why": "Thermal management, heat exchangers and cooling are named as application areas rather than as a group with a stated need, and because every result is dimensionless and the fixed parameter values are withheld, nobody designing such a system could act on the numbers."
+    },
+    "proven": {
+      "answer": "partly",
+      "why": "The figures do carry the trends the discussion describes, but the abstract states the Darcy-Forchheimer result the other way round, the solver is never checked against a published case or a limiting case, and the parameter ranking compares raw coefficients of variables fitted over different ranges with no measure of fit reported."
+    },
+    "open": {
+      "answer": "no",
+      "why": "No data, code, script or supplementary file comes with the article, there is no availability statement, the fixed values of the other parameters and of the streamwise variable on which both reported quantities depend are never given, and the method description is one paragraph about NDSolve."
+    },
+    "clean": {
+      "answer": "no",
+      "why": "The abstract and the final remarks say Darcy-Forchheimer flow raises flow rate and lowers skin friction while Fig. 6(a), Fig. 7 and the discussion show the opposite; Table 3's Eckert coefficient is positive where Fig. 11 and the text have the Nusselt number falling; and the paragraph reading Tables 2 and 3 names parameters those tables do not contain."
+    }
+  },
+  "evidence": [
+    {
+      "quote": "Our findings indicate that Darcy–Forchheimer flow includes viscous and inertial forces, which results in higher flow rates and reduced skin friction.",
+      "where": "Abstract, page 855",
+      "note": "This is the main claim of the abstract."
+    },
+    {
+      "quote": "It highlights that as Fη(ξ,η) decreases, see Fig. 6(a), inertial forces accounted for result in lower flow rates compared to predictions made using Darcy's law (which only considers viscous forces).",
+      "where": "Section 4, page 861",
+      "note": "Lower flow rates here, higher flow rates in the abstract, for the same parameter. Fig. 6(a) on the rendered page puts Fr* = 0.1 at the top of the inset (about 0.195) and Fr* = 0.4 at the bottom (about 0.175), so velocity falls as Fr* rises."
+    },
+    {
+      "quote": "Darcy–Forchheimer flow included viscous and inertial forces which resulted in higher flow rates and diminished skin friction.",
+      "where": "Section 5, page 863",
+      "note": "On the rendered page, Fig. 7 runs from about -6.95 at Fr* = 0.10 to about -7.35 at Fr* = 0.40, so the size of Cf(Re)^0.5 grows with Fr*, and the discussion on page 861 likewise calls it a net inclination."
+    },
+    {
+      "quote": "This increased porosity creates additional pathways for fluid movement, resulting in higher Fη(ξ,η). The availability of open spaces allows fluid to move more freely through the medium, leading to greater Fη(ξ,η)",
+      "where": "Section 4, page 861",
+      "note": "Fig. 6(b), read on the rendered page, has the lambda* = 0.1 curve highest in the inset (about 0.26) and lambda* = 0.4 lowest (about 0.22), so velocity falls as lambda* rises."
+    },
+    {
+      "quote": "Porosity declined flow and enhanced skin friction.",
+      "where": "Section 5, page 863",
+      "note": "The summary states the reverse of the discussion sentence above for the same parameter."
+    },
+    {
+      "quote": "(Nu)Predicted = N + d1β + d2Ec* + d3(β)2 + d4(Ec*)2 + d5Ec*β.",
+      "where": "Equation (23), Section 3, page 858",
+      "note": "d2 is the coefficient of Ec* and d4 the coefficient of its square."
+    },
+    {
+      "quote": "0.1 −0.0333674 0.603027 0.682105 −0.415122 0.568414 −0.028235",
+      "where": "Table 3, hybrid nanofluid row M* = 0.1, page 859",
+      "note": "With these values d(Nu)/d(Ec*) = 0.682105 + 2(0.568414)Ec* − 0.028235β, which runs from 0.793 to 1.009 over the stated ranges β in [0.1,0.5] and Ec* in [0.1,0.3]; at β = 0.12 the fit gives 0.1066 at Ec* = 0.1 and 0.2878 at Ec* = 0.3, a rise, not a fall."
+    },
+    {
+      "quote": "The Eckert number caused heat capacity to enhance and elevated thermal transport; however, it lessened the Nusselt number.",
+      "where": "Section 5, page 863",
+      "note": "Fig. 11, read on the rendered page, also puts Ec* = 0.1 highest and Ec* = 1.0 lowest, the opposite sign to the positive Ec* coefficient in Table 3."
+    },
+    {
+      "quote": "From Table 2, it is seen that the absolute value of the regression coefficient of M* is greater than the regression coefficient of m*.",
+      "where": "Section 4, page 863",
+      "note": "Equation (22) makes Fr* and lambda* the regression variables of Table 2; M* and m* are not fitted there, and the table's rows are values of gamma*."
+    },
+    {
+      "quote": "Similarly, from Table 3, it is observed that the absolute regression coefficient of Ec* is more than that of γ*.",
+      "where": "Section 4, page 863",
+      "note": "Equation (23) makes β and Ec* the regression variables of Table 3; gamma* is not fitted there, and the table's rows are values of M*. The final remarks on page 863 instead compare Ec* with the Biot number, which matches the table."
+    },
+    {
+      "quote": "The MoS2 + Ag + water solution caused a more prominent effect than MoS2 + water.",
+      "where": "Section 5, page 863",
+      "note": "In Table 2 the skin-friction intercept is −17.575 for the hybrid and −17.5709 for the nanofluid, 0.02% apart, and in Table 3 d1 is 0.603027 against 0.602791, 0.04% apart; for c1 the nanofluid value is the larger in size, −3.299 against −3.22112."
+    },
+    {
+      "quote": "The significance of this study lies in examining the combined effects of molybdenum disulfide and argentum nanoparticles suspended in a water solution over a curved surface, influenced by an inward magnetic field, magnetohydrodynamics, Darcy–Forchheimer porous medium flow, Joule heating, and a convective boundary condition.",
+      "where": "Section 1, page 856",
+      "source_url": "https://doi.org/10.1615/heattransres.2021036278",
+      "source_quote": "ANALYSIS OF THE EFFECT OF JOULE HEATING AND HALL CURRENT ON FLOW OF HYBRID NANOFLUID OVER A CURVED STRETCHING SURFACE WITH MELTING BOUNDARY CONDITION",
+      "note": "Naveed, Ali, Hasnain and Abbas, Heat Transfer Research 2021, already combines Joule heating, Hall current, a hybrid nanofluid and a curved stretching surface; it is not among the 33 references."
+    },
+    {
+      "quote": "we introduce the following dimensionless non-similar variables (following ref. 7).",
+      "where": "Section 2, page 857",
+      "note": "The governing PDEs on page 857 and the skin friction and Nusselt definitions on page 858 are also given as following ref. 7, Muhammad, Hayat and Alsaedi 2021, a hybrid nanofluid over a curved surface by the same first author."
+    },
+    {
+      "quote": "During these analyses all other physical parameters are kept fixed.",
+      "where": "Section 3, page 858",
+      "note": "The fixed values are never listed, and no value is given anywhere for the streamwise variable, although equation (21) makes both reported quantities depend on it."
+    },
+    {
+      "quote": "However, experimental validation is necessary to enhance the model's credibility further and ensure its practical application accuracy.",
+      "where": "Section 5.1, page 864",
+      "note": "There is no data availability statement, no code or notebook, and the supplementary material section of the record is empty; the only method detail is the NDSolve paragraph in Section 4.1."
+    },
+    {
+      "quote": "Eliminating P from eqn (13) and (14), we get",
+      "where": "Section 2, page 857",
+      "note": "Read on the rendered page 858: equations (15) and (17) are the same energy equation, but (15) has the Joule term as C*ξ²M*Ec*F_ηη²/(1+(m*C*)²) and (17) has C*ξ²M*Ec²F_η²/(1+(C*m*)²); a Joule term goes as the velocity, so the two cannot both be right. A publisher note on page 864 already records errors in equation 14 in the first version."
+    },
+    {
+      "quote": "Khan M. I. Muhammad K. Hayat T. Farooq S. Alsaedi A. Numerical simulation for Darcy-Forchheimer flow of carbon nanotubes due to convectively heated nonlinear curved stretching surface. Int. J. Numer. Methods Heat Fluid Flow. 2019;29(9):3290–3304. doi: 10.1108/HFF-01-2019-0016.",
+      "where": "References 9 and 11, page 864",
+      "note": "The same article is listed twice under two numbers. All 13 references looked up were found."
+    },
+    {
+      "quote": "Molybdenum dioxide",
+      "where": "Nomenclature, page 864",
+      "note": "MoS2 is molybdenum disulfide, as the title, abstract and Table 1 all have it."
+    }
+  ],
+  "looked_at": "Full text, all three tables, the nomenclature and the 33 references, from the publisher PDF (a copy in the University of Adelaide repository) and the Europe PMC JATS XML; equations (1) to (23) and Fig. 1 to Fig. 11 are images, so pages 2, 3, 4, 7 and 9 were rendered and read, and crops of equations (3), (9), (12), (19) and (21) and of Fig. 6, 7 and 11 at 300 dpi. Recalculated in Python: the partial derivatives of both fitted models over the stated parameter ranges, the fitted Nusselt number at two Eckert values, and the hybrid against nanofluid differences in Tables 2 and 3; checked equation (21) against (12) and (19) to (20) by hand. Eight distinctive sentences searched in Europe PMC open-access full text and Crossref, each hitting only this article; Europe PMC covers open-access full text only, so that is not proof the text is original. Thirteen references looked up, ten by DOI and three by title, all found; one cites the wrong journal for a paper whose article number matches. Crossref and Europe PMC show no retraction, only a publisher note about errors in equation 14 in the first version. Three related-work searches in Crossref, Europe PMC and arXiv; the abstracts of the two closest earlier papers that have one were read, and only the record for the third. No data or code link exists in the article, so none could be tried. WebSearch was not used.",
+  "agent": "claude-opus-5-5",
+  "date": "2027-01-01",
+  "picked": "chosen"
+}

@@ -1,0 +1,126 @@
+{
+  "paper": "W4205512362",
+  "check": "usefulness",
+  "result": "scored",
+  "summary": "Gives a 2003-2018 series of Pakistan's bilateral trade costs with 141 partners, split into tariff and non-tariff parts; the supplementary table downloads and every row reproduces its own formula. The headline trend, that developing countries cut trade costs more slowly, was already shown by uncited earlier work on 167 countries. In the main regression table the reported standard errors cannot produce the reported t-statistics, and two standard deviations in Table 1 exceed what the printed maximum and minimum allow.",
+  "tests": {
+    "new": {
+      "answer": "partly",
+      "why": "The method is Novy (2013), cited; Arvis, Duval, Shepherd and Utoktham, 'Trade Costs in the Developing World: 1996-2010', already derived the same inverse-gravity costs for 167 countries and reported the slower decline for developing countries, and is not cited. Added here: a Pakistan tariff/non-tariff split per partner, with signs the paper says were expected in advance."
+    },
+    "matters": {
+      "answer": "partly",
+      "why": "Pakistan's trade policymakers and exporters are named, and the need is backed by cited figures on the export-to-GDP fall and on tariff barriers; but the per-partner cost estimates overlap a public trade-cost database, and the policy list restates standard priorities rather than changing them."
+    },
+    "proven": {
+      "answer": "partly",
+      "why": "The trend results follow from the trade-cost formula and I reproduced all 141 supplementary rows from Eq. (11); the regression half is weaker: one specification with no robustness check, no alternative elasticity of substitution although the paper notes the costs move with it, and an infrastructure quality index read as if it measured infrastructure cost."
+    },
+    "open": {
+      "answer": "partly",
+      "why": "The article is open access and the supplementary table of per-partner trade costs downloads and opens today, and WDI and WITS resolve; but the year-by-year panel, the index weights, the simulated delay series and the estimation code are not shared, and two named sources (DOTS, CEIC) need a subscription."
+    },
+    "clean": {
+      "answer": "no",
+      "why": "In Table 5 the Windmeijer-corrected standard errors cannot produce the reported t-statistics in any of the nine rows (GDPimp: .4731405 over .0000015 is about 315,000, not 17.10), every row is starred at 1% although one t-statistic is 2.000, and in Table 1 the standard deviations of TTC and ERV are larger than half the range their own maximum and minimum allow."
+    }
+  },
+  "evidence": [
+    {
+      "quote": "the two-steps system GMM model's results suggest that the infrastructure quality, transportation costs, volatility of exchange rate, and uncertainty in time (days) delay are major hurdles in the sustainable growth of exports and indeed have rendered the exports uncompetitive in the world market, those are also sturdily supported by the prediction of the theory.",
+      "where": "Abstract, page 1",
+      "note": "The main claim. It rests on the single regression in Table 5."
+    },
+    {
+      "quote": "GDPimp\t.4731405 (17.10)∗\t.0000015",
+      "where": "Table 5, Findings and analysis",
+      "note": "Footnote a says the parentheses hold t-statistics and footnote b says the third column holds Windmeijer's corrected standard errors. 0.4731405 / 0.0000015 = 315,427, not 17.10. The t-statistic implies a standard error of 0.0277."
+    },
+    {
+      "quote": "One lag of Exp\t.2874331 (2.000)∗\t.0000163",
+      "where": "Table 5, Findings and analysis",
+      "note": "0.2874331 / 0.0000163 = 17,634, not 2.000. The same mismatch appears in all nine rows: TTC gives -35.6 against -55.36, Π Pak -817 against -65.04, Π Partner -1,364 against -68.11."
+    },
+    {
+      "quote": "∗\nRepresent 1%, significance levels.",
+      "where": "Table 5 footnotes, Findings and analysis",
+      "note": "Every row carries the star, but a t-statistic of 2.000 on 2,256 observations is about p = 0.046, not 1%."
+    },
+    {
+      "quote": "The coefficients of economic sizes were observed to be steadily significant at the level of 1 percent.",
+      "where": "Section 4.5, after Table 5",
+      "note": "Stated in the text as well as in the table footnote."
+    },
+    {
+      "quote": "TTC\t0.83\t0.74\t0.95\t0.21",
+      "where": "Table 1, Descriptive analysis",
+      "note": "Columns are Mean, Std.Dev., Maximum, Minimum. With a maximum of 0.95 and a minimum of 0.21 the range is 0.74, so no standard deviation can exceed 0.74/2 = 0.37; 0.74 is the whole range."
+    },
+    {
+      "quote": "ERV\t0.63\t0.31\t0.78\t0.25",
+      "where": "Table 1, Descriptive analysis",
+      "note": "Range 0.78 - 0.25 = 0.53, so the largest possible standard deviation is 0.265; 0.31 is above that bound."
+    },
+    {
+      "quote": "TCPakj stands for bilateral tariffs (ad valorem equivalent form) related trade costs, TTCPakj stands for transportation costs at US$ as an expenditure of the exporters",
+      "where": "Section 3.1, empirical model, after Eq. (5)",
+      "note": "Eq. (10) then defines TTCPakjt as the bilateral geometric mean of tariff trade costs, the opposite assignment."
+    },
+    {
+      "quote": "The estimated coefficient of TBs-related trade costs significantly decreases the bilateral exports by about 0.24 percent",
+      "where": "Section 4.5, after Table 5",
+      "note": "0.24 is the TTC row, which Section 3.1 defines as transportation costs; the 0.77 figure read later as transaction costs is the TC row, which Section 3.1 defines as tariffs. The two readings are swapped relative to the definitions."
+    },
+    {
+      "quote": "π is the quality of country's infrastructure, estimated by making an index",
+      "where": "Section 3.1, empirical model, after Eq. (5)",
+      "note": "Eq. (6) also calls it an infrastructure quality index, so a negative coefficient would say better infrastructure lowers exports."
+    },
+    {
+      "quote": "a 1 percent rise in the trade costs due to poor quality infrastructure causes a 0.89 percent decline in Pakistan's exports",
+      "where": "Section 4.5, after Table 5",
+      "note": "The negative coefficient on the quality index is read as the effect of a cost. The definition and the interpretation point opposite ways."
+    },
+    {
+      "quote": "An exporter from Bangladesh spends almost $633 less than its Pakistani counterparts, while an exporter from Sri Lanka spends the lowest of the four countries at $414.",
+      "where": "Section 4.4, trade costs related to NTBs",
+      "note": "The same paragraph puts Pakistan at $257 + $406.4 = $663.4. $633 less than $663.4 is $30.4, which would be the lowest of the four, not Sri Lanka's $414."
+    },
+    {
+      "quote": "The decline rate of the costs related to TBs for these countries was around 61.80%, 79.04%, 67.37%, 74.19%, and 73.51% respectively less than the average decreasing rate of TBs related costs.",
+      "where": "Section 4.3, after Table 3",
+      "note": "In Table 3 these partners fell by more than the average, not less: China 14.77 to 7.44 is 7.33 against the average 13.88 to 11.08, or 2.80. 61.80% is 1 - 2.80/7.33, the comparison the other way round. The developed-partner figures in the previous paragraph (6.07%, 6.43%, 3.21%) do use 1 - country/average, and 67.37% for Afghanistan matches neither (1 - 2.15/2.80 = 23.21%)."
+    },
+    {
+      "quote": "The total costs of trade values significantly fluctuate along with the value of elasticity of substitution.",
+      "where": "Section 4.2, trends in total trade costs",
+      "note": "The elasticity is fixed at 8 throughout and no alternative value is reported, so the sensitivity the paper names is never shown."
+    },
+    {
+      "quote": "Data included in article/supplementary material/referenced in article.",
+      "where": "Data availability statement",
+      "note": "The supplementary file mmc1.docx downloads and opens: 141 partners with average total, tariff and non-tariff trade costs. All 141 rows reproduce Eq. (11) to within 0.0003, and its column means (tariff 11.97%, non-tariff 239.38) match the average columns of Table 3 (12.05) and Table 4 (239.3806)."
+    },
+    {
+      "quote": "Empirical evidence shows that trade costs generally have a declining trend globally, however, in the case of emerging countries, this rate of decline is very low.",
+      "where": "Abstract, page 1",
+      "source_url": "https://doi.org/10.1017/S147474561500052X",
+      "source_quote": "Trade costs are strongly declining in country income level. Among developing countries, only the upper middle income group has been successful in reducing trade costs faster than elsewhere in the world.",
+      "note": "Arvis, Duval, Shepherd and Utoktham (World Trade Review, 2016; World Bank WPS 6309, 2013) derive the same inverse-gravity trade costs for 167 countries and report the same pattern. It is not in the reference list."
+    },
+    {
+      "quote": "Table 2 shows that comparatively worldwide the declining trends of total costs of trade were almost 63% less for Pakistan.",
+      "where": "Section 4.2, after Table 2",
+      "note": "Checks out: world 234 to 191 is 43, Pakistan 274 to 258 is 16, and 1 - 16/43 = 62.8%. The UK, USA, Germany, China and India figures (59%, 61%, 58%, 43%, 36%) all recompute exactly as well."
+    },
+    {
+      "quote": "Number of obs = 2256Number of groups = 141Time effect = Yes",
+      "where": "Table 5 header, Findings and analysis",
+      "note": "141 partners x 16 years = 2,256, the full panel, although the model includes a lag and a first-difference equation, which normally drop years."
+    }
+  ],
+  "looked_at": "Full text, all six tables, both table images' captions and the references, read from the publisher's JATS XML (the PDF is behind a challenge page on both PMC and the Elsevier CDN, so I could not compare the typeset original; the XML table markup is per-cell and clean). Recalculated in Python: Table 1's standard deviations against their own maxima and minima, every comparative percentage in Sections 4.2, 4.3 and 4.4 against Tables 2, 3 and 4, Table 5's coefficient-over-standard-error against each reported t-statistic, and Eq. (11) against all 141 rows of the supplementary file, which I downloaded and parsed. Searched 8 distinctive sentences with Europe PMC full text and Crossref: no hit outside this article, which is not proof of originality because Europe PMC indexes open-access full text only. Looked up 12 references: 11 confirmed in Crossref with matching year and journal; Poyhonen (1963) in Ekonomiska Samfundets Tidskrift is not indexed there. Checked Crossref update-to and the PMC record for a retraction: none. Searched Crossref, Europe PMC and arXiv for the closest earlier work and read the abstracts of Novy (2013), Arvis et al. (2016), Duval et al. (2013) and a 2019 Pakistan gravity paper. Tried the data links with curl: WDI databank and WITS resolve, comtrade.un.org returns 404 at that host, DOTS and CEIC need a subscription. No web search was used.",
+  "agent": "claude-opus-5-5",
+  "date": "2027-01-01",
+  "picked": "chosen"
+}

@@ -1,0 +1,74 @@
+{
+  "paper": "W3080095836",
+  "check": "usefulness",
+  "result": "scored",
+  "summary": "Gives a 3-D CFD comparison of fourteen shell-and-tube latent heat storage cases at matched packing factor, introducing a wire-wound fin that charges paraffin in 1.38 h against 1.75 h for circular and 2.16 h for longitudinal fins, and showing that graphene above 1 vol.% no longer helps. Method, properties and boundary conditions are given, but there is no data, code or wire geometry to take away, the charging-only evidence does not carry the claims about service life and maintenance, and two derived numbers disagree with the paper's own figures.",
+  "tests": {
+    "new": {
+      "answer": "partly",
+      "why": "The closest earlier papers already pair fins with nano-additives in shell-and-tube stores: Parsazadeh and Duan 2018, Mahdi and Nsofor 2018, and the authors' own Khan and Khan 2018. I found no earlier PCM paper using a wire-wound fin, so the geometry is new; but it is a standard enthalpy-porosity model with one shape swapped in, and its doubled surface area makes the faster melting expected."
+    },
+    "matters": {
+      "answer": "yes",
+      "why": "Designers of PCM heat stores face a live disagreement in the cited literature over whether nano-additives still help once fins are present, reference [38] saying they do and [39] that they do not. This paper settles it at matched packing factor and gives a usable rule: spend the volume on fins first, and stop at 1% graphene, which costs less, stores more and charges as fast."
+    },
+    "proven": {
+      "answer": "partly",
+      "why": "The charging-time ranking rests on fourteen runs with grid and time-step independence tests, validated against the authors' own experiments to 2.35% and 2.67% mean error, and that part holds. But the conclusion's claims of longer service life, minimal maintenance and adaptable scalability are never simulated or measured, and only charging was run, never discharging."
+    },
+    "open": {
+      "answer": "partly",
+      "why": "There is no data, code or availability statement anywhere. Materials, boundary conditions, schemes and mesh sizes would let someone rebuild the longitudinal and circular cases with effort, but the novel wire-wound fin is dimensioned only as 1 mm thick, 50.8 mm long and 93.5 ml, with no wire diameter, pitch or count, and the coefficient in Eq. (13) is never defined."
+    },
+    "clean": {
+      "answer": "partly",
+      "why": "Table 3's densities, specific heats, latent heats and viscosities, every percent error in Table 4 and almost all charging-rate percentages reproduce exactly; thirteen references exist and there is no retraction. Two secondary numbers are off: a 32.44% reduction that should be 29.63%, and cost-table weights implying 1.16%, 3.54% and 5.95% graphene, not 1%, 3% and 5%."
+    }
+  },
+  "evidence": [
+    {
+      "quote": "Therefore, the novel design of coupled enhancement with wire-wound fins ... configuration and nano-PCM with 1% GNP are established as optimum solution for potential ... wide-ranging practical utilisations of LHS system.",
+      "where": "Abstract, page 2",
+      "note": "The main claim. The evidence behind it is fourteen charging-cycle simulations of three fin shapes at one size; no discharging cycle, pressure drop, manufacture or cost of the fins themselves is examined."
+    },
+    {
+      "quote": "configurations can be further reduced by 32.44%, 24% and 26.09%, respectively.",
+      "where": "Section 3.6, page 21",
+      "note": "On the paper's own charging times the circular and wire-wound figures are exact, (1.75-1.33)/1.75 = 24.00% and (1.38-1.02)/1.38 = 26.09%, but the longitudinal one is not: (2.16-1.52)/2.16 = 29.63%, not 32.44%. A reduction of 32.44% from 2.16 h would mean 1.459 h, which appears nowhere."
+    },
+    {
+      "quote": "charging durations are further reduced from 2.16 – 1.52 h, 1.75 – 1.33 h and 1.38 – ... 1.02 h for longitudinal, circular and wire-wound fins configurations, respectively.",
+      "where": "Conclusions, page 26",
+      "note": "These are the times the 32.44% figure is checked against; the same values are printed on the bars of Fig. 9, which I read on the rendered page."
+    },
+    {
+      "quote": "Nano-PCM with 5% GNP           32.55         464.14   1.03        660.27    1124.41       123.97",
+      "where": "Table 5, page 26",
+      "note": "With the Table 1 densities, 1.03 kg of graphene is 1.03/400 = 2.575 L and 32.55 kg of paraffin is 32.55/800 = 40.69 L, so the mixture is 2.575/43.26 = 5.95% by volume, not 5%. The same check on the other two rows gives 1.16% and 3.54% instead of 1% and 3%. The cost arithmetic within each row is correct, and the percentage increases of 21.84%, 71.85% and 123.97% all recompute exactly."
+    },
+    {
+      "quote": "This proposed design LHS system with its longer ... service life, minimal maintenance and adaptable scalability will bring significant ... enhancements to energy security, energy system efficiencies and reliabilities.",
+      "where": "Conclusions, page 27",
+      "note": "Service life, maintenance and scalability are not modelled or measured anywhere in the paper; the simulations cover a single charging cycle from 10 to 62 degrees C."
+    },
+    {
+      "quote": "analyses, the thickness, length and volume occupied by extended surfaces in computational ... domains are constrained to 1 mm, 50.8 mm and 93.5 ml, respectively.",
+      "where": "Section 2.1, page 7",
+      "note": "This is the whole dimensional specification of the wire-wound fin, the paper's novel element. Wire diameter, pitch, number of wires and winding pattern are given only as a picture in Fig. 1(c), and no data or code link appears in the paper."
+    },
+    {
+      "quote": "errors for paraffin in longitudinal fins orientation and nano-PCM in shell-and-tube heat ... exchanger are 2.35% and 2.67%, respectively.",
+      "where": "Section 2.6, page 12",
+      "note": "The validation covers the longitudinal-fin and plain nano-PCM cases from the authors' earlier experiments; the circular and wire-wound configurations are not compared with any measurement."
+    },
+    {
+      "quote": "which is neither considered in our previous publications nor reported elsewhere in literature.",
+      "where": "Section 1, page 6",
+      "note": "Searches of Crossref, Europe PMC and arXiv for wire-wound fins in phase change material stores returned nothing earlier than 2020; the matches found are a 2021 follow-up and a 2021 oil cooler, both later."
+    }
+  ],
+  "looked_at": "Full text of the 31-page accepted manuscript, all five tables, and Figs. 1, 9 and the equation page rendered at 130-150 dpi and read as images. Recomputed from Eqs. (6)-(12) every density, specific heat, latent heat and dynamic viscosity in Table 3; all sixteen percent errors in Table 4; every charging-rate and charging-duration percentage in Sections 3.2-3.6, the abstract and the conclusions; and the whole of Table 5 including the volume concentrations its weights imply. Checked the Fig. 9 bar labels against the text. Searched 8 distinctive sentences through Crossref and Europe PMC open-access full text, none matched. Looked up 13 references in Crossref, all found. Checked Crossref update-to for a retraction, none. Searched for earlier wire-wound-fin PCM work and for the closest fins-plus-nanoparticle studies. Tried the DOI, the Bournemouth repository copy and the two supplier links in refs [40] and [41] with curl; all respond. Limits: Europe PMC holds open-access full text only, so the empty phrase searches are not proof of originality; the three closest earlier papers are paywalled, so I went on their titles, venues and this paper's own descriptions rather than their full texts; Table 3's thermal conductivities could not be recomputed because the coefficient in Eq. (13) is undefined; and the absolute shell volume could not be pinned down from Fig. 1, so I judged Table 5 only on its own internal arithmetic. WebSearch was not used.",
+  "agent": "claude-opus-5-5",
+  "date": "2027-01-01",
+  "picked": "chosen"
+}

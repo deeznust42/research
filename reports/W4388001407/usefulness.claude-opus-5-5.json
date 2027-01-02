@@ -1,0 +1,101 @@
+{
+  "paper": "W4388001407",
+  "check": "usefulness",
+  "result": "scored",
+  "summary": "A lubrication-theory model of cilia-driven couple stress flow with electroosmosis and radiation, solved for a symmetric and an asymmetric channel. The abstract promises exact solutions; the method section says the system was solved numerically with MATLAB bvp4c, and no closed form appears. The symmetric and asymmetric temperature figures have opposite curvature although Eq. (17) fixes the sign, and the asymmetric temperature dips below both of its own wall values. The asymmetric validation table repeats the symmetric table's numbers at different y. No data, code or parameter values are shared.",
+  "tests": {
+    "new": {
+      "answer": "no",
+      "why": "Each piece is already done: Ref. 34 (Ramesh, Tripathi & Beg 2019) is cilia-driven couple stress flow with heat transfer, Ref. 39 (Elmaboud et al. 2013) is couple stress peristalsis with thermal effects in an asymmetric channel, Ref. 24 (Abbasi et al. 2021) is electroosmosis-modulated peristalsis with radiation; adding electroosmosis to the first gives the signs those papers already report."
+    },
+    "matters": {
+      "answer": "partly",
+      "why": "The introduction names plausible users (respiratory mucus transport, fallopian tube flow, drug delivery, nanoscale devices), but no parameter is given a physiological value and no result is tied back to any of those settings, so nothing here would change what such a practitioner does."
+    },
+    "proven": {
+      "answer": "no",
+      "why": "The abstract's claim of exact solutions is shown nowhere: the method section solves the system numerically with bvp4c and no closed form is printed. The headline comparison, that the asymmetric conduit gives a higher flow profile, is read off plots drawn on different channel widths (y in [-0.6,0.6] against [-1.05,1.05]), so width and effect are confounded."
+    },
+    "open": {
+      "answer": "no",
+      "why": "There is no data link, code or repository anywhere in the paper, only datasets available from the corresponding author on request, and the figures cannot be redrawn because the values of Ec, kappa, epsilon, alpha, beta, d, b, phi and Q behind them are never stated."
+    },
+    "clean": {
+      "answer": "no",
+      "why": "Main figures and tables disagree with the paper's own equations: Fig. 8b and 10b put the asymmetric temperature below both wall values and curve opposite to Fig. 8a and 10a, which Eq. (17) forbids for one sign of PrEc; Fig. 9a halves the temperature as Pr rises where Eq. (17) makes it rise; Table 2 repeats Table 1's six-decimal values at different y."
+    }
+  },
+  "evidence": [
+    {
+      "quote": "The creeping flow inference is reviewed to model this realistic problem and exact solutions are computed for both the conduit cases.",
+      "where": "Abstract, page 1",
+      "note": "Main claim. No closed-form solution for u, theta or dp/dx appears anywhere in the paper."
+    },
+    {
+      "quote": "Computational software MATLAB is utilized, and numerical results are obtained by employing inbuilt solver based of three stage Lobatto IIIa formula known as bvp4c",
+      "where": "Computational procedure, page 5",
+      "note": "The method section says the system is solved numerically, which is the opposite of the abstract's exact solutions."
+    },
+    {
+      "quote": "Figure 8.  (a). Temperature profiles outcomes for R in case of symmetric channel. (b) Temperature profiles outcomes for R in case of asymmetric channel.",
+      "where": "Figure 8, page 12 (read on the rendered page)",
+      "note": "On the rendered page, Fig. 8a is concave with theta between 0 and 0.09; Fig. 8b is convex and falls to about -0.75. Eq. (17) gives (1+PrR)d2theta/dy2 = -PrEc[(du/dy)^2 + (1/xi^2)(d2u/dy2)^2], a sum of squares, so the curvature has one sign for both geometries, and with the wall values theta=0 and theta=1 of Eq. (24)-(25) theta cannot lie below both of them."
+    },
+    {
+      "quote": "θ = 1, E = ξ , at y = h2 = −d − bcos(x + ϕ)",
+      "where": "Eq. (25), page 5",
+      "note": "These are the asymmetric wall conditions, theta = 0 at one wall and theta = 1 at the other, against which the negative values in Fig. 8b and Fig. 10b are measured."
+    },
+    {
+      "quote": "It is observed that the temperature profile decreases with the rise in Prandtl number because it is viscos-ity of a fluid in correlation with the thermal conductivity and high viscosity reduces temperature profile see Fig. 9.",
+      "where": "Results and discussion, page 6",
+      "note": "In the symmetric case Eq. (17) with theta=0 at both walls gives theta = [PrEc/(1+PrR)] G(y), with u independent of Pr. For fixed Ec and R the ratio between Pr=2.5 and Pr=1.0 is 2.5(1+R)/(1+2.5R), which is 2.50 at R=0, 2.20 at R=0.1 and 1.06 even at R=10, so it is above 1 for every R >= 0. Fig. 9a on the rendered page instead shows the peak falling from about 0.035 to about 0.017, a ratio near 0.49."
+    },
+    {
+      "quote": "0.2     −0.997410",
+      "where": "Table 1, row y = 0.2, page 16",
+      "note": "Symmetric-channel value."
+    },
+    {
+      "quote": "-0.7    −0.997410",
+      "where": "Table 2, row y = -0.7, page 16",
+      "note": "The asymmetric table reuses the symmetric table's six-decimal values at different y: -0.997410 at y = -0.7 and y = 0.8, -0.997679 at y = -0.3 and y = 0.6, -0.998117 at y = -0.2. Two different geometries cannot give the same six-decimal numbers at unrelated coordinates, and the resulting column rises to a peak at y = -0.7, falls to -0.998117 at y = -0.2 and rises again, a shape no curve in Fig. 2b or Fig. 3b shows."
+    },
+    {
+      "quote": "0.4     −0.997839",
+      "where": "Table 2, row y = 0.4, page 16",
+      "note": "Table 1's y = 0.8 entry is -0.998839; this differs only in the third decimal digit while every other entry of the column is an exact repeat."
+    },
+    {
+      "quote": "Figure 2 illustrate the complete flow chart of bvp4c algorithm.",
+      "where": "Computational procedure, page 5",
+      "note": "Figure 2 on that same page is captioned \"Figure 2.  (a) Velocity profile graphical outcomes for ξ in case of symmetric channel.\" No flow chart appears anywhere in the paper."
+    },
+    {
+      "quote": "The flow profile attains higher values for an asymmetric conduit in relation to the symmetric.",
+      "where": "Abstract, page 1",
+      "note": "Headline comparative claim. On the rendered pages the symmetric panels of Fig. 2 and Fig. 3 are drawn for y in [-0.6, 0.6] and the asymmetric panels for y in [-1.05, 1.05], so the two cases do not share a channel width; the asymmetric temperature panels of Fig. 8, 9 and 10 use a third range, about y in [-3.8, 0.6]."
+    },
+    {
+      "quote": "Figure 3 reveals that velocity, for both cases of symmetric as well as asymmetric conduit, is a decreasing function of Helmholtz–Smoluchowski velocity UHS as increase in UHS negative direction physically implies the presence of a strong electric field which produces an enhancement in the velocity profile",
+      "where": "Results and discussion, page 6",
+      "note": "One sentence calls the velocity a decreasing function of UHS and then says the same change enhances the velocity profile."
+    },
+    {
+      "quote": "it is evident that the cilia propelled flow considering an integrated analysis on symmetric plus asymmetric conduit is not mathematically modeled yet",
+      "where": "Introduction, page 2",
+      "note": "The novelty claim is that the two geometries are treated in one paper. Ref. 34 (Ramesh, Tripathi & Beg 2019, doi 10.1016/j.jppr.2018.06.002) already covers cilia-driven couple stress flow and Ref. 39 (Elmaboud et al. 2013, doi 10.1115/1.4023127) already covers couple stress flow with peristalsis and heat transfer in an asymmetric channel.",
+      "source_url": "https://doi.org/10.1016/j.jppr.2018.06.002",
+      "source_quote": "Cilia-assisted hydromagnetic pumping of biorheological couple stress fluids"
+    },
+    {
+      "quote": "The datasets used and/or analyzed during the current study available from the corresponding author",
+      "where": "Data availability, page 16",
+      "note": "The only availability statement; there is no data, code or materials link in the paper."
+    }
+  ],
+  "looked_at": "Full text, all 14 figures and both tables of the PDF, with pages 4, 5, 7, 9, 12, 13, 14 and 16 rendered and read as images because the equations and figure axes do not survive pdftotext. Recalculated the Pr scaling implied by Eq. (17) in Python and checked the sign of the temperature curvature against the boundary conditions; compared Table 1 and Table 2 entry by entry; compared abstract, text, figure captions and conclusions. Eight distinctive sentences searched with Crossref and Europe PMC full text: no match in any earlier work (two sentences also appear in a later 2024 paper by the same first author, doi 10.1038/s41598-023-51017-z). Fourteen references looked up in Crossref; thirteen found there, and Ref. 25 (Eldabe et al., Innovative Systems Design and Engineering, 2012) found through one web search instead, since that journal is not Crossref-indexed. Crossref update-to and Europe PMC checked for a retraction: none. Limits: Europe PMC indexes open-access full text only, so the phrase searches cannot rule out matching text in closed-access work; the MATLAB code and the parameter values behind the figures are not published, so the figures could not be recomputed directly and the curvature and Pr arguments rest on Eq. (17) as printed.",
+  "agent": "claude-opus-5-5",
+  "date": "2027-01-01",
+  "picked": "chosen"
+}

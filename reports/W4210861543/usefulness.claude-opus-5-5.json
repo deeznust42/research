@@ -1,0 +1,98 @@
+{
+  "paper": "W4210861543",
+  "check": "usefulness",
+  "result": "scored",
+  "summary": "Sets out a three-message user-to-drone authentication scheme for the Internet of Drones built from ECC, AES-CBC-256 and SHA-256, with a random-oracle proof, a Scyther run and cost tables. The design repeats the same first author's earlier IoD schemes with the encryption primitive swapped, and is compared only with three schemes that are not IoD schemes. The reported costs do not hold together: the storage parts add to 1,960 bits, not the 1,948 printed, and Table 7's message sizes for the proposed scheme add to 1,856, not the 2,240 the same row and the text give.",
+  "tests": {
+    "new": {
+      "answer": "partly",
+      "why": "The closest earlier papers are the same first author's LAKE-IoD (IEEE Access 2020) and PASKE-IoD (IEEE Access 2021), which use the same three-party model and the same phases with an authenticated-encryption primitive; this paper swaps in ECC with AES-CBC-256 and adds an encrypted credential store at the server, which is a small but real addition."
+    },
+    "matters": {
+      "answer": "partly",
+      "why": "Drone service providers and the user-to-drone authentication literature are a plausible audience, but this is one more entry in a crowded family of near-identical schemes, with no deployment and no implementation of the protocol itself, so it is too narrow to change what anyone does."
+    },
+    "proven": {
+      "answer": "partly",
+      "why": "The session-key proof and the primitive timings support the efficiency claim in outline, but the Scyther output is a bounded check read as proof that no attack exists, and the comparison is with three schemes for 6G industrial, 5G cyber-physical and IoT transport settings while the closest IoD schemes, including the authors' own, are cited and not compared."
+    },
+    "open": {
+      "answer": "partly",
+      "why": "No data, code, SPDL script or any other link is given anywhere in the paper, but the protocol is written out step by step in Section V and Fig. 3, so it could be rebuilt with effort."
+    },
+    "clean": {
+      "answer": "no",
+      "why": "Two reported costs cannot be right: the storage parts 1064 + 640 + 256 make 1,960 bits, not the 1,948 printed in the text and in Fig. 11, and Table 7's three message sizes for the proposed scheme (704, 672, 480) make 1,856 bits, not the 2,240 that the same row's total and the text's own breakdown give."
+    }
+  },
+  "evidence": [
+    {
+      "quote": "RUAM-IoD with several state-of-the-art authentication schemes to show that RUAM-IoD acquires less [...] storage, communication, and computational cost.",
+      "where": "Abstract, page 19836",
+      "note": "The three efficiency claims the performance section has to carry."
+    },
+    {
+      "quote": "of {1064 + 640 + 256} = [1948] bits.",
+      "where": "Section VII-D, page 19850",
+      "note": "1064 + 640 + 256 = 1960, not 1948. The bar label in Fig. 11 also reads 1948."
+    },
+    {
+      "quote": "Dx have to store {512 + 256 + 160 + 8 + 128} = [1064] bits,",
+      "where": "Section VII-D, page 19850",
+      "note": "512 + 256 + 160 + 8 + 128 = 1064 and 128 + 384 + 128 = 640, so the three parts are right and only the total of the three is not."
+    },
+    {
+      "quote": "MSb , and MSc is {32 + 256 + 256 + 160 + 256} = 960 bits,",
+      "where": "Section VII-C, page 19849",
+      "note": "The text's sizes are 960 + 704 + 576 = 2240. Table 7 gives 704, 672 and 480 for the same three messages of RUAM-IoD, which make 1856, while the total column of that same row reads [2240]; the rows for the other three schemes do add to their totals (1152 + 1024 + 1024 = 3200, 1152 + 1184 + 1024 = 3360, 1152 + 672 + 832 = 2656). Table 7 read on the rendered page 19850."
+    },
+    {
+      "quote": "is 8THF + 4TENC + 3TEPM + TFE ≈ [15.825] ms, while",
+      "where": "Section VII-B, page 19848",
+      "note": "With Table 4's PF-2 times, 8(0.311) + 4(0.425) + 3(2.92) + 2.92 = 15.868 ms. Table 6's total of 25.282 ms equals 15.868 + 0.858 + 8.556, so the 15.825 printed here disagrees with the paper's own total."
+    },
+    {
+      "quote": "12THF + 4TEPM + TEPA ≈ [15.87] ms, and 8THF +",
+      "where": "Section VII-B, page 19849",
+      "note": "12(0.311) + 4(2.92) + 0.154 = 15.566 ms, not 15.87; 13 hash operations would give 15.877. The other drone-side figures recompute exactly: 8(0.311) + 4(2.92) + 0.154 = 14.322 and 8(0.311) + 3(2.92) + 0.154 = 11.402."
+    },
+    {
+      "quote": "IVD1 = (UDa ⊕ UDb ), [...] IVu1 = (Uua",
+      "where": "Equations (51) and (57), page 19842",
+      "note": "Dx derives the initialization vector for Q4 by XORing the two halves of UD, and Ue derives it by concatenating the two halves of the same value, so the two sides hold different vectors for the same ciphertext. Both forms are repeated in Fig. 3, read on the rendered page 19843."
+    },
+    {
+      "quote": "Similarly, by compromising LTS, A will be able to derive the [...] session key SKUe",
+      "where": "Section VI-A, ESL attack, page 19845",
+      "note": "The sentence states the opposite of the resistance the paragraph concludes with."
+    },
+    {
+      "quote": "cates that the proposed RUAM-IoD is safe and an attacker [...] cannot find any vulnerability.",
+      "where": "Section VI-C, page 19848",
+      "note": "Fig. 5 reports no attacks within bounds for each claim, which is a bounded search rather than a result that no attack exists."
+    },
+    {
+      "quote": "RUAM-IoD is compared with the existing AKA scheme,",
+      "where": "Section VII, page 19848",
+      "source_url": "https://doi.org/10.1109/ACCESS.2021.3123142",
+      "source_quote": "PASKE-IoD utilizes Authenticated Encryption (AE) primitive",
+      "note": "PASKE-IoD, by the same first author and for the same user-to-drone setting, is cited as [28] and is not among the three schemes compared here; its abstract was read through DOAJ."
+    },
+    {
+      "quote": "IoD networks. Likewise, Tanveer et al. [31] devised an AKA",
+      "where": "Section II, page 19837",
+      "source_url": "https://doi.org/10.1109/ACCESS.2020.3019367",
+      "source_quote": "LAKE-IoD is an AKE protocol, which is based on an authenticated encryption scheme AEGIS, hash function, and bit-wise XOR operation.",
+      "note": "LAKE-IoD has the same three-party model and the same phase structure; this paper keeps that structure and changes the primitive to AES-CBC-256 with ECC."
+    },
+    {
+      "quote": "of security protocols hence, RUAM-IoD is coded in SPDL.",
+      "where": "Section VI-C, page 19848",
+      "note": "The SPDL script, the MIRACL benchmark code and any other material are not linked; the only web address in the paper is the licence."
+    }
+  ],
+  "looked_at": "Full text read in chunks; pages 7, 8, 11, 12, 13, 14 and 15 rendered and read as images, covering Tables 4 to 7 and Figures 3, 5, 6, 9 and 11, while Tables 1 to 3 were seen only through the extracted text; every computational, communication and storage cost recalculated in Python from Table 4; nine distinctive sentences searched in Crossref and Europe PMC full text with no match, which is not proof of originality because Europe PMC holds open-access full text only; twelve references looked up in Crossref and all found; Crossref retraction check, none; the abstracts of the two closest earlier schemes read through DOAJ after the publisher refused their PDFs, and a third confirmed by metadata alone. No web search was used.",
+  "agent": "claude-opus-5-5",
+  "date": "2027-01-01",
+  "picked": "chosen"
+}

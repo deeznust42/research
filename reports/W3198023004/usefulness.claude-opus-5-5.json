@@ -1,0 +1,93 @@
+{
+  "paper": "W3198023004",
+  "check": "usefulness",
+  "result": "scored",
+  "summary": "Gives a design for writing selected ERP transactions to a private Hyperledger Sawtooth chain beside the database, a three-level hierarchy (transaction logs, access control, validation), and a measured rate of about 43-45 transactions per second for a custom transaction family. The abstract's claim that PoET is the better consensus for ERP is never compared with another consensus, and no ERP is integrated in the evaluation, which Section 8 leaves to future work. No code, data or working link is offered.",
+  "tests": {
+    "new": { "answer": "partly", "why": "The ERP framing and the three-level hierarchy add a little, but a blockchain transaction log running beside a database with a prototype and timing was already published (Aniello et al., EDCC 2017), and Sawtooth PoET throughput was already measured (Ampel et al., IEEE ISI 2019; Moschou et al., IEEE Blockchain 2020), none of which is cited." },
+    "matters": { "answer": "partly", "why": "Enterprises running ERP and the people who audit them are a real audience and the insider-administrator problem is argued, but an unimplemented architecture plus one throughput figure is too narrow to change what any of them would do." },
+    "proven": { "answer": "no", "why": "The abstract's main claim, that PoET is more suitable for ERP access control and monitoring, is never tested against another consensus mechanism, and no ERP or database is in the measured system at all, which Section 8 confirms is still to be built." },
+    "open": { "answer": "no", "why": "Nothing is shared: no repository, no transaction-family code, no measurement data, and the one link given, sawtooth.hyperledger.org/docs, does not resolve today." },
+    "clean": { "answer": "partly", "why": "Figure 6 and the 45 transactions per second claim agree, twelve references all exist and there is no retraction, but Bitcoin's rate is given three different ways, Algorithm 1 is titled Proof of Stake, its state comments are the reverse of Section 5.4.2, Docker is cited to an ERP adoption paper, and three reference years are wrong." }
+  },
+  "evidence": [
+    {
+      "quote": "We established in our study that for concurrent access control and monitoring of ERP, private permissioned Blockchain using Proof of Elapsed Time consensus is more suitable.",
+      "where": "Abstract, page 1089",
+      "note": "The main claim. Section 5.5 supports the choice only by citing two surveys, and no alternative consensus is run or measured anywhere in the paper."
+    },
+    {
+      "quote": "For future work, Decentralized Application is to be developed using Hyperledger Sawtooth, which integrates both systems.",
+      "where": "Section 8 Future Work, page 1106",
+      "note": "The title and abstract present an ERP-Blockchain integration architecture; this says the application that integrates the two systems has not been built."
+    },
+    {
+      "quote": "In the graphs, Blockchain's transaction processing rate is approximately 45 transactions per second, which is much better than Bitcoin, which processed only 3 to 4 transactions per second, and Ethereum with a transaction rate of 15 per second.",
+      "where": "Section 6.6, page 1106",
+      "note": "Recalculated from Fig. 6 read at 300 dpi: 1,000 transactions at about 23,000 ms gives 1000/23.0 = 43.5 per second, and 100 at about 2,300 ms gives 43.5, so the figure agrees with 'approximately 45'. The Bitcoin and Ethereum numbers are quoted from the literature, not measured here, and no node count, hardware, batch size or repetition count is reported for the 45."
+    },
+    {
+      "quote": "To prove the concept of our proposed architecture, we used Hyperledger Sawtooth (https://sawtooth.hyperledger.org/docs)",
+      "where": "Section 6, page 1102",
+      "note": "The only link in the paper. On 2027-01-01 sawtooth.hyperledger.org has no DNS record from this machine while hyperledger.org resolves and answers, so the link is dead. Nothing else is offered: no repository, no data file, not even 'available on request'."
+    },
+    {
+      "quote": "While our proposed system is decentralized, secure, and provides fast latency than Bitcoin and Ethereum.",
+      "where": "Section 6.6, page 1105",
+      "note": "No security evaluation, threat model or integrity experiment appears anywhere in the paper; the only measurement is processing time."
+    },
+    {
+      "quote": "The blockchain application proposed here can be deployed easily by organizations using database systems.",
+      "where": "Section 7 Conclusion, page 1106",
+      "note": "No deployment is shown. The evaluated transaction family stores only a table name and an action, per Section 6.2."
+    },
+    {
+      "quote": "We have adopted this model from [46] and designed it specifically for PoET consensus.",
+      "where": "Section 5.6, page 1099",
+      "note": "Equations (1) to (6) count signature and MAC operations across a five-phase request/forward/prepare/commit/response pattern. No term for the random wait time, which is what distinguishes PoET, appears in any of them."
+    },
+    {
+      "quote": "PoET can tolerate (N - 1)/3 faulty nodes in the entire Blockchain system.",
+      "where": "Section 5.6, page 1099",
+      "note": "Stated with no derivation and no citation of its own."
+    },
+    {
+      "quote": "Algorithm 1: Proof of Stake Working",
+      "where": "Algorithm 1 heading, page 1101, read on the rendered page",
+      "note": "The consensus used throughout the paper is Proof of Elapsed Time; Proof of Stake is a different mechanism and appears nowhere else."
+    },
+    {
+      "quote": "The Block state is BSO if it is open for consensus, and after consensus, the block state is BSC.",
+      "where": "Section 5.4.2, page 1098",
+      "note": "Algorithm 1 on page 1101 comments the same two variables the other way round: 'Block close for consensus' beside BSO and 'Block open for consensus' beside BSC."
+    },
+    {
+      "quote": "In current Bitcoin-based solutions, a block's size is 1 MB, and only 1 to 3.5 transactions per second can occur",
+      "where": "Section 1, page 1090",
+      "note": "Section 3 (page 1094) and Section 6.6 (page 1105) both say 3-4 per second, and Table 2 (page 1105) lists 4-5. Three different figures for the same background quantity; it is not the paper's own result."
+    },
+    {
+      "quote": "Implement ion our work is done using Docker [30], which uses Ubuntu images and containerizes the application using Docker containers.",
+      "where": "Section 6, page 1102",
+      "note": "Reference [30] is M. Markus and C. Tanis, 'The enterprise system experience from adoption to success,' 2000, which is not about Docker; the same reference is used correctly for ERP decentralization on page 1093."
+    },
+    {
+      "quote": "Y. Wang and A. Kogan, \"Designing confidentiality preserving blockchain-based transaction processing systems,\" International Journal of Accounting Information Systems, vol. 30, no. 5, pp. 1-18, 2008.",
+      "where": "Reference [38], page 1108",
+      "source_url": "https://doi.org/10.1016/j.accinf.2018.06.001",
+      "source_quote": "Designing confidentiality-preserving Blockchain-based transaction processing systems",
+      "note": "Crossref dates this 2018, not 2008. Two other years are off by the same kind of slip: reference [5] (Puthal et al., IEEE Consumer Electronics Magazine 7(2)) is dated 2016 but Crossref gives 2018, and reference [44] (Zhang and Lee, ICT Express 6(2)) is dated 2019 but Crossref gives 2020. All twelve references looked up were found."
+    },
+    {
+      "quote": "Unlike other decentralized applications and Blockchain technology projects, little work exists to address the integration of conventional and Blockchain-based solutions for ERP.",
+      "where": "Section 2.3, page 1093",
+      "source_url": "https://doi.org/10.1109/edcc.2017.31",
+      "source_quote": "A Prototype Evaluation of a Tamper-Resistant High Performance Blockchain-Based Transaction Log for a Distributed Database",
+      "note": "That 2017 paper already builds and times a blockchain transaction log beside a database, and is not cited. Sawtooth PoET throughput had also been measured before (10.1109/isi.2019.8823238 and 10.1109/blockchain50366.2020.00069), neither cited."
+    }
+  ],
+  "looked_at": "Full text, both tables, all six figures and the algorithm, read in paper.txt and on pages 1101, 1102, 1105 and 1106 rendered at 120-300 dpi; Fig. 6 re-read at 300 dpi and its rate recalculated in Python (1000/23.0 s = 43.5 per second, matching the stated 45); the Bitcoin rate traced through all four places it is given; eight distinctive sentences searched in Europe PMC open-access full text and Crossref, no match found, which is not proof of originality because Europe PMC indexes open-access full text only; twelve references looked up in Crossref, all twelve found, three with wrong years; retraction checked through Crossref update-to, none; the one URL in Section 6 and two reference URLs tried with curl and DNS; five candidate earlier papers found with the local search tool and their Crossref records read, though the three closest are IEEE conference papers with no free full text reachable here, so they were judged from title, venue and year. WebSearch was not used at all.",
+  "agent": "claude-opus-5-5",
+  "date": "2027-01-01",
+  "picked": "chosen"
+}

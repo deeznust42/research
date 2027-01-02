@@ -1,0 +1,85 @@
+{
+  "paper": "W2984043019",
+  "check": "usefulness",
+  "result": "scored",
+  "summary": "Gives weight-composition data for waste sampled at three Karachi landfill sites, screens them for incineration with the Tanner diagram, and sketches a Rankine-cycle plant. Moisture, ash and calorific values per component are not measured here but taken from another city's published analysis. The headline 121.9 MW does not follow from the parameters printed beside it, and the stated 20.5% overall efficiency disagrees with the paper's own 100 MW from 675.5 MW of furnace heat.",
+  "tests": {
+    "new": {
+      "answer": "partly",
+      "why": "Composition for three named Karachi sites is added, and Jam Chakro is called suitable where Asrar et al. 2016 called it unsuitable, but the recipe (Tanner diagram plus World Bank calorific table plus a textbook Rankine cycle) is the same one Korai et al. 2017 used for Pakistan and Shahzad et al. 2017 used for Lahore, and the component values come from Korai's Hyderabad data."
+    },
+    "matters": {
+      "answer": "yes",
+      "why": "Karachi's municipal authorities and the Sindh government are named as users, and the paper's cited sources document a city landfilling roughly 12,000 tons a day with no waste-to-energy plant anywhere in the country, so a site-by-site screening of which landfill waste will burn unaided is the kind of fact those planners act on."
+    },
+    "proven": {
+      "answer": "partly",
+      "why": "The screening does follow from the inputs used, but the abstract's claim that the electricity can meet the residents' energy requirements is never tested (no demand figure appears), the conclusion's profitable venture has no cost or tariff anywhere, and the calorific and moisture values that decide the verdict were not measured on the collected samples."
+    },
+    "open": {
+      "answer": "partly",
+      "why": "There is no data statement, repository or code, but Tables 1-3 print the composition, moisture, ash and calorific values, so the calorific calculation can be redone from the paper itself; the raw sample weights, the proximate measurements and the plant's state points are not given, and the power figure cannot be reproduced."
+    },
+    "clean": {
+      "answer": "no",
+      "why": "The parameters printed with it give 8,000 t/day x 3,000 Kcal/kg x 78.70% x 25% x 70% = 160 MW, not the 121.9 MW stated there and repeated in the abstract and conclusion; and the 20.5% overall efficiency disagrees with the paper's own 100 MW output from 675.5 MW of furnace heat (14.8%). Eight sentences searched with no matching text; not retracted."
+    }
+  },
+  "evidence": [
+    {
+      "quote": "ultimate destination to waste but also generate 121.9 MW electricity at 25% plant efficiency",
+      "where": "Abstract, page 1",
+      "note": "Main claim of the paper; the same 121.9 MW closes Section 5."
+    },
+    {
+      "quote": "Incineration rate = 78.70% ... Average utility factor = 70% ... Calorific value = 3000 Kcal/kg ... Waste produced = 8000 ton/day ... Average plant efficiency = 25% ... Electricity generation capacity = 121.9 MW",
+      "where": "Section 4.2, page 11",
+      "note": "8,000,000 kg/day x 3,000 Kcal/kg x 4.184 kJ/Kcal = 1.004e8 MJ/day, i.e. 1,162 MW of heat; x 0.25 x 0.787 x 0.70 = 160.1 MW. Reaching 121.9 MW needs a further factor of about 0.76 that is not stated (0.60 in place of 78.70% would give 122.0 MW)."
+    },
+    {
+      "quote": "ηoverall = ηboiler × ηturbine × ηpump 1 × ηpump 2 = 0.8 × 0.4 × 0.8 × 0.8 = 20.5%",
+      "where": "Section 4.2, page 12 (also read on the rendered page)",
+      "note": "0.8 x 0.4 x 0.8 x 0.8 = 0.205, but the paper's own figures give 100 MW of turbine output from 675.5 MW of furnace heat = 14.8%, while the abstract's 121.9 MW uses 25%. The two pump efficiencies are multiplied in although the pumps together take about 4 MW of the 100 MW."
+    },
+    {
+      "quote": "Qin,Furnace = 675.5 MW",
+      "where": "Section 4.2, page 12",
+      "note": "With the stated actual turbine output of 100 MW this is 14.8%, not the 20.5% printed two lines later."
+    },
+    {
+      "quote": "generated electricity can be used to run a WtE plant and meet the energy requirements of the residents",
+      "where": "Abstract, page 1",
+      "note": "No estimate of the residents' electricity demand appears anywhere in the paper."
+    },
+    {
+      "quote": "If adopted, the proposed plant could potentially be a financially profitable venture.",
+      "where": "Section 5, page 12",
+      "note": "No capital cost, operating cost, tariff or revenue figure appears in the paper."
+    },
+    {
+      "quote": "theoretically assessed by a proximate analysis report, which was done previously by Korai et al. ... gathered from Hyderabad, which is a similar city in Pakistan with a majority urban population",
+      "where": "Section 2.3, page 6",
+      "note": "The moisture, combustible, ash and calorific values are identical across Tables 1-3; only the mass percentages come from the collected samples."
+    },
+    {
+      "quote": "The waste was collected in plastic bags to get approximately 10 kg from each site.",
+      "where": "Section 2.1, page 4",
+      "note": "One sample per site, one occasion, carries the site-level verdicts."
+    },
+    {
+      "quote": "Chakaro landfill site is now suitable for a WtE plant",
+      "where": "Section 1.1, page 2",
+      "note": "The reversal of Asrar et al. 2016 rests on composition from these samples combined with another study's component values."
+    },
+    {
+      "quote": "Asrar, D.; Asrar, S.; Sufyan, F.; Alam, G.; Khan, N.A. Solid Waste Management-Incineration of Solid Waste of Karachi. Int. Conf. Energy Environ. Sustain. Dev. 2016, 149, 317-328.",
+      "where": "Reference 3, page 12",
+      "source_url": "https://search.crossref.org/?q=Incineration+of+Solid+Waste+of+Karachi+Asrar",
+      "source_quote": "No match found"
+    }
+  ],
+  "looked_at": "Read the whole 13-page PDF, the three calorific tables, the figures and the reference list, with pages 11 and 12 re-read as rendered images. Recalculated in Python: the weighted moisture, combustible and ash columns, all three Hinf values (they reproduce), the 121.9 MW (160.1 MW from the stated parameters) and the 20.5% overall efficiency (14.8% from the paper's own heat figures). Eight distinctive sentences searched in Crossref and in Europe PMC full text, which covers open-access articles only, so no hit there is not proof a passage is original. Fourteen references checked: eleven confirmed in Crossref, on the publisher's site or by a live URL; two (a 2016 conference paper, a trade-magazine article) not found; the reference 19 URL returns 404. Retraction check on the DOI: none. Three closest earlier papers searched, and Shahzad et al. 2017 downloaded and read. One web search used, for reference 3. No data or code link exists in the paper to test.",
+  "agent": "claude-opus-5-5",
+  "date": "2027-01-01",
+  "picked": "chosen"
+}

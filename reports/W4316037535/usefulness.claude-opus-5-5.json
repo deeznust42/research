@@ -1,0 +1,91 @@
+{
+  "paper": "W4316037535",
+  "check": "usefulness",
+  "result": "scored",
+  "summary": "Gives a homotopy-analysis solution for bioconvective Maxwell nanofluid over a stretching, rotating cylinder in a porous medium with Arrhenius activation energy, with profiles and tables for skin friction, Nusselt, Sherwood and motile density. The configuration is a swap on earlier bioconvection-cylinder papers and every trend matches them. The text and its own tables disagree on how the Nusselt number follows the Reynolds number and on how mass flow follows the thermophoretic parameter, the heat source promised in the abstract never enters the solved equations, and no data or code is posted.",
+  "tests": {
+    "new": {
+      "answer": "no",
+      "why": "The closest earlier papers hold the recipe already: Waqas et al. [44] (bioconvection Maxwell nanofluid, rotating cylinder, 2020), Abdelmalek et al. [7] (bioconvection nanofluid, stretching cylinder, activation energy, 2020) and the uncited Tlili et al. 2019 (bioconvection Oldroyd-B nanofluid, stretching cylinder, activation energy). This adds a porous term, and the trends repeat those papers."
+    },
+    "matters": {
+      "answer": "partly",
+      "why": "Industrial uses (crystal production, paper manufacturing, polymer extrusion, solar collectors) are named in passing and other modellers can build on the formulation, but neither the paper nor the cited literature shows a group that needs these dimensionless trends, and no design quantity follows from them."
+    },
+    "proven": {
+      "answer": "partly",
+      "why": "Taken as given, the computed profiles do back the trend statements, but the abstract promises a heat source/sink that never appears in the dimensionless system or any result, conclusion 6 claims a Prandtl-number effect that is never computed, and the only check against earlier work is a figure with no legend, parameter values or numbers, with no HAM convergence data."
+    },
+    "open": {
+      "answer": "no",
+      "why": "There is no data or code link in the paper; the only statement is that the raw data will be made available by the authors on request. The settings needed to redo the HAM run (auxiliary parameter values, order of approximation, the Biot number and the constants in the initial guesses) are not given either."
+    },
+    "clean": {
+      "answer": "no",
+      "why": "Two reported results disagree with the paper's own tables: the text says the Nusselt number rises with the Reynolds number while Table 3 falls from 3.221233142317 to 3.022876452315, and says mass flow is opposed by the thermophoretic parameter while Table 4's Sherwood number rises from 1.2032041231 to 1.2642138076. Table 4 also has no activation energy column the text points to."
+    }
+  },
+  "evidence": [
+    {
+      "quote": "variables, and the homotopy analysis method (HAM) has then been applied for ... solution. It has been concluded in this investigation that fluid flow decays for ... escalation in the Maxwell, porosity, and magnetic parameters, and Forchheimer ... and bioconvection Rayleigh numbers, while upsurges with the augmenting values of",
+      "where": "Abstract, page 1",
+      "note": "The main claim: a HAM solution and the parameter trends it gives."
+    },
+    {
+      "quote": "fluid flowing upon a stretching cylinder. However, no work has yet ... been established for Maxwell nanofluid over a stretching and ... revolving cylinder that is inserted in a permeable medium with ... the bioconvective phenomenon, which is the main novelty of the",
+      "where": "Novelty/originality, page 4",
+      "note": "Novelty is claimed only for the combination. Tlili et al. 2019 already combine bioconvection, a rate-type (Oldroyd-B) nanofluid, a stretching cylinder, magnetic field, thermal radiation, Arrhenius activation energy and the Buongiorno model; it is not cited here, and the cited [44] and [7] cover the rest.",
+      "source_url": "https://doi.org/10.3390/pr7120914",
+      "source_quote": "Activation Energy and Second Order Slip in Bioconvection of Oldroyd-B Nanofluid over a Stretching Cylinder: A Proposed Mathematical Model"
+    },
+    {
+      "quote": "Table 3 portrays that the heat flow rate upsurges for augmentation in ... Brownian motion, thermophoretic parameter, Reynolds number, and ... radiation parameter.",
+      "where": "Discussion of tables, page 14",
+      "note": "Table 3 (page 10) gives Nux = 3.123127642101 at Re = 0.1, 3.221233142317 at Re = 0.2 and 3.022876452315 at Re = 0.3: from Re = 0.2 to Re = 0.3 it falls by 0.198356689, and the Re = 0.3 value is below the Re = 0.1 value, so the table does not rise with Re. Chart 2 (page 13) plots the same two numbers."
+    },
+    {
+      "quote": "The mass flow rate is supported by the growth ... in the activation energy parameter, while it is opposed by the ... thermophoretic parameter, and temperature ratio parameter, as ... depicted numerically in Table 4.",
+      "where": "Discussion of tables, page 14",
+      "note": "Table 4 (page 11) has columns Re, Nt, Nb, Le, Gamma, Omega, n only: no activation energy column. Its Sherwood number rises with Nt (1.2032041231, 1.2543342112, 1.2642138076 for Nt = 0.1, 0.2, 0.3), and for Omega it is 1.1613210231 at 0.2 and 1.6121013210 at 0.3, a rise of 0.4507802979, both opposite to the sentence."
+    },
+    {
+      "quote": "2.875643885322",
+      "where": "Table 3, page 10",
+      "note": "The last two rows of Table 3 (2.875643885322 and 2.632125432144) carry no value in any of the four parameter columns. Chart 2 (page 13, read on the rendered page) shows these two Nusselt values belong to Pr = 6.4 and Pr = 6.6, a parameter Table 3 has no column for, while the text sets Pr = 21 for the computations."
+    },
+    {
+      "quote": "Figure 4C shows that with the ... augmentation in Nb , the concentration profiles upsurge. When Nb ... in Nb resembles a decline in the concentration characteristics.",
+      "where": "Discussion of results, page 13",
+      "note": "The same paragraph says the concentration rises and then that it declines with Nb. Figure 4C (page 6, read on the rendered page) draws the arrow downward for Nb = 0.3, 0.5, 0.7, 0.9, and the abstract also has Brownian motion declining the concentration profiles."
+    },
+    {
+      "quote": "in combination with thermally radiative effects and a heat source/sink for controlling",
+      "where": "Abstract, page 1",
+      "note": "The source term Q0(T - Tinf)/rho cp appears in Eq. 3, but Table 1 lists no heat-source parameter, the dimensionless energy Eq. 9 carries none, and no figure, table or chart varies it, so the heat source/sink is never shown."
+    },
+    {
+      "quote": "6) For growth in Lewis and Prandtl numbers, there is a decline ... in the mass flow that results in a decay in the concentration",
+      "where": "Conclusion, page 14",
+      "note": "Prandtl number is fixed at 21 in the computations; Figure 4 varies Gamma, E, Nb, Le, Nt and Omega only and Table 4 has no Pr column, so the Prandtl part of this conclusion is not computed anywhere."
+    },
+    {
+      "quote": "Figures 7A-C depict the authentication of this work. In this figure, ... a closed settlement between the published and current work.",
+      "where": "Discussion of results, page 13",
+      "note": "Figure 7 (page 9, read on the rendered page) has no legend saying which curve is which, no parameter values and no numerical table; in Figure 7B the two curves start at about 3.6 and 4.0 at eta = 1, roughly a tenth apart, and stay apart to about eta = 3."
+    },
+    {
+      "quote": "Nu  −2θ′(1)",
+      "where": "Eq. 14, page 7",
+      "note": "With the wall condition of Eq. 12, theta'(1) = -eps1(1 - theta(1)), this is Nux = 2 eps1 (1 - theta(1)). The temperature profiles in Figures 3A-D and 7B (read on the rendered pages 5 and 9) start at theta(1) of about 3.5 to 4.3, so 1 - theta(1) is negative and Nux would be negative for any positive Biot number, while Table 3 lists Nux = 3.123127642101."
+    },
+    {
+      "quote": "The raw data supporting the conclusions of this article will be ... made available by the authors, without undue reservation.",
+      "where": "Data availability statement, page 15",
+      "note": "No data, code or materials link appears anywhere in the paper, and there is no supplementary file on the publisher page."
+    }
+  ],
+  "looked_at": "Full text, all five tables, Figures 1-7 and Charts 1-3, with pages 5, 6, 9, 10, 11 and 13 rendered and read as images; three related-work searches and the three closest earlier papers checked; nine distinctive sentences searched (Europe PMC full text and Crossref), no matches; fourteen references looked up by DOI or title, thirteen found, one (Int J Appl Math Mech 2014) not indexed; Crossref retraction check, none; publisher PDF link tried, no data or code link exists. Limits: Europe PMC indexes open-access full text only, so no matching-text hit is not proof a passage is original; no web search was used.",
+  "agent": "claude-opus-5-5",
+  "date": "2027-01-01",
+  "picked": "chosen"
+}

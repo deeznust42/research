@@ -1,0 +1,115 @@
+{
+  "paper": "W1614926166",
+  "check": "usefulness",
+  "result": "scored",
+  "summary": "Gives a full formulation and two convex-approximation algorithms (geometric programming and difference-of-convex) that jointly set base-station powers, relay power-splitting factors and relay powers in a multicell network with RF-powered relays, with KKT convergence proofs. The gains are measured only against fixing two of the three parameters at arbitrary values, not against any published scheme, and the decode-and-forward throughput expression weights both hops by the second-slot fraction although the model gives the first hop a different duration.",
+  "tests": {
+    "new": {
+      "answer": "partly",
+      "why": "The joint three-parameter formulation is not in the closest earlier work (Chen et al. 2015 optimises power splitting only; Ng and Schober 2014 is single-cell), but the machinery is taken off the shelf from Chiang et al. [28] and Kha et al. [29], and the authors' own ICC 2015 paper [25] already covered the AF sum-rate case."
+    },
+    "matters": {
+      "answer": "yes",
+      "why": "The named beneficiaries are designers of multicell networks with self-sustaining RF-powered relays and cell-edge users, the need is grounded in concrete hardware numbers (energy-receiver sensitivity, rectifier efficiency, LTE pico node B parameters), and the SINR expression, algorithms and convergence proofs are directly reusable by that field."
+    },
+    "proven": {
+      "answer": "partly",
+      "why": "The AF results and both convergence proofs hold, and I re-derived the SINR (9) and the monomial bounds (22) and (23) successfully, but the gains are measured only against fixing two of three parameters at arbitrary values, and the DF throughput in (59) and (60a) weights both hops by the relay-to-user time fraction although the model gives the other hop duration (1-eps)T."
+    },
+    "open": {
+      "answer": "partly",
+      "why": "No data, code or simulation scripts are offered anywhere, but the algorithms, every equation and all simulation parameters are fully specified and the solver is named, so the work could be rebuilt with effort."
+    },
+    "clean": {
+      "answer": "partly",
+      "why": "Small slips only: '12 dB' does not match the 'almost 40 times' in the same sentence nor Fig. 7(c), the Fig. 8 caption says Pmin where the axis and text say Pmax, (44) repeats index j where k is meant, a cross-reference points to (55) instead of (2), and one reference gives the wrong venue; seventeen references were looked up and all exist, and there is no retraction."
+    }
+  },
+  "evidence": [
+    {
+      "quote": "Numerical results confirm that the proposed joint optimization solutions substantially improve the network performance, compared with cases where the radio resource parameters are individually optimized.",
+      "where": "Abstract, page 1",
+      "note": "This is the main empirical claim. The comparison baseline is defined in Sec. VIII-B as fixing two of the three parameters at arbitrary values; no published scheme is used as a baseline."
+    },
+    {
+      "quote": "optimizing those three parameters individually. In the latter approach, we only optimize one parameter (i.e., P or p or",
+      "where": "Section VIII-B, page 32",
+      "note": "The sentence continues by fixing the other two at Pi = Pmax and alpha_i = 0.5. The reported 94% and 10% gains are against this fixed setting, so they measure the value of optimising at all rather than an advantage over existing methods such as [23]."
+    },
+    {
+      "quote": "total BS transmit power by 12 dB i.e., almost 40 times over optimizing P alone.",
+      "where": "Section VIII-B, page 33",
+      "note": "12 dB is a factor of 10^1.2 = 15.85, not 40. Reading Fig. 7(c) at 400 dpi: the joint bars sit at 32 dBm and the 'Optimizing P' bar at 48 dBm, a difference of 16 dB = 39.8 times, which matches 'almost 40 times'. So the dB figure is the one that does not fit."
+    },
+    {
+      "quote": "We show that our resource allocation solutions in this case offer better throughput than that of the AF counterpart with equal timeslot durations, albeit at a higher computational complexity.",
+      "where": "Abstract, page 1",
+      "note": "The supporting numbers are the DF curves of Fig. 8: reading the figure, at Pmax = 35 dBm AF is about 2.75, DF with equal slots about 3.65 (the stated 33%) and DF with optimised slots about 7.2 (the stated 170%)."
+    },
+    {
+      "quote": "Let ... define the fraction of the block time used for relay-to-user transmissions. The remaining block time (1 - ...)T is used for BS-to-relay energy harvesting and information transmissions.",
+      "where": "Section VII-A, page 25 (epsilon symbol replaced by ellipsis; read on the rendered page)",
+      "note": "With these durations the end-to-end DF rate is min{(1-eps)log2(1+gamma_R), eps log2(1+gamma_U)}, but (59) and (60a) use eps log2(1+min{gamma_R, gamma_U}), which weights the BS-to-relay hop by eps as well. The two agree only at eps = 0.5, and for eps > 0.5 the paper's expression is the larger of the two, so the equal-slot DF comparison is unaffected while the optimised-slot claim rests on it."
+    },
+    {
+      "quote": "where γiDF , min{γiDF-R , γiDF-U }.",
+      "where": "Equation (59), Section VII-A, page 26",
+      "note": "Read together with the objective in (60a), which multiplies the whole log term by the relay-to-user time fraction."
+    },
+    {
+      "quote": "Average sum throughput vs. Pmin = {35, 37, 39, 41, 43, 45} dBm of the proposed joint optimization algorithm",
+      "where": "Caption of Fig. 8, page 33",
+      "note": "The figure's own x-axis is labelled Pmax and Sec. VIII-C says Pmax for the same set of values; Pmin is fixed at 26 dBm in Sec. VIII, so the caption symbol does not fit."
+    },
+    {
+      "quote": "With the harvested energy Ei in (55),",
+      "where": "Section III-B, page 8",
+      "note": "Equation (55) is the harvested energy for DF relaying on page 25. The AF harvested energy used here is equation (2) on page 8."
+    },
+    {
+      "quote": "In order to activate RF energy harvesting with η = 0.5 and assuming that the input power at the energy harvesting relay has to be greater than −25 dBm [8], [36]5 , we set Pmin = −25 + 51 = 26 dBm.",
+      "where": "Section VIII, page 28",
+      "note": "Recalculated and consistent: 30 x log10(35 x sqrt(2)) = 30 x log10(49.50) = 50.84 dB, so -25 + 51 = 26 dBm; and -174 + 10 x log10(20000) = -130.99, matching the stated -131 dBm noise power. N x Pmin = 26 + 10 x log10(4) = 32.02 dBm, matching the 32 dBm floor stated for Fig. 6(a)."
+    },
+    {
+      "quote": "As observed from Fig. 4(a), the sum rate is increased by 28% if we allow a higher BS transmit power budget of 46dBm instead of 40dBm.",
+      "where": "Section VIII-A, page 29",
+      "note": "Checked against Fig. 4(a) rendered at 300 dpi: the curves converge at about 4.43 and 3.43 bps/Hz, and 4.43/3.43 = 1.29, so 28% fits."
+    },
+    {
+      "quote": "However, [23] does not consider the important issue of allocating the transmit powers at the BSs and the relays.",
+      "where": "Section I, page 3",
+      "source_url": "https://arxiv.org/abs/1408.3206",
+      "source_quote": "We develop a distributed power splitting framework using game theory to derive a profile of power splitting ratios for all relays that can achieve a good network-wide performance.",
+      "note": "Reference [23] is Chen et al., IEEE Trans. Wireless Commun. 14(1), 2015 (10.1109/twc.2014.2349892). Its abstract confirms it derives power splitting ratios only, so the paper's description of the closest earlier work is accurate."
+    },
+    {
+      "quote": "A preliminary version of this work, which considers the sum-rate maximization problem for AF relaying only, has been accepted for presentation at the 2015 IEEE International Conference on Communications (ICC), London, U.K. [25].",
+      "where": "Footnote 1, Section I, page 4",
+      "source_url": "https://doi.org/10.1109/icc.2015.7248651",
+      "source_quote": "Sum throughput maximization for heterogeneous multicell networks with RF-powered relays",
+      "note": "The earlier conference paper exists and is declared, so the overlap is disclosed; it also limits how much of this paper is new relative to the closest earlier work."
+    },
+    {
+      "quote": "To solve each convex problem in Algorithms 2 and 3, we use CVX, a package for specifying and solving convex programs [38], [39].",
+      "where": "Section VIII, page 28",
+      "note": "No data, code or script link appears anywhere in the paper. Of the five web links in the reference list, http://cvxr.com/cvx and the two arXiv links answered 200 on 2027-01-01, while http://stanford.edu/~boyd/graph_dcp.html answered 404 and the wireless.skku.edu PDF answered 503."
+    },
+    {
+      "quote": "D. L.-Perez, I. Guvenc, G. de la Roche, M. Kountouris, T. Q. S. Quek, and J. Zhang, “Enhanced inter-cell interference coordination challenges in heterogeneous networks,” IEEE Trans. Wireless Commun., vol. 18, no. 3, pp. 22–30, Jun. 2011.",
+      "where": "Reference [4], page 34",
+      "source_url": "https://doi.org/10.1109/mwc.2011.5876497",
+      "source_quote": "Enhanced intercell interference coordination challenges in heterogeneous networks",
+      "note": "The article exists with those volume, issue and page numbers, but in IEEE Wireless Communications, not IEEE Transactions on Wireless Communications."
+    },
+    {
+      "quote": "we can obtain the overall computational complexity of Algorithms 2 and 3. This implies that the order of complexity for both proposed algorithms is the same.",
+      "where": "Remark 1, Section VI-C, page 24",
+      "note": "Checked and consistent: problem (24) has P, p, t and alpha, and problem (47) has the same four vectors after the log change of variables, so 4N variables each, and constraints (47b) to (47f) are five per cell."
+    }
+  ],
+  "looked_at": "Full text of the 35-page arXiv version (1408.4215v2), all nine sections, both algorithms' proofs and the reference list, with pages 8, 9, 21, 25, 26, 29, 32 and 33 rendered as images to read the equations and figures; re-derived the SINR (9) from (8) and checked the monomial bounds (22), (23), (43) and (45); recalculated the path loss, Pmin, noise power, N x Pmin, the 28% and 33% figure claims and the 12 dB / 40 times pair in Python; measured bar and curve values off Fig. 4(a), Fig. 7(c) and Fig. 8 at 300-400 dpi; eight distinctive sentences searched for matching text (Europe PMC full text and Crossref), no match, though Europe PMC indexes open-access full text only and IEEE and arXiv full text are not searched there, so no hit is not proof of originality; seventeen references looked up in Crossref by title or DOI, all found; five web links in the reference list tried with curl, two dead; Crossref update-to checked, no retraction; closest earlier work read from arXiv abstracts (1408.3206, 1405.5630). No WebSearch calls were used.",
+  "agent": "claude-opus-5-5",
+  "date": "2027-01-01",
+  "picked": "chosen"
+}

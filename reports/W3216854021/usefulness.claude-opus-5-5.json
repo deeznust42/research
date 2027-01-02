@@ -1,0 +1,78 @@
+{
+  "paper": "W3216854021",
+  "check": "usefulness",
+  "result": "scored",
+  "summary": "Shows that passing low-resolution wheat yellow rust leaf photos through an off-the-shelf SRGAN before a three-layer CNN lifts the best test accuracy from 75% to 83% on 368 held-out images, and every reported precision and recall recomputes exactly from the two confusion matrices. The images are available only by email, the closest earlier papers on super-resolved plant-disease images are not cited, and the gain is the best of five runs chosen on the test set: averaged over the same five epoch settings the two arms are 70.6% and 71.2%.",
+  "tests": {
+    "new": { "answer": "no", "why": "The SRGAN is taken unchanged from reference [7] and only the crop changes: the same low-resolution against super-resolution classification comparison on plant disease images was published in this journal by Yamamoto et al. (2017), and with a GAN by Dai et al. (2020), neither of which is cited, so the outcome was predictable." },
+    "matters": { "answer": "partly", "why": "Wheat rust scouting in Pakistan with cheap cameras is a plausible audience and NARC agronomists annotated the images, but a three-class result on single leaves shot against a uniform background, with the images unavailable, is too narrow to change what a scout or a breeder does." },
+    "proven": { "answer": "partly", "why": "The 75% and 83% both recompute exactly from the confusion matrices, but each is the best of five runs selected on the holdout test set with no repeats and no significance test, and across the same five epoch settings the two arms average 70.6% and 71.2%, which does not carry the word significantly." },
+    "open": { "answer": "no", "why": "The paper says the data may be requested by email, and gives no link to the images, the trained models or the code; the publisher page lists no supplementary files." },
+    "clean": { "answer": "partly", "why": "Accuracy and all six precision and recall values of each best model recompute exactly from the confusion matrices, twelve references were looked up and all twelve exist, eight sentences matched nothing earlier and there is no retraction; the slip is Figure 11, whose validation accuracy for the best high-resolution model ends near 63% while the same model is reported at 83% on test." }
+  },
+  "evidence": [
+    {
+      "quote": "This study empirically shows that SRGANs ... can be used effectively to improve the quality of images and produce significantly better results ... when compared with models trained using low-resolution images.",
+      "where": "Abstract, page 1",
+      "note": "The main claim. The abstract's words run around the citation box in the PDF, so the quote is given in three pieces."
+    },
+    {
+      "quote": "obtained on upsampled images, i.e., 83% of overall test accuracy, which are substantially better than ... the overall test accuracy achieved for low-resolution images, i.e., 75%.",
+      "where": "Abstract, page 1",
+      "note": "Both figures agree with Table 1 (75%, 8 epochs) and Table 2 (83%, 8 epochs) and with the confusion matrices."
+    },
+    {
+      "quote": "Figure 10. Confusion matrices of the best results for test data. (a) Confusion matrix for low-resolution data. (b) Confusion matrix for high-resolution data.",
+      "where": "Figure 10, page 8",
+      "note": "Read on the page rendered at 130 dpi. (a) rows 104/23/4, 9/46/47, 0/10/125: 275 of 368 correct = 74.7%, and precision and recall 92/79, 58/45, 71/93, matching Table 1. (b) rows 121/10/0, 12/51/39, 0/3/132: 304 of 368 = 82.6%, precision and recall 91/92, 80/50, 77/98, matching Table 2. Every value checks out."
+    },
+    {
+      "quote": "Empirical analysis of effectiveness of SRGANs for wheat yellow rust detection",
+      "where": "Section 1, page 2, stated contributions",
+      "source_url": "https://doi.org/10.3390/s17112557",
+      "source_quote": "We also conducted disease classification using high-resolution, low-resolution, and super-resolution images to evaluate the effectiveness of super-resolution methods in disease classification.",
+      "note": "Yamamoto et al., Sensors 2017, 17, 2557 ran the same three-way comparison on tomato disease images four years earlier in the same journal and reported the same direction of result. It is not among the 27 references."
+    },
+    {
+      "quote": "This section discusses applications of GANs in general and different approaches that improve the quality of images by either increasing the resolution using SRGANs or pan sharpening/image fusion.",
+      "where": "Section 2, page 2",
+      "source_url": "https://doi.org/10.1109/ACCESS.2020.2982055",
+      "source_quote": "Crop Leaf Disease Image Super-Resolution and Identification With Dual Attention and Topology Fusion Generative Adversarial Network",
+      "note": "The related work surveys SRGANs for faces, CCTV, vehicles, CT and satellites, but not the 2020 GAN super-resolution work on crop leaf disease images, nor Dai et al., WACV 2016, 'Is image super-resolution helpful for other vision tasks?' (10.1109/WACV.2016.7477613)."
+    },
+    {
+      "quote": "Data Availability Statement: The data may be requested by reaching out to the authors through email.",
+      "where": "Data Availability Statement, page 11",
+      "note": "The only statement about access to the 1922 images. No repository, code link or trained model is given anywhere, and the article page at MDPI lists no supplementary files."
+    },
+    {
+      "quote": "Different simulations were run for a different number of epochs to obtain maximum possible performance on the holdout test set.",
+      "where": "Section 4.1, page 8",
+      "note": "The epoch count of the reported model is chosen by its score on the same holdout test set that is then reported, in both arms."
+    },
+    {
+      "quote": "was 75%, while the high-resolution models gave a maximum overall accuracy of 83%.",
+      "where": "Section 4.3, page 10",
+      "note": "Comparing the same epoch settings in Table 1 and Table 2 instead of the two maxima: 7 epochs 63% against 55%, 8 epochs 75% against 83%, 9 epochs 71% against 80%, 12 epochs 73% against 73%, 15 epochs 71% against 65%. Means 70.6% and 71.2%, a difference of 0.6 points."
+    },
+    {
+      "quote": "The graph shows the training progress for eight epochs, which is the best-performing model on test images.",
+      "where": "Section 4.2, page 9",
+      "note": "Read on the page rendered at 260 dpi: the validation accuracy in Figure 11 peaks near 0.66 and ends near 0.63 for this model, while Table 2 and Figure 10b put the same model at 83% on test. The low-resolution pair in Figure 9 differ by about 5 points (0.70 against 75%)."
+    },
+    {
+      "quote": "This shows that the application of SRGANs for wheat yellow rust classification is not dependent on the approach used for upsampling images, since it does not produce a significant difference.",
+      "where": "Section 4.4, page 10",
+      "note": "Table 3 gives EDSR 82% and WDSR 80% against SRGAN 83%, so the reported gain is attributed to upsampling in general rather than to the adversarial part."
+    },
+    {
+      "quote": "A total of 1922 images belonging to three target classes, namely healthy, resistant, and susceptible, were collected using uniform background",
+      "where": "Section 3.1, page 4",
+      "note": "The confusion matrices sum to 368 test images (131 healthy, 102 resistant, 135 susceptible). The sizes of the training, validation and test splits are not stated anywhere, so only the 15% validation share can be checked."
+    }
+  ],
+  "looked_at": "Full text, all three tables and Figures 9, 10 and 11 read on pages rendered at 130 and 260 dpi; both confusion matrices recomputed in Python (accuracy and all six precision and recall values each, all matching); the five low- and five high-resolution rows of Tables 1 and 2 paired and averaged; eight distinctive sentences searched in Europe PMC open-access full text and Crossref, each hitting only this paper; twelve references looked up in Crossref, eleven found there and the twelfth, in a Korean journal Crossref does not index, confirmed by one web search; retraction checked in Crossref update-to and Europe PMC; the MDPI article page checked for supplementary files; three earlier papers checked, one of them read in full at abstract level. Europe PMC holds open-access full text only, so the sentence searches cannot rule out matching text in closed-access work, and no full text of the three earlier papers beyond abstracts was read.",
+  "agent": "claude-opus-5-5",
+  "date": "2027-01-01",
+  "picked": "chosen"
+}

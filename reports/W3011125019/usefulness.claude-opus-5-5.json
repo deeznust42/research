@@ -1,0 +1,96 @@
+{
+  "paper": "W3011125019",
+  "check": "usefulness",
+  "result": "scored",
+  "summary": "Gives a fully written-out continuous-time Markov model of a cognitive radio network that adds an underlay mode and a dynamic channel reservation scheme, plus a rule for picking which secondary service to interrupt. The reported 13-22% gain in channel availability over the baseline cannot come from this model: no transition rate depends on the underlay count, so that metric must take the same value in both schemes, as the paper itself argues for handoff probability. The transition table also has no row in which an underlay service leaves. No data or code.",
+  "tests": {
+    "new": {
+      "answer": "partly",
+      "why": "It is reference [28]'s reservation model with an underlay mode added and a new interruption rule; a Markov model of hybrid interweave-underlay access reporting the same kind of spectrum-utilisation gain (Sensors 2019, 10.3390/s19194120) and Chu et al. 2014 (10.1109/tcomm.2014.2325041) are closer than anything cited, and neither appears in the reference list."
+    },
+    "matters": {
+      "answer": "partly",
+      "why": "The named audience is '5G-based IoT' and resource-constrained devices in general, with no group shown to need the result; researchers extending the cited reservation scheme could build on the closed forms, which keeps it plausible but narrow."
+    },
+    "proven": {
+      "answer": "no",
+      "why": "Channel availability and blocking are defined only over channel occupancy, and no transition rate or destination in the state table depends on the underlay count, so they must be identical for both schemes, yet 13-22% gains are reported; the paper makes exactly this argument for handoff probability."
+    },
+    "open": {
+      "answer": "partly",
+      "why": "No data, code or link is offered, but the perfect-sensing model is specified in enough detail (19 transitions, algorithms, parameter table) to be rebuilt with effort, while the imperfect-sensing and fairness parts are missing their settings."
+    },
+    "clean": {
+      "answer": "partly",
+      "why": "Several formula slips: the last line of the unserviceable-probability derivation is the complement of the line above it, SNIR is defined in decibels and then used as a linear ratio inside Shannon's formula, and a scan over all active services is given as O(1); figure percentages, fifteen references and eight searched sentences all checked out."
+    }
+  },
+  "evidence": [
+    {
+      "quote": "The obtained results demonstrate that, as compared to the state-of-the-art, the proposed scheme significantly enhances SUE while the proposed algorithm achieves a noticeable fairness among SUs' services.",
+      "where": "Abstract, page 63403",
+      "note": "This is the main claim, measured by channel availability, service capacity, service retainability and network unserviceable probability."
+    },
+    {
+      "quote": "It is worth noting that the Pr(HO) analysis made for ... both BLP and HBLP follow the same procedure for channel reservation and the same hierarchy of service priorities in channel assignment and interruption or termination.",
+      "where": "Section V-F, pages 63414-63415",
+      "note": "Handoff probability (27) is a function of an, bn, ar, br, f and RCH only, so the paper says it is the same for both schemes. Channel availability (14) and blocking (16) are functions of exactly the same quantities. In Table 4 every transition that changes suum (rows 3, 6, 13, 16) leaves the same an, bn, ar, br, f change as its suum-free twin (rows 4, none, 14, 17), no rate depends on suum, and Algorithm 2 line 1 computes the load as (an+bn+ar+br)/(M-f), with no suum. So (14) and (16) must take the same values for both schemes too. Table 4 and Algorithm 2 read on the rendered pages 63410 and 63408."
+    },
+    {
+      "quote": "both Mode 1 and Mode 2 of HBLP respectively achieve 22% and 17% improvement over their BLP counterparts at",
+      "where": "Section V-A, page 63412",
+      "note": "Measured off Fig. 2a at lambdaP=15: 0.553 vs 0.453 is +22.1% and 0.704 vs 0.601 is +17.1%, so the figure matches the sentence; the difficulty is that by (14) the two schemes should give the same number. Fig. 2b at lambdaF=0.6 gives 0.813 vs 0.729 (+11.5%) and 0.837 vs 0.730 (+14.7%) against a stated 13% and 14%."
+    },
+    {
+      "quote": "The SUs' services operating in the UM may fail and terminate if transmission in the UM is not possible because of the degraded received signal quality and hardware failure.",
+      "where": "Section III-C-4, page 63409",
+      "note": "In Table 4, page 63410, suum appears only as suum or suum + 1 across all 19 rows and never as suum - 1, so no service ever leaves the underlay mode. Equation (13) nonetheless counts (bn + br + suum) services as completing at rate muS, and every reported number is a sum over the steady state probabilities of (12). Table 4 read on the rendered page."
+    },
+    {
+      "quote": "In order for making the CTMC modeling tractable, perfect spectrum sensing is assumed [19], [28], [30]-[37].",
+      "where": "Section II, page 63406",
+      "note": "Section V-G then says 'we introduce the imperfect spectrum sensing in our model for making the model more realistic' but gives only the generic energy-detection expressions (28)-(32); no changed transition, rate or state is stated, and no value for the threshold, the number of samples N, the noise variance or the received PU SNR appears in Table 5. Figures 10-13 therefore cannot be reproduced from what is written."
+    },
+    {
+      "quote": "Network unserviceable probability, NUP, integrates the impacts of both blocking and forced termination probability.",
+      "where": "Section IV-D, equation (26), page 63411",
+      "note": "Line 2 of (26) is 1-(1-B)(1-U)(1-F) with B=SUBL, U=suum(BL), F=SUFT. Line 3 is written 1 - B(1-F-U+FU) - F(1-U) - U. Expanding both in python3: line 2 = B+U+F-BF-BU-FU+BFU, line 3 = 1-(B+U+F-BF-BU-FU+BFU). For B=0.2, U=0.1, F=0.3 line 2 gives 0.496 and line 3 gives 0.504, so the last line is the complement of the line above it. Dropping the leading '1 -' and turning the two minus signs into plus signs makes it correct. Equation read on the rendered page 63411."
+    },
+    {
+      "quote": "The channel capacity is calculated using Shannon's formula [47]",
+      "where": "Section III-A, equations (2) and (5), pages 63407-63408",
+      "note": "Equation (2) sets gamma = 10 x log10((pn/I) x (lambda/4 pi d)^2), a value in decibels, and (5) then uses the same gamma as C = B log2(1 + gamma), which needs a linear ratio. With Table 5's own Pmax = 0.1 W and ImaxP = 1x10^-5 W and any realistic distance the bracket is far below one: at 600 MHz and 200 m it is 3.96x10^-4, so gamma = -34.0 dB, 1 + gamma = -33.0 and log2 of it is undefined. Recalculated in python3; equations read on the rendered page 63407."
+    },
+    {
+      "quote": "We analyzed MAFD algorithm for time complexity and found that the time complexity of the algorithm is O(1), as shown in Table 2.",
+      "where": "Section III-A-1, page 63407",
+      "note": "The paper defines fmaxs as 'the function used to scan the active services for finding the service with highest value of signal to noise plus interference ratio (SNIR)' and equation (1) is a maximum over all SUi in N, so the step costs a pass over the active services. Table 2 lists 'SUmaxs = fmaxs(SUact)' as O(1). Table 3 does count the analogous k-step loop of the DCR algorithm as O(n). Tables 2 and 3 read on the rendered page 63408."
+    },
+    {
+      "quote": "active state probability of a channel is given by P(H",
+      "where": "Section V-G, page 63416",
+      "note": "The printed pair is P(H1) = tau/upsilon and P(H0) = (upsilon - tau)/lambda. Two lines later 'The notations ... N and Erfc(.) indicate threshold value, number of samples and error function, respectively', so lambda is the detection threshold; with that reading the two cannot add to one, and the denominator needs to be upsilon. The same swap appears in (28) and (29), where upsilon stands where the threshold belongs. Read on the rendered page 63416."
+    },
+    {
+      "quote": "The BS allocates channels to users from a total of T number of equal capacity channels",
+      "where": "Section II, page 63405",
+      "note": "The introduction faults the baseline because 'the scheme assumes all the channels to be of equal capacity which is unrealistic in CRNs' and lists as a contribution that 'HBLP introduces the concept of diverse-capacity services in the network which is more realistic'. The system model of HBLP assumes equal-capacity channels, and Table 5 gives a single bandwidth B = 6 MHz; the diversity enters only through each service's SNIR in (2) and (5)."
+    },
+    {
+      "quote": "We comprehensively analyze, from the perspective of SUs, the performance of hybrid underlay-interweave mode of CRNs for spectrum utilization efficiency enhancement.",
+      "where": "Section I-A, page 63405",
+      "source_url": "https://europepmc.org/article/MED/31546625",
+      "source_quote": "we have evolved a Markov-based analytical model to ascertain the gain in non-switching spectrum handoff scheme for multi-class SUs employing hybrid interweave-underlay spectrum access strategy ... The results show substantial improvement in spectrum utilization, average system throughput and extended data delivery time compared to conventional CRN using interweave only spectrum access.",
+      "note": "Shakeel et al., Sensors 2019, 19(19):4120, doi 10.3390/s19194120, is a year earlier and is not in the reference list; Chu, Phan and Zepernick 2014, doi 10.1109/tcomm.2014.2325041, is also absent. The paper does cite four other hybrid-mode works as [15]-[18]."
+    },
+    {
+      "quote": "for convenience in comparison, the values of service's SNIR, ... service's capacity and service's active time are normalized to one.",
+      "where": "Section V-E, page 63413",
+      "note": "Figures 6, 7 and 8 are three eight-bar charts for one run. No fairness measure is computed, no number of repetitions or simulation setup is given, and HBLP's own bars in Fig. 6b still range from about 0.625 to 1.0, a factor of 1.6."
+    }
+  ],
+  "looked_at": "Full text of all 18 pages, including the abstract, Algorithms 1-5, equations (1)-(32) and Tables 1-5, with pages 5, 6, 8, 9, 10, 11, 12, 13, 14, 15 and 16 rendered as images and read because the tables and equations are garbled in the extracted text. Recalculated equation (26) and the SNIR of (2) fed into (5) with python3, and measured the curve values in Figures 2, 3, 5, 10 and 11 from the rendered pages to check the stated 22%, 17%, 114%, 107%, 38%, 30% and 32% against the plots. Derived the lumping argument for (14) and (16) from Table 4 and Algorithm 2. Eight distinctive sentences searched with Europe PMC open-access full text and Crossref: no matching text found, but Europe PMC holds open-access full text only, so this is not proof the passages are original. Fifteen references looked up in Crossref and all fifteen found, including [1], [9], [13], [16], [17], [19], [21], [22], [28], [46], [47], [48], [50], [52] and [53]. Retraction checked through Crossref update-to: none. There is no data or code link in the paper; the one web link, the ECC Report 205 URL in [24], could not be reached from this machine because the host name did not resolve, so that is untested rather than dead. Three related-work searches run over Crossref, Europe PMC and arXiv, and the abstract of Sensors 2019 19(19):4120 read in full; reference [28] itself was not read, so the comparison with it rests on this paper's own description of it. No web search tool was used.",
+  "agent": "claude-opus-5-5",
+  "date": "2027-01-01",
+  "picked": "chosen"
+}

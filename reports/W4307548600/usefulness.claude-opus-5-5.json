@@ -1,0 +1,105 @@
+{
+  "paper": "W4307548600",
+  "check": "usefulness",
+  "result": "scored",
+  "summary": "Docks rosmarinic, carnosic and ursolic acid into AChE, BACE1 and, apparently for the first time, synapsin I, II and III, with 25 ns MD and drug-likeness profiling; the PDB structures and residue contacts check out. No inhibition is measured, yet the conclusions call UA and RA potent inhibitors. Table 2 reports BACE1 binding free energies of -2610.629, -2541.98 and -2538.656 kcal/mol, which cannot be right, and for that same protein the free-receptor energy ranges from -34,728.67 to -5,540.046 kcal/mol across rows.",
+  "tests": {
+    "new": { "answer": "partly", "why": "Docking these same rosemary compounds into AChE was already published (Turk J Med Sci 2015 for rosmarinic acid, S Afr J Bot 2016 for ursolic acid, Iran J Pharm Res 2020 for carnosic acid; none cited here), so the fresh part is synapsin I, II and III as docking targets, for which a Europe PMC search for synapsin plus docking returned no earlier study." },
+    "matters": { "answer": "partly", "why": "The group's own 2021 Phytomedicine result that RA and UA help an amyloid-beta mouse model gives natural-product AD groups a reason to want candidate targets, but nothing here is measured and the synapsin docking works against the paper's own stated aim of restoring synapsin levels, so nobody would act differently on it." },
+    "proven": { "answer": "partly", "why": "The docking scores do support binding energies comparable to donepezil for RA and UA at AChE, but no inhibition was assayed anywhere, the conclusions escalate to potent inhibitors, UA's BACE1 score of -5.48 is the weakest of all four compounds tested against BACE1, and donepezil is not a synapsin ligand so the synapsin comparison carries nothing." },
+    "open": { "answer": "partly", "why": "PDB 2WJO, 4PQE and 2P0A all resolve today and the compounds are named in PubChem, so the docking could be rebuilt with effort, but the AlphaFold synapsin I and II models are given no accession, no grid box or search settings are stated, and the data statement deposits nothing beyond the article." },
+    "clean": { "answer": "no", "why": "Table 2 gives BACE1 binding free energies of -2610.629, -2541.98 and -2538.656 kcal/mol, which cannot be right for non-covalent binding, and the same receptor's free energy is listed as -34,728.67 in one row and -5,540.046 in another; separately the text calls the cLogP values compliant with the Lipinski rule while its own table gives ursolic acid 7.005." }
+  },
+  "evidence": [
+    {
+      "quote": "The results showed UA and RA to be potential inhibitors of ... AChE and BACE1, exhibiting binding energies comparable to those of donepezil, used as a positive ... control.",
+      "where": "Abstract, page 1",
+      "note": "The main claim. Everything measured is a predicted docking score, an MD trajectory and a predicted free energy; no enzyme assay is reported."
+    },
+    {
+      "quote": "Our study showed UA and RA as potent inhibitors of AChE and BACE1",
+      "where": "Section 5 Conclusions, page 14",
+      "note": "The abstract says potential inhibitors; the conclusion says potent inhibitors. No inhibition constant or assay appears anywhere in the paper."
+    },
+    {
+      "quote": "BACE1 exhibited the lowest binding free energy (Gbind) values and showed the ... most stable complexes against all ligands. ... demonstrated the most stable bond in comparison to RA (-23.6095), CA (-2541.98) and ... donepezil (-2538.656), in consistence with the results of RMSD and RMSF.",
+      "where": "Section 2.3, pages 9 and 10 (sentence read on the rendered page 9 and in pdftotext -raw)",
+      "note": "A stated result built on values of about -2,600 kcal/mol placed alongside -23.6095 kcal/mol as if the two were comparable."
+    },
+    {
+      "quote": "Ursolic acid -8016.414 -5540.046 134.2603 -2610.629",
+      "where": "Table 2, BACE section, page 9",
+      "note": "Recalculated: -8016.414 - (-5540.046) - 134.2603 = -2610.629, so the row is self-consistent, but a non-covalent protein-ligand binding free energy of -2,610 kcal/mol is roughly fifty times larger than any measured value; the AChE rows of the same table run -40 to -44."
+    },
+    {
+      "quote": "Rosmarinic acid -34,885.23 -34,728.67 -132.9516 -23.6095",
+      "where": "Table 2, BACE section, page 9",
+      "note": "The free receptor here is the same protein (PDB 2WJO) as in the ursolic acid row, yet it is -34,728.67 here and -5,540.046 there, a difference of 29,188.62 kcal/mol; the AChE rows differ the same way, -45,849.86 against -12,652.49, a difference of 33,197.37."
+    },
+    {
+      "quote": "The molar refractivity as well their cLogP values were also in accordance with the Lipinski rule.",
+      "where": "Section 2.4, page 10",
+      "note": "Table 3 gives ursolic acid a Log P of 7.005 and a molar refractivity of 152.11."
+    },
+    {
+      "quote": "Log P 4.18 1.53 7.005",
+      "where": "Table 3, page 10",
+      "note": "Columns are carnosic acid, rosmarinic acid, ursolic acid. PubChem CID 64945 gives XLogP 7.3 for ursolic acid, so the 7.005 is about right and it is the sentence in Section 2.4 that does not match it."
+    },
+    {
+      "quote": "molecular mass < 500 Daltons, cLogP < 5, hydrogen bond donor < 5, hydrogen bond acceptor < 10 and molar refractivity between 40 and 130",
+      "where": "Section 4.4, page 14",
+      "note": "The paper's own statement of the rule: ursolic acid's Log P 7.005 and molar refractivity 152.11 in Table 3 fall outside two of these five limits."
+    },
+    {
+      "quote": "which revealed the most stable complex following the measurement of the docking affinities trend",
+      "where": "Section 2.3, page 8",
+      "note": "Table 1 gives AChE docking scores RA -9.56, UA -9.17, donepezil -9.17, CA -7.91, while Table 2 orders them UA -43.7367, donepezil -42.5805, CA -41.4654, RA -40.6927, so the free energies do not follow the docking trend."
+    },
+    {
+      "quote": "Hydrogen Bond Donors 1 5 2",
+      "where": "Table 3, page 10",
+      "note": "Carnosic acid is the first column. PubChem CID 65126, the source the Methods names for the structures, gives 3 hydrogen bond donors for carnosic acid; the rosmarinic acid 5 and ursolic acid 2 both match PubChem."
+    },
+    {
+      "quote": "RA forms hydrogen bonds with BACE1 through Gly 235, Tyr 76 and Arg 240 while donepezil exhibits hydrogen bonds with BACE1 through Gly 34, Tyr 71 and Arg 235.",
+      "where": "Section 3 Discussion, page 12",
+      "note": "In the file for PDB 2WJO, residues 76, 235 and 240 are Trp, Arg and Val, while 71, 34 and 235 are Tyr, Gly and Arg; the compound rows match only at a five-residue shift and the donepezil row matches unshifted, so Table 1's BACE1 rows mix two numbering schemes. Read with that shift, RA and donepezil do share Tyr 71 and Arg 235, which is what the text claims."
+    },
+    {
+      "quote": "Restoration of the levels of synaptic proteins such as synapsin I, II and III can serve as a treatment strategy against AD, thereby making them target proteins",
+      "where": "Section 1 Introduction, page 3",
+      "note": "The stated aim is to restore synapsin levels, while the work docks ligands into the synapsin nucleotide pocket (PDB 2P0A is synapsin III with AMPPNP) and reads tighter binding as better. Donepezil, used as the comparator at all five targets, is not a synapsin ligand."
+    },
+    {
+      "quote": "The 3D structures of BACE1 (PDB ID: 2WJO), ACHE (PDB ID: 4PQE) and synapsin III (PDB ID: 2P0A) were acquired from the RCSB Protein data bank",
+      "where": "Section 4.1, page 13",
+      "note": "All three resolve at data.rcsb.org today and are human BACE1, human acetylcholinesterase and human synapsin III, as described. All 29 AChE contact residues in Table 1 match 4PQE at a constant two-residue shift, so the docking was run on this structure."
+    },
+    {
+      "quote": "Synapsin I and II structures were generated through AlphaFold",
+      "where": "Section 4.2, page 13",
+      "note": "No UniProt accession or model version is given for either, so those two of the five targets cannot be retrieved exactly; the AlphaFold site itself loads."
+    },
+    {
+      "quote": "All data generated or analyzed during this study are included in this published article.",
+      "where": "Data Availability Statement, page 14",
+      "note": "No coordinates, trajectories, topology or parameter files, docking grid box or input scripts are deposited, and the article has no supplementary files."
+    },
+    {
+      "quote": "The energetics were calculated from 50 snapshots only, due to expensive computational-time.",
+      "where": "Section 4.3, page 13",
+      "note": "Stated openly; 50 snapshots from a 25 ns run is a thin basis for the free energies in Table 2, and no error bars or standard deviations are reported for any value."
+    },
+    {
+      "quote": "The present study was designed to identify the potential drug targets of the three major constituents of R. officinalis, i.e., RA, CA and UA.",
+      "where": "Section 1 Introduction, page 2",
+      "source_url": "https://journals.tubitak.gov.tr/medical/vol45/iss5/24/",
+      "source_quote": "The AChE inhibitory activity of the major molecule rosmarinic acid was determined by in silico docking and isolated guinea pig ileum methods."
+    }
+  ],
+  "looked_at": "Full text, all three tables, the equations and Figures 5 and 6 rendered from the PDF; Table 2 recalculated in Python for all 20 rows; Table 3 checked against PubChem for all three compounds; PDB 4PQE, 2WJO and 2P0A downloaded and every residue in Table 1 checked against them; nine distinctive sentences searched in Europe PMC open-access full text, no match outside this paper; ten references looked up and all ten found; retraction checked, none; eleven links in the paper tried with curl. No WebSearch used. Limits: Europe PMC holds only open-access full text, so no hit there is not proof a passage is original, and three tool links (Xmgrace, the IIT-D Lipinski server, admetSAR 2) did not answer, which says nothing about the paper's results.",
+  "agent": "claude-opus-5-5",
+  "date": "2027-01-01",
+  "picked": "chosen"
+}
