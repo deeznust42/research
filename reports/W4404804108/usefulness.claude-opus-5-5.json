@@ -1,0 +1,121 @@
+{
+  "paper": "W4404804108",
+  "check": "usefulness",
+  "result": "scored",
+  "summary": "Gives a CRISPR-Cas12a electrochemical sensor for the TB marker IS6110 on a gold electrode with an arPES redox-probe poly-T reporter, and deposits the raw voltammetry openly on Zenodo, where the calibration fit reproduces exactly. The feasibility test the whole design rests on is not separated from the no-target control by the authors' own t-test in that data, no non-target DNA is ever run, and numbers disagree between the text, Table 1 and the Supplementary Information by factors of 1,000 and more.",
+  "tests": {
+    "new": {
+      "answer": "partly",
+      "why": "No earlier CRISPR-Cas12a electrochemical TB sensor came up in Crossref, Europe PMC or arXiv, so the combination looks like a first; but each piece is carried over whole, the Cas12a-with-redox-reporter-on-gold scheme of Li et al. 2021 (Biosens. Bioelectron. 179:113073) and the arPES probe of Nagata et al. 2022 (Sensors 22:1760), and the group's own 2023 TB sensor already reached 1.90 nM."
+    },
+    "matters": {
+      "answer": "partly",
+      "why": "TB point-of-care developers are a real named audience and the WHO time-to-result target is quoted, but at 14.5 nM for IS6110 with no clinical, spiked or even non-target sample run, the result is far too coarse to change what any of them would do."
+    },
+    "proven": {
+      "answer": "no",
+      "why": "The feasibility experiment the design rests on does not separate target from no-target in the authors' own deposited t-test (32.22 % against 22.68 %, two-tail P = 0.459), no non-target or mismatched DNA is tested anywhere, and the abstract and conclusion still claim accurate detection of Mycobacterium tuberculosis."
+    },
+    "open": {
+      "answer": "yes",
+      "why": "The Zenodo link in the data statement resolves, both Excel files download under CC BY 4.0, and from them the Fig. 2(b) fit (slope 1.2434, intercept 8.1299, R2 = 0.9311) and the limit of detection recompute; every oligonucleotide sequence is printed in Table S1."
+    },
+    "clean": {
+      "answer": "no",
+      "why": "Table 1 gives 780 nM for ref. [25] where the paper's own Equation S1 works that same source out as 0.78 pM; the discussion says 310 pM where Table 1 says 310 nM; Table S2 puts a 14.5 nM detection limit above its own 0.5-10 nM linear range; and 'almost 40 %' is 32.22 % in the deposited data. Eleven references were looked up and all exist."
+    }
+  },
+  "evidence": [
+    {
+      "quote": "This is the first study reporting the CRISPR-Cas12a-based electrochemical sensor for TB.",
+      "where": "Abstract, Significance",
+      "note": "The main claim. Searches of Crossref, Europe PMC and arXiv turned up no earlier Cas12a electrochemical TB sensor, so the first-of-its-kind part stands."
+    },
+    {
+      "quote": "These results indicate that peak current change derived from CRISPR-Cas12a cleavage was a significant difference with or without target DNA, IS6110, therefore this system can be utilized for the biosensor to detect TB.",
+      "where": "Section 3.1, on Fig. 1(c)",
+      "source_url": "https://zenodo.org/records/14218457",
+      "source_quote": "t-Test: Two-Sample Assuming Equal Variances",
+      "note": "The deposited Fig. 1c sheet carries the authors' own two-sample t-test on exactly these two groups: mean decrease 32.220 % (three electrodes) against 22.681 % (two electrodes), t = 0.847, df = 3, two-tail P = 0.459. By that test the two groups are not separated."
+    },
+    {
+      "quote": "In the presence of target DNA IS6110, peak current decreased by almost 40 % after the addition of activated Cas12a.",
+      "where": "Section 3.1, on Fig. 1(c)",
+      "source_url": "https://zenodo.org/records/14218457",
+      "source_quote": "Decrease amount",
+      "note": "The deposited Fig. 1c sheet lists three decreases, 47.152, 29.733 and 19.776 %; (47.152 + 29.733 + 19.776) / 3 = 32.220 %. The 38.4 % that rounds to 'almost 40 %' is the mean of the first two electrodes only, with the third left out."
+    },
+    {
+      "quote": "For the negative control study, MQ water (in equal amounts to the target DNA) was added to another electrochemical cell containing 1x NEB buffer along with CRISPR-Cas12a and gRNA in the absence of target DNA.",
+      "where": "Section 2.6, Electrochemical measurements",
+      "note": "Water is the only control. No non-target, mismatched or related-species DNA appears anywhere in the paper, so nothing in it shows the signal is specific to IS6110 rather than to any activator of Cas12a."
+    },
+    {
+      "quote": "provides a valuable platform for the detection of tuberculosis with high accuracy and is sensitive to Mycobacterium tuberculosis as indicated in the results",
+      "where": "Section 5, Conclusion",
+      "note": "Accuracy and clinical sensitivity are never measured: there is no clinical, spiked or complex-matrix sample, no specificity run and no replicate beyond four electrodes in buffer."
+    },
+    {
+      "quote": "Our data supports the idea that the sensor is ready for the next stage of translation.",
+      "where": "Section 3.2",
+      "note": "The supporting data are four concentrations in buffer fitted through three electrodes, with a detection limit of 14.5 nM that is above three of the four concentrations tested."
+    },
+    {
+      "quote": "Zhou et al. achieved a low LOD of 310 pM without PCR amplification by employing signal amplification with magnetic beads",
+      "where": "Section 4, Discussion",
+      "note": "Table 1 lists the sensitivity of that same reference [29] as 310 nM. The two places differ by a factor of 1,000 on the figure used to place this work against earlier work."
+    },
+    {
+      "quote": "The concentration was calculated from the original values by the equation shown in the Supplemental Information, Equation S(1).",
+      "where": "Table 1, footnote a",
+      "note": "Table 1 gives 780 nM for ref. [25] (Ai et al. 2019). Supplementary Equation S1 runs that same source, its ref. [11], through the conversion and reaches 0.78 pM, which is 780 fM. The table entry is 10^6 times larger than the paper's own worked value for it."
+    },
+    {
+      "quote": "50 CFU/mL = 50 fg/µL",
+      "where": "Supplementary Information, Equation S1, calculation example",
+      "note": "Starting parameter 3 of the same equation is 1 CFU/µL = 1 fg/µL, so 50 CFU/mL = 0.05 CFU/µL = 0.05 fg/µL, a thousandth of the value used. Carrying 0.05 fg/µL = 5e-11 g/L through the stated 64,406 g/mol gives 7.8e-16 M = 0.78 fM, not the 0.78 pM printed."
+    },
+    {
+      "quote": "IS6110   SWV         0.5nM –        14.5nM    No               1h          This work",
+      "where": "Supplementary Table S2, row 'This work' (read in the Supplementary Information PDF)",
+      "note": "The row reads linear range 0.5nM-10nM with an LOD of 14.5nM, so the stated detection limit sits above the top of the stated linear range. Section 2.6 and the Fig. 2(a) caption give the tested range instead as 0.5 nM-20 nM."
+    },
+    {
+      "quote": "Four replicates were used for each concentration and the average peak current change rate was plotted against the target DNA concentrations (N = 3).",
+      "where": "Fig. 2 caption",
+      "source_url": "https://zenodo.org/records/14218457",
+      "source_quote": "Peak current change, N=3",
+      "note": "Four and N = 3 disagree, and Section 2.6 says 'All experiments were performed in triplicates'. The deposited Fig. 2b sheet shows four electrodes measured (E3, E6, E7, E8) and the calibration fitted to three; refitting those three in Python reproduces Fig. 2(b) exactly (slope 1.24344, intercept 8.12990, R2 = 0.93114)."
+    },
+    {
+      "quote": "This attribute, known as trans-cleavage, is only activated once bound to an activator (ssDNA or dsDNA) that has a complementary base-pairing to the guide crRNA.",
+      "where": "Section 1, Introduction",
+      "source_url": "https://europepmc.org/article/MED/32999292",
+      "source_quote": "This attribute, known as trans-cleavage, is only activated once bound to an activator (ssDNA or dsDNA) that has complementary base-pairing to the guide crRNA.",
+      "note": "Twenty-five words of matching text with Nguyen et al., Nat. Commun. 11:4906 (2020), which came first. That paper is not in the reference list, and the citations nearest this sentence, [15], [16] and [17], are to other work."
+    },
+    {
+      "quote": "Jeerapan et al. presented a glucose-detectable face mask that enables continuous monitoring with its self-powered biosensing system [9].",
+      "where": "Section 1, Introduction",
+      "source_url": "https://doi.org/10.3390/bios13020205",
+      "source_quote": "Smart Mask as Wearable for Post-Pandemic Personal Healthcare",
+      "note": "Reference [9] is by Li J., Yin J., Ramakrishna S. and Ji D. (Biosensors 13:205, 2023), confirmed in Crossref; the name in the sentence is not one of its authors."
+    },
+    {
+      "quote": "Nucleic acid amplification-based tests (NAATs) [6] offer high sensitivity and rapid turnaround times but necessitate sophisticated instrumentation and are expensive",
+      "where": "Section 1, Introduction",
+      "note": "Reference [6] is the same CDC interferon-gamma release assay page as reference [5], not a source about nucleic acid amplification tests."
+    },
+    {
+      "quote": "The data supporting the conclusions of the current study have been uploaded to a Zenodo repository at https://doi.org/10.5281/zenodo.14218457.",
+      "where": "Data availability statement",
+      "source_url": "https://zenodo.org/records/14218457",
+      "source_quote": "Electrochemical Biosensing of Tuberculosis using CRISPR-Cas12a and redox-probe modified oligonucleotide",
+      "note": "The link resolves to a CC BY 4.0 Zenodo record holding both Excel files (46,221 and 45,611 bytes); both downloaded and both hold the per-electrode source numbers behind Figs. 1 and 2."
+    }
+  ],
+  "looked_at": "Full text read from the PMC JATS XML, because the publisher PDF is a challenge page; plus the Supplementary Information PDF (Tables S1 and S2, Equation S1, Fig. S1) and Fig. 2 as an image. Fig. 1's image could not be downloaded, so Fig. 1(c) was judged from the text and the deposited numbers. Both Zenodo Excel files were downloaded and the Fig. 2(b) regression, R2 and detection limit recomputed in Python, and the Fig. 1c means and t-test read from the sheet. Eight sentences were searched in Europe PMC full text and Crossref, one earlier match found and compared side by side; eleven references were looked up by DOI and all exist; retraction checked in Crossref and Europe PMC, none. Three related-work searches plus one Europe PMC query were run for the first-of-its-kind claim. Europe PMC full-text search covers open-access articles only, so the other seven sentences coming back empty is not proof they are original. No web search calls were used.",
+  "agent": "claude-opus-5-5",
+  "date": "2027-01-01",
+  "picked": "chosen"
+}

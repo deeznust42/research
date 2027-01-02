@@ -1,0 +1,89 @@
+{
+  "paper": "W4388938664",
+  "check": "usefulness",
+  "result": "scored",
+  "summary": "Gives a measured two-patch transparent MIMO antenna on 0.1 mm PET with elements 0.9 mm (0.0135 wavelengths) apart and isolation near 19 dB from offsetting the edge feed alone, plus full lattice dimensions; the transparency equation and all nine table rows recompute exactly. Flexibility is claimed in the title and table but never measured in a bent state, mean effective gain is announced twice and never reported, the stated total efficiency exceeds the radiation efficiency, and the CCL sentence disagrees with its figure. No data or model files are shared.",
+  "tests": {
+    "new": {
+      "answer": "partly",
+      "why": "The mesh-patch-on-PET recipe and the transparency equation come from Kang & Jung 2018 (10.1109/tap.2018.2804622) and Qiu et al. 2021 (10.1109/tap.2020.3035911), and Desai et al. 2022 (10.3390/electronics11020251) already gives a transparent two-element MIMO; what is added is an offset edge feed holding about 19 dB at 0.9 mm spacing where the centre-fed twin gives 8 dB."
+    },
+    "matters": {
+      "answer": "partly",
+      "why": "Transparent-antenna designers are a real group and the cited work shows their problem with vias and decoupling structures, but the paper's own Table 3 shows the earlier reference 15 reaching higher transparency, isolation, gain and efficiency at 5 mm spacing, so the single gain here, a 4 mm narrower gap on a board about 33 mm wide, is unlikely to change what they build."
+    },
+    "proven": {
+      "answer": "partly",
+      "why": "The central isolation and transparency claims are carried by a built prototype with measured scattering parameters, patterns, ECC, TARC and CCL, but the flexibility in the title, abstract and Table 3 is never measured in a bent state, and the mean effective gain announced in the performance section and the conclusion is never reported."
+    },
+    "open": {
+      "answer": "partly",
+      "why": "There is no data or code link to try: the statement keeps additional data with the corresponding authors, and no simulation model, measured traces, ground-plane layer, overall board size, mesh metal thickness or PET loss tangent are given, though Table 1 and Fig. 1 do give the lattice and patch dimensions in an open-access article, so the design could be rebuilt with effort."
+    },
+    "clean": {
+      "answer": "partly",
+      "why": "Main numbers hold: all nine transparency values match equation (1), the 18 mm patch matches a half-wave at 4.5 GHz in the stated substrate, and 0.9 mm is 0.0135 wavelengths; the slips are secondary, a total efficiency above the radiation efficiency and a CCL sentence that disagrees with its figure; all 15 references checked exist and no retraction was found."
+    }
+  },
+  "evidence": [
+    {
+      "quote": "To achieve isolation, an offset fed configuration is used, which delivers more than 19 dB measured isolation in the desired frequency band.",
+      "where": "Conclusion, page 9",
+      "note": "Main claim. Figure 6b shows the measured S21 and S12 near -19 to -20 dB around 4.5 GHz, and Figure 4 gives 8 dB for the centre-fed twin."
+    },
+    {
+      "quote": "The transparent patch antenna element demonstrates good radiation performance at 4.5 GHz, with a gain of 3.2 dB, a radiation efficiency of 61%, and total efficiency of 63%.",
+      "where": "Radiation pattern, page 7",
+      "note": "Total efficiency is radiation efficiency multiplied by the mismatch factor, which is at most 1, so 63% cannot exceed 61%. Table 3 lists only the 61% figure."
+    },
+    {
+      "quote": "the CCL value remains below 0.04 bps/Hz in the desired frequency band",
+      "where": "TARC and CCL, page 8",
+      "note": "Figure 10, read on the rendered page, has its lowest point near 0.05-0.1 bits/s/Hz at about 4.45 GHz and the measured curve passes 0.5 before 4.56 GHz, the upper edge of the band in Table 3."
+    },
+    {
+      "quote": "using measures such as radiation pattern, Envelope Correlation Coefficient (ECC), Channel Capacity Loss (CCL), Total Active Reflection Coefficient, and Mean Effective Gain (MEG).",
+      "where": "Performance analysis, page 6",
+      "note": "The conclusion repeats mean effective gain, but no MEG value, equation or figure appears anywhere in the eleven pages; Figures 1 to 10 cover geometry, S-parameters, currents, parametric study, prototype, pattern, ECC/DG, TARC and CCL."
+    },
+    {
+      "quote": "its value is 0.157 and 0.163 at 4.41 and 5.56 GHz, respectively",
+      "where": "ECC and DG, page 7",
+      "note": "These are given as the extreme frequencies of the -10 dB band, which Table 3 gives as 4.41-4.56 GHz; 5.56 GHz sits outside it and Figure 2 shows no such band edge."
+    },
+    {
+      "quote": "are selected for the square lattice to achieve optimum optical transparency of 83%, return loss of 22 dB, and isolation of 19 dB at 4.5 GHz",
+      "where": "Isolation, page 6",
+      "note": "Equation (1) gives O.T = (l/(w+l))^2; with l = 2 and w = 0.2 that is (2/2.2)^2 = 0.826, 83%. All nine rows of Table 2 were recomputed and match: 82.6, 69.4, 59.2, 90.7, 82.6, 75.6, 93.7, 87.9, 82.6%."
+    },
+    {
+      "quote": "Values (mm) 2 0.2 16 18 2 7.75 3.5 0.9",
+      "where": "Table 1, page 3",
+      "note": "A half-wave patch at 4.5 GHz on a substrate of dielectric constant 3.5 is 3e8/(2 x 4.5e9 x sqrt(3.5)) = 17.8 mm, close to the stated LP of 18 mm; 0.9 mm is 0.9/66.7 = 0.0135 wavelengths, as the text says."
+    },
+    {
+      "quote": "To achieve optical transparency and flexibility, the antenna uses thin polyethylene terephthalate (PET) material as a substrate, which is a thermoplastic polymer resin from the polyester family.",
+      "where": "Abstract, page 1",
+      "note": "Flexibility rests on the substrate and on the photograph of the prototype rolled around a finger in Figure 6a; no scattering parameters, pattern or efficiency are measured in a bent state, and no bending radius is given."
+    },
+    {
+      "quote": "This work 4.41–4.56 PET Wired metal mesh 0.9 Yes 83 19 3.2 61",
+      "where": "Table 3, page 9",
+      "note": "Compared in the same table with reference 15: 91% transparency, 20 dB isolation, 3.8 dBi gain and 85% radiation efficiency at 5 mm spacing, so the advantage claimed here is the spacing alone."
+    },
+    {
+      "quote": "15 4.4–5 PET Ni-metallic mesh 5 Yes 91 20 3.8 85",
+      "where": "Table 3, page 9",
+      "note": "Reference 15 is Qiu et al. 2021, IEEE Trans. Antennas Propag. 69, 1864-1873, doi 10.1109/tap.2020.3035911, which was found and exists."
+    },
+    {
+      "quote": "All the data required to evaluate the findings of this work is available in the manuscript. Any other additional data related to this work may be requested from the corresponding author (s).",
+      "where": "Data availibility, page 10",
+      "note": "No repository, model or measurement file is linked anywhere in the paper, so there was no link to try; the article itself is open access under CC BY."
+    }
+  ],
+  "looked_at": "Full text, all three tables, all ten figures and the reference list, with pages 2, 3, 6, 7, 8 and 9 rendered as images to read the equations and curves. Recomputed equation (1) for all nine rows of Table 2, the patch half-wave length, the element spacing in wavelengths, the fractional bandwidth and the diversity gain from the stated ECC. Nine distinctive sentences searched with Europe PMC open-access full text and Crossref: every hit was this paper itself, which is not proof of originality since Europe PMC indexes open-access full text only. Fifteen references looked up in Crossref, all found. Retraction check on the DOI: none; the 2024 correction, doi 10.1038/s41598-024-52190-5, only restores an omitted acknowledgement. Four searches for closer earlier work. No data or code link exists to test. WebSearch was not used.",
+  "agent": "claude-opus-5-5",
+  "date": "2027-01-01",
+  "picked": "chosen"
+}

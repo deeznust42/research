@@ -1,0 +1,83 @@
+{
+  "paper": "W4409186229",
+  "check": "usefulness",
+  "result": "scored",
+  "summary": "Gives a low-velocity impact dataset for five carbon/flax hybrid layups at 15-90 J (peak force, damage area, damage extension) and compares six regression models; symmetric layups with flax spread through the thickness did best. Missing: the data are offered only on request, every reported standard deviation for damage area and damage extension is 5% of its mean, the text, tables, abstract and conclusions disagree on the best model's error, depth, leaves and hidden layers, and every layup in the test split is also in the training split.",
+  "tests": {
+    "new": { "answer": "partly", "why": "A 2024 conference paper by the same group (Eng. Proc. 75:23) already applied DT and RF to these same five carbon/flax layups and reports the same DT scores, and it is not cited; what is added over it, over Hiremath 2024 and over Champa-Bujaico 2024 is damage area and damage extension as extra targets and four neural-network variants." },
+    "matters": { "answer": "partly", "why": "Engineers choosing layups for carbon/flax hybrid panels can use the measured ranking of the five sequences, but the audience is named only as the automotive, aerospace, defence and sports sectors, and the models themselves are not available for anyone else to apply." },
+    "proven": { "answer": "partly", "why": "Table 6 carries the experimental ranking of the layups, but the ninety points are thirty conditions measured three times, so almost every test row repeats an input vector already seen in training, and the abstract's claim of reducing physical testing is never tested on an unseen stacking sequence." },
+    "open": { "answer": "partly", "why": "Table 6 prints the condition means used as model input and Tables 4, 5 and 7 to 12 give the hyperparameters, so the dataset could be rebuilt with effort, but the data statement offers the data only on request and no code or trained model is provided." },
+    "clean": { "answer": "no", "why": "All sixty reported standard deviations for damage area and damage extension equal 5% of their own mean, and the paper disagrees with itself on its best models: test MSE 0.4161 in Section 4.2.3 against 0.0294 in the abstract and Table 13, tree depth 8 against 6, 29 leaves against 28, and three hidden layers against four." }
+  },
+  "evidence": [
+    {
+      "quote": "This study is the first to apply advanced ML techniques to predict mechanical responses like peak impact force, damage area, and damage extension in carbon/flax bio-HFRP composites under LVI conditions",
+      "where": "Abstract, page 1",
+      "note": "A 2024 conference paper by the same first and corresponding author applied decision tree and random forest models to the same five carbon/flax layups at the same six energies; it is not in the reference list.",
+      "source_url": "https://doi.org/10.3390/engproc2024075023",
+      "source_quote": "Low-velocity impact (LVI) testing was performed on five distinct stacking sequences of carbon/flax bio-HFRP at energies ranging from 15 J to 90 J."
+    },
+    {
+      "quote": "Random 8 28 0.9920 0.9045",
+      "where": "Table 7, page 24",
+      "note": "The whole decision-tree table for peak impact force, row for row, is the same as Table 4 of that 2024 conference paper, which is not cited here.",
+      "source_url": "https://doi.org/10.3390/engproc2024075023",
+      "source_quote": "With R2 values of 0.9920 and 0.9045, respectively, for both training and test data, the GridSearchCV approach performed best at a maximum depth of 8 and a maximum number of leaf nodes of 28 when using a random splitter."
+    },
+    {
+      "quote": "23.5(±1.2) ... 250.5(±12.5) ... 264.1(±13.2)",
+      "where": "Table 6, pages 15 and 16",
+      "note": "I divided each reported deviation by its mean for all 30 damage areas and all 30 damage extensions: every one is 5% of the mean after rounding (damage area 4.86% to 5.13%; damage extension matches round(0.05 x mean, 2) in 29 of 30 rows, the other being 1.33 with 0.06 instead of 0.07). Three repeats were carried out at each level."
+    },
+    {
+      "quote": "while the test dataset showed MSE and MAE values of 0.4161 and 0.1344",
+      "where": "Section 4.2.3, RNN-SGD, page 34",
+      "note": "Table 13 gives 0.0294 for RNN-SGD damage extension and 0.4161 for DT; the abstract repeats 0.0294 as the lowest error of the study."
+    },
+    {
+      "quote": "lowest errors (MSE = 0.0294, MAE = 0.1344) were achieved for predicting damage extension",
+      "where": "Abstract, page 1",
+      "note": "The section that derives this result gives 0.4161 for the same model and dataset, and the conclusions give 0.0292."
+    },
+    {
+      "quote": "the peak performance was attained with a maximum depth equal to 8 for the DT and a maximum leaf node value equal to 23",
+      "where": "Section 4.2.2, Decision Tree, page 29",
+      "note": "Table 9 reaches 0.9991 and 0.9899 at maximum depth 6 with 23 leaves for GridSearchCV, and has no depth-8 GridSearchCV row; the abstract says depth 6 for damage area."
+    },
+    {
+      "quote": "with a maximum depth of 8 and a maximum of 29 leaves",
+      "where": "Conclusions, page 42",
+      "note": "Table 7 and the abstract both give 28 leaves for the best peak-impact-force tree. The same sentence pair also gives damage area as depth 8 with 23 leaves, while Table 9 pairs 23 leaves with depth 6."
+    },
+    {
+      "quote": "Therefore, for the RNN-SGD model, three hidden layers were selected after optimization.",
+      "where": "Section 4.2.3, RNN-SGD, page 34",
+      "note": "The abstract and Section 4.3 describe the same best model for damage extension as having four hidden layers and 70 neurons."
+    },
+    {
+      "quote": "BH2b exhibits the lowest damage area for all impact energies",
+      "where": "Section 4.1, page 18",
+      "note": "In Table 6 at 15 J, BH3 is 31.2 mm2 and BH2b is 32.9 mm2, so BH2b is not lowest at that energy."
+    },
+    {
+      "quote": "All the configurations failed at 75 J and 90 J",
+      "where": "Section 4.1, page 16",
+      "note": "Table 6 gives BH2b a damage extension of 3.76 mm at 75 J and 3.17 mm at 90 J, below its 5 mm thickness and below its own 5 mm at 60 J, while the text says the damage extension stays the same once a layup has failed."
+    },
+    {
+      "quote": "Out of a total of ninety data points, seventy-two data points were used for training the models, while the remaining eighteen data points were utilized to evaluate their performance",
+      "where": "Section 4.2, page 20",
+      "note": "Five sequences times six energies times three repeats is 90, so the 16 inputs take only 30 distinct values; drawing 18 test rows at random leaves a test row with no identical training row only when its two siblings are also in the test set, probability 17x16/(89x88) = 0.035, so about 96% of test rows repeat a training input."
+    },
+    {
+      "quote": "The data that support the findings of this study are available from the corresponding author upon reasonable request.",
+      "where": "Data Availability, page 43",
+      "note": "No data or code link appears anywhere in the paper; I checked the repository copy and the DOI page with curl and found no supplementary files."
+    }
+  ],
+  "looked_at": "Full text of all 42 pages with every table, plus Table 13 and Figure 4 read on rendered pages; recomputed all 60 reported standard deviations, the binary layup codes and carbon-to-flax ratios against Table 3, the normalisation in Figure 4 against Table 6, and the train/test duplication odds; 8 distinctive sentences searched in Europe PMC full text and Crossref (no outside match); 12 references looked up by DOI in Crossref, all found; no retraction on the paper's DOI; two searches for closest earlier work, after which the authors' own 2024 conference paper was downloaded and compared word by word (35 shared runs of 8 or more words, longest prose run 27 words, and one shared table); data and code links tried with curl. Limits: Europe PMC indexes open-access full text only, so the empty phrase searches are not proof that wording is original, and WebSearch was not used at all.",
+  "agent": "claude-opus-5-5",
+  "date": "2027-01-01",
+  "picked": "chosen"
+}

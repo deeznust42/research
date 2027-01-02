@@ -1,0 +1,103 @@
+{
+  "paper": "W4382811350",
+  "check": "usefulness",
+  "result": "scored",
+  "summary": "Fits stepwise logit models of financial distress to textile, sugar and cement firms on the Pakistan Stock Exchange, 2005-2020, and reports accuracy from 90.11% one year before bankruptcy down to 79.57% five years before. No data, firm list or code is shared, no holdout or baseline is reported, and the fitted first-year equation in the text carries a variable (LTA) that is absent from the results table and from the list of 18 ratios. Tolerance and VIF in Table 2 are not reciprocals in 17 of 18 rows.",
+  "tests": {
+    "new": {
+      "answer": "no",
+      "why": "Same recipe as the closest earlier work with the sample swapped: its own ref [13] (Waqas and Md-Rus 2018) already ran logit on Pakistani listed firms with these four ratio families plus a holdout, and ref [9] (Rashid and Abbas 2011) already used a matched bankrupt/non-bankrupt design five years prior; narrowing to three sectors gives the predictable outcome."
+    },
+    "matters": {
+      "answer": "partly",
+      "why": "Lenders, creditors and investors on the Pakistan Stock Exchange are a real audience and the introduction backs the need with 138 delistings from 2012 to 2018, but the published model cannot be applied as given: the fitted equation uses LTA, which the paper never defines in its variable list or reports in Table 3."
+    },
+    "proven": {
+      "answer": "no",
+      "why": "The title and abstract claim a model that anticipates distress up to five years ahead, and the only evidence is five bare accuracy percentages in Table 4 with no confusion matrix, no holdout or out-of-sample split, and no baseline. With 153 of 197 firms labelled non-bankrupt, always answering non-bankrupt scores about 77.7%, so the fifth-year 79.57% is about two points above doing nothing."
+    },
+    "open": {
+      "answer": "no",
+      "why": "There is no data availability statement, no link, no repository, no supplementary file and no code anywhere in the paper, and the 44 bankrupt firms and their matched companies are never named, so the analysis cannot be picked up by anyone outside the group."
+    },
+    "clean": {
+      "answer": "no",
+      "why": "The fitted first-year model in the text has five terms including (0.816 LTA), while Table 3's First YPB block reports only C, SCA, QR, NPSE and TDSE and no LTA appears in the 18-ratio model or Table 2. Every marginal effect is 0.43 to 1.00 times its coefficient, above the 0.25 ceiling for a logit, and VIF is not 1/Tolerance in 17 of 18 rows."
+    }
+  },
+  "evidence": [
+    {
+      "quote": "The results indicate that the financial ratio produced model accuracy rates of 90.11 percent for the first year prior to bankruptcy",
+      "where": "Abstract, page 363",
+      "note": "This is the main claim. Table 4 on page 368 gives only five percentages (First YPB 90.11 ... Fifth YPB 79.57). No confusion matrix, training/holdout split, cut-off sensitivity or comparison model appears anywhere in the paper."
+    },
+    {
+      "quote": "The final data of 44 companies were selected as bankrupt while the remaining 153 companies were supposed to be non-bankrupt because they showed positive equity.",
+      "where": "Data of the study, page 365",
+      "note": "44 + 153 = 197. With 153/197 = 77.66% non-bankrupt, a rule that always answers non-bankrupt scores 77.66%, against the reported 79.57% at five years prior."
+    },
+    {
+      "quote": "the company had the same asset size as that of the respective bankrupt company",
+      "where": "Data of the study, page 365",
+      "note": "The matching rule is described one-to-one (each non-bankrupt firm matched to the respective bankrupt firm), but the counts given are 44 bankrupt and 153 non-bankrupt."
+    },
+    {
+      "quote": "The model obtained five statistically significant variables or financial ratios which can be developed as below:",
+      "where": "Results and findings, page 366",
+      "note": "Table 3 on page 368 lists only four variables for the First YPB: SCA, QR, NPSE and TDSE, plus the constant C. Checked on the rendered page as well as the text."
+    },
+    {
+      "quote": "+ (0.816 LTA) + (0.527TD/SE)",
+      "where": "Fitted first-year equation, page 366",
+      "note": "LTA (called 'natural log of total assets' later on the same page) is not among the 18 ratios of the econometric model on page 366, is not in Table 2, and is not in Table 3. Text and table therefore disagree on which variables the first-year model contains. Read on the rendered page 366."
+    },
+    {
+      "quote": "SCA and LTA at alpha 5 percent and NPSE at alpha 10 percent are statistically significant",
+      "where": "Results and findings, page 366",
+      "note": "Table 3 gives p-values 0.040 (SCA), 0.002 (QR), 0.080 (NPSE), 0.003 (TDSE) and no row for LTA at all."
+    },
+    {
+      "quote": "This shows that with every one-unit increase in the ratio of sales to Current Assets the case’s probability to join the bankrupt group will be reduced by",
+      "where": "Results and findings, page 366",
+      "note": "The sentence ends -0.586 x 0.999 = -0.586 units, and QR is given as -11.478 units; a probability cannot move by 11.478. For a logit the marginal effect is b x P(1-P); with the paper's own P = 0.99 that is -0.586 x 0.0099 = -0.0058. Across Table 3 the ME/coefficient ratio is 1.000, 0.861, 0.516, 0.431 and 0.492 by year, all above the maximum possible 0.25."
+    },
+    {
+      "quote": "NPSE 0.913 4.033",
+      "where": "Table 2, page 368",
+      "note": "VIF must equal 1/Tolerance: 1/0.913 = 1.095, not 4.033. Also QR 0.292 gives 3.425 not 1.187, and EBITCL 0.613 gives 1.631 not 2.560. Only TDSE (0.921, 1.086) satisfies the identity; 17 of 18 rows do not. Confirmed on the rendered page, so not a PDF extraction problem."
+    },
+    {
+      "quote": "As per available literature, no study is found which addressed the need for financial distress prediction model for enormous sectors in Pakistan",
+      "where": "Introduction, page 364",
+      "note": "The paper's own ref [13] (Waqas and Md-Rus 2018, 290 Pakistani listed firms, logit, same four ratio families, plus a holdout model) is the closest earlier work and reaches the same conclusion on a larger sample.",
+      "source_url": "https://doi.org/10.1080/23322039.2018.1545739",
+      "source_quote": "The findings reveal that profitability, liquidity, leverage, cash flow ratios, and firm size are significant, while SIG is insignificant in predicting financial distress. Results of the estimated logit model I, model II, and holdout model reveal that the models perform consistently."
+    },
+    {
+      "quote": "The study used the financial data of non-financial companies from three huge sectors namely textile, sugar and cement listed on the Pakistan stock exchange from year 2005 to 2020.",
+      "where": "Data of the study, page 365",
+      "note": "No data availability statement, link, repository, supplementary file, company list or code appears anywhere in the eight pages; the only URLs in the paper are inside two references. By contrast the earlier Rashid and Abbas study lists all 52 of its companies in an appendix."
+    },
+    {
+      "quote": "The study provides a useful financial distress prediction model for policymakers, company managers, investors, lenders and creditors in the Pakistan stock exchange.",
+      "where": "Abstract, page 363",
+      "note": "Nothing out of sample is tested, and the equation a reader would apply contains a term (LTA) that the paper never defines or reports."
+    },
+    {
+      "quote": "Leverage ratios exhibit positive sign of coefficient estimates which indicates the inverse relationship between leverage ratios and the probability of financial distress.",
+      "where": "Discussion, page 368",
+      "note": "A positive coefficient means a direct relationship; the next sentence of the same paragraph states the direct reading. A secondary wording slip, not counted as a main-number problem."
+    },
+    {
+      "quote": "Macerinskiene, I., Mendelsonas, T., Macroeconomic determinants of corporate insolvency",
+      "where": "Reference [2], page 369",
+      "note": "Not found in Crossref; KSI Transactions on Knowledge Society is not Crossref-indexed, so this is not counted as a missing reference. Reference [4] (Zagreb International Review of Economics and Business 2013) was likewise not indexed. Reference [9] was confirmed at the journal's own archive, Theoretical and Applied Economics XVIII (2011) 9(562), pp. 103-128.",
+      "source_url": "https://api.crossref.org/works?query.bibliographic=Macroeconomic+determinants+of+corporate+insolvency+KSI+Transactions+on+Knowledge+Society",
+      "source_quote": "No match found"
+    }
+  ],
+  "looked_at": "Full text of all eight pages including every table and the reference list, plus pages 366 and 368 rendered as images to confirm Table 2, Table 3 and the fitted equation are not PDF extraction artefacts. Recalculated in Python: the logit score (14.156 against the stated 14.137), P and P(1-P) at that score, the ME/coefficient ratio for all 11 slope rows of Table 3, 1/Tolerance against VIF for all 18 rows of Table 2, and the 153/197 majority-class baseline. Eight distinctive sentences searched for matching text (Europe PMC open-access full text and Crossref): no hits, which is not proof of originality since Europe PMC indexes open-access full text only and no general web search was used. Fifteen references looked up in Crossref: 13 confirmed, [9] confirmed by downloading it from the journal's own archive, [2] and [4] not indexed there (local/regional journals, not counted as missing). Retraction check on the DOI: no update-to, not retracted. Three related-paper searches; read the abstract of Waqas and Md-Rus (2018) and the full text of Rashid and Abbas (2011). All three URLs in the paper tried with curl: the DOI resolves (200), two reference links return 403 to an automated client, which was not counted against the paper. No data or code link exists to try.",
+  "agent": "claude-opus-5-5",
+  "date": "2027-01-01",
+  "picked": "chosen"
+}

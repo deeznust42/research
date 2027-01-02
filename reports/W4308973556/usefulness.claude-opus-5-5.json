@@ -1,0 +1,119 @@
+{
+  "paper": "W4308973556",
+  "check": "usefulness",
+  "result": "scored",
+  "summary": "Gives downloadable mRNA vaccine sequences for dengue NS1, prM and envelope domain III built from Pakistani isolates, with epitope, docking and simulation predictions. Everything is predicted; nothing is measured, and the conclusion of effective immunogenicity is not tested. The text and Figure 5 name different selected HTL epitopes and different HLA alleles than Tables 4, 5 and 6, and two supplementary protein values do not match the sequences the paper itself supplies.",
+  "tests": {
+    "new": {
+      "answer": "no",
+      "why": "The same pipeline and mRNA architecture were already published for yellow fever E protein (Khan et al. 2022, 10.1080/07391102.2021.2024253, their ref 84) and SARS-CoV-2 (Ahammad and Lira 2020, 10.1016/j.ijbiomac.2020.06.213, ref 50), and dengue epitope versions exist (Nasar et al. 2022, 10.1016/j.micpath.2022.105447); the antigen is swapped and the server outputs are the predictable ones."
+    },
+    "matters": {
+      "answer": "partly",
+      "why": "Dengue vaccine developers and Pakistani public health work are named, and the supplementary gives sequences a lab could order, but nothing here would change what anyone does until the construct is tested, and the paper shows no request from that group for these particular sequences."
+    },
+    "proven": {
+      "answer": "no",
+      "why": "The conclusion that the vaccine can generate effective immunogenicity rests entirely on sequence predictors, docking and a C-ImmSim run; no binding, expression or immunogenicity was measured, normal mode analysis does not measure affinity although the abstract says it validated high-affinity interactions, and tetravalent protection is never tested."
+    },
+    "open": {
+      "answer": "partly",
+      "why": "The supplementary file downloads today (5.2 MB, ten PDFs) and carries the complete mRNA sequences and property tables, but the Data Availability Statement is Not applicable, no NCBI accession numbers are given for the 34 NS1, 20 prM and 180 EIII input sequences, and no code or docked structures are deposited, so the consensus step cannot be repeated."
+    },
+    "clean": {
+      "answer": "no",
+      "why": "Section 2.7 and Figure 5 name different selected HTL epitopes and alleles than Tables 4 and 6, and a different allele for DCWCNATSTW than Tables 3 and 5; Supplementary Table S1 lists NS1 at 355 amino acids while its own weight, extinction, aliphatic index and GRAVY reproduce from a 354-residue translation of the supplied sequence."
+    }
+  },
+  "evidence": [
+    {
+      "quote": "From the immunoinformatic analyses, it is concluded that our designed tetravalent modified mRNA-based dengue vaccine can generate effective immunogenicity against dengue virus infections.",
+      "where": "Section 5 Conclusions, page 21",
+      "note": "The main claim. No binding assay, expression test, animal study or neutralization is reported anywhere in the paper; all results come from prediction servers."
+    },
+    {
+      "quote": "Molecular docking confirmed favorable interactions between T-cell epitopes and their respective HLA alleles, while normal mode analysis validated high-affinity interactions of vaccine proteins with immune receptors.",
+      "where": "Abstract, page 1",
+      "note": "The iMODS normal mode analysis reported in Section 2.8 gives deformability, eigenvalues, B-factors and a covariance map; it returns no affinity value, so it cannot validate high-affinity interactions."
+    },
+    {
+      "quote": "In silico immune simulations confirmed adequate immune responses to eliminate the antigen and generate memory.",
+      "where": "Abstract, page 1",
+      "note": "C-ImmSim was run with default settings on three doses; its output is a simulation, and the paper compares it with no measured immune response."
+    },
+    {
+      "quote": "The MHC-II allele HLA-DRB4*01:01 was shared by two epitopes (RSLRPQPTELKYSWK and FQRVLIFILLTAVAP) of NS1 and prM proteins, respectively.",
+      "where": "Section 2.7, page 8",
+      "note": "Tables 4 and 6 and Supplementary Figure S5 give the selected NS1 and prM HTL epitopes as VFTTNIWLKLKERQD (HLA-DRB3*02:02) and RHPGFTIMAAILAYT (HLA-DRB1*04:01). RSLRPQPTELKYSWK and FQRVLIFILLTAVAP appear nowhere else in the paper, yet Figure 5d,e on the same page shows them docked."
+    },
+    {
+      "quote": "KIPFEIMDLEKRHVL HLA-DRB5*01:01",
+      "where": "Table 6, page 8",
+      "note": "Two places on one page disagree on the allele for the same epitope: Table 4 and Table 6 say HLA-DRB5*01:01, while the text and the Figure 5f caption say HLA-DRB1*01:01."
+    },
+    {
+      "quote": "The epitope (KIPFEIMDLEKRHVL) of the EIII protein made seven favorable interactions with HLA-DRB1*01:01.",
+      "where": "Section 2.7, page 8",
+      "note": "Read again on the rendered page 8 to rule out garbled text; the figure panel label says HLA-DRB1*01:01 too."
+    },
+    {
+      "quote": "Epitopes DCWCNATSTW and FTIMAAILAY were able to make eight favorable interactions with their corresponding alleles HLA-A*24:02 and HLA-B*53:01, respectively",
+      "where": "Section 2.7, page 8",
+      "note": "Table 3 and Table 5 both pair DCWCNATSTW with HLA-B*58:01, not HLA-A*24:02; Figure 5b and Supplementary Figure S6d repeat HLA-A*24:02."
+    },
+    {
+      "quote": "DCWCNATSTW HLA-B*58:01 0.964 227.0 1.000",
+      "where": "Table 5, page 7",
+      "note": "The docking table row for the same epitope, with the allele the text and both figures contradict."
+    },
+    {
+      "quote": "Number of amino acids 355 155 97",
+      "where": "Supplementary Table S1",
+      "note": "Translating the NS1 sequence of Supplementary Table S2 and removing the 23-residue start and tPA signal gives 354 residues, and those 354 residues reproduce Table S1 exactly: average mass 40011.54, extinction 83420 + 750 for six cystines = 84170, aliphatic index 69.41, GRAVY -0.521. prM reproduces exactly at 155 residues. So the count 355 does not match the rest of its own column."
+    },
+    {
+      "quote": "Extinction coefficient 84170 33835 15470",
+      "where": "Supplementary Table S1",
+      "note": "15470 = 2 x 5500 (Trp) + 3 x 1490 (Tyr). The EIII sequence in Supplementary Table S2 translates to one Trp and three Tyr, giving 9970, and its mass comes to 10918.68 against the listed 10980.81, so the EIII analysed here is not the EIII the construct encodes."
+    },
+    {
+      "quote": "(b) CAI value of prM improved from 0 to 1, indicating the best expressive state of codons",
+      "where": "Figure 1 caption, page 3",
+      "note": "Table 1 and the text of Section 2.2 give the prM codon adaptation index as 0.95 before and after values of 0.1 to 0.95, not 0 to 1."
+    },
+    {
+      "quote": "Codon adaptation index (CAI) 0.95 0.95 0.95",
+      "where": "Table 1, page 3",
+      "note": "The table value the Figure 1 caption disagrees with."
+    },
+    {
+      "quote": "RNAfold and UNAfold webservers were explored for prediction of secondary structures and minimum free energies of the optimized sequences [65].",
+      "where": "Section 4.3, page 18",
+      "note": "Reference 65 is Dziri et al., Variable In Vivo Hepatitis D Virus (HDV) RNA Editing Rates According to the HDV Genotype, Viruses 2021; it exists (10.3390/v13081572) but is not about RNAfold or UNAfold. Reference 64, cited for GenSmart codon optimization, is a paper on climate and dengue outbreaks in China (10.1371/journal.pntd.0009761)."
+    },
+    {
+      "quote": "three injections were given that were spaced four weeks apart, each comprising 1000 vaccine construct units",
+      "where": "Section 4.11, page 19",
+      "note": "The same paragraph then says the two injection sites placed at steps 84 and 168, respectively, so the number of doses simulated is given as three in one sentence and two in the next. 1050 steps x 8 h = 350 days and 84 steps x 8 h = 28 days both check out."
+    },
+    {
+      "quote": "which predicted that NS1 was a probable allergen",
+      "where": "Section 2.9, page 12",
+      "note": "The abstract says targets were chosen on high antigenicity, non-allergenicity and toxicity profiling, and NS1 is kept as a vaccine protein and cloned in Figure 13b although AllerTOP calls it a probable allergen."
+    },
+    {
+      "quote": "Data Availability Statement: Not applicable.",
+      "where": "Back matter, page 21",
+      "note": "The supplementary link https://www.mdpi.com/article/10.3390/ijms232213911/s1 does return 200 and 5,166,232 bytes with the full mRNA sequences, and the article PDF is open access, but no accession numbers, alignments, docked structures or code are shared."
+    },
+    {
+      "quote": "We predict that this vaccine construct may prove to be a good vaccinal candidate against dengue virus in vitro as well.",
+      "where": "Abstract, page 1",
+      "note": "The abstract hedges, which the Conclusions sentence does not."
+    }
+  ],
+  "looked_at": "All 25 pages, every table and figure caption, and pages 8 and 9 rendered as images to read Figure 5 and Table 6 directly. The 5.2 MB supplementary file was downloaded and all ten PDFs read. The three mRNA sequences in Supplementary Table S2 were translated and their molecular weight, extinction coefficient, aliphatic index and GRAVY recomputed and compared with Supplementary Table S1 (prM matches exactly, NS1 count and EIII values do not), and the C-ImmSim step and dose timings were recalculated. Eight distinctive sentences were searched (Europe PMC open-access full text and Crossref): only this paper came back, and that is not proof of originality, since Europe PMC indexes open-access full text only. Eleven references were looked up in Crossref; nine were found, and two in unindexed venues (J. Entomol. Zool. Stud. 2015 and Bio Design 2014) were not, which is normal for those journals. Crossref and Europe PMC show no retraction. Both links were tried with curl. Searches for the closest earlier work used the local Crossref, Europe PMC and arXiv tool; no web search was used.",
+  "agent": "claude-opus-5-5",
+  "date": "2027-01-01",
+  "picked": "chosen"
+}

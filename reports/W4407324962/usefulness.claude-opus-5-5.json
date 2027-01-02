@@ -1,0 +1,101 @@
+{
+  "paper": "W4407324962",
+  "check": "usefulness",
+  "result": "scored",
+  "summary": "Gives a fully specified reflective metasurface unit cell (2 mm square, 0.76 mm Rogers RO3003) that turns a y-polarized wave into cross-polarized LP in three bands and into CP in four bands between 16 and 60 GHz, with CST results and a 20-60 GHz free-space measurement. Missing: no data, model or code is shared; the two Ku-band bands and normal incidence are never measured, though the abstract claims measured agreement; the abstract and Table 3 give the first LP band as 16.2-17.2 GHz where Table 1 gives 16.7-17.2; the compactness claim is contradicted by the paper's own Table 3.",
+  "tests": {
+    "new": {
+      "answer": "partly",
+      "why": "The closest earlier work, Commun. Eng. 3, 124 (2024) by overlapping authors, already gives three LP and four CP bands with 45-degree stability in Ku/K/Ka, and ref. 27 (Int. J. Microw. Wirel. Technol. 15, 1557) gives three LP and three CP bands at the same 0.23 wavelength cell size; what is added is coverage up to 59.8 GHz and a 40-60 GHz measurement, which neither of those shows."
+    },
+    "matters": {
+      "answer": "partly",
+      "why": "Satcom, satellite TV, remote sensing and weather monitoring are named as users, but only in narrative: no link budget, antenna or system result is given, so the people who could act on this today are other polarization-converter designers, who can rebuild the cell from the printed parameters."
+    },
+    "proven": {
+      "answer": "partly",
+      "why": "The simulations and the 20-60 GHz reflection measurements support the K, Ka and U band results, but the abstract's unqualified claim of measured agreement covers two bands that lie outside every measured sweep (16.1-17.2 GHz) and a normal incidence the paper says could not be measured, and no PCR, ellipticity or handedness was measured at all."
+    },
+    "open": {
+      "answer": "no",
+      "why": "Nothing is shared: the only offer is data from the corresponding authors on reasonable request, and the publisher page carries no supplementary file, model or code, although the unit-cell geometry itself is fully printed in the text."
+    },
+    "clean": {
+      "answer": "partly",
+      "why": "Every fractional bandwidth, cell-size ratio and band gap I recalculated agrees, 15 references checked (14 found), 8 sentences searched with no match elsewhere and no retraction; but the abstract and Table 3 give the first LP band as 16.2-17.2 GHz where Table 1 gives 16.7-17.2, the abstract's U-band FB is 26.9% where Table 3 says 29.6%, and Eq. (12) repeats one expression above and below the line."
+    }
+  },
+  "evidence": [
+    {
+      "quote": "The metasurface achieves LP for y-polarized incident electromagnetic (EM) wave in 16.2–17.2 GHz, 23.0–25.4 GHz, 40.3–54.35 GHz frequency bands.",
+      "where": "Abstract, page 1",
+      "note": "The main claim. Table 3 repeats 16.2-17.2 for this study; Table 1 and the results text give 16.7-17.2. The 0.50 GHz bandwidth and 2.94% fractional bandwidth printed beside it fit 16.7-17.2 (0.50/16.95 = 2.95%), not 16.2-17.2 (1.0 GHz, 0.5/16.95 is not 1.0/16.7 = 5.99%). 16.2-17.2 would also overlap the paper's own CP band 16.1-16.55 GHz."
+    },
+    {
+      "quote": "Ku     16.7-17.2    0.50       16.95",
+      "where": "Table 1, page 7",
+      "note": "The same band as 16.7-17.2 GHz, the value the bandwidth and fractional bandwidth both fit."
+    },
+    {
+      "quote": "The polarization conversion ratio (PCR) for LP frequency ranges is minimum 90% with an fractional bandwidth (FB) of 2.94%, 9.91%, and 26.9%, respectively.",
+      "where": "Abstract, page 1",
+      "note": "Table 3 gives 29.6% for the same U band. Recalculated: 14.05 GHz over the band centre 47.325 GHz = 29.69%; 26.9% is 14.05/52.1, the upper resonance, not the centre used for the other two (0.50/16.95 = 2.95%, 2.40/24.2 = 9.92%)."
+    },
+    {
+      "quote": "The network analyzer was configured to sweep across the 20-40 GHz and 40-60 GHz frequency bands",
+      "where": "Experimental measurements section, page 15",
+      "note": "The Ku-band LP band (16.7-17.2 GHz) and the Ku-band CP band (16.1-16.55 GHz) fall below every measured sweep, so two of the seven claimed bands have no measurement. Fig. 11 axes start at 20 GHz (read on the rendered page 15)."
+    },
+    {
+      "quote": "The proposed prototype is fabricated, and the measured results are in good agreement with the simulated one.",
+      "where": "Abstract, page 1",
+      "note": "Stated without the qualification that the 16.1-17.2 GHz bands and normal incidence were not measured."
+    },
+    {
+      "quote": "Due to horn antenna limitations, measurements at normal incidence were not feasible; however, experimental data were collected at incident angles of 15◦, 30◦, and 45◦.",
+      "where": "Experimental measurements section, page 15",
+      "note": "The headline PCR of 90% or more and the AR below 3 dB are given for normal incidence in Figs. 4 and 5, which is the one case not measured."
+    },
+    {
+      "quote": "experimental and simulated results show a strong agreement, with experimental AR values closely matching",
+      "where": "Experimental measurements section, page 15",
+      "note": "In Fig. 11c the simulated AR is drawn against a left axis reading 2 to 16 dB and the measured AR against a right axis reading 2 to 12 dB, so the curves are on different scales: the simulated 15-degree peak is 14 dB while the measured peak drawn beside it reads about 10.6 dB (read on the rendered page 15)."
+    },
+    {
+      "quote": "Data sets generated during the current study are available from the corresponding authors on reasonable request.",
+      "where": "Data availability, page 17",
+      "note": "Quote for the no on open. The article page at https://www.nature.com/articles/s41598-024-81388-w was fetched and lists no supplementary file, model or code."
+    },
+    {
+      "quote": "our proposed metasurface features a more compact unit cell with dimensions smaller than those found in existing studies",
+      "where": "Section on performance comparison, page 16",
+      "note": "Table 3 in the same section lists refs 26 and 27 at 0.23 wavelength, the same as this study, and ref 25 at 0.06 wavelength, smaller (read on the rendered page 16)."
+    },
+    {
+      "quote": "unit cell length(mm) in relation to wavelength λ◦ where λ◦ = c/f◦ , and f◦ = 35 GHz",
+      "where": "Section on performance comparison, page 16",
+      "note": "At 35 GHz the wavelength is 8.571 mm, so the 6 mm cell the literature review gives for ref 21 is 0.70 wavelength and the 5.1 mm cell for ref 25 is 0.60 wavelength, not the 0.28 and 0.06 listed in Table 3. The ratio printed for ref 25, 0.06/0.001 = 60, also does not match its own 5.1/0.127 = 40."
+    },
+    {
+      "quote": "|Ryy |2 + |Rxy |2 + |Ryy |4 + |Rxy |4 + 2|Ryy |2 |Rxy |2 cos(2∆ϕ)",
+      "where": "Eq. (12), page 9",
+      "note": "Read on the rendered page 9: this same expression is printed both above and below the line in the axial ratio equation, which would make AR = (1)^(1/2)/2 = 0.5 at every frequency and could not give Fig. 5b. The standard form has a minus before the square root in the denominator."
+    },
+    {
+      "quote": "The co- and cross-reflection coefficients above 5 dB in the frequency ranges of 16.1-16.55 GHz",
+      "where": "Circular polarization, page 9",
+      "note": "A passive reflector cannot return more power than it receives; the figures show these coefficients between -5 and 0 dB."
+    },
+    {
+      "quote": "Khan, H. Z. et al. Multi-band ultrathin reflective metasurface for linear and circular polarization conversion in Ku, k, and ka bands. Commun. Eng. 3, 124 (2024).",
+      "where": "Reference 20, page 17",
+      "source_url": "https://doi.org/10.1038/s44172-024-00266-5",
+      "source_quote": "The converter achieves left-handed circular polarization (LHCP) in the Ku- and Ka-bands within the frequency ranges of 14.57–15.65 GHz and 27.47–33.85 GHz for y-polarized incident EM waves. Additionally, it provides right-handed circular polarization (RHCP) in the K- and Ka-bands at 17.27–23.92 GHz and 35.87–38.32 GHz",
+      "note": "The closest earlier work: three LP bands, four CP bands, reflective, 45-degree stability, six of its authors in common. It is cited once in the introduction but is absent from the literature review and from the Table 3 comparison, so the claim that no previous study shows four distinct non-adjacent CP bands is made only against refs 21-28. A 12-word-run comparison of the two texts found no shared passage beyond reference lists and the licence notice."
+    }
+  ],
+  "looked_at": "Full text, all three tables, Figs. 1-11 and every equation, with pages 7, 9, 15 and 16 also read as rendered images. Recalculated in Python: all seven fractional bandwidths, the four resonance-to-cell-size ratios, the unit cell at 0.23 and 0.08 wavelength, the minimum 0.9 GHz band gap and the Table 3 wavelength normalisation. Searched 8 distinctive sentences in Europe PMC open-access full text and Crossref: the only hits were this paper itself, and since Europe PMC holds open-access full text only, that is not proof any passage is original. Looked up 15 references: 14 found, 1 (the IAC proceedings paper at reference 15) not in Crossref. Crossref retraction check: no update-to, not retracted. Fetched the publisher page for data or supplementary files: none. Downloaded and read the closest earlier paper (Commun. Eng. 3, 124) in full and ran a 12-word-run overlap comparison against this paper. WebSearch was not used; all searching was through Crossref, Europe PMC and arXiv.",
+  "agent": "claude-opus-5-5",
+  "date": "2027-01-01",
+  "picked": "chosen"
+}

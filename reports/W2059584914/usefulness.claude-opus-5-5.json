@@ -1,0 +1,129 @@
+{
+  "paper": "W2059584914",
+  "check": "usefulness",
+  "result": "scored",
+  "summary": "Gives a HOL4 formalization of Zsyntax deduction: the definitions in full, two behavioural theorems, a C# front end and four mechanised pathway theorems (TP53 degradation, three phases of glycolysis). Re-implementing the printed definitions reproduces three of the four case studies exactly and supports both theorems. The TP53 theorem as printed cannot fire: its initial aggregate holds iMDM2 while no EVF mentions it. The one code and GUI link is dead today. Scalability and biologist-friendliness are asserted, never measured.",
+  "tests": {
+    "new": {
+      "answer": "partly",
+      "why": "The closest earlier work is Boniolo et al. 2010 in PLoS ONE, which defines Zsyntax and already contains both case-study pathways, and the authors' own WETICE 2014 paper, which already formalized the operators and inference rules in HOL4 and verified the TP53 reaction; what is added here is two behavioural theorems, a GUI and the glycolysis phases on to pyruvate."
+    },
+    "matters": {
+      "answer": "partly",
+      "why": "Working biologists and pharmaceutical R&D are named as the audience and Fontana is cited for the usability gap, but no biologist is shown using the tool and what is actually delivered is a soundness check of the authors' own encoding, useful mainly to the small formal-methods-in-systems-biology community."
+    },
+    "proven": {
+      "answer": "partly",
+      "why": "The formal part holds up: re-implementing Definitions 3.1 to 4.5 in Python, Theorem 1 held on 3,709 random instances meeting its hypotheses and Theorem 3 on 3,000 constructed ones. But the claims that the approach is much more scalable than paper-and-pencil and that the interface is biologist friendly rest on no scaling experiment and no user of any kind."
+    },
+    "open": {
+      "answer": "partly",
+      "why": "The only artifact link, reference [1], now answers Account Suspended, and its code.zip and GUI.rar have no Wayback snapshot either; but every definition, both theorems and one full proof script are printed, which was enough for me to re-implement the deduction engine and re-run the case studies."
+    },
+    "clean": {
+      "answer": "partly",
+      "why": "No main result is broken and 12 of 13 references check out, but there are several slips: the TP53 theorem's EVF list says MDM2 where its initial aggregate says iMDM2, Definition 4.1 drops the list argument of TL, the phase-3 theorem is missing an opening bracket, and Table 7.5 glosses GPI as Phosphoglucomutase."
+    }
+  },
+  "evidence": [
+    {
+      "quote": "In the current paper, we extend this formalization by verifying a couple of behavioural properties of Zsyntax based deduction using the HOL4 theorem prover and developing a biologist friendly graphical user interface.",
+      "where": "Abstract, page 37",
+      "note": "The main claim. The two properties are Theorems 1 and 3; the interface is the C# GUI of Section 6."
+    },
+    {
+      "quote": "z_conj_elim (z_deduction [[TP53];[TP53];[iMDM2];[U];[P]]...([TP53;MDM2],[[MDM2]]);",
+      "where": "Section 7.1, page 46 (read on the rendered page; pdftotext drops the underscores)",
+      "note": "iMDM2 is in the initial aggregate but in no EVF. I transcribed Definitions 3.1 to 4.5 into Python: as printed, no EVF first element can ever equal a head built by z_conj_int, so z_deduction returns the list unchanged and z_conj_elim gives [[TP53];[TP53];[iMDM2];[U];[P]], not [[dTP53]]. Keying the first EVF on [TP53;iMDM2] instead reaches [[dTP53]] in 4 reaction steps, which fits the 5 rows of Table 7.1 (4 reactions plus the terminating pass)."
+    },
+    {
+      "quote": "TP53 & TP53 & MDM2 & U & P ⊢ d(TP53)",
+      "where": "Section 7.1, page 46",
+      "note": "The same theorem in Boniolo et al. 2010, Table 4, where the third reactant is an inactive MDM2 written in italics; the italic distinction is what the HOL4 rendering spells iMDM2, so the EVF list and this line disagree about one symbol.",
+      "source_url": "https://doi.org/10.1371/journal.pone.0009511",
+      "source_quote": "Theorem representing the regulatory loop involving MDM2 , MDM2 and TP53 and leading to TP53 degradation: TP53& TP53& MDM2& U& P ⊢ d(TP53)."
+    },
+    {
+      "quote": "Glc & HK & GPI & PFK & ATP & ATP ⊢ F1,6P",
+      "where": "Section 7.2, page 47",
+      "note": "The first glycolysis case study is the theorem of Boniolo et al. 2010, Table 2, and the paper cites [4] for it. Phases 2 and 3 on to pyruvate are not in that paper. Running my transcription on the printed lists, all three glycolysis theorems come out exactly as claimed, in 5, 6 and 4 reaction steps, matching the 6, 7 and 5 rows of Tables 7.2, 7.3 and 7.4.",
+      "source_url": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC2831071/fullTextXML",
+      "source_quote": "Theorem representing the reactions of the glycolytic pathway leading from D-Glucose to Fructose-1,6-bisphosphate: Glc&HK&GPI&PFK&ATP&ATP ⊢ F1,6P."
+    },
+    {
+      "quote": "∼(NULL E) ∧ ∼(NULL L) ∧",
+      "where": "Theorem 1, Section 5.1, page 43",
+      "note": "I property-tested this theorem against my transcription of the definitions: on 3,709 random (L, E) pairs that satisfy its three assumptions, z_deduction L E returned L every time, with no counterexample."
+    },
+    {
+      "quote": "⇒ z_deduction L E = z_del (L ++ SND (EL z E)) m’ n’",
+      "where": "Theorem 3, Section 5.2, page 44 (read on the rendered page)",
+      "note": "Tested the same way on 3,000 constructed single-reaction instances; the conclusion held in every one."
+    },
+    {
+      "quote": "Finally, due to the computer-based analysis, the proposed approach is much more scalable than the paper-and-pencil based analysis presented in [4].",
+      "where": "Section 7.2, page 50",
+      "note": "No scaling experiment is reported. The largest case has 7 molecules and 6 EVFs, and the timings given run to 95.969 + 51.829 + 27.127 + 28.062 + 0.2130 = 203.200 seconds for the 5-molecule TP53 case."
+    },
+    {
+      "quote": "Many real-world...case studies have been automatically verified, including the examples that are described in the next section, by our GUI.",
+      "where": "Section 6, pages 45-46",
+      "note": "Two case studies are shown in the paper, and no other is named."
+    },
+    {
+      "quote": "The current version of our GUI is available for download at [1]...http://save.seecs.nust.edu.pk/projects/holsyntax/holzsyntax.html",
+      "where": "Section 6, page 46, and reference [1], page 50",
+      "note": "Tried today: the page redirects to a suspended-account notice, and the two files it used to offer, code.zip and GUI.rar, redirect there too and have no Wayback Machine snapshot. Only the 2023 snapshot of the landing page itself is archived.",
+      "source_url": "https://save.seecs.nust.edu.pk/projects/holsyntax/holzsyntax.html",
+      "source_quote": "Account Suspended"
+    },
+    {
+      "quote": "z_EVF L E (p + 1) m n =...then (T,z_del (TL ++ SND (EL (p + 1) E)) m n",
+      "where": "Definition 4.1, page 41 (read on the rendered page)",
+      "note": "The recursive branch writes TL with no list argument, where the base branch just above writes TL L; both branches are also missing one closing bracket. Definition 4.2 likewise writes z_conj_int L M (n + 1) with a capital M where the bound variable is m."
+    },
+    {
+      "quote": "Both the above functions have the same data type",
+      "where": "Section 4, page 42",
+      "note": "The type then given takes three num arguments, which is the type stated earlier for z_EVF (L E p m n). z_recur1 and z_recur2 take two (L E m n), so their type should have one num fewer."
+    },
+    {
+      "quote": "(z_conj_elim (z_deduction [P3G];[ADP];[PGM];[ENL];[PYK]]",
+      "where": "Section 7.2, page 49 (read on the rendered page)",
+      "note": "The opening bracket of the initial aggregate is missing; with it restored the theorem reaches [[PY]] in 4 reaction steps in my transcription, matching the 5 rows of Table 7.4."
+    },
+    {
+      "quote": "GPI       Phosphoglucomutase",
+      "where": "Table 7.5, page 50",
+      "note": "Phosphoglucomutase is a different enzyme, and the same table gives PGM as Phosphoglyceromutase; in Fig. 7.2 GPI carries G6P to F6P, which is the isomerase step. Table 7.5 is also introduced as covering all the abbreviations of Fig. 7.2, but ADP, NAD, NADH and H2O are not in it."
+    },
+    {
+      "quote": "R. Milner. A Theory of Type Polymorphism in Programming. Journal of Computer and System Sciences, 17(3):348–375, 1977.",
+      "where": "Reference [17], page 51",
+      "note": "Volume, issue and pages match, but Crossref dates the article 1978.",
+      "source_url": "https://api.crossref.org/works/10.1016/0022-0000(78)90014-4",
+      "source_quote": "A theory of type polymorphism in programming"
+    },
+    {
+      "quote": "C.J. Langmead. Generalized Queries and Bayesian Statistical Model Checking in Dynamic Bayesian Networks: Application to Personalized Medicine. In Proc. International Conference on Computational Systems Bioinformatics, pages 201–212, 2009.",
+      "where": "Reference [15], page 51",
+      "note": "The one reference of the 13 I looked up that I could not confirm in an index; these proceedings are poorly indexed, so this is not evidence that it does not exist.",
+      "source_url": "https://api.crossref.org/works?query.bibliographic=Generalized+queries+and+Bayesian+statistical+model+checking+in+dynamic+Bayesian+networks",
+      "source_quote": "No match found"
+    },
+    {
+      "quote": "there is a notable gap between biologists, who prefer wet lab experiments, and computer scientists, who can provide efficient tools to perform computer experiments with a unified framework",
+      "where": "Section 6, page 45",
+      "note": "This is the stated need the GUI answers; the paper offers a screenshot and no use by a biologist, no task, no timing against the manual method."
+    },
+    {
+      "quote": "It is quite evident from the proof script of Theorem 1 that its proof steps can be completely automated and the proof can be done in one step as well.",
+      "where": "Section 7.1, page 47",
+      "note": "The script shown above this sentence is the TP53 degradation theorem, not Theorem 1, and the sentence with the two that follow it repeats a passage already given at the end of Section 5."
+    }
+  ],
+  "looked_at": "Full text, all seven tables, both pathway figures and all 32 references; Figures 7.1 and 7.2 and the code listings on pages 41, 46 and 49 read from pages rendered at 110-150 dpi, because pdftotext drops the underscores in the HOL4 names. Definitions 3.1 to 4.5 re-implemented in Python from the printed text to re-run all four case-study theorems and to property-test Theorem 1 (3,709 instances satisfying its assumptions) and Theorem 3 (3,000 constructed instances). 9 distinctive sentences searched in Europe PMC full text and Crossref: no matches; Europe PMC holds open-access full text only, so this is not proof of originality. 13 references looked up in Crossref, 12 found, 1 (a 2009 conference proceedings) not indexed in Crossref or Europe PMC. Retraction checked in Crossref: none. The single code and GUI link tried live (suspended) and in the Wayback Machine (landing page archived 2023, the two download files not archived). The two closest papers: Boniolo et al. 2010 read in full from Europe PMC; the authors' 2014 WETICE paper was only available to me as metadata and a reproduced abstract, not full text, so the exact delta over it rests on this paper's own account of it. The HOL4 proof scripts themselves could not be run, since the download is gone.",
+  "agent": "claude-opus-5-5",
+  "date": "2027-01-01",
+  "picked": "chosen"
+}

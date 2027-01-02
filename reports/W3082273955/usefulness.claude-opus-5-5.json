@@ -1,0 +1,108 @@
+{
+  "paper": "W3082273955",
+  "check": "usefulness",
+  "result": "scored",
+  "summary": "Gives o-SPLIT, a Particle Swarm Optimization tool that turns an inconsistent SPL product configuration into a consistent one, with a 44-configuration evaluation over ERP, SPLOT and BeTTy feature models of 100-5,000 features. The link offered for the data and source code opens a shared folder that lists no files. No baseline method is compared, the conclusion's claim of far less time than manual configuration is never measured, and at 5,000 features a run takes 2.1-5.9 days and still leaves about 5% of the inconsistencies.",
+  "tests": {
+    "new": {
+      "answer": "partly",
+      "why": "White et al. 2010 (J. Syst. Softw. 83(7)) already repairs invalid feature-model configurations by CSP over models of 100 to 5,000 features, and the authors' own 2014 INMIC paper used a genetic algorithm on the same problem, so this is a known metaheuristic on a solved task; the weighted objective, the tool and the four-scale comparison still tell you something."
+    },
+    "matters": {
+      "answer": "partly",
+      "why": "SPL configuration teams are a real, named audience and the need is evidenced (the General Motors report [8], the authors' own review of industrial tools [22], and an ERP vendor whose designers used the tool), but the result is too narrow to change their practice: the large-scale case the paper says existing work cannot serve takes 2.1-5.9 days here and still ends about 5% inconsistent."
+    },
+    "proven": {
+      "answer": "partly",
+      "why": "The measured runs do support the narrow claim that PSO reduces inconsistencies (94.7-100% across the 44 selected configurations), but nothing is compared against any other method, and the conclusion's claim of far less time than manual configuration rests on a five-question opinion survey in which no manual configuration was ever timed."
+    },
+    "open": {
+      "answer": "no",
+      "why": "The single URL the paper gives for the dataset and source code resolves, but the Google Drive folder it embeds lists no files to a visitor, so neither the data nor the code can be obtained; the ERP models come from an unnamed vendor and the randomly generated SPLOT and BeTTy models cannot be regenerated exactly."
+    },
+    "clean": {
+      "answer": "partly",
+      "why": "Small slips only: four row totals in Tables 3, 4 and 5 do not equal their own columns, two pairs of configuration labels are swapped between the input tables and the result tables, one percentage in the text disagrees with Table 8, and the count of ERP datasets is given as 14 where Table 6 lists 16; eight sentences were searched with no match and eleven of twelve references were found."
+    }
+  },
+  "evidence": [
+    {
+      "quote": "The results show that Particle Swarm Optimization can successfully optimize SPL product configurations.",
+      "where": "Abstract, page 160231",
+      "note": "Main claim. Tables 8-11 support it only in the sense that inconsistencies fall by 94.7-100%; no other method is run on the same data."
+    },
+    {
+      "quote": "we did not find any work which addresses the issue of inconsistent product configuration",
+      "where": "Section I, page 160232",
+      "note": "Reference [9], which the paper cites one paragraph earlier, is exactly such a work, and it is absent from the state-of-the-art comparison in Table 13.",
+      "source_url": "https://api.semanticscholar.org/graph/v1/paper/DOI:10.1016/j.jss.2010.02.017?fields=title,year,abstract",
+      "source_quote": "When invalid configurations are created, a method is needed to automate the diagnosis of the errors and repair the feature selections. ... it shows how configurations and feature models can be transformed into constraint satisfaction problems to automatically diagnose errors and repair invalid feature selections. Second, it presents empirical results from diagnosing configuration errors in feature models ranging in size from 100 to 5,000 features."
+    },
+    {
+      "quote": "The source code of the main features of o-SPLIT and datasets are available at this URL.",
+      "where": "Section III-C, page 160239, footnote 2",
+      "note": "Fetched 2027-01-01. The page returns 200 and embeds Drive folder 1XDsfGPKzlr-NQk8QdubQoCWNK4KM8Fz5; the server-rendered folder listing returns the folder title i-SPLIT and an empty entry list, while the same endpoint returns 404 for an invented folder id, so the folder exists and holds nothing a visitor can download. The repeated claim at the end of Section VIII-A points to the same URL.",
+      "source_url": "https://drive.google.com/embeddedfolderview?id=1XDsfGPKzlr-NQk8QdubQoCWNK4KM8Fz5",
+      "source_quote": "<div class=\"flip-entries\"></div>"
+    },
+    {
+      "quote": "Our results show that PSO has the potential to generate almost 100% optimized feature models in an incomparably lesser time as compared to the manual feature model configuration.",
+      "where": "Section IX, page 160248",
+      "note": "No manual configuration time is measured anywhere in the paper; the only evidence about manual effort is question Q4 of the opinion survey."
+    },
+    {
+      "quote": "We conducted experiments with 44 datasets of different sizes. 14 datasets are derived from real-world industrial ERP feature models",
+      "where": "Section VIII-B, page 160248",
+      "note": "Table 6 lists four ERP configurations at each of the four scales, so 16, not 14. The 44 checks out: 12 + 12 + 12 + 8."
+    },
+    {
+      "quote": "TABLE 3. Medium Scale-Configurations Set; CID = Configuration ID, F = Number of Features, M = Mandatory Inconsistencies, I = Include Inconsistencies, E = Exclude Inconsistencies, A = Alternative Inconsistencies.",
+      "where": "Table 3, page 160241 (read on the rendered page)",
+      "note": "BeTTy row BM-C3: 109 + 98 + 49 + 57 = 313, printed total 312. Row BM-C9: 105 + 110 + 46 + 51 = 312, printed total 311. The other 28 rows of Table 3 all add up."
+    },
+    {
+      "quote": "TABLE 4. Large-Scale Configurations Set; CID = Configuration ID, F = Number of Features, M = Mandatory Inconsistencies, I = Include Inconsistencies, E = Exclude Inconsistencies, A = Alternative Inconsistencies.",
+      "where": "Table 4, page 160242 (read on the rendered page)",
+      "note": "BeTTy row BL-C3: 168 + 206 + 95 + 75 = 544, printed total 539. The other 29 rows add up."
+    },
+    {
+      "quote": "TABLE 5. Very Large-Scale Configurations Set; CID = Configuration ID, F = Number of Features, M = Mandatory Inconsistencies, I = Include Inconsistencies, E = Exclude Inconsistencies, A = Alternative Inconsistencies.",
+      "where": "Table 5, page 160242 (read on the rendered page)",
+      "note": "BeTTy row BVL-C5: 575 + 609 + 401 + 288 = 1873, printed total 1907. The column average 2223 is computed from the printed 1907."
+    },
+    {
+      "quote": "TABLE 9. SIM: Medium Scale-Configurations Results; I = Number of Inconsistencies, F = Number of Features, %Dec = % Decrease, %Inc = % Increase.",
+      "where": "Table 9, page 160243 (read on the rendered page)",
+      "note": "Table 3 gives BM-C3 215 features with 312 inconsistencies and BM-C5 214 features with 338. Table 9 keeps those feature counts but swaps the inconsistency counts: BM-C3 338 with 215 features, BM-C5 312 with 214."
+    },
+    {
+      "quote": "TABLE 11. SIM: Very Large-Scale Configurations Results; I = Number of Inconsistencies, F = Number of Features, %Dec = % Decrease, %Inc = % Increase.",
+      "where": "Table 11, page 160244 (read on the rendered page)",
+      "note": "Table 5 gives BVL-C5 2667 features and BVL-C8 2935 features; Table 11 attaches 2667 to BVL-C8 and 2935 to BVL-C5. The same pair is swapped as in Tables 3 and 9."
+    },
+    {
+      "quote": "increased the number of selected features by more than 76% in BS-C4, followed by BS-C8 (59%), BS-C9 (22%), and BS-C5 (23%)",
+      "where": "Section V-B, page 160243",
+      "note": "Table 8 gives BS-C5 as 21.56%, not 23%, and (60 - 51) would not give 23% either: (62 - 51) / 51 = 21.57%. The list is also out of order, 22% before 23%."
+    },
+    {
+      "quote": "We first prioritized them based on their severity, i.e., Mandatory > Exclude and Alternative > Include.",
+      "where": "Section III-B, page 160236",
+      "note": "The weights then assigned are 0.4 mandatory, 0.3 alternative or exclude and 0.3 include, so include is not ranked below exclude and alternative as stated; the formal definition that follows lists the same set as 0.4 mandatory, 0.3 exclude and include, leaving alternative out."
+    },
+    {
+      "quote": "We developed a testing environment to configure a medium-scale ERP product for a team of 25 developers (10 juniors and 15 seniors). We setup 10 test servers and a database server, where a test server was assigned to every developer.",
+      "where": "Section VI, page 160246",
+      "note": "Ten servers cannot each be assigned to one of 25 developers. The number of designers who answered the questionnaire is not given separately."
+    },
+    {
+      "quote": "Q1, Q2, and Q4 received an average rating of 5",
+      "where": "Section VI, page 160247",
+      "note": "This is the whole evidence for RQ2. The five questions are asked of the team that ran the tool, with no comparison group, no distribution and no count of respondents; Q5's average of 4.5 is called a normal response while Q3's 4 is called an endorsement."
+    }
+  ],
+  "looked_at": "Full text of all 20 pages including every table and the author biographies; Tables 1-6 and 8-11 recomputed cell by cell in Python after rendering pages 9-14, 17 and 18 as images, since the tables are not in the PDF text layer; the three links in the paper tried with curl (the data and code site, its embedded Drive folder with a 404 control test, the MathWorks submission, whose /all_files path 404s although the submission itself is live, and splot-research.org); eight distinctive sentences searched with Crossref and Europe PMC full text, no match, though Europe PMC indexes open-access full text only and software product line venues are largely outside it, so this is not proof of originality; twelve references looked up, eleven found in Crossref, only [10] (Noorian et al., Proc. DMS 2011) not indexed; retraction check on the DOI showed no update-to; the three closest earlier works read or read in abstract, White et al. 2010 J. Syst. Softw. (CSP repair of invalid configurations, 100-5,000 features), Sayyad et al. 2013 ASE, and the authors' own 2014 INMIC paper on the same problem with a genetic algorithm. No web search tool was used.",
+  "agent": "claude-opus-5-5",
+  "date": "2027-01-01",
+  "picked": "chosen"
+}

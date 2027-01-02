@@ -1,0 +1,104 @@
+{
+  "paper": "W4406710303",
+  "check": "usefulness",
+  "result": "scored",
+  "summary": "Gives the first proximate, ultimate and TGA data for three municipal solid waste streams from one Lahore campus blended with Balochistan iron ore, plus model-fitting kinetics and thermodynamic parameters. The method follows closely cited earlier TGA work on iron-ore oxygen carriers. The abstract's electrical output figures are not tested, no data or supplementary file comes with the free full text, and several main numbers disagree with each other: the synergy claim, one heating value and the 2.5 MWe estimate.",
+  "tests": {
+    "new": {
+      "answer": "partly",
+      "why": "The closest earlier papers are its own references: Wang 2023 [30] (lean iron ore, biomass CLG, TGA kinetics), Wang 2021 [28] (iron ore for CLC of MSW-derived syngas) and Xu 2021 [27] (sludge ash with sawdust); Gunasee 2016 on MSW TGA synergy is uncited. The workflow is the group's usual one and the paper says the benefit of oxygen carriers was known; new are the data for this waste and ore."
+    },
+    "matters": {
+      "answer": "partly",
+      "why": "The audience is named and real: waste-to-energy planning for a campus producing about 12 tonnes a day, and Pakistani interest in using Balochistan ore tailings as oxygen carriers. But the usable output is a single-heating-rate model-fitted kinetic triplet, with stage III fits as low as R2 0.69 and negative activation energies for one model, thin for the reactor design and CFD use proposed."
+    },
+    "proven": {
+      "answer": "partly",
+      "why": "The TGA evidence, taken as given, supports the thermal-behaviour and stage-temperature results. The abstract claims more: no CLC or CLG reactor was run, and the 1 MWe and 2.5 MWe outputs are scaled from one literature rice husk reactor with no energy balance. The synergy deviations, 0.02 to 2.1 percent, come from single blend runs with no repeat or uncertainty reported."
+    },
+    "open": {
+      "answer": "partly",
+      "why": "No data availability statement, no repository and no code. Tables S1 to S10 and Figures S1 to S7 hold most of the numbers but are not in the free accepted version on White Rose, and ScienceDirect answered 403 here, so I could not check whether the publisher's supplementary file is free. Methods, blend recipes and equations are complete enough to repeat the procedure with one's own TGA."
+    },
+    "clean": {
+      "answer": "no",
+      "why": "Three main numbers disagree with each other: the conclusion and abstract say synergy was positive for all blends while Table 6 lists four negative deviations; the homogenized HW heating value of 2.47 MJ/kg cannot come from Eq. 2 with that row's own inputs, which give 1.04; and Table 4 gives 2495 kWe from 500 kg/h at 60 percent, implying a 29.94 MJ/kg fuel against a measured maximum of 20.25."
+    }
+  },
+  "evidence": [
+    {
+      "quote": "recovery potential with mass burning technology can lead to a maximum electrical output of 1MWe,...and 2.5MWe with CLP post-pretreatment of waste.",
+      "where": "Abstract, page 1",
+      "note": "The main size claim. No reactor was run: the whole study is TGA at 1.0 g scale."
+    },
+    {
+      "quote": "10      MSW            CLC/CLG         500          Iron ore      2.00        60*      2495                This study",
+      "where": "Table 4, page 20",
+      "note": "500 kg/h x 20.25 MJ/kg (the highest HHV in Table 3) = 2812 kW thermal; x 60% = 1687 kWe, not 2495. For 2495 kWe at 60% the fuel would need 2495/0.6 x 3.6/500 = 29.94 MJ/kg. On the as-received LHV of 2.85 MJ/kg used for the ERP sums it is 500 x 2.85/3.6 x 0.6 = 238 kWe. The figure is reproducible only as 15 kWe x (500/3.6) x (2.00/1.67) = 2495 from the rice husk row, which ignores the fuel's heating value."
+    },
+    {
+      "quote": "respectively. The experimental weight loss (WL%) value is greater than the calculated weight...loss (WL%) value for all blends in either environment which is a major indication of the",
+      "where": "Conclusions, page 46",
+      "note": "Table 6 contradicts this: CW2 -0.824, CW3 -0.737 and HW2 -0.694 in the inert environment and CW1 -0.145 in the oxidative one. I recomputed all 18 deviations with Eq. 4 and every one matches the table to 0.003, so the table is right and the conclusion is not."
+    },
+    {
+      "quote": "ore blending (CW2, CW3, HW2) showed negative deviation indicating a negative synergistic...effect",
+      "where": "Section 3.4, page 29",
+      "note": "The results section states the negative cases, so the paper disagrees with itself on synergy between Section 3.4 plus Table 6 and the abstract plus conclusions."
+    },
+    {
+      "quote": "inert environment and 720 °C to 950 °C in an air environment and MSW blends showed positive...synergy in both environments.",
+      "where": "Abstract, page 1",
+      "note": "Same disagreement: four of the eighteen blend-environment cases in Table 6 are negative."
+    },
+    {
+      "quote": "Homogenized HW          81.35    72.48     18.39     9.13          37.63          0.31           4.71           1.72          55.63        17.22          2.47",
+      "where": "Table 3, page 18",
+      "note": "Eq. 2 with these inputs gives 17.22 x 0.1865 - 2.44 x 0.8135 - 2.44 x 0.0471 x 8.936 x 0.1865 = 1.04 MJ/kg, not 2.47. It is also higher than the Average HW row despite higher moisture and lower HHV, which Eq. 2 cannot produce. Homogenized CW gives 3.97 against 3.02 reported. The three Average rows reproduce within 0.10 (3.80, 1.57, 2.93 against 3.80, 1.55, 2.83)."
+    },
+    {
+      "quote": "Average HW              78.83    71.07     17.77     11.16         36.5           0.27           4.74           1.78          56.71        17.53          1.55",
+      "where": "Table 3, page 18",
+      "note": "Comparison row for the line above: lower moisture and higher HHV than Homogenized HW, yet a lower reported LHV (1.55 against 2.47)."
+    },
+    {
+      "quote": "samples on a received basis were recorded at 3.02 MJ/Kg for CW, compared to 3.64 MJ/Kg...for DW and 2.47 MJ/Kg for HW.",
+      "where": "Section 3.1, page 17",
+      "note": "The same unreproducible values are repeated in the text; their mean feeds the 2.85 MJ/kg used for the energy recovery sums."
+    },
+    {
+      "quote": "the MSW samples decreases in the same order as the carbon content, DW had 5.61% hydrogen,...HW and CW had 5.37%, and 4.71% respectively",
+      "where": "Section 3.1, page 16",
+      "note": "Table 3 has HW 4.71 and CW 5.37; the text swaps them, and the swapped order also contradicts the same sentence's claim that hydrogen follows the carbon order DW > CW > HW."
+    },
+    {
+      "quote": "Arrhenius and Coats-Redfern methods. The most suitable reaction models was found...dimensional diffusion (D1) for stage II and two-dimensional diffusion (D2) was most",
+      "where": "Conclusions, page 46",
+      "note": "Four lines earlier the same paragraph says the best models were one dimensional diffusional for stage II and stage III; the abstract says D1 and D2. Two statements in one paragraph disagree."
+    },
+    {
+      "quote": "components present in iron ore are Fe2O3 and SiO2 with 55% and 28.05% respectively.",
+      "where": "Section 3.2, page 21",
+      "note": "The Table 5 column adds to 102.02% (9.50+28.05+55.00+2.60+1.86+1.67+0.75+1.05+0.32+0.085+0.40+0.0045+0.73), about 2 points over 100. The theoretical OTC 0.301 is right for pure Fe2O3 (48/159.69 = 0.3006), but the ore is 55% Fe2O3, so the ore's own capacity is about 0.165."
+    },
+    {
+      "quote": "sufficient supply of OCs was beneficial for the conversion of fuels, increased reactivity, and",
+      "where": "Introduction, page 4",
+      "note": "For the new test: the paper states the direction of its own finding was already reported in references 26 to 29."
+    },
+    {
+      "quote": "literature. Approximately 12,000 kg of waste is gathered daily from various waste-producing...sources at the University of Punjab, this requires effective waste handling and/or waste-to-",
+      "where": "Introduction, page 5",
+      "note": "For the matters test: the named user and the stated need."
+    },
+    {
+      "quote": "kinetic method while comparing the activation energy values [75]. The supplementary Tables...(S3-S6) show that in an oxidative environment, the activation energy (Ea) values were slightly",
+      "where": "Section 3.5, page 37",
+      "note": "For the open test: most reported values sit in supplementary tables that are not part of the free accepted version on White Rose; no data availability statement, repository or code anywhere in the paper."
+    }
+  ],
+  "looked_at": "Read the full accepted-version PDF and text end to end, including all six main tables and the reference list, and rendered pages 18 to 21 as images to confirm Tables 3, 4 and 5 were not a text-extraction artefact. Recalculated with Python: all 18 deviations in Table 6 (all match Eq. 4), the additive model behind them (it fits a pure-ore weight loss of about 10.2%, close to the 9.50% LoI, when blends are read as 10/110, 25/125 and 50/150), the 12 proximate and ultimate row sums in Table 3 (all 100.00), all 6 LHVs from Eq. 2, the three ERP values (54, 109, 149 kWh/ton, all confirmed), the 1 MW and 2.5 MWe figures, the Table 5 constituent total and the Fe2O3 oxygen transport capacity. Searched 8 distinctive sentences through Europe PMC open-access full text and Crossref: no match, but Europe PMC holds open-access full text only, so this is not proof the text is original. Looked up 11 references in Crossref: all 11 exist with matching journals. Crossref update-to shows no retraction. Tried the links: the White Rose record and its accepted-version PDF work and carry no supplementary file; the DOI resolves to Elsevier under a user licence; ScienceDirect returned HTTP 403 to this machine, so I could not check whether the supplementary file is free there. For the new test I searched Crossref, Europe PMC and arXiv through the local tool and compared the hits with the reference list; I read the records and abstracts of the closest earlier papers, not their full texts. WebSearch was not used.",
+  "agent": "claude-opus-5-5",
+  "date": "2027-01-01",
+  "picked": "chosen"
+}

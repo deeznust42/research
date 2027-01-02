@@ -1,0 +1,99 @@
+{
+  "paper": "W2612450137",
+  "check": "usefulness",
+  "result": "scored",
+  "summary": "Gives written-out procedures for embedding a given abelian or ad-nilpotent subalgebra in a maximal one of the same type, then uses them on the 15-dimensional symmetry algebra of the flat wave equation, on G2, and on twelve invariant solutions. Everything recomputed here - symmetries, structure constants, root spaces, invariants, solutions - is right. No Maple worksheets are shared, the printed Levi decomposition of N(U) lists an element that does not normalise the translations, and the twelve algebras do not give all Lie-Bianchi types.",
+  "tests": {
+    "new": {
+      "answer": "partly",
+      "why": "Dietrich-Faccin-de Graaf (J. Symb. Comput. 56, 2013) and de Graaf's book give the real-form and Cartan-decomposition algorithms, but neither embeds a given abelian or nilpotent subalgebra in a maximal one, so that is an addition; against it, the steps are standard structure theory and the worked outputs so(2,2), su(2,2) and the maximal compact of G2 are known."
+    },
+    "matters": {
+      "answer": "yes",
+      "why": "It names the group that needs it, people who reduce differential equations by subalgebras of the symmetry algebra, and shows the need from its own earlier work, where badly chosen subalgebras left invariants that could not be found; the longer list of subalgebras and solutions is what that group works from."
+    },
+    "proven": {
+      "answer": "partly",
+      "why": "I re-derived the 15-dimensional algebra, its Killing signature, N(U), the Cartan algebras, the root spaces, the two copies of so(3), and all twelve subalgebras with their invariants and solutions, and every one agrees; but the text says the twelve are of all possible Lie-Bianchi types, which they are not."
+    },
+    "open": {
+      "answer": "partly",
+      "why": "No worksheet, script or data can be downloaded and the Maple commands said to be standard are never listed; against that, the algorithms are written out step by step, both commutator tables are printed, the software cited is free, and all four links in the paper answered 200 today, so the work can be redone with effort."
+    },
+    "clean": {
+      "answer": "partly",
+      "why": "No number is wrong: every sum, reduction and solution I recomputed agrees; the slips are all of one kind, a wrong symbol - the printed semisimple part of N(U) lists e5, which does not normalise the translations, the eigen-vectors given for ad(e6) are those of ad(e2), e15 is defined with one sign and used with the other, and one root space has two dimensions in one place and one in the other."
+    }
+  },
+  "evidence": [
+    {
+      "quote": "Algorithms for embedding certain types of nilpotent subalgebras in maximal subalgebras of the same type are developed, using methods of real algebraic groups.",
+      "where": "Abstract, page 1",
+      "note": "The main claim. The three algorithms are in Section 3."
+    },
+    {
+      "quote": "These algorithms are applied to determine non-conjugate subalgebras of the symmetry algebra of the wave equation, which in turn are used to determine a large class of invariant solutions of the wave equation.",
+      "where": "Abstract, page 1",
+      "note": "Twelve three-dimensional subalgebras and their solutions are in Section 6. I substituted every closed form back into u_xx+u_yy+u_zz-u_tt=0 in sympy; (7), (20), (23), (27), (31), (35), (39), (43) and (47) all give 0, and the reductions to (9) and (14) hold as exact operator identities."
+    },
+    {
+      "quote": "S = he15 , e14 , e13 , e6 , e5 , e4 i",
+      "where": "Section 4.4, page 10",
+      "note": "e5 does not normalise U = he8, e10, e11, e12i: [e5, e8] = -e6, which is outside U. Solving [X, U] in U over the 15-dimensional algebra gives N(U) = he2, e4, e6, e7, e8, e10, e11, e12, e13, e14, e15i, 11-dimensional, so the semisimple part is he15, e14, e13, e6, e4, e2i. With e5 in place of e2 the set is not closed either, since [e6, e13] = e2."
+    },
+    {
+      "quote": "The eigen-values of ad(e6 ) in S, counting multiplicities, are 1, 1, −1, −1, 0, 0 and eigen-vectors for eigen-value 1 are −e15 +e4 , −e13 +e6 .",
+      "where": "Section 4.4, page 10",
+      "note": "ad(e6) takes -e13+e6 to -e2, so it is not an eigen-vector of ad(e6); for ad(e6) the eigen-vectors with eigen-value 1 are e2+e13 and e4+e14. The two listed are the eigen-vectors of ad(e2), and e2 is the element the paper then uses for A = he2, e7i."
+    },
+    {
+      "quote": "e15 = y∂x − x∂y ... because e15 = x∂y − y∂x and e14 =",
+      "where": "Section 4.4, pages 9 and 11",
+      "note": "Two opposite signs for the same generator. Table 1 in Appendix 1, the root vector -e15+e4 and the subalgebras in Section 6 all need the second one: with e15 = y∂x - x∂y, [e2, e4-e15] = -(e4-e15), so e4-e15 would sit in the wrong root space."
+    },
+    {
+      "quote": "Lb = L−ω7 −ω2 = he8 , e10 i ... L−ω7 −ω2 = he8 + e10 i",
+      "where": "Section 6, page 15 and Section 4.4, page 11",
+      "note": "One place makes this root space two-dimensional, the other one-dimensional. ad(e2) sends e8 to -e10 and e10 to -e8, so the eigen-vectors are e8+e10 with eigen-value -1 and e8-e10 with +1; the one-dimensional form on page 11 is the right one, and page 15 already lists e8-e10 separately as Lb+2d."
+    },
+    {
+      "quote": "The algebras given below were of all possible Lie–Bianchi types.",
+      "where": "Section 6, page 15",
+      "note": "Classifying the twelve from their brackets gives abelian (three of them), the Heisenberg algebra, R + aff(1), ad with eigen-values (-1,-1), ad with (-1,1), two of rotation type, sl(2,R) and two copies of so(3). Bianchi type IV and the general VI_h and VII_h families are not among them."
+    },
+    {
+      "quote": "These algebras are non-conjugate by construction.",
+      "where": "Section 1, page 2",
+      "note": "L3,2 = he14, e11, e12i and L4,2 = he14, -e6+e13, -e4+e15i have the same bracket pattern ([A,B]=C, [A,C]=-B, [B,C]=0) and the same split into one compact semisimple and two ad-nilpotent elements, so the test the paper states for solvable subalgebras does not separate them. For the two copies of so(3) the paper does give the argument, through their centralisers, and I confirmed it."
+    },
+    {
+      "quote": "This type of complete symmetry analysis has not been done",
+      "where": "Section 1, page 2",
+      "note": "The paper says plainly that the full non-conjugacy analysis is outside its scope."
+    },
+    {
+      "quote": "We will use standard Maple commands and Algorithm 3.3 to embed U in a maximal ad-nilpotent",
+      "where": "Section 4.4, page 10",
+      "note": "The commands are not listed and no worksheet is supplied, so each computation has to be set up again. The algorithms and both commutator tables are printed in full, and the DifferentialGeometry package cited as [An] is free: its link, the two Maple help links, the Borel pdf link, the arXiv page and the DOI all returned 200 with curl."
+    },
+    {
+      "quote": "they are practically useless, because a preliminary step is to find their invariants and there is no algorithmic procedure to do that",
+      "where": "Section 1, page 1",
+      "note": "Names the audience and the need: people computing invariant solutions by symmetry reduction, who need subalgebras whose invariants can actually be found."
+    },
+    {
+      "quote": "(IV.c) L3,3 = he1 + 2e10 + 2e14 , −e3 − 2e11 + 2e13 , −4e5 − 8e12 − 8e15 i",
+      "where": "Section 6, page 20",
+      "note": "Checked: the three vector fields close (brackets [A,B]=C, [A,C]=-16B, [B,C]=16A, so a copy of so(3)), both listed invariants are annihilated by all three, and the solution (47) satisfies the wave equation exactly. The same holds for all eleven other subalgebras and their invariants."
+    },
+    {
+      "quote": "the Killing form of the full algebra has seven negative eigen-values",
+      "where": "Section 4.4, page 12",
+      "note": "Recomputed from the structure constants: the Killing form has 7 negative and 8 positive eigen-values and nonzero determinant, matching a maximal compact subalgebra of dimension 3+3+1."
+    }
+  ],
+  "looked_at": "Full text of all 23 pages including both appendix commutator tables, with pages 10, 11 and 17 rendered as images where the equations were garbled. Recomputed in sympy: all 16 generators verified to be point symmetries of the wave equation; the structure constants of the 15-dimensional algebra recomputed and compared against Table 1; N(U) solved for directly (11-dimensional); Killing form signature; centralisers of k1 and of he15,e14,e13i; all twelve three-dimensional subalgebras checked for closure with every listed joint invariant; the reductions (9) and (14) verified as exact operator identities; every closed-form solution substituted back into the equation; the elliptic-integral and Legendre identifications checked against the standard equations. Nine distinctive sentences searched in Europe PMC full text and Crossref with no match - Europe PMC holds open-access full text and is thin on pure mathematics, so this is not proof that the text is original. Fifteen references looked up in Crossref: fourteen found with matching journal, year, volume and pages; the Agricola article in Notices Amer. Math. Soc. is not indexed there, and I could not confirm it from a second index. No retraction notice on the DOI. The two Maple help links, the DifferentialGeometry link, the Borel pdf, the arXiv page and the DOI all returned 200 with curl. Five searches for the closest earlier work. No web search calls were used.",
+  "agent": "claude-opus-5-5",
+  "date": "2027-01-01",
+  "picked": "chosen"
+}

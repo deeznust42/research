@@ -1,0 +1,88 @@
+{
+  "paper": "W2749696439",
+  "check": "usefulness",
+  "result": "scored",
+  "summary": "Carries two known results, the Lah-Ribaric converse of Jessen's inequality and the Mercer-type variant, over to a refined Jessen inequality with a weight function and two functionals, then runs the published exponential-convexity method on the resulting functionals and adds Lagrange- and Cauchy-type mean value theorems. The two main theorems check out. Inequality (2.1) is not right as printed, B is missing on its right-hand side, and the earlier Mercer-type variants of Jessen's inequality are not cited. No data, code or material to share.",
+  "tests": {
+    "new": {
+      "answer": "partly",
+      "why": "With the weight identically 1, Theorem 2.3 is the Mercer-type variant of Jessen's inequality already known from Cheung-Matkovic-Pecaric (2006) and Abramovich-Baric-Pecaric (2008), neither cited, and Section 3 runs the method of Jaksetic-Pecaric [11] with the same four families used in [10] and [15]. The weighted two-functional layer is a small real addition."
+    },
+    "matters": {
+      "answer": "partly",
+      "why": "The audience is other workers on Jessen-type functionals and Cauchy-type means, who can build on it, and the same authors did in their 2019 weighted Jessen paper. But the paper names no user, gives no example, no application and no Stolarsky-type mean: it stops at the four functionals of Remark 3.9."
+    },
+    "proven": {
+      "answer": "yes",
+      "why": "Both main theorems hold: I recomputed Theorems 2.2 and 2.3 on explicit three-point functionals with a weight matrix meeting (1.1) and convex exponentials, and each follows from Theorem 1.1 or 1.2 with the substitution Phi(t)=Psi(eta+zeta-t). The constant of Theorem 4.2 matches the functional of Remark 3.4 at t^2/2, which I recomputed."
+    },
+    "open": {
+      "answer": "na",
+      "why": "A pure inequalities paper: it has no data, no code and no materials to share, and it offers none."
+    },
+    "clean": {
+      "answer": "partly",
+      "why": "Inequality (2.1) as printed fails on an admissible instance I computed (470.23 left, 385.08 right); it needs B on the right, which the proof line shows was intended, and the results using it still hold. Also a sign slip in the proof of Theorem 2.2 and a reference year printed 2103. Sixteen references looked up, fifteen confirmed; eight sentences searched, no matching text; no retraction."
+    }
+  },
+  "evidence": [
+    {
+      "quote": "In this paper, we introduce the extension of Jessen functional and investigate logarithmic and exponential convexity. We\nalso give mean value theorems of Cauchy and Lagrange type. Several families of functions are also presented related to our\nmain results.",
+      "where": "Abstract, page 429",
+      "note": "This is the main claim. Each part is delivered: Theorems 2.2 and 2.3, the exponential convexity of Section 3, the mean value theorems of Section 4 and the four families of Lemma 3.8."
+    },
+    {
+      "quote": "B(Ψ(A(h · ω))) ⩽ [ζ − A(h · ω)]/[ζ − η] Ψ(η) + [A(h · ω) − η]/[ζ − η] Ψ(ζ).",
+      "where": "Theorem 2.1, inequality (2.1), page 430, read in the text and on the rendered page",
+      "note": "Recalculated in Python. A(h · ω) is a function of the second variable, so B is missing on the right. On E with three points, A = (0.4763, 0.0133, 0.5103), B = (0.2608, 0.4904, 0.2488), a weight matrix with rows (1.8869, 0.1278, 1.7896), (1.5555, 0.4537, 1.4946), (0.1576, 1.8284, 0.2500) that satisfies (1.1) in both directions, h = (0.1170, 0.4408, 0.9562), I = [0,1] and Ψ(t) = exp(7.6057t): the left side is 470.23 and the right side at the first point is 385.08. Replacing A(h · ω) on the right by B(A(h · ω)) = A(h) = 0.5496 gives 1104.85 and the inequality holds."
+    },
+    {
+      "quote": "Since B is isotonic linear and normalized functional, (2.1) holds.",
+      "where": "Proof of Theorem 2.1, page 431",
+      "note": "B is applied to the pointwise bound, so the printed right-hand side of (2.1) should carry B as well. With that one symbol restored, (2.1) is Theorem 1.1 applied to B and A(h · ω), and the proofs that use it go through."
+    },
+    {
+      "quote": "Ψ(η + ζ − A(h)) ⩽ Ψ(η) + Ψ(ζ) − B(Ψ(A(h · ω))).",
+      "where": "Theorem 2.2, page 431",
+      "note": "Holds in every admissible instance I tried, including the one above (30.74 against 1540.29). It follows from Ψ(η + ζ − t) ⩽ Ψ(η) + Ψ(ζ) − Ψ(t) applied pointwise and then B, with B(A(h · ω)) = A(h).",
+      "source_url": "https://journals.umcs.pl/a/article/view/19849",
+      "source_quote": "Abramovich, S., Barić, J., Pecarić, J., A variant of Jessen’s inequality of Mercer’s type for superquadratic functions, J. Inequal. Pure Appl. Math. 9(3) (2008), Article 62."
+    },
+    {
+      "quote": "B(Ψ(η + ζ − A(h · ω))) ⩽ Ψ(η) + Ψ(ζ) − A(Ψ(h)).",
+      "where": "Theorem 2.3, page 431",
+      "note": "With the weight identically 1 and B = A this is Ψ(η + ζ − A(h)) ⩽ Ψ(η) + Ψ(ζ) − A(Ψ(h)), the Mercer-type variant for isotonic linear functionals published in 2006 and 2008. Those papers are not in the reference list; the two Mercer items there, [16] and [17], are about the Ky Fan inequality and elementary mean values.",
+      "source_url": "https://journals.umcs.pl/a/article/view/19849",
+      "source_quote": "Cheung, W. S., Matković, A., Pecarić, J., A variant of Jensen’s inequality and generalized means, J. Inequal. Pure Appl. Math. 7(1) (2006), Article 10."
+    },
+    {
+      "quote": "Ψ(η + ζ + A(h)) ⩽ B(Ψ(η + ζ − A(h · ω))).",
+      "where": "Proof of Theorem 2.2, page 431",
+      "note": "A sign slip: the line before it reads Φ(t) = Ψ(η + ζ − t), so this should be Ψ(η + ζ − A(h)), as in the statement of the theorem."
+    },
+    {
+      "quote": "The last statement follows from the fact that if Ψ is concave, then −Ψ is convex and A, B are linear on\nL.",
+      "where": "End of the proof of Theorem 2.2, page 431",
+      "note": "Theorem 2.2 has no statement about concave functions, so this sentence has nothing to attach to."
+    },
+    {
+      "quote": "We construct m-exponentially convex functions and exponentially convex functions by applying an\nelegant method from [11].",
+      "where": "Section 3, page 432",
+      "note": "Section 3 and Section 4 follow that published method step for step, with the four families of Lemma 3.8 that the same method is applied to in [10] and [15]."
+    },
+    {
+      "quote": "Ω(Ψ) = Ψ(η) + Ψ(ζ) − B(Ψ(A(h · ω))) − Ψ(η + ζ − A(h)),",
+      "where": "Remark 3.4, equation (3.1), page 432",
+      "note": "Recalculated: with Ψ(t) = t^2/2 this functional equals 0.2347 on the instance above, the same value as the constant of Theorem 4.2, half of η^2 + ζ^2 − (η + ζ − A(h))^2 − B([A(h · ω)]^2). The two agree."
+    },
+    {
+      "quote": "J. Math. Inequal., 7 (2103), 739–750.",
+      "where": "Reference [9], page 436",
+      "note": "The year is printed 2103. The paper exists: n-Exponential Convexity of Hardy-type and Boas-type functionals, J. Math. Inequal. 7 (2013) 739-750, doi 10.7153/jmi-07-67."
+    }
+  ],
+  "looked_at": "All eight pages of the full text, every theorem, proof, lemma and the reference list, with pages 430 and 431 re-read as rendered images to rule out PDF garbling. Recomputed Theorems 2.1, 2.2, 2.3 and the constant of Theorem 4.2 in Python on explicit three-point functionals with weight matrices satisfying (1.1), and searched 200,000 random admissible instances for a counterexample to (2.1). Eight distinctive sentences searched in Europe PMC open-access full text and Crossref: no match, but Europe PMC holds open-access full text only, so that is not proof of originality. Sixteen references looked up in Crossref: thirteen found there, and Jessen (1931) and Pecaric-Peric (An. Univ. Craiova 2012) confirmed from two independent reference lists; only [18], in Proc. Pakistan Acad. Sci., I could not confirm. Crossref update-to: no retraction. Closest earlier work: the full text of Jaksetic-Naeem-Pecaric (J. Inequal. Appl. 2016) read, the abstract page and keywords of Khan-Pecaric-Rodic Lipanovic (J. Math. Inequal. 2013) read, and the 2006 and 2008 Mercer-type variants of Jessen's inequality confirmed only from a 2025 reference list, since the JIPAM mirrors answered 503 and 403. OpenAlex was not used. The paper offers no data, code or material link, so there was none to try.",
+  "agent": "claude-opus-5-5",
+  "date": "2027-01-01",
+  "picked": "chosen"
+}

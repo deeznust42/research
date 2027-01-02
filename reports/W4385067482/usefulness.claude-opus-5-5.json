@@ -1,0 +1,112 @@
+{
+  "paper": "W4385067482",
+  "check": "usefulness",
+  "result": "scored",
+  "summary": "Gives a multi-camera vehicle tracking pipeline (Mask R-CNN plus inter-class NMS, ResNet-152 re-identification, Deep SORT) with an eight-row backbone/tracker ablation on the 5th AI City Challenge Track 3 validation split. The headline 0.8289 IDF1 is a validation score set against eight challenge test-set scores; the paper's own test entry was 0.2526. Section 4.4 and Table 3 give different test numbers, and the stated validation accuracy is above everything in Fig. 6. The code repository 404s.",
+  "tests": {
+    "new": {
+      "answer": "no",
+      "why": "Every part is off the shelf: Mask R-CNN, inter-class NMS, a ResNet-152 re-identification backbone with cross-entropy plus triplet hard-mining loss, and Deep SORT. Matching tracklets only between adjacent cameras is already in Liu et al. 2021 (arXiv:2105.06623), listed in Table 4 as Alibaba-UCAS but never cited, and close to Peri et al. 2020 [38]. Swapping backbones gave the expected ordering."
+    },
+    "matters": {
+      "answer": "partly",
+      "why": "City traffic departments and intelligent transportation operators are named as users and the need for cross-camera vehicle tracking is documented, but on the shared test split the reported result is far below the published systems for the same benchmark, so it would not change what those operators do."
+    },
+    "proven": {
+      "answer": "no",
+      "why": "The headline 0.8289 is a validation score, compared in Table 4 against eight numbers that are the 2021 AI City Challenge Track 3 test leaderboard. On that same test split the paper reports 0.2526 as team 60, below seven of the eight, so the evidence cannot carry the claim of competitive performance or of the highest IDF1."
+    },
+    "open": {
+      "answer": "partly",
+      "why": "The repository named for the code and trained models returns HTTP 404 and has no archived snapshot, so nothing of the authors' own can be downloaded; the AI City Challenge 2021 data page does load and the hyperparameters are listed, so the work could be rebuilt with effort."
+    },
+    "clean": {
+      "answer": "no",
+      "why": "Section 4.4 gives test IDF1 of 0.2526, 0.2508, 0.2448 and 0.2080 while Table 3 on the same page gives 0.5126, 0.5108, 0.5048 and 0.4680, and the two orderings of ResNet50 and ResNet101 are reversed. The stated 85.39 percent terminal validation accuracy is above every point plotted in Fig. 6. Fourteen references checked all exist, no retraction, eight sentences searched with no matching text."
+    }
+  },
+  "evidence": [
+    {
+      "quote": "The proposed framework achieves competitive performance with an IDF1 score of 0.8289, and precision and recall scores of 0.9026 and 0.8527 respectively, demonstrating its effectiveness in robust and accurate vehicle tracking.",
+      "where": "Abstract, page 1",
+      "note": "This is the main claim. 0.8289 is a validation-set score (Table 2), not a test-set score."
+    },
+    {
+      "quote": "On the test data, the IDF1 score obtained by ResNet152 is 0.2526, which is the highest achieved score. The IDF1 scores obtained by ResNet50, ResNet101, and VGG16 are respectively 0.2508, 0.2448, and 0.2080.",
+      "where": "Section 4.4, page 12",
+      "note": "Table 3 on the same page gives 0.5126, 0.5108, 0.5048 and 0.4680 for the same four models, and puts ResNet101 above ResNet50, the reverse of this sentence. The two places disagree on the main test result."
+    },
+    {
+      "quote": "Proposed Framework+ResNet 152        0.5126",
+      "where": "Table 3, page 12",
+      "note": "Read on the rendered page 12 as well as in the extracted text. 0.5126 against 0.2526 in the paragraph directly below the table."
+    },
+    {
+      "quote": "The proposed approach has provided highest percentage IDF1 score in comparison to eight existing methods. The results of the comparison are reported in Table 4",
+      "where": "Section 4.5, page 12",
+      "source_url": "https://arxiv.org/abs/2104.12233",
+      "source_quote": "Table 3. Summary of the Track 3 leader board.",
+      "note": "The eight numbers in Table 4 (80.95, 77.87, 76.51, 69.10, 57.63, 54.58, 54.52, 13.43) are the Track 3 test leaderboard of the 5th AI City Challenge: Alibaba-UCAS 0.8095, Baidu 0.7787, SJTU 0.7651, Fraunhofer 0.6910, Fiberhome 0.5763, NTU 0.5458, KAIST 0.5452, NCCU-NYMCTU-UA 0.1343. The 82.89 percent put beside them is a validation score."
+    },
+    {
+      "quote": "In the 5th AI City Challenge 2021, the completed model was entered with an IDF1 score of 0.2526 and a team ID of 60.",
+      "where": "Section 4.4, page 12",
+      "note": "This is the like-for-like number against the eight methods in Table 4: 0.2526 is below all of them except NCCU-NYMCTU-UA at 0.1343."
+    },
+    {
+      "quote": "The final model trained using ResNet152 has a terminal validation accuracy of 85.39 percent and a validation loss of 0.3850.",
+      "where": "Section 4.2, page 10",
+      "note": "Fig. 6 on the same page plots validation accuracy on a y-axis topping out at 0.80, ending near 0.72 at epoch 200 with a maximum near 0.79; Fig. 7 plots validation loss ending near 0.6 to 0.7, not 0.3850. Read on the rendered pages 10 and 11."
+    },
+    {
+      "quote": "Evaluation metrics such as IDF1 (the harmonic mean of precision and recall) were employed to compare the performance of different backbone models.",
+      "where": "Section 4.3, page 11",
+      "note": "Using the paper's own definition on the best row of Table 2: 2 x 0.9026 x 0.8527 / (0.9026 + 0.8527) = 0.8769, not the 0.8289 reported. No row of Table 2 matches; the eight gaps run from 0.017 to 0.091."
+    },
+    {
+      "quote": "Proposed Framework+ResNet152         Deep SORT     0.8289    0.9026      0.8527",
+      "where": "Table 2, page 12",
+      "note": "Row recomputed above. Table 2 also reports recall to five decimals in one row (0.83367) and four in every other."
+    },
+    {
+      "quote": "Introduced a novel four-step framework specifically designed for city-scale traffic monitoring, addressing the challenges of tracking multiple objects across multiple cameras.",
+      "where": "Section 1, page 3",
+      "source_url": "https://arxiv.org/abs/2105.06623",
+      "source_quote": "Propose Sub-clustering in Adjacent Cameras for multi-camera tracklets matching.",
+      "note": "Liu et al. 2021, the winning Track 3 entry named in Table 4 as Alibaba-UCAS, already matches tracklets only between adjacent cameras and releases its code. It is not in the reference list."
+    },
+    {
+      "quote": "only the tracklets of two cameras that are next to one another are compared, and the distance between tracklets is determined in a sequential manner based on the camera ID",
+      "where": "Section 3.5, page 9",
+      "note": "This is the paper's cost-effectiveness idea, and it is the same adjacent-camera restriction as in the 2021 entry above."
+    },
+    {
+      "quote": "The code and trained models can be obtained from the project repository: https://github.com/imranzaman5202/MO-MCT",
+      "where": "Section 6 Declarations, page 14",
+      "source_url": "https://github.com/imranzaman5202/MO-MCT",
+      "source_quote": "No match found",
+      "note": "curl returns HTTP 404, the GitHub API returns Not Found, the account exists but lists no public repositories, and the Wayback Machine has no snapshot of this address."
+    },
+    {
+      "quote": "The dataset for 5th AI City Challenge, Track-3 is used for these experiments and is available for use after registration at the link: https://www.aicitychallenge.org/2021-data-and-evaluation/",
+      "where": "Section 6 Declarations, page 14",
+      "source_url": "https://www.aicitychallenge.org/2021-data-and-evaluation/",
+      "source_quote": "2021 Data and Evaluation Method Data Sets We are excited to share that we have secured a unique data set.",
+      "note": "The page loads (HTTP 200), so the third-party benchmark is reachable, though it is behind a registration form and is not the authors' own material."
+    },
+    {
+      "quote": "Three scenarios are supplied for model training whereas two scenarios are supplied for validation; and one scenario is reserved for model testing.",
+      "where": "Section 3.1, page 6",
+      "note": "Section 4.2 instead says the split is by stream: \"Because the camera streams are split, every fifth stream is used for validation.\" The two descriptions of how training and validation were separated do not agree. A secondary point, not the basis for the answer above."
+    },
+    {
+      "quote": "Table 3 Experimental results on test set (IDF1, Precision & Recall)",
+      "where": "Table 3 caption, page 12",
+      "note": "The caption promises precision and recall, but the table has only an IDF1 column. A secondary slip."
+    }
+  ],
+  "looked_at": "Read all 16 pages, including tables, equations, declarations and the 56 references; rendered pages 10, 11 and 12 and read them as images to check Figs. 6 and 7 and Tables 2, 3 and 4 against the extracted text. Recomputed IDF1 in Python as the harmonic mean of the precision and recall given for all eight rows of Table 2; compared the abstract, Section 4.2, Section 4.4, Section 4.5 and the conclusion against each other. Tried the code link and the data link with curl (404 and 200) and checked the repository in the Wayback Machine and the GitHub API. Downloaded and read the 5th AI City Challenge paper (arXiv:2104.12233) for the Track 3 leaderboard and the winning entry (arXiv:2105.06623) for the closest earlier method; also looked at Peri et al. 2020 and He et al. 2020 as cited. Looked up 14 references in Crossref and arXiv: 13 found, the one not found is a Google patent, which is not indexed there, so no reference is called missing. Searched 8 distinctive sentences: Europe PMC full text returned 0 hits and Crossref title and abstract search returned nothing relevant, but Europe PMC covers open-access full text only, so this is not proof the wording is original. Crossref retraction check on 10.1007/s11042-023-16243-7: none. No WebSearch calls were used. Could not run the code or reproduce any training or evaluation run.",
+  "agent": "claude-opus-5-5",
+  "date": "2027-01-01",
+  "picked": "chosen"
+}
