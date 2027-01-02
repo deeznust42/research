@@ -1,0 +1,86 @@
+{
+  "paper": "W4408389113",
+  "check": "usefulness",
+  "result": "scored",
+  "summary": "Works out the photon sphere, shadow, energy emission rate and weak-field deflection angle of the already published F(R)-ModMax black hole, and reads EHT M87* limits off the shadow diameter. The shadow formulas reproduce exactly. The diameter is computed in units of the integration constant m0, but compared with EHT numbers given in units of the mass M = m0/2, so the paper's own pipeline gives 5.196 in the Schwarzschild limit where its Eq. (3.19) uses 6 sqrt(3) = 10.392. The headline bound fR0 < -1 rests on that comparison.",
+  "tests": {
+    "new": {
+      "answer": "no",
+      "why": "The recipe (photon sphere, shadow, energy emission, Gauss-Bonnet deflection, EHT comparison) is standard, applied to the solution already published in Prog. Theor. Exp. Phys. 2024, 023E01; the closest earlier papers are Sun et al., Chin. Phys. C 47, 025104 (2023) and Karmakar-Goswami, Eur. Phys. J. C 84, 969 (2024), and the paper says each trend it finds reproduces Refs. [72], [73] and [78]-[81]."
+    },
+    "matters": {
+      "answer": "partly",
+      "why": "The audience is the small group that tests modified-gravity metrics against EHT shadow sizes, and it is hinted at rather than named; one scalar observable against four free parameters (q, gamma, R0, fR0) leaves wide degenerate bands, so the bound would not change what anyone does."
+    },
+    "proven": {
+      "answer": "partly",
+      "why": "Taking the plotted diameters as given, the figures do mark where the model falls inside 9.5 < d < 12.5, but the abstract states the fR0 < -1 result as general while the demonstration is slices at hand-fixed gamma = 1, R0 = -0.1 and fR0 = -1.05, and one shadow diameter cannot separate four parameters."
+    },
+    "open": {
+      "answer": "partly",
+      "why": "There is no data or code to share, and I rebuilt Figs. 3, 4, 5 and 6 exactly from Eqs. (2.13), (3.10), (3.11) and (3.19); Fig. 8 cannot be rebuilt, because the source and receiver positions uR and uS are never given and Eq. (4.14) as printed gives almost no dependence on q or fR0."
+    },
+    "clean": {
+      "answer": "no",
+      "why": "The shadow diameter is plotted in units of m0 while the EHT quantities it is compared with are in units of M = m0/2, so the Schwarzschild limit of the paper's own pipeline is 5.196 against the 6 sqrt(3) = 10.392 used two pages later in Eq. (3.19); separately, the text's statement about Fig. 8(c) runs opposite to that figure. Ten references were looked up and all exist; no retraction."
+    }
+  },
+  "evidence": [
+    {
+      "quote": "the parameter fR0 plays an effective role in having results consistent with the EHT data such that the resulting shadow of AdS black holes in F (R)−ModMax gravity agrees with the observational data for fR0 < −1",
+      "where": "Abstract, page 1",
+      "note": "The main claim of the paper."
+    },
+    {
+      "quote": "Setting fR0 = 0, R0 = 4Λ, and γ = 0, the solution (2.13) becomes Reissner-Nordström-(A)dS black hole.",
+      "where": "Section II, page 3",
+      "note": "Eq. (2.13) has h(r) = 1 - m0/r + ..., and Reissner-Nordstrom-(A)dS has 1 - 2M/r + ..., so m0 = 2M. Figs. 2, 7 and 8 are captioned M = 1."
+    },
+    {
+      "quote": "From Figs. 4(a) and 4(b), it can be seen that dsh < 6 for positive values of parameter fR0, while for fR0 < −1, the shadow diameter can have greater values (see Fig. 4(c))",
+      "where": "Section III B, page 7",
+      "note": "Recomputing Eqs. (3.10) and (3.11) with m0 = 1 reproduces the plotted values: for gamma = 1, fR0 = 0.2, R0 = -0.1 I get 2*rsh = 5.06 at q = 0 down to 4.27 at q = 0.8, matching the 3.0 to 5.0 legend of Fig. 4(a). With m0 = 2M and M = 1 the same formulas give 10.39 at q = 0, i.e. twice the plotted number."
+    },
+    {
+      "quote": "where dmetric = 2rsh",
+      "where": "Section III B, page 9, below Eq. (3.19)",
+      "note": "Eq. (3.19) is delta = dmetric/(6 sqrt 3) - 1, and 6*sqrt(3) = 10.392 is the Schwarzschild diameter in units of M. Feeding the same pipeline its own Schwarzschild limit (q = gamma = R0 = fR0 = 0, m0 = 1) gives dmetric = 5.196, so delta = -0.5 where the definition requires 0. The two places differ by a factor of 2 on the quantity the EHT comparison is built on."
+    },
+    {
+      "quote": "Top panels of Fig. (5) verify that the constraint (3.18) can be satisfied for fR0 < −1.",
+      "where": "Section III B, page 7",
+      "note": "Reproducing Fig. 5 with m0 = 1 gives 2*rsh = 8.92 at fR0 = -1.05, gamma = 1, R0 = -0.1, q = 0.6, inside the quoted band. Redone with m0 = 2M, M = 1, ordinary values such as fR0 = 0.2, R0 = -0.1, q = 0 to 0.8 give 9.13 to 9.39, which is inside the 2 sigma band 8 to 14, so the stated need for fR0 < -1 does not follow."
+    },
+    {
+      "quote": "an AdS BH in F (R)−ModMax gravity with the same mass as Schwarzschild, has a greater shadow size compared to the Schwarzschild BH",
+      "where": "Section III B, page 9",
+      "note": "This compares 2*rsh measured in units of m0 with 6*sqrt(3) measured in units of M = m0/2, so the two sides are not at the same mass."
+    },
+    {
+      "quote": "it can be seen from Fig. 8(c) that light rays are more deflected by BHs in F (R) gravity compared to BHs in GR",
+      "where": "Section IV A, page 12",
+      "note": "In Fig. 8(c) (page 13, rendered at 300 dpi and read) the four curves run fR0 = 0.01 highest down to fR0 = 0.9 lowest at every impact parameter, so alpha falls as fR0 grows, the opposite of the sentence. The same statement is repeated in the conclusions on page 13."
+    },
+    {
+      "quote": "Considering uS → 0 and uR → 0, the deflection angle can be obtained for the infinite distance limit.",
+      "where": "Section IV A, page 12",
+      "note": "In Eq. (4.14) the third term carries uR^-1 and uS^-1, which diverge in that limit, and the A-dependent first and last terms cancel to leading order. Evaluating Eq. (4.14) at b = 1, uR = uS = 0.01 to 0.3 gives a spread of at most 0.004 between fR0 = 0.01 and fR0 = 0.9, while Fig. 8(c) separates those curves by about 0.3, so the figure does not follow from the printed formula."
+    },
+    {
+      "quote": "which is consistent with the results of Ref. [73], verifying that the nonlinear coupling parameter has an increasing effect on the shadow size ... which is similar with what obtained in Ref. [72]",
+      "where": "Section III A, page 7",
+      "source_url": "https://doi.org/10.1088/1674-1137/aca4bc",
+      "source_quote": "Black hole shadow in f(R) gravity with nonlinear electrodynamics*",
+      "note": "The paper states that the charge, ModMax and F(R) trends all match earlier work; I confirmed the trends numerically from Eqs. (3.10) and (3.11) and they are as stated."
+    },
+    {
+      "quote": "A possible way to distinguish modified gravity from general relativity is to compare its resulting shadow with observational data.",
+      "where": "Section III B, page 7",
+      "note": "The nearest thing to a named audience."
+    }
+  ],
+  "looked_at": "Full text of the arXiv version (2411.15757v2, same title and abstract as the Physics Letters B record), all equations, all eight figures, with pages 8, 11, 12 and 13 rendered at 110 to 300 dpi and read as images. Recomputed the photon-sphere radius, shadow radius, Hawking temperature, shadow diameter, the Schwarzschild deviation and the deflection angle in Python, and reproduced Figs. 3, 4, 5 and 6 on parameter grids. Checked Eq. (3.18) against the quoted EHT numbers for M87*. Eight distinctive sentences searched in Europe PMC full text and Crossref, no matches; Europe PMC holds open-access full text only and indexes this field thinly, so that is not evidence either way. Ten references looked up in Crossref ([25], [29], [31], [72], [73], [75], [81], [82], [84], [85], [87]) and all were found. Retraction check on the DOI: no update-to, no notice. Searched Crossref, Europe PMC and arXiv for closer earlier work. There is no data or code link in the paper to try. No web search tool was used.",
+  "agent": "claude-opus-5-5",
+  "date": "2027-01-01",
+  "picked": "chosen"
+}

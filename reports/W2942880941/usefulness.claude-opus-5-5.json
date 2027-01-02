@@ -1,0 +1,81 @@
+{
+  "paper": "W2942880941",
+  "check": "usefulness",
+  "result": "scored",
+  "summary": "Gives a complete derivation of an integral backstepping controller and a synergetic controller for a three-state HIV model, with a parameter table, so the simulations can be rebuilt; my rebuild reproduces the reported healthy-cell and virus curves. Both methods and the model come from the cited earlier papers, and the gain claimed, zero steady-state error, is what integral action is known to do. Asymptotic stability is asserted from a derivative that is only semi-definite, and no data, code, reference level or comparison-controller gains are given.",
+  "tests": {
+    "new": {
+      "answer": "no",
+      "why": "Both ingredients are taken from cited earlier work, the synergetic design from Boonyaprapasorn et al. 2016 on the same kind of HIV CD4+ T-cell model and the integral backstepping recipe from Arsalan et al. 2018, on the model of Aguilar-Lopez et al. 2016, and the outcome, that adding an integral term removes the steady-state offset, is what the paper's own introduction says integral control does."
+    },
+    "matters": {
+      "answer": "partly",
+      "why": "Other groups designing nonlinear controllers for HIV models can build on the strict-feedback transformation and the four-way comparison, but no clinical group is named, the control input runs to thousands of mg/L per day against a 75 mg/L initial viral load, and nothing here would change what anyone treating patients does."
+    },
+    "proven": {
+      "answer": "partly",
+      "why": "The simulations do support tracking with zero steady-state error and a viral load driven to zero, and I reproduced those end points, but the asymptotic stability claim rests on a derivative that is only negative semi-definite, the comparisons are read off figures with no settling-time numbers, and the figures are drawn at weekly samples that cannot show the behaviour in between."
+    },
+    "open": {
+      "answer": "partly",
+      "why": "There is no data or code link anywhere in the paper, but the model, both control laws and Table 1 are complete enough that I rebuilt the controller and matched several reported values, while the reference level for the infected cells, the reference values for the synergetic macro-variable and the gain, boundary layer and sliding surface of the comparison controller (53) are never given."
+    },
+    "clean": {
+      "answer": "partly",
+      "why": "The derivations I rechecked are correct and sixteen references all exist with no retraction, but Section 4.1 attributes a result to equation (52), which the paper defines as the generic backstepping law, and Table 1 lists an efficiency of drug a = 0.4 that does not appear in the model equation (1)."
+    }
+  },
+  "evidence": [
+    {
+      "quote": "nonlinear control algorithms based on the integral backstepping approach and synergetic control have been proposed to reduce steady-state error for robust tracking of infected helper T-cells to a set reference level",
+      "where": "Abstract, page 69447",
+      "note": "The main claim: tracking of the infected cells with zero steady-state error, with the viral load driven to zero."
+    },
+    {
+      "quote": "In this research work, two nonlinear controllers, synergetic control and integral backstepping control [26] have been proposed for HIV infection model.",
+      "where": "Section I, page 69448",
+      "note": "The closest earlier papers are the paper's own [2], synergetic control for an HIV CD4+ T-cell model, and [26], the integral backstepping recipe by overlapping authors, on the model of [1] (10.1155/2016/6284574).",
+      "source_url": "https://doi.org/10.1109/iccas.2016.7832364",
+      "source_quote": "Synergetic control for HIV infection system of CD4+T cells"
+    },
+    {
+      "quote": "Main purpose of integral control is to reduce constant steady state error in closed loop feedback systems",
+      "where": "Section I, page 69448",
+      "note": "The paper states the expected outcome of the change it makes, before making it."
+    },
+    {
+      "quote": "will always be negative definite and system states will be asymptotically stable at the desired equilibrium point",
+      "where": "Section III.C, page 69451",
+      "note": "The function is V2 = (1/2)e1^2 + (k/2)psi^2 + (1/2)e2^2 by eqs. (27) and (44), and eq. (49) gives its derivative as -c1*e1^2 - c2*e2^2, which is zero for every value of psi when e1 = e2 = 0, so it is negative semi-definite in the three error states and the asymptotic stability conclusion needs a further step such as LaSalle or Barbalat."
+    },
+    {
+      "quote": "system should be stable and system states must have a positive value and an acceptable and realistic behavior",
+      "where": "Section IV, page 69451",
+      "note": "Rebuilding eqs. (21), (35), (41) and (50) with Table 1 and the stated initial conditions (350, 125, 75) gives u(0) = 5178.9, so dx3/dt at t=0 is 40*125 - 9*75 - 5178.9 = -853.9 per day from x3 = 75, and the virus state crosses zero inside 0.1 day; my integration reaches about -326 at day 1 and the control input turns negative from about day 2.3. The figures are drawn at weekly sample points, which cannot show this."
+    },
+    {
+      "quote": "Simulation results also show that efficiency of drug has no effect on concentration of healthy cells, infected cells and viral load.",
+      "where": "Section IV.A, page 69452",
+      "note": "This holds only if the factor (1 - a) is in the plant as well as in control law (51); equation (1) has no a, though Table 1 lists Efficiency of drug (a) 0.4. With (1 - a)k in both, my run gives exactly the same three state trajectories as a = 0 and u(0) falls from 5178.9 to 3178.9, which matches the figure."
+    },
+    {
+      "quote": "in blood plasma grows faster by using integral backstepping controller (52) as compared to synergetic controller",
+      "where": "Section IV.A, page 69452",
+      "note": "Equation (52) is defined three paragraphs earlier as the generic backstepping law that omits the term b*e1*(eta1 - eta2); the integral backstepping laws are (50) and (51)."
+    },
+    {
+      "quote": "The values of the design parameter for the proposed controller are selected on hit and trial basis as there is no systematic method to design these values.",
+      "where": "Section IV, page 69451",
+      "note": "c1 = 0.8, c2 = 1, kappa = 0.8 and C1, C2, C3, T are given, but the infected-cell reference level, the references in macro-variable (2), and c3, beta and the sliding surface S of controller (53) are not, and the paper contains no data or code link."
+    },
+    {
+      "quote": "Drug dosage is high at start of therapy with integral backstepping controller which is not recommended for patients with poor medical health.",
+      "where": "Section V, page 69455",
+      "note": "The control input in Fig. 4 peaks near 6000 mg/L against an initial viral load of 75 mg/L, no bound on the dose is imposed anywhere, and no clinical group is named as the user of the result."
+    }
+  ],
+  "looked_at": "Full text, Table 1 and all 21 figures, with pages 3, 6, 7 and 8 rendered and read as images to recover the table and the zoomed insets. Rechecked eqs. (2) to (10), (22) to (35) and (40) to (51) by hand, then rebuilt the model and control laws in Python and recomputed u(0), the state trajectories, the zero-reference tracking and the drug-efficiency case. Eight distinctive sentences searched for matching text in Europe PMC open-access full text and Crossref, no hits; Europe PMC carries open-access full text only, and the paper's own venue is not in it, so this is not proof of originality. Sixteen of the 26 references looked up in Crossref, all found; retraction check on the DOI, none. Three related-work searches plus one web search. The paper has no data or code link to try, so nothing could be fetched; the only URL in it, eolss.co.uk in reference [10], returned an empty reply.",
+  "agent": "claude-opus-5-5",
+  "date": "2027-01-01",
+  "picked": "chosen"
+}

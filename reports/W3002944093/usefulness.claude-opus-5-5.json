@@ -1,0 +1,91 @@
+{
+  "paper": "W3002944093",
+  "check": "usefulness",
+  "result": "scored",
+  "summary": "Gives a field carbon density for a chir pine forest in Sudhnuti, AJK (0.145 Kt/ha above-ground biomass from 108 plots, all listed in S1 File) and a seven-date Landsat unmixing series 1989-2018 showing loss then recovery. Every table reproduces exactly. The carbon series is forest area times one constant measured in 2017, only the 2018 map has an accuracy check, and the headline net change of 561 ha is smaller than that map's own commission error, so the abstract's net figures are less certain than stated.",
+  "tests": {
+    "new": {
+      "answer": "partly",
+      "why": "Unmixing with per-date thresholds and a constant carbon density is standard (the paper's own refs 14-20), and Nizami 2012 and Shaheen 2016 already give chir pine carbon density for Pakistan and Kashmir; new here is a district-level figure and a 1989-2018 trajectory running opposite to the regional loss in Qamer et al. 2016 and Ali et al. 2018, neither cited."
+    },
+    "matters": {
+      "answer": "yes",
+      "why": "The AJK State Forest Department, which manages this forest and co-authored the paper, is named as the user, the paper states its management plans lack carbon stock density, and Pakistan's REDD+ reporting in the cited Munawar et al. 2015 needs exactly such local per-hectare values."
+    },
+    "proven": {
+      "answer": "partly",
+      "why": "The 1989-1999 loss and 1999-2018 gain are large enough to survive, and the 108-plot mean reproduces exactly, but only the 2018 map has an error matrix, the six earlier maps rest on thresholds picked by eye, no uncertainty is reported, and the abstract's net 561 ha and 147.83 Kt are smaller than the commission error of the one map that was checked."
+    },
+    "open": {
+      "answer": "partly",
+      "why": "All four supporting files download today and S1 File lists every plot's coordinates and biomass, enough to reproduce the 0.145 Kt/ha mean, but the PFI allometric equations, the AGB to BGB ratio, the endmember selections and the fraction rasters are not supplied and there is no code."
+    },
+    "clean": {
+      "answer": "partly",
+      "why": "Tables 2, 3 and 4, the error matrix and the 108-plot mean all recompute exactly, and no matching text or retraction was found; the slips are secondary: a period labelled 1989-1999 that Table 3 assigns to 1989-1993, 'about 25 years' for 29 years, 0.181 against 0.182 Kt/ha, a cited average biomass given as 0.192 Kt/ha against that paper's 302.74 t/ha, and four plot coordinates over 60 seconds."
+    }
+  },
+  "evidence": [
+    {
+      "quote": "Our analysis shows net increase of 561 ha in forest cover and 40.39 Kt of ACS along with increase in corresponding CO2 sequestrations of ... 147.83 Kt over the study period.",
+      "where": "Abstract, page 1",
+      "note": "Recomputed from Table 2: 20262 - 19701 = 561 ha; 561 x 0.072 Kt/ha = 40.392 Kt; 40.39 x 3.66 = 147.83 Kt. The stated conversion is 44/12 = 3.6667, which would give 148.10; every CO2 figure in Table 3 uses 3.66, a rounding of about 0.2%."
+    },
+    {
+      "quote": "As the past forest inventory data (reflecting carbon stock density) was not available for the study area, the carbon stock difference between the intervals was calculated",
+      "where": "Section 2.6, page 8",
+      "note": "One 2017 field value (0.072 Kt/ha) is applied to all seven dates, so every carbon and CO2 number in Tables 2 and 3 is the forest area multiplied by that constant and carries no information beyond the area series. I checked all six rows of Table 3: 1178 x 0.072 = 84.82 against 84.81, and so on."
+    },
+    {
+      "quote": "The classification results of latest Landsat 8 OLI scene (November, 2018) were assessed using the sample points collected during field survey.",
+      "where": "Section 2.5, page 8",
+      "note": "S1 Table gives 77/80 forest pixels correct, a user's accuracy of 96%, so about 4% of the 20,262 ha mapped as forest in 2018, roughly 810 ha, may not be forest. That is larger than the 561 ha net change claimed for 1989-2018. The 1989-2015 maps have no accuracy check at all."
+    },
+    {
+      "quote": "The threshold values of >0.82, >0.73, >0.72, >0.80, >0.81, >0.83 and >0.82were used for classification of VF images",
+      "where": "Section 2.4, page 6",
+      "note": "Each date's forest area depends on a threshold chosen by visual interpretation, and the values vary by 0.11 between dates; no test of how the areas move with the threshold is reported."
+    },
+    {
+      "quote": "major reduction in forest area (1178 ha) occurred during 1989–1999 imposing a negative change in forest cover from 41.82% to 39.32%",
+      "where": "Section 3, page 8",
+      "note": "Table 3 assigns 1178 ha to 1989-1993, and Table 2 gives 41.82% for 1989 and 39.32% for 1993. The 1989-1999 loss is 1178 + 949 = 2127 ha, which is what the Conclusion states."
+    },
+    {
+      "quote": "Net CO2 sequestrations (147.84 Kt) surpassed its emissions over a duration of about 25 years",
+      "where": "Section 3, page 9",
+      "note": "1989 to 2018 is 29 years, and the Abstract gives the same total as 147.83 Kt."
+    },
+    {
+      "quote": "These results are in line with some studies conducted in close vicinity or same region. For example, Shaheen et al. [46] have reported an average biomass value of 0.192",
+      "where": "Section 4, pages 9-10",
+      "source_url": "https://www.pakbs.org/pjbot/PDFs/48(6)/20.pdf",
+      "source_quote": "Average biomass calculated for the forests was 302.74 t/ha.",
+      "note": "That paper's stated average is 302.74 t/ha; 191.8 t/ha is its figure for Pinus roxburghii alone, a 63.35% share of the average. Against 302.74 t/ha this study's 182 t/ha is not close."
+    },
+    {
+      "quote": "confirmed an average biomass of 0.181 Kt/ha with corresponding carbon value of 0.091 Kt/ha",
+      "where": "Section 5, page 14",
+      "note": "Section 4 gives 0.182 Kt/ha for the same quantity, and 0.145 + 0.037 = 0.182."
+    },
+    {
+      "quote": "It is believed by 68% of respondents that lowering trend in livestock rearing that declined during last two decades has contributed significantly towards forest cover improvement",
+      "where": "Section 4, page 12",
+      "note": "No sample size, sampling method or questionnaire for this social survey appears in Materials and methods or the supporting files, so the 68% has no stated denominator."
+    },
+    {
+      "quote": "33⁰ 46' 77.9\"...73⁰ 38' 107\"",
+      "where": "S1 File, page 3 (read on the rendered page)",
+      "note": "Plots 81, 82, 83 and 85 carry more than 60 seconds (107\", 667\", 825\", 77.9\", 79.8\"), so those four of 108 plots cannot be located; confirmed on the rendered PDF page, not a text-extraction artefact."
+    },
+    {
+      "quote": "All relevant data are within the manuscript and its supporting information files.",
+      "where": "Data Availability, page 1",
+      "note": "All four supporting files download (6.1 MB, 2.7 MB, 140 KB, 13 KB). Averaging the 108 tons/ha values in S1 File gives 145.28 t/ha, matching the stated 0.145 Kt/ha (carbon 72.64 t/ha against 0.072). The PFI allometric equations, the AGB to BGB ratio behind 0.037 Kt/ha, the endmember selections and the fraction rasters are not supplied."
+    }
+  ],
+  "looked_at": "Full text of all 19 pages with every table, plus all four supporting files downloaded from PLOS (S1 and S2 Fig, S1 File, S1 Table) and S1 File's page 3 rendered as an image. Recomputed in Python: the mean of the 108 per-plot values in S1 File (145.28 t/ha), every cell of Tables 2, 3 and 4 (cover percentages against 471 km2, stock = area x 0.072, the CO2 factor actually used, the mean, range, SD and SE), and the S1 Table error matrix including kappa (0.927). Nine distinctive sentences searched as exact phrases in Europe PMC full text and Crossref: the only hit was this paper itself, which is not proof of originality because Europe PMC holds open-access full text only. Twelve references looked up: nine confirmed by DOI in Crossref, Shaheen et al. 2016 confirmed and read on the Pakistan Journal of Botany site, the FAO APFSOS Pakistan country report confirmed (one web search); only Watson 2009 was not found in any index, and grey literature is often unindexed. Retraction check on the DOI in Crossref and Europe PMC: none. Closest earlier work found with Crossref, Europe PMC and arXiv and read at abstract level: Qamer et al. 2016, Ali et al. 2018, Iqbal and Khan 2014, Vicharnakorn et al. 2014. Not done: the raw Landsat reprocessing, and no detector was run.",
+  "agent": "claude-opus-5-5",
+  "date": "2027-01-01",
+  "picked": "chosen"
+}

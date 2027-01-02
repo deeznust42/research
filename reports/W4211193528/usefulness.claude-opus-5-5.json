@@ -1,0 +1,99 @@
+{
+  "paper": "W4211193528",
+  "check": "usefulness",
+  "result": "scored",
+  "summary": "Gives a first Chitral-only hydrological model: bias-corrected ERA5-Land driving SWAT, calibrated at Chitral city and validated over 1981-1995 and 2006-2015 (daily NSE 0.78-0.84), then projected to 2100. The headline numbers (+3.73/+5.62 C, -16%/-35% precipitation, +0.25%/-6.82% flow, peaks moving to April-May) all recompute from its own tables. Missing: the projections rest on one GCM realization with no uncertainty range and no glacier component, nothing is shared, and baseline temperatures in the text disagree with the tables.",
+  "tests": {
+    "new": {
+      "answer": "partly",
+      "why": "Dahri et al. 2021 (Sci. Total Environ. 144467, shared authors) already projected the high-altitude Indus including Kabul inflows with MIROC5 and MPI-ESM-LR under the same RCPs and reported earlier peak attainment; Hashmi et al. 2019 covered the Kabul flow regime, Ahmad et al. 2018 Chitral snow extent. Added here: a first SWAT run on bias-corrected ERA5-Land for Chitral alone."
+    },
+    "matters": {
+      "answer": "yes",
+      "why": "Named users are the hydropower projects underway in Chitral and water managers of the transboundary Kabul basin, and the need is documented in the paper: one climate station per 7,300 sq. km against the WMO guide of one per 250 sq. km, and cited studies that disagree on whether basin precipitation rises or falls."
+    },
+    "proven": {
+      "answer": "partly",
+      "why": "The calibration and two validation periods do support the flow simulation, but the abstract's claim that the gridded dataset was cross-validated rests on the same flows the model was tuned to, and every century-scale projection comes from one GCM realization, one bias-correction method and a model with no glacier mass-balance component, with no uncertainty range given."
+    },
+    "open": {
+      "answer": "partly",
+      "why": "The supplement and the Copernicus ERA5-Land link work today and the calibrated parameters are listed in Table 1, but the statement is that data sharing is not applicable, no source is named anywhere for the observed Chitral flows, and the bias-corrected series, the model setup and any code are not shared."
+    },
+    "clean": {
+      "answer": "partly",
+      "why": "The headline warming, precipitation and flow figures all recompute from Tables 5 to 7, twelve references were found and there is no retraction; the slips are secondary: a baseline mean temperature in the text that the tables contradict, a positive sign where the table implies a negative one, and Table 3's precipitation ranks 3 and 4 swapped against Table S2."
+    }
+  },
+  "evidence": [
+    {
+      "quote": "The results of the climate change...analysis reveal increment in the average temperature up to +3.73 °C and +5.62 °C for RCP4.5 and...RCP8.5, respectively, while the analysis of precipitation suggests an annual decrease up to −16%...and −35% against RCP4.5 and RCP8.5, respectively, by the end of century.",
+      "where": "Abstract, page 1",
+      "note": "These reproduce from Table 5 (mean of the late-century Tx and Tn deviations: 3.739 and 5.621) and from Table 6 weighted by the baseline monthly millimetres (893.18 mm/year): -15.93% and -35.06%, matching the -15.94% and -35.05% given in Section 3.3.2."
+    },
+    {
+      "quote": "In the late century, the analysis depicts the average temperature to be 3.73 °C and 5.62 °C for RCP4.5 and RCP8.5 corresponding to the baseline, which is −1.32 °C for the Chitral Basin.",
+      "where": "Section 3.3.1, page 12",
+      "note": "Table 5's twelve baseline months average 2.241 °C (Tx) and -6.358 °C (Tn), so the baseline mean is (2.241 + -6.358)/2 = -2.06 °C, not -1.32 °C."
+    },
+    {
+      "quote": "Observed data Obs_ µ (°C) = 2.2 (-6.3); Obs_SD (°C) = 8.43 (7.6)",
+      "where": "Supplementary Table S3",
+      "note": "The supplement's own observed means, 2.2 °C for Tx and -6.3 °C for Tn, give a baseline of -2.05 °C, agreeing with Table 5 and not with the -1.32 °C in Section 3.3.1."
+    },
+    {
+      "quote": "Observed values RCP4.5 and RCP8.5 are (Tx = 5.96/Tn = 2.76) °C and (Tx = 5.76/Tn = 0.62) °C, respectively.",
+      "where": "Section 3.3.1, page 12",
+      "note": "From Table 5 the midcentury RCP4.5 values are 2.241 + 2.959 = 5.20 °C for Tx and -6.358 + 2.918 = -3.44 °C for Tn; the quoted Tn is positive where the table gives a negative value. All four quoted values sit about 0.7 °C above what Table 5 yields, the same offset as the -1.32 °C baseline."
+    },
+    {
+      "quote": "CMCC-CMS_r1i1p1 3 4 MPI-ESM-LR_r1i1p1 4 2",
+      "where": "Table 3, page 11",
+      "note": "Table S2's own ranking column gives CMCC-CMS rank 4 and MPI-ESM-LR_r1i1p1 rank 3 on precipitation, the reverse of Table 3; summing Table S2's identity scores (25, 24, 23, 24, 16) matches Table S2, not Table 3. The selected model, rank 1, is the same either way."
+    },
+    {
+      "quote": "evaluated by using the eight indices outlined in Table S2",
+      "where": "Section 3.2, page 10",
+      "note": "Table S2 carries seven indices (mean, SD, 95th percentile, 5-day maximum rainfall, % wet days, maximum dry spell length, maximum wet spell length) plus a total and a ranking column."
+    },
+    {
+      "quote": "performance of the gridded dataset was cross-validated by comparing the model flow simulation...against the observed flows. The ERA5 Land overall provided reasonably good estimates.",
+      "where": "Abstract, page 1",
+      "note": "The SWAT model was calibrated against those same observed flows; no comparison with an alternative gridded dataset through the same model, and no comparison with station precipitation, is reported."
+    },
+    {
+      "quote": "v__PLAPS.sub Precipitation lapse rate (mm/Km) 301.25",
+      "where": "Table 1, page 8",
+      "note": "A fitted precipitation lapse rate of 301.25 mm per km, applied over elevation bands running from about 1,100 m to 7,700 m, adds a large amount of precipitation during calibration, so a good flow fit is not by itself a measure of the input dataset."
+    },
+    {
+      "quote": "Therefore, for future analyses, we selected MIROC5_r1i1p1 for deriving future hydro-climatic projections.",
+      "where": "Section 3.2, page 10",
+      "note": "Every projected temperature, precipitation and flow number in Tables 5 to 7 comes from this one realization with linear scaling; no ensemble spread or uncertainty band is given."
+    },
+    {
+      "quote": "Frequent droughts and floods are also projected by examining flow durations at each interval of the 21st century.",
+      "where": "Abstract, page 1",
+      "note": "The flow duration curves in Figure 7 come from that single realization, and SWAT's snow routine carries no glacier mass balance although the paper states that about 14.5% of the basin is snow or glacier covered."
+    },
+    {
+      "quote": "A rise up to +0.24% was detected for the RCP4.5 scenario during the late century.",
+      "where": "Section 3.3.3, page 14",
+      "note": "Weighting Table 7's late-century RCP4.5 percentages by the baseline monthly flows gives +0.25%, which is what the abstract and the conclusions say; the -6.82% for RCP8.5 reproduces exactly."
+    },
+    {
+      "quote": "PBIAS = 1 −...× 100 , (−∞ < PBIAS < 100)",
+      "where": "Equation (7), page 8",
+      "note": "Percent bias is normally the summed difference over the summed observations times 100, which is 0 for a perfect fit; as printed, with the leading 1 minus, a perfect fit would give 1, while the paper's own text says the index is desired to be closer to zero. Read on the rendered page 8, so it is not a text-extraction artefact."
+    },
+    {
+      "quote": "Data Availability Statement: Data sharing is not applicable.",
+      "where": "Data availability statement, page 17",
+      "note": "The forcing data are public and linked (Copernicus ERA5-Land, FAO soil, ASTER DEM, Landsat-7), but the observed flows used for calibration have no named source anywhere in the paper, and the bias-corrected series and model files are not deposited."
+    }
+  ],
+  "looked_at": "Full text, all seven tables, seven figures and the nine-page supplement; recomputed every average in Tables 5, 6 and 7 and the headline warming, precipitation and flow figures in Python; rendered pages 8 and 13 and the Table S2 page as images to check the equations and tables against the PDF; nine distinctive sentences searched in Europe PMC full text and Crossref with no match, but Europe PMC holds open-access full text only, so that is not proof of originality; twelve references looked up in Crossref and all found; Crossref retraction check, none; the supplement, the Copernicus ERA5-Land DOI and the ECMWF documentation links tried with curl (the supplement downloads; MDPI and ECMWF refuse automated requests but serve the article itself); abstracts of the three closest earlier papers read. No web search tool used.",
+  "agent": "claude-opus-5-5",
+  "date": "2027-01-01",
+  "picked": "chosen"
+}

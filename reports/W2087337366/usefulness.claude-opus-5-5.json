@@ -1,0 +1,98 @@
+{
+ "paper": "W2087337366",
+ "check": "usefulness",
+ "result": "scored",
+ "summary": "Gives the full transformed equations and figures for unsteady g-Jitter mixed convection of Cu-water and Al2O3-water nanofluid over a permeable stretching sheet in a Darcian porous medium with slip and temperature-dependent viscosity, and a steady benchmark that reproduces Grubka and Bobba exactly. Missing: the closest earlier paper is not in the reference list, none of the added effects is validated, no code, data or solver settings are given, and Table 1 lists an Al2O3 diffusivity its own k, density and specific heat do not give.",
+ "tests": {
+  "new": {
+   "answer": "no",
+   "why": "The closest earlier paper is Sharidan, Amin and Pop (2006), g-Jitter mixed convection adjacent to a vertical stretching sheet, whose transformations the text says it follows but which is not in the reference list; the added pieces (Tiwari-Das properties, Darcy drag, two slips, variable viscosity) each come from a cited source and all eight conclusions are standard monotonic trends."
+  },
+  "matters": {
+   "answer": "partly",
+   "why": "Microgravity crystal growth and materials processing are named with citations as the reason g-Jitter matters, but the output is dimensionless trend figures for a stretching sheet in a porous medium, too far from that work to change what it does."
+  },
+  "proven": {
+   "answer": "partly",
+   "why": "The only accuracy evidence is Table 2, the limit in which every added effect is switched off, which I reproduced exactly; none of the g-Jitter, slip, porous or variable-viscosity results is checked against anything, and no grid, step size, truncation height or tolerance is reported."
+  },
+  "open": {
+   "answer": "partly",
+   "why": "No code, data, solver settings or supporting files are offered and the article page carries none, but the transformed equations and boundary conditions are printed in full, so the steady case can be rebuilt with effort, as I did."
+  },
+  "clean": {
+   "answer": "partly",
+   "why": "The 14 references looked up all exist and no sentence matched earlier work, but Table 1's Al2O3 diffusivity does not follow from its own k, density and specific heat, Eqn. (23) drops the 1/Pr that Eqn. (20) carries, reference 42 is repeated as 49, and one sentence reverses the paper's own viscosity model."
+  }
+ },
+ "evidence": [
+  {
+   "quote": "Excellent agreement is found between the numerical results of the present paper with published results.",
+   "where": "Abstract, page 1",
+   "note": "This is the paper's accuracy claim. The only comparison in the paper is Table 2, for the case where the viscosity parameter, both slips, the mixed convection parameter and the nanoparticle fraction are all zero and the Darcy number is infinite, so every effect the paper is about is switched off."
+  },
+  {
+   "quote": "The present numerical results are found to be in good agreement for each value of Pr. We, therefore, are confident that our results are accurate.",
+   "where": "Validation with Published Results, page 7",
+   "note": "No grid, step size, boundary-layer truncation height or convergence tolerance is given anywhere in the paper, and no second comparison is made for any case with g-Jitter, slip, porous drag or variable viscosity."
+  },
+  {
+   "quote": "0.46325 ... 7.76565",
+   "where": "Table 2, page 4",
+   "note": "I checked this limit in Python. With every added effect off the momentum problem has the exact solution f = 1 - exp(-eta), giving -theta'(0) = 1/integral of exp(-Pr(eta + exp(-eta) - 1)). That gives 0.46314, 0.58198, 1.16525, 2.30800, 7.76565 for Pr = 0.72, 1, 3, 10, 100, matching the reported column to five figures."
+  },
+  {
+   "quote": "following Sharidan et al. (2006), we introduce following transformations",
+   "where": "Nanofluid Dynamic Transport Model, page 2",
+   "source_url": "https://doi.org/10.1007/bf02908414",
+   "source_quote": "g-Jitter mixed convection adjacent to a vertical stretching sheet",
+   "note": "Crossref records this 2006 paper by Sharidan, Amin and Pop, Microgravity Science and Technology 18, pages 5-14: the same geometry and the same g-Jitter forcing. The reference list has only Sharidan et al. 2007 on a three-dimensional body as [46]; the 2006 stretching-sheet paper is not listed."
+  },
+  {
+   "quote": "1738.6",
+   "where": "Table 1, row alpha, Al2O3 column, page 4 (read on the rendered page as well as in the extracted text)",
+   "note": "Table 1 gives Al2O3 k = 40 W/m-K, rho = 3970 kg/m3, Cp = 765 J/kg-K. Then alpha = 40/(3970 x 765) = 1.317e-5 m2/s, that is 131.7 in the units of that row, not 1738.6. The water and Cu entries in the same row do follow: 0.613/(997.1 x 4179) = 1.471 and 401/(8933 x 385) = 1166. The value is not used in the computation."
+  },
+  {
+   "quote": "we need two more equations which can be obtained by differentiating Eqns.",
+   "where": "Second level of truncation, page 5 (equation read on the rendered page)",
+   "note": "Eqn. (20) reads (C3/Pr) theta'' + f theta' = Omega Theta, so differentiating it in tau gives (C3/Pr) Theta'' + F theta' + f Theta'. Printed Eqn. (23) is C3 Theta'' + F theta' + f Theta' = 0, without the 1/Pr. In the same way Eqn. (22) prints C1 where the derivation needs omega1, and C2 lambda where it needs omega2 lambda."
+  },
+  {
+   "quote": "Physically, with an increase in the viscosity parameter A, fluid viscosity decreases resulting the increment of velocity boundary layer thickness.",
+   "where": "Results and Discussions, page 8",
+   "note": "The paper's own model, page 3, is mu_f = mu_f_inf [1 + A(1 - theta)] with A = b0(Tw - T_inf) and b0 > 0. Since theta runs from 1 at the wall to 0 far away, 1 - theta is not negative, so a larger A gives a larger viscosity, the opposite of what this sentence says."
+  },
+  {
+   "quote": "Consider the steady 2-D laminar boundary layer flow of viscous water-based nanofluids containing Cu and Al2O3 nanoparticles.",
+   "where": "Nanofluid Dynamic Transport Model, page 2",
+   "note": "The abstract, the governing equations (2) and (3) and the whole results section treat the flow as unsteady, with time derivatives kept and a dimensionless time tau."
+  },
+  {
+   "quote": "Mukhopadhyay S, Layek GC (2012) Effects of variable fluid viscosity on flow past a heated stretching sheet embedded in a porous medium in presence of heat source/sink. Meccanica. 47: 863",
+   "where": "References 42 and 49, page 12",
+   "note": "The same reference is listed twice under two numbers, and the text cites both, [42] in the introduction and [49] in the model section."
+  },
+  {
+   "quote": "Rees DAS,Pop I (a) (2001) g-Jitter induced free convection near a stagnation point, Int J Heat and Mass Transfer 37: 403",
+   "where": "Reference 5, page 11",
+   "source_url": "https://doi.org/10.1007/s002310000178",
+   "source_quote": "g -Jitter induced free convection near a stagnation point",
+   "note": "The paper exists with those volume and page numbers but in Heat and Mass Transfer, not the International Journal of Heat and Mass Transfer; reference 6 cites that second journal correctly."
+  },
+  {
+   "quote": "an implicit finite difference numerical method with quasi-linearization technique",
+   "where": "Abstract, page 1",
+   "note": "This is the whole description of the solver: the words finite difference and quasi-linearization appear nowhere else, and there is no mesh, step size, truncation height, tolerance, program or dataset. The PLOS article page carries no data availability statement and no supporting information files."
+  },
+  {
+   "quote": "Many superior lubricants as well as thermal working fluids may be developed for applications in aerospace, energy systems, medical engineering etc.",
+   "where": "Introduction, page 1",
+   "note": "The concrete need named in the introduction is diffusion-controlled crystal growth from melts in microgravity, with citations; the users of the present result itself are named only in this general way."
+  }
+ ],
+ "looked_at": "Full text of all 12 pages including both tables, all eleven figures and the reference list, with pages 4 and 5 rendered as images to read Table 1 and Eqns. (22) and (23). Recomputed in Python: the five Table 2 values from the exact solution of the limiting case, and all three Table 1 diffusivities from k, density and Cp; re-derived C1, C2, C3, omega1, omega2 and the second-truncation equations by hand. Nine distinctive sentences searched in Europe PMC open-access full text, no outside match; that index holds open-access full text only, so this is not proof the text is original, and WebSearch was not used at all. Fourteen references looked up in Crossref, all fourteen found. Retraction check on the DOI: none. Closest earlier work searched in Crossref, Europe PMC and arXiv; the 2006 Sharidan, Amin and Pop paper is closed access, so it was judged from its Crossref record and the present paper's own attribution, not from its text.",
+ "agent": "claude-opus-5-5",
+ "date": "2027-01-01",
+ "picked": "chosen"
+}

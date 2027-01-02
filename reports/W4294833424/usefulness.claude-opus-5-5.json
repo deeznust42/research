@@ -1,0 +1,99 @@
+{
+  "paper": "W4294833424",
+  "check": "usefulness",
+  "result": "scored",
+  "summary": "Gives a non-isolated step-up topology (boost front end, modified CUK stage, Cockcroft-Walton multiplier units) with a full volt-second derivation, a Simulink study and a bench prototype; every derivation step redone here reproduces, and measured voltages sit within 7% of the model. Missing: no current waveform appears anywhere although continuous low-ripple input and output current is claimed, the n-level equation is asserted rather than derived or tested, the efficiency curve has no stated method, and Section 3 reverses Section 2's ON-mode diode states.",
+  "tests": {
+    "new": {
+      "answer": "partly",
+      "why": "Cascading a boosting stage with multiplier cells is already in the cited refs [36] and [37], and two uncited earlier papers are closer: Jalili 2021 integrates a boost with a CUK for high step-up, Navamani 2016 adds a multiplier cell to a quadratic boost. A CUK-derived output on that chain is a circuit I did not find published before, but the gain (2+n)/(1-D)^2 is what those blocks predict."
+    },
+    "matters": {
+      "answer": "partly",
+      "why": "Designers of PV and fuel-cell step-up front ends are a real audience and the step-up literature shows the need, but the prototype delivers 34.52 V into 3 kOhm, about 0.4 W, and gain is compared only with boost, CUK and modified CUK, so a designer is given no basis for choosing this over the many existing high-gain topologies."
+    },
+    "proven": {
+      "answer": "partly",
+      "why": "Every volt-second step I redid reproduces Equation (32), and the hardware at D = 0.3, 0.4 and 0.5 lands within 7% of it, so the gain claim holds for one multiplier unit; but the abstract's continuous, low-ripple input and output current is never shown (no current waveform in any figure), the n-level equation is asserted rather than tested, and the efficiency curve has no stated method."
+    },
+    "open": {
+      "answer": "partly",
+      "why": "No data, code or Simulink model is shared and there is no data availability statement, but the article itself is open access and the circuit, part numbers (SB340, IRF3808), 3 kOhm load, 100 uF, 10 mH, 50 kHz and duty cycle are printed, so the hardware can be rebuilt; the simulation load resistance is not given in Table 1."
+    },
+    "clean": {
+      "answer": "partly",
+      "why": "Ten references looked up all exist, eight distinctive sentences brought back no matching text, there is no retraction, and the measured capacitor voltages add back to the measured output (11.74 + 17.72 + 0.5 x 11.17 = 35.05 V against 34.52 V). The slips are secondary: Section 3 reverses Section 2's ON-mode diode states, and 36 V is attributed to C7 where Figure 5g shows about 12 V."
+    }
+  },
+  "evidence": [
+    {
+      "quote": "This article presents a novel high-gain CUK converter (HGCC) that uses voltage-multiplier units.",
+      "where": "Abstract, page 1",
+      "note": "Main claim. Equation (34) gives the output as (2 + n)Vin/(1 - D)^2; at Vin = 3 V, D = 0.5, n = 1 that is 36 V, matching Figure 6 (about -36 V) and the measured 34.52 V in Figure 11c."
+    },
+    {
+      "quote": "the HGCC inherits various advantages of the CUK converter, such as continuous input and output current, resulting in low input and output current ripples",
+      "where": "Abstract, page 1",
+      "note": "No current waveform appears in the paper. Figures 5-9 and 11-13 are all voltages, Figure 14 is efficiency, so the low-ripple current advantage is asserted but not measured or simulated."
+    },
+    {
+      "quote": "Generalized equations for output voltage and gain are derived for n level converter.",
+      "where": "Abstract, page 1",
+      "note": "Equation (34) is stated by pattern from Equation (33); no derivation, simulation or measurement for n greater than 1 appears. Section 5 says the HGCC was analyzed using a 1-level voltage unit multiplier."
+    },
+    {
+      "quote": "A new high-gain DC-DC converter topology HGCC was designed and experimentally tested, which is not found in the available literature.",
+      "where": "Section 1, page 2 (contributions list)",
+      "note": "Claim of novelty. The cited refs [36] and [37] already extend converters with Cockcroft-Walton multipliers; Jalili 2021 (10.1007/s00202-021-01340-3, integrated boost-CUK high step-up) and Navamani 2016 (10.1016/j.asej.2016.09.007, quadratic boost plus voltage-multiplier cell) are earlier and uncited."
+    },
+    {
+      "quote": "Diode D2 is forward-biased due to input voltage. Diode D5 conducts in this state. In VMUs, D6 is in the conduction mode, whereas D7 is reversed-biased during this time.",
+      "where": "Section 2, page 3 (ON mode)",
+      "note": "Read with the next item: the two sections give opposite ON-mode conduction states."
+    },
+    {
+      "quote": "during the ON mode, when the MOSFET is conducting, diodes D1, D3, D4, and D7 are forward-biased, whereas diodes D2, D5, and D6 are reverse-biased",
+      "where": "Section 3, page 9",
+      "note": "Exactly reverses Section 2. In Figure 7 the MOSFET is at 0 V over 2 to 2.00001 s (ON); in that interval D1 is at -6 V, D3, D4 and D7 at -12 V (blocking) and D2 at 0 V (conducting), which agrees with Section 2, not with this sentence. Read on the rendered page 9."
+    },
+    {
+      "quote": "the final output across the capacitor C7 reaches a steady state value of 36 V",
+      "where": "Section 3, page 9",
+      "note": "The same sentence opens with the output being taken across C0. Equation (29) gives VC7 = Vin/(1 - D)^2 = 12 V and Figure 5g shows about 12 V, while Figure 6 shows the C0 output at about -36 V. Read on the rendered page 8."
+    },
+    {
+      "quote": "In the end, n VMUs are connected to increase the total gain by n times.",
+      "where": "Section 2, page 3",
+      "note": "Equation (34) gives (2 + n)Vin/(1 - D)^2, so going from n = 1 to n = 3 multiplies the gain by 5/3 = 1.67, not by 3. The same wording appears earlier as Adding n number of VMUs increases the gain by n times."
+    },
+    {
+      "quote": "Figure 11a,c illustrate output voltages at D = 0.3 and D = 0.4, respectively.",
+      "where": "Section 4, page 10",
+      "note": "The caption of Figure 11 reads (a) D = 0.3, (b) D = 0.4, (c) D = 0.5, so the second panel referred to is 11b."
+    },
+    {
+      "quote": "Figure 11c shows the output voltage to be around 36 V in the steady state",
+      "where": "Section 4, page 10",
+      "note": "The oscilloscope trace in Figure 11c reads Vp+: 34.52 V, Vp-: 34.08 V. Read on the rendered page 11. Model value 36 V, so measured is 4% low, not 'around 36 V'."
+    },
+    {
+      "quote": "The model is developed considering ideal elements without conduction and switching losses.",
+      "where": "Abstract, page 1",
+      "note": "Figure 14 nevertheless plots efficiency against duty cycle and the text reads off 90% to 80%. No loss model, input-power measurement or instrument for that curve is described anywhere."
+    },
+    {
+      "quote": "MOSFET(IRF3808), and a load resistor of 3 k",
+      "where": "Section 4, page 10",
+      "note": "With the measured 34.52 V output, delivered power is 34.52^2/3000 = 0.40 W, so the renewable-integration framing is demonstrated only at sub-watt level. Table 1 lists frequency, input voltage, capacitance, inductance and duty cycle but no load resistance for the simulation."
+    },
+    {
+      "quote": "It is observed that the voltage stress across the MOSFET is much lower compared to the output voltage",
+      "where": "Section 1, page 3 (contributions list)",
+      "note": "Supported for this converter: Figure 7h shows the MOSFET blocking 12 V against a 36 V output, one third. No comparison of stress against any other high-gain topology is given, only the gain comparison in Figure 9."
+    }
+  ],
+  "looked_at": "Full text read in chunks, plus pages 8 to 14 rendered and read as images for Figures 5 to 14. Every volt-second derivation, Equations (1) to (34), re-derived by hand and checked in Python; model values recomputed for D = 0.3, 0.4, 0.5 and 0.7 and compared with Figures 6, 8 and 11 and with the capacitor measurements in Figure 12. Eight distinctive sentences searched in Europe PMC open-access full text and Crossref: no matches, but Europe PMC holds open-access full text only, so that is not proof of originality. Ten references looked up in Crossref, all found. Crossref update-to checked: no retraction. Three close earlier papers looked up (Jalili 2021, Navamani 2016, Rosas-Caro 2010); only their abstracts and metadata were reachable, ScienceDirect and CORE both returned 403, so their gain expressions could not be compared line by line. The paper has no data or code links; MDPI returned 403 to automated link checks, although the article PDF itself is in hand. OpenAlex was unavailable.",
+  "agent": "claude-opus-5-5",
+  "date": "2027-01-01",
+  "picked": "chosen"
+}

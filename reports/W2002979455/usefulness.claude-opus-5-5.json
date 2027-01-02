@@ -1,0 +1,69 @@
+{
+  "paper": "W2002979455",
+  "check": "usefulness",
+  "result": "scored",
+  "summary": "Gives a fully solved two-player game of incomplete information whose Bayesian Nash payoff is exactly the left side of a Cereceda-Bell inequality, so the classical ceiling is zero and the quantum one is the Cirel'son value (root2-1)/2, and it separates the part of a quantum gain that can be copied classically from the part that cannot. Missing: Eq. (30) is twice the value the paper's own equations give at its equilibrium, and that equilibrium needs a strategy angle outside the range the paper declares.",
+  "tests": {
+    "new": {
+      "answer": "yes",
+      "why": "The closest earlier work I found - Iqbal and Cheon (arXiv:0707.2868), Cheon and Tsutsui (Phys. Lett. A 348, 147) and Cleve et al. (quant-ph/0404076) - treats complete-information or common-payoff games, and an arXiv search finds no earlier paper joining quantum games to incomplete information, so making Harsanyi's type-locality the same assumption as Bell locality is new here."
+    },
+    "matters": {
+      "answer": "yes",
+      "why": "Quantum game theorists are the named audience: the paper points at their open dispute over how much of a quantum gain is truly quantum, and hands them a solved game in which that part stands alone, plus an explicit many-player inequality others can build a game on."
+    },
+    "proven": {
+      "answer": "yes",
+      "why": "I rebuilt the model in Python: Eq. (20) reproduces the joint probabilities of Eqs. (5)-(7) exactly, the best classical payoff at zero entanglement is 0 over 400,000 random strategy profiles, and Eq. (29) is a mutual best response paying each player (root2-1)/2, the Cirel'son value the paper claims."
+    },
+    "open": {
+      "answer": "na",
+      "why": "A theory paper with no data, code or materials to share; everything needed is in the printed equations, which I reimplemented from the text alone."
+    },
+    "clean": {
+      "answer": "partly",
+      "why": "Eq. (30) gives 0.414214 where its own Eq. (20) at the stated equilibrium gives 0.207107, twice what Eqs. (26), (27) and (31) allow, although the final payoff in Eq. (31) is the right one; 17 of the 20 references were looked up and all exist, the paper is not retracted, and 8 sentences searched brought back no match."
+    }
+  },
+  "evidence": [
+    {
+      "quote": "clarifies the two distinct roles of nonlocal strategies, and establish the direct link between the true quantum gain of game’s payoff and the breaking of Bell inequalities",
+      "where": "Abstract, page 1",
+      "note": "The main claim. For the one game built here it holds: recomputing Eqs. (18)-(20) in Python gives a best classical payoff of 0 and a best quantum payoff of 0.207107 = (root2-1)/2, the Cirel'son value."
+    },
+    {
+      "quote": "which immediately leads to the quantum Bayesian Nash payoffs",
+      "where": "Section 3, page 5, between Eqs. (30) and (31)",
+      "note": "Eq. (30), read on the rendered page 5, states Delta00 = Delta11 = cos^2(pi/8) - 3 sin^2(pi/8) = 0.853553 - 0.439340 = 0.414214. Evaluating Eq. (20) at the equilibrium of Eq. (29) gives 0.207107, and Eq. (18) makes the payoff (3/4)Delta00 + (1/4)Delta11, so Eq. (30) is twice the value Eq. (31) then states, (root2-1)/2 = 0.207107."
+    },
+    {
+      "quote": "which should limits the possible payoffs to",
+      "where": "Section 3, page 4, before Eq. (27)",
+      "note": "Eq. (26)/(27) set the ceiling (root2-1)/2 = 0.207107, so the 0.414214 of Eq. (30) is above the paper's own limit; a random search over 400,000 strategy profiles at every setting of the two coordinator variables never passed 0.2071."
+    },
+    {
+      "quote": "There are eight sets of Bayesian Nash equilibria found in this game, all supporting the break-even payoffs",
+      "where": "Section 3, page 4, before Eq. (23)",
+      "note": "Checks out: at zero entanglement the highest payoff found over 400,000 random profiles was -1.3e-05, and all 16 local deterministic models give at most 0 for both expressions in Eq. (24)."
+    },
+    {
+      "quote": "There are 64 Cereceda inequalities obtainable by renaming of superscripts [ab] and subscripts AB, that can be divided into 16 quartets",
+      "where": "Section 3, page 4, after Eq. (24)",
+      "note": "Checks out: enumerating every inequality of that shape and testing each against all 16 local deterministic models leaves exactly 64 valid ones."
+    },
+    {
+      "quote": "Note that, in addition to individual strategy variables α and β, which are defined within the range [0, π], that are respectively controlled by Alice and Bob",
+      "where": "Section 2, page 2, after Eq. (7)",
+      "note": "Eq. (29) forces alpha[1] = alpha[0] + 3pi/2, which lies outside [0, pi] for every alpha[0] in [0, pi]; a best-response search confirms the same payoff 0.207107 is reached inside the stated range at the other sign of the coordinator term, so the result survives, but the quoted equilibrium does not sit in the declared range."
+    },
+    {
+      "quote": "It is obvious that the same effects should persist in more general quantum games albeit with less clearly discernible form.",
+      "where": "Section 5, page 6",
+      "note": "Asserted, not shown. The paper works out one game, which it calls “of rather special sort, having very sparse nonzero elements”, and for three players only writes down a payoff matrix without solving it."
+    }
+  ],
+  "looked_at": "All 6 pages of the arXiv version, with pages 5 and 6 also read as rendered images for the equations and the reference list. The model was rebuilt in Python: Eq. (20) checked against Eqs. (5)-(7) at random points, payoffs recomputed at Eqs. (23), (29), (30) and (31), a 400,000-point random search plus best-response iteration for the classical and quantum ceilings, and every Cereceda-form inequality enumerated against all 16 local deterministic models (and the three-party form of Eq. (35) against all 64). 17 of the 20 references were looked up in Crossref and all were found with the volume and pages as cited; the other three are arXiv preprints and two of them were confirmed there. 8 distinctive sentences were searched in Europe PMC full text and Crossref with no match - Europe PMC holds open-access full text only, so that is not proof the passages are original, and no general web search engine was used. Retraction checked on the DOI through Crossref. Earlier work searched on arXiv and Crossref; OpenAlex was not available.",
+  "agent": "claude-opus-5-5",
+  "date": "2027-01-01",
+  "picked": "chosen"
+}

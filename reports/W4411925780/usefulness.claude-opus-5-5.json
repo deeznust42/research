@@ -1,0 +1,94 @@
+{
+  "paper": "W4411925780",
+  "check": "usefulness",
+  "result": "scored",
+  "summary": "Gives a full L16 Taguchi dataset for WEDM of 62 HRC AISI D2 on a low-cost molybdenum-wire machine: kerf width, roughness and top/bottom corner error for 16 runs, plus regression models, ANOVA and SEM/EDX. Every S/N ratio, response table and regression coefficient reproduces from the printed numbers. But the stated optimum for top corner error contradicts the paper's own Table 12 and Figure 6, Table 7 disagrees with Table 13 on that response, and the claimed 95% coverage fails in the paper's own error tables.",
+  "tests": {
+    "new": {
+      "answer": "partly",
+      "why": "The top/bottom corner-error framing and the Taguchi-plus-regression recipe come from Ishfaq et al. 2021 (ref 17, Al6061) and Selvakumar et al. 2020 (ref 2, AISI D3), and two closer D2 papers are uncited (Camposeco-Negrete 2020, which already found pulse-on time most significant, and Priyan 2017 on D2 kerf width), so what is new is mainly the D2 corner-error numbers."
+    },
+    "matters": {
+      "answer": "partly",
+      "why": "The paper names a real group, die and mould shops still running low-cost conventional WEDM, but no productivity response (cutting rate or MRR) is measured, so the one actionable conclusion, use the shortest pulse-on time, cannot be traded off against speed, and the regression models are tied to one machine, wire and dielectric."
+    },
+    "proven": {
+      "answer": "partly",
+      "why": "The ANOVA carries the factor ranking (pulse-on time 96.94% of top corner error, pulse-off time 59.11% of kerf width), but the abstract claims more: seven of the 64 rows in Tables 21-24 have the experimental value outside the printed 95% interval, three of the four stated maximum errors are below the largest value in their own table, and the confirmation test is one unreplicated run."
+    },
+    "open": {
+      "answer": "partly",
+      "why": "There is no data-availability statement, repository, code or supplementary file, and the only two URLs in the paper point at a publisher series page and a journal home page; the complete 16-run dataset and all four regression models are printed in the tables, so the whole analysis can be redone, which I did, but the four repeat measurements behind each average are not given."
+    },
+    "clean": {
+      "answer": "no",
+      "why": "The optimum reported for top corner error (discharge gap 30 micrometres, wire speed 30 m/min) is not the best level in the paper's own Table 12 or Figure 6, which both peak at 15 micrometres and 50 m/min, and Table 7 disagrees with Tables 13 and 23 on that response for runs 1, 9 and 12; 20 references checked, 16 found, 9 sentences searched, no retraction."
+    }
+  },
+  "evidence": [
+    {
+      "quote": "It is observed that the predicted values of all the performance measures from regression models are within 95% confidence intervals compared to experimental results of all the response variables, so the predicted regression equations of all response values are useful to estimate the machining performance of WEDM processes.",
+      "where": "Abstract, page 2",
+      "note": "Main claim. Checked against the paper's own Tables 21-24: the experimental value lies outside the printed interval in 7 of the 64 rows."
+    },
+    {
+      "quote": "it is concluded from main effect plots, Figure 6, that for the optimum value of CEtop use pulse-on time 16µs, pulse-off time 6µs, discharge gap 30µm, wire speed 30m/min, and wire tension 1N.",
+      "where": "Section 5.3, page 27",
+      "note": "Table 16 runs the confirmation test at exactly these settings. Table 12 and Figure 6 give the opposite levels for two of the five factors."
+    },
+    {
+      "quote": "1 13.561 10.582 10.447 9.893 10.417 ... 4 5.702 9.716 10.362 10.522 10.314",
+      "where": "Table 12, page 25, levels 1 and 4 (read on the rendered page)",
+      "note": "Smaller-is-better S/N, so the best level is the largest value. Discharge gap: level 1 = 10.447 > level 4 = 10.362, so 15 micrometres, not 30. Wire speed: level 4 = 10.522 > level 2 = 10.284, so 50 m/min, not 30. I recomputed Table 12 from Table 13 and got 10.447, 9.810, 10.303, 10.363 and 9.893, 10.287, 10.217, 10.525, matching the printed table; Figure 6 shows the same peaks."
+    },
+    {
+      "quote": "1 16 6 15 20 1 260.63 3.55 0.22 0.20 ... 12 64 15 20 20 5 317.59 4.95 0.42 0.29",
+      "where": "Table 7, page 16, runs 1 and 12",
+      "note": "Table 7 gives corner error (top) as 0.22 and 0.42 degrees for these runs."
+    },
+    {
+      "quote": "1 16 6 15 20 1 0.2 13.98 ... 12 64 15 20 20 5 0.4 7.96",
+      "where": "Table 13, page 26, runs 1 and 12",
+      "note": "The same two runs are 0.20 and 0.40 degrees here, and 0.2 and 0.4 again in Table 23; run 9 is 0.31 in Table 7 and 0.30 in Tables 13 and 23. The S/N column matches Table 13 (-20*log10(0.20) = 13.98), and refitting equation 7 on Table 13 reproduces 0.1543, 0.002766, 0.00373, -0.000520, -0.000715, 0.00128 exactly, while refitting on Table 7 does not, so the analysis used Table 13."
+    },
+    {
+      "quote": "the maximum value of error is 3.66% for kerf width, 13.01% for surface roughness, 8.39% for corner error on the top side, and 13.69% for corner error on the bottom side",
+      "where": "Section 9, page 45",
+      "note": "Table 21 contains 3.91% (run 7), Table 23 contains 10.07% (run 11) and Table 24 contains 14.03% (run 12). Only the roughness figure matches its table."
+    },
+    {
+      "quote": "All the predicted values from regression models fall within the range of confidence intervals",
+      "where": "Section 9, page 45",
+      "note": "Counter-examples in the paper's own tables: Table 21 run 7 (272.10 against 272.11-294.24) and run 10 (302.88 against 281.56-302.82); Table 22 run 11 (5.53 against 4.43-5.36); Table 23 runs 11 and 12; Table 24 runs 11 and 12."
+    },
+    {
+      "quote": "11 5.53 4.89 4.43 5.36 13.01",
+      "where": "Table 22, page 43, run 11",
+      "note": "Experimental roughness 5.53 micrometres sits above the printed upper bound 5.36."
+    },
+    {
+      "quote": "12 0.4 0.37 0.346 0.392 8.39",
+      "where": "Table 23, page 44, run 12",
+      "note": "Experimental 0.4 degrees sits above the printed upper bound 0.392; run 11 (0.32 against 0.333-0.379) sits below its lower bound."
+    },
+    {
+      "quote": "Each experiment run is repeated two times to ensure the validity of experimental data, a total of 32 experiments (16 x 2) are performed",
+      "where": "Section 3.2, page 10",
+      "note": "Section 4 says instead: \"for valid results, every experiment is conducted four times\"."
+    },
+    {
+      "quote": "because of the higher cost of advanced WEDM machines many industries still rely on conventional WEDM, so it is very important to improve the performance measures of these machines",
+      "where": "Section 2, page 6",
+      "note": "The named audience for the matters test."
+    },
+    {
+      "quote": "The presented Regression Models in this research work may be used by any machine operator, and quality control inspectors with high confidence, to predict the value of kerf width, surface roughness, and corner error of top and bottom sides, before the actual machining.",
+      "where": "Conclusion item 3, page 50",
+      "note": "Equations 5 to 8 reproduce every predicted value in Tables 16 and 21-24 to within rounding, so the models themselves are usable; the \"high confidence\" wording rests on the coverage claim above."
+    }
+  ],
+  "looked_at": "Full text of the author's submitted version (Research Square rs-2718065 v1, CC BY), cover to cover, including all 25 tables and the figures; Tables 7, 12, 13, 15 and Figure 6 re-read as rendered page images because the numbers mattered. The published 2025 Springer version could not be read (link.springer.com returns a bot challenge from this machine, and Crossref lists 44 references for it against 25 in the version I read), so the numbers reported here are the ones in the submitted version. Recalculated in Python: all 64 S/N ratios from the response values, all four response tables (8, 10, 12, 14) from the S/N columns, all four regression models by least squares on the run data, every predicted value and interval in Tables 16 and 21-24, the ANOVA sums of squares for kerf width, the orthogonality of the L16 array, and the two element tables (both sum to 100). Nine distinctive sentences searched with find.py phrase (Europe PMC full text plus Crossref), no match; Europe PMC covers open-access full text only, so that is not proof of originality. Twenty references looked up: sixteen found by DOI in Crossref, four (refs 5, 6, 23, 24, all in non-indexed journals) not found by title, and ref 6 is printed with the title words in the author field. Retraction checked in Crossref for both the journal article and the preprint: none. No data or code links exist in the paper; the only two URLs in the references were tried with curl and both return 200.",
+  "agent": "claude-opus-5-5",
+  "date": "2027-01-01",
+  "picked": "chosen"
+}

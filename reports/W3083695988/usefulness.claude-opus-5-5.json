@@ -1,0 +1,81 @@
+{
+  "paper": "W3083695988",
+  "check": "usefulness",
+  "result": "scored",
+  "summary": "Puts the Generalized Uncertainty Principle into Renyi (nonextensive) black hole thermodynamics: closed formulas for GUP-corrected Renyi entropy, temperature and radiation sparsity, with a finite-entropy Planck-mass remnant and the finding that Renyi radiation is not sparse at early stages, the reverse of Hawking radiation. Every derivation I recomputed holds. The steps are substitutions into two existing frameworks, both parameters stay free, and one printed equation carries a sign that disagrees with the equation it was derived from and with the formula built on it.",
+  "tests": {
+    "new": {
+      "answer": "partly",
+      "why": "The two closest papers, Czinner and Iguchi 2016 (10.1016/j.physletb.2015.11.061) on Renyi black hole thermodynamics and the authors' own 2018 work (10.1103/physrevd.97.044029) on GUP and Hawking sparsity, are both cited, and this paper substitutes one into the other; the genuinely new part, that Renyi radiation is dense early and sparse late, follows in one line from the known Renyi temperature."
+    },
+    "matters": {
+      "answer": "partly",
+      "why": "The audience is the nonextensive black hole thermodynamics community the paper engages with (Davies, Czinner, Biro, Tsallis), but nothing in the paper shows that group asked for this, and with both the GUP parameter and the nonextensivity parameter left free and unconstrained the result changes no one's practice."
+    },
+    "proven": {
+      "answer": "yes",
+      "why": "I re-derived Eqs. 6, 7, 15, 17, 18, 19, 20, 24, 26, 27 and 28 by hand and in Python and all reproduce, the figures match the formulas at the points I sampled, and the abstract claims only the finiteness and sparsity results the equations actually deliver."
+    },
+    "open": {
+      "answer": "na",
+      "why": "Analytic paper with no data, code or materials to share; every formula needed to repeat it is printed in the text, and I did repeat them from the text alone."
+    },
+    "clean": {
+      "answer": "partly",
+      "why": "Small slips only: Eq. 21 carries a plus where the entropy it is derived from requires a minus, the Fig. 5 caption lists parameter values the legend does not show, and one reference has a truncated article number; 15 references were looked up and all exist, and no retraction notice is recorded."
+    }
+  },
+  "evidence": [
+    {
+      "quote": "We show that when introducing GUP effects, both Rényi entropy and temperature associated with black holes have finite values at the end of the evaporation process.",
+      "where": "Abstract, page 1",
+      "note": "Main claim. At the critical mass the square root in Eqs. 20 and 21 vanishes and both stay finite, which I confirmed by evaluating them at M = sqrt(alpha0) m_p / 2."
+    },
+    {
+      "quote": "By using SRgup, we can calculate the GUP modified Rényi temperature, TRgup, by using the relation, c2 dM = TRgupdSRgup, getting",
+      "where": "Section III, page 5, introducing Eq. 21",
+      "note": "Doing exactly that gives T_Rgup = T_gup (1 + lambda S_gup/k_B), whose correction term is negative, while Eq. 21 prints it with a plus. In natural units with alpha0 = lambda = M0 = m_p = 1, differentiating Eq. 20 numerically at M = 2 gives c2 dM/dS_Rgup = 0.954693; the minus version gives 0.954693 and Eq. 21 as printed gives 1.085738."
+    },
+    {
+      "quote": "Then, introducing GUP modifications to Rényi temperature TRgup, we derive ηRgup as",
+      "where": "Section IV, pages 6-7, introducing Eq. 28",
+      "note": "Eq. 28 matches the minus version, not Eq. 21: at M = 1.5, lambda = 1/2, alpha0 = 1 the bracket in Eq. 28 is 3.053642 and 4 pi T/M is 3.053642 for the minus version against 3.687070 for Eq. 21 as printed. So the downstream result and Fig. 5 use the consistent expression."
+    },
+    {
+      "quote": "Rényi sparsity (α0 = 0 and λ = 0,1/2) and GUP modified Rényi sparsity (α = 1 and λ = 0,1/2), written in the legend respectively (from top to bottom).",
+      "where": "Figure 5 caption, page 7",
+      "note": "The legend inside Fig. 5 reads alpha0 = 0, lambda = 0; alpha0 = 1, lambda = 0; alpha0 = 0, lambda = 1/2; alpha0 = 0, lambda = 1; alpha0 = 1, lambda = 1/2; alpha0 = 1, lambda = 1, so the two Renyi entries are lambda = 1/2 and 1, not the lambda = 0, 1/2 the caption gives; read on the page rendered at 300 dpi."
+    },
+    {
+      "quote": "the Rényi radiation is not sparse at the intial stages of the evaporation process (so it is alike for normal emitters in the laboratory), but when reaching the last stages of evaporation, Rényi radiation starts being more and more sparse",
+      "where": "Section IV, page 7",
+      "note": "This is the one qualitatively new statement. Eq. 27 gives 64 pi^3/27 divided by (4 pi lambda M^2/m_p^2 + 1)^2: for lambda = 1/2 that is 73.5 at M = 0, 11.1 at M = 0.5 and 1.39 at M = 1, matching Fig. 5."
+    },
+    {
+      "quote": "before the merger the sum of their entropies is ... while after the merger, the entropy jumps by a factor of M1M2/2 and is (M1 + M2)2 /4",
+      "where": "Section III, page 3",
+      "note": "Checks out: (M1+M2)^2/4 = M1^2/4 + M2^2/4 + M1 M2/2, and with S proportional to M^2/4 the cross term 2 sqrt(S1 S2) of Eq. 8 is M1 M2/2."
+    },
+    {
+      "quote": "V.G. Czinner, Int. J. Mod. Phys. D24, 154 (2015).",
+      "where": "Reference [56], page 9",
+      "note": "The article exists (Black hole entropy and the zeroth law of thermodynamics, Int. J. Mod. Phys. D 24, 10.1142/s0218271815420158); the article number is 1542015, so 154 is truncated.",
+      "source_url": "https://api.crossref.org/works?query.bibliographic=Czinner+Black+hole+entropy+and+the+zeroth+law+of+thermodynamics",
+      "source_quote": "Black hole entropy and the zeroth law of thermodynamics | International Journal of Modern Physics D | 10.1142/s0218271815420158"
+    },
+    {
+      "quote": "it is advisable to restrict oneself to q < 1",
+      "where": "Section III, page 4",
+      "note": "The positivity restriction is stated and then used consistently: every figure takes lambda = 1 - q in (0, 1]."
+    },
+    {
+      "quote": "However, this matter is left for the scope of future papers.",
+      "where": "Section V, page 8",
+      "note": "The advertised payoff for the information problem is deferred, which is why matters is partly rather than yes."
+    }
+  ],
+  "looked_at": "Full text of all 9 pages including every equation, both figures' legends and the 84-item reference list, read from pdftotext -layout, pdftotext -raw and pages 5, 6 and 7 rendered as images at 120-350 dpi. Re-derived Eqs. 6, 7, 11, 12, 15, 17, 18, 19, 20, 21, 24, 26, 27 and 28 by hand and checked them in Python, including numerical differentiation of Eq. 20 and comparison of Eq. 28 against both signs of Eq. 21, and sampled Figs. 3 and 5 against the formulas. Searched 8 distinctive sentences with Europe PMC full text and Crossref: no match anywhere, but Europe PMC indexes open-access full text only and covers gr-qc poorly, so this is a weak check and is not evidence the wording is original. Looked up 15 references in Crossref and found all 15. Checked Crossref update-to for the DOI: no retraction notice. Searched arXiv and Crossref for earlier work combining Renyi entropy with the generalized uncertainty principle for black holes and for Renyi sparsity, and found none before this paper. No data or code links exist to try; the arXiv copy at arxiv.org/pdf/2009.02129 answers 200. The arXiv API was rate-limited for part of the session, so the prior-work search leans on Crossref and on the paper's own reference list.",
+  "agent": "claude-opus-5-5",
+  "date": "2027-01-01",
+  "picked": "chosen"
+}

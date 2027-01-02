@@ -1,0 +1,89 @@
+{
+  "paper": "W2560386006",
+  "check": "usefulness",
+  "result": "scored",
+  "summary": "Gives end-to-end delay measurements for OpenFlow networks on Mininet, GENI and OF@TEIN, and reports that the delay PDF is multi-modal with log-normal components, against the Poisson/M/M/1 assumption of earlier models. No data or code is shared and no fitted parameters are given, so the proposed mixture model cannot be used. Several AIC/BIC entries in Table 1 cannot be right, and the text in Sections IV-C and IV-D names best-fit distributions that disagree with Tables 2 and 3 and with themselves.",
+  "tests": {
+    "new": {
+      "answer": "partly",
+      "why": "Jarschel et al. [7] (2011) and Chilwan et al. [8] (2014) model OpenFlow delay with queuing theory on simulations, and Bovy et al. [23] (2002) already fitted heavy-tailed shapes to Internet delay; the wide-area GENI and OF@TEIN measurements are genuinely new data, but the method is off-the-shelf distribution fitting with fitdistrplus and the bimodality follows directly from the hit/miss mechanism."
+    },
+    "matters": {
+      "answer": "yes",
+      "why": "It speaks to a named group, people building delay models for OpenFlow networks, and the paper shows the need by citing Leland et al. [11] against the Poisson arrivals assumed in [7], [8] and [9] and by noting that those models were only checked on simulations and lab setups."
+    },
+    "proven": {
+      "answer": "partly",
+      "why": "The per-case fits and the R-squared values in Figures 10-12 do support a multi-modal, largely log-normal delay, but the conclusion's claim about an M/G/1 model rests on no queuing analysis or comparison anywhere in the paper, and the proposed two-component mixture is never fitted as a mixture: no values of lambda, mu or sigma are reported."
+    },
+    "open": {
+      "answer": "partly",
+      "why": "No measurement data, scripts or fitted parameters are shared and there is no data or code link in the paper; the Mininet run could be repeated from the stated versions, topology, packet sizes, rate and timeout, but the GENI and OF@TEIN measurements cannot be."
+    },
+    "clean": {
+      "answer": "no",
+      "why": "In Table 1 the Mininet 1,500-byte proactive and reactive-all-hits AIC and BIC entries repeat the 40-byte proactive entries digit for digit, several BIC values are lower than the AIC of the same cell, which is impossible at these sample sizes, and the text of Sections IV-C and IV-D names best-fit distributions that disagree with Tables 2 and 3 and with the rest of the same sentence."
+    }
+  },
+  "evidence": [
+    {
+      "quote": "we develop a stochastic model for the end to end delay in OpenFlow switches based on measurements made in Internet-scale experiments performed on three different platforms",
+      "where": "Abstract, page 6859",
+      "note": "The main claim. Equation 5 gives the log-normal mixture form, but no values of lambda, mu or sigma are reported for any platform, so the model as published cannot be applied."
+    },
+    {
+      "quote": "Table 1 shows the AIC and BIC values for all three considered packet sizes.",
+      "where": "Section IV-B, page 6864",
+      "note": "Read on the rendered page at 600 dpi. In Table 1 the 1,500-byte AIC row for Proactive is 20721.28, 1966.508, 1603.499, 2838.487, which is digit for digit the 40-byte Proactive row; the 1,500-byte Reactive[Switch] AIC row is the same four numbers again. The BIC block repeats the same duplication with 20735.71, 1980.929, 1617.920, 2852.908. The 576-byte column shows different values, so the delay for 40-byte and 1,500-byte packets cannot give identical fits."
+    },
+    {
+      "quote": "The distribution with the smallest value of AIC and BIC is the one that best generalizes the underlying data distribution.",
+      "where": "Section IV-A-3, page 6864",
+      "note": "Read on the rendered page. In Table 1, Mininet all-to-controller, 1,500 bytes, the AIC values are Weibull 16425.65, Gamma 16420.89, Lognormal 16516.72, Normal 16413.81. Weibull is marked in red as the smallest, but 16413.81 < 16420.89 < 16425.65."
+    },
+    {
+      "quote": "For the all-to-controller case, AIC and BIC are lowest for the Weibull distribution, which suggests that for all three packets sizes the end-to-end delay follows a Weibull",
+      "where": "Section IV-B, pages 6864-6865",
+      "note": "Contradicted by Table 1 for the 1,500-byte case, where Normal has the lowest AIC (16413.81) and Weibull is third (16425.65)."
+    },
+    {
+      "quote": "Table 2 shows the AIC and BIC values for all three considered packet sizes.",
+      "where": "Section IV-C, page 6865",
+      "note": "Read on the rendered page. Differences between BIC and AIC in one row must be identical across the four distributions, since all four have two free parameters. In Table 2, GENI, 576-byte proactive, they are 14.42, 14.42, 14.42 and -122.74 (Normal: AIC 19775.45, BIC 19652.71). In Table 1, Mininet, 576-byte proactive, they are -850.57, 15.876, -8.543 and 1.33, and for 576-byte all-to-controller 51.87, -11.89, 43.81 and -99.68. A BIC below the AIC needs fewer than 8 samples; the paper reports 10,000."
+    },
+    {
+      "quote": "For the proactive case, AIC and BIC are lowest for Normal distributions for all three packets sizes, meaning that the end-to-end delay in an OpenFlow network follows a log-normal distribution.",
+      "where": "Section IV-C, page 6865 and Section IV-D, page 6867",
+      "note": "The sentence names Normal as the best fit and then concludes log-normal. Tables 2 and 3, read on the rendered page, give Lognormal as the lowest for every proactive cell (GENI 13436.53, 13213.93, 15367.85; OFTEIN 40216.81, 30718.17, 38021.60), not Normal."
+    },
+    {
+      "quote": "For the all-to-controller case, AIC and BIC are lowest for the log-normal distribution, which suggests that for all three packets sizes the end-to-end delay follows a Normal distribution.",
+      "where": "Section IV-D, page 6867",
+      "note": "Same sentence names log-normal and then concludes Normal. Table 3 gives Normal as the lowest in every all-to-controller cell (18801.01, 18886.99, 14507.56), with Lognormal higher (18842.16, 18945.92, 14782.24)."
+    },
+    {
+      "quote": "For the all-or-more mode of the reactive case, AIC and BIC are lowest for the log-normal distribution, which suggests that for all three packets sizes the end-to-end delay in this case follows a Weibull distribution.",
+      "where": "Section IV-C, page 6867",
+      "note": "The two halves of the sentence disagree. Table 2 gives Lognormal as the lowest for that row (26684.41, 25395.83, 27347.89), so the stated conclusion of Weibull does not follow."
+    },
+    {
+      "quote": "Our results show that an M/G/1 model with a log-normal mixture model will model end-to-end delay in OpenFlow-enabled networks more accurately.",
+      "where": "Section VI, page 6870",
+      "note": "No queuing model is built, fitted or compared anywhere in the paper; the comparison made is between four fitted distributions, not between M/M/1 and M/G/1."
+    },
+    {
+      "quote": "The parameters λ1 and λ2 = 1−λ1 are weights that determine the probability with which a packet is forwarded proactively",
+      "where": "Section V, page 6870",
+      "note": "Numerical values for lambda, mu and sigma are not given for any platform or packet size, so the mixture of Equation 5 is never evaluated as a mixture."
+    },
+    {
+      "quote": "After that, PDFs were plotted for every considered packet size, as shown in the Figure 8. Table 3 shows the AIC and BIC",
+      "where": "Section IV-D, page 6867",
+      "note": "Section IV-D is about OF@TEIN, whose PDFs are in Figure 9; Figure 8 holds the GENI PDFs. A small slip."
+    }
+  ],
+  "looked_at": "Full text of the 13-page PDF, including all equations, both text layers (pdftotext -layout and -raw), and Tables 1, 2 and 3 read from pages rendered at 300 and 600 dpi because the tables carry no text layer. Recalculated in Python: the BIC minus AIC gap within each table row, which must be the same for all four two-parameter distributions, and the row minima against the values marked in red; checked Equation 7 against the standard log-normal mean. Nine distinctive sentences searched with the local Crossref and Europe PMC tool, no matching text found; Europe PMC indexes open-access full text only, so this is not proof of originality, and no general web search engine was used. Ten references looked up: [2], [5], [6], [8], [11], [24], [29] and [34] found in Crossref; [1] (NSDI 2009) and [7] (ITC 2011) are in venues Crossref does not index and could not be confirmed there. Crossref shows no retraction (update-to: none). Tried with curl the only three links in the paper: github.com/noxrepo/pox 200, opennetworking.org 200, the Cbench link in reference [10] 404. The paper offers no data or code link to try. Searched for closer earlier work on OpenFlow delay measurement and on delay-distribution fitting; the nearest items found were those the paper already cites, plus a later companion paper by the same group in Computer Networks (10.1016/j.comnet.2016.12.015, February 2017), which appeared after this one and so is not earlier work.",
+  "agent": "claude-opus-5-5",
+  "date": "2027-01-01",
+  "picked": "chosen"
+}

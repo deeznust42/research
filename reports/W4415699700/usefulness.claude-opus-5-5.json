@@ -1,0 +1,95 @@
+{
+  "paper": "W4415699700",
+  "check": "usefulness",
+  "result": "scored",
+  "summary": "Gives a dual smart-contract design that runs a food supply chain and a government inspection chain side by side, adds a rank score for inspection officers, and measures packet size, gas, cost and latency for three contract-structuring patterns on a private Ganache chain. The contract code and the synthetic data are not released, and two of the twelve rank scores in Table 3 fall outside the range the paper's own ranking equations allow.",
+  "tests": {
+    "new": {
+      "answer": "partly",
+      "why": "The closest earlier work already pairs a supply chain with a supervision chain (Peng et al. 2022, Foods 11:1269) and queries traceability in two layers (Guo et al. 2023, Foods 12:2267), and role-based access control by smart contract is older still (RBAC-SC 2018, TRABAC 2021, neither cited); the measured cost-versus-latency trade-off between the three patterns still tells you something."
+    },
+    "matters": {
+      "answer": "partly",
+      "why": "Food regulators, certification authorities, price-control authorities and government auditors are named as users, and the need for traceability is backed by EC 178/2002 and the FSMA. But what is delivered is relative gas and latency figures from one laptop's private chain with no contract code released, so the result is too narrow for any of those named offices to act on yet."
+    },
+    "proven": {
+      "answer": "partly",
+      "why": "The measured ordering (DUAL lowest packet size, gas and cost; RIC lowest latency) is supported by the simulation as reported, and Figs 3 and 4 agree with each other, but the abstract and managerial section claim practical viability and cost-effectiveness for organizations from synthetic data in a controlled private testbed, with no variance, no statistical comparison and no deployment."
+    },
+    "open": {
+      "answer": "no",
+      "why": "The data availability statement offers the dataset from the corresponding author on request. The article page carries no supplementary file, code or repository, the appendix pseudocode stops at the Distributor so six of the named contracts have none, and the ranking weights and the thresholds that decide the actions are never given numerically."
+    },
+    "clean": {
+      "answer": "no",
+      "why": "The PCA2 and QI2 rank scores in Table 3 lie outside the range their own inputs allow: under Eqs (4), (5) and (7) the normalized score is a weighted average of the row's percentages with weights summing to 1, and five other rows match an equal-weight average exactly. All 14 references looked up exist and there is no retraction."
+    }
+  },
+  "evidence": [
+    {
+      "quote": "The performance analysis shows that the DUAL optimization mechanism outperforms in reducing packet size, gas fees, execution costs, and transaction costs, though it comes with a higher traceability latency due to enhanced security measures implemented.",
+      "where": "Abstract, page 1",
+      "note": "The main claim of the paper."
+    },
+    {
+      "quote": "PCA2   –                         53.0          58.4                    –                           0.3925       A3",
+      "where": "Table 3, page 16",
+      "note": "Eq. (5) gives R = a2*(1-D) + b2*(1-F) with a2 + b2 = 1, and Eq. (7) divides the cumulative score by the number of tasks, so the normalized score must lie between 0.530 and 0.584. The reported 0.3925 is below both inputs, so no split of a2 and b2 can produce it. Solving for a2 from this row gives 3.546."
+    },
+    {
+      "quote": "QI2    –                         25.4          38.6                    –                           0.5935       A2",
+      "where": "Table 3, page 16",
+      "note": "Same sum for the QI: the score must lie between 0.254 and 0.386, and 0.5935 is above both; solving for a1 gives -1.572. Row QI3 (38.6, 33.0, score 0.3700) has better inputs but a lower score, so QI2 is given action A2 and QI3 action A3."
+    },
+    {
+      "quote": "Ri (t) = Ri (t − 1) + α1 · (1 − Dkq ) + β1 · (1 − Fkq )(4)",
+      "where": "Rank-based performance assessment system, page 11",
+      "note": "With a1 + b1 = 1 and the normalization of Eq. (7), five rows reproduce exactly at equal weights: CA1 (89.2+79.6+84.6)/300 = 0.8447, CA2 = 0.5650, QI1 (83.5+83.9)/200 = 0.8370, GA2 = 0.5733, GA3 = 0.2163. The same arithmetic fails for PCA2 and QI2."
+    },
+    {
+      "quote": "The dataset used and analysed during the current study is available from the corresponding author on reasonable request.",
+      "where": "Data availability, page 17",
+      "note": "curl of https://www.nature.com/articles/s41598-025-20464-1 returned 200 and showed only a Data availability heading: no supplementary file, code availability section or repository link.",
+      "source_url": "https://www.nature.com/articles/s41598-025-20464-1",
+      "source_quote": "Data availability"
+    },
+    {
+      "quote": "The pseudocodes for all functions used in SCs are provided in Appendix.",
+      "where": "Role-based smart contracts, page 7",
+      "note": "The appendix holds Algorithms 1 to 14, covering the Producer, Transporter and Distributor only. The Retailer, Customer, CASC, QISC, PCASC and GASC contracts described in the same section have no pseudocode, and the listed steps call undefined helpers such as PCAassignPrice()."
+    },
+    {
+      "quote": "Similarly, the Distributor, Retailer, and Customer contracts involve fewer fields, yielding packet sizes of roughly 2,000 bytes each.",
+      "where": "Performance analysis, page 13",
+      "note": "Read on the rendered page 13: in Fig. 3a the Basic bars for those three roles are about 3,500, 3,100 and 2,900 bytes, and the DUAL bars about 1,200, 1,400 and 1,600 bytes. A secondary figure, not a main result; the OR% values in Fig. 4 do match Fig. 3 (Farmer 10,600 to 5,200 is 50.9%, shown as about 51%)."
+    },
+    {
+      "quote": "Barakbayeva et al.26 demonstrate that an enhanced dynamic-programming approach to gas superoptimization can lower real-world",
+      "where": "Literature review, page 2",
+      "note": "Reference 26 in the list is Brandstaetter, Schulte, Cito and Borkowski, 'Characterizing efficiency optimizations in solidity smart contracts', IEEE Blockchain 2020, which both exists and is a different paper from the Barakbayeva et al. gas superoptimization work named in the sentence.",
+      "source_url": "https://api.crossref.org/works/10.1007/978-3-031-87054-5_1",
+      "source_quote": "Improved Gas Optimization of Smart Contracts"
+    },
+    {
+      "quote": "Managerially, the benefit is that organizations gain evidence that blockchain-enabled dual-contract systems are practically viable and cost-effective, making staged adoption (private pilots, then consortium or public deployment) feasible.",
+      "where": "Findings and managerial implications, page 16",
+      "note": "The paper states elsewhere that 'While this testing was conducted in a controlled environment' and that the data is synthetic, run on one MacBook Pro against Ganache, so the evidence is narrower than this sentence."
+    },
+    {
+      "quote": "A significant challenge remains: the need for scalable, interoperable, and role-sensitive blockchain architectures capable of seamlessly incorporating real-time validation, compliance verification, and regulatory monitoring within supply chain and inspection operations.",
+      "where": "Introduction, page 2",
+      "note": "Role-based access control enforced by smart contracts for supply chain networks is established earlier work that the paper does not cite: RBAC-SC (IEEE Access, 2018) and TRABAC (IEEE Blockchain, 2021).",
+      "source_url": "https://api.crossref.org/works/10.1109/access.2018.2812844",
+      "source_quote": "RBAC-SC: Role-Based Access Control Using Smart Contract"
+    },
+    {
+      "quote": "To translate AEC into monetary value, the Average Transaction Cost (ATC) is computed by incorporating the average gas used (Gavg ), gas price (Pgas ), and the Ethereum-to-USD conversion rate (RET H→U SD ), as shown in Eq. (11).",
+      "where": "Performance analysis, page 12",
+      "note": "As printed, Eq. (11) divides the gas times gas price product by the ETH-to-USD rate; converting to USD would multiply by it. No absolute ATC values are tabulated, so this does not change a reported number."
+    }
+  ],
+  "looked_at": "Full text of the 20-page PDF including the abstract, all sections, Tables 1 to 3, the references and the 14 appendix algorithms; pages 13, 16 and 18 rendered and read as images for Figs 3 and 4, Table 3 and the pseudocode. Recalculated all 12 Table 3 rank scores against Eqs (2) to (7) in Python, and solved for the weights each row implies. Checked Figs 3 and 4 against each other for all 9 roles. Searched 8 distinctive sentences in Europe PMC open-access full text and Crossref: only this paper came back each time, which is not proof of originality since Europe PMC indexes open-access full text only and Crossref matches titles and abstracts rather than body text. Looked up 14 of the 34 references in Crossref; all 14 were found. Checked Crossref update-to and Europe PMC for a retraction: none. Tried the article page with curl for data, code or supplementary links: none beyond the on-request statement. Read the abstracts of the three closest earlier papers (Peng et al. 2022, Chen et al. 2025, Guo et al. 2023) and of RBAC-SC and TRABAC. WebSearch was not used.",
+  "agent": "claude-opus-5-5",
+  "date": "2027-01-01",
+  "picked": "chosen"
+}
