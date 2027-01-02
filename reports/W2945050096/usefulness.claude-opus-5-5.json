@@ -1,0 +1,86 @@
+{
+  "paper": "W2945050096",
+  "check": "usefulness",
+  "result": "scored",
+  "summary": "Proves Nadler-, Feng-Liu- and Mizoguchi-Takahashi-type fixed point theorems for multi-valued maps in complete extended b-metric spaces, by carrying known proofs over to the phi-triangle inequality. The existence theorems are proved, but the two worked examples meant to show each result strictly generalises the last do not hold: a stated Hausdorff distance recomputes to 1/4, not 1/2, and Example 3's inequality fails for every u above about 0.84. Both examples also use phi >= 2, which the theorems' own limit hypothesis rules out.",
+  "tests": {
+    "new": {
+      "answer": "partly",
+      "why": "The Mizoguchi-Takahashi/Klim-Wardowski line for multi-valued maps is not in the closest earlier papers (Kamran-Samreen-Ul Ain, Mathematics 2017, 5, 19, single-valued; Subashi-Gjini 2017, which only builds the Hausdorff metric), but it is Kamran's 2009 proof with d replaced by d_phi, and Theorem 7 is already covered by the companion Mathematics 2019, 7, 476, cited only as 'in press'."
+    },
+    "matters": {
+      "answer": "partly",
+      "why": "The audience is the fixed point theory community working on b-metric generalisations, who can cite and build on it, but no user group, application or example outside the theory is named, and no integral or differential problem is solved with it, unlike reference [20] which the paper itself cites for that."
+    },
+    "proven": {
+      "answer": "partly",
+      "why": "The existence theorems follow from their proofs, but the abstract's claim that they improve many existing results rests on Examples 2 and 3, and both fail when recomputed, so the strict-generalisation comparisons are not established; Lemma 1's proof also uses a step that does not hold in a general metric space."
+    },
+    "open": {
+      "answer": "na",
+      "why": "A pure existence-theory paper: there is no data, code or material to share, only theorems, proofs and two worked examples, all printed in the open-access article itself."
+    },
+    "clean": {
+      "answer": "no",
+      "why": "A displayed Hausdorff distance recomputes to 1/4 for every n, not the stated 1/2, and the two sides of that one line use different distances; Example 3's displayed inequality is false for every u above 0.8404; and both examples use phi = u1+u2+2, which cannot satisfy the theorems' own hypothesis. Twelve references were looked up and none is missing; no retraction."
+    }
+  },
+  "evidence": [
+    {
+      "quote": "Furthermore, we establish Mizoguchi–Takahashi’s type fixed point theorem for a multi-valued mapping from a complete extended b-metric space U into the non empty closed and bounded subsets of U that improves many existing results in the literature.",
+      "where": "Abstract, page 1",
+      "note": "The main claim. The improvement over existing results is argued only through Examples 2 and 3 (Remarks 4 and 5)."
+    },
+    {
+      "quote": "In a sense of Theorem 7, clearly F is not contractive, in fact",
+      "where": "Example 2, page 13",
+      "note": "Recomputed with the paper's own d_phi(u1,u2)=(u1-u2)^2: A=F(1/2^n)={1/2^(n+1),1}, B=F(0)={0,1/2}. sup over A of d(a,B) = max(1/4^(n+1), 1/4) = 1/4; sup over B of d(b,A) = max(1/4^(n+1), (1/2-1/2^(n+1))^2) < 1/4. So H = 1/4 for every n >= 1, not 1/2. The value 1/2 is what the ordinary distance |u-v| gives, while the right-hand side 1/2^(2n) uses the squared one."
+    },
+    {
+      "quote": "HΦ F 1 2n , F(0) = 1 2 ≥ 1 22n = dφ(u1,u2), for n = 1, 2, 3,....",
+      "where": "Example 2, page 13, displayed equation",
+      "note": "1/2 cannot be right: the recomputation above gives 1/4. Taking 1/4 would leave the point of the example intact, since 1/4 >= 1/4^n still holds."
+    },
+    {
+      "quote": "Further, for any u ∈ [0, 15 32) ∪ (15 32,1] and v = 1 2u2, we have qdφ(u,v) ≤ dφ(u, Fu), and dφ(v, Fv) ≤ η(dφ(u,v))dφ(u,v).",
+      "where": "Example 3, page 13",
+      "note": "False on part of the stated range. At u=1: v=1/2, Fv={1/8}, so d(v,Fv)=(3/8)^2=9/64=0.140625, while d(u,v)=1/4, eta(1/4)=(3/2)(1/4)=3/8 and eta*d=3/32=0.09375. 0.140625 > 0.09375. Solving (u^2/4)(1+u/2)^2 = (3/2)u^2(1-u/2)^2 gives failure for every u > 0.84041, so the whole interval (0.84041, 1] breaks. This is hypothesis (9) of Theorem 9, the one the example exists to verify."
+    },
+    {
+      "quote": "Moreover limn,m →∞ αφ(un , um ) < 1, for all α ∈ (0, 1). Then F has a fixed point in U.",
+      "where": "Theorem 8, page 6 (repeated in Theorem 9, page 7 and Theorem 10, page 10)",
+      "note": "Since phi maps into [1, infinity), requiring alpha*lim phi < 1 for every alpha in (0,1) forces lim phi(un,um) <= 1. Examples 2 and 3 both set phi(u1,u2)=u1+u2+2 >= 2, so neither satisfies this hypothesis of the theorem it is said to illustrate."
+    },
+    {
+      "quote": "φ(u1 , u2 ) = u1 + u2 + 2",
+      "where": "Examples 2 and 3, page 13",
+      "note": "phi >= 2 everywhere, so alpha*phi < 1 fails for every alpha >= 1/2, contradicting the 'for all alpha in (0,1)' hypothesis quoted above."
+    },
+    {
+      "quote": "where η : (0, ∞) → (0, 1] is such that",
+      "where": "Corollary 2, page 12",
+      "note": "Theorem 10, from which the corollary is drawn, requires eta : (0, infinity) -> [0,1). Allowing the value 1 would break the strict decrease used in the proof."
+    },
+    {
+      "quote": "We know that X is closed and bounded, so there exists x ∈ X such that xn → x.",
+      "where": "Proof of Lemma 1, page 4",
+      "note": "Closed and bounded does not give a convergent subsequence in a general metric space. The lemma itself is fine without this step, since the infimum already supplies an x with d(y,x) < d(y,X) + eta."
+    },
+    {
+      "quote": "Kiran, Q.; Alamgir, N.; Mlaiki, N.; Aydi, H. On some new fixed point results in complete extended b-metric spaces. Mathematics 2019, in press.",
+      "where": "Reference [18], page 15",
+      "note": "This companion paper appeared in the same journal issue one day earlier and already gives Nadler's principle for multi-valued maps in complete extended b-metric spaces, which is Theorem 7 here. It is cited but never compared with.",
+      "source_url": "https://www.mdpi.com/2227-7390/7/5/476",
+      "source_quote": "For c1 , c2 = 0 in Theorem 12, we obtain Nadler’s contraction principle for multi valued-mappings, i.e., Theorem 5 from [24]."
+    },
+    {
+      "quote": "Hence for all q ∈ (0, 1) and u ∈ U, there exist v ∈ Tu with u 6= v such that",
+      "where": "Proof of Theorem 9, page 7",
+      "note": "T is never defined in this paper; the mapping is F throughout. A naming slip carried over from the single-mapping notation of the earlier literature."
+    }
+  ],
+  "looked_at": "Read the whole 15-page article from paper.txt and paper.raw.txt, with pages 6, 12 and 13 rendered and read as images to check garbled displays. Recomputed Examples 2 and 3 in Python with exact fractions, including the Pompeiu-Hausdorff distance and the failure threshold u > 0.84041. Searched 8 distinctive sentences: Europe PMC open-access full text returned 0 hits and Crossref title/abstract returned nothing relevant, but Europe PMC holds open-access full text only and does not index JMAA, CAMWA or this journal's field, so that is not evidence of originality. Looked up 12 references in Crossref: 10 found, and the two not indexed ([19] UPB Sci. Bull. and [21] J. Progres. Res. Math.) are cited the same way in the authors' companion paper and Crossref does index another Subashi item, so neither is treated as missing. Checked Crossref update-to for a retraction: none. Downloaded and read the closest related paper in full (Mathematics 2019, 7, 476) and compared 12-word shingles against this paper: only the standard definitions and the affiliation block overlap. Identified Kamran (CAMWA 2009), Kamran-Samreen-Ul Ain (Mathematics 2017) and Subashi-Gjini (2017) as the other closest work from their records and this paper's own statements of them, without reading those full texts. One web search, for Subashi-Gjini, was inconclusive. Not checked: whether Theorem 6 of [21], on which Definition 2 rests, is correct as stated.",
+  "agent": "claude-opus-5-5",
+  "date": "2027-01-01",
+  "picked": "chosen"
+}

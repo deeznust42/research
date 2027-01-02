@@ -1,0 +1,106 @@
+{
+ "paper": "W4297489368",
+ "check": "usefulness",
+ "result": "scored",
+ "summary": "Gives an ARDL estimate of what drives Pakistan's public debt over 1975-2021 plus a year-by-year debt-stability series for 1982-2021. Both halves largely repeat the Pakistan literature the paper cites, including a study that had already applied the same debt-dynamics equation to Pakistan. Table 3's statistics for the dependent variable are a debt level, not the change the model defines, and the text's tally of stable years disagrees with Table 8 three times. Data is pointed at a generic World Bank catalogue page, and no code is shared.",
+ "tests": {
+  "new": {
+   "answer": "partly",
+   "why": "The debt-dynamics equation the paper calls novel for Pakistan was already applied to Pakistan's public and external debt for 1971-2017 by Chandia et al. (2019), cited here as [21]; Mupunga and Le Roux (2016) is the Zimbabwe original and Chandia and Javid (2013) already tested Pakistan's sustainability, so what is added is the pairing with an ARDL determinants model and data through 2021."
+  },
+  "matters": {
+   "answer": "partly",
+   "why": "Pakistan's fiscal and debt managers are a real audience and the paper documents the need (debt to GDP up from about 60 percent in 2010 to 72 percent in 2021), but the findings restate what the Pakistan studies it cites already report and the recommendations are standing advice, so little would be done differently."
+  },
+  "proven": {
+   "answer": "partly",
+   "why": "Taken as given, the ARDL coefficients and the phi series do back both headline claims, but the comparison is thin: the interest rate is built as interest payments over the previous year's debt stock, so regressing debt on it is near definitional; the error correction term of -1.24 lies outside the usual convergence range yet is read as convergence; and no alternative specification is shown."
+  },
+  "open": {
+   "answer": "partly",
+   "why": "The only data link is the generic World Bank indicator catalogue, while Table 1 sources five of the eight series to the Pakistan Economic Survey, the State Bank of Pakistan and International Financial Statistics, and the output gap is an HP filter with no stated smoothing parameter; no code or estimation file is shared, so the series could be rebuilt only with effort."
+  },
+  "clean": {
+   "answer": "no",
+   "why": "Table 3 gives the model's dependent variable D a mean of 73.23 and a range of 52.10 to 100.30, which cannot be the change in debt to GDP that Eq (1) and the note under Table 5 define, and the text's count of stable years disagrees with Table 8 three times. Eight sentences searched with no matching text, fourteen references looked up, and no retraction."
+  }
+ },
+ "evidence": [
+  {
+   "quote": "The empirical result through ARDL model shows that there is a significant positive impact of fiscal deficit, real interest rate and ER depreciation on rising public debt levels in Pakistan.",
+   "where": "Section 6, page 12",
+   "note": "The first main claim."
+  },
+  {
+   "quote": "It is also well evident from the result of stability test that historically, Pakistan’s public debt has been instable and explosive for majority of the years apart from few years.",
+   "where": "Section 6, page 12",
+   "note": "The second main claim."
+  },
+  {
+   "quote": "The dependent variable is change in public debt to GDP.",
+   "where": "Note under Table 5, page 9",
+   "note": "Eq (1) defines the same variable the same way, as the change in total public debt as a percentage of GDP."
+  },
+  {
+   "quote": "Mean -1.90 1.88 73.23...Maximum 1.91 3.85 100.30...Minimum -7.69 0.21 52.10",
+   "where": "Table 3, page 8, column D",
+   "note": "The text introduces Table 3 as the statistics for all the variables of the model. As a yearly change in debt to GDP, a mean of 73.23 over the 47 observations would put the ratio near 3,442 percentage points by 2021, and a minimum of 52.10 would mean a rise of at least 52 points in every single year. These are the levels of the ratio, not its change."
+  },
+  {
+   "quote": "debt to GDP ratio has increased from almost 60 percent in 2010 to 72 percent in 2021",
+   "where": "Section 1, page 2",
+   "note": "The paper's own figure, used above to show the Table 3 D column cannot be a yearly change."
+  },
+  {
+   "quote": "out of the total sample of 39 years, the public debt retained a momentum of stability only during a 5-years period (2002–2007)",
+   "where": "Section 5.3, page 11",
+   "note": "Table 8 lists 40 years, 1982 to 2021 (20 rows in each column), and 2002 to 2007 is six years, with six phi values below one: -1.5718, -0.8306, 0.8976, 0.2115, 0.3719, 0.0748."
+  },
+  {
+   "quote": "some individual years are also the exception during which phi is less than 1 (1987,1990, 2010, 2014, 2016, 2020)",
+   "where": "Section 5.3, page 11",
+   "note": "Table 8 also shows 1994 at 0.7172, below one, which the list leaves out; by the paper's own rule 13 of the 40 years are stable, not the 12 the text counts."
+  },
+  {
+   "quote": "1994 0.7172",
+   "where": "Table 8, page 12",
+   "note": "The year missing from the list of exceptions above."
+  },
+  {
+   "quote": "1982 8.8349",
+   "where": "Table 8, page 12",
+   "note": "Eq (6) sets Dt = phi_t x D(t-1) - (PBt + mu_t) + SFt. With the debt to GDP range of Table 3 (52.10 to 100.30), a phi of 8.8349 would put 1982 debt above 460 percent of GDP, far outside that range. The Table 8 values read as percentage-point contributions, which the stated phi below 1 rule does not apply to."
+  },
+  {
+   "quote": "where the values of Phi less than one indicate debt stability and greater than 1 shows instability of public debt",
+   "where": "Section 5.3, page 11",
+   "note": "The rule the whole sustainability result rests on."
+  },
+  {
+   "quote": "Data Availability Statement: The data is available...publically at the following link: https://data....worldbank.org/indicator.",
+   "where": "Front matter, page 1",
+   "note": "A catalogue landing page rather than the study's dataset; Table 1 sources five of the eight series elsewhere. The page returned 403 to curl, which is automated-request blocking and not evidence of a dead link."
+  },
+  {
+   "quote": "we utilize the novel dynamic debt modelling proposed by Mupanga & Roux [6] in context of Pakistan",
+   "where": "Section 1, page 2",
+   "source_url": "https://doi.org/10.1177/0976399619825688",
+   "source_quote": "The study examines the sustainability of public and external debt burden of Pakistan and India for the period 1971–2017. The debt dynamics equation for public debt uses two components for the analysis of public debt sustainability",
+   "note": "Chandia et al. (2019), cited by this paper as reference [21], had already applied the debt dynamics equation to Pakistan."
+  },
+  {
+   "quote": "ECT-1 -1.24 0.0000",
+   "where": "Table 6, page 10",
+   "note": "The text reads this as convergence towards stability; a magnitude above one sits outside the usual -1 to 0 range and is not discussed."
+  },
+  {
+   "quote": "D (μ (-1)) 2.20",
+   "where": "Table 6, page 10",
+   "note": "The table legend sets one star at the 10 percent level, but this p-value is 0.0026, while the neighbouring -0.40 at 0.0050 carries three stars."
+  }
+ ],
+ "looked_at": "Full text, all eight tables, the five figures and the references; pages 8 and 10 to 12 also read as rendered images to confirm the tables. Recalculated the Table 8 year and phi counts and checked Table 3 against the stated dependent variable in Python. Eight distinctive sentences searched in Europe PMC open-access full text and Crossref, which returned only this paper (Europe PMC holds open-access full text only, so this is not proof of originality). Fourteen references looked up in Crossref: nine found, five are working papers or local journals Crossref does not index, and none was shown not to exist. Crossref update-to and Europe PMC checked: no retraction, but a January 2024 correction (10.1371/journal.pone.0297693) fixing the first author's name. The data link was tried with curl and returns 403 to scripted requests, so it could not be confirmed as working in a browser. Read the abstracts of the three closest earlier papers. No web-search calls were used.",
+ "agent": "claude-opus-5-5",
+ "date": "2027-01-01",
+ "picked": "chosen"
+}

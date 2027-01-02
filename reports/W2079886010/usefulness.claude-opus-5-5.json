@@ -1,0 +1,105 @@
+{
+  "paper": "W2079886010",
+  "check": "usefulness",
+  "result": "scored",
+  "summary": "Gives a distributed two-level clustering scheme that puts a routing-cluster backbone on top of cooperative-MIMO clusters, with a derivation of the number of routing clusterheads and TOSSIM runs against CMIMO and multihop SISO. No code, traces or simulation parameters are shared, so the runs cannot be rebuilt, and the hop results, the stated energy gain and the lifetime text do not agree with the figures they rest on.",
+  "tests": {
+    "new": {
+      "answer": "partly",
+      "why": "It adds a routing-cluster overlay and a local reclustering rule to the CMIMO scheme of Siam, Krunz and Younis (INFOCOM 2009), with the cluster-count derivation from Kim et al. (2005), so the direction of the result follows from the design; the claim that no hierarchical virtual-MIMO work exists for WSNs passes over Boukerche and Fei (WCNC 2007) and Liang et al. (2010)."
+    },
+    "matters": {
+      "answer": "partly",
+      "why": "Designers of energy-efficient WSN routing can build on the scheme, but the only users named are future monitoring of mines and oil and gas installations, and no stated need from such a group is cited."
+    },
+    "proven": {
+      "answer": "partly",
+      "why": "The TOSSIM runs do support lower energy and longer lifetime than the authors' own CMIMO and SISO baselines, but the abstract also claims maximal coverage and a relatively uniform distribution of load, and Section 5 measures neither; no spread is reported for the 100 runs."
+    },
+    "open": {
+      "answer": "no",
+      "why": "Nothing is offered to take: no code, traces or materials, and the runs cannot be rebuilt because the packet rate, the nodes' initial energy, the clusterhead threshold and the energy-model constants used in Equations (5), (6) and (17) are never given."
+    },
+    "clean": {
+      "answer": "no",
+      "why": "Figure 9 puts the mean number of hops to the CCS at about 172 at a 300 m grid, while the text and Figure 10 for the same grid give two hops 80% of the time and never more than three; the conclusion's 15%-20% energy gain over CMIMO reads about 27% in Figure 4; and the three HMIMO series in Figure 10 total 91% to 93%, not 100%."
+    }
+  },
+  "evidence": [
+    {
+      "quote": "Experimental results show significant energy conservation and increase in network lifetime as compared to existing schemes.",
+      "where": "Abstract, page 92",
+      "note": "The main claim. Evidence is TOSSIM simulation against the authors' implementations of CMIMO and multihop SISO."
+    },
+    {
+      "quote": "For a grid size of 300 × 300, data is reaching CCS 80% of the time in two hops.",
+      "where": "Section 5.2.5, page 111",
+      "note": "Figure 9 on the same page, whose axis reads Mean of number of hops to CCS, puts HMIMO at about 172 and CMIMO/SISO at about 253 for a 300 m grid (measured on the page rendered at 400 dpi). A mean of 172 cannot go with a maximum of three hops."
+    },
+    {
+      "quote": "Experimental results show 15%–20% energy gain as compared to CMIMO and more than 50% energy savings as compared to traditional SISO for large distances.",
+      "where": "Section 6 Conclusions, page 112",
+      "note": "Measured from Figure 4: at 1,000 m HMIMO 0.272 J, CMIMO 0.375 J, SISO 0.705 J, so (0.375-0.272)/0.375 = 27.5% against CMIMO; 26.9% at 900 m and 25.8% at 800 m. The SISO number, 61.4%, does match."
+    },
+    {
+      "quote": "There is initially an increase in network lifetime with an increase in grid length because the intercluster distance increases, which makes MIMO a more favorable communication mode.",
+      "where": "Section 5.2.3, page 108",
+      "note": "Figure 6 shows lifetime falling at every step from 100 m to 1,000 m for all three schemes (HMIMO about 200,000 s at 100 m to about 180 s at 1,000 m), with no rise anywhere and no turn at 500 m."
+    },
+    {
+      "quote": "Figure 10 shows the percentage comparison of number of hops for our scheme and in CMIMO.",
+      "where": "Section 5.2.5, page 111",
+      "note": "Bars measured from the rendered figure: HMIMO 300 m 80.5 + 10.5 = 91.0, HMIMO 600 m 59 + 32 = 91, HMIMO 900 m 65.1 + 28.3 = 93.4, while CMIMO 300 m 19 + 38 + 36 + 7 = 100, CMIMO 600 m 26.3 + 25 + 37.2 + 12.4 = 100.9, CMIMO 900 m 15.7 + 39 + 44.4 + 2.6 = 101.7. The HMIMO series have no bar at one hop."
+    },
+    {
+      "quote": "In another setting, we set the intercluster range to be 25% of the grid size. This is well depicted in the graph in Figure 5.",
+      "where": "Section 5.2.2, page 107",
+      "note": "Values measured from Figure 5's stacked bars match Figure 4, which is the 33% setting: at 1,000 m 0.275 against 0.272 for HMIMO, about 0.37 against 0.375 for CMIMO, about 0.71 against 0.705 for SISO; at 900 m 0.205 against 0.206; at 800 m 0.139 against 0.140."
+    },
+    {
+      "quote": "We have used poisson distribution (λ) for packets generation per 10 seconds.",
+      "where": "Section 5.1, page 106",
+      "note": "The rate is never given. Table 1 lists only circuit parameters: the free-space and multipath constants and the data-aggregation energy in Equations (5), (6) and (17), the nodes' initial energy and the grid node density are absent, so neither Equation (17) nor the figures can be recomputed."
+    },
+    {
+      "quote": "This level is an arbitrary parameter and can be varied.",
+      "where": "Section 4.2.1, page 99",
+      "note": "The clusterhead rotation threshold, which drives the lifetime results, is left unset here; Section 4.5.3 later mentions one third of initial energy. No data, code or materials link appears anywhere in the paper."
+    },
+    {
+      "quote": "Most of these contributions are on theoretical level and to the best of our knowledge, no work exists in wireless sensor networks domain for hierarchical cooperation with virtual MIMO for ensuring energy efficiency in a real-life WSN setting.",
+      "where": "Section 1, page 94",
+      "source_url": "https://doi.org/10.1109/wcnc.2007.785",
+      "source_quote": "Energy-Efficient Multi-hop Virtual MIMO Wireless Sensor Network",
+      "note": "Boukerche and Fei (WCNC 2007) build a multi-hop virtual MIMO structure over an existing sensor network, and Liang et al. (2010, doi 10.1109/icinis.2010.95) route with dynamic cooperative MIMO; neither is cited. The paper's own runs are simulations, not a real-life setting."
+    },
+    {
+      "quote": "nodes cooperate to form clusters at each level of network hierarchy ensuring maximal coverage and minimal energy expenditure with relatively uniform distribution of load within the network",
+      "where": "Abstract, page 92",
+      "note": "Section 5 reports number of clusters, energy, lifetime, transmission modes and hops. Coverage and the distribution of load across nodes are not measured."
+    },
+    {
+      "quote": "a few applications that can benefit from our proposed scheme can be monitoring of mines and oil and gas installations",
+      "where": "Section 6 Conclusions, page 112",
+      "note": "The only users named, and named as future work; no request or need from that group is cited."
+    },
+    {
+      "quote": "Haque, M.; Matsumoto, N.; Yoshida, N. Utilizing multilayer hierarchical structure in context aware routing protocol for wireless sensor networks. Int. J. Comput. Sci. 2010, 4, 23–37.",
+      "where": "Reference 10, page 113",
+      "source_url": "https://api.crossref.org/works?query.bibliographic=Utilizing+multilayer+hierarchical+structure+in+context+aware+routing+protocol+for+wireless+sensor+networks",
+      "source_quote": "No match found",
+      "note": "The only one of the fifteen references searched that did not come back; the same authors have indexed papers on a context-aware multilayer hierarchical protocol (2009, 2010), and that journal may not be indexed. The web link in reference 1 does not resolve."
+    },
+    {
+      "quote": "In [5] the authors have implemented a simple cooperative node selection algorithm to achieve higher energy gains in the MIMO approach, and examined how their algorithm affects the calculated thresholds.",
+      "where": "Section 2, page 95",
+      "source_url": "https://doi.org/10.1155/2008/732145",
+      "source_quote": "Finally, we implement a simple cooperative node selection algorithm to achieve higher energy gains in the MIMO approach, and we examine how this algorithm affects the calculated thresholds.",
+      "note": "About 19 words in a row match the abstract of the source, which the same sentence cites as [5]; the words are not in quotation marks. The neighbouring sentence on the dissipated power during a sensor node's operation is close to the same abstract."
+    }
+  ],
+  "looked_at": "Full text, all ten figures and Table 1 read from the PDF, with pages 13, 14 and 16 to 21 rendered at 120 to 450 dpi and Figures 3, 4, 5, 9 and 10 measured pixel by pixel against their axes; the energy savings, the hop-histogram totals and the equation chain (4) to (17) recomputed; eight distinctive sentences searched in Europe PMC open-access full text and Crossref, which returned only this paper; fifteen references looked up in Crossref, fourteen found and reference 10 not found; reference 1's web link tried and it does not resolve; Crossref checked for a retraction, none; three related-work searches plus one web search on the closest uncited paper. The paper offers no data or code link to try. Limits: Europe PMC holds open-access full text only, so the sentence searches cannot prove the text original; the full text of reference 3 could not be downloaded from this machine, so its parameters were not compared; figure values are read off the printed charts, to about plus or minus 0.005 J.",
+  "agent": "claude-opus-5-5",
+  "date": "2027-01-01",
+  "picked": "chosen"
+}

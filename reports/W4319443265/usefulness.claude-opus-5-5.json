@@ -1,0 +1,119 @@
+{
+  "paper": "W4319443265",
+  "check": "usefulness",
+  "result": "scored",
+  "summary": "Gives a re-runnable docking study: nine GC-MS-derived Dodonaea viscosa compounds, each with a PubChem ID and a score against TNF-alpha (PDB 2AZ5), plus in vitro antioxidant and anti-inflammatory assays of the leaf extract. No TNF-alpha inhibition is measured; the lead scores -8.2 kcal/mol against the co-crystal inhibitor's -8.6; the \"significantly higher than the standard\" claims rest on slope p-values for one series; and the HRBC conditions, the TPC/TFC methods and the phytochemical list do not match between sections.",
+  "tests": {
+    "new": {
+      "answer": "partly",
+      "why": "The pipeline is established: Khan et al. 2013 (10.3329/bjp.v8i1.13088) already docked a D. viscosa compound, Khan et al. 2019 (10.1177/1934578x19848157) paired computation with anti-inflammatory assays on this plant, and Bai et al. 2021 (10.3389/fphar.2021.690118), uncited, ran STRING/Cytoscape plus docking on TNF-alpha. What is added is nine named candidates and one lead."
+    },
+    "matters": {
+      "answer": "partly",
+      "why": "The audience is named, groups working on TNF-alpha-directed small molecules for rheumatoid arthritis, and the need for alternatives to current biologics is argued. But the result is a single docking hit that scores worse than the ligand already co-crystallised with the same structure, with no inhibition measured, so nothing here would change what a medicinal chemist does next."
+    },
+    "proven": {
+      "answer": "partly",
+      "why": "The narrow result holds, compound 6 scores best of the nine and stays bound over 100 ns, but the paper says more than it shows: no TNF-alpha binding or inhibition is measured, the lead scores -8.2 against the reference ligand's -8.6, and the significance claims against the standards rest only on each series' own regression slope p-value."
+    },
+    "open": {
+      "answer": "partly",
+      "why": "Anyone can repeat the docking today: PDB 2AZ5 resolves, all nine PubChem IDs resolve and the lead matches CID 18873897 exactly, and predherg.labmol.com.br, ochem.eu and cytoscape.org all answer 200. But the 480-compound list, the raw absorbances, the TPC/TFC method and the MD force field and ensemble are absent, and Europe PMC records no supplementary file."
+    },
+    "clean": {
+      "answer": "partly",
+      "why": "All four reported R-squared and p-values reproduce from the figures, all 20 references resolve by DOI, nine sentences returned no earlier match and there is no retraction; the slips are secondary: the HRBC wavelength and concentrations differ between methods and results, TPC and TFC have no method, and the Table 3 footnote calls -8.2 the lowest energy in a table holding -8.6."
+    }
+  },
+  "evidence": [
+    {
+      "quote": "4-(1-hydroxy-3-oxo-1H-isoindol-2-yl) benzoic acid (PubChemID 18873897), have the potential to be a good small molecule inhibitor of TNF-α against rheumatoid arthritis.",
+      "where": "Abstract, Conclusion, page 1",
+      "note": "The main claim. The only support is a docking score and a 100 ns simulation; no binding or inhibition of TNF-α is measured anywhere in the paper."
+    },
+    {
+      "quote": "showed excellent inhibitory potential against TNF-α, which plays a significant role in the disease progression",
+      "where": "Section 5 Conclusion, page 9",
+      "note": "Inhibition is never assayed. The in vitro work measures radical scavenging, ferric reduction, protein denaturation and red-cell membrane stabilisation by the crude extract, not TNF-α activity."
+    },
+    {
+      "quote": "The bold values indicate the lowest binding energy among all the docked complexes.",
+      "where": "Table 3 footnote, page 6",
+      "note": "-8.2 kcal/mol (compound 6) is bolded, but the same table lists the 2AZ5 inhibitor at -8.6 kcal/mol, which is lower. -8.2 is the lowest among the nine plant compounds only."
+    },
+    {
+      "quote": "no significant H-bonds were observed in the standard TNF-2az5 ligand system",
+      "where": "Section 3.5, page 7",
+      "note": "The comparison is weak: the reference ligand scores better (-8.6 vs -8.2), and the absence of hydrogen bonds in the better-scoring reference complex is used as a point for the candidate."
+    },
+    {
+      "quote": "The ethanolic plant extract has significantly higher antioxidant activity i.e., *p-value ≤0.05 as compared to ascorbic acid",
+      "where": "Section 3.3.1, page 4",
+      "note": "Recalculated from the six extract points read off Figure 2 (10-60 µg/mL, 74.3-83.2%): R-squared 0.933, t = 7.45 on 4 df, p = 0.0017, matching the reported 0.930 and 0.0018. The quoted p-value is therefore the slope test for the extract series alone and cannot compare it with ascorbic acid."
+    },
+    {
+      "quote": "DV (ethanol extract); R2 = 0.930, p-value 0.0018.",
+      "where": "Section 3.3.1, page 4",
+      "note": "The same recalculation holds for the other three: FRAP R-squared 0.994 vs 0.995, protein denaturation 0.959 vs 0.9624, HRBC 0.978 vs 0.9788. All four reported figures reproduce."
+    },
+    {
+      "quote": "The correlation of the data was analyzed statistically using the linear regression technique.",
+      "where": "Section 2.1.6, page 3",
+      "note": "This is the only statistical method described, so no test comparing extract with ascorbic acid or diclofenac potassium was run, yet three results sections claim significance with respect to the standard."
+    },
+    {
+      "quote": "the tubes were centrifuged at 2,500 rpm for 5 mins, and absorbance was taken at 540 nm",
+      "where": "Section 2.1.5 HRBC assay, page 3",
+      "note": "The results and discussion put the same assay at 620 nm: \"concentration of extract at 620 nm\" (Section 3.4.2) and \"compared to standard at 620 nm\" (Section 4). 620 nm is the protein denaturation wavelength."
+    },
+    {
+      "quote": "various dilutions of different concentrations (100, 200, 300, and 400 μg/mL) were made with extract/standard",
+      "where": "Section 2.1.5 HRBC assay, page 3",
+      "note": "Figure 5, the HRBC result, runs from 200 to 1,000 µg/mL on its x-axis (read on the rendered page 6). Figure 4, protein denaturation, does use 100-400 as stated."
+    },
+    {
+      "quote": "883 ± 0.003 mg RE/g dry extract",
+      "where": "Section 3.2, page 4",
+      "note": "Neither the total phenolic nor the total flavonoid assay appears in Section 2; there is no protocol, wavelength, reagent or calibration curve for either, so these two numbers cannot be repeated. 883 mg rutin equivalent per gram is also 88% of the extract mass."
+    },
+    {
+      "quote": "Phytochemical studies verified the presence of phenols, flavonoids, steroids, sterols, saponins, coumarins, tannins, and terpenoids.",
+      "where": "Abstract, page 1",
+      "note": "Table 2 has 12 tests and no test for steroids; it also scores alkaloids and cardiac glycosides positive, which the abstract omits. The discussion lists both sterols and steroids as positive."
+    },
+    {
+      "quote": "The names of the repository/repositories and accession number(s) can be found in the article/supplementary material.",
+      "where": "Data availability statement, page 9",
+      "note": "Europe PMC records no supplementary file for this article (hasSuppl: N), and the article gives no repository or accession for the GC-MS data. The only accessions present are the herbarium number 00046453, PDB 2az5 and the nine PubChem IDs."
+    },
+    {
+      "quote": "The results of GC-MS gave a list of 480 bioactive plant compounds",
+      "where": "Section 3.5, page 6",
+      "note": "The list of 480 is not provided, in the article or as supplementary material, so the screening step cannot be checked or repeated."
+    },
+    {
+      "quote": "A standard procedure was used to generate a library of polar compounds",
+      "where": "Section 2.2.1, page 3",
+      "note": "Identification rests on library matching alone; no authentic standards, retention indices or match thresholds are reported, yet the nine compounds are described as \"found in D. viscosa\". Compound 1 (CID 135645702, C12H9FN4O2) is organofluorine."
+    },
+    {
+      "quote": "MD simulation was run for 100 ns, the complexes were visualized using VMD software",
+      "where": "Section 2.2.7, page 4",
+      "note": "No force field, water model, ensemble, box size, ion concentration, time step or equilibration protocol is given, so the simulation that carries the main claim cannot be reproduced from the paper."
+    },
+    {
+      "quote": "Similar results of the phytochemical analysis were observed in a few other studies",
+      "where": "Section 4 Discussion, page 8",
+      "note": "The paper states that its phytochemical and antioxidant findings confirm earlier work on D. viscosa, which is consistent with Malik et al. 2022, Almarfadi et al. 2022 and Ramkumar and Periyasamy 2022; the increment is the docking."
+    },
+    {
+      "quote": "the plant extract exhibits exceptional antioxidant and anti-inflammatory properties, which are key components of anti-rheumatic treatments",
+      "where": "Section 5 Conclusion, page 9",
+      "note": "None of the four in vitro assays is a rheumatoid arthritis model, so \"anti-rheumatic\" in the title and conclusion is inferred rather than measured."
+    }
+  ],
+  "looked_at": "Full text of all 10 pages including both tables and every figure, with pages 5 and 6 rendered as images to read the four graphs and Table 3; pdftotext -raw used to check the garbled % inhibition formula. Recalculated all four linear regressions from points digitised off Figures 2-5 (R-squared and t-tests), and the TPC plus TFC totals. Nine distinctive sentences searched in Europe PMC open-access full text and Crossref: no match other than this paper, which is not proof of originality since Europe PMC indexes open-access full text only. All 20 references looked up by DOI in Crossref: all 20 resolve. Retraction checked in Crossref (no update-to) and Europe PMC. Tried every link and identifier with curl: predherg.labmol.com.br 200, ochem.eu 200 (its TLS chain does not verify on this machine), cytoscape.org 200, PDB 2AZ5 200, and all nine PubChem CIDs resolve with the lead compound's name matching CID 18873897 exactly. Checked Europe PMC for supplementary files (none). Closest earlier work found with Crossref, Europe PMC and arXiv searches. WebSearch was not used. No access to the raw GC-MS data, the 480-compound list or the absorbance readings, so the in vitro and GC-MS steps could not be verified beyond what the figures show.",
+  "agent": "claude-opus-5-5",
+  "date": "2027-01-01",
+  "picked": "chosen"
+}

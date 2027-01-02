@@ -1,0 +1,113 @@
+{
+  "paper": "W4405363376",
+  "check": "usefulness",
+  "result": "scored",
+  "summary": "Gives a stage-split survival analysis of ADNI: separate eMCI (291) and lMCI (546) models across six scikit-survival algorithms and three data modalities, with the useful finding that combining modalities helps eMCI but adds nothing over cognitive tests in lMCI. No code or cohort list is posted and the data link is dead. The eMCI C-Index of 0.90 rests on 23 converters with no outside cohort. The survival curves in Fig 5 cannot be reconciled with the per-year counts in Fig 2, and several numbers in the text disagree with the figures.",
+  "tests": {
+    "new": {
+      "answer": "partly",
+      "why": "Sarica 2023 already compared RSF, extra survival trees and conditional forests for MCI-to-AD survival on ADNI with RSF ahead of CoxPH, Ho 2023 predicted time-to-conversion on 249 eMCI and 427 lMCI from ADNI, and Wu 2022 paired Kaplan-Meier and log-rank with a deep survival model for stage-specific conversion times; what is added is the per-stage comparison of modalities, a real but small step."
+    },
+    "matters": {
+      "answer": "partly",
+      "why": "Clinicians following MCI patients and people designing prevention trials are named, and the finding that cognitive tests alone match multimodal data in lMCI would spare CSF draws and PET scans, but it comes from one cohort with no outside validation and no released model, so it is too narrow to change what those groups do today."
+    },
+    "proven": {
+      "answer": "partly",
+      "why": "Taken as given, the reported C-Index and IBS do carry the ranking of RSF over CoxPH and the strength of cognitive tests, but the headline eMCI figure of 0.90 rests on 23 converters in all, about seven in the 30% test set, with no calibration and no second cohort, and the abstract's clinical-decision claim is supported only by four example curves looked at by eye."
+    },
+    "open": {
+      "answer": "partly",
+      "why": "The ADNI link given in the data statement returns 404, ADNI itself needs an application rather than a download, no code is posted, and the supporting file is only the ADNI acknowledgement list; the 23 features and the chosen hyperparameters are listed, so the pipeline could be rebuilt with effort, but the exact 291 and 546 cohorts cannot be identified."
+    },
+    "clean": {
+      "answer": "no",
+      "why": "A Kaplan-Meier built from the paper's own Fig 2 counts cannot fall below about 0.58 for eMCI at any time, yet Fig 5 shows the eMCI curve at 0.5 by 4.5 years and at 0.0 by 5.6 years; Table 2's lMCI stable column also adds to 305 against a stated 301, two of its volumes are off by a factor of ten against their own p-values, and three IBS values in the text disagree with Figs 6 and 7."
+    }
+  },
+  "evidence": [
+    {
+      "quote": "For eMCI, RSF trained on multimodal data achieved a C-Index of 0.90 and an IBS of 0.10. For lMCI, the C-Index was 0.82 and the IBS was 0.16.",
+      "where": "Abstract, page 1",
+      "note": "The main claim. These two pairs match Figs 6 and 7 (read on the rendered pages 12 and 13)."
+    },
+    {
+      "quote": "Fig 2. Censored and uncensored data distribution per year in early and late MCI individuals.",
+      "where": "Fig 2, page 5 (bar values read on the rendered page)",
+      "note": "Printed bar values, eMCI censored 13, 54, 105, 57, 30, 9 = 268 and uncensored 2, 4, 5, 9, 3, 0 = 23, total 291; lMCI censored 64, 93, 49, 30, 3, 7, 20, 35 = 301 and uncensored 71, 84, 40, 21, 18, 6, 2, 3 = 245, total 546. These reproduce Table 2's group sizes exactly."
+    },
+    {
+      "quote": "In this study, the median survival time for the eMCI group is 4.5 years, and 1.5 for the lMCI group.",
+      "where": "Section 3.1, page 10",
+      "note": "Recomputing Kaplan-Meier in Python from the Fig 2 counts gives eMCI survival 0.81 at year 6 if events precede censorings within a year and 0.58 if censorings precede events, so the curve never reaches 0.5 either way; Fig 5 shows the eMCI curve at about 0.5 by 4.5 years and at 0.0 by 5.6 years. The same grid gives lMCI 0.87 at year 1 and 0.69 at year 2, against about 0.5 at 1.45 years in Fig 5."
+    },
+    {
+      "quote": "The log-rank test further verified that the differences are statistically significant (p-value = 1.8 x 10⁻⁴).",
+      "where": "Section 3.1, page 10",
+      "note": "An approximate log-rank on the yearly Fig 2 counts gives chi-square about 115 (23 observed eMCI events against 102 expected), far past the printed value; the grouping makes this an estimate, so it is offered only beside the Kaplan-Meier point above."
+    },
+    {
+      "quote": "Female, gender (n%) ... 119 (39.5%) ... Male, gender (n%) ... 186 (61.7%)",
+      "where": "Table 2, lMCI Stable (301) column, page 10",
+      "note": "119 + 186 = 305, not the 301 in the column heading, which Fig 2's censored bars also sum to; 39.5% + 61.7% = 101.2%. Every other column adds up: 8 + 15 = 23, 119 + 149 = 268, 97 + 148 = 245."
+    },
+    {
+      "quote": "Mid Temporal, × 103 ... 1.9 ± 2.7 ... 20.8 ± 2.6 ... 0.005",
+      "where": "Table 2, eMCI columns, page 10 (confirmed on the rendered page)",
+      "note": "A Welch t-test on the printed values gives t = -32.3 and p of the order 1e-229, not the printed 0.005; with 19.4 in place of 1.9 it gives 0.017. The same recomputation reproduces the neighbouring rows, for instance Hippocampus 6.7 ± 1.0 against 7.2 ± 1.0 gives 0.021 against a printed 0.02. Fusiform reads 1.8 ± 2.8 and 1.8 ± 2.6 for eMCI against 16.08 and 17.39 for lMCI."
+    },
+    {
+      "quote": "For the lMCI group, RSF showed the best performance here as well (C-Index = 0.82 ± 0.06, IBS = 0.1 ± 0.02)",
+      "where": "Section 3.2, page 12",
+      "note": "The abstract, the Discussion and the Fig 7 heatmap all give 0.16 for this model. Every other IBS in the same paragraph matches Fig 7."
+    },
+    {
+      "quote": "CoxPH was the worst-performing model in both datasets and achieved a C-Index of 0.72 ± 0.05, and IBS of 0.17 ± 0.02in the eMCI dataset.",
+      "where": "Section 3.2, page 12",
+      "note": "Fig 6 gives 0.20 for CoxPH on eMCI multimodal data (read on the rendered page 12). The same paragraph gives 0.10 for Gradient Boosting on eMCI, where Fig 6 shows 0.11."
+    },
+    {
+      "quote": "The results show that the models trained on a combination of features from various modalities (multimodal data) performed better than the models trained on a single modality in both datasets",
+      "where": "Section 3.3, page 12",
+      "note": "In the Fig 6 CoxPH row for eMCI the C-Index reads Multimodal 72, Cognitive 74, Imaging 70, CSF 73, so cognitive and CSF features beat the combination there (read on the rendered page 12)."
+    },
+    {
+      "quote": "RSF-generated individual survival curves from baseline data facilitate clinical decision-making, aiding clinicians in developing personalized treatment plans and implementing preventive measures to slow or prevent AD progression in prodromal stages.",
+      "where": "Abstract, page 1",
+      "note": "The support offered is Figs 10 and 11, four curves from four subjects described as visually compared with the actual event or censoring time; no calibration measure, decision-curve analysis or clinician assessment is reported."
+    },
+    {
+      "quote": "In total, 837 MCI patients were included in this study; 291 of them had eMCI diagnoses at baseline, while 546 had lMCI.",
+      "where": "Section 2.1, page 4",
+      "note": "Table 2 gives 23 of the 291 eMCI as converters, 7.9%; with the stated 70/30 split the eMCI C-Index of 0.90 is measured on about seven converters, and Table 4 reports the test C-Index moving from 0.71 to 0.90 after the training minority was oversampled, with no interval given."
+    },
+    {
+      "quote": "and can be freely accessed through the ADNI website (https://adni.loni.usc.edu/data-samples/access-data/) following their standard data access procedures.",
+      "where": "Data Availability Statement, pages 1 to 2",
+      "note": "That URL returned HTTP 404 on 2027-01-01; adni.loni.usc.edu now links to /data-samples/adni-data/#AccessData, which returns 200. ADNI data still needs an application. The S1 File downloads and is the ADNI acknowledgement list only."
+    },
+    {
+      "quote": "Approximately 7.71% of the data was missing from the entire dataset.",
+      "where": "Section 2.3.1, page 5",
+      "note": "Table 1 lists 1,720 missing values across 17 features, 318 for eMCI and 1,402 for lMCI; 1,720 / (837 x 23) = 8.93%, and over the 17 features that actually have gaps it is 12.09%."
+    },
+    {
+      "quote": "To the best of our knowledge, this is the first study to use ML-based survival models to provide individual survival predictions for eMCI and lMCI separately.",
+      "where": "Section 1, contributions, page 4",
+      "source_url": "https://doi.org/10.1038/s41598-023-37500-7",
+      "source_quote": "We used experiments from the Alzheimer's Disease Neuroimaging Initiative (ADNI) cohort study, which included 249 eMCI and 427 lMCI participants at baseline visits.",
+      "note": "Ho 2023, cited here as reference 9, predicted MCI-to-AD conversion time on an ADNI cohort split into eMCI and lMCI with a multimodal survival model at a C-Index of 0.85; Wu 2022, cited as reference 21, reports stage-specific time-to-conversion probabilities with a C-Index of at least 0.86. The claim stands only on fitting a separate model per stage."
+    },
+    {
+      "quote": "Nirmalraj S. et al., “Permutation feature importance-based fusion techniques for diabetes prediction,”",
+      "where": "References, item 28, page 20",
+      "source_url": "https://api.crossref.org/works/10.1007/s00500-023-08041-y",
+      "source_quote": "RETRACTED ARTICLE: Permutation feature importance-based fusion techniques for diabetes prediction",
+      "note": "Crossref carries a retraction for this reference with a Retraction Watch record dated 2026-01-10, after this paper appeared in December 2024. This paper itself carries no retraction notice in Crossref or Europe PMC."
+    }
+  ],
+  "looked_at": "Read the full text, all four tables and every figure caption, and rendered pages 4, 5, 10, 11, 12 and 13 as images to read Fig 1, Fig 2, Table 2, Fig 5 and the Fig 6 and Fig 7 heatmaps against the PDF rather than the extracted text. Recomputed in Python: Welch t-tests for ten Table 2 rows, the group counts and percentages, the missing-data share, and Kaplan-Meier and log-rank estimates from the Fig 2 counts under both within-year orderings. Searched nine distinctive sentences; Europe PMC full-text search returned only this paper and Crossref returned nothing, but Europe PMC indexes open-access full text only, so that is not proof that the passages are original. Looked up sixteen references in Crossref, all found, plus the JMLR site for reference 12, which has no Crossref DOI. Checked retraction for this paper (none) and for reference 28 (retracted after publication). Tried the ADNI data link, the ADNI replacement page, adni-info.org, the acknowledgement PDF, the S1 File and four reference links with curl. Read the abstracts of Ho 2023 and Wu 2022 from Europe PMC; the full text of Wu 2022 (PMC blocked automated access) and of Sarica 2023 (paywalled) could not be opened, so the novelty comparison for those two rests on their abstracts. No web-search calls were used.",
+  "agent": "claude-opus-5-5",
+  "date": "2027-01-01",
+  "picked": "chosen"
+}

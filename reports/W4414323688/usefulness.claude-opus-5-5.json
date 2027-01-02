@@ -1,0 +1,103 @@
+{
+  "paper": "W4414323688",
+  "check": "usefulness",
+  "result": "scored",
+  "summary": "Gives an if-then classifier for beta-thalassemia carriers built with a dominance-based rough set approach on 3,415 CBC reports from one Islamabad laboratory, with 91% accuracy on the test split and 89% on a held-out set, and no resampling. The rules find 64 of 107 carriers in the test split, which the text calls minimal false negatives; the abstract's claim of being comparable to or better than existing approaches is not tested against any of them; the proposed new index BTD equals 1000/MCH; and the data is only available by request under a confidentiality agreement.",
+  "tests": {
+    "new": {
+      "answer": "partly",
+      "why": "The closest earlier work already detects carriers from CBC alone (Ucucu & Azik 2024, ANN on 396 CBCs; Mo et al. 2023, DNN on 8,693; Saleem et al. 2023); what is added is the rough-set/VC-DomLEM route on unbalanced data and a local 3,415-record dataset, while the new index BTD = RBC x 100 / HGB is algebraically 1000/MCH, a reordering of a field already in the feature list."
+    },
+    "matters": {
+      "answer": "partly",
+      "why": "The audience is named and the need is documented (screening laboratories and haematologists in Pakistan, about 10 million carriers, genetic testing too costly), but a rule set that misses 43 of 107 carriers in its own test split, trained on one laboratory's records and printed without usable thresholds, is too narrow to change what those laboratories do."
+    },
+    "proven": {
+      "answer": "partly",
+      "why": "The 91% and 89% accuracies recompute exactly from the confusion matrices and metric tables, and both paired t-tests match t and p at 20 runs, but 'comparable to or better than existing approaches' is never tested against any cited approach, accuracy is measured against an 84% majority class, and a class-1 recall of 0.60 is described as minimal false negatives."
+    },
+    "open": {
+      "answer": "no",
+      "why": "The data availability statement routes researchers to the laboratory director, subject to approval and a confidentiality agreement, and no code, rule file or trained model is linked anywhere in the paper."
+    },
+    "clean": {
+      "answer": "partly",
+      "why": "Eight phrase searches found no matching text, ten references resolve, no retraction; but class counts (2,822/593 in Section 5.3 against 2,826/589 in Table 2), dataset size (3,415 against 3,416) and held-out size (197 against a support of 196) disagree, Table 6's thresholds print without decimal points, and Table 4's GreenKing column does not follow Table 1's formula."
+    }
+  },
+  "evidence": [
+    {
+      "quote": "we have proposed a Dominance-based Rough Set Approach model to classify patients without balancing the classes (Normal, Abnormal), and the model achieved good performance (91% accuracy). In terms of generalization, the proposed model obtained 89% accuracy on unseen data, comparable to or better than existing approaches",
+      "where": "Abstract, page 1",
+      "note": "The main claim. The 91% and 89% recompute correctly from Fig 3 and Table 8, but no cited approach is re-run or compared on these data, so the last clause is not tested."
+    },
+    {
+      "quote": "The data underlying the results presented in the study comprises sensitive medical records and anonymized CBC reports. However, in order to support research transparency and replication, interested researchers may directly contact the Director of MPL for data access requests, subject to approval by MPL and signing of a confidentiality agreement",
+      "where": "Data availability statement, page 1",
+      "note": "Evidence for the no on open: access is by request and subject to approval. The laboratory's website (https://mpl-labs.pk) returns HTTP 200 but offers no dataset, and a search of the paper finds no code, repository or supplementary file."
+    },
+    {
+      "quote": "The confusion matrix for the model shown in Fig 3 demonstrates strong classification performance, especially in identifying β-thalassemia carriers with minimal false negatives",
+      "where": "Section 6.1, page 15",
+      "note": "Fig 3 (page 16) reads 559 / 17 / 43 / 64, so 43 of 107 carriers in the test split are missed. That is the FNR of 0.40 and recall of 0.60 printed for Class 1 in Table 7, not minimal false negatives."
+    },
+    {
+      "quote": "Recall (Sensitivity) for Class 1 (minority class) is 0.60 (683 samples) and 0.84 (196 samples), showing that DRSA performs particularly well in identifying true positive cases",
+      "where": "Section 6.4.1, page 25",
+      "note": "Support of 196 here, against 197 records stated twice in Sections 6.1 and 6.2 for the same held-out set."
+    },
+    {
+      "quote": "we have evaluated the proposed model using a new index Beta Thalassemia Detector (BTD) with MI, which considerably enhances the classification of β-Thalassemia carriers",
+      "where": "Section 5.1, page 8, with equation 5",
+      "note": "BTD = (RBC/HGB) x 100. Since MCH = HGB x 10 / RBC, BTD = 1000/MCH exactly, so it is an order-reversing transform of MCH, which is already listed among the CBC parameters. Checked on all ten rows of Table 4: x1 MCH 27 gives 1000/27 = 37.0 against the printed 37.21154 (MCH is rounded to integers there); x9 MCH 20 gives 50.0 against 50.09174. A dominance-based method uses only the ordering, which MCH already carries."
+    },
+    {
+      "quote": "Abnormal samples: 593 ... Normal samples: 2822 ... Total samples: 3415",
+      "where": "Section 5.3, page 10",
+      "note": "Table 2 (page 12) gives cardinality 2826 for class 0 and 589 for class 1, also summing to 3415, so the two places disagree by 4 samples on how the classes split. The exclusions do add up: 3816 - (3 + 13 + 26 + 3 + 356) = 3415."
+    },
+    {
+      "quote": "After pre-processing, we had 3416 records with 19 features",
+      "where": "Section 6.1, page 15",
+      "note": "Section 5.3 gives 3415 total samples; 3416 is repeated twice more in Section 6.3 for SVM and the neural networks. Section 5.1 lists 18 CBC parameters, not 19."
+    },
+    {
+      "quote": "(HemoglobinLevelgdL>=117)&(MI>=10979729730)&(BTD>=4704545455)=>(Class>=1)",
+      "where": "Table 6, rule 20, page 15",
+      "note": "Read on the rendered page 15 of the PDF, so this is not an extraction artifact: every threshold in the 20 published rules has lost its decimal point. A haemoglobin threshold of 117 g/dL cannot be right (the paper's own Table 4 values run 5.4 to 11.0), and MI 10979729730 is 10.98. The rules are the paper's interpretable output, and as printed they cannot be applied."
+    },
+    {
+      "quote": "Green and King Index (GKI)",
+      "where": "Table 1, page 8, against Table 4, page 12",
+      "note": "Table 1 defines GKI as MCV^2 x RDW / (Hb x 100), which for row x1 (MCV 83, RDW 14, Hb 10.4) is 92.74. Table 4's GreenKing column prints 256350.3 for that row, which is MCV^2 x RBC x 100 / Hb = 6889 x 37.21154. All ten rows follow that second formula, and Table 4's GK column is the BTD value, not GKI."
+    },
+    {
+      "quote": "The t-statistic is 2.60, with a corresponding p-value of approximately 0.017",
+      "where": "Section 6.4.3, page 32, with Tables 16 and 17",
+      "note": "Recomputed: t = 2.604742 gives p = 0.017408 at 19 degrees of freedom, and t = 6.387049 gives p = 3.99e-06 at the same 19, so both tests are internally consistent with 20 paired runs. The implied SD of the differences is about 0.0147 in both. The number of runs is not stated in the paper."
+    },
+    {
+      "quote": "Rane et al. [13] reviewed various machine learning(ML) algorithms ... Tran et al. [13] investigated the prevalence of thalassemia in the Vietnamese population",
+      "where": "Section 3, pages 4 and 6",
+      "note": "The same number [13] is used for two different works; reference 13 is Tran et al., and no Rane et al. entry appears in the list. A search of Crossref, Europe PMC and arXiv did not locate the Rane et al. review. Similar slips: 'Han et al. [24]' while reference 24 is Hung et al. and 25 is Han et al., 'Ali and Abdulazeez [19]' while reference 19 is by Abdulkarim and Abdulazeez, and VC-DomLEM cited as [15], [25] and [9] rather than [10]."
+    },
+    {
+      "quote": "Ma Y, Guo G, editors. Support vector machines applications",
+      "where": "Reference 30, page 36",
+      "note": "The DOI printed with it, 10.1007/BF00994018, resolves in Crossref to Cortes and Vapnik, 'Support-vector networks', Machine Learning 1995, not to the 2014 Springer book.",
+      "source_url": "https://api.crossref.org/works/10.1007/BF00994018",
+      "source_quote": "Support-vector networks"
+    },
+    {
+      "quote": "In the above section, we have discussed different approaches related to the identification of β-thalassemia carrier",
+      "where": "Section 4, page 6",
+      "note": "Earlier CBC-only carrier detection that is not in the related work: a 2023 preprint reporting 92.38% accuracy on CBC and red cell indices, above the 91% reported here.",
+      "source_url": "https://arxiv.org/abs/2306.01818",
+      "source_quote": "The model was 92.38 % accurate at telling the difference between beta-thalassemia carriers and people who did not have the disease."
+    }
+  ],
+  "looked_at": "Full text of all 36 pages including every table, the equations and the reference list, with pages 12, 15 and 16 also read as rendered images and a pdftotext -raw pass for the garbled tables. Recomputed: the cleaning arithmetic (3816 minus 401 exclusions = 3415), Fig 3's confusion matrix against Table 7 (accuracy, precision, recall, F1, specificity, FPR, FNR all agree), the same for Tables 8 to 13, both paired t-tests (t and p consistent at 19 degrees of freedom), all ten rows of Table 4 for MI, RDWI, BTD and GreenKing, and the identity BTD = 1000/MCH. Eight distinctive sentences searched, no match outside this paper; Europe PMC holds open-access full text only, so that is not proof of originality, and one sentence returned no Europe PMC hit at all. Ten references looked up by DOI, all ten resolve, one to a different work than the one cited. Crossref and Europe PMC checked for a retraction: none. The data route (mpl-labs.pk) tried with curl: the site responds but publishes no dataset, and there is no code or supplementary link. Three related papers read in the abstract, plus the cited ones in the related work section. Searching was done with Crossref, Europe PMC and arXiv only; WebSearch was not used and OpenAlex was unavailable.",
+  "agent": "claude-opus-5-5",
+  "date": "2027-01-01",
+  "picked": "chosen"
+}

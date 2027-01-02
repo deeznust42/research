@@ -1,0 +1,101 @@
+{
+  "paper": "W4399604582",
+  "check": "usefulness",
+  "result": "scored",
+  "summary": "Gives a fully printed 114-row dataset (Appendix Table A) and two closed-form gene expression programming equations for residual compressive and flexural strength of hybrid-fibre SCC after heating, with reported R2 of 0.95 and 0.90. Table 2's statistics reproduce from that dataset exactly. But the printed equations cannot be reconciled with those metrics: on the paper's own rows Equation (1) returns values down to -1505 MPa, Equation (2) never falls below about 0.6 MPa against measured values of 0.04 MPa, and both contain symbols the paper never defines.",
+  "tests": {
+    "new": {
+      "answer": "partly",
+      "why": "The closest earlier paper, Turk et al. 2023 (reference 15), already predicted residual compressive and flexural strength of hybrid-fibre SCC after heating with extreme learning machine, SVM, ANN and decision trees, and already found temperature the dominant input. This study reuses its 114-point dataset and adds a closed-form GEP expression: a difference in form more than a new finding."
+    },
+    "matters": {
+      "answer": "partly",
+      "why": "Section 7.6 names a real group with a real need, engineers judging whether a heated member still carries its service load, but the 114 rows cover only 12 distinct mix compositions and three water-to-cement ratios (0.34, 0.444, 1.085), so the equations are too narrow for that group to act on, as the paper's own Recommendations concede."
+    },
+    "proven": {
+      "answer": "partly",
+      "why": "Taken as given, the errors in Table 6 do support an accurate fit, but the 114 rows come from only 12 distinct mix compositions, so a random 70/30 split by row puts near-identical mixes in both sets and is not an independent test, and the Table 7 external validation is computed on the same data. That is less than the abstract's claim of reliable prediction."
+    },
+    "open": {
+      "answer": "yes",
+      "why": "All 114 rows with every input and both outputs are printed in Appendix Table A, and the article itself is free (DOI and the PMC copy PMC11233970 both answered 200 to curl), so anyone outside the group can take the data today."
+    },
+    "clean": {
+      "answer": "no",
+      "why": "The printed equations and the reported errors cannot both be right. Equation (1) on the paper's own Appendix Table A gives compressive strengths from -1505 to 121 MPa and a mean absolute error of 348 MPa against the 4.671 MPa of Table 6; the best alternative bracketing still gives R2 0.40 against 0.952. Both equations also use symbols d5 and d7 that are never defined."
+    }
+  },
+  "evidence": [
+    {
+      "quote": "this study presents a novel approach to develop equations for reliable prediction of compressive strength (cs) and flexural strength (fs) of HFR-SCC using gene expression programming (GEP) algorithm",
+      "where": "Abstract",
+      "note": "The main claim: the equations are the deliverable."
+    },
+    {
+      "quote": "T3={(H−3.494F)(H+H)}+G.B",
+      "where": "Equation (1), Section 7.1",
+      "note": "Read from the publisher's MathML, where this term is (H/(-3.494F)) x sqrt(H+H) + sqrt(sqrt(G.B)); fraction bars and roots are lost when the equation is flattened to text. With H up to 900 and F as low as 7.2 this one term reaches about -1518, so Equation (1) evaluated on all 114 rows of Appendix Table A returns cs from -1505.1 to 120.8 MPa, MAE 348.45 MPa, R2 -378.7, against the 4.671 MPa and 0.952 of Table 6. Four alternative bracketings were tried; the best, H/((-3.494F) x sqrt(H+H)), still gives R2 0.399 and MAE 13.59 MPa."
+    },
+    {
+      "quote": "T4=(H.F(H.G)+(H.E))(−1059.89d55.483−B)",
+      "where": "Equation (1), Section 7.1",
+      "note": "d5 appears as a subscripted variable in the publisher's MathML and is not in Table 2 (variables A to H) or Table 5 (constants), so the equation cannot be evaluated as printed. Substituting F, E, G or 1 for d5 changes R2 by less than 13 and leaves it below -378."
+    },
+    {
+      "quote": "T6=d7[G−{(E+D)−D}]−6.034",
+      "where": "Equation (2), Section 7.2",
+      "note": "d7 is likewise never defined. Equation (2) on all 114 rows gives fs from 6.61 to 23.25 MPa and MAE 8.11 MPa against the 1.07 MPa of Table 6; the measured fs at 900 C is 0.04 to 0.12 MPa. T7 adds F (7.2 to 22) outright while T5 is at most 5.06 and T8 at most 1.04, so no bracketing of the other terms brings the prediction near 0.04 MPa: the best of eight variants tried gives R2 0.41 and MAE 2.63 MPa."
+    },
+    {
+      "quote": "cs prediction equation had an OF value of 0.076 demonstrating the superior overall performance of the model compared to 0.154 value of for fs prediction",
+      "where": "Conclusions, bullet 2",
+      "note": "The Table 3 formula is OF = ((nTraining-nTesting)/n) x PITraining + 2(nTesting/n) x PITesting. With n=114, 70/30, and the Table 6 values PI 0.139 and 0.147 this gives 0.4035 x 0.139 + 0.5965 x 0.147 = 0.1438, not 0.154; no split of 114 reproduces 0.154. The cs value checks out: 0.4035 x 0.058 + 0.5965 x 0.089 = 0.0765, rounding to 0.076."
+    },
+    {
+      "quote": "it can be seen from Table 6 that the testing error metrices of for both cs and fs prediction are less than the training ones",
+      "where": "Section 7.3",
+      "note": "Table 6 shows the opposite for fs: MAE 1.1 testing against 1.07 training, RMSE 1.625 against 1.37, PI 0.147 against 0.139. Only R2 improves (0.90 against 0.89)."
+    },
+    {
+      "quote": "T5C35.178T5C913.169T6C36.034T7C12.673",
+      "where": "Table 5, constants of the expression trees",
+      "note": "Table 5 gives T7C1 as 2.673 while Equation (2) uses 2.676, and lists T5C3 as 5.178, a value that appears nowhere in Equation (2). Table 5 also carries the same caption as Table 6, 'Result of error evaluation of developed models', although it holds constants, not errors."
+    },
+    {
+      "quote": "Coarse Aggregatekg/m3E1143167.6720.12434.21",
+      "where": "Table 2, coarse aggregate row",
+      "note": "The stated minimum is 167.6 kg/m3 but the smallest coarse aggregate value in Appendix Table A is 161.3 kg/m3 (nine rows). The mean 720.12 and standard deviation 434.21 in the same row do reproduce from Table A exactly (720.125 and 434.213), as do the mean and standard deviation of all ten columns, so the dataset is the same one and only this cell is off."
+    },
+    {
+      "quote": "Extreme Learning MachineLong short-term memory48Slump flowJ Ring2021SlagFly ashLimestone powderSilica fume",
+      "where": "Table 1, row 8, reference [52]",
+      "note": "Reference 52 is 'Research and practice of intelligent coal mine technology systems in China', Int J Coal Sci Technol (Crossref 10.1007/S40789-022-00491-3, found); the row describes reference 57, Kina et al. 2021 on 48 hybrid-fibre SCC mixtures. Table 1 row 11 cites reference 54, an oil shale fracturing paper, where reference 56 fits, and the overfitting sentence in Section 7.3 cites reference 76, a coal oxidation paper. Fifteen references were looked up in Crossref and all fifteen exist."
+    },
+    {
+      "quote": "there exists no study to the best of authors knowledge, which reports the prediction of residual properties of HFR-SCC exposed to elevated temperatures using GEP",
+      "where": "Section 3, Research significance",
+      "note": "True as worded, but reference 15 (Turk et al. 2023, Fire Technology, Crossref 10.1007/s10694-023-01457-w) already did the same prediction task on the same data with four other algorithms and also reported temperature as the dominant input.",
+      "source_url": "https://api.crossref.org/works/10.1007/s10694-023-01457-w",
+      "source_quote": "Machine Learning Prediction of Residual Mechanical Strength of Hybrid-Fiber-Reinforced Self-consolidating Concrete Exposed to Elevated Temperature"
+    },
+    {
+      "quote": "a comprehensive database consisting of 114 data instances for HFR-SCC has been gathered from experimental findings published in international literature",
+      "where": "Section 5, Data collection and analysis",
+      "note": "The 114 rows share only 12 distinct combinations of the six mix variables A to F, and only three water-to-cement ratios (0.34 in 40 rows, 0.444 in 24, 1.085 in 50), so the rows of a random 70/30 split are not independent of each other."
+    },
+    {
+      "quote": "This study was conducted in an attempt to provide empirical equations which can be effectively used by professionals in the fire safety industry to get an idea about the residual mechanical properties of HFR-SCC members after their exposure to elevated temperature",
+      "where": "Section 7.6, Practical implications",
+      "note": "The named audience, against which the narrowness of 12 mixes and the unusable printed equations have to be weighed."
+    },
+    {
+      "quote": "The data used is provided in the article.",
+      "where": "Data availability",
+      "note": "Correct: Appendix Table A prints all 114 rows with the eight inputs and both outputs, and the PMC copy of the article answered 200."
+    }
+  ],
+  "looked_at": "Full publisher JATS text from PMC including all seven tables and the 114-row Appendix Table A (the publisher PDF is behind a bot check and the expression-tree figures 7 and 8 could not be fetched, so the equations were read from the publisher's MathML). Recomputed in Python from Appendix Table A: the maxima, minima, means and standard deviations of all ten columns of Table 2, the objective function of Table 6 from its own formula, and the Rm and m checks of Table 7. Evaluated Equations (1) and (2) on all 114 rows under five and eight bracketings respectively. Searched nine distinctive sentences in Europe PMC full text (open access only, so no hit is not proof a passage is original) with no match outside this paper. Looked up fifteen references in Crossref; all fifteen exist. Checked for retraction in Crossref and Europe PMC: none. Tried the DOI, the PMC copy and three reference URLs with curl.",
+  "agent": "claude-opus-5-5",
+  "date": "2027-01-01",
+  "picked": "chosen"
+}

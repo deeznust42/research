@@ -1,0 +1,79 @@
+{
+  "paper": "W4308972488",
+  "check": "usefulness",
+  "result": "scored",
+  "summary": "Runs a blackhole attack on AODV in NS-3 and reads the resulting trace files (Flow Monitor, PCAP, NetAnim, PyViz) as digital evidence, with a table mapping simulated forensics onto real-life forensics. Missing: the totals for the main run differ between the text and Table 4, the text and Figure 4 disagree on received packets, one row of Table 5 does not add up, the claim about blackhole node position is not measured in any table, and no traces, code or data are shared.",
+  "tests": {
+    "new": {
+      "answer": "partly",
+      "why": "Sbai and Elboukhari 2018 already simulate single and multiple blackhole attacks on AODV in NS-3, and Guo and Lee 2010 [29] and Kumar et al. 2014 [34] already do DoS and WSN network forensics; what is added is the simulated-to-real forensic analogy and the note that damage is not proportional to the number of malicious nodes, while the measured degradation is the expected one."
+    },
+    "matters": {
+      "answer": "partly",
+      "why": "It names digital forensic investigators of WSN/IoT and routing protocol designers as the audience, but what they get is one simulated protocol, a conceptual mapping and a suggestion for future pro-forensic protocols, so it is too narrow to change what an investigator does."
+    },
+    "proven": {
+      "answer": "partly",
+      "why": "The traces do support the descriptive result that the attack floods AODV control packets and drives packet loss, but the stated finding about blackhole node position is pointed at Tables 4-6, which record only the number of malicious nodes and no positions, and each configuration is one run with no repeats."
+    },
+    "open": {
+      "answer": "no",
+      "why": "The paper states there is no data associated with the work, and no traces, modified AODV code, scripts or repository link appear anywhere; the only working links are to the NS-3 manual, and the main run never says how many nodes were malicious, so its tables cannot be rebuilt."
+    },
+    "clean": {
+      "answer": "no",
+      "why": "The text and Table 4 give different totals for the same analysed network (10,693 and 7621 against 10,676 and 7604), the text and Figure 4 disagree on received packets for flow 7 (257 against 243), and the Table 5 row for 20 malicious nodes does not add up; 15 references were looked up, 13 found, and there is no retraction."
+    }
+  },
+  "evidence": [
+    {
+      "quote": "This research forensically investigates the performance ... of the ad hoc IoT networks using the ad hoc on-demand distance vector (AODV) routing protocol ... under the blackhole attack, which is a type of denial of service attack detrimental to IoT networks.",
+      "where": "Abstract, page 1",
+      "note": "The main claim: a forensic study of AODV under the blackhole attack, verified by reconstructing networks."
+    },
+    {
+      "quote": "The total number of packets transmitted was 10,693, the total number of received packets was 7621, and the total number of lost packets was 3072.",
+      "where": "Section 4.1.1, page 11",
+      "note": "Table 4 gives 10,676 transmitted and 7604 received for the same network (Mobile (Attack)), with the same 3072 lost; 7621 + 3072 = 10,693 and 7604 + 3072 = 10,676, so each place is internally consistent but the two disagree by 17 packets."
+    },
+    {
+      "quote": "Only 257 packets are received by the destination node.",
+      "where": "Section 4.1.1, page 10",
+      "note": "Figure 4, the Flow Monitor output this sentence describes, shows rxPackets= 243 for Flow Id:7 (read on the page rendered at 400 dpi); 243 + 232 lost = 475 and the figure's own loss ratio 48.8421% equals 232/475, so 257 does not match the figure."
+    },
+    {
+      "quote": "20      12,844     9913        2950      76%           21%",
+      "where": "Table 5, page 19",
+      "note": "9913 + 2950 = 12,863, not 12,844; and 9913/12844 = 77.2% and 2950/12844 = 23.0%, while the row's PDR 76% and PLR 21% add to 97%, not 100%. Every other row of Table 5 and all ten rows of Table 6 have Rx + Lx equal to Tx."
+    },
+    {
+      "quote": "The cumulative packets loss ratio is 28.789% for all flows.",
+      "where": "Section 4.1.1, page 11",
+      "note": "The Total row of Table 3 on the same page gives 28.729%, and 3072/10,693 = 28.729%, so the figure in the text is off by 0.06 points."
+    },
+    {
+      "quote": "We have found that a lower number of malicious nodes occupying important locations can cause more damage than a high number of malicious nodes that are randomly settled. This can be observed in Tables 4-6.",
+      "where": "Section 4.1.8, page 19",
+      "note": "Tables 4, 5 and 6 report only the count of malicious nodes with Tx, Rx, Lx, PDR, PLR, delay and throughput; no column, figure or text records where the malicious nodes sat, so position is not measured."
+    },
+    {
+      "quote": "Data Availability Statement: There is no data associated with this work.",
+      "where": "Back matter, page 21",
+      "note": "No trace files, no modified AODV code, no scripts and no repository; the only URLs in the paper are the NS-3 manual at nsnam.org (checked, HTTP 200), which is the simulator's documentation, not this work's materials."
+    },
+    {
+      "quote": "This analogy will help the researchers and practitioners in the DF field to relate reconstructed simulation events to real-life scenarios.",
+      "where": "Section 3.3, page 8",
+      "note": "The named audience for the simulated-to-real mapping in Figure 3."
+    },
+    {
+      "quote": "Notably, these approaches lack a node-to-network relation with the fluctuations in the severity of the attack, root-level DF investigation of BH attack, and position of the BH node relative to the cumulative damage resulting from the attack.",
+      "where": "Section 2, page 5",
+      "note": "The paper's own statement of the gap; the position part is the piece the tables do not measure."
+    }
+  ],
+  "looked_at": "Full text, all six tables, the reference list and the rendered PDF pages 11 and 19 at 120 and 400 dpi for Figure 4 and Tables 3, 4 and 5; recalculated every row of Tables 4, 5 and 6 in Python (Rx + Lx against Tx, PDR and PLR against the counts) and the cumulative loss ratio; nine distinctive sentences searched with Crossref and Europe PMC full text, no match found anywhere; fifteen references looked up in Crossref, thirteen found, two small-journal items ([15] IJRITCC 2017 and [20] IJSRCSEIT 2017) not indexed there; retraction checked via Crossref update-to, none; three related-work searches run and the closest earlier papers identified. Limits: Europe PMC indexes open-access full text only, so the empty phrase searches are not proof of originality; no general web search engine was used; one Crossref call returned HTTP 429 and was retried.",
+  "agent": "claude-opus-5-5",
+  "date": "2027-01-01",
+  "picked": "chosen"
+}

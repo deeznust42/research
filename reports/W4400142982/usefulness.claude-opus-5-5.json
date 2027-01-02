@@ -1,0 +1,91 @@
+{
+  "paper": "W4400142982",
+  "check": "usefulness",
+  "result": "scored",
+  "summary": "Gives a validated parameter set for milling Al 6061-T6 (fz 0.1725 mm/tooth, Vc 350 m/min, ap 2 mm, 2 inserts) with 21.69 % better surface finish and 11.39 % lower specific cutting energy. The grey relational coefficients and the whole ANOVA rebuild exactly from Table 4, but the headline grade 0.936 is below the lowest coefficient in its own row, so it cannot follow from equation (7); conclusion 7 also contradicts equations (8)-(10). The measured data is the authors' cited 2022 experiment.",
+  "tests": {
+    "new": {
+      "answer": "partly",
+      "why": "The measured data is the authors' own cited Zaidi 2022 (Materials 15:8065) experiment: the Table 4 responses reproduce that paper's four ANOVA sums of squares to four figures. The method is ref [33] (Sheheryar 2022, Inconel 718) with the alloy swapped, and Camposeco-Negrete 2019 already optimised energy and roughness in 6061-T6 slot milling; the new validated optimum run still tells you something."
+    },
+    "matters": {
+      "answer": "partly",
+      "why": "Shops milling Al 6061-T6 in aerospace, transport and architecture are named, and the cited literature does document the machining-energy need, but the actionable output is one parameter set for one machine, tool and alloy, and the paper itself concludes burr width is 'inconsistent and non-predictable', so two of its four responses cannot be acted on."
+    },
+    "proven": {
+      "answer": "partly",
+      "why": "The optimised run is experimentally validated and all four improvement percentages recompute exactly from Table 8, and the ranking survives recomputation. But the model used to locate the optimum fails its own lack-of-fit test (F 8.25, p 0.001) without comment, validation is two runs at one condition with no spread reported, and sustainability 'in energy and economy' rests on energy alone."
+    },
+    "open": {
+      "answer": "partly",
+      "why": "There is no data availability statement, no repository, no code and no supplementary file, but the design levels, the mean responses (Table 4), the machine, tool, insert and instrument model numbers and every equation are printed, and the full grey relational analysis and ANOVA rebuild from Table 4 alone. Raw per-replicate measurements, micrographs and figure data are not available."
+    },
+    "clean": {
+      "answer": "no",
+      "why": "Table 6 row 9 lists coefficients 0.94, 1, 0.95 and 1 with a grade of 0.936, yet no weighted average of those four can fall below 0.94, and equation (7)'s equal weights give 0.9725 (0.974 unrounded from Table 4); 0.936 is the abstract's headline number. Conclusion 7 also reports a 'positive intercept gain' for 3 inserts while equations (8)-(10) give -0.252, -0.237 and -0.381."
+    }
+  },
+  "evidence": [
+    {
+      "quote": "Machining conditions of 0.14 mm/tooth fz, 350 m/min Vc and 2 mm ap using 1 cutting insert (exp no 9) was identified as the best machining run using grey relational analysis owing to its highest grey relational grade of 0.936.",
+      "where": "Abstract; repeated as conclusion 5, Section 5",
+      "note": "The main claim. Recomputing grey relational coefficients from Table 4 (min-max normalisation, global dmin 0 and dmax 1, xi 0.5) reproduces every coefficient in Table 6 to the digits printed, and exp 9 is rank 1 either way, so the choice of run 9 stands."
+    },
+    {
+      "quote": "0.94 | 1 | 0.95 | 1 | 0.936",
+      "where": "Table 6, row for experiment 9",
+      "note": "A number that does not add up. (0.94 + 1 + 0.95 + 1) / 4 = 0.9725, and my unrounded values 0.9403, 1.0000, 0.9572, 1.0000 average to 0.9744. The smallest of the four is 0.94, so no weighted average of them can be 0.936. The nine grades in the column are never the mean of the coefficients beside them (gaps -0.007 to +0.037)."
+    },
+    {
+      "quote": "GRG=0.25GRCSCE+0.25GRCRa+0.25GRCBwupmill+0.25GRCBwdownmill",
+      "where": "Equation (7), Section 4.2.4",
+      "note": "This is the rule the grade column should follow; the paper states 'in this research equal weightage is assigned to all the machining parameters' just above it. Applied to Table 6 row 9 it gives 0.9725, not 0.936."
+    },
+    {
+      "quote": "highlighted function of 3 cutting inserts to have a positive intercept gain of 50 % and 60 % as compared to the 1 and 2 cutting insert functions, respectively.",
+      "where": "Conclusion 7, Section 5",
+      "note": "Two places disagree. Equations (8), (9) and (10) give intercepts -0.252 (Z=1), -0.237 (Z=2) and -0.381 (Z=3), so the 3-insert function has the lowest intercept, not a gain; 0.381/0.252 = 1.51 and 0.381/0.237 = 1.61 match the 50 % and 60 % as magnitudes. Table 8's optimised run uses Z = 2."
+    },
+    {
+      "quote": "GRG(fz,Vc,d,Z)=−0.381+8.03fz−0.001643Vc+0.379d",
+      "where": "Equation (10) (Z = 3), Section 4.3",
+      "note": "The three functions differ only in the constant: -0.252, -0.237, -0.381. Verified in the publisher XML, so not garbled conversion."
+    },
+    {
+      "quote": "research on burr formation in macro-milling is limited and the influence of the Z on Ra and SCE has not been extensively published to the best of author's knowledge",
+      "where": "Section 2, Research motivation",
+      "note": "The authors' cited ref [91] already reported this for the same data. Computing factor sums of squares from Table 4 (9 cells, 3 replicates) gives Ra 0.00194 / 0.00254 / 0.01208 / 0.05240 and SCE 102,840 / 242,790 / 64,631 / 13,055 for fz, Vc, ap and Z, matching that paper's Tables 5 and 6 (0.001935 / 0.002539 / 0.012079 / 0.052385 and 102,842 / 242,792 / 64,633 / 13,057).",
+      "source_url": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC9696416/fullTextXML",
+      "source_quote": "The feed per tooth fz, depth of cut ap, number of inserts Z, and cutting speed Vc were varied in three levels."
+    },
+    {
+      "quote": "Lack-of-Fit | 3 | 0.05242 | 10.06 % | 0.05242 | 0.017472 | 8.25 | 0.001",
+      "where": "Table 7, ANOVA on GRG",
+      "note": "The model used to locate the optimum fails its lack-of-fit test, while the text says 'all of the machining parameters utilized in this experimental study are significant based on their respective P-values' and never mentions it. Everything else in Table 7 is internally consistent: the four sums of squares total 0.43041, each contribution is its share of 0.52092, and every F equals its mean square over 0.00431."
+    },
+    {
+      "quote": "Ra, SCE, and Bw down-milling were reduced by 21.69 %, 11.39 %, and 6.2 % respectively, while Bw Up milling was increased by 9 %.",
+      "where": "Section 4.3.3, Validation experiments",
+      "note": "All four recompute from Table 8: (0.1208-0.0946)/0.1208 = 21.69 %, (1121.11-993.42)/1121.11 = 11.39 %, (232.6-218.0)/232.6 = 6.28 %, (197.3-181.0)/181.0 = 9.01 %. The basis is two confirmatory runs at one condition, with no spread given."
+    },
+    {
+      "quote": "achieving sustainability in energy and economy is feasible through the implementation of appropriate machining parameters",
+      "where": "Conclusion 10, Section 5",
+      "note": "Only specific cutting energy was measured. No cost, machining time, tool cost or carbon figure appears anywhere in the paper, so the economic half of this claim is not tested."
+    },
+    {
+      "quote": "Table 5Input Parameters | Responses | Ra (μm) | SCE (J/cm3) | Bw Up-Milling side (μm) | BW Up-Milling side (μm) |",
+      "where": "Table 5 header, Section 4.1.5",
+      "note": "A small slip: the up-milling column heading is printed twice, and the fourth column should be the down-milling side. Section 3.2 likewise calls the roughness tester the 'Times® 100' while the Fig. 1 caption calls it 'TIME ® 3110'."
+    },
+    {
+      "quote": "Table 1: Chemical composition of aluminium 6061-T6 (adopted from Ref. [90]).",
+      "where": "Table 1 caption, Section 3.1",
+      "note": "Borrowed tables are credited; Table 2 carries the same attribution. Eight distinctive sentences searched in Europe PMC open-access full text returned only this paper, and the longest word run shared with the authors' 2022 companion paper is 21 words, a reference title. No retraction notice: Crossref update-to is null."
+    }
+  ],
+  "looked_at": "Full text, all eight tables and every equation, read from the publisher JATS XML in Europe PMC (the downloaded paper.pdf was a Cloudflare interstitial, not the article, so the PDF figures themselves were not viewed; figure content was read from captions and the text that describes it). Recomputed in Python: all 36 grey relational coefficients and all 9 grades from Table 4, the factor sums of squares for all four responses, the whole of Table 7 (contributions, adjusted mean squares, every F), and all four validation percentages. Compared abstract, text, tables and conclusions against each other. Eight distinctive sentences searched with Europe PMC full text and Crossref (open-access full text only, so an empty result is not proof of originality). Ten references checked and found in Crossref; the full 127-item reference list came from Crossref because the XML copy stopped inside reference 34. Retraction checked in Crossref and Europe PMC. Three closest earlier papers read or searched, and the authors' 2022 companion paper read in full from Europe PMC and compared word-run by word-run with this one. No data or code link exists to try; the DOI and the Europe PMC full text were both fetched. No WebSearch calls used.",
+  "agent": "claude-opus-5-5",
+  "date": "2027-01-01",
+  "picked": "chosen"
+}

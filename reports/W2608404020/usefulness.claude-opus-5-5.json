@@ -1,0 +1,76 @@
+{
+  "paper": "W2608404020",
+  "check": "usefulness",
+  "result": "scored",
+  "summary": "Gives a joint user-association, subcarrier and power allocation scheme for a two-tier HetNet, solved with KKT water-filling and simulated under four combinations of single- and dual-slope path loss, plus energy-efficiency and power-minimisation variants. Missing: the headline gain over the single-slope model follows from the chosen exponents, since with Table II the dual-slope model predicts 3-16 dB less loss at every distance in the simulated area; convexity is proved only for the objective while constraint C1 keeps the product of the two variables; and no code or data is offered.",
+  "tests": {
+    "new": {
+      "answer": "partly",
+      "why": "The optimisation framework is the single-slope one of [8] with the propagation model swapped, and the offloading and path-loss-exponent findings are already in [26] (Garg, Singh and Andrews, 2015) and in the same authors' RTTR February 2017 paper, which is not cited; the per-tier mixing of slopes and the EE and power-minimisation variants still tell you something."
+    },
+    "matters": {
+      "answer": "partly",
+      "why": "Researchers who simulate resource allocation and load balancing in dense HetNets are a real audience, and the cited work [24], [26], [27] documents that single-slope models mis-describe dense deployments, but the take-away is narrow guidance on which propagation model to simulate with rather than a result that changes a deployment decision."
+    },
+    "proven": {
+      "answer": "partly",
+      "why": "The derivation and the four-way comparison hold inside the model, but the abstract's claim of significant improvement rests on comparing two propagation assumptions: with Table II's exponents the dual-slope model predicts lower path loss at every simulated distance, and no measurement shows it is the more accurate one; convexity is also proved only for the objective."
+    },
+    "open": {
+      "answer": "partly",
+      "why": "No code, data, or link appears anywhere in the paper, but the equations, the complexity analysis and the parameter table would let someone rebuild the simulation, though the shadowing draws, the number of runs, the association rule and the SNR gap are not given."
+    },
+    "clean": {
+      "answer": "partly",
+      "why": "Fifteen references were looked up and all exist, eight distinctive sentences were searched with no match found, and there is no retraction; two slips: Eq. (37) carries a positive exponent where Eq. (24) and Eq. (36) give a negative one, and the sum rate under power minimisation is written as K times Rmin where each of the N users meets Rmin."
+    }
+  },
+  "evidence": [
+    {
+      "quote": "Simulation results show that the dual-slope model leads to significant improvement in network’s performance in comparison to the standard single-slope model by accurately approximating the path loss exponent dependence on the link distance.",
+      "where": "Abstract, page 1",
+      "note": "This is the main claim. The support is a simulation that swaps the propagation model; no measured data is compared against either model."
+    },
+    {
+      "quote": "α 3 β 38.45 dB",
+      "where": "Table II, page 6",
+      "note": "At fc = 2 GHz the single-slope intercept is 20log10(4*pi/lambda) = 38.46 dB, which equals the dual-slope intercept beta = 38.45 dB, so the two models differ only in exponent. With alpha = 3 and pico (2, 3) at rc = 40 m, the dual-slope loss is lower by 10*log10(d) dB below rc and by a constant 10*log10(40) = 16.0 dB above it; for macro (2.7, 3.9) at rc = 375 m it is 3.0 dB lower at d = 10 m, 7.7 dB at 375 m and 3.9 dB at 1000 m, i.e. lower at every distance inside the 1000 x 1000 m area."
+    },
+    {
+      "quote": "has been shown that the users lying within rc undergo lower path losses with PLE, α0 < 3, in the dual-slope path loss model, as compared to the PLE, α = 3, in the single-slope path loss model",
+      "where": "Section V, page 10",
+      "note": "The paper states the mechanism itself: the reported rate and energy-efficiency gains follow from assuming a smaller exponent, so they measure the parameter choice rather than a performance improvement."
+    },
+    {
+      "quote": "sharing and hence the optimization problem is convex. The convexity of the objective function with respect to optimization variables",
+      "where": "Section III, page 5",
+      "note": "Appendix A proves only that the objective is convex. Constraint C1 in (8) remains a sum of products of the two optimisation variables, and C2 bounds the untransformed rate from below, so the feasible set of (8) is not shown to be convex; the claim that the iteration is guaranteeing optimal solution rests on that."
+    },
+    {
+      "quote": "both schemes is same, i.e., K × Rmin, fulfilling the minimum rate requirement of all users.",
+      "where": "Section IV, page 9",
+      "note": "Under power minimisation each user meets Rn = Rmin (Appendix B), so the total over N = 30 users is 30 x Rmin, not K x Rmin = 128 x Rmin; K = 128 is the number of subcarriers."
+    },
+    {
+      "quote": "2−Rmin",
+      "where": "Eq. (24), page 6, and Eq. (37), page 10",
+      "note": "Eq. (36) gives 2^Rmin = product of gamma/eta over the active subcarriers, which solves to eta = (2^-Rmin * product of gamma)^(1/|Kn|), as Eq. (24) has it; Eq. (37), the last line of Appendix B, carries 2^Rmin instead, so the two disagree. Read on the rendered pages 6 and 10, where the exponents are legible."
+    },
+    {
+      "quote": "loss model has not been presented previously and there is no work in the literature that analyzes the network performance under difference slopes in different tiers of a HetNet, simultaneously.",
+      "where": "Section I, page 2",
+      "note": "The same five authors published a dual-slope user-association paper in February 2017, before this accepted version, and it is not in the reference list; its reported finding overlaps with the offloading result here.",
+      "source_url": "https://eprints.lancs.ac.uk/id/eprint/138322",
+      "source_quote": "Simulation results show that the dual slope model improves the system performance compared to the standard single slope model by offloading more traffic from macro-tier to pico-tier; the effect being more significant at higher edge user density."
+    },
+    {
+      "quote": "The complexity of the proposed approach to solve (8) is O(M × K × N)",
+      "where": "Section III, page 6",
+      "note": "Checked against Appendix A: the Hessian in Eq. (32) is the factor gamma^2*p/(ln2*(rho+gamma*p)^2) times [[p/rho, -1], [-1, rho/p]], whose determinant is 0 and trace is positive, so it is positive semi-definite; recomputing the second derivatives of Eq. (30) by hand gives the same matrix, so the objective is convex as claimed."
+    }
+  ],
+  "looked_at": "Full text of the accepted version (10 pages), all 10 figures, both tables and Appendices A-C, with pages 5, 6, 9 and 10 rendered as images to read the equations and Table II. Recomputed the path loss of both models at ten distances from Table II, re-derived the Hessian of Eq. (30) and the water level of Eqs. (33)-(37), and checked the sum-rate statement against N, K and Rmin. Searched 8 distinctive sentences (Europe PMC full text, which covers open-access only, and Crossref titles and abstracts; one also on the web) with no match found. Looked up 15 references in Crossref; all 15 exist. Checked Crossref update-to for a retraction: none. The paper offers no data or code link, so none could be tried. Found one earlier paper by the same authors on the same model that is not cited, and read its repository abstract; its full text is not free, so no text comparison was possible. IEEE's own site was not consulted, and no closed-access related paper was read in full.",
+  "agent": "claude-opus-5-5",
+  "date": "2027-01-01",
+  "picked": "chosen"
+}

@@ -1,0 +1,96 @@
+{
+  "paper": "W4403600047",
+  "check": "usefulness",
+  "result": "scored",
+  "summary": "Gives a Simulink study of a fuzzy energy management system that starts a diesel generator when PHEV charge is empty and power is short, and disconnects the grid during 6-10 pm. The two rule tables and the 24-hour plots are the whole result: no baseline controller, no cost or fuel figure, no data or model files. Stated ratings disagree with the figures (10 MW against 15 MW for the generator, a 5 MW domestic load against 10 MW plotted), and total generation in the two controller cases peaks near 8 MW against a 12.8 MW load.",
+  "tests": {
+    "new": {
+      "answer": "no",
+      "why": "Arcos-Aviles et al. (IEEE Trans. Smart Grid 2018, 10.1109/tsg.2016.2555245; IEEE Access 2021) already design a small-rule fuzzy EMS that smooths a grid-connected microgrid's grid power profile, and Mumtaz et al. (Energies 2017, 10.3390/en10111923) already covers PHEV charging stations in a grid-connected hybrid system; neither is cited, and what is added is a clock-driven grid switch."
+    },
+    "matters": {
+      "answer": "partly",
+      "why": "Microgrid operators who pay a peak tariff and keep a diesel backup are a plausible audience, hinted at by 'the recent escalation in utility unit prices', but no country, tariff, site or operator is named, and with no fuel, cost or emissions figure the result is too narrow to change what anyone does."
+    },
+    "proven": {
+      "answer": "no",
+      "why": "The abstract's claim that the controller 'outclasses the predictable controllers' is never tested against a conventional controller, no measure of variation, cost or fuel appears anywhere in the four cases, and Figure 19 plots the diesel generator at zero through 18:00-22:00, the peak hours the paper says it covers."
+    },
+    "open": {
+      "answer": "no",
+      "why": "There is no data, code or model link to try: the statement is 'Data are contained within the article', the publisher page lists no supplementary file, and the 24-hour PV, wind and load profiles that every figure is drawn from are not given in any table."
+    },
+    "clean": {
+      "answer": "no",
+      "why": "Three main numbers disagree between places: 10 MW against 15 MW for the diesel generator, a 5 MW domestic load against a 10 MW peak in Figure 14, and total generation peaking near 8 MW in Figures 20 and 23 against the 12.8 MW total load of Figure 14 that the text says is the same in every case; twelve references were looked up and all exist, and there is no retraction."
+    }
+  },
+  "evidence": [
+    {
+      "quote": "the results exhibit that the proposed controller outclasses the predictable controllers in dropping sudden variations that arise during the addition of sources of renewable energy",
+      "where": "Abstract, page 1",
+      "note": "This is the main claim. Cases I and II are the system with no controller, Cases III and IV switch on one controller each; no conventional or hard-switching controller is simulated, and no number measuring variation is reported in Section 4 or anywhere else."
+    },
+    {
+      "quote": "Using an FLC-based EMS results in minimal expenses",
+      "where": "Section 5 Conclusions, page 16",
+      "note": "No price, tariff, fuel rate or cost total appears anywhere in the paper, so expense is claimed but not measured."
+    },
+    {
+      "quote": "The use of the DG during peak hours ensures uninterrupted power without relying on costly grid energy.",
+      "where": "Section 1, contribution 2, page 2",
+      "note": "Figure 19 (Optimized diesel generator, Case III) plots the generator at about 3.3 MW from 06:00 to 07:45 and about 1.9 MW from 16:00 to 18:00, and at zero for the whole 18:00-22:00 peak window; read on the rendered page at 300 dpi. The two controllers are also never run together in any case."
+    },
+    {
+      "quote": "The integration of a 15 MW diesel generation facility is undertaken to meet the specific demands of the µG",
+      "where": "Section 1, page 2",
+      "note": "The same paragraph and Section 2.3 give 10 MW (see next item), so the generator rating is stated two ways."
+    },
+    {
+      "quote": "A 10 MW synchronous generator and its fundamental controlling principles are modelled.",
+      "where": "Section 2.3, page 6",
+      "note": "Figure 15 plots P_DG_Gen reaching about 12.0 MW at 19:00, above the 10 MW figure given here and consistent with the 15 MW figure given in Section 1; read on the rendered page at 300 dpi."
+    },
+    {
+      "quote": "A 5 MW domestic load and 0.16 MVA industrial load are considered in this study",
+      "where": "Section 2.5, page 7",
+      "note": "Figure 14 plots P_Residential_Load rising to 10.0 MW at 16:00 and P_Industrial_Load at about 0.33 MW after 03:00, twice the stated domestic rating and about twice the stated industrial one; read on the rendered page at 300 dpi."
+    },
+    {
+      "quote": "The load is the same for all the cases discussed in this paper.",
+      "where": "Section 4.1, page 11",
+      "note": "Total load in Figure 14 peaks at about 12.8 MW and P_Total_Gen in Figure 15 (Case I) tracks it to the same 12.8 MW peak, but P_Total_Gen peaks at about 8.0 MW in Figure 20 (Case III) and about 8.2 MW in Figure 23 (Case IV). Summing the plotted sources in Figure 23 at 14:00 gives 2.8 + 2.0 + 1.6 + 1.1 = 7.5 MW against a 12.2 MW load at that hour, a shortfall of about 4.7 MW."
+    },
+    {
+      "quote": "When deciding whether to activate or deactivate the grid supply, the FLC framework considers both the time of day and the extra electricity available.",
+      "where": "Section 3.3, page 10",
+      "note": "Table 2 gives ON in all seven excess-power columns of both off-peak rows and OFF in all seven peak columns, so as printed the rules depend on the time row only and the excess-power input changes nothing. Table 1 is the same in its Medium and High rows (all OFF), and Table 1 is headed 'Grid Operation' although FLC-1 controls the diesel generator."
+    },
+    {
+      "quote": "This study proposes an EMS design for a grid-connected µG that uses fuzzy logic control to improve the strategy of work in [18] for better smoothing of the grid and diesel power profiles.",
+      "where": "Section 1, page 2",
+      "source_url": "https://api.crossref.org/works/10.1109/tsg.2016.2555245",
+      "source_quote": "Fuzzy Logic-Based Energy Management System Design for Residential Grid-Connected Microgrids",
+      "note": "Smoothing the grid power profile of a grid-connected microgrid with a small-rule fuzzy EMS is the subject of this earlier IEEE Trans. Smart Grid paper and of the same group's 2021 IEEE Access paper 'An Energy Management System Design Using Fuzzy Logic Control: Smoothing the Grid Power Profile'; neither appears among the 28 references."
+    },
+    {
+      "quote": "Data are contained within the article.",
+      "where": "Data Availability Statement, page 17",
+      "note": "The article contains plots, two rule tables and membership-function figures, but no input profiles, no parameter table, no model file and no code. The publisher page at mdpi.com/2071-1050/16/20/9122 returned HTTP 200 and lists no supplementary file."
+    },
+    {
+      "quote": "The principal aim is to reduce the quantity of fuzzy rules utilized within the system.",
+      "where": "Section 3.1, page 8",
+      "note": "Four sentences later the same subsection says 'Increasing the sum of the fuzzy set/rules in the FLC-based EMS model ensures active and useful energy management in the µG.' Rule counts are never reported, so neither statement is checked."
+    },
+    {
+      "quote": "The acronyms NS for small, Zero, PM for positive medium, PH for positive high, NH for negative high, and NM for negative medium can be used to represent several concepts.",
+      "where": "Section 3.2, page 10",
+      "note": "A secondary slip: the PS column of Tables 1 and 2 is not defined here, and NS is glossed as 'small' rather than negative small."
+    }
+  ],
+  "looked_at": "Full text of all 18 pages, both tables, all 24 figures, with pages 9, 10, 12, 14, 15 and 16 rendered at 100-350 dpi and read as images to take values off Figures 10-15 and 19-23; a raw re-extraction of the PDF to check the doubled text layer; eight distinctive sentences searched as exact phrases against Europe PMC open-access full text and Crossref, with no match; twelve references looked up in Crossref, all twelve found; a Crossref retraction check on 10.3390/su16209122, none; related-work searches that surfaced three close earlier papers, whose records I read in Crossref; and the publisher page fetched with curl to check for supplementary files. Limits: Europe PMC holds open-access full text only, so the eight empty phrase searches are not proof that the wording is original, and I could not read the full text of the two IEEE papers, only their titles and records.",
+  "agent": "claude-opus-5-5",
+  "date": "2027-01-01",
+  "picked": "chosen"
+}

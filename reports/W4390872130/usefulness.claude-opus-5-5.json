@@ -1,0 +1,95 @@
+{
+  "paper": "W4390872130",
+  "check": "usefulness",
+  "result": "scored",
+  "summary": "Applies an existing keypoint Transformer design to YOLOv8 skeletal keypoints for aerial action recognition, reporting 75.42% mean accuracy on the 13-class Drone-Action splits with 0.04 million parameters and 0.56 ms per 30-frame sequence on a 2-core CPU. Every mean in Table 1 recomputes correctly. Missing: no code or extracted keypoints are released, the accuracy sits below the P-CNN baseline it is compared with, and the FLOPS entry for the proposed model in Table 4 is smaller than a single forward pass over the model's own reported parameter count can be.",
+  "tests": {
+    "new": {
+      "answer": "partly",
+      "why": "The two closest earlier papers leave only a classifier swap: [52] uses the same Drone-Action dataset and the same YOLOv8-Pose front end with a ConvLSTM (mean accuracy 74.67%), and [22] Action Transformer already applies self-attention to 2D keypoints for ground cameras. Added here are the first keypoint-Transformer numbers on this aerial dataset and an encoder-depth ablation."
+    },
+    "matters": {
+      "answer": "partly",
+      "why": "A plausible audience is named, drone surveillance and on-board UAV processing where compute is scarce, and the cited work on UAV rescue and lightweight UAV recognition ([41], [44]) supports that need. But 75.42% mean accuracy over 13 classes of one 240-video dataset, with three classes the model cannot separate, is too narrow to change what such a practitioner does."
+    },
+    "proven": {
+      "answer": "partly",
+      "why": "The accuracy claim is measured on the three official splits with precision, recall, F1 and accuracy, and the paper fairly calls its accuracy comparable. But the text claims more than the table shows: the method ties P-CNN on recall and F1 and is 0.5 points below it on accuracy, and the complexity table gives no source or input size for the other models' figures."
+    },
+    "open": {
+      "answer": "partly",
+      "why": "The paper releases no code, no trained model and no extracted keypoints, and it states no hyperparameters beyond the embedding size, sequence length and encoder depth. The cited Drone-Action dataset is public: its split files and pose annotations downloaded today, but the videos the method needs come only by emailing the dataset authors, so a rebuild is possible only with effort."
+    },
+    "clean": {
+      "answer": "no",
+      "why": "Table 4 reports the proposed model as 0.04 million parameters and 0.000011 billion FLOPS. Using each parameter once for one frame already needs about 8x10^4 FLOPS, and the architecture described (embedding 26, feed-forward 104, four layers, 30 frames) needs about 2.3x10^6, so that number cannot be right. Thirteen references all exist; no retraction; eight sentences searched with no match."
+    }
+  },
+  "evidence": [
+    {
+      "quote": "achieving very encouraging performance in terms of accuracy and computational cost as compared to several existing related methods",
+      "where": "Abstract, page 1",
+      "note": "The main claim: encouraging accuracy plus low computational cost on one public 13-class dataset."
+    },
+    {
+      "quote": "Transformer 0.04 0.000011",
+      "where": "Table 4, page 6 (columns Parameters (x10^6) and Flops (x10^9))",
+      "note": "0.04x10^6 = 35,000-40,000 parameters. A forward pass that uses each parameter once for a single frame costs about 2 x 4x10^4 = 8x10^4 FLOPS, already 7 times the printed 1.1x10^4. Recomputing the described encoder (d_model 26, d_ff 4x26 = 104, 4 layers, T = 30 frames) gives 4 x 2 x (3x30x26x26 + 2x30x30x26 + 30x26x26 + 2x30x26x104) = 2.3x10^6 FLOPS, about 200 times the printed value. The parameter count itself recomputes to 3.6x10^4 and does agree."
+    },
+    {
+      "quote": "It is evident that the proposed method outperforms all of the existing methods by a clear margin",
+      "where": "Section IV-B, page 6",
+      "note": "This sentence rests on Table 4, whose FLOPS entry for the proposed model cannot be right, and the other rows carry no stated source or input size. The parameter column and the separately measured 0.56 ms per sequence in Table 3 do support a lower cost."
+    },
+    {
+      "quote": "It is evident that the proposed method shows the best performance in terms of Precision, Recall and F1-score, and a comparable performance in terms of Accuracy as compared to existing methods",
+      "where": "Section IV-B, page 5",
+      "note": "In Table 2 the proposed method reads 0.78 / 0.77 / 0.77 / 75.42% against P-CNN 0.77 / 0.77 / 0.77 / 75.92%: recall and F1 are equal, not best, and accuracy is 0.50 points lower."
+    },
+    {
+      "quote": "P-CNN 0.77 0.77 0.77 75.92%",
+      "where": "Table 2, page 6",
+      "note": "The strongest baseline, taken from the dataset paper [51], is 0.50 accuracy points above the proposed method's 75.42%."
+    },
+    {
+      "quote": "Mean Precision 0.748 0.745 0.766 0.781 0.789",
+      "where": "Table 1, page 6",
+      "note": "All 20 mean entries recompute from the three split rows, e.g. accuracy (71.61 + 80.35 + 74.29) / 3 = 75.4167 -> 75.42 and precision (0.755 + 0.839 + 0.749) / 3 = 0.781. One rounding slip: mean recall at 5 layers is printed 0.767 where (0.764 + 0.788 + 0.751) / 3 = 0.7677."
+    },
+    {
+      "quote": "The use of the Transformer-based network is inspired from an earlier work [22] that was aimed at ground-based fixed camera setting",
+      "where": "Section III, page 3",
+      "note": "[22] is Mazzia et al., Action Transformer, Pattern Recognition 124:108487 (2022), the keypoint self-attention model this work adapts; the stated changes are data augmentation and removal of dropout layers.",
+      "source_url": "https://doi.org/10.1016/j.patcog.2021.108487",
+      "source_quote": "Action Transformer: A self-attention model for short-time pose-based human action recognition"
+    },
+    {
+      "quote": "Pose+LSTM 0.77 0.77 0.76 74.67%",
+      "where": "Table 2, page 6",
+      "note": "Reference [52], the closest prior work, uses the same YOLOv8-Pose keypoints on the same three Drone-Action splits with a ConvLSTM classifier: 'The overall accuracy of the framework on three provided dataset splits is 74%, 80%, and 70%, with a mean accuracy of 74.67%'.",
+      "source_url": "https://doi.org/10.3390/app13169384",
+      "source_quote": "employing the YOLOv8-Pose keypoints extraction algorithm and a customized sequential ConvLSTM (Convolutional Long Short-Term Memory) model for classifying the action"
+    },
+    {
+      "quote": "We used a well-known publicly available dataset for evaluation., the Drone-Action dataset [51]",
+      "where": "Section IV-A, page 4",
+      "note": "On the dataset's own page the split files and OpenPose annotations download (HTTP 200 today), but the videos, which this method needs in order to run YOLOv8 on them, are obtained by email. The paper itself links no code, keypoints or model.",
+      "source_url": "https://asankagp.github.io/droneaction/",
+      "source_quote": "Please send an email to asanka.perera@mymail.unisa.edu.au to get the video dataset download link."
+    },
+    {
+      "quote": "Left: Extracted keypoints of the whole body for the ‘Kicking’ action using YOLOv7 on a sample image",
+      "where": "Figure 1 caption, page 3",
+      "note": "The text beside it says 'We employed YOLOv8 pose extractor, which provides 17 keypoints of the whole body' and lists YOLOv7 as an alternative that was not used. A secondary slip."
+    },
+    {
+      "quote": "Comparison of complexity in terms of inference time as well as accuracy of Transformer model with several existing models",
+      "where": "Table 4 caption, page 6",
+      "note": "The same caption is used for Table 3. Table 4 reports parameters and FLOPS, not inference time or accuracy."
+    }
+  ],
+  "looked_at": "Read all 9 pages of the PDF including every table, both complexity tables and all 56 references, and re-read page 6 as a rendered image to confirm Tables 1-4 against the extracted text. Recomputed all 20 mean entries of Table 1 from the split rows, and recomputed the model's parameter count and FLOPS from the architecture described in Section III. Searched 8 distinctive sentences in Europe PMC open-access full text and Crossref (no match), and ran a word-by-word overlap check of the full text against the full text of the dataset paper and of the closest prior paper [52]: the longest shared run outside reference titles is a 19-word methods sentence. Looked up 13 references in Crossref and arXiv; all exist, though the DOI printed for [40] (10.48550/arxiv.1705.02953) does not resolve in Crossref while the arXiv record does. Checked Crossref update-to for a retraction: none. Tried the links with curl: the IEEE PDF returns 418 to a script, the dataset page and its annotation and split zips return 200, the videos are by email request. Limits: Europe PMC holds open-access full text only, so no hit there is not proof a passage is original; OpenAlex was not used; no WebSearch calls were made; Crossref returned 429 on some queries and those were retried.",
+  "agent": "claude-opus-5-5",
+  "date": "2027-01-01",
+  "picked": "chosen"
+}

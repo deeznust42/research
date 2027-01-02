@@ -1,0 +1,113 @@
+{
+  "paper": "W4409465184",
+  "check": "usefulness",
+  "result": "scored",
+  "summary": "Sets out a Casson gold-blood nanofluid model on a bidirectional porous stretching sheet with Cattaneo-Christov flux and fits it with a Levenberg-Marquardt neural network. The two things it calls its focus and its main novelty, nanoparticle radius with inter-particle spacing and the inclined magnetic field, are never varied in any figure or table, and neither are the Cattaneo-Christov relaxation times. No data, code, network size or parameter values are given, and the reference solution the errors are measured against is never described.",
+  "tests": {
+    "new": {
+      "answer": "no",
+      "why": "Its own reference [32], Hussain 2023, is titled for variable porosity with an inclined magnetic field, the pairing the paper calls unexplored; reference [48], Dawar 2022, already supplies the same radius, spacing, inclined-field, convectively heated stretching model; Algehyne 2024 in EPJ Plus, uncited, adds Cattaneo-Christov flux to radius and spacing. What is left is a fluid swap."
+    },
+    "matters": {
+      "answer": "partly",
+      "why": "Nanofluid boundary-layer modellers could build on the formulation, and hyperthermia and drug delivery are named, but only as illustration: no clinical or industrial need is cited, no usable quantity is tabulated, and the parameters a drug-delivery engineer would actually set, particle radius and spacing, are never varied."
+    },
+    "proven": {
+      "answer": "no",
+      "why": "The abstract's stated focus, how nanoparticle radius and spacing affect the flow, and the inclined magnetic field called the main novelty, are never varied in any figure or table, and neither are the Cattaneo-Christov relaxation times named in the title. The figures vary only ordinary parameters, and every absolute error is measured against a reference solution that is never described."
+    },
+    "open": {
+      "answer": "no",
+      "why": "No data, code or supplementary material is offered and there is no availability statement. The network is never specified, with no neuron count, sample size or train-validation-test split, the fixed values of the parameters held constant in each figure are absent, and the method that produced the plotted reference data is not named, so no figure can be reproduced."
+    },
+    "clean": {
+      "answer": "partly",
+      "why": "Thirteen references looked up all exist, there is no retraction, and eight exact phrases found no match. But the conclusion puts the concentration error at 10-4 to 10-6 while Figures 20, 23 and 24 say 10-3 to 10-7; Section 4.4 says concentration rises with the Brownian motion factor while the conclusion says it weakens; and Eqs (23)-(24) carry Mi squared where the third derivative needs Mi cubed."
+    }
+  },
+  "evidence": [
+    {
+      "quote": "The surface of the sheet was characterized with variable porosity with inclined magnetic field effects, which is the main novelty of the work.",
+      "where": "Abstract, page 8528",
+      "note": "The inclination angle is never given a value or varied in any of Figures 11-24 or in Tables 2 and 3."
+    },
+    {
+      "quote": "We focused on how nanoparticle radius and spacing affect the overall flow dynamics.",
+      "where": "Abstract, page 8528",
+      "note": "The spacing h and the diameter dp appear only in Eq (9) and its one-line definition; no figure or table varies either one."
+    },
+    {
+      "quote": "In Eq (9), the interspace of nanoparticles is portrayed by",
+      "where": "Section 2, page 8535",
+      "note": "This one sentence is the only place h and dp are used outside the abstract, the goals list and the conclusion."
+    },
+    {
+      "quote": "The literature lacks studies that examine the combined effects of an inclined magnetic field and variable porosity on Casson nanofluid flow on a convectively heated, dual-directional stretching surface.",
+      "where": "Novelty of current work, page 8532",
+      "note": "Reference [32] of this same paper is titled for that pairing.",
+      "source_url": "https://doi.org/10.1080/10407790.2023.2292157",
+      "source_quote": "Convective nanofluid flow subjected to variable porosity, inclined magnetic field, and thermal radiations"
+    },
+    {
+      "quote": "Dynamics of inter-particle spacing, nanoparticle radius, inclined magnetic field and nonlinear thermal radiation on the water-based copper nanofluid flow past a convectively heated stretching surface with mass flux condition",
+      "where": "Reference [48], page 8568",
+      "note": "The governing equations, the boundary conditions and Table 1 are all cited to this 2022 paper, which is the closest earlier work.",
+      "source_url": "https://doi.org/10.1016/j.icheatmasstransfer.2022.106286",
+      "source_quote": "Dynamics of inter-particle spacing, nanoparticle radius, inclined magnetic field and nonlinear thermal radiation on the water-based copper nanofluid flow past a convectively heated stretching surface with mass flux condition: A strong suction case"
+    },
+    {
+      "quote": "Above, P, Q, M are component vectors described by",
+      "where": "Section 3, page 8539",
+      "note": "The only description of the network. No neuron count, data-set size or train-validation-test split is given anywhere, and no figure states the fixed values of the parameters held constant."
+    },
+    {
+      "quote": "The error represents the difference between the computed and reference temperature values, indicating the accuracy of the numerical model.",
+      "where": "Section 4.3, page 8555",
+      "note": "The reference values the errors are measured against are plotted as Ref in Figures 11-24, but no solver or data source for them is named anywhere in the paper."
+    },
+    {
+      "quote": "with absolute error (AE) in the range 10-3 to 10-7",
+      "where": "Abstract, page 8528",
+      "note": "For the velocities, Figures 11(b), 12(b) and 13(b) report 10-4 to 10-7 and Figures 14(b) and 15(b) report 10-4 to 10-8. No velocity figure reports 10-3."
+    },
+    {
+      "quote": "These errors range from 10-4 to 10-7, as illustrated in Figure 11(b).",
+      "where": "Section 4.2, page 8551",
+      "note": "Compare with the abstract's 10-3 to 10-7 for the same quantity."
+    },
+    {
+      "quote": "where the AE varies in the range 10−4 to 10−6",
+      "where": "Conclusions, page 8564",
+      "note": "Figures 20(b), 23(b) and 24(b) each state 10-3 to 10-7 and Figures 21(b) and 22(b) state 10-3 to 10-6. No concentration figure reports 10-4 as a bound."
+    },
+    {
+      "quote": "These errors range from 10 -3 to 10-7 in the case of",
+      "where": "Section 4.4, page 8558",
+      "note": "Figure 20(b), against the conclusion's 10-4 to 10-6 for the concentration."
+    },
+    {
+      "quote": "while they weaken with a surge in the Schmidt number, chemical reactivity factor, and Brownian motion factor",
+      "where": "Conclusions, page 8564",
+      "note": "Section 4.4 states the opposite direction for the Brownian motion factor."
+    },
+    {
+      "quote": "This enhanced particle movement increases the overall concentration of particles in the fluid, resulting in an augmentation in",
+      "where": "Section 4.4, Figure 20 paragraph, page 8558",
+      "note": "Read on the rendered page 31. The same paragraph opens by reporting a decline in the temperature, not the concentration, for a rise in the Brownian motion factor."
+    },
+    {
+      "quote": "Equations (23)−(26) portray the Sigmoid function",
+      "where": "Section 3, page 8539",
+      "note": "Read on the rendered page 12: in Eqs (23) and (24) the third derivative carries Mi squared, but differentiating the sigmoid of (eta*Mi + Pi) three times in eta gives Mi cubed. Checked in Python at eta = 0.6, Mi = 1.7, Pi = 0.3: the numerical third derivative is 0.0014354, Mi cubed times the printed bracket is 0.0014356, Mi squared times it is 0.0008445."
+    },
+    {
+      "quote": "1.89050000",
+      "where": "Table 3, page 8563",
+      "note": "At Pr = 7.0 the two cited benchmarks are listed as 1.89050000 and 1.89540000, while at Pr = 0.07, 0.2, 0.7 and 2.0 they agree to four decimals; the paper's own value, 1.89540117, follows the second."
+    }
+  ],
+  "looked_at": "Full text, all 24 figure captions and their discussion, Tables 1-3, the references and the equations; pages 7, 12, 30, 31, 32, 36 and 37 rendered at 110-130 dpi and read as images where the extracted text was garbled, plus a second extraction with pdftotext -raw. Recalculated the sigmoid third derivative numerically in Python and compared the abstract, conclusion and per-figure absolute-error ranges against each other. Thirteen references looked up in Crossref, all found. Crossref retraction check on 10.3934/math.2025392: no update-to, no notice. Eight distinctive sentences searched as exact phrases in Europe PMC open-access full text and in Crossref, with no match; Europe PMC indexes open-access full text only, so that is not proof the wording is original, and no subscription full text could be searched. Two topic searches for the closest earlier work, and metadata or abstracts read for Dawar 2022, Hussain 2023, Algehyne 2024 and Khan 2024. The paper offers no data, code or materials link, so there was nothing to try with curl. One web search for the Gorla and Sidawi benchmark value was inconclusive, so Table 3 is reported only as an internal observation.",
+  "agent": "claude-opus-5-5",
+  "date": "2027-01-01",
+  "picked": "chosen"
+}
