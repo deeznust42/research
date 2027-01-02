@@ -1,0 +1,116 @@
+{
+  "paper": "W3003708398",
+  "check": "usefulness",
+  "result": "scored",
+  "summary": "A review that maps ten PV fault types onto four families of detection technique, restates threshold equations for each fault, and ends with a technique-selection matrix. The evaluation columns that make it a performance evaluation (false detections, steps, sensors) trace to one undescribed 150-entry simulation, and the final matrix contradicts the body text on short-circuit, shading, arc and line-to-ground faults. No data, code or simulation setup is given. Sixteen references were looked up and all exist; one in-text citation, [83], has no entry.",
+  "tests": {
+    "new": {
+      "answer": "partly",
+      "why": "The four-way taxonomy and Figures 4 to 7 come from the closest earlier work, Pillai et al. 2019 (10.1109/jphotov.2019.2892189), and Alam et al. 2015 already reviewed fault types and detection, but the per-fault tables and unified threshold equations add something; Madeti and Singh 2017 (10.1016/j.solener.2017.08.069) covers the same ground and is not cited."
+    },
+    "matters": {
+      "answer": "partly",
+      "why": "PV plant operators and manufacturers choosing a detection scheme are a real audience and the paper names them, but its guidance is a priority matrix that disagrees with its own text, so nobody could safely act on it."
+    },
+    "proven": {
+      "answer": "no",
+      "why": "The title claim is a performance evaluation of detection techniques, yet the only quantitative evidence is attributed to one unexplained random simulation of 150 entries, and the paper states opposite verdicts on which technique is most reliable in Section III-C and Section V-B."
+    },
+    "open": {
+      "answer": "no",
+      "why": "There is no data link, code link or availability statement anywhere, and the simulation behind the false-detection, step and sensor counts is described in a single sentence that gives no model, software or parameters, so the evaluation cannot be repeated."
+    },
+    "clean": {
+      "answer": "no",
+      "why": "Table 26, the paper's concluding recommendation, rates detection Excellent or Good for four fault-technique pairs that the body text says are impossible or inefficient, and Section III-E reverses the series and parallel relationships that the paper's own Eq. (3) and (4) set out."
+    }
+  },
+  "evidence": [
+    {
+      "quote": "This paper is focused on mathematical formulation of various PV faults and lead to the latter’s critical analysis in terms of efficiency, accuracy, complexity, and reliability.",
+      "where": "Abstract, page 26676",
+      "note": "The main claim: a critical analysis of detection techniques on efficiency, accuracy, complexity and reliability."
+    },
+    {
+      "quote": "These results are based on random simulation of 150 different entries of data set.",
+      "where": "Section IV-A-2-a, page 26682",
+      "note": "This is the only stated source for the \"False fault detected\", \"No. of steps required\" and \"Additional sensors or devices required\" columns that run through Tables 2 to 25. No array model, fault scenarios, software, parameters or data are given anywhere in the paper, and there is no data or code statement."
+    },
+    {
+      "quote": "OSA is the most efficient, reliable, and accurate technique of fault detection.",
+      "where": "Section III-C, page 26679",
+      "note": "Section V-B reaches the opposite verdict on the same four techniques."
+    },
+    {
+      "quote": "MBD and RDM are more reliable and require less detection time and are reported robust technique for fault detection.",
+      "where": "Section V-B, page 26697",
+      "note": "Read against Section III-C: the paper's central comparative result is stated both ways."
+    },
+    {
+      "quote": "SC fault detection using OSA and MLT is not possible as signal collection during open circuit is not possible whereas SC fault cannot be forecasted.",
+      "where": "Section IV-C-2, page 26686",
+      "note": "Table 26 on page 26696 rates the SC row Excellent under OSA and Good under MLT (table read on the rendered page; it is an image in the PDF)."
+    },
+    {
+      "quote": "Model based difference method and real time difference method for detection of shading fault are inefficient. Therefore, no such detection mechanism has been found in literature.",
+      "where": "Section IV-G-2, page 26693",
+      "note": "Table 26 rates the SF row Excellent under both MBDM and RDM (read on the rendered page, page 26696)."
+    },
+    {
+      "quote": "Model based detection technique cannot detect arc fault because of the reason, that is occurrence and rate of expansion or spreading of arc fault is very fast.",
+      "where": "Section IV-E-2, page 26690",
+      "note": "Table 26 rates the AF row Excellent under MBDM and Excellent under RDM (read on the rendered page, page 26696); Section IV-E-3 likewise says arc fault \"has not been detected efficiently and effectively by real time difference method\"."
+    },
+    {
+      "quote": "Machine learning technique has not provided efficient results in detecting line to ground fault yet.",
+      "where": "Section IV-A-2-d, page 26682",
+      "note": "Table 26 rates the LG row Excellent under MLT, the highest of its four entries (read on the rendered page, page 26696)."
+    },
+    {
+      "quote": "Increasing the number of PV module in a string increases output current while increase parallel operation increases voltage output.",
+      "where": "Section III-E, page 26680",
+      "note": "Eq. (3) and (4) on page 26678 have Isc scaling with NP, the number of strings, and Voc with NS, the modules per string, which is the reverse of this sentence."
+    },
+    {
+      "quote": "where β is allowed offset coefficient for short circuit fault detection, i.e. β = 2%",
+      "where": "Eq. (9) and its text, page 26681",
+      "note": "Eq. (8) on the same page defines β = 1 − 1/Ns, which is 0.833 for the paper's stated 6 × 6 array, not 0.02; the parallel Eq. (12) uses a separate symbol ε for the same 2% offset."
+    },
+    {
+      "quote": "k is Boltzmann constant (1.381 × 10−38 J/K)",
+      "where": "Section II-A, page 26678",
+      "note": "The Boltzmann constant is 1.381 × 10−23 J/K; the exponent reads −38 on the rendered page, so it is not a text-extraction artefact."
+    },
+    {
+      "quote": "So, threshold TIP of partial shading fault is defined as [83];",
+      "where": "Section IV-F-1, page 26691",
+      "note": "The reference list ends at [78], so [83] has no entry to check."
+    },
+    {
+      "quote": "Table [28] shows priority wise selection of specific technique for specific fault detection.",
+      "where": "Section V-B, page 26697",
+      "note": "The last table in the paper is Table 26; from Table 3 onward the in-text table numbers run one or more ahead of the captions, for example Section IV-B-1 cites \"Table 3\" for line to line detection under MBD while Table 3 is captioned \"Line to ground fault analysis using OSA technique\"."
+    },
+    {
+      "quote": "However, we can categories fault detection into four basic techniques, which are, model-based difference technique (MDT), real time difference detection technique (RTD), output signal analysis technique (OSA) and machine learning techniques (MLT)",
+      "where": "Section I, page 26677",
+      "note": "The four-way split, and the process flow charts in Figures 4 to 7, are credited to [23], Pillai et al. 2019, the closest earlier comparative review. Madeti and Singh 2017, \"A comprehensive study on different types of faults and detection techniques for solar photovoltaic system\" (10.1016/j.solener.2017.08.069), covers the same ground and is not cited."
+    },
+    {
+      "quote": "Degradation mechanisms may involve either a gradual reduction in the output power of a PV module over time or an overall reduction in power due to failure of an individual solar cell in the module ... A gradual degradation in module performance can be caused by ... Increases in RS due to decreased adherence of contacts or corrosion (usually caused by water vapor. ... Decreases in RSH due to metal migration through the p-n junction. ... Antireflection coating deterioration.",
+      "where": "Section IV-I, page 26695",
+      "source_url": "https://pveducation.org/node/180",
+      "source_quote": "Degradation mechanisms may involve either a gradual reduction in the output power of a PV module over time or an overall reduction in power due to failure of an individual solar cell in the module. A gradual degradation in module performance can be caused by: increases in RS due to decreased adherence of contacts or corrosion (usually caused by water vapor); decreases in RSH due to metal migration through the p-n junction; or antireflection coating deterioration.",
+      "note": "About 60 words of matching text in the same order as this open teaching resource, which predates the paper. The first sentence carries reference [23], a different work, whose full text is behind a paywall and was not read, so where the wording travelled from cannot be settled here."
+    },
+    {
+      "quote": "E. Garoudja, F. Harrou, Y. Sun, K. Kara, A. Chouder, and S. Silvestre, ‘‘Statistical fault detection in photovoltaic systems,’’",
+      "where": "References [40] and [59], page 26698",
+      "note": "The same entry with the same DOI is listed twice; [39] and [56] are likewise the same 2015 Chine et al. conference paper and [33] and [67] the same 2013 Davarifar et al. paper."
+    }
+  ],
+  "looked_at": "All 25 pages of the PDF including every table and the reference list, with Tables 1, 2 and 26 and Eq. (1), (13) and the Boltzmann line read from rendered page images because the tables are pictures in the PDF; a pdftotext -raw pass to check the equations against the two-column text layer; eight distinctive sentences searched with the local tool over Europe PMC open-access full text and Crossref, and three of them also on the web, which found one matching passage (pveducation.org); sixteen references looked up by DOI or title in Crossref, all found, and three duplicate pairs and one in-text citation with no entry noted; the DOI checked for a retraction, none; three closest earlier reviews compared; Eq. (3), (4), (8), (9), (10) to (12) and Table 1 recomputed by hand for the paper's 6 × 6 array. Limits: Europe PMC holds open-access full text only, so the empty phrase searches are not proof of originality; the full text of reference [23] is paywalled and was not read; the web search tool was used three times only, by instruction.",
+  "agent": "claude-opus-5-5",
+  "date": "2027-01-01",
+  "picked": "chosen"
+}

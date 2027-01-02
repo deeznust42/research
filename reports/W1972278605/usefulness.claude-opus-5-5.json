@@ -1,0 +1,71 @@
+{
+  "paper": "W1972278605",
+  "check": "usefulness",
+  "result": "scored",
+  "summary": "Gives explicit conditions on mass, charge and angular momentum for the charged rotating BTZ metric to have two horizons, one, or none, plus a heat capacity formula; both recompute correctly, as do the three figures. The headline identity does not: with the paper's own definitions the field equation at the horizon gives d(M - PhiQ/2) = TdS + OmegadJ + PrdA, not the printed dE = TdS + OmegadJ + PhidQ + PrdA with E = M + PhiQ/2, and two statements of dM one page apart disagree.",
+  "tests": {
+    "new": {
+      "answer": "partly",
+      "why": "The recipe is already in the closest earlier papers (Akbar on BTZ, ref [10]; Larranaga arXiv:0706.1599 on the charged static BTZ, which reaches the same identity and is not cited; Kothawala, Sarkar and Padmanabhan, ref [4], for stationary axisymmetric horizons), but the horizon-existence inequality (6) and the heat capacity (7) are not in them."
+    },
+    "matters": {
+      "answer": "partly",
+      "why": "Researchers on the thermodynamic reading of gravitational dynamics are a real, named audience and the paper quotes their stated need, but one more (2+1) worked example is narrow once ref [4] had shown the identity for stationary axisymmetric horizons in general."
+    },
+    "proven": {
+      "answer": "no",
+      "why": "Recomputed with the paper's own T, S, Omega, Phi, A and Pr: the field equation at the horizon is equivalent to Pr = Q^2/(4 r+^2) and gives d(M - PhiQ/2) = TdS + OmegadJ + PrdA. The printed result is off by pi Q^2 dr+/r+ under a horizon displacement and doubles the charge term, and the right-hand side as printed is not a closed 1-form, so no energy function satisfies it."
+    },
+    "open": {
+      "answer": "na",
+      "why": "An analytic derivation with no data, code or materials to share; every step can be redone from the paper, and I did redo them."
+    },
+    "clean": {
+      "answer": "no",
+      "why": "Page 8 states dM = TdS + OmegadJ + PhidQ, which recomputes exactly, while equation (12) on page 9 gives dM with (Phi/2)dQ and without the -pi Q^2 dr+/(2 r+) term; the two cannot both hold and the main result is derived from the second. Sixteen of the seventeen reference entries were looked up and all exist; no retraction."
+    }
+  },
+  "evidence": [
+    {
+      "quote": "It is also shown that the Einstein field equations for the charged rotating BTZ black hole at the horizon can be expressed as first law of thermodynamics",
+      "where": "Abstract, page 1",
+      "note": "This is the main claim, repeated as equation (17) and in the conclusion."
+    },
+    {
+      "quote": "Note that the thermodynamic quantities T , S, J, Q and M obey the first law of thermodynamics dM = T dS+ ΩdJ + ΦdQ.",
+      "where": "Section 3, page 8, just after equation (11)",
+      "note": "Recomputed and exact. With M = r+^2/l^2 + J^2/(4 r+^2) - (pi/2)Q^2 ln r+, S = 4 pi r+ and T = f'(r+)/(4 pi): dM/dr+ = 5.402327 and 4 pi T = 5.402327; dM/dJ = 0.111111 = Omega; dM/dQ = -3.451392 = Phi (r+ = 3, J = 2, Q = 1, l^2 = 1)."
+    },
+    {
+      "quote": "Taking differential of equation (11) we have",
+      "where": "Section 3, page 9, equation (12)",
+      "note": "Equation (12) reads dM = (2 r+/l^2)dr+ + 2 Omega^2 r+ dr+ + (Phi/2)dQ. Differentiating equation (11) in full, with Phi = -pi Q ln r+ from equation (10), gives dM = (2 r+/l^2)dr+ + 2 Omega^2 r+ dr+ + PhidQ - pi Q^2 dr+/(2 r+). At r+ = 3, J = 2, Q = 1, l^2 = 1 the dr+ coefficients are 6.074074 (equation 12) against 5.550475 (full differential), a gap of pi Q^2/(2 r+) = 0.523599; the dQ coefficients are -1.725696 against -3.451392. Equation (12) is what carries the derivation to equations (16) and (17)."
+    },
+    {
+      "quote": "if we similarly identify M + Φ2 Q as the total energy E and A as the area enclosed by the horizon, then equation (16) can be written as",
+      "where": "Section 3, page 9, between equations (16) and (17); the fraction Phi/2 runs together in the extracted text, read on the rendered page",
+      "note": "Equation (14) at the horizon reduces exactly to Pr = Q^2/(4 r+^2), so Pr dA = pi Q^2 dr+/(2 r+). Combined with dM = TdS + OmegadJ + PhidQ this gives d(M - PhiQ/2) = TdS + OmegadJ + Pr dA, with no PhidQ term. For E = M + PhiQ/2 as printed, dE/dr+ - (TdS + Pr dA)/dr+ = -1.047198 = -pi Q^2/r+ at r+ = 3, J = 2, Q = 1, and dE/dQ = -6.902785 = 2 Phi rather than Phi; checked again at (2.5, 1, 0.8) and (4, 3, 1.5) with the same result. Pr dA is not closed in (r+, Q), so no E of any form satisfies the printed right-hand side."
+    },
+    {
+      "quote": "It is shown that near horizon the Einstein field equations can be expressed as a first law",
+      "where": "Section 4 Conclusion, page 10",
+      "note": "The conclusion restates equation (17) with E = M + Phi Q/2, so the same mismatch appears there and in the abstract, not only in one line of algebra."
+    },
+    {
+      "quote": "For the electro-vacuum stress-energy tensor, the standard CR-BTZ solution of the above field equations (2) is given by the following metric",
+      "where": "Section 2, page 3, before equation (3)",
+      "source_url": "https://arxiv.org/abs/hep-th/9909111",
+      "source_quote": "It is shown that the charged non-diagonal BTZ (2+1)-spacetime is not a solution of the Einstein-Maxwell field equations with cosmological constant.",
+      "note": "I computed the Einstein tensor of metric (3) numerically: Einstein's equations do hold with a purely radial F_tr = Q/(sqrt(2) r), but then sqrt(-g) F^{r phi} = J Q/(2 sqrt(2) r^2), which varies with r, so the source-free Maxwell equation fails whenever J and Q are both non-zero. The paper uses only the (1,1) Einstein equation, so equations (13) and (14) stand, but the reading of Q as a Maxwell charge and Phi as its potential is not established. Garcia (1999) and Maeda and Podolsky (arXiv:2311.07671) are not cited."
+    },
+    {
+      "quote": "Notice that the above inequality (6) is the general condition for the existence of two horizons for the CR-BTZ black hole",
+      "where": "Section 2, page 6, after equation (6)",
+      "note": "This part checks out. The extremal radius in equation (5) follows from df/dr = 0, and the three figure captions recompute: f(rmin) = -9.615 (caption -9.6), 0.000001 (caption approximately 0) and 3.2188 (caption 3.22). In Figure 1 the curve is drawn crossing zero near r = 0.93 and r = 5.10, where I compute the roots to be. Equation (8) rearranged does give r+ > rmin, as stated in equation (9), and equation (13) matches the (1,1) mixed Einstein tensor I computed from the metric to better than 1 part in 10^8."
+    }
+  ],
+  "looked_at": "All 12 pages of the arXiv copy (1009.3749), with pages 5, 8 and 9 rendered and read as images to check equations (5), (10) to (17) and Figure 1 against the extracted text. Recomputed in Python: the extremal radius and equation (5), all three figure captions and the two roots drawn in Figure 1, the heat capacity (7) from M and T, the step from (8) to (9), and the full Einstein tensor of metric (3) by finite differences, which confirms equation (13); then the first law of equation (10), equation (12), Pr from equation (14), and equation (17) at three parameter points. Sixteen of the seventeen reference entries looked up in Crossref or arXiv, all found; the one not checked is the second item of reference [2]. Nine distinctive sentences searched with Europe PMC full text and Crossref, no match; Europe PMC holds open-access full text only and covers little of this literature, so that check is weak and no match there is not evidence of anything. Crossref shows no retraction. Read the abstracts of the closest earlier work: Akbar ref [10] (hep-th/0702029), Larranaga arXiv:0706.1599, Martinez, Teitelboim and Zanelli ref [11], Kothawala, Sarkar and Padmanabhan ref [4], Chan, Chan and Mann ref [13], Garcia hep-th/9909111 and Maeda and Podolsky arXiv:2311.07671; I could not download their full texts because the disk quota on this machine was exhausted. No data or code links exist to try. No web search was used.",
+  "agent": "claude-opus-5-5",
+  "date": "2027-01-01",
+  "picked": "chosen"
+}

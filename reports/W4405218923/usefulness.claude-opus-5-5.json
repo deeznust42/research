@@ -1,0 +1,63 @@
+{
+  "paper": "W4405218923",
+  "check": "usefulness",
+  "result": "scored",
+  "summary": "Gives a 30-criterion hierarchy for prosumer storage selection, the full 30 by 15 input matrix in Tables 1-2, AHP and PROMETHEE rankings of 15 technologies, and an elimination procedure that ends on lithium-ion. Missing: the abstract's claim of a more robust solution than existing literature is never compared with anything, and the agreement of the two methods comes from the elimination, since Figure 15 shows PROMETHEE putting lead-acid above lithium-ion at 15, 12, 9 and 5 alternatives and reversing only at two. One Table 2 conversion value is out of order.",
+  "tests": {
+    "new": { "answer": "partly", "why": "The two closest papers are the same team's AHP storage models for grid-connected PV (IEEE Access 2021) and electric vehicles (IEEE Access 2022), reused here with the same 9-point scale and data sources for a third application, and Wei et al. 2016 already joined AHP and PROMETHEE for grid storage evaluation without being cited; the prosumer criteria set and the elimination procedure are still new." },
+    "matters": { "answer": "partly", "why": "Prosumers and storage decision makers are named and the cited literature does show storage selection is open, but no prosumer or expert supplied any weight, since all criteria were kept equally preferable in Case 1, and the recommendation of lithium-ion and lead-acid is what the paper itself says the field already uses, so little would be done differently." },
+    "proven": { "answer": "no", "why": "The claim of a more robust solution than existing literature is never compared with any other method or published result, and the internal support for reliability, that the two methods converge, is produced by removing alternatives: Figure 15 shows PROMETHEE ranking LAB above LIB at 15, 12, 9 and 5 alternatives and reversing only at two." },
+    "open": { "answer": "partly", "why": "There is no data or code link and no model files, but Tables 1 and 2 print the whole 30 by 15 input matrix and Figure 6 shows the scale-to-priority mapping, so the models could be rebuilt with effort; the PROMETHEE linear preference threshold m is never given." },
+    "clean": { "answer": "partly", "why": "Criteria counts, elimination step counts, Table 3 and five of the six Table 2 conversions check out, 11 of 12 references were found and there is no retraction, but in Table 2 the ECos value for LIB, 4000 US$/kWh, is graded L+ while the costlier NMH at 5529 is graded M+, which is three grades better." }
+  },
+  "evidence": [
+    {
+      "quote": "The hybridization of AHP and PROMETHEE methods offered a more robust and unique solution to the storage selection problem as compared to existing literature.",
+      "where": "Abstract, page 1",
+      "note": "This is the main claim. No ranking or result from existing literature is compared with this paper's ranking anywhere in the text."
+    },
+    {
+      "quote": "This fact proves the validity and reliability of the solutions offered by the two entirely different methods",
+      "where": "Section III.D, page 19",
+      "note": "The convergence is produced by the elimination step. In Figure 15 the PROMETHEE net flows put LAB above LIB with 15 alternatives (0.1797 vs 0.1193), 12 (0.1577 vs 0.0865), 9 (0.1472 vs 0.0682) and 5 (0.0795 vs 0.0127), and put LIB first only at two (0.0119 vs -0.0119); read on the rendered page 20."
+    },
+    {
+      "quote": "As a result, the lithium-ion battery (LIB) was ranked first, and the lead acid battery (LAB) was ranked second by both AHP and PROMETHEE methods.",
+      "where": "Section III.D, page 19",
+      "note": "Both methods rank this way only in the final two-alternative step of Figure 15; PROMETHEE's own ranking of all 15 alternatives in Figure 8 puts LAB first."
+    },
+    {
+      "quote": "ECos (US $/kWh) 23 100 120 14000 2000 60 10854 13000 4000 1100 2000 900 3500 1000 5529 345",
+      "where": "Table 1, row 23, page 8",
+      "note": "Table 2 turns the same row into H+ H+ L- H H+ L L- L+ H+ H H+ H- H+ M+ H+. Lower cost is better, yet LIB at 4000 gets L+ while NMH at 5529 gets M+, three grades better on the paper's own H+ to L- scale. The other five converted rows (EneD, DisD, PDen, PRat, PCos) are in order when recomputed."
+    },
+    {
+      "quote": "Still, no research has proposed the storage selection and ranking model using hybrid AHP and PROMETHEE methods.",
+      "where": "Section I.G, page 4",
+      "source_url": "https://doi.org/10.1109/CHICC.2016.7554908",
+      "source_quote": "Evaluation of grid energy storage system based on AHP-PROMETHEE-GAIA",
+      "note": "This 2016 Chinese Control Conference paper joins AHP and PROMETHEE to evaluate grid energy storage and is not in the reference list. Its setting is grid storage rather than prosumers, so the prosumer part of the claim still stands."
+    },
+    {
+      "quote": "Similar trends were observed for the remaining criteria in both methods.",
+      "where": "Section III.C, page 19",
+      "note": "The sensitivity analysis shown covers one sub-criterion, BiSh, at three priority levels in Case 2 only. Results for the other 29 criteria and for Case 1 are not given, and the hybrid procedure itself is not varied."
+    },
+    {
+      "quote": "The inconsistency of the pairwise comparisons for this criterion is zero.",
+      "where": "Section III.A.1, page 13",
+      "note": "Figure 6 gives the TrCon priorities as 0.13433 for H+, 0.08955 for M+, 0.07463 for M, 0.02985 for L and 0.01493 for L-, ratios of 9, 6, 5, 2 and 1 to the lowest, so the comparison matrix follows from one ratio vector and a consistency ratio of zero comes out of the construction; read on the rendered page 13."
+    },
+    {
+      "quote": "An integrated model for selecting and evaluating logistics outsourcing decisions using AHP and PROMETHEE II",
+      "where": "Reference [40], page 25",
+      "source_url": "https://search.crossref.org/search/works?q=An+integrated+model+for+selecting+and+evaluating+logistics+outsourcing+decisions+using+AHP+and+PROMETHEE+II&from_ui=yes",
+      "source_quote": "No match found",
+      "note": "Journal of Industrial Engineering and Education, vol. 1, no. 1, pp. 30-45, 2023. Not in Crossref; 11 of the 12 references looked up were found, and a new or local journal is often not indexed."
+    }
+  ],
+  "looked_at": "Full text of the 27-page preprint, both tables, all 16 figures and the 91 references; pages 8, 13 and 20 rendered at 130-400 dpi and read as images for Tables 1-2, the SuperDecisions data-entry panel and the AHP and PROMETHEE result panels of Figure 15. Recalculated in Python: all six quantitative-to-qualitative conversions of Table 2 against Table 1, the criteria counts (30 = 14 + 7 + 9, 8 quantitative, 6 converted, 2 kept), the elimination step counts for both cases (15-3-3-4-3 and 15-5-4-4), Table 3's six rankings, 770/2 = 385 and 20.45/3 = 6.82. Eight distinctive sentences searched in Crossref and Europe PMC: no match; Europe PMC holds open-access full text only and IEEE Access is not in it, so this does not show the text is original. Twelve references looked up in Crossref: eleven found, reference [40] not found. Retraction check on the DOI: none. The paper carries no data or code link; the engrxiv copy and the DOI both resolve (HTTP 200 and 302). Searched for closest earlier work with Crossref, Europe PMC and arXiv. The two nearest papers, the same team's IEEE Access 2021 and 2022 storage models, are blocked by the publisher from this machine (HTTP 418), so only their abstracts were read. No WebSearch calls were used.",
+  "agent": "claude-opus-5-5",
+  "date": "2027-01-01",
+  "picked": "chosen"
+}

@@ -1,0 +1,114 @@
+{
+  "paper": "W2970085584",
+  "check": "usefulness",
+  "result": "scored",
+  "summary": "Gives the first squeezing flow between parallel disks with Buongiorno's nanoparticle equations added, and homotopy series solutions with optimised convergence parameters; re-solving the boundary value problem independently reproduces Table 3 and Table 4's Nusselt column to eight figures. The trends reported do not match the paper's own results: the abstract and Section 5 say nanoparticle concentration rises with Brownian motion while the conclusions, Fig. 5 and Table 4 show it falling, and two Sherwood numbers are printed positive where recomputation gives the same digits negative.",
+  "tests": {
+    "new": {
+      "answer": "partly",
+      "why": "Equation (7) and its boundary conditions are those of Domairry and Aziz (Math. Probl. Eng. 2009, doi 10.1155/2009/603916), cited as [3], with Buongiorno's standard nanoparticle equations bolted on; Crossref shows no earlier squeezing flow of a nanofluid, so the pairing is genuinely first, but that Nb and Nt raise temperature was already known from Khan and Pop (2010)."
+    },
+    "matters": {
+      "answer": "partly",
+      "why": "Polymer processing, injection moulding and magnetically controlled squeeze films are named in the introduction, but neither the paper nor its sources shows any of those groups needs these particular curves, and no design quantity is worked out for them."
+    },
+    "proven": {
+      "answer": "partly",
+      "why": "The solution claim holds and is strong: re-solving the same boundary value problem with an independent shooting code reproduces every entry of Table 3 and the whole Nusselt column of Table 4 to eight figures, but the stated concentration and Sherwood trends are not carried by the paper's own Table 4 and Fig. 5."
+    },
+    "open": {
+      "answer": "partly",
+      "why": "No data, code or notebook is offered anywhere in the paper, but the equations, parameters and boundary conditions are stated completely enough that Tables 3 and 4 could be rebuilt from the text alone with a shooting solver."
+    },
+    "clean": {
+      "answer": "no",
+      "why": "The abstract and Section 5 say nanoparticle concentration rises with Brownian motion while the conclusions, Fig. 5 and Table 4 show it falling; Section 5 says the reduced Sherwood number rises with Nb while Table 4 shows it falling; and the last two Sherwood entries are printed positive where recomputation returns the same digits with a minus sign."
+    }
+  },
+  "evidence": [
+    {
+      "quote": "An intensification in the Brownian motion and thermophoresis effects results in the appreciable increase in the temperature and nanoparticles concentration.",
+      "where": "Abstract, page 418",
+      "note": "This is the headline result. The temperature part is borne out, the concentration part is not for the suction case the paper plots and tabulates."
+    },
+    {
+      "quote": "An increase in Nb effectively increases the nanoparticles concentration.",
+      "where": "Section 5, page 427",
+      "note": "Fig. 5 on the same page points its solid (suction) arrow downwards for Nb = 0.1, 0.15, 0.25. Re-solving the same problem at A = 2, M = S = Pr = Le = 1, Nt = 0.1 gives phi(0.5) = 0.4620, 0.3925, 0.3369 for Nb = 0.1, 0.15, 0.25: falling, not rising."
+    },
+    {
+      "quote": "the nanoparticles volume fraction at the disk decreases with an intensification in the Brownian motion effect",
+      "where": "Conclusions, page 428",
+      "note": "The opposite of the abstract and of Section 5 on the same quantity."
+    },
+    {
+      "quote": "Further we found a significant increase in the reduced Sherwood number when Nb and Nt are increased.",
+      "where": "Section 5, page 427",
+      "note": "Table 4 on page 425 gives Shr = 0.86604666, 0.53012814, 0.48603919, 0.46986157 as Nb goes 1/10, 1/2, 1, 3/2: a fall of 46 percent, not an increase. Recomputation reproduces all four to eight figures."
+    },
+    {
+      "quote": "3/2 1.82305276 1.82305354 0.39083080 0.39083988",
+      "where": "Table 4, page 425 (Nb = 3/2, Nt = 3/2)",
+      "note": "Shr is defined on page 422 as -phi'(1). Solving the same system with a fourth order Runge-Kutta shooting code gives Nur = 1.82305353 (matching) but Shr = -0.39083987: the digits agree to seven figures, the sign does not. phi dips to -0.0212 near eta = 0.9 and returns to phi(1) = 0 with phi'(1) > 0."
+    },
+    {
+      "quote": "2 2.17915991 2.17922795 1.16777723 1.16800856",
+      "where": "Table 4, page 425 (Nb = 3/2, Nt = 2)",
+      "note": "Same recomputation gives Nur = 2.17922793, matching the NDSolve column to eight figures, and Shr = -1.16800853, matching 1.16800856 in digits but not in sign."
+    },
+    {
+      "quote": "0 1 7.53316579 7.53316579",
+      "where": "Table 3, page 425 (M = 0, S = 1)",
+      "note": "All eight rows of Table 3 reproduce exactly: 7.53316579, 8.26387231, 9.09732573, 11.34928905, 8.97552394, 8.34924579, 7.72194601, 6.94077334 against the paper's 7.53316579, 8.26387231, 9.09732573, 11.3492890, 8.97552394, 8.34924578, 7.72194601, 6.94077334 at A = 2."
+    },
+    {
+      "quote": "1/2 0.63433253 0.63433253 0.53012814 0.53012814",
+      "where": "Table 4, page 425 (Nb = 1/2, Nt = 1/10)",
+      "note": "Reproduced exactly as Nur = 0.63433253, Shr = 0.53012814; the whole upper block of Table 4 matches to eight figures, so the disagreement in the lower block is confined to two signs."
+    },
+    {
+      "quote": "is applied perpendicular to the disks",
+      "where": "Section 2, page 420",
+      "note": "Equations (2) and (3) on the same page carry no magnetic body force term, yet equation (7) on page 421 ends in -M^2 f''. Re-deriving (7) from (1) to (5) with a computer algebra system returns that term only when -sigma B^2 u / rho is put into (2), so the printed momentum equations do not produce the equation that is solved."
+    },
+    {
+      "quote": "f (0) = A, f 0 (0) = 0, θ(0) = φ(0) = 1,",
+      "where": "Equation (10), page 421",
+      "note": "Equation (14) on page 422 restates the same conditions as Theta(0, p) = 0, Phi(0, p) = 0, which contradicts this; equation (15) also drops F(1, p) = 1/2. Read on the rendered page 422 as well as in the extracted text."
+    },
+    {
+      "quote": "Θ(0, p) = 0, Φ(0, p) = 0,",
+      "where": "Equation (14), page 422",
+      "note": "Sets the wall values to 0 where equation (10) sets them to 1. The initial guess theta0 = phi0 = 1 - eta on the same page uses the value 1, so the solved problem is the one in equation (10)."
+    },
+    {
+      "quote": "2 −0.753 1.75×10−6 −0.906 1.05×10−20",
+      "where": "Table 1, page 424 (M = 1, S = 2)",
+      "note": "The A = -2 half of this row, -0.906 and 1.05x10^-20, repeats the A = -2 half of the S = 1/2 row above it character for character, while the A = 2 half changes from 3.38x10^-22 to 1.75x10^-6 over the same range."
+    },
+    {
+      "quote": "1/2 −0.916 3.38×10−22 −0.906 1.05×10−20",
+      "where": "Table 1, page 424 (M = 1, S = 1/2)",
+      "note": "The row whose A = -2 entries reappear unchanged two rows below."
+    },
+    {
+      "quote": "This results in the larger rate of heat transfer at the upper disk (as evident from Table 2).",
+      "where": "Section 5, page 427",
+      "note": "Table 2 lists optimal values of the convergence control parameter and residual errors, not heat transfer rates; the Nusselt numbers are in Table 4."
+    },
+    {
+      "quote": "There is an appreciable increase in the concentration function φ as the thermophoretic effect intensifies.",
+      "where": "Section 5, page 427",
+      "note": "True of Fig. 6, which is drawn at Nb = 0.1 with Nt up to 0.4, but Table 4's lower block is at Nb = 3/2 (confirmed by reproducing its Nusselt column) and there -phi'(1) falls from 0.4018 to -1.1680 as Nt goes 1/2 to 2."
+    },
+    {
+      "quote": "Existing information on the topic witnessed that squeezing flow of nanofluid has never been reported. This is first such study in the literature.",
+      "where": "Section 1, page 419",
+      "note": "Crossref, Europe PMC and arXiv searches for squeezing or squeeze film flow of a nanofluid returned nothing before this 2012 paper, so the priority claim stands as far as those indexes reach."
+    }
+  ],
+  "looked_at": "Full text, all four tables, all eight figures and the reference list, with pages 420, 421, 422 and 427 read as rendered images to check the equations and the figure arrows. Equations (7), (8) and (9) re-derived from (1) to (5) with sympy; the boundary value problem re-solved with a fourth order Runge-Kutta shooting code in numpy, reproducing all eight rows of Table 3 and all sixteen entries of Table 4 except for the sign of the last two Sherwood numbers, and Fig. 5 checked against it. Nine distinctive sentences searched in Europe PMC open access full text and in Crossref with no match, which is not proof of originality because Europe PMC holds open access full text only and this paper's likely sources are not indexed there. Thirteen references looked up in Crossref and all thirteen found, none missing. Crossref update-to checked: no retraction. The paper offers no data or code link; the publisher download link answers HTTP 200. No WebSearch calls used.",
+  "agent": "claude-opus-5-5",
+  "date": "2027-01-01",
+  "picked": "chosen"
+}

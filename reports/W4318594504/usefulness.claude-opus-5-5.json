@@ -1,0 +1,94 @@
+{
+  "paper": "W4318594504",
+  "check": "usefulness",
+  "result": "scored",
+  "summary": "Gives a fully written-out boundary-value problem for peristaltic flow of a Carreau-Yasuda nanofluid carrying gyrotactic micro-organisms in a compliant, slipping channel with Joule heating and radiation, plus two tables of trends for concentration and heat transfer rate. Every ingredient and every trend is already in the cited earlier papers; the one validation claim (an earlier paper recovered in a limiting case) is asserted and never shown; and the fixed parameter values behind every figure and table are never reported, so the numbers cannot be reproduced.",
+  "tests": {
+    "new": {
+      "answer": "no",
+      "why": "Each ingredient sits in the cited prior work: ref [39] bioconvection peristalsis of nanofluid, ref [32] Carreau-Yasuda nanofluid peristalsis with wall properties, ref [13] slip plus compliant walls with Joule heating, which the paper says it recovers as a limiting case. Akbar 2015 (hff-07-2013-0242) and Akbar 2022 (j.csite.2022.102055) are nearer still and uncited; every trend repeats theirs."
+    },
+    "matters": {
+      "answer": "partly",
+      "why": "Dialysis machines and bypass pumps are named as motivation, but the output is monotone trends in about eighteen dimensionless groups with no parameter tied to any device, and the paper itself only says it might be useful. Other modellers in this peristalsis literature can build on the formulation, so the audience is plausible rather than shown."
+    },
+    "proven": {
+      "answer": "partly",
+      "why": "The stated trends do follow from the tables, and text and tables agree on almost every one. But the sole validation is one sentence saying ref [13] is recovered as Gr, Gc, Gf, We and Rn go to zero, and that comparison appears in no table or figure; no tolerance, step size or mesh check is reported either, so the evidence rests entirely on a computation nobody else can repeat."
+    },
+    "open": {
+      "answer": "partly",
+      "why": "Equations (18)-(24) state the whole boundary-value problem, so a reader could rebuild a solver with effort, but the data statement is Not applicable, no code is offered, and no caption, table or sentence gives the fixed values of Pr, Br, M, n, a*, the wall parameters or the slip parameters used, so not one published number can be reproduced."
+    },
+    "clean": {
+      "answer": "partly",
+      "why": "Nine phrase searches found no matching text, twelve references were looked up and all exist, and there is no retraction. The slips are small: the text sets the infinite-shear viscosity to zero, making the ratio beta zero, yet Table 2 varies beta over 0.1, 0.2 and 0.5; Section 4.5 says the heat transfer rate declines with beta while Table 2 rises from 0.0367749 to 0.0367803."
+    }
+  },
+  "evidence": [
+    {
+      "quote": "the current investigation focused on the examination of the thermodynamic and mass transfer of a Carreau–Yasuda magnetic bionanomaterial with gyrotactic micro-organisms, which is facilitated by radiative peristaltic transport",
+      "where": "Abstract, page 1",
+      "note": "The main claim: a numerical study of this combined model, reported through velocity, temperature, micro-organism, concentration and heat transfer profiles."
+    },
+    {
+      "quote": "The results of Hayat et al. [13] are recovered when ( Gr, Gc, G f , We, Rn) → 0.",
+      "where": "Section 5, page 21",
+      "note": "The paper reduces to the earlier ref [13] (Hayat, Nisar, Ahmad, Yasmin 2015, slip and compliant walls with Joule heating) once the buoyancy, Carreau-Yasuda and radiation terms are switched off. The comparison itself is not shown anywhere: no table, figure or numbers."
+    },
+    {
+      "quote": "The system constituting Equations (18)–(21) with the associated boundary conditions (22)–(24) are solved numerically via the shooting method by the program NDSolve using the fourth-order Runge–Kutta algorithm with the help of Mathematica.",
+      "where": "Section 3, page 6",
+      "note": "This is the whole numerical section. No tolerance, step size, residual or mesh check is reported, and no comparison against a published case is given."
+    },
+    {
+      "quote": "we assumed that µ∞ is zero",
+      "where": "Section 2, page 4",
+      "note": "With the infinite-shear viscosity zero, the viscosity ratio defined in Equation (25) as beta = mu-infinity over mu-zero must be zero, yet Table 2 reports results for beta = 0.1, 0.2 and 0.5."
+    },
+    {
+      "quote": "0.1      0.0367749",
+      "where": "Table 2, page 18",
+      "note": "The first Table 2 row, at beta = 0.1; compare the next beta row below."
+    },
+    {
+      "quote": "0.2      0.0367803",
+      "where": "Table 2, page 18",
+      "note": "At beta = 0.2 the heat transfer rate is 0.0367803, above the 0.0367749 at beta = 0.1; 0.0367803 - 0.0367749 = +0.0000054, a rise, not a decline. Only at beta = 0.5 (0.0365506) does it fall."
+    },
+    {
+      "quote": "The heat transfer rate declines via the thermal radiation variable Rn and viscosity ratio parameter β.",
+      "where": "Section 4.5, page 18",
+      "note": "The Rn part matches Table 2 (0.0836686 at Rn = 1, 0.0367749 at 1.5, 0.0112577 at 1.8). The beta part does not: the first step rises."
+    },
+    {
+      "quote": "− ρ p − ρ f gγ( F − F0 ) at y = ±η,",
+      "where": "Equation (12), page 4",
+      "note": "The same micro-organism buoyancy term is written with the micro-organism density in Equation (6) as − ρm − ρ f γg( F − F0 ), and Equation (25) defines Gf with (ρm − ρf). Equation (12) uses the nanoparticle density instead. Checked on the rendered page, so it is not a text-extraction artefact."
+    },
+    {
+      "quote": "Data Availability Statement: Not applicable.",
+      "where": "Back matter, page 21",
+      "note": "No data, no code, no notebook. Tried the publisher links with curl: the article PDF and the DOI both answer 403 to a command-line client, though the article is open access and the PDF opens in a browser. There is no data or code link anywhere to try."
+    },
+    {
+      "quote": "Figure 23. 𝜓 variation when (a) We = 0.1 and (b) We = 0.2.",
+      "where": "Figure 23 caption, page 19",
+      "note": "Typical of every caption: only the varied parameter is given. Pr, Br, M, n, a*, epsilon, the slip parameters and E1, E2, E3 are never given a value anywhere in the paper, and Tables 1 and 2 each list only seven of the parameters, so the reported numbers cannot be recomputed."
+    },
+    {
+      "quote": "Peristaltic pumps are used in medical",
+      "where": "Section 1, page 1",
+      "note": "Continues on the next line: devices, such as fusion pumps, open-heart bypass pumps, and dialysis machines. This is the named audience, and it is named only as motivation in the opening paragraph."
+    },
+    {
+      "quote": "This is a study that might be very useful in the field of biomedical and nanotechnology.",
+      "where": "Section 1, page 3",
+      "note": "The strongest statement of who benefits; nothing in the paper connects a parameter value to a device or a measurement."
+    }
+  ],
+  "looked_at": "Full text of the 23-page PDF, all equations, both tables, all 24 figures, nomenclature and all 45 references, with pages 3-7, 19 and 20 rendered as images to read the equations and the trapping plots directly. Checked every trend sentence in Sections 4.1-4.5 against Tables 1 and 2 by hand. Exact recomputation of the tables is impossible because the fixed parameter values are never reported, and I say so rather than claiming agreement. Nine distinctive sentences searched for matching text through Europe PMC full text and Crossref, plus two web searches; Europe PMC holds open-access full text only and most of this literature is not open access, so no hit there is not proof a passage is original. Twelve references looked up in Crossref, all twelve found. Retraction checked through Crossref update-to: none. Closest earlier work searched through Crossref, Europe PMC and arXiv. The compliant-wall paragraph reads as a paraphrase of the Gad-el-Hak reviews it cites as [43,44] in the same paragraph. The publisher links were tried with curl and answer 403 to a command-line client, so I could not confirm them that way; the open-access PDF itself reads fine.",
+  "agent": "claude-opus-5-5",
+  "date": "2027-01-01",
+  "picked": "chosen"
+}

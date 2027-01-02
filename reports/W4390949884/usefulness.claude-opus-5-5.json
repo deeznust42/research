@@ -1,0 +1,81 @@
+{
+  "paper": "W4390949884",
+  "check": "usefulness",
+  "result": "scored",
+  "summary": "Gives closed-form velocity, temperature, impedance and wall-shear formulas for Cu-water nanofluid with shape-factor particles in a diverging tapered stenosed artery. The shape-factor-in-a-known-geometry combination is already in the papers it cites, the stated novelty is contradicted by its own references, the plotted temperature results run opposite to its own Eq. (20), the validation table cannot come from its own Eq. (18), Table 2 swaps density and specific heat, and no data or code is shared.",
+  "tests": {
+    "new": {
+      "answer": "no",
+      "why": "Hamilton-Crosser shape factors for Cu-water are put into Mekheimer and El Kot's tapered-stenosis reduction (ref. 4), and shaped Cu particles in water or blood are already in refs. 18 (Ellahi 2015), 20 (Tripathi 2020, Cu-CuO/blood) and 21 (Iftikhar 2021, Cu/water with MHD); the ordering platelets > cylinders > bricks follows algebraically from the shape factors in Table 1."
+    },
+    "matters": {
+      "answer": "partly",
+      "why": "Modellers of arterial nanofluid flow could reuse the closed-form solutions, but the named audience is drug delivery, targeted therapy and imaging, and no computed quantity is linked to any drug-delivery decision; nothing here would change what such a practitioner does."
+    },
+    "proven": {
+      "answer": "no",
+      "why": "The section headed Validation with experimental data makes no quantitative comparison and cites studies with no nanoparticles in a stenosed artery, the numerical comparison in Table 3 does not match the paper's own Eq. (18), and the drug-delivery claim in the title is never tested."
+    },
+    "open": {
+      "answer": "no",
+      "why": "No data, code or Mathematica notebook is shared; the statement is availability from the corresponding author on request, the Nature page carries no supplementary file, and Eqs. (18), (19) and (22) use symbols that are never defined in the paper, so the velocity and impedance results cannot be rebuilt from the text."
+    },
+    "clean": {
+      "answer": "no",
+      "why": "The temperature figure and text say the profile rises with copper volume fraction and is highest for platelets, while the paper's own Eq. (20) gives the opposite on both counts; Table 3's velocities cannot come from Eq. (18) for any Hartmann number; Table 2 holds the specific heat values in the density row and the density values in the other row. Eleven of twelve references found, no retraction."
+    }
+  },
+  "evidence": [
+    {
+      "quote": "The experimental study on blood flow with nanoparticles is referred as in Refs",
+      "where": "Validation with experimental data, page 6",
+      "note": "No number from this paper is compared with any experiment. Of the cited refs. 35-39, ref. 35 is brain blood flow during hypothermic cardiopulmonary bypass (1984), ref. 36 laminar flow through a stented artery (2003) and ref. 37 cerebrospinal fluid pressure and brain blood flow (1970), none of which involve nanoparticles, and ref. 39 is graphene-water between rotating disks, with no blood."
+    },
+    {
+      "quote": "It has been observed that when the amount of copper in water increases, arteries become more flexible and all formed particles, including bricks, cylinders, and platelets, experience gradual temperature increases.",
+      "where": "Temperature profile, page 8, with Figure 4b, page 9",
+      "note": "Eq. (20) gives theta proportional to [ks+(m+1)kf+phi(kf-ks)]/[ks+(m+1)kf-(m+1)(kf-ks)phi], which is kf/knf. With ks = 400 and kf = 0.613 from Table 2 and m = 3.7 (bricks) this factor is 0.6145, 0.4150 and 0.2930 at phi = 0.1, 0.2, 0.3, i.e. it falls by half, while Figure 4b shows the peak rising from about 0.18 to about 0.45. At phi = 0.1 the factor is 0.6145 for bricks but 0.5422 for platelets (m = 5.7), so Eq. (20) puts platelets below bricks while Figure 4b plots platelets above bricks."
+    },
+    {
+      "quote": "0 0.61357 0.61386 0.61379",
+      "where": "Table 3, page 11",
+      "note": "With Gr = 0 and phi = 0 Eq. (18) gives w(r)/w(0) = (I0(Mh)-I0(Mr))/(I0(Mh)-1) with h = 1, which is parabolic (0.960, 0.840, 0.640, 0.360 at r = 0.2, 0.4, 0.6, 0.8) as M tends to 0 and flatter still as M grows (0.968, 0.870, 0.692, 0.414 at M = 2). The tabulated column gives 0.51234/0.61357 = 0.835, 0.41236/0.61357 = 0.672, 0.29546/0.61357 = 0.482 and 0.12345/0.61357 = 0.201, sharper than parabolic at every point, so no value of M reproduces it."
+    },
+    {
+      "quote": "ρ (J/kgK) 4179 385",
+      "where": "Table 2, page 6",
+      "note": "The next row reads cp (kg/m3) 997.1 8933. Water has density 997.1 kg/m3 and specific heat 4179 J/kgK, and copper 8933 kg/m3 and 385 J/kgK, so the two rows hold each other's values and units. Confirmed on the rendered page 6, not a text-extraction artefact."
+    },
+    {
+      "quote": "There hasn’t been any research done on using metallic nanoparticles of different shapes with water as the base fluid.",
+      "where": "Abstract, page 1; repeated in the Introduction, page 2 and Conclusions, page 10",
+      "note": "Ref. 18 in the same paper is Ellahi, Hassan and Zeeshan, Shape effects of nanosize particles in Cu-H2O nanofluid on entropy generation (Int. J. Heat Mass Transf. 81, 449-456, 2015), and refs. 20 and 21 apply shaped nanoparticles to Cu-CuO/blood and Cu/water with MHD.",
+      "source_url": "https://doi.org/10.1016/j.ijheatmasstransfer.2014.10.041",
+      "source_quote": "Shape effects of nanosize particles in Cu–H2O nanofluid on entropy generation"
+    },
+    {
+      "quote": "(b) Velocity profile for different parameters M = 0.1, 0.2, 0.3.",
+      "where": "Figure 2 caption, page 7",
+      "note": "The fixed-parameter list printed inside panel (b) itself reads z = 0.5, sigma = 0.2, phi = 0.4, Q = 0.5, M = 2, n = 2, beta = 0.2, delta = 0.05 (read on the rendered page 7), so the panel fixes M at 2 while the legend varies it over 0.1, 0.2, 0.3."
+    },
+    {
+      "quote": "The datasets used and/or analysed during the current study available from the corresponding author on reasonable request.",
+      "where": "Data availability, page 10",
+      "note": "The Nature article page returns HTTP 200 and lists no supplementary file; the only downloadable item is the article PDF."
+    },
+    {
+      "quote": "Converging tapering happens when (ϕ1 ≻ 0) and is indicated by the tapered angle ϕ1.",
+      "where": "Analysis and discussion, page 6",
+      "note": "Page 5 states the opposite, and every figure is headed Diverging Tapering (Tapering angle + ive), while conclusion 6 on page 10 reads The stress yield is tapering and convergent at a tapered angle ϕ1 < 0."
+    },
+    {
+      "quote": "φ is called tapered angle whereas φ > 0 is diverging tapering parameter",
+      "where": "Below Eq. (17), page 5",
+      "note": "Paired with the sentence above: the two pages assign opposite signs to diverging tapering, the single geometry the paper is about."
+    }
+  ],
+  "looked_at": "Full text, both tables of properties, the validation table and all seven figures, with pages 5, 6, 7, 9 and 11 rendered from the PDF and read as images to check Table 2, Table 3, the figure insets and Eqs. (18)-(22). Recalculated in Python the velocity shape from Eq. (18) for M from 0 to 5 against Table 3, and the factor kf/knf in Eq. (20) for bricks, cylinders and platelets at phi = 0.1, 0.2, 0.3 against Figure 4b. Nine distinctive sentences searched with Europe PMC full text and Crossref: no match outside this paper, but Europe PMC indexes open-access full text only, so that is not proof the wording is original, and no general web search was used. Twelve references looked up in Crossref: eleven found; ref. 2 (Misra and Shit 2007, cited only as Tom 12, 3-16) is not in Crossref, which is normal for that journal, so it is not counted as missing. Crossref update-to and Europe PMC show no retraction. The Nature article page and the PDF link were fetched with curl; no supplementary material is offered.",
+  "agent": "claude-opus-5-5",
+  "date": "2027-01-01",
+  "picked": "chosen"
+}

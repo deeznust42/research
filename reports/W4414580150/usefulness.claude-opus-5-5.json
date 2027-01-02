@@ -1,0 +1,124 @@
+{
+  "paper": "W4414580150",
+  "check": "usefulness",
+  "result": "scored",
+  "summary": "Gives a 24-property profile of the s-boxes of six NIST lightweight finalists, with bound and affine-equivalence tables and a new 4-bit s-box, most of which recomputes exactly from the paper alone. Missing: the abstract's claim that the s-boxes are vulnerable to high-order cryptanalysis is never tested, and Section 6 says so. Reported numbers do not hold: GIFT-COFB differential uniformity is 6, not 4; Photon-Beetle's absolute indicator 256 is above the paper's own 4x4 upper bound of 16; and three passages disagree with Tables 6 and 7.",
+  "tests": {
+    "new": {
+      "answer": "partly",
+      "why": "The closest earlier work is the authors' own 2022 IBCAST paper, which a footnote says this extends; PEIGEN (ToSC 2019), used here for generation, already computes these metrics; and Makarim-Tezcan 2015 and Tezcan 2016 already tied undisturbed bits and linear structures in the Ascon s-box to real attacks. The sweep across 4, 5 and 8-bit finalists adds a little."
+    },
+    "matters": {
+      "answer": "partly",
+      "why": "The audience named is s-box designers and cryptanalysts, and Tables 3 to 5 are a usable design checklist, but the six s-boxes are already standardized or dropped and Section 6 refrains from any cipher-level assertion, so nothing here would change what a designer does."
+    },
+    "proven": {
+      "answer": "partly",
+      "why": "The measured profile largely holds, since I reproduced 20 of the 24 properties for five of the s-boxes, but the abstract's 'making it vulnerable to high-order sophisticated cryptanalysis' is never tested: no attack, no complexity, and Section 6 states no cryptanalytic attack was performed."
+    },
+    "open": {
+      "answer": "partly",
+      "why": "There is no data or code link anywhere and the statement is availability on request, but everything needed is in the paper: the six s-boxes are public cipher specifications, all 24 definitions are given, and the proposed s-box is printed in Table 8, so I rebuilt the analysis in about 100 lines of Python."
+    },
+    "clean": {
+      "answer": "no",
+      "why": "Photon-Beetle's absolute indicator 256 is above the paper's own 4x4 upper bound of 16 and recomputes as 16; GIFT-COFB's differential uniformity recomputes as 6, not the 4 reported; and three passages in Sections 4.1, 4.2 and 4.6 disagree with Tables 6 and 7, one of them reversing a stated conclusion. Eleven of thirteen references were found, no retraction."
+    }
+  },
+  "evidence": [
+    {
+      "quote": "Our findings have revealed that these s-boxes do not comply with the basic notions of avalanche, making it vulnerable to high-order sophisticated cryptanalysis.",
+      "where": "Abstract, page 1",
+      "note": "This is the main claim. No attack, complexity or experiment appears anywhere in the paper; only measured property values."
+    },
+    {
+      "quote": "We do not claim to perform any practical side-channel attacks (e.g., DPA, SPA) or cryptanalytic attacks (e.g., differential, linear) on the full/reduced-rounds structure of NIST LWC finalists.",
+      "where": "Section 6, page 21",
+      "note": "The limitations section withdraws the vulnerability part of the abstract's claim."
+    },
+    {
+      "quote": "we specifically refrain from extrapolating our s-box component-level findings to make any assertions on the overall security strength of the cipher.",
+      "where": "Section 6, page 22",
+      "note": "Read against the conclusion's 'it is evident that these permutations are weak'."
+    },
+    {
+      "quote": "⊼S 8 16 16 256",
+      "where": "Table 7, row 9, page 17",
+      "note": "An absolute indicator of a 4x4 s-box is a sum of 16 terms of plus or minus 1, so it cannot exceed 16. Photon-Beetle uses the PRESENT s-box C,5,6,B,9,0,A,D,3,E,F,8,4,7,1,2; recomputing max|ACT| over that s-box gives 16, the same as the other two 4-bit columns. The SSI entry for the same column, 16, is below the lower bound of 256 that Table 4 gives for 4x4, where Elephant and GIFT-COFB are both 1024."
+    },
+    {
+      "quote": "0 < ⊼S ≤ 16",
+      "where": "Table 4, row 6, column 'For 4x4', page 6 (read on the rendered page; the symbols come through garbled in extracted text)",
+      "note": "The paper's own upper bound on the absolute indicator for a 4x4 s-box, against the 256 reported in Table 7."
+    },
+    {
+      "quote": "DU 4 4 4 4",
+      "where": "Table 7, row 16, page 17",
+      "note": "The GIFT-COFB column should be 6. Building the DDT of the GIFT s-box 1,a,4,c,6,f,3,9,2,d,b,7,5,0,8,e gives a maximum entry of 6, at input difference 0x4 with output difference 0x7 and at 0x6 with 0x3. Every other value in that column (OP 9, OFP 1, NL 4, LS 9, UDB 6, BND 2, DLU 8, AD 3, DPA-SNR 2.3985018, TO 3.466667) reproduces exactly from that same s-box, so the column is GIFT's."
+    },
+    {
+      "quote": "The remaining s-boxes have a DU within the desired bounds.",
+      "where": "Section 4.3, page 17",
+      "note": "Drawn from the differential uniformity values, one of which does not hold."
+    },
+    {
+      "quote": "Out of the six, Ascon/ISAP s-box has a FP at κ = 255.",
+      "where": "Section 4.1, page 16",
+      "note": "The Ascon s-box is 5 x 5, so its inputs run 0 to 31 and 255 is out of range. Recomputing the Ascon s-box gives no fixed point."
+    },
+    {
+      "quote": "FP 1 0",
+      "where": "Table 6, row 5, page 16",
+      "note": "Romulus 1, ASCON/ISAP 0, which is the opposite of what Section 4.1 says about a fixed point in the Ascon s-box."
+    },
+    {
+      "quote": "All the s-boxes are first order correlation immune, which makes them secure against zero-correlation attacks.",
+      "where": "Section 4.2, page 17",
+      "note": "Tables 6 and 7 both report CI = 0 for all six s-boxes, which is not first-order correlation immune."
+    },
+    {
+      "quote": "we observed that all 6 s-boxes have a CI = 0",
+      "where": "Section 4.5, page 18",
+      "note": "The same paper, one page later, says the opposite of Section 4.2."
+    },
+    {
+      "quote": "In the case of 4-bit sbox, the identity has a DPA SNR 2, while GIFT, PHOTON and Elephant have DPA SNR 2.128608 and 2.398501, respectively.",
+      "where": "Section 4.6, page 19",
+      "note": "Table 7 gives GIFT-COFB 2.3985018 and Photon-Beetle 2.128608, the other way round. My own computation of the two s-boxes reproduces Table 7: GIFT 2.398501, PRESENT 2.128608."
+    },
+    {
+      "quote": "The normalization in the case of 4-bit s-boxes suggests GIFT has the lowest leakage amongst the three 4-bit s-boxes, as it leaks only 6.4304% more than the 4-bit identity s-box.",
+      "where": "Section 4.6, page 19",
+      "note": "By Table 7, GIFT-COFB has the highest DPA-SNR of the three 4-bit s-boxes and Photon-Beetle the lowest, so the table supports the reverse of this sentence."
+    },
+    {
+      "quote": "The normalized DPA SNR in the case of GIFT is 0.064304, and in the case of PHOTON and Elephant is 0.1992505, respectively.",
+      "where": "Section 4.6, page 19",
+      "note": "Equation 37 divides by DPASNR(S): (2.128608 - 2) / 2.128608 = 0.060419 and (2.398501 - 2) / 2.398501 = 0.166146. The printed values are the same differences divided by 2 instead: 0.128608 / 2 = 0.064304 and 0.398501 / 2 = 0.1992505. The 8-bit example on the same page does follow Equation 37: (6.312455 - 2.828427) / 6.312455 = 0.5519."
+    },
+    {
+      "quote": "3 fixed points are present in the new s-box while the others have null.",
+      "where": "Section 5.1, page 21",
+      "note": "Reading Table 8 as S = 0,4,5,1,c,9,6,7,3,a,e,8,b,2,f,d and recomputing gives FP 3, OFP 1, longest cycle 7, AI 8, NL 4, DU 4, LS 0, UDB 0, BU 10, DLU 4, AD 3, max SAC 0.75, DPA-SNR 2.578633 and TO 3.400000, matching every New Sbox entry in Table 7 except SSI, so the proposed s-box and most of the analysis are reproducible from the paper alone."
+    },
+    {
+      "quote": "The data that support the findings of this study are available from the corresponding author, upon request.",
+      "where": "Data availability, page 22",
+      "note": "No repository, archive or code link appears anywhere in the paper; the only URLs are reference DOIs and ePrint links."
+    },
+    {
+      "quote": "Current paper is an extended version of our previous paper",
+      "where": "Footnote 1, page 3",
+      "note": "Reference 58 is the authors' own IBCAST 2022 paper on the same six substitution layers, doi 10.1109/ibcast54850.2022.9990069, which Crossref confirms exists."
+    },
+    {
+      "quote": "Our prime goal is to help the researchers better understand and evaluate the security profile of s-boxes in a principle manner.",
+      "where": "Section 1, page 3",
+      "note": "The stated audience. No particular group of practitioners is named, and Section 6 rules out any consequence for the ciphers themselves."
+    }
+  ],
+  "looked_at": "All 26 pages including Tables 1 to 8 and the 131 references, with Tables 4, 6, 7 and 8 and pages 16 to 19 re-read as rendered images to rule out garbled extraction. Recomputed the s-boxes of ASCON, PRESENT (Photon-Beetle), GIFT and Spongent (Elephant) and the paper's Table 8 s-box in Python: 20 of the 24 properties reproduce the reported values exactly, including DPA-SNR and transparency order to six decimals, which confirms the s-boxes I used are the ones analysed. Redid both normalization sums. Searched 9 distinctive sentences in Europe PMC open-access full text and Crossref with no match; Europe PMC holds open-access full text only, so that is not proof the text is original. Looked up 13 references in Crossref: 11 found, 2 not (a master's thesis and one journal entry with mangled details), which is normal for unindexed theses and was not counted against the paper. Crossref shows no retraction. There is no data or code link to try; I checked the 3 links that exist (the article DOI, the arXiv preprint and one ePrint reference) and all resolved. Not checked: the Romulus column, because I did not have the Skinny-128 8x8 s-box table, so its 24 values are unverified; and the SSI convention, which I could not reproduce for any s-box. One WebSearch on the 2022 conference version returned nothing about its contents.",
+  "agent": "claude-opus-5-5",
+  "date": "2027-01-01",
+  "picked": "chosen"
+}

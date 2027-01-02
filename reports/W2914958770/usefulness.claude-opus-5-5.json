@@ -1,0 +1,61 @@
+{
+  "paper": "W2914958770",
+  "check": "usefulness",
+  "result": "scored",
+  "summary": "Gives a simulation that grows a citation network article by article, with an article-quality term, a saturating preferential-attachment term and a reference-age term, and uses it to show how a journal impact factor moves with review cycle, number of references and the age spread of references. No code or data is shared and the per-journal settings behind the validation are never reported. The real-world check is four journals with no statistical test, and for one of them Table 1's average impact factor of 0.96 does not match the mean of its own curve in Figure 6.",
+  "tests": {
+    "new": { "answer": "partly", "why": "The closest earlier work is the same group's own agent-based impact factor model (reference [21], CCDC 2018) and an earlier version of this study on arXiv with the same tables and figures; what is added over them is the reference-age factor and the four-journal comparison, while the directions reported were already proposed in Yu et al. (reference [8]) and Lovaglia (reference [6])." },
+    "matters": { "answer": "partly", "why": "Journal editors and scientometrics researchers are a plausible audience and the cross-discipline gap the paper opens with is documented, but the output is a qualitative trend with no normalisation method, tool or released data, so nobody is shown a reason to do anything differently." },
+    "proven": { "answer": "partly", "why": "The simulation runs are shown and three of the four journals are matched on average level, but the abstract's claim of satisfactory approximation rests on four hand-tuned journals with no statistical test, and in Figure 6 the simulated Journal 4 falls from about 2.8 to about 0.3 while the actual journal it stands for rises to about 1.0 and stays flat." },
+    "open": { "answer": "partly", "why": "No data, code or link is offered anywhere in the paper; Section II's equations let a reader rebuild a similar model, but the per-journal values of the parameters behind Figure 6 and Table 5 are never reported and the gamma column is left blank in Tables 3 and 4, so the validation cannot be repeated." },
+    "clean": { "answer": "partly", "why": "Every row of Table 2 sums to 100.0 and the 98.5, 86.4, 29.2 and 51.7 percentages quoted in the text match it, all eighteen references were found and there is no retraction, but Table 1 and Table 5 give 0.96 as the 2005-2015 average impact factor of Linear Algebra and its Applications where that journal's own curve in Figure 6 averages about 0.87." }
+  },
+  "evidence": [
+    {
+      "quote": "The analysis also reveals a satisfactory capability of the model for approximation between actual data and simulation results.",
+      "where": "Abstract, page 1 (p. 19775)",
+      "note": "This is the claim Section IV tests. The test is four journals, and no correlation coefficient, error measure or statistical test is reported anywhere in the paper."
+    },
+    {
+      "quote": "under certain conditions (the average review cycles, average number of references, and average impact factor are basically similar), it can be seen that the trends of impact factors of different disciplines during a decade (2005-2015) is roughly approximated by the experimental model",
+      "where": "Section IV, page 6 (p. 19780)",
+      "note": "In the fourth panel of FIGURE 6 the simulated Journal 4 runs from about 2.83 in 2005 down to about 0.27 in 2015, while the actual Linear Algebra and its Applications curve it is matched against runs from about 0.59 in 2005 up to about 1.00 from 2009 on. The two trends go opposite ways. Read on the page rendered at 400 dpi and measured in pixels against the axis."
+    },
+    {
+      "quote": "impact factors from 2005 to 2015, the average review cycles as well as the average numbers of references being collected and shown in TABLE 1",
+      "where": "Section III, page 4 (p. 19778); the numbers are in TABLE 1 and TABLE 5, read on the rendered page",
+      "note": "TABLE 1 and TABLE 5 both give 0.96 for Linear Algebra and its Applications. Measuring that journal's own markers in FIGURE 6 against the axis gives 0.59, 0.58, 0.70, 0.81, 1.07, 1.00, 0.97, 0.97, 0.98, 0.94, 0.96 for 2005 to 2015; these sum to 9.56 and the mean is 0.87, not 0.96. The same measurement reproduces 2.65 for IEEE Transactions on Automatic Control and about 19.2 for Nature Cell Biology, which is what TABLE 1 gives for those two, so the method agrees with the other rows."
+    },
+    {
+      "quote": "So far as our knowledge is concerned, systematic rigorous researches on the analysis of JIF dynamics are yet to appear in the literature, not to mention those based on parallel simulation systems.",
+      "where": "Section I, page 2 (p. 19776)",
+      "note": "Reference [21] in the same paper is the group's own 2018 agent-based simulation model of journal impact factor, and an earlier version of this study by the same authors was posted on arXiv in 2017 carrying the same TABLE 1 to TABLE 5 and FIGURE 4 to FIGURE 6. Authors reusing their own earlier version is ordinary, and it is noted here only because it bears on how much is new.",
+      "source_url": "https://arxiv.org/abs/1710.10415",
+      "source_quote": "Our model endeavors to simulate the publication and citation behaviors of the articles in the journals belonging to a similar discipline, in a distributed manner."
+    },
+    {
+      "quote": "It should be remarked that the data is obtained by manual counting. Specifically, we randomly select 300 article samples for each journal and calculate the average number of references.",
+      "where": "Section III, page 4 (p. 19778)",
+      "note": "The counted per-article data are not included and no data or code link appears anywhere in the paper. The only web address in the PDF is IEEE's rights page, which answers; the DOI resolves to the IEEE Xplore record."
+    },
+    {
+      "quote": "an intuitive speculation yields that the impact factor of a journal is correlated with the average review cycle and the average number of references of the journal",
+      "where": "Section III, page 4 (p. 19778)",
+      "note": "The speculation rests on the four rows of TABLE 1 (19.20/63/5, 13.95/52/6, 2.65/28/17, 0.96/18/9). Four points carry no test of correlation, and none is reported."
+    },
+    {
+      "quote": "it can be inferred that the overall impact factor level of journals in a discipline is intensively influenced by three factors, which are the average review cycle, the average number of references and the yearly distribution of references",
+      "where": "Section V, page 7 (p. 19781)",
+      "note": "In the model the average number of references fixes how many out-edges each new article draws, and the reference-age parameters enter the citation probability directly in equation (4), so the simulation reproduces two of these three dependences by construction rather than testing them."
+    },
+    {
+      "quote": "period 2000∼2015 (up to 98.5% and 86.4% respectively)",
+      "where": "Section III, page 5 (p. 19779)",
+      "note": "Checked against TABLE 2 on the rendered page: 57.1 + 41.4 = 98.5 and 67.8 + 18.6 = 86.4, the before-2000 figures 29.2 and 51.7 match their rows, and all four rows sum to 100.0. The caption arithmetic of FIGURE 1 also holds: 10 x 12 x 10 x 13 = 15600."
+    }
+  ],
+  "looked_at": "Full text read from paper.txt and paper.raw.txt, plus pages 4, 5 and 6 rendered at 250 to 500 dpi and looked at, because all five tables and all six figures are images in this PDF. Recalculated: the 10 x 12 x 10 x 13 = 15600 in FIGURE 1's caption; every row of TABLE 2 (each sums to 100.0) and the four percentages quoted from it in the text; the orderings in TABLE 3 and TABLE 4, which are monotone as described; TABLE 5 against TABLE 1, which agree on all four actual journals; and the 2005-2015 means of all four actual curves in FIGURE 6, by measuring marker positions in pixels against the axis ticks. Equation (3) was checked against the two principles stated for it: it gives 0.5 tanh(alpha/beta) + 0.5 at zero, which is 0.95 for alpha = 15 and beta = 10, so the stated value of 1 there holds only approximately. Eight distinctive sentences searched in Crossref and in Europe PMC full text; no match was found, but Europe PMC covers open-access full text only and IEEE Xplore full text could not be searched, so that is not proof of originality. Eighteen references looked up in Crossref and all eighteen were found. Crossref checked for a retraction notice: none. Three related works found and read where free, including the earlier arXiv version of this study. One web search used, for the abstract of reference [21], which is behind a paywall and could not be read in full. Every link in the paper tried with curl.",
+  "agent": "claude-opus-5-5",
+  "date": "2027-01-01",
+  "picked": "chosen"
+}

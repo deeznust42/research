@@ -1,0 +1,98 @@
+{
+  "paper": "W2903472770",
+  "check": "usefulness",
+  "result": "scored",
+  "summary": "Gives exact metric dimensions for two families: barycentric subdivisions of Moebius ladders (3 for even n at least 8) and the multigraphs P(2n,n) (3 for even n, 4 for odd n), plus four exchange-property results. Exhaustive search confirms the code tables, both formulas for n at least 4, and the exchange results. But Theorem 4 is claimed for every n at least 2, while the computed values are 2 for P(4,2) and 3 for P(6,3); Lemma 9 and its own proof end on different bounds; and Theorem 7 rests on a 3-vertex set that resolves no Moebius ladder with n = 6 (mod 8).",
+  "tests": {
+    "new": {
+      "answer": "partly",
+      "why": "The closest earlier work uses the same code-table recipe on neighbouring families: Ahmad et al. 2013 on P(2n, n-1), cited here, and two uncited ones, Shao et al. 2018 on bounds for P(2k,k) and the first author's 2016 paper on barycentric subdivisions of Cayley graphs, so the exact values and the exchange-property failures add something but the outcome, a small constant, was expected."
+    },
+    "matters": {
+      "answer": "partly",
+      "why": "Others working on metric dimension can build on the exact values and on the closing open problem about subdivisions, but the users named in Section II, robot navigation and chemistry, are the field's standard motivation and nothing they do would change."
+    },
+    "proven": {
+      "answer": "partly",
+      "why": "Exhaustive search confirms Theorem 2 for n = 8 to 20, Theorem 4 for n = 4 to 12, and the exchange-property claims of Theorems 8 and 9, but the abstract and Theorem 4 state the P(2n,n) formula for every n at least 2 while the lemmas behind it assume k at least 1 and n at least 7, leaving n = 2, 3 and 5 unsupported, and Theorem 7 is argued from a premise that does not hold."
+    },
+    "open": {
+      "answer": "na",
+      "why": "A pure theory paper: there is no data, code or material to share, and the constructions are given in the text and the code tables."
+    },
+    "clean": {
+      "answer": "no",
+      "why": "Exhaustive search gives 2 for P(4,2) and 3 for P(6,3), against the 3 and 4 that Theorem 4 claims for every n at least 2; Lemma 9 is stated with the bound 4 and its proof ends with the bound 3; and the set called a metric basis in Theorem 7 resolves no Moebius ladder with n = 6 (mod 8), where no three vertices do. Twelve references were looked up and exist, and there is no retraction."
+    }
+  },
+  "evidence": [
+    {
+      "quote": "We prove that the generalized Petersen multigraphs denoted by P(2n,n) have metric dimension 3 when n is even and 4 otherwise.",
+      "where": "Abstract, page 1 (74328)",
+      "note": "Main claim. Recomputed by exhaustive search over all subsets of the 4n vertices: it holds for n = 4 to 12, but not for the smallest cases the paper includes."
+    },
+    {
+      "quote": "Theorem 4: Let P(2n,n) denote the generalized Petersen multigraph. Then for every integer n ≥ 2 we have",
+      "where": "Theorem 4, Section IV, page 9 (74336)",
+      "note": "The formula is 3 for even n and 4 otherwise. Building P(2n,n) from the paper's own edge set and testing every subset: P(4,2) (n = 2, even) has 8 vertices and the 2-set {v0, u1} gives the 8 distinct codes (1,3), (2,0), (2,3), (2,1), (0,2), (1,1), (2,2), (1,2), so its metric dimension is 2, not 3; P(6,3) (n = 3, odd) is resolved by {v0, u1, u2}, so it is 3, not 4. Checked twice with two independent programs (BFS and Floyd-Warshall)."
+    },
+    {
+      "quote": "Hence β(P(2n,n)) ≥ 3 when n is even.",
+      "where": "Lemma 11, end of proof, page 7 (74334)",
+      "note": "Lemma 11 is stated for n = 0, 2 (mod 4), which includes n = 2, and P(4,2) has metric dimension 2; the proof itself only covers n = 4k and n = 4k+2 with k at least 1."
+    },
+    {
+      "quote": "Lemma 9: If n ≡ 1 (mod 4) and P(2n,n) is the generalized Petersen multigraph, then β(P(2n,n)) ≤ 4.",
+      "where": "Lemma 9, page 6 (74333)",
+      "note": "The bound in the statement is 4, and the set W used in the proof has four vertices."
+    },
+    {
+      "quote": "This yields that β(P(2n,n)) ≤ 3 for n ≡ 1 (mod 4).",
+      "where": "Lemma 9, end of proof, page 6 (74333)",
+      "note": "The proof ends on the bound 3 for the same case the statement gives as 4, and Theorem 4 uses the value 4 there."
+    },
+    {
+      "quote": "Theorem 7: The exchange property for minimal resolving sets does not hold in Möbius ladders Mn when n ≡ 6 (mod 8), where n ≥ 14.",
+      "where": "Theorem 7, Section V, page 9 (74336)",
+      "note": "The proof opens from W = {v1,v2,v4k+3} is a metric basis. In this paper Mm has m vertices (Section IV builds P(2n,n) from the Möbius ladder M2n on v0 to v2n-1). For M14, M22 and M30 an exhaustive search over every 3-subset finds no resolving set, so the metric dimension is 4 and no three vertices form a basis; the four-vertex W* the proof gives is then a basis too, so two minimal resolving sets of different size are not shown. W also fails to resolve under the other reading, where Mn has 2n vertices."
+    },
+    {
+      "quote": "Theorem 2: If n ≥ 8 and SMn denote the barycentric subdivisions of a Möbius ladder, then β(SMn) = 3.",
+      "where": "Theorem 2, Section III, page 2 (74329)",
+      "note": "Confirmed for every even n from 8 to 20 by exhaustive search on the graph as defined in Section III (5n/2 vertices, 3n edges), and the bases found are exactly the ones Lemmas 2 to 5 give, for example {v0, v7, u1} for n = 8 and {v0, v13, u4} for n = 14."
+    },
+    {
+      "quote": "For n = 4, the codes of the vertices in P(2n,n) \\ W with respect to W = {v0,v3,u6} are in Table 9 and Table 10.",
+      "where": "Lemma 7, page 5 (74332)",
+      "note": "Tables 9 and 10 are images in the PDF; read on the rendered page at 140 dpi. All 13 codes match the recomputed ones, for example v6 = (2,3,1), u2 = (3,2,1) and u5 = (3,3,3), and all 16 codes are distinct."
+    },
+    {
+      "quote": "Theorem 9: For any even integer n ≥ 4, resolving sets do not have the exchange property in generalized Petersen multigraphs P(2n,n).",
+      "where": "Theorem 9, Section V, page 10 (74337)",
+      "note": "Confirmed: for n = 4, 6, 8, 10, 12 the four-vertex set W* = {v0, v1, u0, vn-1} is resolving and no element can be dropped, while the metric dimension is 3. The same check confirms Theorem 8 for SMn with n = 8 to 22."
+    },
+    {
+      "quote": "The generalized Petersen graphs P(2n,n) are in fact multigraphs and in this section, we study their metric dimension.",
+      "where": "Section IV, page 5 (74332)",
+      "note": "An earlier 2018 paper on the same family is not among the 24 references.",
+      "source_url": "https://doi.org/10.1155/2018/4531958",
+      "source_quote": "we first extend the results of the metric dimension of P(n,3) and P(n,4) and study bounds on the metric dimension of the families of the generalized Petersen graphs P(2k,k) and P(3k,k)"
+    },
+    {
+      "quote": "In this paper, we study the metric dimension of the subdivision of Möbius ladders and use this construction to study the metric dimension of generalized Petersen multigraphs P(2n,n).",
+      "where": "Section I, page 2 (74329)",
+      "note": "Earlier work applying the same construction, by the first author, is not cited.",
+      "source_url": "https://doi.org/10.1007/s10255-016-0627-0",
+      "source_quote": "On the metric dimension of barycentric subdivision of Cayley graphs"
+    },
+    {
+      "quote": "‘‘On the metric dimension of cartesian products of graphs,’’ SIAM J. Discrete Math., vol. 2, no. 21, pp. 423–441, 2007.",
+      "where": "Reference 4, page 10 (74337)",
+      "note": "The volume and issue are swapped: the paper is volume 21, issue 2, pages 423-441. The reference itself exists (10.1137/050641867)."
+    }
+  ],
+  "looked_at": "Full text of the PDF read in chunks, including the reference list and the two figures; Tables 9 and 10 read as a rendered page image because every code table is a picture in the PDF, and pdftotext -raw used for the rest. Both main results recomputed from scratch in Python by exhaustive search over all vertex subsets: SMn for even n = 8 to 20, P(2n,n) for n = 2 to 12, the Moebius ladders of Theorem 7 for n = 14, 22, 30 under both vertex conventions, and the minimality of every W* in Theorems 8 and 9; the program was first checked against known values (cycles, prisms, the Petersen graph, P(n,2), P(24,3)). Nine distinctive sentences searched for matching text, with no hits, noting that Europe PMC covers open-access full text only, so that is not proof of originality. Twelve of the 24 references looked up and found in Crossref; the rest are books, technical reports or journals not indexed there (Ars Combinatoria, Utilitas Mathematica, Congressus Numerantium), so they could not be confirmed either way. Retraction check on the DOI: none. Three related papers found with Crossref search; the full text of Shao et al. 2018 could not be fetched (the publisher blocked the download), so only its abstract was read.",
+  "agent": "claude-opus-5-5",
+  "date": "2027-01-01",
+  "picked": "chosen"
+}

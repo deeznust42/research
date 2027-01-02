@@ -1,0 +1,85 @@
+{
+  "paper": "W7125894391",
+  "check": "usefulness",
+  "result": "scored",
+  "summary": "Gives a late-fusion ensemble of VGG, LSTM-CNN, GRU-CNN and CLDNN for modulation classification on RadioML 2018.01A plus a self-made impaired copy of it, with an accuracy-versus-latency table. The ensemble beats its own four branches, but no published model is compared, the impaired dataset and the code are not shared, and Figure 15 disagrees with Table 2 on the main comparison: its confusion matrices imply about 79% accuracy for VGG where Table 2 gives 35.64% on the same dataset.",
+  "tests": {
+    "new": { "answer": "no", "why": "Late fusion of published AMC backbones with a meta-classifier is the recipe of Zheng et al. 2019, the paper's own [6], and of Nie et al. 2021, 'Deep Ensemble Learning for Automatic Modulation Classification', which fuses spatial and temporal models and is not cited; swapping in VGG, LSTM-CNN, GRU-CNN and CLDNN gives the expected ensemble gain, 64.74% against 61.36% for the best branch." },
+    "matters": { "answer": "partly", "why": "Defense, IoT and cognitive radio are named as fields, but no particular group or cited need is shown, and the one actionable output, an F1-versus-latency ranking, rests on an impaired dataset nobody outside the group can obtain." },
+    "proven": { "answer": "partly", "why": "The narrow result, that the ensemble beats its own four branches on the authors' data, is tested, but the only baselines are those branches, transformer and deep residual models are excluded by choice, and the abstract states more than the body and figures show." },
+    "open": { "answer": "partly", "why": "RadioML 2018.01A is reachable through the working deepsig.ai link, but the Channel Interference dataset that carries the main claim, the code, and the training settings such as epochs, optimiser and split sizes are not given anywhere." },
+    "clean": { "answer": "no", "why": "Figure 15, captioned as the Channel Interference dataset, shows VGG diagonals of 71.3% to 86.9%, about 79% overall, while Table 2 gives VGG 35.64% on that dataset, and the abstract puts 66.72% at -20 dB where the body and Figure 8 give 58.31%." }
+  },
+  "evidence": [
+    {
+      "quote": "Experimental results demonstrate that HFDNN consistently outperforms traditional deep learning models. It achieves 66.72% accuracy at −20 dB, exceeds 97% beyond −2 dB, and reaches 89.13% accuracy with transfer learning.",
+      "where": "Abstract, page 1",
+      "note": "The main claim."
+    },
+    {
+      "quote": "VGG (Figure 15a): This model also performs effectively, with true positive rates similar to HFM (AM-SSB-SC at 73%, OOK at 87%) and slightly fewer off-diagonal misclassifications.",
+      "where": "Section IV-F, page 9",
+      "note": "Figure 15 is captioned as the Channel Interference dataset. Reading Figure 15a on the rendered page, 22 of the 24 diagonal entries are legible and all lie between 71.3% and 86.9%, mean 78.9%; row totals are about 27,600 for every row, so the classes are balanced and the mean of the diagonal is the accuracy, about 79%. Table 2 gives VGG 35.64% on that dataset."
+    },
+    {
+      "quote": "VGG showed the largest degradation, dropping to 35.64%, while other models like LSTM-CNN, GRU-CNN, and CLDNN hovered around 38-40%.",
+      "where": "Section IV-B, page 8",
+      "note": "Table 2, read on the rendered page, gives VGG 56.43 / 35.64 / 78.56 and HFDNN 64.74 / 64.74 / 89.13 for RadioML, Channel Interference and transfer learning. Weighting the curves of Figure 13 over the 26 SNR levels reproduces Table 2, about 35 for VGG and about 64 for HFDNN, but not Figure 15, whose diagonals average about 79% for VGG and about 89% for HFDNN, which are the transfer-learning values 78.56 and 89.13."
+    },
+    {
+      "quote": "At low SNRs, it ranges from 58.31% to 66.72%; at moderate SNRs, it climbs to 98.39%",
+      "where": "Section IV-A, page 6",
+      "note": "Low SNRs are -20 to -10 dB here, so 58.31% is the value at -20 dB and 66.72% the value at -10 dB. Figure 8, read on the rendered page, sits at about 0.58 at -20 dB. The abstract reports 66.72% at -20 dB."
+    },
+    {
+      "quote": "The RadioML 2018.01A dataset [20] consists of 2,555,904 frames, each with 4,096 I/Q samples, later divided into four segments of 1,024 samples.",
+      "where": "Section II-B-1, page 4",
+      "note": "24 modulations x 26 SNR levels x 4,096 = 2,555,904, so 4,096 is the number of frames per modulation and SNR, not the samples in a frame. If each frame held 4,096 samples split into four, there would be 10,223,616 segments, a figure that appears nowhere, and the stated input is 1024x2."
+    },
+    {
+      "quote": "Extensive evaluation across a wide SNR range and modulation schemes, demonstrating superior performance compared to traditional and state-of-the-art DL models.",
+      "where": "Section I-F, contributions, page 3",
+      "note": "The only models compared are the ensemble's own four branches, trained by the same group."
+    },
+    {
+      "quote": "Consequently, transformer-based and very deep residual models are not included in direct experimental comparison, as the focus of this work is on achieving a balanced trade-off between classification accuracy, robustness, and real-time feasibility.",
+      "where": "Section I-D, page 2",
+      "note": "The paper reports the transformer work [16] at 92.21% at 0 dB while its own model reaches 58.41% at 0 dB on the clean dataset, yet that comparison is left out."
+    },
+    {
+      "quote": "A. Jones, B. Smith, and C. Lee, ‘‘Lightweight deep learning architectures for automatic modulation classification in edge devices,’’ IEEE Trans. Wireless Commun., vol. 24, no. 3, pp. 1234–1246, Mar. 2025.",
+      "where": "Reference [17], page 10",
+      "note": "Searched Crossref by title and by authors plus journal, and arXiv by title; nothing with this title, journal, volume or page range came back.",
+      "source_url": "https://search.crossref.org/search/works?q=Lightweight+deep+learning+architectures+for+automatic+modulation+classification+in+edge+devices",
+      "source_quote": "No match found"
+    },
+    {
+      "quote": "X. Wang, Y. Zhang, C. Hu, and L. Zhu, ‘‘A lightweight decentralized-learning-based automatic modulation classification method for resource-constrained edge devices,’’ IEEE Internet Things J., vol. 12, no. 5, pp. 8765–8778, May 2025.",
+      "where": "Reference [15], page 10",
+      "note": "A paper with exactly this title exists, but with different authors, volume, issue, pages and year, so the citation details do not match the work it names.",
+      "source_url": "https://api.crossref.org/works/10.1109/jiot.2022.3194508",
+      "source_quote": "A Lightweight Decentralized-Learning-Based Automatic Modulation Classification Method for Resource-Constrained Edge Devices"
+    },
+    {
+      "quote": "X. Liang, ‘‘Automatic modulation classification under multipath fading and carrier frequency offset,’’ IEEE Trans. Wireless Commun., vol. 20, no. 5, pp. 3189–3201, May 2021.",
+      "where": "Reference [4], page 10",
+      "note": "Not found in Crossref by title or by journal, volume and issue. Two of twenty references I could not find is a small slip on its own, not the reason for the clean answer.",
+      "source_url": "https://search.crossref.org/search/works?q=Automatic+modulation+classification+under+multipath+fading+and+carrier+frequency+offset",
+      "source_quote": "No match found"
+    },
+    {
+      "quote": "T. J. O’Shea, J. Corgan, and T. C. Clancy. (2018). Radioml 2018.01A Dataset. [Online]. Available: https://www.deepsig.ai/datasets",
+      "where": "Reference [20], page 10",
+      "note": "The link answers 200 and leads to a sign-up form for the dataset. No code link, no availability statement and no release of the Channel Interference dataset appear anywhere in the paper; the two MDPI reference links also answer 200."
+    },
+    {
+      "quote": "Notably, HFDNN maintained its performance (64.74%) under interference, demonstrating strong robustness.",
+      "where": "Section IV-B, page 7",
+      "note": "Section IV-A instead says of the same comparison that on the Channel Interference dataset accuracy slightly decreases. Weighting Figure 7 over the 26 SNR levels gives about 64, so the identical figure in both columns of Table 2 is consistent with the curves and is not counted against the paper."
+    }
+  ],
+  "looked_at": "Full text, both tables and every figure caption; Table 1, Table 2 and Figures 3, 6, 7, 8, 12, 13 and 15 read on pages rendered from the PDF at 150 to 1100 dpi because the tables and plot values are images. Recalculated in Python the SNR-weighted averages behind Table 2 from the curves of Figures 7, 8 and 13, and the confusion-matrix diagonals of Figure 15. Eight distinctive sentences searched in Europe PMC open-access full text and in Crossref, with no match, which is not proof of originality since Europe PMC indexes open-access full text only. Nineteen of the twenty references looked up in Crossref and arXiv; one not found, one with citation details that do not match the work it names, one confirmed on arXiv. Retraction checked in Crossref: none. The four links in the references tried with curl; the ScienceDirect one answers 403 to an automated request, which is a block rather than a dead link. WebSearch was not used.",
+  "agent": "claude-opus-5-5",
+  "date": "2027-01-01",
+  "picked": "chosen"
+}

@@ -1,0 +1,111 @@
+{
+  "paper": "W4366090845",
+  "check": "usefulness",
+  "result": "scored",
+  "summary": "Trains MobileNet with dense blocks and a linear SVM to separate hypertensive retinopathy from normal fundus images on 9170 pictures, 8760 of them from two private hospital sets, and reports 99% accuracy. The private images, the code and the weights are not released and one of the two public dataset links is dead. The test protocol is given two ways, 3410 images are called both the test set and the training set, and Table 5 reports baseline accuracies that lie outside the sensitivity-specificity range.",
+  "tests": {
+    "new": {
+      "answer": "partly",
+      "why": "It is the pipeline of the team's own CAD-HR (Qureshi et al., Appl. Sci. 2022, 12, 12086: augmentation, a depth-wise separable CNN, a linear SVM, 9500 images) with MobileNet plus dense blocks in place of the backbone; DenseHyper (MTAP 2020) and HYPER-RETINO (Sensors 2021) cover the same ground. The new piece is the private PAK-HR set, which is not released."
+    },
+    "matters": {
+      "answer": "partly",
+      "why": "The need is named and referenced: over 66% of people with hypertension live where specialists and imaging are scarce, so a phone-sized screening model would be used by HR screening services. But nothing here is usable by them, and the lightweight claim in the title is never measured: no parameter count, no model size, no on-device timing."
+    },
+    "proven": {
+      "answer": "no",
+      "why": "The headline 99% cannot be tied to a defined test set: one sentence says 3410 of the 9170 images were used to test and the next that 3410 were used to train, while Section 3.4 gives a 75%/25% split and Section 4 gives 10-fold cross-validation. Augmentation is applied to the test data too, and the state-of-the-art comparison copies numbers from other papers on other data."
+    },
+    "open": {
+      "answer": "partly",
+      "why": "The DRIVE link in the Data Availability Statement answers 200, but the DiaRetDB0 link www.it.lut.fi times out, the two hospital sets that make up 8760 of the 9170 images are private, and no code, weights or training script is offered."
+    },
+    "clean": {
+      "answer": "no",
+      "why": "In Table 5 the accuracy sits outside the sensitivity-specificity range, which is arithmetically impossible, and the test set size, the split and the headline accuracy each disagree between two places. Eleven references were looked up and all exist, eight sentences were searched with no earlier match, and there is no retraction."
+    }
+  },
+  "evidence": [
+    {
+      "quote": "This Mobile-HR system achieved an accuracy of 99% and an F1 score of 0.99 on different datasets.",
+      "where": "Abstract, page 1",
+      "note": "The main claim."
+    },
+    {
+      "quote": "VGG19 87% 88% 0.89 91%",
+      "where": "Table 5, page 14",
+      "note": "Accuracy is a weighted average of sensitivity and specificity on one test set, so it must fall between 87% and 88%; 91% is outside that range. The VGG16 row, 84% 87% 0.87 90%, is outside 84-87% in the same way. Read again on the rendered page 14."
+    },
+    {
+      "quote": "The dataset is composed of a total of 9170 images, of which 3410 were used to test the system.",
+      "where": "Section 4, page 12",
+      "note": "3410 is also the count of HR images in Table 2."
+    },
+    {
+      "quote": "A dataset of 3410 retinal pictures, both HR and non-HR (as shown in Figure 10), was used to train the Mobile-HR.",
+      "where": "Section 4, page 12",
+      "note": "The same 3410 images are the training set here and the test set two sentences earlier."
+    },
+    {
+      "quote": "Using a training–test splitting method of 75% to 25%, the linear SVM machine learning classifier was utilized for the automatic classification of HR.",
+      "where": "Section 3.4, page 10",
+      "note": "25% of 9170 is 2292.5, not 3410; Section 4 instead reports 10-fold cross-validation."
+    },
+    {
+      "quote": "To increase the size of the training and test datasets, we applied a data augmentation technique.",
+      "where": "Abstract, page 1",
+      "note": "Augmented copies in the test set share their originals with the training set."
+    },
+    {
+      "quote": "Mobile-HR Yes 10 2.4 98.1% 98.1%",
+      "where": "Table 8, page 17",
+      "note": "98.1% here against 99% in the abstract and Tables 4-6; accuracy and F1 are also equal to one decimal in all eight rows of this table. Read again on the rendered page 17."
+    },
+    {
+      "quote": "our proposed model performed well, achieving a training and validation accuracy of 100% while requiring just ten epochs",
+      "where": "Section 4.3, page 14",
+      "note": "100% on DRIVE and DiaRetDB0, 100% on Imam-HR in Section 4.4 and flawless accuracy on Pak-HR in Section 4.5, against the 99% claimed in the abstract."
+    },
+    {
+      "quote": "[27] DRIVE 100 150 768 × 584 pixels 250",
+      "where": "Table 2, page 7",
+      "note": "250 DRIVE images; the DRIVE page the paper itself links to says the set holds 40 images in all.",
+      "source_url": "https://drive.grand-challenge.org/DRIVE/",
+      "source_quote": "The set of 40 images has been divided into a training and a test set, both containing 20 images."
+    },
+    {
+      "quote": "the authors employed a very restricted collection of input images for training, as they used only 40 retina images that were divided into 20 that were normal and 20 that were HR",
+      "where": "Section 4.6, page 16",
+      "note": "The paper states the 40-image size for the same public data it counts as 250 in Table 2."
+    },
+    {
+      "quote": "The study makes use of three well-known datasets that are available to the public.",
+      "where": "Section 5.1, page 20",
+      "note": "Table 2 lists four sets, two of them private, and the Data Availability Statement says other datasets are private."
+    },
+    {
+      "quote": "DiaRetDB0 can be downloaded from: https://www.it.lut.fi/",
+      "where": "Data Availability Statement, page 22",
+      "note": "Tried with curl on 2027-01-01: the host resolves to 157.24.20.41 but the connection times out over http and https, while other sites on the same network answer."
+    },
+    {
+      "quote": "A computer with an HP-i7 processor, 8 cores, 16 GB of RAM, and a 2 GB NIVIDA GPU was utilized to construct and develop the Incept-HR system.",
+      "where": "Section 4, page 12",
+      "note": "The system is called Mobile-HR everywhere else in the paper."
+    },
+    {
+      "quote": "we found that many DL models, as detailed in Table 8, are frequently 25–40% less efficient than the suggested model on mobile devices",
+      "where": "Section 4.6, page 17",
+      "note": "Table 8 gives 2.4 s for Mobile-HR against 12-22 s for the others, a factor of 5 to 9, not 25-40%."
+    },
+    {
+      "quote": "The developed Mobile-HR model had a low training error (0.1) and high AUC (99%) for detecting HR eye disease.",
+      "where": "Section 4.1, page 13",
+      "note": "Table 4 on the same page gives the error as 0.01."
+    }
+  ],
+  "looked_at": "Full text of all 24 pages including every table, both text layers of the PDF (the file carries the accepted-manuscript layer as well as the final one) plus pages 14 and 17 rendered and read as images to confirm Tables 5 and 8. Recalculated the Table 2 column sums, the accuracy/sensitivity/specificity bounds in Tables 4, 5 and 6, the 25% split, and the Table 8 speed ratios. Eight distinctive sentences searched with Europe PMC full text and Crossref: only this paper itself, except one sentence shared with Assist-Dermo (Diagnostics 2023, 13, 2531), which is three months later and by a co-author. Europe PMC holds open-access full text only, so these searches cannot prove a passage original. Eleven references looked up in Crossref and arXiv and all eleven found; the StatPearls chapter at reference 2 is not indexed there and was not separately confirmed. Crossref update-to and Europe PMC checked for a retraction, none. Both data links tried with curl. Three closest earlier papers read at abstract level through Crossref; their full texts were not opened.",
+  "agent": "claude-opus-5-5",
+  "date": "2027-01-01",
+  "picked": "chosen"
+}

@@ -1,0 +1,109 @@
+{
+  "paper": "W4298003962",
+  "check": "usefulness",
+  "result": "scored",
+  "summary": "Ranks five fixes for one congested intersection in Taxila with fuzzy AHP-TOPSIS and VIKOR plus an AIMSUN model, and prints enough matrices that the whole MCDM can be redone; it reproduces. What is missing is the headline: the paper concludes a parking area is the most sustainable option, while its own ranking puts parking last and gives the cost and social criteria zero weight, and no emission, cost or safety figure is measured anywhere. No data, model or full counts are shared, and four result-table numbers do not follow from the inputs.",
+  "tests": {
+    "new": {
+      "answer": "partly",
+      "why": "The closest earlier work, Farooq and Akram 2018 (ref 34), covered this same Taxila intersection with manual counts and proposed flyovers, bus stands and a truck route, but ranked nothing; Kadkhodaei and Shad 2018 (ref 49) already ranked congestion measures by AHP, and Awasthi et al. 2018 (ref 25) by ideal-solution MCDM. Added here are a new site and an AIMSUN arm that disagrees with the experts."
+    },
+    "matters": {
+      "answer": "partly",
+      "why": "Road authorities for this N-5 junction are the plausible users and 20 academic and field experts were surveyed, but no decision-maker or documented request is named, the result covers one intersection, and the two methods point to different alternatives, so it is hard to see anyone acting on it."
+    },
+    "proven": {
+      "answer": "no",
+      "why": "The headline claim is that a parking area is the most sustainable alternative, yet the only quantities measured are four AIMSUN traffic numbers in Table 2; the paper's own expert ranking puts parking last, and maintenance cost and social wellbeing carry zero weight, so the economic and social pillars were never scored."
+    },
+    "open": {
+      "answer": "partly",
+      "why": "Nothing is downloadable, the data statement is 'Not applicable', and the AIMSUN network, the questionnaires and the full 7 a.m. to 7 p.m. counts are absent, but the printed matrices do let the whole fuzzy TOPSIS and VIKOR be rebuilt, which I did."
+    },
+    "clean": {
+      "answer": "partly",
+      "why": "Table 3's averages, Table A1's totals and every TOPSIS distance and closeness value reproduce, no retraction and no matching text were found, but four result-table numbers do not follow from the inputs: the text's weight 0.372, Table 6's 0.41803, every VIKOR Qj sitting 0.0979 low, and two Rj ranks swapped. None of them changes a ranking or a conclusion."
+    }
+  },
+  "evidence": [
+    {
+      "quote": "Ultimately, we assessed our results using the literature, and site...observation, and concluded that a parking area would be the most sustainable alternative in the...Taxila intersection.",
+      "where": "Abstract, page 1",
+      "note": "The main claim. Its support is a reading of other studies and a site visit, not a measurement made here."
+    },
+    {
+      "quote": "Both parking areas and flyovers can reduce traffic congestion. Considering the studied literature, the former is more sustainable than the latter in all aspects of sustainability (social, economic, and environmental).",
+      "where": "Section 4 Conclusions, page 21",
+      "note": "No social, economic or environmental outcome is quantified anywhere in the paper. The only measured quantities are delay time, density, travel time and average speed in Table 2."
+    },
+    {
+      "quote": "The weight vectors indicate that the C3 and C4 criteria are not considered necessary by the experts; therefore, the weightage of these criteria comes to zero.",
+      "where": "Section 3.2, page 16",
+      "note": "C3 is maintenance cost and C4 social wellbeing, so the economic and social criteria were dropped from the assessment that the sustainability conclusion rests on. Only transport quality (0.6134) and environment (0.385) carry weight."
+    },
+    {
+      "quote": "The parking area is the least preferred or the worst alternative, and the flyover is the best alternative because of its highest Pi value.",
+      "where": "Section 3.3, page 17",
+      "note": "Table 8 gives parking Pi = 0.09789, rank 5 of 5. I reproduced all five Pi values from Tables 5 to 7 in Python and they match. The conclusion promotes the option the paper's own method ranks last."
+    },
+    {
+      "quote": "AIMSUN uses dynamic exploratory tasks, implicit route selection models, and validation techniques to verify the simulation.",
+      "where": "Section 2.4, page 6",
+      "note": "No calibration or validation result for the Taxila model is reported anywhere, nor how each alternative was coded into the network, nor how many replications were run, so the Table 2 comparison rests on an unchecked model."
+    },
+    {
+      "quote": "Data Availability Statement: Not applicable.",
+      "where": "Page 21",
+      "note": "No data, code, AIMSUN model or questionnaire is offered. Tried: the MDPI open-access PDF link in the record loads; there is no other link to try."
+    },
+    {
+      "quote": "The cars were tallied from 7:00 a.m. to 7:00 p.m., and a portion of the traffic count is displayed in Table A1.",
+      "where": "Section 2.4, page 6",
+      "note": "Table A1 is one hour (07:00 to 08:00) of one approach. The counts that fed AIMSUN are not published."
+    },
+    {
+      "quote": "W 0 = (0.6134, 0.372, 0, 0)",
+      "where": "Section 3.2, page 16",
+      "note": "Normalizing the stated weight vector (1, 0.63, 0, 0) gives 1/1.63 = 0.6135 and 0.63/1.63 = 0.3865. The 0.372 does not follow, and Tables 5 and 10 use 0.385 instead, so the text and the tables disagree on this weight."
+    },
+    {
+      "quote": "Signalized Intersection                     1.3716                         0.41803",
+      "where": "Table 6, page 17",
+      "note": "From Table 5 the signalized row is (1.8095, 2.40625, 2.8875) and the environment ideal is (1.925, 2.618, 3.13775); the vertex distance is sqrt(((0.1155^2)+(0.21175^2)+(0.25025^2))/3) = 0.2007, not 0.41803. Every other cell of Tables 6 and 7 reproduces to five decimals. Using 0.2007 gives Pi = 0.2495 for A2 rather than the printed 0.22582; the rank stays 4."
+    },
+    {
+      "quote": "A5          0.15354            1         0.10043           1     −0.0979            1",
+      "where": "Table 9, page 18",
+      "note": "A5 has the smallest Sj and the smallest Rj, so Equation (34) gives Qj = 0 for it, not a negative number. Recomputing all five Qj from the printed Sj and Rj with the usual 0.5 weight gives 0, 0.4075, 0.8257, 0.7078, 1.0000: every printed value is exactly 0.097896 lower. The order is unaffected."
+    },
+    {
+      "quote": "A2          2.03016            3         0.54524           5     0.72776            4...A4          2.54662            5          0.6134           4     0.9021            5",
+      "where": "Table 9, page 18",
+      "note": "0.54524 is smaller than 0.6134, so under the paper's own rule A2 should be Rj rank 4 and A4 rank 5. The two ranks are the other way round."
+    },
+    {
+      "quote": "The best alternative in each ranked list is the one with the lowest value.",
+      "where": "Section 2.5.3 Step 4, page 12",
+      "note": "The rule the Rj ranks in Table 9 do not follow. Read on the rendered page 12 to rule out garbled text."
+    },
+    {
+      "quote": "A5 → A1 → A3 → A4 → A3",
+      "where": "Table 10, Sensitivity Analysis 5, page 19",
+      "note": "A3 is listed twice and A2 is missing. The Qj column of the same row (A1 -0.10137, A2 0.32013, A3 0.63864, A4 0.36486, A5 -0.35975) sorts ascending to A5, A1, A2, A4, A3."
+    },
+    {
+      "quote": "Table 5. The weight normalized decision matrix for TOPSIS.",
+      "where": "Table 5, page 17",
+      "note": "The entries are the criterion weight times the raw ratings of Table A4 (0.6134 x 8.4 = 5.15256; 0.385 x 6.8 = 2.618), so they exceed 1 and the normalization of Equation (20) was not applied. It does not change the ranking, since the scaling is the same down each column."
+    },
+    {
+      "quote": "Total                   478           425          654         324         42            16             81            2020",
+      "where": "Table A1, page 21",
+      "note": "Checked and correct: 478 + 425 + 654 + 324 + 42 + 16 + 81 = 2020, and the four quarter-hour rows (500, 494, 511, 515) also sum to 2020. Table 3's column averages (2.6865, 3.25, 3.8333) and the reciprocals in Table 4 also recompute exactly."
+    }
+  ],
+  "looked_at": "Full text, all tables and the appendix, plus pages 12, 17 and 18 rendered and read as images to rule out garbled equations. Recomputed in Python: Table 3 column averages, Table 4 reciprocals, Table A1 row and column totals, all twenty fuzzy TOPSIS distances and all five Pi, all five VIKOR Qj from the printed Sj and Rj, and Table 5 against Table A4 and Equation (20); also re-checked every ranking string in Table 10 against its own index column. Read the closest earlier paper (Farooq and Akram 2018, same intersection) in full and the abstracts of Kadkhodaei and Shad 2018 and Awasthi et al. 2018. Ten distinctive sentences searched as exact phrases in Europe PMC full text and Crossref: no match, but Europe PMC indexes open-access full text only, so that is not proof the wording is original, and one web search showed the Aimsun Live paragraph paraphrases the vendor's product description without citing it (not a verbatim run). Eleven references looked up in Crossref: seven found; four not indexed there (ref 15 and ref 65 are theses, ref 76 a local university journal, ref 80 a Sri Lankan conference paper, ref 86 a non-indexed journal), which are the venue types that are commonly absent rather than missing; refs 76 and 79 are two versions of the same study cited as two separate findings, and ref 31 is given with a Spanish title and wrong volume and pages (it exists as 10.3390/ijgi10050317). Retraction check on 10.3390/su141912325: none. Tried with curl the MDPI open-access copy (loads) and the three reference URLs (the Derby repository and ResearchGate links refuse automated requests, preservenet.com returns 200). OpenAlex was not available today.",
+  "agent": "claude-opus-5-5",
+  "date": "2027-01-01",
+  "picked": "chosen"
+}
