@@ -1,0 +1,106 @@
+{
+  "paper": "W1985345169",
+  "check": "usefulness",
+  "result": "scored",
+  "summary": "Writes down an optimal control problem for a four-compartment giving up smoking model with an education and a treatment control, and derives the optimality system with the Pontryagin maximum principle. The numerical demonstration does not follow from what is printed: Figures 1 and 3 start at 68 and 30 where the text sets P(0) = 153 and S(0) = 79, and re-running system (1) with Table 1 gives L = 1.1 and S = 55.8 at day 30 against the reported 39.3 and 19. Equations (21) and (22) also disagree with (23) and with Appendix B.",
+  "tests": {
+    "new": {
+      "answer": "partly",
+      "why": "The closest earlier work is the author's own PLSQ model in reference 13 (reused here), Castillo-Garsow et al. 2000 on tobacco use, recovery and relapse, and Sharomi and Gumel 2008; the control machinery follows Zaman, Kang and Jung 2008. Adding a quit-to-potential term and an optimality system for a smoking model tells you something, but method and outcome are standard."
+    },
+    "matters": {
+      "answer": "partly",
+      "why": "The audience is other modellers: the paper names no tobacco-control programme, community or dataset of its own, and closes by hoping the approach 'will be applicable in other epidemic models'; the parameters are borrowed rather than fitted, so nobody would act differently on this result."
+    },
+    "proven": {
+      "answer": "no",
+      "why": "The abstract claims numerical results of a real epidemic showing applicability and efficiency, but no real epidemic data is used, the published adjoint system drops the term the gamma*S transfer into Q contributes to lambda'3, the transversality condition is stated for only three of the four adjoint variables, and Theorem 3's proof lists the Routh-Hurwitz conditions without checking any of them."
+    },
+    "open": {
+      "answer": "partly",
+      "why": "No data or code link appears anywhere in the paper; the model, Table 1 and the scheme (Runge-Kutta fourth order, time step 0.005, 30 days) are printed, so it could be rebuilt with effort, but re-implementing exactly that did not reproduce the published figures."
+    },
+    "clean": {
+      "answer": "no",
+      "why": "Figures 1 and 3 start at 68 and 30 while the text sets P(0) = 153 and S(0) = 79; Table 1's gamma = 0.0013 gives 1/gamma = 769 days, not the 7300 days the text sets; b = 0.00091 is below mu = 0.0031, breaking the paper's own b >= d + mu assumption; and equations (21) and (22) contradict (23) and Appendix B. Twenty references were looked up and none proved missing; not retracted."
+    }
+  },
+  "evidence": [
+    {
+      "quote": "Finally numerical results of real epidemic are presented to show the applicability and efficiency of this approach.",
+      "where": "Abstract",
+      "note": "This is the main claim about the numerical part."
+    },
+    {
+      "quote": "We consider the real data used in [ 8 ] for the P (0) = 153, S (0) = 79, and assume that L (0) = 40. and Q (0) = 9.",
+      "where": "Section 3, after Table 1",
+      "note": "The published figures start elsewhere: Figure 1 begins at 68 potential smokers and Figure 3 at 30 persistent smokers, read on the figure images from PubMed Central. Only L(0) = 40 (Figure 2) and Q(0) = 9 (Figure 4) agree. Reference 8 is an SIR vaccination study, not smoking data."
+    },
+    {
+      "quote": "reaches its minimum number of occasional smokers L = 39.3 and L * = 39 at the end of the optimal campaign",
+      "where": "Section 3, Figure 2 description",
+      "note": "Integrating system (1) with Table 1 in Python (Runge-Kutta 4, step 0.005, 30 days) from the figure's own starting values P=68, L=40, S=30, Q=9 gives L = 1.13 and S = 55.78 at day 30, because dL/dt(0) = 40*(0.00014*68 - 0.0024*30 - 0.00355) = -2.64 and dS/dt(0) = 30*(0.0024*40 - 0.0098) = +2.59. The figures show L falling to 39.3 and S falling to 18.8."
+    },
+    {
+      "quote": "about S = 19 and S * = 16.8 persistent smokers population remains at the end of the optimal campaign",
+      "where": "Section 3, Figure 3 description",
+      "note": "Figure 3 runs from 30 down to about 18.8; with Table 1's beta 2 = 0.0024 and L near 40 the persistent class grows instead, reaching 55.8 by day 30."
+    },
+    {
+      "quote": "The potential smokers in the two systems ( 1 ) and ( 8 ) are almost the same in around days 1-10. After 10 days a slight increase appears in potential smokers population.",
+      "where": "Section 3, Figure 1 description",
+      "note": "Figure 1 falls monotonically from 68 to about 57.2 over the 30 days; there is no increase (read on the figure image from PubMed Central)."
+    },
+    {
+      "quote": "Hence, the value of 1/ γ is set to 7300 days.",
+      "where": "Section 3",
+      "note": "Table 1 gives the recovery rate as 0.0013, and 1/0.0013 = 769.2 days, about 2.1 years, not the 20 years the text asks for. 1/7300 = 0.000137."
+    },
+    {
+      "quote": "In our proposed model it is not biologically feasible if we consider b < d + μ , so we assume that b ⩾ d + μ .",
+      "where": "Section 2, before equation (4)",
+      "note": "Table 1 has b = 0.00091 and mu = 0.0031, so b is below mu alone, before any d is added; the simulation therefore runs outside the range the paper declares feasible."
+    },
+    {
+      "quote": "Here, we assume that d 4 ≤ d 1 ≤ d 2 ≤ d 3 .",
+      "where": "Section 3",
+      "note": "Table 1 has d1 = 0.00034 and d4 = 0.00061, so d4 > d1."
+    },
+    {
+      "quote": "(21) u 1 ∗ ( t ) = max { min { ( λ 1 ( t ) − λ 3 ( t ) ) L ( t ) ξ 1 , ω 1 } , 0 } , (22) u 2 ∗ ( t ) = max { min { ( λ 2 ( t ) − λ 3 ( t ) ) S ( t ) ξ 2 , ω 2 } , 0 } .",
+      "where": "Theorem 5, equations (21) and (22)",
+      "note": "The paper's own proof gives different formulas: Appendix B, equations (B.4) and (B.6), have (lambda2 - lambda4)L/xi1 and (lambda3 - lambda4)S/xi2, and equations (23) and (24) substitute those same two. The differences (lambda2 - lambda4) and (lambda3 - lambda4) are also what the adjoint equations (19) carry. These are the paper's central result, the characterisation of the optimal control."
+    },
+    {
+      "quote": "λ ′ 3 ( t ) = β 2 ( λ 2 ( t ) − λ 3 ( t ) ) L ∗ ( t ) + λ 3 ( t ) ( γ + d 3 + μ ) + ( λ 3 ( t ) − λ 4 ( t ) ) u 2 ( t ) − α 2 ,",
+      "where": "Theorem 5, equation (19), repeated as (B.1)",
+      "note": "In system (8) the quit class gains (gamma + u2)S, so differentiating H with respect to S contributes -lambda4*(gamma + u2). The control part (lambda3 - lambda4)u2 is present but the gamma part is not: a term -gamma*lambda4(t) is absent. The same line appears in Appendix B."
+    },
+    {
+      "quote": "H ( P , L , S , Q , u 1 , u 2 , λ 1 , λ 2 , λ 3 , λ 4 ) = Ł ( L , S , u 1 , u 2 ) + λ 1 ( t ) g 1 ( t ) + λ 2 ( t ) g 2 ( t ) + λ 3 ( t ) g 3 ( t ) ,",
+      "where": "Section 2, equation (15)",
+      "note": "Four adjoint variables are listed as arguments but only three state equations are paired with them; the same three-term form is repeated in (24). Equation (20) then sets the transversality condition for i = 1, 2, 3 only, while Section 3 solves for lambda i, i = 1, 2, 3, 4."
+    },
+    {
+      "quote": "By Routh-Hurwitz conditions the equilibrium state is asymptotically stable if a 1 > 0, a 3 > 0, a 4 > 0 and a 1 a 2 a 3 > a 3 2 + a 1 2 a 4 . Thus it follows that the unique positive equilibrium E ⋆ of the giving up smoking model, which exists if K > 1, is always locally asymptotically stable.",
+      "where": "Appendix A, proof of Theorem 3",
+      "note": "None of the four conditions is checked against the coefficients in (A.4), and (A.4) uses a symbol B C that is never defined, while (A.2) defines B P twice and never defines B L."
+    },
+    {
+      "quote": "we hope that the approach introduced in this paper will be applicable in other epidemic models beyond the giving up smoking model",
+      "where": "Section 4, Conclusion",
+      "note": "The only audience the paper names for its result is other modellers."
+    },
+    {
+      "quote": "A major difficulty in applying control theoretic methods to practical epidemiology problems is the commonly made assumption that one has total knowledge of the state of the epidemics",
+      "where": "Section 1, Introduction",
+      "source_url": "https://www.ebi.ac.uk/europepmc/webservices/rest/search?format=json&pageSize=6&query=%22A%20major%20difficulty%20in%20applying%20control%20theoretic%20methods%20to%20practical%20epidemiology%20problems%22",
+      "source_quote": "No match found",
+      "note": "One of eight sentences searched in Europe PMC open-access full text and Crossref; each returned only this paper."
+    }
+  ],
+  "looked_at": "Full text from the PubMed Central JATS record (the downloaded PDF was a challenge page, so the publisher copy was unreadable), including both appendices, Table 1 and all 20 references, plus all four published figure images downloaded and read. Re-integrated system (1) with Table 1 in Python (Runge-Kutta 4, step 0.005, 30 days) from both the stated and the figure initial values, and re-derived the Hamiltonian, the adjoint system and the control characterisation by hand. Eight distinctive sentences searched with Europe PMC full text and Crossref: only this paper came back, but Europe PMC indexes open-access full text only and references 8 and 15 are not open, so that check is weak and no conclusion about matching text is drawn from it. Fifteen references looked up in Crossref: 2, 3, 4, 6, 7, 12, 14, 15 and 18 resolve, while 1, 5, 9, 11, 13, 16 and 17 sit in venues Crossref does not index (Electronic Journal of Differential Equations, Houston Journal of Mathematics, a Cornell technical report, Bulletin of the Malaysian Mathematical Sciences Society, two books) and were not machine-confirmed, which is not counted against the paper. Both reference URLs (references 19 and 20) still answer. Crossref update-to and Europe PMC show no retraction. Three searches for the closest earlier work on optimal control of smoking models; no WebSearch calls were used.",
+  "agent": "claude-opus-5-5",
+  "date": "2027-01-01",
+  "picked": "chosen"
+}

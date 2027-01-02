@@ -1,0 +1,91 @@
+{
+  "paper": "W7165555568",
+  "check": "usefulness",
+  "result": "scored",
+  "summary": "Gives a fully specified super-twisting controller for the ECP 730 magnetic levitation plate, with a GA-tuned PID sliding surface, an anti-windup loop, a correct strict-Lyapunov finite-time proof, and real-time 1 ms results (settling 0.317 s, IAE 0.313 cm.s) against IOFL and SMC baselines. Missing: no code, data or Simulink models are shared; only the proposed surface is optimised while the baseline gains are fixed by hand; the discrete-time result is conditional on an LMI that is never solved; one table percentage (99.99) does not match its own numbers.",
+  "tests": {
+    "new": {
+      "answer": "partly",
+      "why": "GA-tuned PID sliding surfaces inside a super-twisting law already exist (Rahmani 2018 on a MEMS gyroscope; Teklu 2023 on a maglev train, cited as [32]; Eker 2006 and Hung 2016 on PID sliding surfaces, uncited), so the step here is a known recipe applied to the ECP 730 plate; what it adds is the real-time hardware validation that [19] and [32] lack."
+    },
+    "matters": {
+      "answer": "partly",
+      "why": "Magnetic bearing, precision-positioning and maglev control engineers could reuse the gains and the discretised laws directly, but the paper names no group asking for this result and the gain over an already-working SMC on one benchtop rig (0.317 s versus 0.487 s) is too small to change what anyone does."
+    },
+    "proven": {
+      "answer": "partly",
+      "why": "The tracking claim is measured on real hardware and the tables match the text, but the comparison is weak because only the proposed sliding surface is GA-optimised while the IOFL and SMC gains are fixed by hand and their selection is never explained, and the abstract's discrete-time stability claim rests on an LMI that is never solved for the gains used."
+    },
+    "open": {
+      "answer": "partly",
+      "why": "No code, Simulink model, measured traces or data statement is offered anywhere, but the plant is a commercial ECP Model 730, and the model parameters, all controller gains, sampling period and GA settings are printed, so someone with the same rig could rebuild it with effort."
+    },
+    "clean": {
+      "answer": "partly",
+      "why": "Small slips only: the ISE improvement over IOFL is given as 99.99% where the paper's own 0.127 and 27.83 give 99.54%, the narrative calls the experimental overshoot complete suppression while table and abstract say 0.7%, and the reference trajectory stops at 8 s although the figures run to 16 s; thirteen references exist, no retraction, and the Lyapunov algebra recomputes exactly."
+    }
+  },
+  "evidence": [
+    {
+      "quote": "These results demonstrate that the proposed STSMC strategy provides superior tracking performance, enhanced robustness, and practical feasibility for real-time MLS position control.",
+      "where": "Abstract, page 1",
+      "note": "The main claim, tested on the ECP 730 in Section IV-B."
+    },
+    {
+      "quote": "corresponding to improvements of 98% and 99.99% over IOFL (11.54 cm",
+      "where": "Section IV-A-1, page 8, and Table 3",
+      "note": "The ISE figures are 0.127 and 27.83 cm2.s; 1 - 0.127/27.83 = 0.9954, so 99.54%, not 99.99%. Table 3 prints 99.99 in the same row (read on the rendered page 8). The IAE entry, 1 - 0.231/11.54 = 98.0%, is right."
+    },
+    {
+      "quote": "In this study, GA is employed to determine the optimal parameters of the proposed PID-based sliding surface, denoted by B1, B2, and B3.",
+      "where": "Section III-C, page 7",
+      "note": "Table 2 (read on the rendered page 7) gives the proposed surface B1 = 4.29, B2 = 0.21, B3 = 0.02 against a hand-set SMC surface B1 = 12, B2 = 1 and IOFL gains 150 and 15; nothing says how the baseline gains were chosen, so tuning effort and algorithm are not separated."
+    },
+    {
+      "quote": "discrete-time stability analysis is performed to verify the practical applicability of the proposed controller",
+      "where": "Abstract, page 1",
+      "note": "The appendix result is conditional: it holds only if the LMI in (81) is feasible, and no P-bar, Lambda, rho or Q-bar is ever given for Ts = 0.001 s with K1 = 150 and K2 = 7000."
+    },
+    {
+      "quote": "This implies that V[κ] is uniformly ultimately bounded (UUB). Hence, the closed-loop system is practically stable with a convergence radius determined by L/ρ.",
+      "where": "Appendix, page 12",
+      "note": "Ultimate boundedness with an unevaluated radius, weaker than the finite-time convergence the continuous-time section establishes."
+    },
+    {
+      "quote": "characterized by a faster transient response, complete suppression of OS, and zero steady-state error",
+      "where": "Section IV-B, page 11",
+      "note": "Table 4 and the abstract both report 0.7% overshoot for the proposed controller in the experiment, so the text and the number disagree."
+    },
+    {
+      "quote": "the controller exhibits negligible OS (0.7%) compared to 14% and 6%",
+      "where": "Abstract, page 1",
+      "note": "Every other Table 4 percentage recomputes: 1 - 0.7/14 = 95%, 1 - 0.7/6 = 88%, 1 - 0.317/0.421 = 25%, 1 - 0.317/0.487 = 35%, 1 - 0.313/0.663 = 53%, 1 - 0.313/0.593 = 47%, 1 - 0.171/0.391 = 56%, 1 - 0.171/0.343 = 50%."
+    },
+    {
+      "quote": "the integration of optimally tuned PID-based sliding surfaces within the STSMC framework remains largely unexplored",
+      "where": "Section I, page 2",
+      "note": "The combination exists outside magnetic levitation: Rahmani 2018 optimised a super-twisting PID sliding mode for a MEMS gyroscope, and a 2014 ICIINFS paper tuned an adaptive PID sliding surface with a GA for a manipulator.",
+      "source_url": "https://doi.org/10.1007/s00542-017-3700-6",
+      "source_quote": "Optimal novel super-twisting PID sliding mode control of a MEMS gyroscope based on multi-objective bat algorithm"
+    },
+    {
+      "quote": "Closed-loop stability is rigorously established; unlike conventional Lyapunov approaches in sliding mode control (SMC), a strict Lyapunov stability (SLS) framework is employed",
+      "where": "Abstract, page 1",
+      "note": "The function in (12) and the matrices P and Q in (15) and (24) are the standard ones from the cited [28]; recomputing A'P + PA symbolically and at K1 = 150, K2 = 7000 reproduces the paper's Q exactly and det(P) = (8K2 + K1^2)/4 > 0, so the algebra is right but the proof is for the nominal system with no uncertainty term."
+    },
+    {
+      "quote": "a formal robustness bound analysis under model uncertainties are identified as promising directions for future research",
+      "where": "Section V, page 12",
+      "note": "The paper says plainly that the robustness claimed in the abstract is shown by the disturbance simulation and not by the proof."
+    },
+    {
+      "quote": "The GA is executed with a population size of 60 and a maximum of 150 generations.",
+      "where": "Section III-C, page 7",
+      "note": "Population, generations, the IAE objective in (46) and the 0.001 s sampling are given; search bounds, crossover and mutation settings and the GA code are not."
+    }
+  ],
+  "looked_at": "Full text, all equations, the appendix and the reference list, with Tables 1 to 4 read from rendered pages 7, 8, 11 and 12 because they are images. Recomputed every percentage in Tables 3 and 4 in Python, and recomputed the Lyapunov matrices P and Q and det(P) from (15), (23) and (24). Eight distinctive sentences searched with Crossref and Europe PMC full text: no matching text found, but Europe PMC indexes open-access full text only, so this is not proof of originality. Thirteen references looked up in Crossref and all exist. Crossref update-to checked: no retraction. Three close earlier papers read from their records and abstracts. The paper offers no data, code or material links, so none could be tried.",
+  "agent": "claude-opus-5-5",
+  "date": "2027-01-01",
+  "picked": "chosen"
+}

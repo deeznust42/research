@@ -1,0 +1,74 @@
+{
+  "paper": "W2784291237",
+  "check": "usefulness",
+  "result": "scored",
+  "summary": "An overview of UAV-aided communication (channel models, path planning, surveillance, IoT, disaster recovery) plus a simulated case study adding a UAV tier to a microwave + 28/73 GHz heterogeneous network, reporting about twice the system energy efficiency with UAVs. The numbers in the table and the figures agree. Three very close earlier magazine articles on drone-cells in multi-tier and public safety networks are not cited, coverage gain is claimed but never measured, and no equations, simulation parameters, data or code are given.",
+  "tests": {
+    "new": {
+      "answer": "partly",
+      "why": "Three very close earlier articles go uncited: Bor-Yaliniz and Yanikomeroglu on multi-tier drone-cells (ComMag 2016), Gomez et al. on aerial base stations for emergency communications (ComMag 2016) and Merwaday and Guvenc on UAV-assisted HetNets for public safety (2015); what is added is a UAV tier in a dual-band mmWave HetNet, a new combination with a predictable outcome."
+    },
+    "matters": {
+      "answer": "partly",
+      "why": "The named audience is 'network designers' choosing power control for public safety and 5G deployments, a real group whose need the cited disaster-recovery literature supports, but the result is a single unparameterised trend (energy efficiency peaks near 140 m and roughly doubles with UAVs) that nobody could apply to a deployment as given."
+    },
+    "proven": {
+      "answer": "partly",
+      "why": "The energy efficiency comparison with and without UAVs is actually simulated and Table I agrees with Fig. 5 at every target SINR, but the abstract also claims extended coverage, which is never measured, and the stated proportionality of optimal altitude to cos(theta) appears with no derivation, equation or figure anywhere in the article."
+    },
+    "open": {
+      "answer": "no",
+      "why": "There is no data, code or materials link anywhere in the article, and the case study is described with no equations, no system model parameters, no transmit powers, bandwidths or number of small cells, so the simulation behind Table I and Figs. 4 and 5 cannot be repeated from what is given."
+    },
+    "clean": {
+      "answer": "partly",
+      "why": "Main numbers hold: Table I matches Fig. 5 at every target SINR, benchmark 76.41 matches Fig. 4 at h = 140 m, '35% greater' recomputes to 34% and 'two times more' to 2.00-2.24. Twelve references exist, no retraction. Slips: the same quantity carries units 1000 times apart in Figs. 1 and 5, and one table entry is printed to four decimals."
+    }
+  },
+  "evidence": [
+    {
+      "quote": "We concluded that using UAVs in tandem with conventional cellular network infrastructure helps improve the system EE, while maintaining the quality-of-service (QoS) requirements for the users.",
+      "where": "Section VI Conclusion, page 5",
+      "note": "The main claim. It is supported by Table I and Figs. 4 and 5, which agree with each other."
+    },
+    {
+      "quote": "This study highlights the importance of incorporating the drones in the multi-tier heterogeneous network to extend the network coverage and capacity.",
+      "where": "Abstract, page 1",
+      "note": "Coverage is never measured. The results report system energy efficiency and system sum rate only; no coverage probability, coverage area or outage figure appears in the article."
+    },
+    {
+      "quote": "achievable system EE is two times more than the observed performance in the cellular networks without UAVs for all the considered three power allocation approaches",
+      "where": "Section V-D, page 5",
+      "note": "Recalculated from Table I at tau = 0 dB: 301.06 / 134.61 = 2.24, 171.35 / 85.59 = 2.00, 76.41 / 35.71 = 2.14. The claim holds for all three."
+    },
+    {
+      "quote": "technique offers a system EE which is 35% greater than to the case when the UAV is deployed at an altitude of 10 m",
+      "where": "Section V-D, page 5 (values read on the rendered Fig. 4, page 10)",
+      "note": "Read off Fig. 4: Approach 1 is about 142 b/J/Hz at h = 10 m and about 190 b/J/Hz at h = 140 m; 190 / 142 = 1.34, so 34%, matching the stated 35% within the reading error of the plot."
+    },
+    {
+      "quote": "This optimal altitude of a UAV is observed to be directly proportional to cos(θ), where θ denotes the UAV’s beamwidth angle, and inversely proportional to the cumulative additional losses experienced by the transmission due to both LoS and NLoS communication links.",
+      "where": "Section V-C, page 4",
+      "note": "No derivation, equation or plot of this relationship appears anywhere in the article; the paper contains no equations at all."
+    },
+    {
+      "quote": "The system performance has been evaluated in terms of system EE and system sum rate against parameters subject to the users’ minimum QoS requirements.",
+      "where": "Section V-D Performance Evaluation, page 4",
+      "note": "Evidence for the open answer. The only numerical settings stated anywhere are 50 ground users, h = 140 m, bands 28 and 73 GHz and the urban parameters of reference [5]; transmit powers, bandwidth, noise, number of small cells and user placement are absent, and no data or code link is given. The two links that exist were tried: the full text at eprints.lancs.ac.uk returns HTTP 200, the DOI resolves to the publisher page."
+    },
+    {
+      "quote": "System sum rate (kb/s/Hz)",
+      "where": "Fig. 5 right-hand axis, page 11 (read on the rendered page)",
+      "note": "Fig. 1 labels the same quantity 'System sum rate (bits/s/Hz)' with values up to 50 for a 50-user scenario, while Fig. 5 reads up to about 350 kb/s/Hz for 50 users, which would be about 7000 b/s/Hz per user. The two labels cannot both be right; the main energy efficiency result does not depend on this."
+    },
+    {
+      "quote": "119.2219",
+      "where": "Table I, row tau = 2.5 dB, column Approach 1 (no UAVs), page 7",
+      "note": "Printed to four decimals where all 41 other entries of Table I are to one or two decimals."
+    }
+  ],
+  "looked_at": "Full text of all 11 pages of the Lancaster eprints PDF, including Table I and all five figures read as rendered page images (pdftoppm) after pdftotext -layout and -raw. Recalculated the 'two times more' ratios from Table I, the 35% altitude gain from Fig. 4, and cross-checked Table I against Fig. 5 at every tau and against Fig. 4 at h = 140 m. Eight distinctive sentences searched with Crossref and Europe PMC full text, no matching text found; Europe PMC indexes open-access full text only, so this is not proof of originality, and no web search engine was used. Twelve of the fifteen references looked up in Crossref, all twelve found. Retraction checked in Crossref: none. Three closest earlier papers found and their abstracts read. Both available links tried with curl.",
+  "agent": "claude-opus-5-5",
+  "date": "2027-01-01",
+  "picked": "chosen"
+}

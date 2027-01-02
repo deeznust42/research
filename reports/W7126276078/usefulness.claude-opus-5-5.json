@@ -1,0 +1,97 @@
+{
+  "paper": "W7126276078",
+  "check": "usefulness",
+  "result": "scored",
+  "summary": "Gives five tables of detection, prediction, response and scalability numbers for an AI cyber defense framework, and those numbers are internally consistent: every F1-score matches its precision and recall, and each percentage difference in the text matches the tables. Little else is there to take. No dataset is named, no model, training setup or hardware is described, no data or code link appears, and the traditional-IDS baselines have no stated source. Sixteen works cited in the text, one of them eleven times, have no entry in the reference list.",
+  "tests": {
+    "new": {
+      "answer": "no",
+      "why": "The closest earlier work, cited by the paper itself, already does this: Vinayakumar et al. (2019) and Ferrag et al. (2020) compare classical and deep models on benchmark intrusion data, and Mohamed Shaffi et al. (2025) pair AI detection with automated response. The model ordering reported here is the predictable outcome, and no new method or dataset is added."
+    },
+    "matters": {
+      "answer": "partly",
+      "why": "Security operations teams and cybersecurity analysts are named as the people who would gain, and the workload argument for them is plausible, but no documented need is shown and the recommendations (invest in good datasets, keep humans in the loop, review response policies) would not change what any of them do."
+    },
+    "proven": {
+      "answer": "no",
+      "why": "The headline claims of 98.1% accuracy, an 18.4 second lead time and a drop from 42.6 to 6.8 seconds rest on an experiment whose datasets are never named and whose models are never specified, with no train/test protocol, no repetitions and no source for the signature-based and rule-based baselines, so the evidence cannot carry the claim."
+    },
+    "open": {
+      "answer": "no",
+      "why": "No dataset name, repository, code link, configuration or hyperparameter appears anywhere in the 34 pages, and the method description is too thin for anyone outside the group to rebuild the framework or repeat the measurements."
+    },
+    "clean": {
+      "answer": "no",
+      "why": "The arithmetic holds up, but sixteen in-text citations have no entry in the alphabetical reference list, including Sarfraz et al. (2025) cited eleven times and Raza et al. (2024) cited seven times; four further citations carry years that differ from their reference entries, one reference DOI resolves to an unrelated article, and one work is listed twice under two different years with the same DOI."
+    }
+  },
+  "evidence": [
+    {
+      "quote": "significantly outperformed traditional signature-based and rule-based systems, achieving a detection accuracy of 98.1% and substantially reducing false positive rates. Predictive analysis provided early warning lead times averaging 18.4 seconds",
+      "where": "Abstract, page 2",
+      "note": "The main claim of the paper."
+    },
+    {
+      "quote": "The research relied on publicly available, benchmark cybersecurity datasets which were acquired through credible repositories that are popular to academic studies.",
+      "where": "Research Methodology, Data Sources and Data set Preparation, page 14",
+      "note": "This is the whole description of the data. No dataset is named anywhere in the paper; searching the full text for NSL-KDD, CICIDS, UNSW or KDD returns nothing, and there is no data or code link, so neither the results nor the framework can be rebuilt."
+    },
+    {
+      "quote": "The smart cyber defense model was planned as a multi-layer architecture that comprises of data acquisition, threat detection, predictive analytics as well as automated answer layers.",
+      "where": "Research Methodology, System Modeling and Framework Architecture, page 13",
+      "note": "This four-layer detect/predict/respond description is the whole architecture. No layer interface, model size, feature set or hyperparameter is given, so nothing here goes beyond the framing already in Mohamed Shaffi et al. (2025), which the paper cites."
+    },
+    {
+      "quote": "It was also emphasized by researchers that conventional signature-based systems were not flexible, and thus they were not effective in countering new threats and insidious intrusions (Raza et al., 2024; Tanikonda et al., 2022).",
+      "where": "Introduction, page 3",
+      "note": "Raza et al., 2024 is cited 7 times and Tanikonda et al., 2022 three times; neither has an entry in the reference list. Fourteen more cited works are likewise absent: Sarfraz et al. 2025 (11 times), Rahmati 2025 (5), Clark 2025 (4), Alatawi and Albalawi 2025, Thomas and Rasel 2025, Radhi et al. 2025, Golec et al. 2025, Gautam 2025, Katos 2025, Rabiu et al. 2025, Hozouri et al. 2025, Aminanto and Kim 2024, Biggio and Roli 2023 and MDPI Electronics 2025.",
+      "source_url": "https://api.crossref.org/works?query.bibliographic=Sarfraz+2025+AI+cyber+defense",
+      "source_quote": "No match found"
+    },
+    {
+      "quote": "Sathik Raja, M. S. (2024). The rise of AI-driven network intrusion detection systems...Shone, N., Ngoc, T. N., Phai, V. D., & Shi, Q. (2018). A deep learning approach to network intrusion detection.",
+      "where": "References, pages 32-33",
+      "note": "The reference list runs alphabetically from Abdel-Basset to Zhang with no gap or cut page, so the missing entries are absent rather than lost: nothing stands between Sathik Raja and Shone where Sarfraz would fall, and nothing between Rathore and Sathik Raja where Raza, Radhi and Rahmati would fall."
+    },
+    {
+      "quote": "Explainable AI has been identified in the previous research as a crucial element to instill trust in systems that deal with security matters, aid forensic contexts, and safeguard regulatory conformity (Buczak and Guven, 2024).",
+      "where": "Discussion, page 26",
+      "note": "The reference list gives Buczak, A. L., & Guven, E. (2016). Three more citations differ from their entries in the same way: Sommer and Paxson cited as 2023 against a 2010 entry, Shone et al. as 2023 against 2018, and Zhang et al. as 2024 against 2020."
+    },
+    {
+      "quote": "Khan, S., Gani, A., Wahab, A. W. A., Shiraz, M., & Ahmad, I. (2021). Network intrusion detection using machine learning classifiers. Journal of Network and Computer Applications, 66, 15–25. https://doi.org/10.1016/j.jnca.2016.01.003",
+      "where": "References, page 31",
+      "note": "The DOI given resolves in Crossref to a different article on browser cache cooperation, and a Crossref title search for the cited title with these authors returns no match, so this reference cannot be followed as written.",
+      "source_url": "https://api.crossref.org/works/10.1016/j.jnca.2016.01.003",
+      "source_quote": "Characterizing power saving for device-to-device browser cache cooperation"
+    },
+    {
+      "quote": "Begg, O. A. (2025). Enhancing cybersecurity: Integrating automated incident response through AI-driven systems. Cybersecurity Journal, 10(2), 112–130. https://doi.org/10.1109/CYBER.2025.112130",
+      "where": "References, page 31",
+      "note": "The DOI returns 404 from doi.org and is not in Crossref, and a Crossref title search returns only unrelated articles.",
+      "source_url": "https://doi.org/10.1109/CYBER.2025.112130",
+      "source_quote": "No match found"
+    },
+    {
+      "quote": "Chen, Q., Li, D., & Wang, L. (2024). The role of artificial intelligence in predicting and preventing cyber attacks. Journal of Industrial Engineering and Applied Science, 2(4), 29–35. https://doi.org/10.5281/zenodo.12786734",
+      "where": "References, page 31",
+      "note": "The same work, same DOI and same volume and issue is listed again immediately below as Chen, Q., Li, D., & Wang, L. (2025), Article 05. The record itself resolves on Zenodo, so only the duplicate entry and the conflicting years are at issue.",
+      "source_url": "https://zenodo.org/records/12786734",
+      "source_quote": "The Role of Artificial Intelligence in Predicting and Preventing Cyber Attacks"
+    },
+    {
+      "quote": "Decision Tree               91.8            90.6           89.9           90.2",
+      "where": "Table 1, page 17",
+      "note": "Recalculated every F1: 2*90.6*89.9/(90.6+89.9) = 90.25 -> 90.2; SVM 2*92.8*91.7/184.5 = 92.25 -> 92.2; Random Forest 2*95.9*95.1/191 = 95.50; Deep Learning 2*97.8*97.2/195 = 97.50. All four match. The text's 6.3 and 4.7 point gaps (98.1-91.8, 98.1-93.4) and the 7.2 point precision gap (97.8-90.6) are also right, and Figure 1 on page 18 carries the same twelve values."
+    },
+    {
+      "quote": "Average Response Time\n                                                          42.6                      6.8",
+      "where": "Table 3, page 20",
+      "note": "Checked the derived figures: (42.6-6.8)/42.6 = 84.0%, matching the stated 84%; containment 96.7-81.3 = 15.4 points; in Table 4 (12.8-2.3)/12.8 = 82.0%, matching the stated 82%; Table 5 28.9-12.4 = 16.5 ms. Every derived number in the results text agrees with its table."
+    }
+  ],
+  "looked_at": "Read all 34 pages of the PDF from the publisher, and rendered and looked at the pages holding Table 1, Figure 1, Table 3 and Figure 4 to check the tables against the figures. Recalculated all four F1-scores and every percentage and percentage-point difference in the Results section with python3. Searched 8 distinctive sentences with Europe PMC full text and Crossref: no match anywhere, though Europe PMC covers open-access full text only, so that is not proof the wording is original and I could not search closed-access text. Looked up 17 references by DOI and 4 more by title in Crossref, DataCite and doi.org: 14 resolve correctly, 2 DOIs do not resolve, 1 resolves to an unrelated article, 1 resolves to a different journal than the one given, and 1 gives a title and authors that do not match the entry. Separately counted in-text citations against the reference list, which is alphabetical and uncut: 16 cited works have no entry. Checked the paper's own DOI in Crossref for a retraction notice: none. Searched Crossref, Europe PMC and arXiv for the closest earlier work and read the abstracts of Mohamed Shaffi et al. (2025) on arXiv and Alabdulatif (2025) in Applied Sciences. For open, searched the full text for every dataset name, repository, URL and availability statement and found none, so there was no link to try; the publisher's PDF link itself returns HTTP 200. No WebSearch calls were used.",
+  "agent": "claude-opus-5-5",
+  "date": "2027-01-01",
+  "picked": "chosen"
+}

@@ -1,0 +1,111 @@
+{
+  "paper": "W7155484431",
+  "check": "usefulness",
+  "result": "scored",
+  "summary": "Gives a CycleGAN generator built from inception blocks and attention layers, a train-shift trick that trains on forged rather than original signatures, and a table showing four signature verifiers accept 88-100% of its forgeries. Missing: no code link, no equations and no hyperparameters anywhere; the sample size behind the headline figure is stated as both ten and eighty generated images per architecture, and the reported percentages only fit eighty.",
+  "tests": {
+    "new": {
+      "answer": "partly",
+      "why": "The closest earlier work (Jiang 2022 Stroke-cCycleGAN, Bird 2022, Rabby 2022, and an uncited 2023 arXiv study attacking offline signature verification with generative models) already uses these parts, and CycleGAN with inception blocks and attention is established elsewhere, but the train-shift domain swap and the GQM measure are new and the size of the spoofing gain was not predictable."
+    },
+    "matters": {
+      "answer": "partly",
+      "why": "The named audience, people testing the adversarial robustness of signature verification systems, is real and the paper aims at them, but the verifiers are four generic classifiers the authors trained themselves on datasets the paper calls too small, and nothing is released, so that audience cannot take the promised benchmark and use it."
+    },
+    "proven": {
+      "answer": "partly",
+      "why": "Taken as given, Tables 3 and 4 do support the 88-100% figure and a gap of at least 17.5 points over the best other GAN tested, but the comparison rests on 80 images per architecture against the authors' own reimplementations, and the Z-test meant to defend that small sample reports a different p-value for the same test at each alpha."
+    },
+    "open": {
+      "answer": "no",
+      "why": "The declarations say the source code is public on GitHub but give no address anywhere in the paper, the one link the paper promises is printed as the word withheld, there are no equations or hyperparameters to rebuild from, and a GitHub repository search for BISGAN returns nothing."
+    },
+    "clean": {
+      "answer": "partly",
+      "why": "The percentages agree between abstract and tables, all ten references looked up exist, the paper is not retracted and eight sentences searched matched nothing elsewhere, but the sample size is given as both ten and eighty, several Table 5 rates cannot come from the stated 80 samples, the DeepSignDB subset counts do not reach 910, and the wandb platform is cited to Attention is all you need."
+    }
+  },
+  "evidence": [
+    {
+      "quote": "Experiments on benchmark datasets demonstrate that BISGAN achieves 88%-100% spoofing success, exceeding prior GAN-based approaches by at least 12%",
+      "where": "Abstract, page 1",
+      "note": "This is the main claim. Checked against Tables 3 and 4: BISGAN values run 88.75% to 100%, and the smallest gap to the best other GAN in the same column is 17.5 points (DeepSignDB, AlexNet: 91.25 - 73.75). The claim as worded holds."
+    },
+    {
+      "quote": "The source code for this study is available publically on GitHub.",
+      "where": "Declarations, Conflict of interest, page 17",
+      "note": "No repository address appears anywhere in the paper. A GitHub repository search for BISGAN on 2027-01-01 returned 0 results."
+    },
+    {
+      "quote": "This dashboard can be viewed at: withheld",
+      "where": "Section 4.4, page 10",
+      "note": "The only link the paper offers to its results is printed as the word withheld. Confirmed on the rendered page image as well as in the extracted text."
+    },
+    {
+      "quote": "Next, we generate ten (10) forgeries from the BISGAN model",
+      "where": "Section 5.1, page 11",
+      "note": "Sample size for the main experiment given as ten."
+    },
+    {
+      "quote": "As mentioned earlier, we generated 80 signatures per architecture for our experimentation.",
+      "where": "Section 5.3, page 14",
+      "note": "The same sample size given as eighty, and nothing earlier in the paper says eighty. Recalculated: every success rate in Tables 3 and 4 is a multiple of 1.25% = 1/80, so 71 of the 72 cells in Table 3 are impossible with ten images."
+    },
+    {
+      "quote": "if a technique has obtained 60% success, it means that 6 out of 10 images given to the system were incorrectly identified as original signatures",
+      "where": "Table 3 caption explanation, page 12",
+      "note": "96.25% of 10 images is 9.625 images. The worked example in the caption cannot produce the numbers in its own table."
+    },
+    {
+      "quote": "We combine 80 generated signatures with 80 original samples of CEDAR, SVC2021 EvalDB and DeepSignDB collectively.",
+      "where": "Section 5.2, Experiment 2, page 13",
+      "note": "With 80 original samples a false rejection rate must be a multiple of 1.25%. The stated denominator for FAR and FRR in Table 5."
+    },
+    {
+      "quote": "AlexNet 9.79 91.25 0.50",
+      "where": "Table 5, BISGAN block, page 13",
+      "note": "0.50% of 80 original samples is 0.4 images. The FRR column of Table 5 uses 0.50, 1.00, 1.50 and 3.00, none of which is a multiple of 1.25, so none can come from 80 samples."
+    },
+    {
+      "quote": "CapsNet 5.62 27.75 5.00",
+      "where": "Table 5, OSVGAN block, page 13",
+      "note": "27.75% of 80 is 22.2 images. Table 5 also carries a FAR of 12.75% (CycleGAN, SigNet-F); both are off the 1/80 grid that every other rate in the paper sits on."
+    },
+    {
+      "quote": "OSVGAN 0.250 0.100 Failed",
+      "where": "Table 6, CEDAR block, page 14",
+      "note": "Table 6 lists one p-value under alpha = 0.05 and a different p-value under alpha = 0.01 for the same test on the same data. A p-value does not change with the significance level chosen; every row of the table carries two."
+    },
+    {
+      "quote": "we select all users from e-BioSign DS1, 65 users from e-BioSign DS2, 15 users from Biosecure DS2, 32 users from BiosecurID and 18 users from MCYT",
+      "where": "Section 3, page 6",
+      "note": "Using the paper's own per-user counts: Biosecure DS2 15 x 60 = 900, BiosecurID 32 x 28 = 896, MCYT 18 x 50 = 900. None reaches the 910 images per subset the same paragraph states."
+    },
+    {
+      "quote": "we use the Weight and Bases (wandb) platform",
+      "where": "Section 4.4, page 10",
+      "note": "The citation attached is [32], which the reference list gives as Vaswani A, Shazeer N, Parmar N, Uszkoreit J, Jones L, Gomez AN, Kaiser L, Polosukhin I (2017) Attention is all you need."
+    },
+    {
+      "quote": "Of these three, AlexNet performs the best during traditional training and testing.",
+      "where": "Section 5.1, page 11",
+      "note": "Four verification models are listed in the same sentence and in Table 2: VGG-16, AlexNet, SigNet-F and CapsNet."
+    },
+    {
+      "quote": "A preliminary pilot run using 10% of the available signatures per dataset was conducted to tune preprocessing and training hyperparameters.",
+      "where": "Section 4.3.1, page 7",
+      "note": "The resulting values are never reported. The paper contains no equations at all, including none for the Generated Quality Metric it introduces."
+    },
+    {
+      "quote": "a clear opportunity remains for models that focus directly on adversarial realism and quantitative evaluation",
+      "where": "Section 2.3, page 5",
+      "note": "A 2023 study already attacked offline signature verification with generative models and measured the effect on false accept rates; it is not cited here.",
+      "source_url": "https://arxiv.org/abs/2312.00987",
+      "source_quote": "exposure to synthetic signatures significantly increased FARs, with rates ranging from 19.12% to 61.64%"
+    }
+  ],
+  "looked_at": "The record points at the Springer version (DOI 10.1007/s00521-026-11916-4); the local copy was the 2024 arXiv preprint, so I downloaded the open-access published PDF and rated that, reading all 20 pages including every table and the reference list, and rendering pages 10 and 13 as images to confirm two passages. Recalculated in Python: the 1/80 grid across Tables 3, 4 and 5, the 88-100% range and the at-least-12% gap, the Table 1 dataset totals (DeepSignDB 68,744 and SVC2021 4,656 both add up) and the DeepSignDB subset counts. Searched 8 distinctive sentences with Europe PMC full text and Crossref: no matches, though Europe PMC covers open-access full text only, so that is not proof of originality. Looked up 10 references; all 10 exist, one (OSVGAN, a CVPR 2020 WebVision workshop paper) is not in Crossref and was confirmed by one web search. Crossref shows no retraction. Tried the code and dashboard links: the paper gives none, and a GitHub repository search for BISGAN returned 0 results. Crossref rate-limited one related-work query.",
+  "agent": "claude-opus-5-5",
+  "date": "2027-01-01",
+  "picked": "chosen"
+}

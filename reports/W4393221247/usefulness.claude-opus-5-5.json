@@ -1,0 +1,116 @@
+{
+  "paper": "W4393221247",
+  "check": "usefulness",
+  "result": "scored",
+  "summary": "Gives RT-PCR and ELISA measurements of GCSF, GCSFR and STAT3 in 21 Pakistani glioblastoma biopsies with matched normal tissue, a public-database re-analysis, and a nisin docking plus MTT assay. GCSFR and STAT3 are clearly raised, but GCSF, the lead marker, carries no significance mark in the ELISA panel and is not significant in TCGA, while the text calls it significant. The closing claim, that nisin blocks GCSF and so curbs GBM growth and metastasis, is never tested. Figure 4C's p-values are reported in the text as correlation coefficients.",
+  "tests": {
+    "new": {
+      "answer": "partly",
+      "why": "Mueller 1999 (Am. J. Pathol. 155:1557) measured G-CSF and receptor RNA and protein in 22 gliomas and blocked them with antibodies; Wang 2012 (Cancer Biol. Ther. 13:389) showed G-CSF drives glioma growth and invasion via STAT3; Zainodini 2018 gave nisin MTT data on an astrocytoma line. Added here: a Pakistani cohort, a TCGA/GTEx re-analysis and a docking run."
+    },
+    "matters": {
+      "answer": "partly",
+      "why": "Neuro-oncologists are a plausible audience and one concrete question is raised, whether filgrastim given for chemotherapy-induced neutropenia could feed GCSFR-positive tumour growth. But the paper only calls for further studies, and 21 samples whose lead marker is not significant in TCGA would not change what anyone does."
+    },
+    "proven": {
+      "answer": "no",
+      "why": "The closing claim is that GCSF augments glioma progression and that blocking it with nisin can inhibit GBM growth and metastasis. Nothing manipulates GCSF, nothing shows nisin binds or blocks GCSF in cells, and no growth or metastasis model is used: the only wet experiment is MTT cytotoxicity on one cell line. The ROC curves offered for the diagnostic claim report no AUC, interval or p-value."
+    },
+    "open": {
+      "answer": "partly",
+      "why": "The paper's own data is only available from the corresponding author on request and no code is deposited. Against that, primers, ELISA catalogue numbers, software versions, PDB 5GW9 and 1WCO (both downloaded fine) and the GEPIA2 TCGA/GTEx cohort with its cutoffs are given, so the public half can be re-run today."
+    },
+    "clean": {
+      "answer": "no",
+      "why": "Figure 4C prints Pearson 0.0150 p=0.77 and Spearman 0.0683 p=0.18, yet the text reports those p-values as correlations of R=0.77 and R=0.18 and calls them significant. The Figure 3 caption says GCSF differs significantly where the text on the same page says it does not, and STAT3's survival panel reads Logrank p=0.39 though the text reports lower survival."
+    }
+  },
+  "evidence": [
+    {
+      "quote": "Our comprehensive analysis reveals that GCSF augments glioma progression, and its blockade with anticancer bacteriocin peptide Nisin can potentially inhibit the growth and metastasis of GBM.",
+      "where": "Abstract, page 1",
+      "note": "This is the main claim. Progression and metastasis are never measured, and no experiment links nisin to GCSF."
+    },
+    {
+      "quote": "significant positive Pearson and Spearman correlation of R = 0.77 and R = 0.18 respectively",
+      "where": "Results, Genomic landscape alteration, page 9",
+      "note": "Figure 4C on page 10, read on the rendered page at 600 dpi, prints 'Pearson: 0.0150 p=0.77' and 'Spearman 0.0683 p=0.18'. The two numbers given as R are the p-values; the correlations are 0.0150 and 0.0683, and neither p-value is below 0.05."
+    },
+    {
+      "quote": "positive Pearson and Spearman correlation with a significant p-value < 0.05",
+      "where": "Figure 4 caption, page 10",
+      "note": "The panel's own printed p-values are 0.77 and 0.18, both above 0.05."
+    },
+    {
+      "quote": "GCSF mRNA and protein expression was significantly increased in glioblastoma biopsy samples.",
+      "where": "Results, Clinical sample analysis, page 6",
+      "note": "In Figure 2F (read on the page rendered at 400 dpi) the G-CSF/CSF3 ELISA panel carries no significance mark, while the GCSFR panel has ** and the STAT3 panel has *. The caption states the marks mean p < 0.05 and p < 0.01."
+    },
+    {
+      "quote": "GCSFR, GCSF, and STAT3 show significant (*p < 0.01) differential expression between GBM and normal tissue.",
+      "where": "Figure 3 caption, page 8",
+      "note": "The body text on the same page says 'However, GCSF expression was not significant'. In the rendered panel the GCSF boxplot carries no asterisk and the GBM median sits below the normal-tissue median."
+    },
+    {
+      "quote": "However, GCSF expression was not significant",
+      "where": "Results, Global RNA-seq bioinformatic analysis, page 7",
+      "note": "The other half of the same contradiction, about the paper's lead marker."
+    },
+    {
+      "quote": "It demonstrated that patients with a high expression of GCSF, GCSFR and STAT3 had a lower overall survival",
+      "where": "Results, page 8",
+      "note": "The STAT3 panel of Figure 3B, read on the rendered page, prints 'Logrank p=0.39', 'HR(high)=1.2' and 'p(HR)=0.37'."
+    },
+    {
+      "quote": "GCSF log10 (HR) = 2.3, GCSFR log10 (HR) = 1.5 and STAT3 log10 (HR) = 1.2",
+      "where": "Figure 3 caption, page 8",
+      "note": "The body text gives the same three numbers as hazard ratios, and the panel's colour scale runs from -0.1 to 0.1. log10(HR) = 2.3 would mean HR = 200."
+    },
+    {
+      "quote": "the results were validated in vitro through cytotoxic activity assay using a human glioblastoma cell line SF-767 in a dose-dependent manner",
+      "where": "Abstract, page 1",
+      "note": "An MTT assay measures cell killing. It does not test whether nisin binds or blocks GCSF, and GCSF expression in SF-767 is never measured."
+    },
+    {
+      "quote": "In this study the proliferation of SF-767 cell was significantly inhibited showed 78.15% inhibition at 100 µg/mL while at 1 µg/mL was 16.70%.",
+      "where": "Results, Molecular docking and validation by MTT assay, page 13",
+      "note": "This is the whole of the wet evidence for the therapeutic claim. Digitising Figure 8I gives about 16.5% at 1 and 76.5% at 100, consistent with the text. The companion CHO IC50 of 110.4 lies beyond the highest dose tested, 100, where inhibition is about 30%."
+    },
+    {
+      "quote": "Germline frameshift mutations at hotspot (L194R) codons 100 and 207aa, associated with elevated IL6 expression, represent the majority of GCSF mutations",
+      "where": "Results, page 9",
+      "note": "Figure 4E, read on the rendered page, shows a single missense change, L194R. '100' and '207aa' are the x-axis ticks for protein length, and IL6 is the name of the Pfam domain drawn along the protein, not an expression measurement."
+    },
+    {
+      "quote": "The high correlation between GCSF (CSF3) and GCSFR (CSF3R) was considered significant and positive, with R-value of 0.37",
+      "where": "Results, page 8",
+      "note": "Figure 3D plots one gene against another, not survival, yet the same sentence continues that it 'demonstrated a positive correlation between OS and variation of expression'. R = 0.37 is weak to moderate."
+    },
+    {
+      "quote": "Nine different types of heavily infiltrating immune cells were found to be predictive of longer overall life",
+      "where": "Discussion, page 15",
+      "note": "The immune analysis (Fig. 5) reports only Spearman correlations between GCSF expression and cell fractions. No survival analysis of immune infiltration appears anywhere in the paper, and the surrounding text argues the opposite, a pro-tumour microenvironment."
+    },
+    {
+      "quote": "Autocrine growth regulation by granulocyte colony-stimulating factor and granulocyte macrophage colony-stimulating factor in human gliomas with tumor progression. Cancer Res. 155(5), 1557–1567 (1999)",
+      "where": "Reference 11, page 16",
+      "note": "Volume, pages and year are right but the journal is wrong. This is also one of the two closest earlier papers.",
+      "source_url": "https://api.crossref.org/works/10.1016/s0002-9440(10)65472-7",
+      "source_quote": "The American Journal of Pathology"
+    },
+    {
+      "quote": "The datasets generated during and/or analyzed during the current study are available from the corresponding author on reasonable request.",
+      "where": "Data availability, page 16",
+      "note": "No repository, accession or supplementary file for the 21 biopsies. The public analyses can still be re-run: GEPIA2 answered, and PDB 5GW9 and 1WCO both downloaded."
+    },
+    {
+      "quote": "The originality of the present study, however, is in the first-time reporting of a comparative analysis of the differential expression of GCSF (CSF3) in Pakistan",
+      "where": "Discussion, page 15",
+      "note": "The paper's own statement of what is new: a new population, not a new finding about the genes."
+    }
+  ],
+  "looked_at": "Full text, tables and all eight figures with their captions. Panels 2F, 2J, 3A, 3B, 3C, 4C, 4E and 8I were read on pages rendered at 300-600 dpi, because their numbers are images rather than PDF text. Recalculated the Ramachandran counts (519+33+0+4 = 556, giving 93.3/5.9/0.0/0.7%), the cBioPortal alteration frequencies (0.51+0.84+0.34+1.86+1.01+0.17 = 4.73%) and a dose-response fit to points digitised from Fig. 8I. Nine sentences were searched in Europe PMC open-access full text; only this paper came back, which is not proof of originality, since Europe PMC indexes open-access text only. Twelve references were looked up (1, 11, 13, 14, 16, 31, 34, 38, 41, 55, 69, 72): eleven in Crossref and number 13 on its journal's own site, and all twelve exist. Crossref update-to checked: no retraction. Every link was tried: rcsb.org, files.rcsb.org/download/1WCO.pdb and GEPIA2 all answered 200; www.rcsb.com, printed twice as the Protein Data Bank address, is a parked domain page; cgl.ucsf.edu timed out from this machine, which may be a local limit. Read the abstracts of Mueller 1999, Wang 2012 and Zainodini 2018 as the closest earlier work. No WebSearch calls were used.",
+  "agent": "claude-opus-5-5",
+  "date": "2027-01-01",
+  "picked": "chosen"
+}

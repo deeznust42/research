@@ -1,0 +1,110 @@
+{
+  "paper": "W3163456103",
+  "check": "usefulness",
+  "result": "scored",
+  "summary": "Gives a genuinely usable open package: 144 drone photos of five crop fields as grayscale arrays, their GLCM feature maps, the exact 100/44 split and runnable notebooks on GitHub. Shows GLCM texture features lift overall accuracy over raw grayscale for SVM (70.45% to 84.10%), Random Forest and Naive Bayes. The abstract's blanket claim overstates this: the neural network, LSTM and CNN all got worse on the same features. Three per-class summary tables carry accuracies that cannot come from a 44-image test set.",
+  "tests": {
+    "new": {
+      "answer": "partly",
+      "why": "The headline finding repeats Kwak & Park (2019, 10.3390/app9040643), which tested GLCM texture with random forest and SVM on UAV crop images and reported a 7.72 point gain for SVM; Boehler et al. (2018) and Liu et al. (2018) did much the same, and all are cited. Added here: an open labelled set of Pakistani fields from plain RGB, and a negative result for CNN and LSTM."
+    },
+    "matters": {
+      "answer": "partly",
+      "why": "A plausible audience is hinted at, not shown: NARC experts helped label the images but no stated need of theirs is cited, and the paper's own limits (five single flights, 70 to 120 foot altitude, 144 images) keep the result too narrow to change practice. The conclusion concedes that useful analysis would need flights at 400 ft over at least 15 fields."
+    },
+    "proven": {
+      "answer": "partly",
+      "why": "The grayscale versus GLCM comparison holds for the three classical classifiers and reproduces from the released code and split, but the abstract says more than was shown: the neural network fell from 31.82% to 25% on the same features, and LSTM and CNN fell to 25% too. The comparison is weak: 44 test images from one flight per field, rice grown from 3 photos by augmentation."
+    },
+    "open": {
+      "answer": "yes",
+      "why": "The GitHub link in Data Availability is live today and holds the 144 grayscale crop arrays, 144 GLCM feature arrays, the exact train and test label lists, the feature-generation script and two notebooks with their outputs, so the classical-classifier results can be rerun as published."
+    },
+    "clean": {
+      "answer": "partly",
+      "why": "Main numbers check out: every overall accuracy in Tables 4 to 15 recomputes exactly from the confusion matrices over 44 test images. The slips sit in the per-class summary tables, where three accuracy columns use impossible denominators and precision and recall headings are swapped. Eight sentences searched, no matching text; 14 reference DOIs resolved; no retraction."
+    }
+  },
+  "evidence": [
+    {
+      "quote": "The results showed that the ML algorithms performed much better on GLCM features as compared to gray scale images with a margin of 13.65% in overall accuracy.",
+      "where": "Abstract",
+      "note": "The main claim. 13.65% is the best of six algorithms (SVM). Of the four named in the same abstract, the neural network moved the other way."
+    },
+    {
+      "quote": "The overall accuracy obtained for feed-forward neural network classifier on GLCM based images was 25% and was lower compared to the grayscale images.",
+      "where": "Results and Discussion, on Table 11",
+      "note": "31.82% to 25% is 6.82 points worse, not better. Tables 13 and 15 report the same 25% for LSTM and CNN, against 65.91% and 77.27% on grayscale."
+    },
+    {
+      "quote": "Soybean | 81.63 | 79.55 | 0.0 | 0.0 | 0.0 | 0.0 | 0.0 | 0.0",
+      "where": "Table 21, CNN, soybean row",
+      "note": "On 44 test images every accuracy must be a multiple of 1/44 = 2.2727%. 81.63% of 44 is 35.92 images. 81.63, 89.8, 79.59 and 87.76 in Tables 20 and 21 are all k/49. From Table 14 the value here is 35/44 = 79.55%."
+    },
+    {
+      "quote": "Maize | 90.91 | 93.33 | 0.73 | 0.82 | 0.89 | 0.90 | 0.80 | 0.86",
+      "where": "Table 16, SVM, maize row",
+      "note": "93.33% of 44 is 41.07 images; from Table 5 the value is 42/44 = 95.45%. The 0.82 under Precision also disagrees with Table 5, which gives maize UA = 100 on GLCM features.",
+      "source_url": "https://github.com/niqbalmsit17/CropClassification/blob/master/Machine_Learning_Algorithms_Gray_scale_vs_GLCM.ipynb",
+      "source_quote": "5       1.00      0.82      0.90        11"
+    },
+    {
+      "quote": "UA (%) | 85.7 | 71.4 | 83.3 | 80 | 100",
+      "where": "Table 5, SVM on GLCM features, user accuracy row",
+      "note": "UA is precision. Table 16 lists these same five numbers under Recall (0.86, 0.71, 0.83, 0.80, 0.90) and the row-wise PA values under Precision, so the two headings are swapped. The same swap runs through Tables 17 to 21."
+    },
+    {
+      "quote": "Soybean | 1 | 0 | 0 | 8 | 0 | 12.5",
+      "where": "Table 6, Random Forest on grayscale, soybean row",
+      "note": "1 + 0 + 0 + 8 + 0 = 9, so PA = 1/9 = 11.1%, not 12.5%. Table 17 gives 0.11 for the same quantity, and the released notebook prints 0.11 with support 9."
+    },
+    {
+      "quote": "Among these GLCM features, four features are found to be more useful for the particular experiment of crop classification including contrast, energy, dissimilarity, and angular second moment",
+      "where": "Conclusion and Future Work",
+      "note": "No feature-importance or ablation result appears anywhere in the paper; all 48 features are used together in every reported run."
+    },
+    {
+      "quote": "Due to limited images of the rice field, the images of the rice field were augmented to make the images count equivalent to the minimum of the rest of the crop field classes.",
+      "where": "Methodology, Study area & data set, on Table 3",
+      "note": "Table 3 gives 3 rice images. The repository holds 24 rice arrays, 3 named DJI_0867-0869 and 21 augmented; the released split puts 19 in train and 5 in test, so augmented copies of the same photos appear on both sides. Rice scores 100% in Tables 4 to 9.",
+      "source_url": "https://github.com/niqbalmsit17/CropClassification/tree/master/Crops/Rice",
+      "source_quote": "DJI_0867.npy DJI_0868.npy DJI_0869.npy rice_0_1087.npy"
+    },
+    {
+      "quote": "CON=∑i=0N−1∑j=0N−1(i−j)2",
+      "where": "Equation (1), Feature extraction",
+      "note": "The normalised probability P(i, j) is missing, so as written contrast depends only on the number of gray levels and not on the image. Equation (6) for correlation drops it too. The released code calls skimage greycoprops, which uses the standard definitions, so the runs are unaffected."
+    },
+    {
+      "quote": "Wheat-I | Dec-18 to Jun-19 | 30°40′ 22.25″ N, 73°07′ 18.28″ E",
+      "where": "Table 1, List of crops selected in study area",
+      "note": "The text places every field at NARC in Islamabad and the other three rows read 33°40′. 30°40′ N, 73°07′ E is about 390 km south, near Sahiwal. The rice row carries the same 30°40′."
+    },
+    {
+      "quote": "10.1071/WF01031",
+      "where": "References, Story & Congalton (1986)",
+      "note": "That DOI resolves to 'Accuracy assessment and validation of remotely sensed and other spatial information', International Journal of Wildland Fire, 2001, not to the 1986 Photogrammetric Engineering and Remote Sensing note being cited.",
+      "source_url": "https://doi.org/10.1071/WF01031",
+      "source_quote": "Accuracy assessment and validation of remotely sensed and other spatial information"
+    },
+    {
+      "quote": "https://github.com/niqbalmsit17/CropClassification.",
+      "where": "Data Availability",
+      "note": "HTTP 200 on 2027-01-01. Holds Crops/ (39 maize, 24 rice, 20 soybean, 41 wheat, 20 wheat-tillering .npy arrays, 144 in all), Textures/Train (100) and Textures/Test (44), glcm_texture_generation.py and two notebooks."
+    },
+    {
+      "quote": "In this study, the kernel size was set to 19, and a total of 48 features were generated for each gray-scale image with distance at 1 and 2, rotation at 0, 45°, 90°, and 135° for each textural feature.",
+      "where": "Feature extraction",
+      "note": "6 features x 2 distances x 4 angles = 48, which agrees. The paper never states the train/test split; the released code shows train_size=0.7, random_state=42, giving the 100/44 the confusion matrices use. No classifier settings are given either."
+    },
+    {
+      "quote": "The overall accuracy obtained for SVM classification on generated GLCM based textural features was 84.10% which showed an improvement of 13.65% compared to training the classifier only on grayscale images.",
+      "where": "Results and Discussion, on Table 5",
+      "note": "Checks out: Table 5 correct counts 6+5+5+12+9 = 37 of 44 = 84.09%, Table 4 gives 0+5+5+13+8 = 31 of 44 = 70.45%, and 84.10 - 70.45 = 13.65. The released notebook prints 0.8409 and 0.7045."
+    }
+  ],
+  "looked_at": "Full JATS XML full text from Europe PMC (PMC8176538) including all 21 tables, 13 equations and the reference list; the supplied paper.pdf was a challenge page, so the XML was used. Recomputed by hand and in python every overall accuracy, producer accuracy, user accuracy, per-class accuracy and F1 in Tables 4 to 21 from the confusion matrices. Opened the Data Availability GitHub repository, listed all 292 files through the API, read the README, the feature-generation script, both notebooks with their saved outputs, and both split label files. Read the abstract of the closest earlier paper, Kwak & Park (2019), and checked three related works exist. Searched 8 distinctive sentences with Crossref and Europe PMC open-access full text: no hit but the paper itself; Europe PMC covers open-access full text only, so that is not proof of originality, and one WebSearch on the GLCM description sentences also found no source. Resolved 14 reference DOIs, all live, plus three non-DOI references found in Crossref; Story & Congalton (1986) is not indexed in Crossref, which is normal for 1986 PE&RS. Checked Crossref update-to and Europe PMC for a retraction: none. Not checked: the 553 MB of GLCM feature arrays were too large to download on this machine, so the feature values themselves were not recomputed, and the LSTM and CNN results have no code in the repository.",
+  "agent": "claude-opus-5-5",
+  "date": "2027-01-01",
+  "picked": "chosen"
+}

@@ -1,0 +1,96 @@
+{
+  "paper": "W2907496439",
+  "check": "usefulness",
+  "result": "scored",
+  "summary": "Gives recorded modal parameters for a 9.8 m campus footbridge (three vertical modes at 10.94, 38.34 and 75.31 Hz) measured with six $150 Class C MEMS loggers, plus a worked cross-correlation fix for the clock drift between unsynchronised standalone loggers. Tables 2 and 3 recompute exactly. Missing: the sensors are checked only against a simplified 1D beam model the paper itself says cannot be a baseline, never against a reference-grade sensor; no data, code or model is shared; and the closest earlier paper validating low-cost MEMS on a full-scale bridge is not cited.",
+  "tests": {
+    "new": {
+      "answer": "partly",
+      "why": "Bedon et al. 2018 (J. Sens. Actuator Netw. 7(3):30) already validated low-cost MEMS accelerometers on a full-scale bridge against modal tests and FE estimates, and is not cited; Morassi and Tonon 2008 (reference 28) supplies the FEM-versus-test MAC > 0.80 recipe. What is added is the cross-correlation realignment of unsynchronised standalone USB loggers, and a baseline for this one bridge."
+    },
+    "matters": {
+      "answer": "partly",
+      "why": "The group is bridge SHM engineers working to a budget, and the cost gap is quantified from a cited source ($2000-4000 for Class A against $100-200 for Class C). But no owner, agency or decision is named, the closing appeal is to 'the industry' in general, and three modes of one 9.8 m simply-supported footbridge are too narrow to change what such engineers do."
+    },
+    "proven": {
+      "answer": "partly",
+      "why": "Three modes were identified and Figure 5's peaks, Table 2 and Table 3 agree with each other, so the measurement stands. But 'validated the use of low-cost accelerometers' rests only on agreement to within about 11% with a simplified 1D FE model the paper itself says cannot be a baseline; no reference-grade sensor was recorded alongside, and the claimed cost saving was never measured."
+    },
+    "open": {
+      "answer": "partly",
+      "why": "No data, code, FE model, supplementary file or data-availability statement is given, so this bridge's acceleration records cannot be obtained by anyone outside. The procedure is documented well enough to repeat elsewhere: sensor model, 256 Hz, 4096-point Hanning window, 66% overlap, FDD, B21 mesh, concrete properties, sensor positions. The one external link returns 404."
+    },
+    "clean": {
+      "answer": "partly",
+      "why": "Main numbers hold: Table 2's three differences recompute to 10.98%, 1.33% and 11.84%, Equation (1) gives 406 s for the stated 400 s, 2730/4096 is 66%, and Table 3 matches the text and Figure 7. Small slips: Table 1's shear modulus does not follow from its own E and Poisson ratio, and 98 B21 elements give 99 nodes, not 295. Eleven references exist, no matching text, not retracted."
+    }
+  },
+  "evidence": [
+    {
+      "quote": "A good comparison was found between the FEM and SI results which not only validated the use of low-cost accelerometers in health monitoring studies, but also in the experimentation procedure.",
+      "where": "Section 5 Conclusions, page 9",
+      "note": "This is the main claim. The only comparison made is against the paper's own simplified 1D FE model; no reference-grade accelerometer was recorded on the same bridge, so sensor error and model idealization cannot be separated."
+    },
+    {
+      "quote": "FEM cannot serve as the baseline for structural health monitoring, as each FEM has idealizations",
+      "where": "Section 5 Conclusions, page 9",
+      "note": "The same paragraph uses the FE model as the benchmark that validates the sensors, two sentences after saying the FE model cannot be a baseline."
+    },
+    {
+      "quote": "All in all, low-cost sensors were found to significantly reduce the costs associated with carrying out structural health monitoring, enabling the wider use of such sensors in the industry.",
+      "where": "Section 5 Conclusions, page 9",
+      "note": "No cost of an SHM campaign is measured anywhere in the paper. The only cost figures are unit prices quoted from reference 20 and the vendor."
+    },
+    {
+      "quote": "The frequency difference was nearly 10%, and the modal assurance criterion (MAC) of experimental and analytical mode shapes was greater than 0.80",
+      "where": "Abstract, page 1",
+      "note": "Consistent with Table 2 and Table 3: the differences are 10.98%, 1.33% and 11.84%, and the diagonal MAC values are 0.979, 0.923 and 0.807. The third mode is the weakest on both counts."
+    },
+    {
+      "quote": "1st Mode 10.94 Hz 9.858 Hz 10.98 % ... 3rd Mode 75.31 Hz 85.422 Hz 11.84 %",
+      "where": "Table 2, page 8",
+      "note": "Recomputed against the analytical value: (10.94 - 9.858)/9.858 = 10.976%, (38.857 - 38.34)/38.857 = 1.331%, (85.422 - 75.31)/85.422 = 11.838%. All three match the printed percentages."
+    },
+    {
+      "quote": "Poisson Ratio 0.15 Modulus of Elasticity 30 GPa Shear Modulus 13.4 GPa",
+      "where": "Table 1, page 3",
+      "note": "For an isotropic material G = E/(2(1+v)) = 30/(2 x 1.15) = 13.04 GPa, not 13.4 GPa. A shear modulus of 13.4 GPa would imply a Poisson ratio of 0.119. A secondary FE input; it does not change the reported frequencies materially."
+    },
+    {
+      "quote": "The bridge was modeled as an Abaqus type B21 beam element. The beam was divided into 98 elements with 295 nodes and an approximate global size of 0.1 m.",
+      "where": "Section 3.1, page 3",
+      "note": "98 elements at 0.1 m span 9.8 m, which matches the clear span. But B21 is a two-node element, so 98 of them in a line give 99 nodes, not 295. A secondary mesh number that cannot be right as stated."
+    },
+    {
+      "quote": "micro-electro-mechanical systems (MEMS) are also being developed, and are said to be the future of vibration analysis as they are cheaper compared to piezoelectric sensors but show similar results",
+      "where": "Section 1, page 2",
+      "note": "The expected outcome is stated in the introduction from earlier work. Closest uncited earlier paper: Bedon et al. 2018, which validated low-cost MEMS on a full-scale bridge against modal tests and FE analysis.",
+      "source_url": "https://doi.org/10.3390/jsan7030030",
+      "source_quote": "The full-scale experimental validation of MEMS accelerometers, in particular, is performed using, as a case study, the cable-stayed bridge in Pietratagliata (Italy)."
+    },
+    {
+      "quote": "There are only a few examples where the Class C accelerometers were used in SHM.",
+      "where": "Section 5 Conclusions, page 9",
+      "note": "The paper's own statement of what is new: the sensor class, not the method. FDD, the MAC > 0.80 threshold and the FEM comparison are all taken from cited work."
+    },
+    {
+      "quote": "Na. 2015. Available online: http://www.gcdataconcepts.com/x2-1.html (accessed on 1 November 2018).",
+      "where": "Reference 29, page 10",
+      "note": "The only external link in the paper. A HEAD request on 2027-01-01 returns 404; the site root returns 200. No data, code or model link is given anywhere."
+    },
+    {
+      "quote": "The modal parameters of the bridge were also discovered, which could be used as a baseline or a benchmark for future SHM studies",
+      "where": "Section 5 Conclusions, page 9",
+      "note": "This narrower claim is supported: three frequencies and mode shapes are reported and are internally consistent. The damaged state promised by the damage-detection framing is never measured."
+    },
+    {
+      "quote": "A Hanning window of 4096 points was applied, which gave a spectral resolution of 0.03125 Hz",
+      "where": "Section 3.5, page 6",
+      "note": "At 256 Hz a 4096-point transform gives 0.0625 Hz. But 38.34 Hz rounds from 38.34375 Hz, an odd multiple of 0.03125 Hz and not a multiple of 0.0625 Hz, so the stated resolution is corroborated by the results and an 8192-point transform was most likely used without being stated. Not counted as an error."
+    }
+  ],
+  "looked_at": "Full text, all three tables and all seven figures; pages 4, 7 and 8 rendered as images to read Figures 2, 5, 6 and 7 and to confirm Tables 2 and 3 against the garbled layout text. Recalculated in Python: the three Table 2 percentages, Equation (1) (406 s), the 2730/4096 overlap, the shear modulus from E and the Poisson ratio, the B21 node count, the sensor spacings in Figure 2a (L/8 + L/8 + L/4 + L/8 + L/8 + L/8 + L/8 = L), the Nyquist and 2.4x sampling rules, and the FFT bin spacing implied by 38.34 Hz. Eight distinctive sentences searched in Crossref and Europe PMC full text: no matches; Europe PMC indexes open-access full text only, so this is not proof that the passages are original, and no general web search was run. Eleven references looked up in Crossref (1, 2, 3, 4, 6, 9, 13, 20, 28, 30 and the Bedon comparison) and all were found. Crossref update-to checked for the DOI: no retraction notice. Tried the single link in the paper with curl (404) and the publisher page (403 to automated requests; the PDF was already in hand). Searched Crossref, Europe PMC and arXiv for the closest earlier work; OpenAlex was unavailable and was not used.",
+  "agent": "claude-opus-5-5",
+  "date": "2027-01-01",
+  "picked": "chosen"
+}

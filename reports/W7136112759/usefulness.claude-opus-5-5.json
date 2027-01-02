@@ -1,0 +1,113 @@
+{
+  "paper": "W7136112759",
+  "check": "usefulness",
+  "result": "scored",
+  "summary": "Models a 22.75 MW solar plus PEM hydrogen plant at a Karachi textile mill fed by treated effluent, and publishes a supplementary table of cost, efficiency and emission assumptions that downloads today. The headline figures repeat the authors' own earlier paper and do not agree with each other: 4,555 tCO2 a year over 25 years is 113,880 t, not the 157,542 t claimed in the same section; 450 kg of hydrogen at the stated 50% fuel-cell efficiency gives 7.5 h of 1 MW, not 13.2 h; and USD 18,000 a year of water savings cannot produce the claimed 0.0134 USD/kWh fall in LCOE.",
+  "tests": {
+    "new": {
+      "answer": "no",
+      "why": "Every quantitative result, the sizing, the 0.10 to 0.0866 USD/kWh LCOE, the ~157,000 tCO2e and the Monte Carlo range, is already in the authors' own earlier paper (reference 13, doi 10.54963/neea.v5i1.1863), with about 1,450 words shared verbatim; what is added here is framing, not a new result."
+    },
+    "matters": {
+      "answer": "partly",
+      "why": "Pakistani textile mills and the ARE 2019 and NDC policy audience are named and their energy and water stress is documented, but the deliverable is a desk model of one site that never reports annual electricity delivered and whose three sizing scenarios are never evaluated, so nobody could act on it."
+    },
+    "proven": {
+      "answer": "no",
+      "why": "The central claim that closing the water loop cuts LCOE by 0.0134 USD/kWh rests on one quantified saving of USD 18,000 a year, which is far too small for that gap at any plausible annual output, and the robustness of the main results is asserted with Bonferroni-adjusted p-values although the model is a deterministic simulation with no sample and no test reported."
+    },
+    "open": {
+      "answer": "partly",
+      "why": "The supplementary file with Tables S1 to S9 of cost, efficiency, degradation and emission-factor assumptions downloads from the Springer link today, but raw load and effluent data are withheld, no model or code is shared, and annual electricity delivered is never given, so the LCOE cannot be recomputed."
+    },
+    "clean": {
+      "answer": "no",
+      "why": "4,555 tCO2 a year does not give 157,542 t over 25 years, the same section also says 6,300 t a year, the Results say 400,000 L a day is recovered where the design treats 4,050 L a day, and USD 1.20 per cubic metre on 1,478 cubic metres is USD 1,774, not USD 18,000; ten references exist and there is no retraction."
+    }
+  },
+  "evidence": [
+    {
+      "quote": "Over a 25-year project horizon, the integrated water loop reduces the Levelized Cost of Electricity (LCOE) from USD 0.10/kWh to USD 0.0866/kWh through avoided freshwater procurement",
+      "where": "Abstract, page 1",
+      "note": "The main claim of the paper."
+    },
+    {
+      "quote": "the continuous supply of 1 MW through clean sources results in the avoidance of approximately 4,555 metric tons of CO₂ annually. Over the 25-year operational period, this translates to roughly 157,542 metric tons of CO₂-equivalent emissions avoided",
+      "where": "Environmental impact assessment, page 17",
+      "note": "1,000 kW x 8,760 h x 0.52 kg/kWh = 4,555 t a year, which matches the first figure; 4,555 x 25 = 113,880 t, not 157,542 t. Fig. 7 on page 18 also labels the grid baseline 4,555 tCO2/yr (read on the rendered page)."
+    },
+    {
+      "quote": "This corresponds to an average of 6,300 tons of CO₂ avoided annually, equivalent to a 45% reduction compared to grid-based electrolysis",
+      "where": "Results, page 18",
+      "note": "157,542 / 25 = 6,301.7, so this is internally consistent with the 25-year total but disagrees with the 4,555 t a year stated on page 17 and shown in Fig. 7."
+    },
+    {
+      "quote": "In addition, the system recovers ~ 400,000 L of wastewater daily, offsetting ~ 30% of the facility’s freshwater demand.",
+      "where": "Results, page 18",
+      "note": "The design treats 4,050 L a day; 400,000 L a day is the stated total effluent available at the site, not what the system handles."
+    },
+    {
+      "quote": "From this volume, a dedicated draw of approximately 4,050 L per day is routed into a multi-stage treatment process",
+      "where": "Water treatment integration and resource looping, page 9",
+      "note": "The 4,050 L a day design figure that the 400,000 L a day recovery claim contradicts."
+    },
+    {
+      "quote": "estimated to cost USD 1.20 per cubic meter in the Karachi region, and provides indirect savings amounting to USD 18,000 annually for a 4,050-liter-per-day demand",
+      "where": "Techno-economic analysis, page 15",
+      "note": "4.05 m3/day x 365 = 1,478 m3 a year; 1,478 x 1.20 = USD 1,774 a year, about a tenth of USD 18,000."
+    },
+    {
+      "quote": "Critically, operational cost savings from wastewater reuse were factored into the model, reducing LCOE by eliminating costs related to freshwater procurement and effluent discharge.",
+      "where": "Analytical modelling, simulation, and validation, page 11",
+      "note": "A 0.0134 USD/kWh reduction needs about USD 117,000 a year if only the 1 MW firm supply (8.76 GWh) is in the denominator, or about USD 252,000 a year for the 18.8 GWh implied by CAPEX 19M, OPEX 250k, 7% and LCOE 0.10. The only quantified saving is USD 18,000 a year. Annual electricity delivered is never reported."
+    },
+    {
+      "quote": "the 1 MW fuel cell delivered uninterrupted night-time power for up to 13.2 h using stored hydrogen",
+      "where": "Comparative techno-enviroeconomic evaluation, page 17",
+      "note": "450 kg x 33.33 kWh/kg x 0.50 (PEM fuel cell electrical efficiency 50%, Supplementary Table S4) = 7,499 kWh, which is 7.5 h at 1 MW. 13.2 h would need about 88% efficiency on LHV."
+    },
+    {
+      "quote": "Of the total 7,695 L/day processed, 3,645 L/day (47.4%) is consumed in hydrogen production, approximately 3,280 L/day (42.6%) is recovered as fuel-cell condensate and reused within the facility, while the remaining ~ 770 L/day (10.0%) represents net losses",
+      "where": "Fig. 4 caption, page 15",
+      "note": "The percentages are right against 7,695, but 7,695 = 4,050 + 3,645 counts the same water twice, electrolyser use is 3,645 here against 4,050 in the text and Table 5, and the outputs 3,280 + 770 = 4,050 exceed the 3,645 input shown."
+    },
+    {
+      "quote": "Following Bonferroni adjustment for multiple comparisons, the adjusted p-value for LCOE reduction was p_adj < 0.01, supporting the robustness of the observed cost improvement.",
+      "where": "Results, page 18",
+      "note": "LCOE here is one deterministic output of one simulation; no sample, test statistic, degrees of freedom or number of comparisons is reported anywhere."
+    },
+    {
+      "quote": "Sensitivity analysis showed consistent recovery rates across parameter variations, and the difference remained statistically significant after Bonferroni correction (p_adj < 0.05).",
+      "where": "Results, page 18",
+      "note": "The same statistical claim is attached to the water recovery result, again with no test reported."
+    },
+    {
+      "quote": "This study builds upon our earlier work13, which established the technical feasibility of a wastewater",
+      "where": "Introduction, page 3",
+      "source_url": "https://doi.org/10.54963/neea.v5i1.1863",
+      "source_quote": "Results demonstrate that integrating water reuse reduces the levelized cost of electricity from 0.10 to 0.0866 USD/kWh, avoids approximately 157,000 tonnes of CO₂-equivalent (tCO2 -eq)emissions, and enables the recovery of nearly 400,000 L/day of process water.",
+      "note": "The earlier paper, published 12 January 2026 and cited as reference 13, reports the same system (22.75 MW PV, 2.25 MW electrolyser, 450 kg storage, 1 MW fuel cell), the same LCOE pair, the same CO2 total, the same 13.2 h and the same Monte Carlo range. A 20-word n-gram comparison of the two full texts found 36 shared runs totalling about 1,450 words, the longest 128 words."
+    },
+    {
+      "quote": "This line graph in Fig. 6 presents the cumulative net cash flow over the project’s 25-year life, with the breakeven point occurring around Year 10",
+      "where": "Techno-economic analysis, page 16",
+      "note": "Fig. 6 is a line chart of LCOE across four supply options (read on the rendered page); no cash-flow figure exists. Two paragraphs later the same figure is called a bar chart comparing LCOE, so the breakeven and IRR result has no figure behind it."
+    },
+    {
+      "quote": "While site-specific raw industrial datasets (e.g., unaggregated wastewater composition and proprietary load profiles) are restricted due to contractual confidentiality, all techno-economic, environmental, and operational parameters required to reproduce the analysis are provided in the Supplementary Information (Tables S1–S8).",
+      "where": "Data availability, page 22",
+      "source_url": "https://static-content.springer.com/esm/art%3A10.1038%2Fs41598-026-44016-3/MediaObjects/41598_2026_44016_MOESM1_ESM.docx",
+      "source_quote": "PEM fuel cell\tElectrical efficiency\t50\t%\tEnergy Environ. Sci.",
+      "note": "The supplementary file downloads (HTTP 200, 22 KB) and holds Tables S1 to S9 of assumptions, but without annual electricity delivered the LCOE cannot be recomputed from it."
+    },
+    {
+      "quote": "the complete set of equations and corresponding symbols is subsequently summarized in Table 2 for ease of reference",
+      "where": "Analytical modelling, simulation, and validation, page 10",
+      "note": "Table 2 is a sizing trade-off table and contains no equations; Tables 2 and 4 also carry the same caption, and Eq. (4) has no discount factors although a 7% discounted cash flow is described, while Eq. (5) multiplies two emission factors together (both read on the rendered pages 10 and 11)."
+    }
+  ],
+  "looked_at": "Full text of the 25-page PDF including all seven tables, seven figures and the reference list; pages 10, 11, 15, 16 and 18 rendered and read as images to check the five equations, Fig. 4, Fig. 5, Fig. 6 and Fig. 7 against the extracted text; the supplementary DOCX (Tables S1 to S9) downloaded and read; arithmetic redone in Python for the CO2 totals, the water balance and percentages, the freshwater tariff saving, the CAPEX unit costs, the OPEX build-up, the fuel-cell run time and the LCOE annuity; three related-work searches and the authors' earlier paper (doi 10.54963/neea.v5i1.1863) downloaded in full and compared with a 20-word n-gram overlap; eight distinctive sentences searched in Europe PMC open-access full text and Crossref, with no match outside this paper, which is not proof of originality because Europe PMC indexes open-access full text only; ten references looked up in Crossref, all found, four of them under a different DOI from the one printed (references 1, 27, 30 and 57); retraction checked for this paper and the earlier one, none found. WebSearch was not used. The hourly simulation, the HOMER Pro model and the site load and effluent data could not be checked because they are not published.",
+  "agent": "claude-opus-5-5",
+  "date": "2027-01-01",
+  "picked": "chosen"
+}
