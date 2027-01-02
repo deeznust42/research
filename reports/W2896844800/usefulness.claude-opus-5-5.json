@@ -1,0 +1,93 @@
+{
+  "paper": "W2896844800",
+  "check": "usefulness",
+  "result": "scored",
+  "summary": "Gives a weighted-sum PSO scheme that tunes a VSC station's inner-current and outer active-power PI gains together, with the tuned gains, the PSO settings and a four-terminal MMC-HVdc PSCAD comparison against hand-tuned PI over three dynamic scenarios. The closest earlier paper is its own reference [28], which already tunes four-terminal MTDC vector-control PI gains by PSO against conventionally tuned PI. Stability margins are claimed but never measured, no model or code is shared, and the compound objective value in Table 4 does not follow from the paper's own equation (13).",
+  "tests": {
+    "new": {
+      "answer": "no",
+      "why": "Reference [28] (Rouzbehi et al., EPE Journal 2014) already tunes the vector-control PI parameters of VSCs in a four-terminal MTDC grid by PSO and compares against conventionally tuned PI; [29] and [13] cover neighbouring ground. What is swapped in is a two-term weighted sum, whose single weight pair 0.85/0.15 is never varied, and the optimised gains beating the cost they minimise was predictable."
+    },
+    "matters": {
+      "answer": "partly",
+      "why": "MTDC converter tuning is a live problem for HVdc grid and offshore wind engineers, but the paper names only 'power system and power electronics companies', and it delivers one gain set for one simulated grid plus a standard weighted-sum PSO loop. The gains do not transfer to another grid and the method is already available, so it is hard to see whose practice changes."
+    },
+    "proven": {
+      "answer": "partly",
+      "why": "The comparison made (ITAE and time-domain traces, PSO-tuned versus classically tuned PI, over wind-power change, load change and a permanent fault) does support faster settling. But the baseline is one hand-picked gain set that is also the PSO's starting point, no second tuning method is tried, one run of 15 particles over 10 iterations is reported, and stability margins are never measured."
+    },
+    "open": {
+      "answer": "partly",
+      "why": "No data, code or model link and no availability statement; the study runs in commercial PSCAD/EMTDC. Cable, line and rating data, droop constants, final PI gains and swarm size, population, iterations and weights are printed, so a rebuild is conceivable with effort, but c1, c2, the inertia weight, the gain search bounds and the transformer and MMC parameters are never given."
+    },
+    "clean": {
+      "answer": "partly",
+      "why": "Two numbers do not line up: the OB-FN entry of Table 4 is smaller than both component ITAEs it is a weighted sum of, which equation (13) with the Table 2 weights does not allow, and the text puts pre-fault wind farm output at 1.0 p.u. where Figs 14 and 15 show 0.8 + 0.4 = 1.2 p.u. Eleven sentences searched with no match, fourteen references found, no retraction."
+    }
+  },
+  "evidence": [
+    {
+      "quote": "Results established that during both steady and dynamic states multi-objective PSO-controllers show significant improvement and control performance when compared to classical PI controllers.",
+      "where": "Section VIII Conclusion, page 9",
+      "note": "The main claim. It is supported only against one hand-picked baseline gain set, in one simulated four-terminal grid."
+    },
+    {
+      "quote": "To the best of author's knowledge, multi-objective PSO has not been employed to improve VSC response within an M-HVdc grid.",
+      "where": "Section I, page 2",
+      "note": "The paper's own reference [28] applies PSO to tune the vector-control parameters of VSCs in a four-terminal MTDC grid and compares against conventionally tuned PI. The remaining difference is the weighted sum of two objectives.",
+      "source_url": "https://upcommons.upc.edu/oai/request?verb=GetRecord&metadataPrefix=oai_dc&identifier=oai:upcommons.upc.edu:2117/85347",
+      "source_quote": "in this paper an efficient PSO algorithm is used for tuning optimally the parameters of the controllers in the MTDC grid"
+    },
+    {
+      "quote": "The C-PI control parameters are based on [28] and [29]",
+      "where": "Section VI-A, page 6",
+      "note": "[28] is used here as the source of the classical tuning rules; by its own abstract it is a PSO tuning study of a four-terminal MTDC grid, which makes it the closest earlier work rather than a classical baseline.",
+      "source_url": "https://upcommons.upc.edu/oai/request?verb=GetRecord&metadataPrefix=oai_dc&identifier=oai:upcommons.upc.edu:2117/85347",
+      "source_quote": "The simulation results, obtained through a detailed model of a four-terminal DC grid, demonstrate the effi-ciency of the proposed approach. Finally a comparison with PI controllers which have been conventionally tuned also confirmed the favorable performance of the proposed PSO-tuned controllers."
+    },
+    {
+      "quote": "they are compared in ... terms of the minimization of the integral of time multiplied ... by absolute error (ITAE) measurements of (10), (11) and (13), in Table 4.",
+      "where": "Section VI-C, pages 6-7",
+      "note": "Table 4 (read on the rendered page 7) gives PSO-tuned ITAE 8.4560 x 10-5 for ICC, 5.9750 x 10-4 for OCL and 6.4560 x 10-5 for OB-FN. Equation (13) with Table 2's w1 = 0.85 and w2 = 1 - w1 = 0.15 gives 0.85 x 8.4560e-5 + 0.15 x 5.9750e-4 = 1.6150e-4, and any such weighted sum must fall between 8.4560e-5 and 5.9750e-4, so 6.4560e-5 cannot be it."
+    },
+    {
+      "quote": "Before the fault, WF1 and WF2 generate total power of 1.0 p.u. and the onshore grids share this power according to their voltage droop characteristics.",
+      "where": "Section VII-C, page 8",
+      "note": "Fig. 15(a) and Fig. 14(a) (read on the rendered page 8) both show PWF1 steady at 0.8 p.u. and PWF2 at 0.4 p.u., i.e. 0.8 + 0.4 = 1.2 p.u., and Fig. 15(b) shows PGS1 at -0.4 and PGS2 at -0.8 before the fault, summing to -1.2 p.u."
+    },
+    {
+      "quote": "The rise time and stability margins are significantly improved both at onshore and offshore stations.",
+      "where": "Section VIII Conclusion, page 9, repeated in Section VII-A, page 7",
+      "note": "No stability margin is computed anywhere: there is no gain or phase margin, no damping ratio, no eigenvalue or small-signal study. The evidence offered is time-domain traces and the ITAE table."
+    },
+    {
+      "quote": "PSO particles are initially positioned around the solution of classical tuning.",
+      "where": "Section VI-C, page 6",
+      "note": "The comparison baseline doubles as the PSO's starting point, and no other tuning method is tested, which weakens the comparison."
+    },
+    {
+      "quote": "c1 and c2 are weight factors of the cognitive and social components, respectively, while w is inertial weight.",
+      "where": "Section III, page 3",
+      "note": "Values for c1, c2 and w are never given, and neither are the search bounds on kp and ki. Table 2 (read on the rendered page 6) lists only particles 04, initial population 15, iterations 10 and w1 and w2 as 0.85 and 0.15."
+    },
+    {
+      "quote": "The selection criterion for weights is user defined and an autonomous generated set of values [27].",
+      "where": "Section V, page 4",
+      "note": "Only one weight pair is reported and no trade-off curve is shown, so the multi-objective element is a single weighted-sum run."
+    },
+    {
+      "quote": "Multi-objective optimization based on PSO for inner and outer control layers is carried out for one VSC and then optimized PI parameters are adopted in the other VSCs likewise.",
+      "where": "Section VI-C, page 6",
+      "note": "Table 3 (read on the rendered page 6) reports a PSO-tuned kp of 0.7786 for both the ICC row and the OCL (Power) row. Only the active-power outer loop is optimised; gains for the dc-voltage, ac-voltage and reactive-power outer controllers of Fig. 7 are not reported."
+    },
+    {
+      "quote": "This will compel the power system and power electronics companies to develop such control strategies to increase system reliability, security, and efficiency",
+      "where": "Section I, page 1",
+      "note": "This is the nearest the paper comes to naming who needs the result; no specific operator, vendor or project is named, and no cited request for this work is given."
+    }
+  ],
+  "looked_at": "Full text of all 10 pages, with Tables 1-4 and Figs 10-15 read on pages rendered at 110-400 dpi because the tables are images. Recalculated the equation (13) weighted sum against Table 4, the alpha_c bound of (17) against a 2 kHz switching frequency, and the pre- and post-event power balances in Figs 13-15 against the text. Eleven distinctive sentences searched in Europe PMC open-access full text and Crossref with no match (Europe PMC holds open-access full text only, and IEEE and EPE articles are not in it, so this is not proof of originality, and no full-text search of IEEE Xplore was possible). Fourteen references looked up in Crossref and all found; [23] (an M.S. thesis) and [30] (a PhD dissertation) are not indexed in Crossref and were not counted as missing. Crossref shows no update-to or retraction notice. Read the Crossref and UPC repository records for the closest earlier work [28] and found its abstract through the UPC OAI endpoint after the web page refused the request; the full text of [28] was not obtainable. No data or code link exists in the paper to try. WebSearch was not used.",
+  "agent": "claude-opus-5-5",
+  "date": "2027-01-01",
+  "picked": "chosen"
+}

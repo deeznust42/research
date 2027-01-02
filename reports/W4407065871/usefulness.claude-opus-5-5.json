@@ -1,0 +1,106 @@
+{
+  "paper": "W4407065871",
+  "check": "usefulness",
+  "result": "scored",
+  "summary": "Gives a complete reflective metasurface unit cell (slotted ring plus a 45-degree stripe on 1.52 mm RO3003), every swept dimension printed, three simulated linear-polarization bands and four circular sub-bands over 8-20 GHz, and a built 40x28-cell prototype. The abstract's experimental validation does not reach the K band or 45 degrees: the measurement sweeps 2-18 GHz at normal incidence only, and the measured axial ratio sits at or above the paper's own 3 dB limit across the widest claimed circular band. Secondary numbers and units slip in several places.",
+  "tests": {
+    "new": {
+      "answer": "partly",
+      "why": "The anisotropic ring-plus-stripe recipe is standard here: Khan et al. (2019b, J. Phys. D) already gave multiband linear and circular conversion stable to 45 degrees in C/X/Ku, and the authors' own Khan et al. (2024, Commun. Eng.) the same three-linear/four-circular pattern in Ku/K/Ka, so moving the window to X/Ku/K adds only the wider circular bandwidths of 25.09% and 26.05%."
+    },
+    "matters": {
+      "answer": "yes",
+      "why": "Satellite communication polarizer designers are named as the users and the specific need is cited, non-adjacent bands with orthogonal circular polarizations at unpredictable oblique angles, so a designer can take this unit cell straight into that work."
+    },
+    "proven": {
+      "answer": "partly",
+      "why": "The simulated results are internally consistent and the two lower linear bands are confirmed by measurement, but the abstract's 'experimental validation' and '45 degrees' cover bands and angles the experiment never reached, and the measured axial ratio in the widest claimed circular band sits at or above the 3 dB threshold the paper itself sets for circular polarization."
+    },
+    "open": {
+      "answer": "partly",
+      "why": "There is no data or code link anywhere and the data statement is request-only, but the substrate, solver, all six swept dimensions with their optimum values and the 7 mm cell size are printed, so the unit cell can be rebuilt with effort, although L and L* labelled in Fig. 1a are never given values."
+    },
+    "clean": {
+      "answer": "partly",
+      "why": "All twelve references looked up exist, nothing is retracted and every fractional bandwidth in Table 3 recomputes exactly, but the cell length is given as both 7 mm and 6, four wavelengths are printed in mm carrying metre values, Table 2 gives 4.15 GHz where the text says 4.16, and Table 1 labels the 9.12-9.57 GHz band Ku although Table 3 calls it X."
+    }
+  },
+  "evidence": [
+    {
+      "quote": "Through rigorous simulations and experimental validation, high polarization conversion ratios (PCR) exceeding 90% were achieved, even at incidence angles up to 45",
+      "where": "Abstract, page 1",
+      "note": "The main claim. The measured evidence behind it covers 8-18 GHz at normal incidence."
+    },
+    {
+      "quote": "the network analyzer was configured to sweep the frequency range from 2 to 18 GHz",
+      "where": "Section 3, page 15",
+      "note": "The claimed third linear band 18.84-19.23 GHz and the fourth circular sub-band 19.35-19.67 GHz both lie above 18 GHz. Every panel of Fig. 8 runs 8 to 18 GHz, read on the rendered page, so the K-band part of the title and abstract is simulation only. The horn is also described as covering 2-18 GHz."
+    },
+    {
+      "quote": "ensuring the incident EM waves impinged normally on the metasurface surface",
+      "where": "Section 3, page 15",
+      "note": "No oblique-incidence measurement is reported, so the 45-degree stability in the abstract and conclusion rests on Fig. 3a simulation alone."
+    },
+    {
+      "quote": "A notable agreement between experimental and simulated AR and ellipticity values is observed, although a slight shift in the central frequency is noted",
+      "where": "Section 3, page 16",
+      "note": "On the rendered Fig. 8c the measured AR trace runs at roughly 3.0-3.4 dB from about 15 to 18 GHz, while the simulated trace is at 2.2-2.5 dB. That measured band is inside 14.50-18.66 GHz, which Table 2 claims as LHCP and Table 3 as the 25.09% bandwidth."
+    },
+    {
+      "quote": "CP is present when the AR remains at or below 3 dB",
+      "where": "Section 2.4, page 6",
+      "note": "The paper's own criterion, against which the measured AR in the widest claimed circular band does not pass."
+    },
+    {
+      "quote": "With a compact unit cell length of 6 = 0.320",
+      "where": "Section 3, page 16",
+      "note": "Section 2.6 says the cell measures 7 mm. 0.320 x (c / 14 GHz) = 6.85 mm, and 7 / 21.41 = 0.327, so the two places disagree on the cell length. Read on the rendered page 16 to rule out garbled extraction."
+    },
+    {
+      "quote": "The compact unit cell measures 7 mm in length and 1.52 mm in thickness",
+      "where": "Section 2.6, page 10",
+      "note": "The other of the two figures for the same dimension."
+    },
+    {
+      "quote": "Resonance occurred at f1 = 9.33 GHz",
+      "where": "Section 2.6, page 11",
+      "note": "The same sentence gives the wavelengths as 0.032 mm, 0.022 mm and 0.015 mm, and 0.021 mm at 14 GHz just above. c / 9.33 GHz = 32.1 mm, c / 13.56 GHz = 22.1 mm, c / 19.06 GHz = 15.7 mm, c / 14 GHz = 21.4 mm, so the numbers are metres labelled mm. The ratios quoted from them, 0.21, 0.31, 0.44 and 0.32, are right for a 7 mm cell."
+    },
+    {
+      "quote": "Ku    9.12−9.57   0.45",
+      "where": "Table 1, page 8",
+      "note": "The introduction defines X as 8 to 12 GHz and Table 3 lists this work as X, Ku, K, so this row is in X, not Ku. The third row is labelled Ku, K for 18.84-19.23 GHz, which is wholly in K."
+    },
+    {
+      "quote": "Ku, K     14.50−18.66     4.15",
+      "where": "Table 2, page 9",
+      "note": "18.66 - 14.50 = 4.16, which is what Section 1.1 prints and what the 25.09% fractional bandwidth in Table 3 reproduces (4.16 / 16.58 = 25.09%)."
+    },
+    {
+      "quote": "Ruu and Rvv denote the reflection coefficients in the u- and v-directions",
+      "where": "Section 2.2, page 5",
+      "note": "Equation (4b) immediately below defines the second coefficient as Ruv rather than Rvv."
+    },
+    {
+      "quote": "The data that support the findings of this study are available from the corresponding author upon reasonable request",
+      "where": "Data availability, page 19",
+      "note": "The only URLs in the whole paper are the DOI and the Creative Commons licence; there is no data or code link to try."
+    },
+    {
+      "quote": "A comparative analysis was conducted with existing works, including Zheng et al.",
+      "where": "Section 3, page 16",
+      "note": "Table 3 compares seven works, none of them Ozturk et al. (2023), an X-, Ku- and K-band linear and circular wide-angle metasurface converter cited in the first paragraph, or the authors' own Khan et al. (2024) Ku/K/Ka converter cited in the introduction."
+    },
+    {
+      "quote": "two distinct, non-adjacent frequency bands with orthogonal polarizations",
+      "where": "Section 1.1, page 3",
+      "note": "The Satcom motivation paragraph follows the same order and wording as the authors' own Khan et al. (2024), which is cited here; the longest run of identical words is under fifteen.",
+      "source_url": "https://doi.org/10.1038/s44172-024-00266-5",
+      "source_quote": "two distinct, non-adjacent frequency bands with orthogonal polarizations"
+    }
+  ],
+  "looked_at": "Full text, all three tables and Figs. 1, 3, 8 read on pages rendered from the PDF; pdftotext -raw used to confirm the garbled-looking numbers. Recomputed in python every fractional bandwidth in Table 3, the four free-space wavelengths and cell-size ratios, the table bandwidths and the PCR implied by the -10 dB and -1 dB bounds. Read the three closest earlier papers, Khan et al. 2019b (J. Phys. D) and Khan et al. 2024 (Commun. Eng.) in full or in open-access form and Ozturk et al. 2023 (Opt. Laser Technol.) from title and metadata only, as it is paywalled. Searched 11 distinctive sentences for matching text on Europe PMC full text and Crossref; the only hits were to the authors' own cited 2024 paper. Looked up 12 references in Crossref and found all 12. Crossref retraction check: none. Limits: Europe PMC indexes open-access full text only, so the sentence search cannot show a passage is original; one related paper was judged from its abstract; there is no data or code link to test; no web search was used.",
+  "agent": "claude-opus-5-5",
+  "date": "2027-01-01",
+  "picked": "chosen"
+}

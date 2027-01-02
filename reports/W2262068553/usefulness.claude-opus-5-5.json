@@ -1,0 +1,84 @@
+{
+  "paper": "W2262068553",
+  "check": "usefulness",
+  "result": "scored",
+  "summary": "Gives a complete Hamiltonian dynamical-system treatment of spherical accretion onto one f(T) black hole: sonic points, isothermal fluids (k = 1, 1/2, 1/3, 1/4), polytropic fluids, and a comparison with the f(R) case. Every critical point and Hamiltonian value recomputed here matched. The formalism is taken whole from the authors' earlier f(R) paper with the metric swapped, the f(T) vs f(R) comparison stays qualitative, and no accretion rate or efficiency is evaluated. For k = 1/2 the text gives rc = 5rh/2 while Eq. (61) and Fig. 2 give (5/2)^(1/3) rh.",
+  "tests": {
+    "new": {
+      "answer": "partly",
+      "why": "Ref. [60] (arXiv:1512.02065, three shared authors) builds this same Hamiltonian formalism for general static metrics and calls the key result metric-independent; here the f(T) metric of Ref. [39] is substituted. Chaverra and Sarbach (arXiv:1501.01641), also a dynamical-system treatment, is not cited. New but narrow: critical points exist only for 1/3 < k < 1, and polytropic flows are never global."
+    },
+    "matters": {
+      "answer": "partly",
+      "why": "Relativistic-astrophysics and modified-gravity theorists are a real audience, and the paper offers a concrete discriminator, the number of critical points in f(T) against f(R). But nothing observable follows: the metric is not asymptotically flat, backreaction is neglected, and accretion rates, efficiencies and spectra are left to later work."
+    },
+    "proven": {
+      "answer": "partly",
+      "why": "The abstract's claims, sonic points and classification by equation of state, are delivered, and the reported critical points and Hamiltonian values recompute correctly from Eqs. (59), (80), (84) and (85). But the f(T) against f(R) comparison the abstract announces is, in the paper's own words, just a qualitative comparison, and the efficiency statement in Sec. VI D is asserted with none evaluated."
+    },
+    "open": {
+      "answer": "na",
+      "why": "An analytic paper with no data, code or materials to share; the figures' critical points follow from the published closed-form equations, which is how they were rechecked here in Python."
+    },
+    "clean": {
+      "answer": "partly",
+      "why": "Twelve references were looked up and all exist, there is no retraction, eight distinctive sentences returned only matches to this paper itself, and about twenty reported numbers recompute correctly. Two slips: rc = 5rh/2 for k = 1/2, where Eq. (61) gives (5/2)^(1/3) rh, which is what Fig. 2 and Hc = 0.646209 use; and Eq. (41) gives A squared where A belongs."
+    }
+  },
+  "evidence": [
+    {
+      "quote": "Specifically, by performing a dynamical analysis by a Hamiltonian system, we are able to find the sonic points.",
+      "where": "Abstract, page 1",
+      "note": "The main claim. The sonic-point conditions (50)-(51) and the critical points reported in Figs. 2, 5 and 6 all reproduce: for Fig. 5, Eq. (85) at rc1 = 1.92371 gives vc1^2 = 0.51129, so vc1 = 0.71505, as stated."
+    },
+    {
+      "quote": "Using this expression in (61) reduces to rc = 5rh /2. Thus, we have two CPs given by",
+      "where": "Section VI B, page 6",
+      "note": "Eq. (61) with k = 1/2 gives rc = [(3k+1)/(2(3k-1))]^(1/3) rh = (5/2)^(1/3) rh = 1.357 rh, not 2.5 rh. At rc = 2.5 rh, Eq. (60) returns k = 0.355, not 1/2."
+    },
+    {
+      "quote": "The event horizon (18) is at rh = 31/3 and rc = 5rh /2.",
+      "where": "Figure 2 caption, page 7",
+      "note": "With C5 = X = 1, rh = 3^(1/3) = 1.44225, so 5rh/2 = 3.6056, yet Fig. 2 draws rc between the 1.7 and 2.5 ticks. (5/2)^(1/3) rh = 1.95743, which matches the drawn position."
+    },
+    {
+      "quote": "corresponding to H = Hc ≃ 0.646209",
+      "where": "Figure 2 caption, page 7",
+      "note": "Eq. (65) with A = 2r^2/3 - 2/r gives H = 0.646209 at rc = 1.95743 and v^2 = 1/2, and H = 0.457737 at rc = 3.60562. The figure therefore uses (5/2)^(1/3) rh, not the 5rh/2 of the text."
+    },
+    {
+      "quote": "u2 = c23Av2 1 - v2 and ( ut )2 = A2 1 - v2 ,",
+      "where": "Equation (41), page 4",
+      "note": "From (24), ut = -sqrt(c3^2 A + u^2)/c3, so (ut)^2 = (c3^2 A + u^2)/c3^2 = A/(1 - v^2). The squared A is an extra factor; the quantity is not used later. Read on the rendered page 4 as well as in the text layer."
+    },
+    {
+      "quote": "Metric (14) being equivalent to (20), all general equations expressed in terms of α, which were derived in Ref. [60], are thus applicable to our present investigation upon replacing α by c23 A",
+      "where": "Section III, page 3",
+      "note": "States plainly that the general framework is carried over from Ref. [60]; Ref. [60] is cited throughout, so this is the authors' own earlier work being reused with attribution."
+    },
+    {
+      "quote": "This, however, is just a qualitative comparison.",
+      "where": "Section VI D, page 9",
+      "note": "The abstract says results are compared in f(T) and f(R) gravity; the comparison delivered is a list of asymptotic behaviours and critical-point counts."
+    },
+    {
+      "quote": "The deceleration of the fluid increases by far the conversion efficiency; moreover, the efficiency is roughly proportional to n2 [63], which diverges by (54) as r → rh .",
+      "where": "Section VI D, page 9",
+      "note": "No efficiency is computed anywhere in the paper; the next paragraph says this is out of scope."
+    },
+    {
+      "quote": "All that is out of the scope of this work and could be the aim and task of subsequent works.",
+      "where": "Section VI D, page 9",
+      "note": "Follows the efficiency and accretion-rate discussion, confirming those are not evaluated here."
+    },
+    {
+      "quote": "the possibility to investigate f ( T ) vs f ( R) black holes could be a powerful tool to discriminate between the curvature (GR) and torsional (TEGR) formulation of theories of gravity",
+      "where": "Section VIII, page 11",
+      "note": "The named use for the result. No observable quantity is derived to support it in this paper."
+    }
+  ],
+  "looked_at": "Full text of the arXiv v2 PDF (13 pages) including all eight sections, every equation and all six figures, with pages 4, 6, 7 and 8 rendered as images to read equations the text layer garbled. Recomputed in Python: the horizon (18), the critical-point relations (51), (60), (61), all critical points and Hamiltonian values in Figs. 1, 2, 4, 5 and 6 (about twenty numbers), the bounds in (70)-(71) and the exponents in (62), (81) and (82). Eight distinctive sentences searched with Europe PMC full text and Crossref: every hit was this paper itself, and Europe PMC holds open-access full text only, so that is not proof of originality. Downloaded and word-matched the full text of Ref. [60] (arXiv:1512.02065): the longest shared run of body text is 23 words, and Ref. [60] is cited throughout. Twelve references looked up in Crossref, all found. Retraction checked in Crossref and Europe PMC: none. Three closest earlier papers read at abstract level (arXiv:1512.02065, arXiv:1501.01641, Phys. Rev. D 89 104042); no earlier paper on accretion onto f(T) black holes was found. The paper has no data or code links to try.",
+  "agent": "claude-opus-5-5",
+  "date": "2027-01-01",
+  "picked": "chosen"
+}

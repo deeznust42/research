@@ -1,0 +1,110 @@
+{
+  "paper": "W4321785419",
+  "check": "usefulness",
+  "result": "scored",
+  "summary": "Gives a numerical solution for a copper-water/methanol nanofluid over a 3D stretching sheet with an exponential (Reynolds) temperature-dependent viscosity, and reproduces Wang's 1984 skin-friction value. The title's non-Newtonian fluid is never modelled, the same step in 2D is already in the paper's own reference 14, the heat-transfer validation table holds values that cannot be right, and one paragraph gives both directions for the effect of the viscosity parameter.",
+  "tests": {
+    "new": {
+      "answer": "no",
+      "why": "The paper's own reference 14 (Akbar et al. 2016) already combines nanofluid MHD flow over a stretching sheet with exponential temperature-dependent viscosity; this swaps that 2D problem for Wang's 3D stretching sheet, as in Shateyi and Marewo 2017 and Nadeem et al. 2014, and the trends that come out are the expected ones."
+    },
+    "matters": {
+      "answer": "partly",
+      "why": "Sheet-extrusion and paper production are a plausible audience for stretching-sheet work, but no group is named and the outcomes are qualitative trends with no quantity a designer could use."
+    },
+    "proven": {
+      "answer": "no",
+      "why": "The title claims a non-Newtonian nanofluid and a thermally laminated flow, yet Eqs. (2)-(3) are the Newtonian boundary-layer equations with a variable viscosity and no non-Newtonian constitutive model or lamination appears anywhere in the paper."
+    },
+    "open": {
+      "answer": "partly",
+      "why": "There is no data or code link and the statement is on request, but the model is fully printed and I rebuilt and re-solved it in Python, matching the paper's own Table 2 value."
+    },
+    "clean": {
+      "answer": "no",
+      "why": "Table 3 gives negative heat transfer rates that the stated boundary conditions cannot produce and lists a 1984 single-phase study at nanoparticle volume fractions, one paragraph says skin friction both rises and falls with the same parameter, and text, Table 1 and figures disagree on whether the material is copper, methanol or CNTs."
+    }
+  },
+  "evidence": [
+    {
+      "quote": "Variable fluid properties analysis for thermally laminated 3-dimensional magnetohydrodynamic non-Newtonian nanofluid over a stretching sheet",
+      "where": "Title, page 1",
+      "note": "Main claim. The words non-Newtonian and laminated appear only in the title. Eqs. (2)-(3) on page 3 are the Newtonian boundary-layer momentum equations with a variable viscosity; no shear-dependent constitutive law is written anywhere, and the body never mentions lamination."
+    },
+    {
+      "quote": "The motivation behind this work is that there is no previous work which reported combined analysis of nanoparticles with Reynolds mode of viscosity",
+      "where": "Introduction, page 3",
+      "note": "Reference 14 of this paper is that combination, in 2D.",
+      "source_url": "https://doi.org/10.1016/j.cplett.2016.08.043",
+      "source_quote": "A numerical study of magnetohydrodynamic transport of nanofluids over a vertical stretching sheet with exponential temperature-dependent viscosity and buoyancy effects"
+    },
+    {
+      "quote": "Akbar, N. S., Tripathi, D., Khan, Z. H. & Bég, O. A. A numerical study of magnetohydrodynamic transport of nanofluids over a vertical stretching sheet with exponential temperature-dependent viscosity and buoyancy effects",
+      "where": "Reference 14, page 10",
+      "note": "Exponential temperature-dependent viscosity is the Reynolds model of Eq. (12). Closest other earlier work: Shateyi and Marewo 2017, 3D MHD nanofluid over a stretching sheet (doi 10.5772/65803), and Nadeem, Haq and Khan 2014 (doi 10.1016/j.aej.2013.11.003), which the paper itself uses for comparison."
+    },
+    {
+      "quote": "Heat transfer rate outcomes comparison for pure fluid ... 0.27741 ... 1.3532 ... − 0.4496 ... − 1.8021",
+      "where": "Table 3, page 9",
+      "note": "With theta(0) = 1, theta(infinity) = 0 and no heat source, theta falls monotonically, so the reduced heat transfer rate -theta'(0) cannot be negative; four of the eight rows in every column are negative. Re-solving Eqs. (8)-(10) for the pure fluid (phi = 0, alpha = 0, M = 0, lambda = 1) in Python by RK4 shooting, and again by quadrature, reproduced this paper's own Table 2 entry f''(0) = -1.173721 and gave -theta'(0) = 0.852 at Pr = 1 and 2.259 at Pr = 5, not the 0.27741 and 1.3532 printed here. The same code gave the textbook 0.58199 for the 2D limit at Pr = 1. Values read on the rendered page 9."
+    },
+    {
+      "quote": "The three-dimensional flow due to a stretching flat surface",
+      "where": "Reference 25, page 10",
+      "note": "Table 3 attributes values to this reference at nanoparticle volume fractions 0.1, 0.3 and 0.4, while the same table's caption says the comparison is for a pure fluid. Reference 25 is a 1984 single-phase study with no nanoparticle volume fraction in it.",
+      "source_url": "https://doi.org/10.1063/1.864868",
+      "source_quote": "The three-dimensional flow due to a stretching flat surface"
+    },
+    {
+      "quote": "an enhancement in skin friction is noted for enhancing values of the temperature dependent viscosity parameter α. As increasing temperature dependent viscosity parameter α enhance the fluid resistance that will enhance the skin friction coefficient. Further increasing values of α decreases skin friction coefficient both in x and y directions.",
+      "where": "Results and discussion, page 8",
+      "note": "One paragraph states both directions for the same parameter. On the rendered page 7, the arrow in Fig. 5b labelled α = 0, 0.2, 0.4 points downward and the arrow in Fig. 6b points downward too, so the figures show a fall."
+    },
+    {
+      "quote": "Methanol is one of the most applicable nanoparticles that result in a very effective way to boost the thermal conductivity",
+      "where": "Introduction, page 3",
+      "note": "Table 1 on page 9 lists Methanol under the heading Base fluid and only Copper under Nanoparticles, and the abstract says water is the base fluid. Text and table disagree on what methanol is."
+    },
+    {
+      "quote": "An incompressible, laminar flow of CNTs is considered over a horizontally held sheet with stretching surface",
+      "where": "Formulation of the problem, page 3",
+      "note": "The abstract, Table 1 and every figure legend are for copper particles in water or methanol. Carbon nanotubes appear nowhere else in the model or in the property table."
+    },
+    {
+      "quote": "The shooting technique is employed to numerically expound",
+      "where": "Numerical illustration, page 4",
+      "note": "The text says RK4 shooting with a secant update and a step of 0.01. On the rendered page 5 the flow chart above the listing reads Call bvp4c and Evaluation of solution by Deval function, which is MATLAB collocation, while the listing printed under it is Maple (restart; odeSys; dsolve(..., numeric)). Three different solution methods are described for one calculation."
+    },
+    {
+      "quote": "Numerical code to evaluate the solutions is listed below",
+      "where": "Numerical illustration, page 5",
+      "note": "Read on the rendered page 5: the listing sets bcs with g(0)=0 twice and with theta(infinity)=1, while Eq. (11c) sets theta(infinity)=0; the dsolve call supplies only f(0)=alpha, g(0)=0 and D(f)(0)=f1, no temperature equation or condition; and the closing line is plot(f(yi), yi = o..0). As printed it cannot be run."
+    },
+    {
+      "quote": "Equations (1)–(5) convey the following reduced form after utilizing the Eqs. (6a–e, 7)",
+      "where": "Formulation of the problem, page 4",
+      "note": "Read on the rendered page 4: Eq. (10) is printed as (knf/kf)theta'' + Pr(1 - phi + phi(rho cp)s/(rho cp)f)[(f theta' + lambda g)] = 0, adding f theta' to a bare g instead of multiplying (f + lambda g) by theta'. Eqs. (2) and (3) on page 3 likewise take the viscous term as (1/rho_nf) d/dy(mu_nf(T) du/dz), a mixed y-z derivative, where the boundary layer on a sheet in the x-y plane requires d/dz. Neither printed equation reduces to the system that was solved."
+    },
+    {
+      "quote": "This model is being used for manipulating and designing the surfaces such as stretching/shrinking wrapping and panting devices in nanotechnology",
+      "where": "Abstract, page 1",
+      "note": "No field, industry or kind of practitioner is named here or in the conclusion, and nothing in the paper or its references shows that such a group asked for this result."
+    },
+    {
+      "quote": "The data sets used and/or analyzed during the current study can be made available from the corresponding author on reasonable request.",
+      "where": "Data availability, page 9",
+      "note": "There is no data or code link to try; I found none anywhere in the paper. The governing equations and boundary conditions are printed in full, and I rebuilt and re-solved them in Python, so the work can be repeated with effort."
+    },
+    {
+      "quote": "Li, P., Huang, X. & Zhao, Y.-P. Active control of electro-visco-fingering in Hele-Shaw cells using Maxwell stress. Science 25, 105204 (2022).",
+      "where": "Reference 36, page 10",
+      "note": "Crossref places this article in iScience 25, 105204 (2022), not Science. A small slip: all 12 references I looked up were found.",
+      "source_url": "https://doi.org/10.1016/j.isci.2022.105204",
+      "source_quote": "Active control of electro-visco-fingering in Hele-Shaw cells using Maxwell stress"
+    }
+  ],
+  "looked_at": "Full text of all 11 pages with every table and figure caption, plus pages 3, 4, 5, 7 and 9 rendered at 110-130 dpi and read as images to check the equations, the code listing, Table 3 and the arrows in Figs. 5 and 6. Re-solved Eqs. (8)-(10) for the pure fluid in Python twice, by RK4 shooting and by quadrature; both reproduced the paper's Table 2 value f''(0) = -1.173721 and the textbook 2D value 0.58199, and both disagreed with Table 3. Checked Table 1 by recomputing Pr = mu cp / k for water and methanol, which agrees. Searched 9 distinctive sentences as exact phrases on Europe PMC open-access full text and Crossref: no match outside this paper, though Europe PMC holds open-access full text only, so that is not proof the text is original. Looked up 12 references in Crossref and found all 12. Checked Crossref update-to and Europe PMC for a retraction: none. Searched Crossref, Europe PMC and arXiv for the closest earlier work and read the records for Akbar et al. 2016, Shateyi and Marewo 2017 and Nadeem et al. 2014. No data or code link exists in the paper, so none could be tried. No web search tool was used.",
+  "agent": "claude-opus-5-5",
+  "date": "2027-01-01",
+  "picked": "chosen"
+}

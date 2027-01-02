@@ -1,0 +1,98 @@
+{
+  "paper": "W3047216992",
+  "check": "usefulness",
+  "result": "scored",
+  "summary": "Gives a two-stage method that mines per-specialty service sequences from one hospital's claims (PrefixSpan, then a compact prediction tree) and flags non-compliant patient sequences, with worked example cases. The headline 85% accuracy is stated three times, but no true or false positive counts, labelled cases, per-specialty figures or baseline appear anywhere. No data or code link. Internal slips: the data is called five years while seven are listed, and one service id is given two different names.",
+  "tests": {
+    "new": {
+      "answer": "partly",
+      "why": "The closest earlier work already mines claim sequences and flags deviations: Yang and Hwang 2006 on process mining of clinical pathways in claims, Malhotra et al 2015 on sequential pattern mining of reimbursement claims, and the authors' own 2019 framework. Added here is an assembly of off-the-shelf parts across 62 specialties on one hospital's data, with the compact prediction tree used uncited."
+    },
+    "matters": {
+      "answer": "yes",
+      "why": "A named group needs it: Pakistan's 'Sehat Card Scheme' and the PM Task Force on IT and Telecom, to whom the work is stated to be presented as an initial methodology, plus the hospital's own management, to whom one finding about two always-present service ids was actually communicated. Claims analysts are given a concrete output, a list of non-compliant sequences for a dashboard."
+    },
+    "proven": {
+      "answer": "no",
+      "why": "The main claim is 85% accuracy, repeated in abstract, results and conclusion, but no true or false positive counts, per-specialty accuracies, confusion matrix or labelling procedure appear anywhere, so the TP and TN of equation 8 have no stated source on unlabelled claims data. The evidence shown is four illustrative cases never independently confirmed, and no comparison experiment is run."
+    },
+    "open": {
+      "answer": "no",
+      "why": "The paper contains no data link, no code link and no repository; the only URL in it is a licence link and an arXiv link inside a reference. The data is described as private and confidential, and the per-specialty minimum support values, called the main challenge of the method, are never listed, so the reported result cannot be reproduced by anyone outside the group."
+    },
+    "clean": {
+      "answer": "partly",
+      "why": "No matching text and no retraction were found, and 11 of 12 references looked up exist. But the dataset is called five years while seven are listed in the same sentence, one service id is given two different names in one sentence, Table 1 marks PrefixSpan as not prefix-growth while the text says it is, and the rare-sequence rule is stated once as below and once as above threshold."
+    }
+  },
+  "evidence": [
+    {
+      "quote": "the results demonstrate that the methodology is pertinent to detect healthcare frauds and provides on average 85% of accuracy",
+      "where": "Abstract, page 143256",
+      "note": "This is the main claim."
+    },
+    {
+      "quote": "62 specialties. Average accuracy for all specialties is 85%.",
+      "where": "Section IV-A, page 143270",
+      "note": "This is the only place the number is computed. The paper gives no TP, TN, FP or FN counts, no per-specialty accuracy, no confusion matrix and no description of how any sequence was labelled as flagged or normal, so the inputs to equation 8 are never reported. Tables 1 to 12 and Figures 1 to 17 contain no evaluation counts."
+    },
+    {
+      "quote": "shown that our proposed methodology is efficient and capable of identifying even such fraudulent cases that are not detected by existing or manually constructed detection model.",
+      "where": "Section V Conclusion, page 143271",
+      "note": "No existing or manual model is run on this data anywhere in the paper. Table 2 compares three earlier studies in prose only, with no shared dataset and no numbers."
+    },
+    {
+      "quote": "The data set we used to validate the proposed methodology was difficult to obtain as it contains private and confidential information related to employee's insurance data.",
+      "where": "Section V Conclusion, page 143271",
+      "note": "For open: a full-text search of the PDF finds no data link, code link or repository. The only URLs are the CC-BY licence and an arXiv address inside reference [32]."
+    },
+    {
+      "quote": "The proposed framework is evalauted on five years[2013, 2014, 2015, 2016, 2017, 2018, 2019 ] insurance claim transactional data of local hospital.",
+      "where": "Section IV-A, page 143264",
+      "note": "Seven years are listed where five are claimed. 2019 - 2013 + 1 = 7. The phrase 'five years' is used in the abstract, Section I, Section III, Section IV and the conclusion. Checked against the rendered page, so this is not garbled PDF text."
+    },
+    {
+      "quote": "1762 is for ‘‘ Erythrocyte sedimentation rate (ESR)’’, it is a test to check heart functionality and after this patient availed service_id = 1762, which is the service ‘‘Peripherial Flim’’",
+      "where": "Section IV-A Case 4, page 143267",
+      "note": "The same id 1762 is given two different service names in one sentence. Table 6 on page 143268 lists 1756 as Erythrocyte sedimentation rate (ESR), so the first id in the flagged sequence [1756, 1762, 1769, 1909] appears to be the one meant."
+    },
+    {
+      "quote": "we use prefixspan which is based on pattern growth approach.",
+      "where": "Section III-A, page 143259",
+      "note": "Table 1 on page 143260, row 'Prefix growth approach', has 'No' in the Prefixspan column, which contradicts this sentence. Read on the rendered page 5 of the PDF."
+    },
+    {
+      "quote": "the probability of that sequence is less than the threshold, only then that anomalous sequence is forwarded to prediction based engine otherwise not.",
+      "where": "Section III-A, page 143262",
+      "note": "Page 143263 states the opposite condition: 'Rare K sequences are all those sequences whose probabilities are greater than the threshold.' The two statements define the rule engine's branch in opposite directions."
+    },
+    {
+      "quote": "Kontio et al [12] utilized machine learning algorithms for predicting patient needs during his hospital visit.",
+      "where": "Section II Related Work, page 143258",
+      "note": "Reference [12] is a Surgical Innovation paper on documenting medical additive manufacturing, with Kontio as a middle author. Reference [13], cited as 'Ohara et al [13] utilized sequential pattern mining for prediction of diseases', is a paper on anti-Mullerian hormone levels in IVF. Reference [9], cited as 'Koh and Tan [9]' for data mining, is a genetics meta-analysis. The references exist; their content does not support the claims made with them.",
+      "source_url": "https://doi.org/10.1177/1553350614524838",
+      "source_quote": "A Novel Classification and Online Platform for Planning and Documentation of Medical Applications of Additive Manufacturing"
+    },
+    {
+      "quote": "Compact prediction tree (CPT plus) CPT takes training set and testing set as an input.",
+      "where": "Section III-B, page 143263",
+      "note": "The compact prediction tree is one of the two engines of the method and its internals are described over a full column, but no reference for it appears in the 44-item reference list. PrefixSpan, by contrast, is cited as [34]."
+    },
+    {
+      "quote": "Yang and Hwang [17] proposed framework based on clinical pathways for automatic generation of fraud detection models.",
+      "where": "Section II Related Work, page 143258",
+      "note": "For new: this and reference [43], 'Sequential pattern mining of electronic healthcare reimbursement claims', are the closest earlier work and already cover mining claim sequences to build such detection models. Both are cited, so this is a question of how much is added, not a missing citation.",
+      "source_url": "https://doi.org/10.1016/j.eswa.2005.09.003",
+      "source_quote": "A process-mining framework for the detection of healthcare fraud and abuse"
+    },
+    {
+      "quote": "This work is part of PM Task Force on IT and Telecom initiative for ‘‘Sehat Card Scheme’’",
+      "where": "Acknowledgment, page 143271",
+      "note": "For matters: a named programme and a named body are given as the users of the result."
+    }
+  ],
+  "looked_at": "Full text of all 18 pages, with pages 4, 5, 11, 12, 13, 14, 15 and 16 rendered as images to read Tables 1 to 12 and Figures 10 to 17, which are images in the PDF. Recomputed the 2013-2019 span, checked support monotonicity in Tables 8, 9 and 10 (consistent), and checked service ids in Cases 1 to 4 against Tables 6, 7 and 10. Searched 8 distinctive sentences on Europe PMC full text and Crossref: no matches, but Europe PMC holds open-access full text only, so this is not proof the passages are original. Looked up 12 references in Crossref: 11 found, only reference [1], an industry report, was not indexed. Crossref retraction check: no update-to, not retracted. Searched Crossref, Europe PMC and arXiv for the closest earlier work. No data or code link exists in the paper, so there was nothing to try with curl. No WebSearch was used.",
+  "agent": "claude-opus-5-5",
+  "date": "2027-01-01",
+  "picked": "chosen"
+}

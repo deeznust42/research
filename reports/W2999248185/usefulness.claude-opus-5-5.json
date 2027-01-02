@@ -1,0 +1,83 @@
+{
+  "paper": "W2999248185",
+  "check": "usefulness",
+  "result": "scored",
+  "summary": "Adds a closed-form Bhattacharyya term between Gaussian object and background models to Li's distance regularized level sets, and tests it on cardiac MRI (33 subjects), 200 dermoscopy and 176 chromoendoscopy images against DRLSE, Chan-Vese and the authors' earlier KL-based method. Dice gains are 0.02 to 0.03 with no spread or significance reported, the abstract's state-of-the-art claim does not hold for MRI in the paper's own Table 1, the closest earlier Bhattacharyya-flow work is not cited, and no code is released.",
+  "tests": {
+    "new": {
+      "answer": "partly",
+      "why": "Curve evolution that maximises the Bhattacharyya distance between the distributions inside and outside the contour was already published (Michailovich et al., IEEE TIP 2007; Derraz et al. 2009) and is not cited; what is added is a closed-form Gaussian version inside DRLSE plus a three-modality comparison that does show where the Gaussian assumption fails."
+    },
+    "matters": {
+      "answer": "partly",
+      "why": "The setting is named concretely (weak-boundary cardiac MRI, skin lesions, gastric lesions), but nobody is shown to need a 0.02 to 0.03 Dice gain, no clinical user or earlier request is cited, and no code is offered for anyone to pick up."
+    },
+    "proven": {
+      "answer": "partly",
+      "why": "The method does lead the tables on dermoscopy (0.84 DSC) and chromoendoscopy (0.73 DSC), so the narrow claim that a region term improves on DRLSE holds, but the abstract's state-of-the-art claim fails for MRI, where Table 1 puts KL-LS at 0.79 against 0.77, and no spread or significance test is given anywhere."
+    },
+    "open": {
+      "answer": "partly",
+      "why": "Two datasets are third-party benchmarks others can obtain (PH2 via [37], the York cardiac MRI set), but no code is released, the chromoendoscopy images are pointed at only through [38], and the one data link printed redirects to a page that returned HTTP 403 on every try from here."
+    },
+    "clean": {
+      "answer": "partly",
+      "why": "All twelve DSC and JI pairs in Tables 1 to 3 agree with JI = DSC/(2-DSC), ten references checked exist, eight searched sentences matched nothing earlier and there is no retraction; but the MRI section says the method outperforms every other three sentences before reporting KL-LS ahead, and equations 21 and 22 do not follow from the identities cited for them."
+    }
+  },
+  "evidence": [
+    {
+      "quote": "the effectiveness of the proposed method giving better qualitative and quantitative results when compared ... with the current state-of-the-art.",
+      "where": "Abstract, page 1",
+      "note": "This is the main claim. Table 1 on page 8 shows KL-LS ahead of the proposed method on MRI (DSC 0.79 against 0.77, JI 0.65 against 0.63)."
+    },
+    {
+      "quote": "The proposed method also outperforms the other ... methods that have been considered in this paper.",
+      "where": "Section V-B, page 7",
+      "note": "Said of the MRI experiment, and contradicted in the same section and in Table 1, where KL-LS scores higher than the proposed method."
+    },
+    {
+      "quote": "The KL-LS method shows the best results with a DSC ... of 0.79 and JI of 0.65. The proposed method performs about ... 2% lower than that of KL-LS.",
+      "where": "Section V-B, page 8",
+      "note": "Recalculated every reported pair against JI = DSC/(2-DSC): 0.77 gives 0.626 (0.63), 0.79 gives 0.653 (0.65), 0.74 gives 0.587 (0.59), 0.75 gives 0.600 (0.60), 0.84 gives 0.724 (0.72), 0.82 gives 0.695 (0.69), 0.81 gives 0.681 (0.68), 0.73 gives 0.575 (0.57), 0.70 gives 0.538 (0.54), 0.66 gives 0.493 (0.49), 0.63 gives 0.460 (0.46). All twelve agree to rounding. Table values read on the rendered pages 8 and 9."
+    },
+    {
+      "quote": "and using p. 11 (81) from [27], we obtain",
+      "where": "Section III-D, page 4, above equation 22 (equation read on the rendered page)",
+      "note": "Identity (81) of the cited cookbook is d(x^t B x)/dx = (B + B^t) x, so the derivative of (1/8) mu_O^t Sigma_O mu_O is (1/4) Sigma_O mu_O; equation 22 gives (1/8) Sigma_O mu_O. Checked numerically in one dimension with Sigma_O = 3 and mu_O = 1.7: the derivative is 1.275, equation 22 gives 0.6375. Equation 21 likewise adds a term +(1/2) Sigma_O that no log-determinant rule in the cited source produces.",
+      "source_url": "https://www.math.uwaterloo.ca/~hwolkowi/matrixcookbook.pdf",
+      "source_quote": "= (B + BT )x"
+    },
+    {
+      "quote": "The term Ap is formulated assuming that an image can ... be modeled as a mixture of Gaussians which is the main ... contribution of this paper.",
+      "where": "Section II-B, page 3",
+      "note": "The same idea, maximising the Bhattacharyya distance between the photometric distributions inside and outside an evolving contour, is the subject of a 2007 IEEE Transactions on Image Processing paper that is not in the reference list and not compared against.",
+      "source_url": "https://doi.org/10.1109/tip.2007.908073",
+      "source_quote": "Image Segmentation Using Active Contours Driven by the Bhattacharyya Gradient Flow"
+    },
+    {
+      "quote": "the derivative of equation 19 can be written as",
+      "where": "Section III-D, page 4, above equation 20",
+      "note": "Equation 20 sets the derivative with respect to phi equal to the sum of the derivatives with respect to mu and Sigma, with no chain-rule factors for how mu and Sigma depend on phi, and the region term that reaches equation 26 carries no dependence on phi or on image position."
+    },
+    {
+      "quote": "dataset is publicly available for research purposes (details ... about the data can be obtained from the webpage)",
+      "where": "Section V-B, page 7",
+      "note": "The footnote link http://www.cse.yorku.ca/~mridataset/ still redirects (to jtl.lassonde.yorku.ca/software/datasets) but that page, and the whole host, returned HTTP 403 on every request from this machine, so the data could not be reached here; this may be the server refusing this client rather than the data being gone."
+    },
+    {
+      "quote": "details about the dataset can be obtained from",
+      "where": "Section V-D, page 8",
+      "note": "The 176 chromoendoscopy images are pointed at only through reference [38], an earlier paper by some of the same authors; no link, archive or availability statement is given for them."
+    },
+    {
+      "quote": "and utilizes the DRLSE implementation model with the same",
+      "where": "Section V, page 6",
+      "note": "The implementation is Matlab with Li's parameter values, but no code, script or parameter table is released, so reproduction means rewriting it from equations 26 and 27."
+    }
+  ],
+  "looked_at": "All 11 pages of the PDF including every equation and the reference list, with pages 4, 7, 8 and 9 rendered as images to read Tables 1 to 3 and equations 15 to 26. Recalculated all 12 DSC/JI pairs in Python against JI = DSC/(2-DSC). Checked equations 21 and 22 against identities (55), (72) and (81) of the cited matrix cookbook, one of them numerically. Searched 8 distinctive sentences (Europe PMC full text and Crossref): no match, though Europe PMC holds open-access full text only, so that is not proof of originality. Looked up 11 references in Crossref: all 11 exist. Crossref retraction check: none. Three prior-work searches through the local tool (Crossref, Europe PMC, arXiv; OpenAlex was unavailable). Tried the MRI data link and the PH2 site with curl. One web search, to confirm what the 2007 Bhattacharyya gradient flow paper does.",
+  "agent": "claude-opus-5-5",
+  "date": "2027-01-01",
+  "picked": "chosen"
+}

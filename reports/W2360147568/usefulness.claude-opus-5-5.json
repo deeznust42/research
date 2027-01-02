@@ -1,0 +1,64 @@
+{
+  "paper": "W2360147568",
+  "check": "usefulness",
+  "result": "scored",
+  "summary": "Answers an open question from the complex-symmetry-analysis literature: the linearizable class of two second-order ODEs coming from a complex scalar ODE is not the class obtained by geometric linearization. Recomputing the cubic-coefficient matching confirms the conclusion. But the proof only covers transformations that leave the independent variable unchanged, while the abstract claims inequivalence under point transformations, and the displayed constraint set (3.4) does not follow from the paper's own equations (3.2), (3.3).",
+  "tests": {
+    "new": {
+      "answer": "yes",
+      "why": "The two closest earlier papers set up the two classes but leave their relation open: Mahomed and Qadir, J. Nonlinear Math. Phys. 16 (2009) gives the geometric criteria, and Ali, Mahomed and Qadir, arXiv:1001.4631 gives the complex class and lists this question as still being pursued; Mahomed and Wafo Soh (2001) classify only the quadratic case."
+    },
+    "matters": {
+      "answer": "yes",
+      "why": "Workers on symmetry-based linearization of systems of two ODEs need it: the earlier complex-methods paper states the hope that complex procedures will give all linearizable classes, and this result shows the complex class is not a relabelling of the geometric one, so both routes have to be kept and the classification continued."
+    },
+    "proven": {
+      "answer": "partly",
+      "why": "The conclusion holds where it is tested: I re-derived the cubic-term matching of Theorem 1 and found only a = b = c = d = 0 over the reals, and for Theorem 2 the matching equations have full rank for every invertible Jacobian I sampled. But the transformations used keep the independent variable fixed, so the abstract's 'inequivalent under point transformations' is wider than what is shown."
+    },
+    "open": {
+      "answer": "na",
+      "why": "A proof with no data, code or materials to share; the derivation is written out, with the omitted quadratic and linear terms given in the appendix."
+    },
+    "clean": {
+      "answer": "partly",
+      "why": "The set of equations (3.4) does not follow from the paper's own (3.2) and (3.3): the quartic conditions come out as b^4 - d^4 = 0 and a^4 - c^4 = 0, not b^4 + d^4 = 0 and a^4 + c^4 = 0. Over the reals the conclusion a = b = c = d = 0 survives either way. Fourteen references were looked up and all exist, no retraction, eight sentences searched with no matching text."
+    }
+  },
+  "evidence": [
+    {
+      "quote": "It is proved that the two classes of linearizable systems of two ODEs, provided by CSA and RSA, are inequivalent under point transformations.",
+      "where": "Abstract, page 923",
+      "note": "The main claim."
+    },
+    {
+      "quote": "where a1 , .., a4 , are functions of w, y and x.",
+      "where": "Theorem 2, Section 3, page 928",
+      "note": "The transformations tested are f = a1 w + a2 y, g = a3 w + a4 y with the independent variable unchanged: equation (3.8) gives ai' = ai,x + w' ai,w + y' ai,y, so both sides differentiate with respect to the same x. Transformations that also change the independent variable are not covered, although the abstract and the theorem say 'arbitrary (point) transformations'."
+    },
+    {
+      "quote": "DISJOINT CLASSES OF CUBICALLY SEMI-LINEAR SYSTEMS",
+      "where": "Section 3 heading, page 926",
+      "note": "Both classes contain the linear system f'' = 0, g'' = 0 (all coefficients zero in (2.9) and in (2.4)), and the proofs use 'the linear independence of A1 , A2'. The conclusion states the narrower 'they are distinct for systems of genuinely cubically semi-linear ODEs'."
+    },
+    {
+      "quote": "b4 + d4 = 0, a4 + c4 = 0, bd(b2 + d2 ) = 0, ac(a2 + c2 ) = 0,",
+      "where": "Equation (3.4), Section 3, page 928",
+      "note": "Recomputed from the paper's own (3.2): the coefficient of y'^3 there is (A1 d - A2 b)(b^3 - 3 b d^2) - (A2 d + A1 b)(3 b^2 d - d^3) = -2 A1 b d (b^2 + d^2) - A2 (b^4 - d^4). Setting it to zero with A1, A2 independent gives bd(b^2+d^2) = 0, which matches, and b^4 - d^4 = 0, not b^4 + d^4 = 0; the same for a and c from (3.3). Over the reals both versions force a = b = c = d = 0, so the theorem stands."
+    },
+    {
+      "quote": "Now equating the coeﬃcients of the cubic (in the ﬁrst derivative) terms appearing in the system (2.9) and the system (3.13), (3.14) we obtain the following set of equations",
+      "where": "Section 3, page 930",
+      "note": "Theorem 1 matches the transformed system against the geometric system (2.4); here the comparison is said to be against (2.9), the complex class itself. Also, (3.10) and (3.11) give f'' and g'' in terms of w'' and y'' with the barred coefficients, so the inverse matrix and the factor 1/(a1 a4 - a2 a3) in (3.13), (3.14) should carry bars; as printed, the two sides of the first equation of (3.15) carry different numbers of barred factors."
+    },
+    {
+      "quote": "+γ3 f + γ4 g − δ2 ,",
+      "where": "Equation (2.4), Section 2.1, page 925",
+      "note": "The second equation of the class (2.4) is printed without '= 0' and with signs that do not follow the first equation or (2.3); the coefficients are arbitrary functions, so nothing downstream changes."
+    }
+  ],
+  "looked_at": "Read the whole 12-page paper, including the appendix and all 23 references, and re-read pages 928 and 930 as rendered images to recover the barred symbols and superscripts that the text layer loses. Recomputed the Theorem 1 cubic-coefficient matching symbolically (sympy) from (2.9) and (3.1), and checked Theorem 2 by building the 10 matching equations, which are linear in the inverse-matrix entries, and measuring their rank for 200,000 random real Jacobians with determinant away from zero: rank 4 every time, smallest singular value never below 0.74, so only the trivial solution. Looked up 14 of the 23 references in Crossref and all exist; the ones not looked up are pre-1950 or non-indexed items (Lie 1883, Chern 1937 and 1940, Aminova and Aminov in Tensor N.S., a 1996 preprint, two 'work in progress' items). Checked the DOI for a retraction notice: none. Searched 8 distinctive sentences in Europe PMC open-access full text and Crossref: no matching text, but Europe PMC indexes open-access full text only, so this is not proof the wording is original, and no general web search was used. Read the closest earlier paper (arXiv:1001.4631) and ran an 8-word overlap scan of it against this paper: the only long shared runs are shared reference entries and equation symbols. No data or code links appear in the paper, so there was nothing to fetch.",
+  "agent": "claude-opus-5-5",
+  "date": "2027-01-01",
+  "picked": "chosen"
+}
