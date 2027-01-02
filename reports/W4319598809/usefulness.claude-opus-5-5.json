@@ -1,0 +1,84 @@
+{
+  "paper": "W4319598809",
+  "check": "usefulness",
+  "result": "scored",
+  "summary": "Gives a one-day simulation of three isolated microgrids (PV, wind, biomass) trading in a local market, scheduled by a JAYA-TLBO hybrid called MJLBO, with full appliance, tariff, battery and EV parameter tables. Missing: the headline 65.38% PAR reduction does not follow from the PAR values plotted in Figure 31, which give about 52%; the abstract and Section 5.5 disagree over which comparator is worst; and no data, code or generation profiles are shared.",
+  "tests": {
+    "new": {
+      "answer": "partly",
+      "why": "The closest earlier work is reference 35 (Khan and Javaid's JLBO hybrid of JAYA and TLBO for stand-alone PV-wind-battery sizing) and references 19 and 20 by the same group, which already pair appliance scheduling with a local power market in multi-microgrids; this moves that recipe to an islanded cluster with biomass, so the setting is new but the method is not."
+    },
+    "matters": {
+      "answer": "partly",
+      "why": "Off-grid rural electrification is named as the audience and Pakistani NEPRA tariffs are used, but the study is one simulated day with 18 homes and generic generation profiles and no real site, so the audience is only plausible and the result is too narrow to change what an operator does."
+    },
+    "proven": {
+      "answer": "partly",
+      "why": "The comparison is actually run and MJLBO has the best and the best mean fitness in Table 6, but the abstract's claim of the best value for all objectives is wider than the evidence: JAYA and JLBO have a lower standard deviation, TLBO has the lower worst value and the lower scheduled peak (23.76 kW against 25 kW), and everything rests on one simulated day with no repeated runs."
+    },
+    "open": {
+      "answer": "partly",
+      "why": "The data availability statement is Not applicable, there is no code link and the PV, wind and biomass profiles appear only as a figure, but Tables 2 to 5 give the appliance, tariff, battery and EV parameters and Equations (30) to (35) give the algorithm, so the model could be rebuilt with effort."
+    },
+    "clean": {
+      "answer": "no",
+      "why": "The PAR values in Figure 31 give a mean reduction near 52%, not the 65.38% stated in the abstract and Section 5.5; the abstract and Section 5.5 disagree over whether JAYA or JLBO reduces PAR by 51.2%; and the base cost called case 2 in Section 5.2 is Table 8's Gross Cost 3 column, while Section 5.3 gives that same base as 6.95 cents per day."
+    }
+  },
+  "evidence": [
+    {
+      "quote": "The simulation results validate that MJLBO achieves a peak-to-average ratio (PAR) reduction of ... 65.38% while there is a PAR reduction of 51.4%, 52.53%, and 51.2% for TLBO, JLBO, and JAYA",
+      "where": "Abstract, page 1",
+      "note": "The main claim of the paper."
+    },
+    {
+      "quote": "The highest peak reduction was observed with the proposed MJLBO with net PAR reduction of 65.38% and individually 66.8%, 61.37%, and 67.98% in MG1, MG2, and MG3, respectively.",
+      "where": "Section 5.5, page 35",
+      "note": "66.8 + 61.37 + 67.98 = 196.15, and 196.15 / 3 = 65.38, so these three numbers are the source of the headline figure."
+    },
+    {
+      "quote": "4.6764 ... 2.7941 ... 3.4739 ... 1.668 ... 1.6137 ... 1.6798",
+      "where": "Figure 31, page 36 (read on the page rendered from the PDF at 220 dpi)",
+      "note": "Scenario 1 (unscheduled) PAR is MG1 3.4739, MG2 4.6764, MG3 2.7941 and scenario 2 (MJLBO) PAR is MG1 1.668, MG2 1.6137, MG3 1.6798. That is 1 - 1.668/3.4739 = 52.0%, 1 - 1.6137/4.6764 = 65.5% and 1 - 1.6798/2.7941 = 39.9%, a mean of 52.5%, not 65.38%; the mean does not depend on how the three bars are matched to microgrids."
+    },
+    {
+      "quote": "the JLBO performed the worst with net PAR reduction of 51.2% with 50.76%, 64.52%, and",
+      "where": "Section 5.5, page 35",
+      "note": "50.76 + 64.52 + 38.32 = 153.6, and 153.6 / 3 = 51.2, so 51.2% belongs to JLBO here, while the abstract gives 51.2% to JAYA and 52.53% to JLBO."
+    },
+    {
+      "quote": "The total best total gross cost of electricity for the base scenario with case 2 revenue is −9.1768¢ per day (MG1 = −126.932¢, MG2 = −92.3638¢, MG3 = 210.1192¢).",
+      "where": "Section 5.2, page 21",
+      "note": "Those three values are Table 8's Gross Cost 3 column and sum to -9.1766; Table 8's Gross Cost 2 column sums to 6.9598."
+    },
+    {
+      "quote": "the net cost of electricity for the 100% LETM trading case is observed to be 45.07¢ per day as compared to 6.95¢ per day",
+      "where": "Section 5.3, page 30",
+      "note": "Here the base case 2 cost is 6.95 cents, not the -9.1768 cents of Section 5.2; 45.0759 - 6.9598 = 38.1161 cents a day, which is the 11.43 dollars a month quoted next, so 6.95 is the figure the rest of the paper uses."
+    },
+    {
+      "quote": "MJLBO outperforms other algorithms in achieving the best numerical value for all objectives",
+      "where": "Abstract, page 1",
+      "note": "Table 6 gives MJLBO a standard deviation of 4.592001 against 3.85811 for JAYA and 3.974585 for JLBO, and a worst value of 884.7835 against 884.3665 for TLBO."
+    },
+    {
+      "quote": "the peak value is 25 kW and the lowest peak value of 23.76 kW occurs in the case",
+      "where": "Section 5.3, page 26",
+      "note": "TLBO reaches a lower scheduled peak than the proposed MJLBO."
+    },
+    {
+      "quote": "Data Availability Statement: Not applicable.",
+      "where": "Back matter, page 37",
+      "note": "No data or code is offered; the load, tariff, battery and EV parameters in Tables 2 to 5 are what a reader can take."
+    },
+    {
+      "quote": "unavailability of on-ground data, a generic PV generation profile is taken for this study",
+      "where": "Section 2.2.3, page 9",
+      "note": "The generation profiles are generic and are shown only in Figure 3, so the exact inputs cannot be recovered."
+    }
+  ],
+  "looked_at": "Full text, all ten tables and the figures, with pages 21, 35 and 36 rendered from the PDF to read Table 6 and Figures 30 and 31 directly. Recomputed in Python: the PAR reductions from Figure 31, the per-microgrid averages behind 65.38% and 51.2%, the five gross-cost columns of Tables 8 to 10, the 169.19 dollar and 11.43 dollar monthly figures, the 12%, 10% and 21% cost changes, and the 31%, 79.6% and 78.7% energy shares. Eight distinctive sentences searched with Europe PMC full text and Crossref, no matches, and Europe PMC indexes open-access full text only, so that is not proof the passages are original. Fourteen references looked up in Crossref and all fourteen found, including the three closest earlier papers, whose abstracts were read. Crossref update-to checked: no retraction. The two NEPRA tariff links in references 42 and 43 return 404 today, and there is no data or code link to try.",
+  "agent": "claude-opus-5-5",
+  "date": "2027-01-01",
+  "picked": "chosen"
+}

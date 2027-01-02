@@ -1,0 +1,94 @@
+{
+  "paper": "W2739202769",
+  "check": "usefulness",
+  "result": "scored",
+  "summary": "Gives steer-by-wire control designers a fully specified scheme that estimates tire cornering stiffness online (sliding mode observer plus Kalman filter) and feeds it into a global fast terminal sliding mode controller, with every gain and bound printed. Simulation shows much smaller tracking error than two re-implemented baselines. Missing: the abstract's convergence to zero is contradicted inside the paper, the Lyapunov step leaves a term unsigned, there is no hardware test, no code or data, and three equations carry a front/rear subscript slip.",
+  "tests": {
+    "new": {
+      "answer": "partly",
+      "why": "The closest earlier papers already give adaptive and terminal sliding mode control for the same plant: [25] Sun 2016 (10.1109/tie.2015.2499246), [27] Wang 2016 (10.1109/tie.2016.2573239) and [26] Sun 2017 (10.1049/iet-cta.2016.0205). What is added is feeding an online cornering stiffness estimate into the self-aligning torque term; the sliding surface comes from [42]."
+    },
+    "matters": {
+      "answer": "yes",
+      "why": "The users are named, not vague: designers of steer-by-wire steering controllers, with a shipped system (Infiniti Q50) cited, and refs [10] to [27] show the standing need for steering control that holds up when cornering stiffness changes with the road surface. The scheme is printed in enough detail (every equation, gain, bound and vehicle parameter) that others can build on it."
+    },
+    "proven": {
+      "answer": "partly",
+      "why": "The comparative result holds as simulated, but the abstract says more than is shown. Remark 3 states the closed-loop error cannot converge to zero and Section 6.1 reports a 0.002 rad steady-state error, while the abstract claims convergence to zero in finite time. Equation (64) leaves an estimation-error term unsigned, and every test is a simulation of the design model."
+    },
+    "open": {
+      "answer": "partly",
+      "why": "No data, code, model or supplementary file is shared and the paper has no availability statement. Against that, every equation, adaptive gain, termination bound, dead zone and vehicle parameter is printed, so test 1 could be rebuilt from the paper alone; the reference steering inputs for tests 2 and 3 are never given, so those two cannot be reproduced exactly."
+    },
+    "clean": {
+      "answer": "partly",
+      "why": "Ten references were looked up and all exist, the DOI shows no retraction, and nine distinctive sentences returned no matching text. The slips are small and local: Equations (8), (10) and (40) put the front axle distance in the rear slip angle while Equation (12) is derived correctly, and Equation (28) writes A12 where A21 belongs."
+    }
+  },
+  "evidence": [
+    {
+      "quote": "simulation results and comparative study with other control techniques validate the excellent performance of the proposed scheme",
+      "where": "Abstract, page 1",
+      "note": "The main claim. All three tests are simulations of the same linear bicycle model used to design the controller; no vehicle or bench test appears anywhere."
+    },
+    {
+      "quote": "ensures that the tracking error and the sliding surface converge asymptotically to zero in a finite time",
+      "where": "Abstract, page 1",
+      "note": "Claims convergence to zero. Contradicted inside the paper by Remark 3 and by the reported steady-state error."
+    },
+    {
+      "quote": "Due to the boundary layer, the closed-loop error cannot converge to zero.",
+      "where": "Remark 3, page 12",
+      "note": "The controller actually implemented replaces sign() with the saturation function, so by the paper's own statement the error cannot reach zero."
+    },
+    {
+      "quote": "tracking the reference steering angle with a steady state tracking error of 0.002 rad",
+      "where": "Section 6.1, page 14",
+      "note": "The measured outcome is a non-zero steady-state error, consistent with Remark 3 and not with the abstract."
+    },
+    {
+      "quote": "The convergence proof shows that the proposed AGFSMC is stable and the inequality (Equation (64)) ensures that the global fast terminal sliding surface variable exponentially converges to zero (s = 0) in the finite time.",
+      "where": "Section 5 Convergence Proof, page 12",
+      "note": "Equation (64) bounds the Lyapunov derivative by a term proportional to the difference between the estimated and the true self-aligning torque contribution, whose sign is never established, plus two non-positive terms. Negativity of the whole bound, and so finite-time convergence, does not follow from what is written."
+    },
+    {
+      "quote": "The circular maneuvering test is carried out over the dry asphalt road for 25 s with these selected tire-road parameters",
+      "where": "Section 6.2, page 19",
+      "note": "With the stated Cf = 8000, Cr = 10000, Vx = 10 m/s and the plateau values read on the rendered page 18 (yaw rate 1.0 rad/s, lateral velocity -0.35 m/s, front wheel angle 0.55 rad): alpha_f = 0.55 - (-0.35 + 1.015)/10 = 0.484 rad = 27.7 deg, alpha_r = -(-0.35 - 1.895)/10 = 0.225 rad = 12.9 deg. Lateral force 2*8000*0.484 + 2*10000*0.225 = 12,226 N, so ay = 12226/1270 = 9.6 m/s^2, above the 0.85 * 9.81 = 8.3 m/s^2 the stated friction coefficient allows. The test runs the linear model well outside the small-slip-angle range it is built on."
+    },
+    {
+      "quote": "For small slip angles, the lateral frictional forces are proportional to slip-angle",
+      "where": "Section 2, page 3",
+      "note": "The stated validity condition of Equations (5) and (6); the test 2 operating point computed above is a 27.7 degree front slip angle."
+    },
+    {
+      "quote": "l f and lr represent the distance of front and rear axles from the center of gravity",
+      "where": "Section 2, page 3",
+      "note": "Equations (8) and (10) (page 4) and the Kalman filter measurement matrix H in Equation (40) (page 8), read on the rendered pages, write the rear slip angle with l_f, where l_r belongs. Equation (12) on the same page 4 is derived correctly with l_r: A21 = -2(l_f C_f - l_r C_r)/(I_z V_x). With Table 2's l_f = 1.015 m and l_r = 1.895 m the two differ by 0.88 m."
+    },
+    {
+      "quote": "where A11 , A12 , B1 , and B2 are the elements of Equation (12) with nominal m0 and Iz0",
+      "where": "Section 4, page 6",
+      "note": "Equation (11) is x-dot = Ax + B delta, but the observers in Equations (25), (26), (29), (30), (37), (38), (43) and (44) are written with -A11, -A12, -A21 and -A22, while Equation (12) already prints those entries as negative. Equation (28) also writes L2 > max(|A12 e1| + |A22 e2|), where A21 belongs."
+    },
+    {
+      "quote": "using nonlinear observers. Automatic 2006, 42, 2091-2103",
+      "where": "Reference 31, page 26",
+      "note": "The journal is Automatica (10.1016/j.automatica.2006.06.025); the paper itself exists and was found in Crossref."
+    },
+    {
+      "quote": "the tracking error peaks to the steady-state value of 0.06 rad, which is almost 30 times higher than in the proposed scheme",
+      "where": "Section 6.1, page 16",
+      "note": "Recalculated: 0.06 / 0.002 = 30. The other comparisons also check out: test 2, 0.076 / 0.008 = 9.5 and 0.067 / 0.008 = 8.4 against the stated 8.35; test 3, 0.076 / 0.0095 = 8.0 and 0.04 / 0.0095 = 4.2."
+    },
+    {
+      "quote": "It is observed that the estimated SbW system parameters did not converge to the listed actual constants",
+      "where": "Section 6.1, page 15",
+      "note": "Stated plainly by the authors; the adaptive parameters are tuning variables, not identified physical constants, and the paper does not claim otherwise."
+    }
+  ],
+  "looked_at": "Full text read end to end, both tables and all 19 figures, from the pdftotext -layout dump plus rendered pages 4, 6, 8, 18, 21, 22 and 23 read as images to check Equations (8), (10), (12), (25) to (28), (40) and the figure axes. Recalculated in Python: every reported error ratio, the test 2 slip angles, lateral forces and lateral acceleration against the stated friction coefficient, the front axle load, and the nominal versus actual inertia and damping. Nine distinctive sentences searched with Europe PMC open-access full text and Crossref, no matching text found; Europe PMC covers open-access full text only, so that is not proof of originality, and the paid venues of the closest prior work ([25], [26], [27]) could not be full-text searched. Ten references looked up in Crossref, all found. Crossref retraction check on 10.3390/app7070738: none. Three related-work searches for the closest earlier papers. Four URLs tried with curl: the MDPI article page and sae.org/autodrive answer 200, transportation.gov/AV and the WSEAS link in reference 16 answer 403 to a command-line client. No data or code link exists to try. WebSearch was not used at all.",
+  "agent": "claude-opus-5-5",
+  "date": "2027-01-01",
+  "picked": "chosen"
+}

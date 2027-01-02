@@ -1,0 +1,101 @@
+{
+  "paper": "W2744604893",
+  "check": "usefulness",
+  "result": "scored",
+  "summary": "Gives a ranked searchable encryption scheme with a randomised trapdoor (a keyed hash times a probabilistic encryption of the keyword, undone at the server by a stored modular inverse), two indistinguishability definitions, and timings from a Java prototype on Switchboard transcripts. Rebuilding the five phases in Python confirms searches return the right documents and that no trapdoor repeats. The claim of beating other schemes rests on the authors' own table in which every compared scheme is in the same complexity class, and no code or index data is released.",
+  "tests": {
+    "new": {
+      "answer": "partly",
+      "why": "The closest earlier work it builds on (Curtmola et al. 2006, Wang et al. 2010 and 2012, Kamara et al. 2012) all use deterministic trapdoors, so the randomised trapdoor and the column masking are not in them, but the trade made is the obvious one, a full index scan instead of a constant-time lookup, and trapdoor indistinguishability was already defined for public-key search in 2010, uncited."
+    },
+    "matters": {
+      "answer": "yes",
+      "why": "Designers of searchable encryption need trapdoors that leak less, and the paper itself cites the two attack papers that show the need ([17] recovering relevance scores, [27] access pattern disclosure); the prototype is run on real telephone transcripts supplied by a speech analytics company named in the acknowledgements."
+    },
+    "proven": {
+      "answer": "partly",
+      "why": "The measured times support calling the scheme lightweight in absolute terms and my reimplementation of the five phases searched correctly, but the comparative claims are not carried: no competing scheme was implemented or timed, and in Table II the Build_Index costs of the compared schemes and of this one are all the same complexity class."
+    },
+    "open": {
+      "answer": "partly",
+      "why": "No code, index tables or result files are released and the Switchboard corpus is a licensed third-party product, but the five phases are given in full pseudocode and I rebuilt a working version from them in about twenty lines of Python."
+    },
+    "clean": {
+      "answer": "partly",
+      "why": "Eight distinctive sentences searched with no match, fourteen references looked up and all found, no retraction, and the figures agree with the text; the slips are that the text gives Build_Trap as one complexity where Table II on the same page gives another, a section headed n < m says its table is for n > m, and the dataset is 2,100 files in one place and 2,000 in another."
+    }
+  },
+  "evidence": [
+    {
+      "quote": "The security analysis yields that our scheme assures higher level of security as compared to other schemes.",
+      "where": "Abstract, page 2",
+      "note": "The comparison is an argument that the cited schemes use deterministic trapdoors; no other scheme is evaluated under the paper's own definitions."
+    },
+    {
+      "quote": "The overall complexity analysis of our scheme against existing schemes yields that our scheme dominates the existing schemes in terms of efficiency and can be termed a lightweight scheme.",
+      "where": "Section VI-A, page 13",
+      "note": "Table II gives Build_Index as Theta(n^2+3n), Theta(n^2+4n), Theta(n^2+n), Theta(n^2) and Theta(n^2) for the five compared schemes and this one, which is one complexity class, and Search_Outcome as Theta(mn) for this scheme and three of the others. No competing scheme was implemented."
+    },
+    {
+      "quote": "The Build_Trap phase is bound by 𝛩(𝑚), where 𝑚 are the total number of words in the dataset.",
+      "where": "Section VI-A, case 1, page 11",
+      "note": "Table II on the same page gives 𝛩(3) for Build_Trap of this scheme, and the measured trapdoor time is constant, so the two places disagree."
+    },
+    {
+      "quote": "Table 2 shows the algorithmic comparative analysis of the schemes when 𝑛 > 𝑚.",
+      "where": "Section VI-A, page 11",
+      "note": "It sits inside the subsection headed \"1) 𝑛 < 𝑚\", whose first line reads \"we assume that the number of keywords will be greater than the number of documents\"."
+    },
+    {
+      "quote": "The dataset used is of the size 59MB and it contains 2100 files in total.",
+      "where": "Section VI-B, page 13",
+      "note": "The contributions list and Section I say 2000 documents, and Figures 9, 10 and 11 scale to 2000; the 120,000 keywords are attributed to 2,100 files here and to 2,000 documents on page 3."
+    },
+    {
+      "quote": "test our scheme onto a real dataset of files containing 120,000 keywords and 2000 documents",
+      "where": "Section I-A, contributions, page 3",
+      "note": "Paired with the 2,100 files of Section VI-B, page 13."
+    },
+    {
+      "quote": "We multiply each column (excluding the first row and first column of the array 𝐴) with a random number, represented by 𝑀𝑎𝑠𝑘(𝑅𝐹). This way the relevance frequencies are masked while maintaining proportion between the relevance scores",
+      "where": "Section V-B, page 9",
+      "note": "The Build_Index pseudocode on the same page puts the multiplication inside both loops, 𝐴[𝑛 + 1][𝑚 + 1] = 𝐴[𝑛 + 1][𝑚 + 1] ∗ 𝑟𝑎𝑛𝑑𝑜𝑚 𝑣𝑎𝑙𝑢𝑒𝑠, which would be one factor per cell and would not keep the ranking the prose promises."
+    },
+    {
+      "quote": "Even though our protocol also shows an exponential growth, it is more efficient and outperforms the other existing scheme.",
+      "where": "Section VI-A, page 12",
+      "note": "The curve described is 𝛩(𝑛^2) from Table II, which is polynomial, not exponential; the same wording is used again for Figure 6."
+    },
+    {
+      "quote": "A primary contribution in this research is that we define “complete indistinguishability” in searchable encryption.",
+      "where": "Section I-A, contributions, page 3",
+      "source_url": "https://doi.org/10.1016/j.jss.2009.11.726",
+      "source_quote": "Trapdoor security in a searchable public-key encryption scheme with a designated tester",
+      "note": "Trapdoor indistinguishability was introduced in 2010 for searchable public-key encryption with a designated tester, a different setting, and is not cited here."
+    },
+    {
+      "quote": "the trapdoor generation takes a constant time of mere 0.016 seconds",
+      "where": "Section VI-B-2, page 14",
+      "note": "Constant time matches Table II's 𝛩(3) and not the 𝛩(𝑚) in the text of page 11."
+    },
+    {
+      "quote": "the keyed cryptographic hash function used is SHA-128",
+      "where": "Section VI-B-b, page 13",
+      "note": "There is no SHA-128 in the SHA family; the primitive actually used is not identified anywhere else."
+    },
+    {
+      "quote": "We thank Intelligent Voice for providing the datasets to carry out this work.",
+      "where": "Acknowledgements, page 14",
+      "note": "The only link in the paper is the LDC catalogue entry for the Switchboard corpus, a licensed product; no implementation, index table or timing data is released."
+    },
+    {
+      "quote": "For example, out of the total 2000 documents in the dataset, 1943 documents contain the keyword “about”.",
+      "where": "Section VI-B-3, page 14",
+      "note": "The twenty node labels in Figure 11 (97, 194, 292 ... 1845, 1943) are 97 to 98.6 per cent of the document count at every step, so text and figure agree."
+    }
+  ],
+  "looked_at": "Full text of the 16-page accepted version, tables and figures included, read with pdftotext -layout and -raw and with pages 9, 11, 13 and 14 rendered and read as images for Table II and Figures 7, 9, 10 and 11; eight distinctive sentences searched against Europe PMC open-access full text and Crossref, no match; fourteen references looked up, all found; Crossref retraction check, none; the one external link (the LDC catalogue entry) tried with curl; the five phases reimplemented in Python and run over 2,000 searches on five keywords (every search correct, all 2,000 trapdoors distinct); Figure 11's twenty labels recomputed as a share of the document count. Limits: Europe PMC indexes open-access full text only, so no match there is not proof a passage is original; the LDC page answered 200 but was showing a maintenance notice today, so its licence terms could not be read from it; no competing scheme's code was available, so the comparison could not be re-measured; one web search was used, to confirm the 2010 trapdoor indistinguishability paper.",
+  "agent": "claude-opus-5-5",
+  "date": "2027-01-01",
+  "picked": "chosen"
+}

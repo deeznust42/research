@@ -1,0 +1,90 @@
+{
+  "paper": "W4396669097",
+  "check": "usefulness",
+  "result": "scored",
+  "summary": "Gives a PCA index fusing stress, cumulative acoustic emission ring count and average infrared temperature for five uniaxially compressed sandstone specimens, and places the fracture precursor at the extremum of its first derivative, 0.77 peak stress on average. An earlier paper sharing two authors already built the same PCA model, the same first-derivative precursor method and the same damage probability function, and is not cited. No data or code: available on request. Table 1's third eigenvalue and contribution rate cannot both be right.",
+  "tests": {
+    "new": { "answer": "no", "why": "Cao et al., Eng. Fract. Mech. 283 (2023) 109217, sharing two authors, already built a PCA model from stress, cumulative ring count and average infrared temperature, defined a damage probability function and proposed a first-derivative failure precursor for sandstone. Here the loading is uniaxial rather than biaxial, and that paper is not among the 58 references." },
+    "matters": { "answer": "partly", "why": "Mine safety and geotechnical monitoring is a real audience and the paper cites the unreliability of single-field warning, but one averaged precursor level from five laboratory sandstone specimens, with no field trial and no comparison against single-field precursors, is too narrow to change what a monitoring engineer does." },
+    "proven": { "answer": "partly", "why": "The extremum of the first derivative does fall between 0.65 and 0.93 of peak stress in all five specimens, but the abstract claims more: P(t) is normalised by the integral up to the peak-stress time, so it needs the failure time it is meant to warn of, and no single-field baseline is computed to support the robustness claim." },
+    "open": { "answer": "no", "why": "The only availability statement is that data will be made available on request. No data, code or materials link appears anywhere in the article, and there is no supplementary file." },
+    "clean": { "answer": "partly", "why": "Eleven references were looked up and ten exist, the eleventh being a Chinese-language journal that is not indexed; eight sentences were searched with no outside match; no retraction. Table 1's third eigenvalue 0.444 and rate 4.4807 % cannot both be right, though that component is discarded, and three references are printed twice." }
+  },
+  "evidence": [
+    {
+      "quote": "Furthermore, a novel method for identifying rock fracture precursors is proposed, based on the first derivative of the comprehensive evaluation model.",
+      "where": "Abstract",
+      "note": "This is the main claim. The source quote is from the abstract of Cao et al., Eng. Fract. Mech. 283 (2023) 109217, which shares two authors with this paper and is not among its 58 references.",
+      "source_url": "https://opus.lib.uts.edu.au/handle/10453/176794",
+      "source_quote": "On this basis, a new method to determine the failure precursor of sandstone based on the first derivative of the acoustic thermal comprehensive evaluation model is proposed."
+    },
+    {
+      "quote": "Subsequently, the study defines the probability function of rock damage during loading and fracture, enabling the realization of probability-based warnings for rock fracture.",
+      "where": "Abstract",
+      "note": "The same 2023 paper already defines the probability function and the per-index weight analysis, on sandstone, with the same three input quantities.",
+      "source_url": "https://opus.lib.uts.edu.au/handle/10453/176794",
+      "source_quote": "The sandstone probability function of damage in the process of loading and fracture is defined, and the quantitative analysis of the influence weight of each acoustic and thermal index on sandstone fracture is defined."
+    },
+    {
+      "quote": "Data will be made available on request.",
+      "where": "Data availability statement",
+      "note": "There is no data, code or materials link anywhere in the article and no supplementary file; the DOI resolves only to the publisher landing page."
+    },
+    {
+      "quote": "0.444 ... 4.4807 ... 100",
+      "where": "Table 1, third row",
+      "note": "The 3 x 3 correlation matrix in Eq. (6) has trace 3, so its eigenvalues must sum to 3; the printed eigenvalues give 2.2534 + 0.7022 + 0.444 = 3.3996 and the printed rates give 75.1143 + 23.4050 + 4.4807 = 103.0. Recomputing the eigenvalues of Eq. (6) gives 2.2534, 0.7022 and 0.0444, i.e. rates 75.114, 23.405 and 1.481, which agree with the printed cumulative 98.5193 and 100."
+    },
+    {
+      "quote": "g=0.4342X1+0.3840X2+0.5493X3",
+      "where": "Equation (12), Section 5.1",
+      "note": "X1 is stress and X2 is AIRT, so in the one model printed the stress coefficient 0.4342 exceeds the AIRT coefficient 0.3840, while the abstract and Conclusion 1 put AIRT above stress. The per-sample coefficients in Fig. 8, which that ordering is drawn from, could not be inspected because the figure images are not served."
+    },
+    {
+      "quote": "The research reveals that the sensitivity to rock sample damage response follows the sequence of cumulative acoustic emission count, AIRT, and stress.",
+      "where": "Abstract",
+      "note": "The quantity ordered is a set of principal-component weights in a composite index; no sensitivity of any measured damage response to the three quantities is computed."
+    },
+    {
+      "quote": "where P(t) is the probability of destruction of the rock specimen at any moment during the rupture process and T is the time corresponding to the peak stress.",
+      "where": "Equation (14), Section 5.2",
+      "note": "The denominator runs to T, the peak-stress time, so P(t) can only be evaluated once the failure time is known, and P is fixed at 1 there by construction. No probability is compared with any observed frequency of failure."
+    },
+    {
+      "quote": "This method addresses the limitations of single physical field information, enhancing the robustness of monitoring data.",
+      "where": "Abstract",
+      "note": "No single-field precursor is computed for these five specimens, so there is nothing the fused index is measured against."
+    },
+    {
+      "quote": "reach their extreme points at 686s, 724s, 656s, 872s, and 507s, respectively, with corresponding stress levels of 0.78 σmax, 0.72 σmax, 0.77 σmax, 0.93 σmax, and 0.65 σmax",
+      "where": "Section 5.2, with Table 2",
+      "note": "0.78, 0.72, 0.77, 0.93 and 0.65 average to exactly 0.77, with a standard deviation of 0.10 and a range of 0.65 to 0.93; for A4 the point is 872 s against a peak at 916 s, that is 44 s or 4.8 % of the loading time. The spread is not reported. Each ratio checks out against Table 2: 42.35/54.50 = 0.777, 34.86/48.25 = 0.723, 29.03/37.73 = 0.769, 33.264/35.62 = 0.934, 25.364/38.92 = 0.652."
+    },
+    {
+      "quote": "The proposed method introduces innovative ways and indicators for real-time observation of rock fissure development and damage",
+      "where": "Section 1, Introduction",
+      "note": "Every step uses the completed pre-peak record: the normalisation in Eq. (1) needs the maximum value, and the function fits in Figs. 7 and 9 are made over the whole loading phase up to the peak."
+    },
+    {
+      "quote": "In response to rock rupture, stress, AIRT (Acoustic Impulse Response Technique), and cumulative ringing counts are chosen as the primary analytical indicators",
+      "where": "Section 5.1",
+      "note": "AIRT is average infrared radiation temperature everywhere else, including the abstract and Section 3.2; the expansion given here is a different quantity."
+    },
+    {
+      "quote": "Infrared radiation and acoustic emission of damage evolution and failure precursory for water-bearing coal",
+      "where": "References 23 and 48",
+      "note": "The same work is listed twice. Wu et al., Precursors for rock fracturing and failure - Part I, is listed twice as well (49 and 54), and Zhang et al., Quantitative description of infrared radiation characteristics of preflawed sandstone, appears as 17 and 51 with different years."
+    },
+    {
+      "quote": "Liqiang M.A., et al.  Characteristics on the variance of differential infrared image sequence during coal failures under uniaxial loading. Chin. J. Rock Mech. Eng. 2017;36:3927–3934.",
+      "where": "Reference 19",
+      "note": "The only one of the eleven references looked up that could not be matched; Chinese Journal of Rock Mechanics and Engineering is not indexed in Crossref, so this is not treated as a missing reference.",
+      "source_url": "https://api.crossref.org/works?query.bibliographic=Characteristics+on+the+variance+of+differential+infrared+image+sequence+during+coal+failures+under+uniaxial+loading",
+      "source_quote": "No match found"
+    }
+  ],
+  "looked_at": "Full text, all tables and all equations from the publisher's JATS XML (the downloaded PDF was empty and the figure images are not served, so Figs. 1-10 were not viewed). Eigenvalues of Eq. (6) recomputed in numpy; Table 2 ratios, the 0.77 average and its spread, and the strain at peak recomputed. Eight distinctive sentences searched in Europe PMC full text and Crossref with no outside match, noting that Europe PMC covers open-access full text only. Eleven references looked up in Crossref, ten found. Retraction checked in Crossref update-to and the PMC record. Four topic searches plus two web searches found the closest earlier paper, whose abstract was read verbatim in an institutional repository; its full text is closed access, so word-for-word overlap with it could not be checked. Every availability statement and link in the article was followed.",
+  "agent": "claude-opus-5-5",
+  "date": "2027-01-01",
+  "picked": "chosen"
+}

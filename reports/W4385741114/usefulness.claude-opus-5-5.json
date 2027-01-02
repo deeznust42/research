@@ -1,0 +1,123 @@
+{
+  "paper": "W4385741114",
+  "check": "usefulness",
+  "result": "scored",
+  "summary": "Gives a NASNet backbone with added dense blocks, Ben Graham plus CLAHE preprocessing and a linear SVM head for five-level DR grading on four public Kaggle sets and an unreleased local set (PAK-DR). The headline number is not stable: the abstract says 96.05%, the text says 99.6%, 99.55%, almost 100% and 87.45%, and no table reports a PAK-DR result. Three different train/test splits are given, Table 4 F1 values do not follow from its own precision and recall, and Table 5 carries the caption and times of an earlier uncited paper on skin lesions. Nothing is shared.",
+  "tests": {
+    "new": {
+      "answer": "no",
+      "why": "An ImageNet-pretrained CNN with CLAHE-style preprocessing and an SVM head is the recipe of the closest earlier work it cites: Liu et al. 2020 (J. Healthc. Eng. 2020:8840174), whose base models include NASNetLarge for DR, and Kobat et al. 2022 (Diagnostics 12:1975); only the backbone is swapped, and the local dataset offered as the other contribution is neither described nor released."
+    },
+    "matters": {
+      "answer": "partly",
+      "why": "Diabetic retinopathy screening by ophthalmologists is a real need the paper names and supports with epidemiology, but the result is one more accuracy figure on public Kaggle sets with no model, code or data released, so no screening service would act differently."
+    },
+    "proven": {
+      "answer": "no",
+      "why": "The abstract claims state-of-the-art results with a smaller model size and lower complexity, yet no parameter count or model size appears anywhere, the only complexity table is captioned for a different (PSLs) dataset, and the claimed 99.6% on the authors' own PAK-DR set has no results table behind it at all."
+    },
+    "open": {
+      "answer": "no",
+      "why": "The Data Availability Statement offers the dataset on request, no data or code link appears anywhere in the paper, and the publisher page lists no supplementary files."
+    },
+    "clean": {
+      "answer": "no",
+      "why": "Main numbers disagree with each other: three incompatible splits (75:25, 80/10/10 with 9952+1012+1025 = 11,989, and Table 3's 99,000/21,000 out of 120,000), a headline accuracy given as 96.05%, 99.6%, 99.55% and 87.45%, Table 4 F1 values that do not follow from its own precision and recall, and a cost table whose caption and times match an uncited earlier paper."
+    }
+  },
+  "evidence": [
+    {
+      "quote": "In practice, the DR-NASNet model achieves state-of-the-art results with a smaller model size and lower complexity.",
+      "where": "Abstract, page 1",
+      "note": "Main claim. No parameter count, model size or memory figure is reported anywhere in the paper."
+    },
+    {
+      "quote": "The system achieves 96.05% accuracy with the challenging DR dataset.",
+      "where": "Abstract, page 1",
+      "note": "Which experiment produced 96.05% is not stated; Experiment 1 reports 96.61%, Table 4 reports 0.960, and the Discussion reports 99.55%, almost 100% and 87.45%."
+    },
+    {
+      "quote": "The proposed model achieves around 99.6% accuracy with the collected dataset, which is the highest accuracy compared with the traditional methods.",
+      "where": "Section 4, Experiment 5, page 16 and repeated page 17",
+      "note": "No table in the paper reports a result on the collected PAK-DR dataset; Table 6 lists the proposed method at 96.05."
+    },
+    {
+      "quote": "it is clear from the experiments section that the system achieves a maximum accuracy of 99.55%",
+      "where": "Section 5, page 18",
+      "note": "The same section also says almost 100% on the same dataset and 98.63% on APTOS, while the abstract says 96.05%."
+    },
+    {
+      "quote": "With a final test accuracy of 87.45%, the proposed model outperformed all other models by achieving the highest sensitivity and specificity values.",
+      "where": "Section 5, page 19",
+      "note": "A fifth figure for the same system, against 96.05% in the abstract and Table 6 and 99.6% in Experiment 5."
+    },
+    {
+      "quote": "Eighty percent of the data were used for training (9952 photographs), ten percent were used for testing (1012 photographs), and the remaining ten percent were randomly selected and used as a validation set (1025 photographs)",
+      "where": "Section 4, page 12",
+      "note": "9952 + 1012 + 1025 = 11,989, and 9952 is 83.0% of that, not 80%; Table 3 on page 13 instead lists 99,000 training and 21,000 validation images out of 120,000."
+    },
+    {
+      "quote": "The automatic classification of HR is accomplished using a 75% to 25% train-test separating method and a linear SVM machine learning classifier.",
+      "where": "Section 3.4, page 12",
+      "note": "A third split, against the 80/10/10 of Section 4 and the 99,000/21,000 of Table 3."
+    },
+    {
+      "quote": "1 ResNet 0.734 0.843 0.840 0.807 0.818 0.824",
+      "where": "Table 4, page 14",
+      "note": "Equation (7) of the paper gives F1 = 2 x (0.807 x 0.734) / (0.807 + 0.734) = 0.769, not the 0.818 printed; for GoogLeNet 2 x (0.880 x 0.755) / (0.880 + 0.755) = 0.813, not 0.839."
+    },
+    {
+      "quote": "Average processing time on a PSLs dataset by various DL algorithms.",
+      "where": "Table 5 caption, page 14",
+      "source_url": "https://doi.org/10.3390/diagnostics13152531",
+      "source_quote": "Table 6. Average processing time on a PSLs dataset by various DL algorithms.",
+      "note": "The caption and all eight rows of times are those of Assist-Dermo (Diagnostics 13:2531, published 29 July 2023, twelve days earlier, sharing an author), which is not cited here; PSLs are pigmented skin lesions, not retinas."
+    },
+    {
+      "quote": "where the total processing times were 246.2, 230.1, 217.4, 211.8, 207.5, 195.7, and 193.4 s for the VGG16, AlexNet, InceptionV3, GoogleNet, Xception, MobileNet, and SqueezeNet, respectively.",
+      "where": "Section 4, Computational Cost, page 14",
+      "source_url": "https://doi.org/10.3390/diagnostics13152531",
+      "source_quote": "Where the total processing times were 246.2, 230.1, 217.4, 211.8, 207.5, 195.7, and 193.4 s for the VGG16, AlexNet, InceptionV3, GoogleNet, Xception, MobileNet, and SqueezeNet, respectively.",
+      "note": "The paragraph runs on to match for 25 more words after the method name is changed; the earlier paper is uncited."
+    },
+    {
+      "quote": "We may infer from Table 5 that the average accuracies for ResNet, GoogleLeNet, and AlexNet were 92.40%, 93.75%, and 94.62%, respectively.",
+      "where": "Section 4, Experiment 1, page 14",
+      "note": "Table 5 reports processing times only, and Table 4 gives ResNet 0.840, GoogLeNet 0.870 and AlexNet 0.860."
+    },
+    {
+      "quote": "Table 4 shows a steady increase in the accuracy, sensitivity, specificity, F1-score, and MCC measures as the number of epochs increases from 10 to 50 and attains a training accuracy of 99.52% and 99.91% after 50 epochs.",
+      "where": "Section 4, page 13",
+      "note": "Table 4 has no epoch column and contains neither 99.52% nor 99.91%; its highest accuracy is 0.960."
+    },
+    {
+      "quote": "The proposed methodology also depends on a deep learning model, NASNet, applied to DR classification for the first time.",
+      "where": "Section 5, page 18",
+      "note": "Section 2 of this paper describes reference [6] (Liu et al. 2020), whose base models for DR classification include NASNetLarge."
+    },
+    {
+      "quote": "Dataset will be available upon request.",
+      "where": "Data Availability Statement, page 20",
+      "note": "No data or code link appears anywhere in the paper, and the publisher page lists no supplementary files."
+    },
+    {
+      "quote": "The main goal of this work is to aid ophthalmologists by describing an effective system for classifying early-stage DR.",
+      "where": "Section 1, page 3",
+      "note": "The named audience for the matters test."
+    },
+    {
+      "quote": "Only 2.2% of false negatives demonstrate the accuracy of our model.",
+      "where": "Section 5, page 19",
+      "note": "No confusion matrix or false-negative count is reported; Table 4 gives sensitivity 0.960, which corresponds to 4% false negatives."
+    },
+    {
+      "quote": "The DR-NASNet system was tested using six different experiments.",
+      "where": "Abstract, page 1",
+      "note": "Five experiments are described (Sections 4, Experiments 1-5), and Section 5 says the system is tested using five different datasets."
+    }
+  ],
+  "looked_at": "Full text and all six tables, with pages 12, 13, 14 and 17 rendered and read as images to check the tables and equations against the text; F1, MCC and the three splits recomputed in Python; 11 distinctive sentences searched in Europe PMC open-access full text and Crossref, and the one match compared side by side against that paper's own PDF; 17 references looked up in Crossref and arXiv (all found except [23] in Med. J. Malays., which is not indexed); retraction checked in Crossref and Europe PMC (none); closest earlier work searched in Crossref, Europe PMC and arXiv. There is no data or code link in the paper to try, and the publisher page was checked for supplementary files. Europe PMC holds open-access full text only, so the matching-text check is partial; WebSearch was not used.",
+  "agent": "claude-opus-5-5",
+  "date": "2027-01-01",
+  "picked": "chosen"
+}

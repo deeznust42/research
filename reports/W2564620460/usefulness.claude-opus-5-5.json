@@ -1,0 +1,116 @@
+{
+  "paper": "W2564620460",
+  "check": "usefulness",
+  "result": "scored",
+  "summary": "Ranks four automatic block topology generators and hand blocking on three aeroengine geometries by adjoint-weighted error in a chosen functional, finds medial axis blocking usually lowest, and reports that cell skewness does not track accuracy. A hybrid distance-field-wrap blocking is then shown on the NASA CRM. Missing: one mesh per topology per case with unequal cell counts, a rim seal table where hand blocking beats every automatic method, a hybrid method never put through the paper's own error test, and no data, code, meshes or geometries released.",
+  "tests": {
+    "new": {
+      "answer": "yes",
+      "why": "The closest earlier papers each propose one blocking method and judge it geometrically: Fogg, Armstrong and Robinson 2015 (cross fields), Rigby's TopMaker, Xia and Tucker 2010 (d-MAT) and Malcevic 2011 (Cartesian fitting). None ranks blocking families by error in a chosen functional, and none reports the skewness-versus-accuracy disconnect shown here."
+    },
+    "matters": {
+      "answer": "yes",
+      "why": "The named users are the people who design blocking templates and meshing algorithms for turbomachinery CFD: the paper states the adjoint study is meant to inform that design, the three cases are seals and an intake rig, and the skewness finding would change how such a team screens a mesh before trusting it."
+    },
+    "proven": {
+      "answer": "partly",
+      "why": "Three geometries and two objective functions support the hedged claim, but it rests on one mesh per topology with approximate, unequal cell counts, a gap of 1.0 against 1.01 is read as a ranking, the rim seal table puts hand blocking ahead of every automatic method, and the hybrid blocking never goes through the paper's own error procedure."
+    },
+    "open": {
+      "answer": "partly",
+      "why": "No data, code, meshes or geometries are released and there is no availability statement; the numbers come from the in-house HYDRA solver and the Rolls-Royce Abihex blocker, and two of the three comparison geometries are internal. The public NASA CRM case, the tabulated flow conditions and the step-by-step procedure would let another group rebuild part of it with effort."
+    },
+    "clean": {
+      "answer": "partly",
+      "why": "The flow conditions, reference chord, skewness histogram and all three error tables recalculate correctly, the appendix derivation follows, eight searched sentences returned no matching text, ten references exist and there is no retraction notice. Reference [24] carries Part I's volume, year and pages, and six references are listed twice under two numbers."
+    }
+  },
+  "evidence": [
+    {
+      "quote": "It is found that, in general, the medial axis based approaches provide optimal blocking and yields better accuracy in computing the functional of interest.",
+      "where": "Abstract, page 1",
+      "note": "This is the main claim. It is tested on three geometries with one mesh per blocking method."
+    },
+    {
+      "quote": "Manual blocking    4,900       0.8             0.7",
+      "where": "Table 2, page 21",
+      "note": "In the rim seal case the hand-made mesh has the same cell count as d-MAT (4,900) and a lower normalized error for both objectives (0.8 and 0.7 against 1.0 and 1.0), and TopMaker beats d-MAT on capacity (0.9). So the word optimal does not hold for this case."
+    },
+    {
+      "quote": "also observed that the manually generated block topologies yield better results in some cases while not performing the best in the others.",
+      "where": "Section 4, page 36",
+      "note": "The conclusion states the counterexample plainly, which is why this is weak support rather than a contradiction."
+    },
+    {
+      "quote": "TopMaker          430,000     1.01",
+      "where": "Table 4, page 26",
+      "note": "d-MAT is 450,000 cells at 1.0 and TopMaker 430,000 at 1.01. The counts are headed N (Approx) and differ by 4 percent, so a 1 percent gap in the error is read as a ranking with nothing to show it is outside the spread."
+    },
+    {
+      "quote": "A better agreement with the measurements can be seen for the medial axis based meshes.",
+      "where": "Section 3.3, page 27",
+      "note": "On the rendered page 29 the d-MAT (black), TopMaker (green) and Manual (blue) curves of Figure 25 lie on top of each other; only Cartesian Fitting (red) is visibly lower, and every curve falls short of the experimental peak near LD = 1. The figure separates Cartesian fitting from the rest, not medial axis from manual, yet Table 4 puts Manual at 1.3."
+    },
+    {
+      "quote": "d. This isosurafce selection is currently arbitrary but it can be linked to a criteria.",
+      "where": "Section 3.4, page 28",
+      "note": "The isosurface is the one free parameter of the proposed hybrid method and no value or rule for it is given."
+    },
+    {
+      "quote": "ogy is still valid but not of good quality. Such areas must be manually altered. Hence, a semi-automatic blocking process arises.",
+      "where": "Section 3.4, page 30",
+      "note": "The hybrid blocking is assessed only by a skewness histogram and a pressure coefficient comparison; the adjoint error procedure used for the other three cases is not applied to it, and no competing blocking of the CRM is shown."
+    },
+    {
+      "quote": "Simulations in this work are performed using the Rolls-Royce in-house HYDRA program which is a coupled suite of non-linear, linear and adjoint CFD solvers",
+      "where": "Section 2.3, page 11",
+      "note": "For open: the solver, the Abihex cross field blocker and the labyrinth and rim seal geometries are internal, and the intake rig geometry comes from a PhD thesis and an internal laboratory report. The paper carries no data or code link; the only web address in it is the Pointwise product page, which redirects to a vendor page that returned HTTP 403 to a plain request."
+    },
+    {
+      "quote": "The use of this adjoint application is intended to inform template and algorithm design for multi-block meshes.",
+      "where": "Section 1.3, page 10",
+      "note": "For matters: the audience and the action are stated, and the cases are industrial."
+    },
+    {
+      "quote": "This shows a lack of connection between the solution accuracy and the traditional quality metrics implying that the quality is mainly dependent on the physical solution.",
+      "where": "Section 3.1, page 18",
+      "note": "For new: the d-MAT mesh scores worst on skewness and best on functional error in the same case, a result the closest blocking papers do not contain."
+    },
+    {
+      "quote": "Exit Mach number 0.42 ... Inlet stagnation pressure 235073 Pa ... Exit pressure 207996 Pa",
+      "where": "Table 3, page 26",
+      "note": "Recalculated: isentropic P0 at Ma 0.42 is 207996 x (1 + 0.2 x 0.42^2)^3.5 = 234832 Pa against an inlet stagnation of 235073 Pa, a loss of 0.10 percent, which is consistent for an intake. The inlet pressures give an inlet Mach of 0.043. The table is internally consistent."
+    },
+    {
+      "quote": "based on the reference chord lengthCref = 7.00532 m",
+      "where": "Section 3.4.1, page 35, read on the rendered page",
+      "note": "Recalculated: 7.00532 m is 275.80 in, the published NASA CRM reference chord, and the stated Ttotal of 310.93 K is 100 degrees F, the drag prediction workshop condition. M = 0.85, CL = 0.5 and alpha = 2.36 degrees are consistent with that model."
+    },
+    {
+      "quote": "approximately 85% of the cells have skewness value below 0.55",
+      "where": "Section 3.4.1, page 32",
+      "note": "Recalculated from the rendered Figure 35 on page 35: reading the ten bars as 4.7, 4.6, 5.1, 7.4, 7.25, 6.6, 4.15, 1.6, 0.55, 0.03 (x 10^5) gives 4.20 million cells, matching the stated coarse mesh of about 4 million, and the bars up to and including 0.55 are 35.65 of 41.98, that is 84.9 percent."
+    },
+    {
+      "quote": "M. Price, C. Armstrong, Hexahedral mesh generation by medial surface subdivision: Part II. Solids with Flat and Concave Edges, International Journal for Numerical Methods in Engineering 38 (1995) 33353359.",
+      "where": "Reference [24], page 42",
+      "note": "Part II is IJNME 40 (1997) 111-136; the volume, year and pages printed here are Part I's, which reference [23] carries identically. One reference with wrong details.",
+      "source_url": "https://api.crossref.org/works/10.1002/(sici)1097-0207(19970115)40:1%3C111::aid-nme56%3E3.0.co;2-k",
+      "source_quote": "HEXAHEDRAL MESH GENERATION BY MEDIAL SURFACE SUBDIVISION: PART II. SOLIDS WITH FLAT AND CONCAVE EDGES"
+    },
+    {
+      "quote": "H. Xia, P. G. Tucker, Finite volume distance field and its application to medial axis transforms, International Journal for Numerical Methods in Engineering 82 (1) (2010) 114-134.",
+      "where": "Reference [71], page 46",
+      "note": "Six works are listed twice under two numbers: [16] and [71], [26] and [72], [30] and [33], [47] and [73], [55] and [66], [58] and [65]. Both numbers of most pairs are cited in the text. A list slip, not a wrong result."
+    },
+    {
+      "quote": "In the first part of the paper, various automatic and manual blocking methods are compared in the first part of this paper.",
+      "where": "Section 4, page 35",
+      "note": "The opening sentence of the conclusions states the same clause twice. Other wording slips: isosurafce, geomtery, aroud, and Figure 36's caption puts 50.24% after (b) and the letter (c) after it."
+    }
+  ],
+  "looked_at": "Full text of the 47-page author copy including all five tables, the appendix derivation and the reference list, with Figures 25, 27 and 35 rendered and read as images. Recalculated in Python: the Table 3 intake conditions by isentropic relations, the Table 5 CRM conditions against published values, the Figure 35 histogram, and the three normalized error tables against the text. Checked the appendix algebra from Eqn (9) to Eqn (18) and the adjoint equations (1) to (5). Searched eight distinctive sentences: no matching text, but Europe PMC holds open-access full text only, so that is not proof of originality. Looked up ten references in Crossref, all found. Checked Crossref update-to: no retraction. The paper gives no data or code link; tried the one web address in it (the Pointwise page), which redirects to a vendor page that refused a plain request. Could not check the same authors' Procedia Engineering 163 (2016) 212-224 paper, which presents a similar hybrid blocking idea and is not cited: the publisher refused the download, so no passage comparison was possible. Did not use WebSearch.",
+  "agent": "claude-opus-5-5",
+  "date": "2027-01-01",
+  "picked": "chosen"
+}

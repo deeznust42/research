@@ -1,0 +1,98 @@
+{
+  "paper": "W3167756020",
+  "check": "usefulness",
+  "result": "scored",
+  "summary": "Gives four-gesture EMG classification from a MYO armband read through an Arduino and an external HM-10 Bluetooth module, with accuracies for seven classifiers; the headline 83.9% for males matches the confusion matrix. Nothing is shared: no data, no code, no working link. The classifying was done in MATLAB and WEKA on a computer, not on the embedded board, and the claimed latency gain, cost saving and prosthesis design are never measured. The text says raw EMG was classified without feature extraction and also that 13 time- and frequency-domain features were used.",
+  "tests": {
+    "new": {
+      "answer": "no",
+      "why": "MYO armband data with stock classifiers was already covered by the closest earlier papers, Mendez et al. 2017 (cited as [18]) and Pizzolato et al. 2017 (cited as [21]); the change here is swapping MYO's own Bluetooth for an HM-10 module with the public MyoBridge library, and the resulting 83.9% is below the earlier accuracies the paper itself lists in Table 5."
+    },
+    "matters": {
+      "answer": "partly",
+      "why": "Builders of low-cost upper limb prostheses for amputees in poorer countries are named as the users, but no prosthesis is built, no amputee is recorded, and no cost or latency number is given, so nothing here changes what they would do."
+    },
+    "proven": {
+      "answer": "partly",
+      "why": "The male 83.9% holds up against the confusion matrix, but the title and abstract promise embedded-platform classification, a prosthesis design and a fix for latency, and the classifying was done in WEKA and MATLAB on a computer while latency, cost and any prosthesis are never measured."
+    },
+    "open": {
+      "answer": "no",
+      "why": "There is no data availability statement, no EMG recordings, no code and no classifier settings, and the one build link in the references no longer resolves."
+    },
+    "clean": {
+      "answer": "partly",
+      "why": "Ten sentences searched found no matching text, twelve of thirteen references check out and there is no retraction, but the paper states two different methods for the same experiment, the female confusion matrix adds up to 72.3% against the 78.4% reported, and several citation numbers point at unrelated references."
+    }
+  },
+  "evidence": [
+    {
+      "quote": "The execution of these classifiers shows the overall accuracy of 83.9% in the case of ensemble (bagged tree) which is higher than other classifiers.",
+      "where": "Abstract, page 1",
+      "note": "This one checks out: the male confusion matrix in Figure 15a (read on the rendered page 18) holds 1,712 samples with 473 + 123 + 438 + 402 = 1,436 on the diagonal, and 1,436 / 1,712 = 83.88%."
+    },
+    {
+      "quote": "we used the real time based raw EMG data classification of four movements without going into feature extraction methodology",
+      "where": "Section 2, page 3",
+      "note": "Section 3 says the opposite of the same experiment, so what was fed to the classifiers cannot be worked out from the paper."
+    },
+    {
+      "quote": "There were 13 features of time domain and frequency domain selected in this research. These features were analyzed linearly and nonlinearly with specific parameters. Additionally, these features and attributes were used for classification of four-class hand gestures.",
+      "where": "Section 3, page 4",
+      "note": "Seven time-domain plus six frequency-domain features are listed, which does come to 13, but this contradicts the two statements in Section 2 that no feature extraction was used."
+    },
+    {
+      "quote": "As from the results, we concluded that the ensemble bagged tree shows a higher rate of accuracy for both male and female subjects among the listed classifiers with 83.9% and 78.4%, respectively, as given in Tables 2 and 3.",
+      "where": "Section 4, page 17",
+      "note": "The female confusion matrix in Figure 15b (read on the rendered page 18) holds 2,910 + 2,903 + 2,943 + 2,187 = 10,943 samples with 2320 + 2409 + 2075 + 1111 = 7,915 on the diagonal, which is 72.3%, not 78.4%. The male panel of the same figure does give 83.9%. Neither panel names its classifier; they are headed Model 3.2 and Model 4."
+    },
+    {
+      "quote": "The recognition rate of various hand movements after classification gives 92% for stationary, 68% for double tap, 83% for single finger movement and 82% for finger ... spread gesture in male movement as shown in Figure 15a.",
+      "where": "Section 4, page 17 and Table 4, page 18",
+      "note": "On the rendered page 18 those percentages run down the predicted-class columns of Figure 15a and equal its positive predictive value row: column 2 holds 12 + 123 + 16 + 29 = 180 with 123 correct, 68.3%. By true class the double tap row is 18 + 123 + 41 + 46 = 228, so 123 / 228 = 53.9% of double tap samples were put in the right class."
+    },
+    {
+      "quote": "Performing window of each gesture was selected of 1 min duration. Therefore, the proposed MYO based embedded system took data of 4 min for completion of each set of movements for a single subject.",
+      "where": "Section 4, page 14",
+      "note": "At the stated 200 Hz EMG rate, five subjects times four minutes is 240,000 samples per group. Figure 15a totals 1,712 rows for males and Figure 15b 10,943 for females under the same stated protocol, and the male class totals are 508, 228, 509 and 467 although each gesture ran for the same minute. No segmentation or windowing step is described."
+    },
+    {
+      "quote": "Eleven miniature electromagnetic sensors were mounted in this novel 3D electromagnetic positioning system along with a data-glove [3].",
+      "where": "Section 1, page 2",
+      "source_url": "https://doi.org/10.1109/jsen.2020.3004767",
+      "source_quote": "Sensor Fusion for Identification of Freezing of Gait Episodes Using Wi-Fi and Radar Imaging",
+      "note": "Reference 3 is that Wi-Fi and radar gait paper, not a glove with electromagnetic sensors. Table 5 likewise lists reference [21] as a MYO armband wandering study with SVM, naive bias and KNN, while reference 21 is Pizzolato et al., a comparison of six electromyography acquisition setups (10.1371/journal.pone.0186132)."
+    },
+    {
+      "quote": "Different classification approaches named as LDA, QDA, SVM, NN, ensemble (bagged tree), random forest, gradient boosted, and subspace KNN were adopted in our case to utilize and classify the hand movements.",
+      "where": "Section 4, page 13",
+      "note": "Tables 2 and 3 report seven classifiers and include neither LDA nor NN, and the abstract lists six."
+    },
+    {
+      "quote": "Additionally, this work addresses the issue of latency and accuracy in such applications which are a bottleneck in many of the current biomedical device applications.",
+      "where": "Section 1, page 3",
+      "note": "No timing or latency measurement appears anywhere in the paper, and the classifying was done with classification tools of WEKA, rapid minor and classify learners in MATLAB (R2018b), not on the Arduino."
+    },
+    {
+      "quote": "Additionally, in this research an embedded system-based classification approach of hand movement was used for designing an upper limb prosthesis.",
+      "where": "Abstract, page 1",
+      "note": "No prosthesis design, drawing or test is presented; the conclusion says only that the results can be used in the future to develop an efficient, cost-effective and flexible assistive device or prosthesis."
+    },
+    {
+      "quote": "In [17], the author used the MYO armband with interfacing a developed app of MYO Analyzer that supports the movement of MYO with its own Bluetooth module. While, we used a different library of MYO Bridge with compatibility of an external BLE (Bluetooth-Low-Energy) HM-10",
+      "where": "Section 1, page 2",
+      "source_url": "https://doi.org/10.1109/icorr.2017.8009414",
+      "source_quote": "Evaluation of the Myo armband for the classification of hand motions",
+      "note": "This swap of Bluetooth module and library is the stated novelty. The closest earlier papers already classify MYO armband data: Mendez et al. 2017 (the source quoted here), Pizzolato et al. 2017 (10.1371/journal.pone.0186132) and Masson et al. 2016, all cited by the paper."
+    },
+    {
+      "quote": "#MyoCraft: Arduino Projects with MyoDuino. Available online: http://developerblog.myo.com/myocraft-ardunio-projects-with-myoduino/ (accessed on 5 May 2021).",
+      "where": "Reference 23, page 23",
+      "note": "curl could not resolve that host. It is the only build resource linked; the paper has no data availability statement, no EMG recordings, no code and no classifier parameter settings."
+    }
+  ],
+  "looked_at": "Full text of all 24 pages including both result tables, Table 5, the references and page 18 rendered as an image to read Figure 15; both confusion matrices retyped and recomputed in Python; 10 distinctive sentences searched in Europe PMC open-access full text and Crossref, with no match; 13 references looked up in Crossref, 12 found and one 2016 paper in a non-indexed journal not found; retraction checked through Crossref update-to, none; three links tried with curl, one dead; three related-work searches and one web search. Europe PMC holds open-access full text only, so the empty sentence searches are not proof of originality, and the textbook-style passages on QDA, bagging and random subspaces could not be compared against lecture notes or encyclopedia pages, which those searches do not cover.",
+  "agent": "claude-opus-5-5",
+  "date": "2027-01-01",
+  "picked": "chosen"
+}

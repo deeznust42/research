@@ -1,0 +1,84 @@
+{
+  "paper": "W4380484780",
+  "check": "usefulness",
+  "result": "scored",
+  "summary": "Solves a Casson-nanofluid peristaltic flow in a compliant channel with Hall current, mixed convection, radiation and a first-order chemical reaction, and reports parameter trends plus a three-row check against an earlier paper. The ingredients all appear in the cited prior work, and the reported wall heat transfer rate disagrees between figures that print the same parameters: 0.4723, 0.3267 and about 0.69. No code is shared, and the Brinkman and Prandtl numbers are not stated for most figures.",
+  "tests": {
+    "new": {
+      "answer": "no",
+      "why": "Ref [8] (Alsaedi, Nisar, Hayat, Ahmad 2021) already solves peristaltic Buongiorno nanofluid flow with mixed convection, Hall current, slip and compliant walls, ref [5] (Hayat et al. 2015) adds Joule heating, and ref [37] (Abbas et al. 2021) does peristaltic Casson flow with wall properties; here the Casson model and a linear reaction term are swapped in, and every trend follows from a term's sign."
+    },
+    "matters": {
+      "answer": "partly",
+      "why": "Biomedical engineering, microfluidics and drug delivery are named as beneficiaries, but only in passing: no measured fluid, nanoparticle, channel size or design choice appears, every result is in arbitrary dimensionless parameters, and nobody is shown needing the numbers."
+    },
+    "proven": {
+      "answer": "partly",
+      "why": "The computed trends do follow from the solved equations, but the only validation (Table 2) is in the Newtonian limit with Gr = Gc = Rn = m = zeta = 0, so none of the paper's added physics is checked, and one conclusion bullet states a concentration result for the wall parameters that no figure or table in the paper contains."
+    },
+    "open": {
+      "answer": "partly",
+      "why": "No data or code link: the statement is that everything is in the manuscript. The equations, boundary conditions and most parameters are printed, and I did rebuild the Newtonian case and reproduce Table 2 to within 0.4%, but the Brinkman, Prandtl and Schmidt numbers and zeta are missing from nearly every figure caption, so the figures cannot be redone."
+    },
+    "clean": {
+      "answer": "no",
+      "why": "Figures 20, 21 and 22 print the same parameter list but give the heat transfer rate at that one point as 0.4723, about 0.69 and 0.3267; and the Joule-heating term loses its 1/(1 + m^2) factor between Equation (7) and Equation (14). Sixteen references were looked up and thirteen found, the three not in Crossref being a 1966 thesis, a 1959 book chapter and a 2001 local journal. No retraction."
+    }
+  },
+  "evidence": [
+    {
+      "quote": "Heat transfer rate was improved by raising the Casson fluid parameter and the Brownian motion parameter.",
+      "where": "Abstract, page 1",
+      "note": "The main claim: parameter trends in the wall heat transfer rate. Figures 17 and 21 do show rising bars for both."
+    },
+    {
+      "quote": "It can be seen that larger levels of Gr increased the rate of heat transfer of nanoliquid acclivities.",
+      "where": "Section 3.3, page 11",
+      "note": "Figure 20 labels that rate 0.4723 at Gr = 2.0. Figure 22, whose caption lists the same values (Gr = 2, m = 1, M = 0.5, Gc = 0.7, Nb = Nt = 0.5, Rn = 1.5, E1 = E2 = 0.01, E3 = 0.02, beta1 = beta2 = beta3 = 0.1, beta = 0.5, x = e = 0.2, t = 0.1), labels 0.3267 at m = 1.0. The same point cannot be both. Bar labels read on the rendered pages 12 and 13."
+    },
+    {
+      "quote": "The finding of this graph shows that heat transfer rate was boosted.",
+      "where": "Section 3.3, page 11",
+      "note": "Figure 21 labels 0.6004 at Nb = 0.4, 0.8766 at Nb = 0.7, 1.2146 at Nb = 1.0 and 1.4489 at Nb = 1.5, so at Nb = 0.5 it is near 0.69; Figure 22, same stated parameters with Nb = 0.5, labels 0.3267. Figure 19 labels 0.9934 at Br = 1, the value Table 1 fixes. Bar labels read on the rendered page 13."
+    },
+    {
+      "quote": "A decreasing trend was detected for higher values of the Hall current parameter.",
+      "where": "Section 3.3, page 11",
+      "note": "Equation (7) carries the ohmic term as sigma B0^2 (u^2 + v^2)/(1 + m^2), and Equations (13) and (17) keep M^2/(1 + m^2), but the same term in Equation (14) is written M^2 (d psi/dy)^2 with no 1/(1 + m^2). Read on the rendered page 5."
+    },
+    {
+      "quote": "Temperature and concentration heightened for elastic parameters E1 and E2 and lessened for E3",
+      "where": "Section 5, Conclusions, page 15",
+      "note": "Concentration is reported only in Table 1, where E1 = 0.01, E2 = 0.01 and E3 = 0.02 are held fixed and never varied; Figure 16 and its text cover only the thermal profile. No figure or table in the paper varies E1, E2 or E3 against concentration."
+    },
+    {
+      "quote": "This comparison makes it clear that the current findings show excellent agreement with [5] for Newtonian fluid and Gr = Gc = Rn = m = ζ = 0.",
+      "where": "Section 4, Results Validation, page 15",
+      "note": "I reimplemented Equations (13) to (18) in that limit in Python and got -0.062672, -0.075714 and -0.088247 against the paper's -0.062447, -0.075485 and -0.088061, within 0.4%. So the printed model reproduces Table 2, but the validation switches off the Casson parameter, Hall current, mixed convection, radiation and the chemical reaction, which are what the paper adds."
+    },
+    {
+      "quote": "Several innovative features set apart the current study.",
+      "where": "Section 1, Introduction, page 3",
+      "note": "No specific new feature is named here or elsewhere; the novelty claimed is the combination of effects already present in refs [5], [8] and [37]."
+    },
+    {
+      "quote": "It may have useful applications in disciplines such as biomedical engineering, microfluidics, and heat transfer",
+      "where": "Section 1, Introduction, page 3",
+      "note": "The audience is named only at this level; no practitioner need is cited and no dimensional quantity is computed."
+    },
+    {
+      "quote": "Data Availability Statement: All data are available within the manuscript.",
+      "where": "Back matter, page 15",
+      "note": "No data, code or notebook link anywhere. Equations solved with Mathematica NDSolve; the notebook is not shared."
+    },
+    {
+      "quote": "The system of Equations (13)–(15) with subjective boundary conditions (16)–(18) was numerically solved via the in-built algorithm NDSolve",
+      "where": "Section 3, page 5",
+      "note": "The solver is named but no tolerance, grid or shooting detail is given, and Br, Pr, Sc and zeta are absent from the figure captions."
+    }
+  ],
+  "looked_at": "Full text, all 23 figure captions, Table 1, Table 2, the nomenclature and the reference list; pages 5, 12, 13 and 14 rendered as images and read, because the extracted text carries two overlapping layers and the bar labels are only in the figures. I reimplemented Equations (13)-(18) in Python for the Newtonian limit of Table 2 and reproduced its three values to within 0.4% (fitting the two unstated parameters Pr and Br), and solved the coupled problem for the Hall sweep, which was inconclusive because Br, Pr, Sc and zeta are not stated for Figure 22. Nine distinctive sentences searched with Crossref and Europe PMC full text, no match; one Crossref call returned HTTP 429. Europe PMC indexes open-access full text only, so no hit there is not proof a passage is original, and I could not search subscription journals. Sixteen references looked up in Crossref, thirteen found; not found were ref [19] (1966 MIT master's thesis), ref [21] (Phys. Syst. Vib. 2001) and ref [35] (Casson 1959 book chapter), all normally outside Crossref. Crossref update-to checked: no retraction. The DOI and the MDPI article page were tried with curl and both answer 200; there is no data or code link to try.",
+  "agent": "claude-opus-5-5",
+  "date": "2027-01-01",
+  "picked": "chosen"
+}

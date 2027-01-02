@@ -1,0 +1,111 @@
+{
+  "paper": "W2081525667",
+  "check": "usefulness",
+  "result": "scored",
+  "summary": "Gives a fully reproducible discrete model of TLR4 and JAK/STAT signalling in sepsis: Table 1's 40 logical parameters match the deposited SMBioNet output, and the 24 deposited GENOTECH and GINsim files rebuild every published state graph exactly (48 states; 00000 the only stable state when healthy, none in sepsis). Missing is validation: nothing is tested against data, the septic model differs from the healthy one by the single parameter that is the headline finding, and Table 3's stable-state column contradicts the text for CASES 3-S, 4-S and 5-S.",
+  "tests": {
+    "new": {
+      "answer": "partly",
+      "why": "The closest earlier work is the same group's 2012 PLoS ONE MAL model (ref 57), a five-entity Thomas-formalism network with the same level-2 cytokine node and the same 10000 start state, and Yang 2011 (ref 41), an ODE model of TLR4 with its negative regulators; the IFN-b arm, the SMBioNet parameters and ten intervention scenarios are additions, but the method and template are carried over."
+    },
+    "matters": {
+      "answer": "partly",
+      "why": "A real audience is named: sepsis immunologists weighing SOCS-1 and IFN-b as intervention points, with the literature's failed cytokine therapies cited as the reason the question is open, and the deposited GINsim files are reusable by logical modellers. But the output is a qualitative five-node hypothesis that the paper itself says needs wet-lab work, so nobody would yet act differently."
+    },
+    "proven": {
+      "answer": "partly",
+      "why": "The dynamics hold: rebuilding the state graph from Figure 2 and Table 1, and separately from the 12 deposited GENOTECH files, gave every reported stable state and quoted transition. But nothing is compared with data, and the septic model differs from the non-septic one by one parameter that is itself recurrent TLR4 induction, so the abstract's headline prediction largely restates an assumption."
+    },
+    "open": {
+      "answer": "yes",
+      "why": "All 26 supplementary items download today. The 12 GENOTECH XML and 12 GINsim models load and reproduce the published state graphs, the SMBioNet input and output are included and match Table 1 parameter for parameter, and GENOTECH is still downloadable from the Google Code Archive while ginsim.org is live."
+    },
+    "clean": {
+      "answer": "partly",
+      "why": "Every main number checks out: 48 states against 'less than 50', 4+8+16+8+4 = 40 logical parameters matching the power sets of regulators, Table 1 identical to the deposited SMBioNet output, 10 of 11 references found, no retraction, 8 sentences searched with no match elsewhere. But Table 3's stable-state column disagrees with the text for three of ten rows."
+    }
+  },
+  "evidence": [
+    {
+      "quote": "Among our predictions, recurrent induction of proinflammatory cytokines with subsequent downregulation was found as the basic characteristic of septic model.",
+      "where": "Abstract, page 1",
+      "note": "The main claim. Rebuilding the model confirms the behaviour, but see the next item for where it comes from."
+    },
+    {
+      "quote": "In this study, continuous induction of TLR4 was the only difference between the set of logical parameters used for model septic and non-septic signalling.",
+      "where": "Results, Signalling in sepsis, page 15",
+      "note": "Recomputed: the septic model changes exactly one value, KTLR4({SOCS-1, NFkB}) from 0 to 1. With it, 00000 stops being stable and 00000 to 10000 becomes a transition, so recurrent cytokine induction follows from the assumption rather than being derived from it."
+    },
+    {
+      "quote": "a trajectory labelled with ‘‘g’’ from state ‘‘00000’’ to starting state ‘‘10000’’ results in a cyclic path during signalling dynamics associated with CASE 4-S",
+      "where": "Figure 7 caption, page 9",
+      "note": "Table 3 on page 14 lists 00000 as the stable state produced by CASE 4-S. Rebuilding CASE 4-S from the deposited File S10 gives 48 states and no stable state at all. The same holds for CASE 3-S and CASE 5-S, which Table 3 also lists as producing 00000."
+    },
+    {
+      "quote": "Stable state ‘‘00000’’ was present in CASE 5-N, however, in CASE 5-S, this state led towards recurrent induction of TLR4",
+      "where": "Results, CASE 5, page 16",
+      "note": "Second place where the text says 00000 is not stable in a septic case that Table 3 lists as producing the stable state 00000. Recomputed from File S12: 32 states, no stable state."
+    },
+    {
+      "quote": "KPICyts({NFkB, IFN-b, SOCS-1}) = 0",
+      "where": "Table 3, CASE 1-N removed parameters, page 14",
+      "note": "Table 1 row 28 on page 11, File S1 and the deposited SMBioNet output all give this parameter as 2, and CASES 3 and 4 of the same table list it as 2. The same four rows also omit KPICyts({IFN-b, SOCS-1}) from the parameters removed with the SOCS-1 edge."
+    },
+    {
+      "quote": "its state graph would be composed of 6291456 states as compared to less than 50 states (Figures 3–8) generated by the reduced BRN (Figure 2).",
+      "where": "Materials and Methods, Reduction of the BRN, page 8",
+      "note": "Recomputed: the reduced network has levels 2x2x2x3x2 = 48 states, which is under 50. 6291456 = 3 x 2^21, consistent with 22 entities of which one is three-valued."
+    },
+    {
+      "quote": "the total number of logical parameters for TLR4, IFN-b, NFkB, PICyts and SOCS-1 are 4, 8, 16, 8 and 4, respectively (Table 1).",
+      "where": "Materials and Methods, page 12",
+      "note": "Checked: 4+8+16+8+4 = 40, exactly the 40 rows of Table 1, and each count is 2^(number of regulators) for that entity, 2, 3, 4, 3 and 2 regulators respectively."
+    },
+    {
+      "quote": "The values of these computed logical parameters were validated by previous literature.",
+      "where": "Materials and Methods, page 12",
+      "note": "The deposited SMBioNet output (File S25) reports one selected model out of 288 checked, and its 40 values match Table 1 exactly. The two selection constraints are the CTL formulae of Table 2, so the observations the model agrees with are the ones used to choose its parameters."
+    },
+    {
+      "quote": "intervention in downregulation of proinflammatory cytokines by SOCS-1 was found desirable to boost the immune responses",
+      "where": "Abstract, page 1",
+      "note": "The supporting evidence is that CASE 1-S has the single stable state 00121 in a five-node qualitative model, which I reproduced from File S4. No experiment, dose or patient outcome is measured anywhere in the paper."
+    },
+    {
+      "quote": "these predictions need to be further validated using wet laboratory experimental studies",
+      "where": "Abstract, page 1",
+      "note": "The paper states its own limit plainly, which is why proven is partly rather than no."
+    },
+    {
+      "quote": "The current study presents the dynamics of the TLR4 and JAK/STAT signalling pathway by updating our previous study with new interactions and entities to gain an insight into a different pathological condition of sepsis.",
+      "where": "Introduction, page 2",
+      "note": "The previous study is ref 57, Ahmad et al. 2012, PLoS ONE 7:e33532. I read it: same formalism, five entities (BTK, MAL, NF-kB, INCY, SOCS-1), cytokines at level 2, start state (1,0,0,0,0). That paper also did a hybrid delay analysis, which this one does not."
+    },
+    {
+      "quote": "GENOTECH files and equivalents in GINSIM format have been provided as Files S1–S24, for each condition discussed in results.",
+      "where": "Materials and Methods, Discrete Modelling of the BRN, page 10",
+      "note": "Tried today: all 26 supplementary items return HTTP 200. The 12 GENOTECH XML files parse, carry 14, 13 or 12 signed edges, and reproduce the state graphs and stable states reported for every CASE except the three noted above."
+    },
+    {
+      "quote": "GENOTECH (provided at http://code.google.com/p/genotech/downloads/list",
+      "where": "Materials and Methods, Discrete Modelling of the BRN, page 10",
+      "note": "The link redirects to the Google Code Archive, which still lists GenoTech.zip (1,074,612 bytes) and serves it. www.ginsim.org also returns 200."
+    },
+    {
+      "quote": "Khalis Z, Comet J-P, Richard A, Bernot G (2009) The SMBioNet method for discovering models of gene regulatory networks. Genes, Genomes and Genomics 3: 15–22.",
+      "where": "Reference 76, page 21",
+      "source_url": "https://api.crossref.org/works?query.bibliographic=The+SMBioNet+method+for+discovering+models+of+gene+regulatory+networks",
+      "source_quote": "No match found",
+      "note": "The only one of the 11 references I looked up that Crossref does not index; that journal is not indexed, so this is not counted against the paper. Reference 77, for the SMBioNet tool itself, carries no year or venue."
+    },
+    {
+      "quote": "therapeutic strategies during the course of sepsis should be devised according to the immune responses and expression levels of SOCS-1 and IFN-b",
+      "where": "Discussion, page 17",
+      "note": "This is the named audience and the named action, which is why matters is partly rather than no."
+    }
+  ],
+  "looked_at": "Full text of all 21 pages including both tables and the supporting-information list, with Figures 1, 2 and Table 3 read from rendered pages. Rebuilt the model twice in Python: once from Figure 2 and Table 1 by hand, once by parsing the 12 deposited GENOTECH files, and compared states, transitions and stable states with the text and every figure caption. Tried all 26 supplementary links plus the GENOTECH and GINsim sites. Checked the deposited SMBioNet input and output against Table 1 and Table 2. Read the closest earlier paper (PLoS ONE 7:e33532) in full. Searched 8 distinctive sentences and one definition in Europe PMC open-access full text; only this paper came back, which is not proof of originality because Europe PMC holds open-access full text only. Looked up 11 references in Crossref; 10 found. Checked Crossref update-to and Europe PMC for a retraction; none. Three topic searches for closest earlier work through Crossref, Europe PMC and arXiv; no web search tool was used.",
+  "agent": "claude-opus-5-5",
+  "date": "2027-01-01",
+  "picked": "chosen"
+}

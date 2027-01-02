@@ -1,0 +1,106 @@
+{
+  "paper": "W3167014127",
+  "check": "usefulness",
+  "result": "scored",
+  "summary": "Gives a complete set of concentric, eccentric and four-point-bending results for sixteen 200 mm by 800 mm columns combining geopolymer concrete, GFRP bars and a GFRP tube, plus a nine-model comparison for predicting concentric capacity. Every percentage, figure value and model ratio reproduces from the tables. The abstract and all five conclusions report only the axial gains: the flexural ductility indices of the GFRP specimens (1.7 and 2.2, against 11.7 and 9.3 for the steel ones) appear only in the body. One specimen per condition, and no data or code is shared.",
+  "tests": {
+    "new": {
+      "answer": "partly",
+      "why": "The combination is untested, but the closest earlier work is the same team's BFRP version (doi 10.1680/jstbu.19.00227, same specimen size and four loading conditions), which already reported the eccentricity-ductility finding; Hadi et al. 2016 did GFRP-bar CFFT with OPC and Ozbakkaloglu and Xie 2016 did GPC in FRP tubes. The concrete-type effect here runs the other way."
+    },
+    "matters": {
+      "answer": "partly",
+      "why": "Researchers who build and calibrate FRP confinement models can use the sixteen-specimen data set and the Table 5 model ranking, and the paper cites the gap it fills, but one stub-column geometry with no replicates is too narrow to change what a designer does."
+    },
+    "proven": {
+      "answer": "partly",
+      "why": "The axial data do support higher peak load and higher axial ductility than the steel references, but the abstract and conclusions say more than was shown: sustainability and weight reduction are never measured, the much lower flexural ductility of the GFRP specimens is left out of both, and one specimen per condition gives no uncertainty for differences as small as 0.28%."
+    },
+    "open": {
+      "answer": "partly",
+      "why": "There is no data or code statement and no raw load-deformation data, but the mix proportions, geometry, material properties, test standards and loading rates are complete enough to rebuild the specimens, and the accepted manuscript itself is free under CC-BY-NC-ND; two of the four supplier links are dead."
+    },
+    "clean": {
+      "answer": "partly",
+      "why": "Every percentage in Sections 3.4 to 3.6, every normalised value in Figs. 10 to 12 and all eighteen P/Pexp and nine MAPE values in Table 5 reproduce from Tables 3 and 4; fourteen references were looked up and all exist, and there is no retraction. The slips are small: a 36.6% that recomputes to 37.6%, a 24.7% that recomputes to 22.7%, and 'BFRP tube' written once for the GFRP tube."
+    }
+  },
+  "evidence": [
+    {
+      "quote": "presented as a potential substitute of steel reinforced ordinary Portland cement concrete (OPC)",
+      "where": "Abstract, page 1",
+      "note": "Main claim. The tests cover peak load, deformation and a ductility index on 800 mm stub specimens under three loading conditions."
+    },
+    {
+      "quote": "advantages of using this type of column are sustainability, reduction in weight of the structure,",
+      "where": "Section 1, page 4",
+      "note": "Sustainability and weight are not measured anywhere in the paper; only load, deformation and ductility index are."
+    },
+    {
+      "quote": "Specimens GGG-F and GGO-F was significantly lower than Specimens SSG-F and SSO-F,",
+      "where": "Section 3.6, page 15",
+      "note": "Table 4 gives ductility index 2.2 for GGG-F and 1.7 for GGO-F against 9.3 for SSG-F and 11.7 for SSO-F: 9.3/2.2 = 4.2 and 11.7/1.7 = 6.9 times. This result appears nowhere in the abstract or in the five conclusions."
+    },
+    {
+      "quote": "SSO-F                233                  25.8              11.7",
+      "where": "Table 4, page 27",
+      "note": "Steel OPC flexural ductility index 11.7, against 1.7 for GGO-F in the same table."
+    },
+    {
+      "quote": "bar reinforced concrete filled GFRP tube specimens performs better under load",
+      "where": "Conclusion 4, page 19",
+      "note": "Stated without the flexural qualifier, although Section 3.6 reports much lower flexural ductility for the same specimens."
+    },
+    {
+      "quote": "Sixteen column specimens were cast and",
+      "where": "Section 2.1, page 4",
+      "note": "Table 1 lists sixteen distinct conditions (four groups by four loading cases), so there is one specimen per condition and no replicate to size the scatter."
+    },
+    {
+      "quote": "strength of the OPC was 39 MPa at 28 days tested as per AS1012.9 [23]. Geopolymer concrete",
+      "where": "Section 2.2.1, page 5",
+      "note": "Paired with 51.5 MPa for the GPC on the same page, so every OPC-against-GPC comparison also differs by 32% in unconfined strength; the paper says so when explaining the load differences."
+    },
+    {
+      "quote": "was initiated with the FRP bar rupture inside and afterwards the rupture of the BFRP tube",
+      "where": "Section 3.1, page 11",
+      "note": "Specimens GGO-F and GGG-F are confined by a GFRP tube in Table 1 and everywhere else; checked against the PDF with pdftotext -raw, so it is in the text and not an extraction artefact."
+    },
+    {
+      "quote": "the ductility index of Specimen SSO-25 was 36.6% higher than Specimen SSG-25.",
+      "where": "Section 3.5, page 14",
+      "note": "Table 3 gives 1.50 and 1.09: 1.50/1.09 = 1.376, that is 37.6% higher, not 36.6%. A secondary number."
+    },
+    {
+      "quote": "GGO-F and the ductility index of Specimen GGO-F was 24.7% lower than Specimen GGG-F.",
+      "where": "Section 3.6, page 15",
+      "note": "Table 4 gives 1.7 and 2.2: (2.2 - 1.7)/2.2 = 22.7%, not 24.7%; within what the two-digit table values can hide, so recorded as a slip."
+    },
+    {
+      "quote": "GGO-0             2631                12.9                    -              3.57",
+      "where": "Table 3, page 27",
+      "note": "With GGO-25 at 3.59 in the same table, the rise in ductility from 0 to 25 mm eccentricity is 0.6%, on single specimens; the clear rise is at 50 mm (5.06). Recomputed with python3."
+    },
+    {
+      "quote": "ACI 440.2R-08 [46]           2160          0.82         2275        0.99     9.1",
+      "where": "Table 5, page 28",
+      "note": "Recomputed: 2160/2631 = 0.821 and 2275/2283 = 0.996, and MAPE = (0.179 + 0.004)/2 = 9.1%. All eighteen ratios and nine MAPE values in Table 5 reproduce this way. Equation (2), P = 0.85 f'cc (Ag - Ab) + a fb Ab, read on the rendered page 18."
+    },
+    {
+      "quote": "[37] Hadi MNS, Ahmad J, Yu T. Investigation of BFRP bar reinforced geopolymer concrete",
+      "where": "References, page 24",
+      "note": "The closest earlier work, by the same authors and cited here. Its abstract describes the same specimen size and the same four loading conditions, and the same eccentricity-ductility finding; the present paper swaps BFRP for GFRP. It also reports GPC specimens as more ductile than OPC ones, the opposite of Fig. 11 here.",
+      "source_url": "https://api.crossref.org/works/10.1680/jstbu.19.00227",
+      "source_quote": "It was also found that increased load eccentricity resulted in ductility enhancement in specimens with both types of concrete with basalt-fibre-reinforced-polymer bars and tubes, while steel-reinforced specimens suffered loss of ductility with increased load eccentricity."
+    },
+    {
+      "quote": "Table 2 shows the mix proportions of the GPC. The binders in the GPC mix were",
+      "where": "Section 2.2.2, page 5",
+      "note": "Recomputed: 180/(270+180) = 40% GGBFS and 270/450 = 60% fly ash as stated, and 113/45 = 2.5 for the Na2SiO3 to NaOH ratio. The mix is given fully enough to rebuild, which is what carries the partly on open."
+    }
+  ],
+  "looked_at": "Full text, all five tables and all twelve figure captions, with PDF pages 18, 34 and 35 rendered and read as images for Eq. (2) and Figs. 10 to 12. Every percentage in Sections 3.4 to 3.6, every normalised value in Figs. 10 to 12, and all P/Pexp and MAPE values in Table 5 recomputed from Tables 3 and 4 with python3. Nine distinctive sentences searched: no hits, but Europe PMC holds open-access full text only, so that is not proof of originality, and two of the nine searches lost the Crossref half to a 429 rate limit. Fourteen references looked up in Crossref, all found. Crossref update-to checked, no retraction. The four supplier URLs, the DOI and the repository copy tried with curl: Boral returned 404 and the BASF link did not respond. No WebSearch calls used. The comparison with the authors' earlier BFRP study rests on its Crossref abstract, not its full text.",
+  "agent": "claude-opus-5-5",
+  "date": "2027-01-01",
+  "picked": "chosen"
+}

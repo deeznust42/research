@@ -1,0 +1,98 @@
+{
+  "paper": "W3152118708",
+  "check": "usefulness",
+  "result": "scored",
+  "summary": "Chains a panel yield regression on growing degree days and rainfall to a GTAP 9 simulation, and adds two compensatory runs (farm subsidies, full SAFTA) for Bangladesh, India, Pakistan and Sri Lanka. The pipeline is the cited predecessors'; the increment is the policy runs. The same four percentages are reported both as cereal production losses and as GDP losses, and a GDP fall of that size cannot follow from a grain-sector shock. One climate model and one pathway are used, no GTAP settings or result tables are given, and the data are not shared.",
+  "tests": {
+    "new": {
+      "answer": "partly",
+      "why": "Cai, Bandara and Newth (2016) and Bandara and Cai (2014) already run climate yield shocks through a South Asian CGE, and the claimed difference, trade policy, is the subject of two of its own references (Laborde et al. 2012, Dissanayake et al. 2019); what is left is the SAFTA and subsidy runs, which I found no earlier paper doing under a climate shock."
+    },
+    "matters": {
+      "answer": "partly",
+      "why": "South Asian agriculture and trade ministries are a real audience and the cited work on regional undernourishment shows the need, but the SAFTA and subsidy results are given only as figures with no numbers, and the recommendations (credit, insurance, technology adoption) do not follow from the simulations, so they are too thin to change what anyone does."
+    },
+    "proven": {
+      "answer": "partly",
+      "why": "The direction of the result follows from the model as run, but the abstract claims projections from CMIP5 climate models while only one model and one pathway are used, claims the policies fail in all four countries while the text reports welfare improving significantly in Bangladesh, and the 2050 yield falls are extrapolated from joint tests significant only at the 10 per cent level."
+    },
+    "open": {
+      "answer": "partly",
+      "why": "The regression could be rebuilt from the named free sources (FAO, World Bank Climate Change Knowledge Portal) and the fully written Eq. (1), but the study says it cannot share its data, gives no code, and reports no GTAP aggregation, closure or elasticities, so the simulation stage cannot be repeated."
+    },
+    "clean": {
+      "answer": "no",
+      "why": "The same four percentages (31.49, 24.19, 25.74, 6.4) are reported as cereal production losses and then as GDP losses for the same countries, and agriculture was 9.5 to 23.8 per cent of these economies in 2011, so a grain shock cannot cut GDP by those amounts; smaller slips are -1.68 in the text against -1.65 in Table 1, and a precipitation sum of 0.046 against 0.048."
+    }
+  },
+  "evidence": [
+    {
+      "quote": "The results indicate that change in climate decreases food production, increases food prices, decreases food consumption, and thus affects the welfare. Trade and fiscal policy responses are investigated to combat the problem of food security. It is revealed that these two policies fail to compensate climate change damage in all the selected South Asian countries.",
+      "where": "Abstract",
+      "note": "The main claim."
+    },
+    {
+      "quote": "Cereals production can be decreased up to 31.49, 24.19, 25.74 and 6.4 percent in the mid of this century-2050- as compared to the base year 2011 in Bangladesh, Pakistan, Sri-Lanka and India respectively.",
+      "where": "Section 5, Economic impacts of climate change",
+      "note": "Production losses: Bangladesh 31.49, Pakistan 24.19, Sri Lanka 25.74, India 6.4."
+    },
+    {
+      "quote": "the loss to GDP is 6.4, 24.19, 31.49, and 25.74 percent in India, Pakistan, Bangladesh, and Sri-Lanka respectively",
+      "where": "Section 5, Economic impacts of climate change, after Figure 4",
+      "note": "The same four numbers per country as the production losses above. Agriculture as a whole was 16.81 per cent of Bangladesh GDP, 23.82 of Pakistan, 9.53 of Sri Lanka and 17.19 of India in 2011 (World Bank NV.AGR.TOTL.ZS), so even if grains were all of agriculture the direct effect of a 31.49 per cent output fall in Bangladesh is 0.1681 x 31.49 = 5.29 per cent of GDP, and for Sri Lanka 0.0953 x 25.74 = 2.45 per cent against the 25.74 stated: the stated GDP figures are 4 to 11 times the largest arithmetically possible direct effect.",
+      "source_url": "https://api.worldbank.org/v2/country/BGD;PAK;LKA;IND/indicator/NV.AGR.TOTL.ZS?date=2011&format=json",
+      "source_quote": "Bangladesh 2011 16.8099867573503 / India 2011 17.191973558015 / Sri Lanka 2011 9.53315934995748 / Pakistan 2011 23.819642978628"
+    },
+    {
+      "quote": "So, the long run impact of growing degree days in the Southern Asian region is calculated which is -1.68.",
+      "where": "Section 3.1, text above Table 1",
+      "note": "Table 1 gives -1.65. From the table, -0.364 + 0.339 - 0.160 = -0.185 and -0.185 / (1 - 0.888) = -1.652, so the table is right and the text is off."
+    },
+    {
+      "quote": "| Long run effect | -1.65",
+      "where": "Table 1, Impact of Climate change on Cereal yields",
+      "note": "Matches -0.185 / (1 - 0.888) = -1.652."
+    },
+    {
+      "quote": "| ∑PR | 0.046",
+      "where": "Table 1, Impact of Climate change on Cereal yields",
+      "note": "The three precipitation coefficients in the same table are -0.030, 0.086 and -0.008, which sum to 0.048, not 0.046. The reported long run effect 0.410 follows from 0.046 (0.046 / 0.112 = 0.411); 0.048 would give 0.429."
+    },
+    {
+      "quote": "future projections have been collected for temperature and precipitation from climate models of the Coupled Model Inter-comparison Project Phase 5 (CMIP5)",
+      "where": "Abstract",
+      "note": "Section 4 uses one pathway and one model: \"the Representative Concentration Pathways (RCP) 6.0 is used\" and \"by using the data of the Geophysical Fluid Dynamics Laboratory (GFDL)\". No ensemble, range or uncertainty is reported anywhere."
+    },
+    {
+      "quote": "However, the welfare is improved significantly in Bangladesh.",
+      "where": "Section 6, Compensatory fiscal and trade policy responses",
+      "note": "The abstract says the two policies \"fail to compensate climate change damage in all the selected South Asian countries\". No figures for the policy runs are tabulated, so the size of the Bangladesh improvement cannot be checked."
+    },
+    {
+      "quote": "| F-value (P-value) | 3.854∗ (0.053)",
+      "where": "Table 1, Impact of Climate change on Cereal yields",
+      "note": "The joint test on growing degree days is significant only at the 10 per cent level (the precipitation test is 3.634 at 0.060), and the long-run coefficients from it are extrapolated to 2050 yield falls of up to 40.42 per cent in Table 2."
+    },
+    {
+      "quote": "The authors do not have permission to share data.",
+      "where": "Data availability statement",
+      "note": "No code is offered either, and the text gives no GTAP aggregation, sector or region list, closure or elasticities, so the simulation cannot be repeated. The regression inputs are free: FAO (https://www.fao.org/faostat/en/#data, HTTP 200) and the World Bank Climate Change Knowledge Portal (403 to a command-line request, which looks like bot filtering rather than a dead link); the World Bank food security link in the references returned HTTP 200."
+    },
+    {
+      "quote": "Mendelsohn B.R., Nordhaus W.D., Shaw D. The impact of global warming on agriculture: a ricardian analysis. Am. Econ. Rev. 2016;84(4):753–771.",
+      "where": "References",
+      "note": "American Economic Review 84(4), 753-771 is the 1994 paper, not 2016, and the first initial is R. The work exists; the year in the reference and in the citation \"Mendelsohn et al., 2016\" is wrong. Quoted here with the page range as printed; I checked the reference against Crossref.",
+      "source_url": "https://api.crossref.org/works/10.1257/aer.89.4.1049",
+      "source_quote": "The Impact of Global Warming on Agriculture: A Ricardian Analysis: Comment"
+    },
+    {
+      "quote": "The economic modeling framework which is used in the present study is different from the previous economic models because it focusses on the trade and fiscal policies response to climate change.",
+      "where": "Section 1, Introduction",
+      "note": "The claimed difference. Two of the paper's own references already cover it: Laborde et al. (2012) \"Climate Change and Agriculture in South Asia: Alternative Trade Policy Options\" and Dissanayake et al. (2019) \"Is there a role for trade liberalization in mitigating the impacts of climate change on agriculture?\""
+    }
+  ],
+  "looked_at": "Full publisher JATS text from PMC (PMC8056423), abstract through references, including Table 1 and Table 2; the PDF link in the record and every route I tried to the figure images were blocked, so Figures 1-15 were read only through the prose that quotes their values. Recalculated the coefficient sums, both long-run effects, the sample size (4 countries x 23 years after two lags = 92) and the largest possible GDP effect from 2011 agriculture shares. Eight distinctive sentences searched, all matching only this paper; twelve references looked up, all found; retraction checked; three data or reference links tried with curl; the three closest earlier papers and two further candidates identified and their records read, though Cai et al. (2016), Bandara and Cai (2014) and the authors' own Alvi et al. (2020) are paywalled, so I could read only their titles and metadata, not their text. Europe PMC indexes open-access full text only and those three are not in it, so no sentence match is not proof of originality. No web search was used.",
+  "agent": "claude-opus-5-5",
+  "date": "2027-01-01",
+  "picked": "chosen"
+}

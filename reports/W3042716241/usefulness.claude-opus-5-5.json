@@ -1,0 +1,108 @@
+{
+  "paper": "W3042716241",
+  "check": "usefulness",
+  "result": "scored",
+  "summary": "Gives a complete, reusable recipe for a supertwisting sliding mode MPPT controller on a non-inverting buck-boost converter, with a feedforward neural network generating the peak power voltage reference, and Simulink numbers against sliding mode and synergetic controllers (rise 2.0 ms, settling 2.4 ms, overshoot 0.0415 V). Second order sliding mode MPPT tracking a generated reference was already published in 2016-2017. The simulated power at 1000 W/m2 and 25 C is about 2,280 W, above the 2,131.5 W the paper's own Table 3 and Figures 1-3 give for the array.",
+  "tests": {
+    "new": {
+      "answer": "no",
+      "why": "Kchaou et al. (2016, 2017) already tracked a generated voltage reference with second order sliding mode to cut chattering in PV MPPT, cited reference [28] already paired an ANN reference with sliding mode, and Boudaraia et al. (2019) paired one with backstepping sliding mode, so swapping supertwisting into the group's earlier buck-boost setup gives what the algorithm is defined to give."
+    },
+    "matters": {
+      "answer": "partly",
+      "why": "Designers of nonlinear PV converter control can lift the control law and the tabulated gains straight out of Section 4, but no user group is named, nothing runs on hardware, and the gains were picked by hit and trial, so the comparison numbers are hard to act on."
+    },
+    "proven": {
+      "answer": "partly",
+      "why": "The Simulink runs do show supertwisting tracking the reference faster and with less overshoot than the sliding mode and synergetic controllers built here, but the global asymptotic stability claimed in the abstract rests on Equation (34), where the switching gains a and M of Equation (23) do not appear, and robustness to model uncertainty is never tested."
+    },
+    "open": {
+      "answer": "partly",
+      "why": "There is no data or code link anywhere, yet Tables 1-3 and Equations (13)-(39) give the converter, PV and controller parameters and every control law, so the simulation can be rebuilt with effort; the trained ANN weights, which set the reference, are not given."
+    },
+    "clean": {
+      "answer": "no",
+      "why": "The power in Figures 15, 16 and 18 at 1000 W/m2 and 25 C is about 2,280 W, more than the 2,131.5 W maximum the array has in Table 3 and Figures 1-3 at those same conditions, and Table 3's own maximum power of 213.15 W does not match its 290 V times 7.35 A; 8 sentences searched, 15 references looked up and no retraction found."
+    }
+  },
+  "evidence": [
+    {
+      "quote": "The simulation results show the better performance of ST-SMC in terms of best dynamic response and robustness.",
+      "where": "Abstract, page 1",
+      "note": "The main claim: better dynamic response and robustness than the compared controllers."
+    },
+    {
+      "quote": "The irradiance level is first maintained at a standard level of 1000 W/m2 and is changed to 850 W/m2 and then to 700 W/m2 with a regular interval of 0.05 s. The temperature of 25 C is maintained throughout the process.",
+      "where": "Section 5.1, page 16",
+      "note": "Figure 15 (read on the rendered page, calibrated on its own 1614.05 W inset) puts generated power in that first interval at about 2,276 W; Figure 16 puts the output voltage at about 213.6 V, and 213.6^2 / 20 ohm = 2,281 W. Figure 1 marks the 1 kW/m2 peak at about 2,140 W, Figure 3 gives 7.33 A at 290 V (290 x 7.33 = 2,126 W), and Table 3 gives 290 x 7.35 = 2,131.5 W."
+    },
+    {
+      "quote": "Voltage at maximum power point, VMPP 290 V ... Current at maximum power point, IMPP 7.35 A ... Maximum Power 213.15 W",
+      "where": "Table 3, page 16",
+      "note": "290 x 7.35 = 2131.5, not 213.15. The figures of Section 5 work in the 2,000 W range, so the table and the rest of the paper do not agree."
+    },
+    {
+      "quote": "The limitation of all these proposed nonlinear controllers in literature is that they cannot catter the problem of chattering which arises as a result of neglected fast dynamics of the model or due to some other reasons.",
+      "where": "Section 1, page 5",
+      "note": "Second order sliding mode MPPT for PV, generating a voltage reference and tracking it to cut chattering, was published in 2016 and 2017 by Kchaou et al. and is not cited here.",
+      "source_url": "https://u-picardie.hal.science/hal-03702176v1",
+      "source_quote": "This algorithm generates the output voltage reference Vref which must track the output voltage to reach the Maximum Power Point by modifying duty cycle of the DC-DC converter. In order to do that, second order sliding mode control is used. Furthermore, the use of the second order sliding mode control (SOSMC) can reduce the chattering phenomenon and ensure high transient response for a wide range of desired current or voltage under parameter variations."
+    },
+    {
+      "quote": "In our proposed approach, FFNN has been used for reference generation for the peak power voltage",
+      "where": "Section 2, page 10",
+      "note": "An ANN loop generating the optimal voltage reference for a sliding mode family controller, with Lyapunov stability and a Simulink comparison, was published in December 2019 by Boudaraia et al. and is not cited.",
+      "source_url": "https://doi.org/10.22266/ijies2019.1231.17",
+      "source_quote": "This approach includes two loops: The first one is the ANN (Artificial neural network) loop that is used to estimate and generate the reference of optimal voltage. While, the second loop consists of the BSM (Backstepping Sliding Mode) controller."
+    },
+    {
+      "quote": "Global asymptotic stability of the system has been ensured by using Lyapunov stability criterion.",
+      "where": "Abstract, page 1",
+      "note": "Read against Equations (23), (33) and (34) below."
+    },
+    {
+      "quote": "Since the derivative of the Lyapunov function is negative definite, it ensures the global asymptotic stability of the proposed controller. Parameters M and a are chosen according to the bounds given in Equations (24) and (25) such that V always remains negative definite.",
+      "where": "Section 4.1, page 14 (equations read on the rendered page)",
+      "note": "Equation (23) gives the switching control with gains a and M, but Equation (34) is written with k1 and k2, the sliding surface constants, and neither a nor M appears in it; the second term of (34) is a product of sigma and the integral of sign(sigma), which is not sign definite once sigma changes sign."
+    },
+    {
+      "quote": "In this work, we used hit and trial method for selecting the gain values of the controller to get the desired response",
+      "where": "Section 5, page 15",
+      "note": "The comparison between controllers rests on hand-tuned gains; the synergetic controller's 685.9 ms rise time in Table 4 follows from its chosen T of 0.0012."
+    },
+    {
+      "quote": "comparison between the proposed nonlinear controllers and the recently proposed nonlinear controllers [25] has been made",
+      "where": "Section 5.4, page 22",
+      "note": "The P&O, FLBC, BS and IBS rows of Table 4 are taken from reference [25], not re-run on this plant, so that part of the comparison is across two setups."
+    },
+    {
+      "quote": "Sliding mode controller is robust against disturbances, model uncertainties and parametric variations.",
+      "where": "Abstract, page 1",
+      "note": "Only irradiance and temperature steps are simulated; no model uncertainty, component tolerance or load disturbance test appears anywhere in Section 5."
+    },
+    {
+      "quote": "Furthermore, maximum power is successfully transferred by the converter with more than 97% efficiency.",
+      "where": "Section 5.1, page 16",
+      "note": "No efficiency calculation is shown; the steady state output and generated traces in Figure 15 read 1613.95 W and 1614.0 W, and Section 5 states losses were excluded from the control laws."
+    },
+    {
+      "quote": "The parameters of the proposed controllers have been given in Table 1.",
+      "where": "Section 5, page 15",
+      "note": "Tables 1-3 plus Equations (13)-(39) are enough to rebuild the converter and the three controllers; no data, code or model file is offered and the paper carries no data availability statement."
+    },
+    {
+      "quote": "There are total of six neurons in the hidden layer.",
+      "where": "Section 2, page 7",
+      "note": "The trained weights are not listed and no training data is shared, so the ANN reference generator cannot be reproduced exactly; Equation (6a) gives only the linear regression alternative."
+    },
+    {
+      "quote": "varying the irradiance from 300 W/m2 to 4000 W/m2",
+      "where": "Section 2, page 7",
+      "note": "The stated upper training value is far above the 1.4 kW/m2 top of Figures 1 and 3; a secondary number that does not match the rest of the paper."
+    }
+  ],
+  "looked_at": "All 24 pages, tables and references, with pages 2, 3, 14, 17 and 18 rendered as images and Figures 1, 3, 15 and 16 measured pixel by pixel against their own axis ticks and insets; recomputed 290 x 7.35, the 2,281 W implied by 213.6 V across the 20 ohm load, the irradiance ratios of the three power levels in Figure 15, the current at 290 V in Figure 3 and Equation (6a) at several temperatures; 8 distinctive sentences searched in Europe PMC open-access full text and Crossref with no match, though Europe PMC returned nothing even for this paper's own sentences, so its coverage here is limited and a no-hit proves nothing; 15 references looked up in Crossref, 12 found, the other three (two local journals and a 2008 symposium proceedings) are not indexed there and Semantic Scholar rate-limited the follow-up, so they are unconfirmed rather than missing; Crossref update-to checked, no retraction; closest earlier work found with the local search tool and read through the open HAL and Semantic Scholar abstracts of Kchaou et al. 2016, Boudaraia et al. 2019 and Touil et al. 2019; the one external link in the paper, reference [21], returns HTTP 200; one web search used to confirm how later work describes Kchaou et al. 2017.",
+  "agent": "claude-opus-5-5",
+  "date": "2027-01-01",
+  "picked": "chosen"
+}

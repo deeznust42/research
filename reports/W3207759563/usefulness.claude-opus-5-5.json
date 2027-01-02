@@ -1,0 +1,107 @@
+{
+  "paper": "W3207759563",
+  "check": "usefulness",
+  "result": "scored",
+  "summary": "Gives a continual-learning loss and a live repository with training code and expert annotations for six public retinal datasets, letting one ResNet-101 screen thirteen OCT and fundus pathologies after few-shot increments. The headline 0.9826 accuracy recomputes exactly from the confusion matrix, but it is carried by the large OCT classes: the fundus classes the method adds score 11 of 29, 6 of 14 and 5 of 14, and the abstract reports only the overall figure. The Bayesian mutual-distillation loss is the same one the group published for chest X-rays in 2021.",
+  "tests": {
+    "new": {
+      "answer": "partly",
+      "why": "The Bayesian mutual distillation loss was already published by the same group for chest X-rays (Sirshar et al., Computers in Biology and Medicine 134, 2021, cited here as [14]); what is added is running it across two imaging modalities, which the closest retinal works (ADINet, CVPR 2020, fundus only; He et al., SPIE MI 2020, OCT segmentation) do not do."
+    },
+    "matters": {
+      "answer": "yes",
+      "why": "Retinal screening is a named audience and the need is shown rather than asserted: the paper states only one public dataset carries annotated CSR, and the repository releases clinician annotations for all six datasets, which anyone building OCT or fundus classifiers can pick up today."
+    },
+    "proven": {
+      "answer": "partly",
+      "why": "The main result holds where it is tested (0.9826 recomputes exactly from Figure 5 and every relative-improvement figure in Section V reproduces), but the abstract's single accuracy and F1 hide that the fundus classes the cross-domain claim rests on are near chance; macro-averaged F1 over the thirteen classes of Figure 5 is about 0.54."
+    },
+    "open": {
+      "answer": "yes",
+      "why": "The repository in footnote 2 answers 200 today and holds trainer.py, tester.py, environment.yml, a supporting document and annotation files for all six datasets; five of the six dataset links in its README resolve, only the Rabbani page is dead."
+    },
+    "clean": {
+      "answer": "partly",
+      "why": "Table I and Table II agree exactly, the confusion matrix reproduces the headline accuracy, all eight searched sentences and eleven looked-up references came back fine and there is no retraction; but three training counts in the running text disagree with Table I, one table entry does not add, and four references carry the wrong venue or year."
+    }
+  },
+  "evidence": [
+    {
+      "quote": "an overall accuracy and F1 score of 0.9826 and 0.9846, respectively",
+      "where": "Abstract, page 1",
+      "note": "Main claim. Summing Figure 5 (page 11) gives 149,330 scans with 146,739 on the diagonal; 146739 / 149330 = 0.98265, so the accuracy reproduces exactly. The F1 follows from the Table III values: 2 x 0.9757 x 0.9937 / (0.9757 + 0.9937) = 0.98462."
+    },
+    {
+      "quote": "that allows any deep classification model to progressively learn",
+      "where": "Abstract, page 1",
+      "note": "Four ImageNet backbones are tried (Table III, page 8) and only ResNet-101 reaches 0.9826; MobileNet 0.9618, ResNet-50 0.9678, VGG-16 0.9532."
+    },
+    {
+      "quote": "11 dry AMD cases were classified correctly out of 29",
+      "where": "Section VI, page 11",
+      "note": "Recomputed from Figure 5: the dry AMD fundus column sums to 29 with 11 correct, and its row sums to 69, so precision is 11/69 = 0.159. The other fundus classes are similar: wet AMD 6 of 14, CSR 5 of 14, CSME 9 of 18, normal fundus 16 of 37. Macro-averaged F1 over all thirteen classes is 0.535, against the 0.9846 in the abstract."
+    },
+    {
+      "quote": "36,549 out of 37,022 dry AMD pathologies",
+      "where": "Section VI, page 11",
+      "note": "Checked against Figure 5 on the rendered page: the dry AMD OCT column sums to 37,022 with 36,549 correct, and 36549 / 37022 = 0.98722, the 0.9872 stated in the same sentence."
+    },
+    {
+      "quote": "the dry AMD-affected pathologies for which we feed 1,470",
+      "where": "Section IV-B1, page 6",
+      "note": "Table I lists for that iteration Rabbani 120, BIOMISA 120, Duke-I 150, Duke-III 100 and Zhang 1000; 120 + 120 + 150 + 100 + 1000 = 1,490, not 1,470."
+    },
+    {
+      "quote": "network to identify wet AMD using 2,720 training examples",
+      "where": "Section IV-B1, page 6",
+      "note": "The text names Rabbani, BIOMISA and Zhang for this iteration, but Table I lists only BIOMISA 200 and Zhang 2,500, which is 2,700, and no Rabbani row; Section IV-A describes Rabbani as holding normal, ci-DME, nci-DME and dry AMD only."
+    },
+    {
+      "quote": "a small subset of 550 examples",
+      "where": "Section IV-B1, page 6",
+      "note": "Table I gives the previous training subset for that iteration as 525, and its own breakdown agrees with 525: 265 ci-DME + 260 normal = 525."
+    },
+    {
+      "quote": "1337 (1302 old, 10 dry AMD)",
+      "where": "Table I, Stage II iteration 4, page 7",
+      "note": "1302 + 10 = 1312, not 1337, and the previous row of the same column is 1322, so neither reading gives 1337. The rest of the chain adds: 525, 525 + 265 = 790, 790 + 272 = 1062, 1062 + 90 = 1152, 1152 + 100 = 1252, 1252 + 40 = 1292, 1292 + 10 = 1302, 1302 + 20 = 1322, 1337 + 5 = 1342."
+    },
+    {
+      "quote": "framework is the first attempt towards utilizing incremental",
+      "where": "Section II-C, page 3",
+      "note": "The cross-domain part is not contradicted, but the loss itself is not new: the same group's chest X-ray paper, cited here as [14], already sets out a Bayesian incremental loss over inter-dependent representations. Its journal version is Computers in Biology and Medicine 134, 2021, which predates this paper; I read the preprint.",
+      "source_url": "https://arxiv.org/abs/2201.02574",
+      "source_quote": "the proposed framework is penalized through an incremental learning loss function that infers Bayesian theory to recognize structural and semantic inter-dependencies between incrementally learned knowledge representations to diagnose the pulmonary diseases effectively, regardless of the scanner specifications"
+    },
+    {
+      "quote": "knowledge distillation schemes ignore this aspect",
+      "where": "Section III-D, page 5",
+      "note": "Section 3.3.1 of the same group's earlier chest X-ray paper introduces a mutual distillation objective on the same grounds, so that earlier work is one scheme that does not ignore it.",
+      "source_url": "https://arxiv.org/abs/2201.02574",
+      "source_quote": "we introduce a novel LM D function that utilizes Bayesian inference to analyze the extent of similarities between incrementally learned knowledge representations"
+    },
+    {
+      "quote": "p(ci |lτ (xo ), lτ (xn ))",
+      "where": "Equation 1, Section III-E, page 5, read on the rendered page",
+      "note": "In the released trainer.py the mutual term multiplies the old-class outputs by the new-class outputs and then divides by them again, which cancels, so the implemented term depends on the old-class outputs alone rather than on the joint distribution of Equation 1. The released weights are also applied the other way round to Equation 5: 0.25 on the old-class term, 0.30 on the new-class term.",
+      "source_url": "https://github.com/taimurhassan/continual_learning/blob/main/trainer.py",
+      "source_quote": "yOldP = (yOldP * yNewP) / yNewP"
+    },
+    {
+      "quote": "National Academy of Sciences of the United States of America (PNAS), 2016",
+      "where": "Reference [54], page 14",
+      "note": "RWalk is Lecture Notes in Computer Science (ECCV) 2018, doi 10.1007/978-3-030-01252-6_33. Three more of the ten references looked up carry a wrong venue or year: [55] EWC is PNAS 2017 not 2020, [56] Incremental Evolving Domain Adaptation is TKDE 2016 not 2020, [34] MAML is ICML not ICLR. All eleven references looked up exist.",
+      "source_url": "https://api.crossref.org/works?query.bibliographic=Riemannian+Walk+for+Incremental+Learning",
+      "source_quote": "Riemannian Walk for Incremental Learning: Understanding Forgetting and Intransigence | Lecture Notes in Computer Science | 10.1007/978-3-030-01252-6_33"
+    },
+    {
+      "quote": "4000 (2k ci-DME & 2k normal)",
+      "where": "Table I, Stage I iteration 1, page 7",
+      "note": "Table I and Table II agree throughout: the Rabbani OCT rows sum 300 + 150 + 120 = 570, BIOMISA OCT 500 + 250 + 120 + 200 + 120 + 150 = 1,340, Zhang 4000 + 2000 + 1000 + 2500 = 9,500, Duke-III 350 + 150 + 100 = 600, Rabbani fundus 40 + 10 + 7 = 57, BIOMISA fundus 20 + 10 + 20 + 5 + 10 = 65, each matching its Table II training column, and every Table II training plus testing pair matches the dataset size given in Section IV-A."
+    }
+  ],
+  "looked_at": "Full text of the PDF including all seven tables, the six figures and the reference list, with pages 7, 9 and 11 rendered and read as images for Table I, Table IV and the Figure 5 confusion matrix. Recomputed in Python: the whole 13 x 13 confusion matrix (totals, per-class precision, recall, specificity, micro, macro and weighted F1), every Table I and Table II count, every relative-percentage claim in Section V, and the F1 values in Tables III and IV from their precision and recall. Eight distinctive sentences searched with Crossref and Europe PMC full text, no matches; Europe PMC holds open-access full text only, so that is not proof of originality. Eleven references looked up, all exist, four with a wrong venue or year. Retraction check on the DOI returned no notice, though the OpenAlex side of that check hit a rate limit and only the Crossref side answered. Opened the closest earlier work (the group's own chest X-ray paper) and compared its loss section side by side. Tried the code repository and all six dataset links in its README with curl, and read trainer.py. I could not reproduce the reported TPR 0.9757, TNR 0.9918 and PPV 0.9937 from Figure 5 under micro, macro or weighted averaging, and the paper does not say which it uses; the accuracy does reproduce exactly. No WebSearch calls were used.",
+  "agent": "claude-opus-5-5",
+  "date": "2027-01-01",
+  "picked": "chosen"
+}
