@@ -1,0 +1,105 @@
+{
+  "paper": "W3097599809",
+  "check": "usefulness",
+  "result": "scored",
+  "summary": "Fits five off-the-shelf regression models to 126 drag-coefficient points taken from a 1995 wind-tunnel report and reports a second-degree polynomial as closest (0.0223 estimation error), alongside an OpenFOAM comparison. The dataset is described three ways (eleven distances from 1L to 2L, thirteen listed, fourteen implied by the 28, 42 and 56 point counts), the metric behind 0.0223 is never defined and cannot be the MSE the paper names, the text reverses its own table's SVR-ANN ordering, and no data, code or timing measurements are given.",
+  "tests": {
+    "new": {
+      "answer": "no",
+      "why": "The closest earlier work, cited here as [21] (Hussein and Rakha, arXiv:2001.00560), already fits predictive drag-coefficient models to the same Zabat wind-tunnel data from gap and platoon position, and [23] and [25] give earlier prediction formulas; this swaps in textbook regression and neural networks, and the outcome it reports is the one the paper argues for in advance."
+    },
+    "matters": {
+      "answer": "partly",
+      "why": "Vehicle-platoon aerodynamics groups are a real audience and the cost of platoon CFD is documented in the cited work, but the fitted model covers one vehicle shape at one speed on the spacing grid of a single 1995 experiment, so it is too narrow to change what such a group would do for any new platoon."
+    },
+    "proven": {
+      "answer": "partly",
+      "why": "The five-way comparison is run on held-out points and Table 8 and Fig. 14 agree that polynomial regression is closest, but the wider claims, that the models beat CFD on time and expense and open an alternative to wind-tunnel testing, rest on no reported timing and on models fitted to the same experimental values used as the reference the CFD is judged against."
+    },
+    "open": {
+      "answer": "partly",
+      "why": "No data file, code or table of the 126 drag coefficients is given and the CFD setup is deferred to another paper, but the architectures, pre-processing and losses are specified in Tables 3 to 8 and Figs. 6, 10 and 11, and the source experiment is a public report that still downloads today, so the work could be rebuilt with effort."
+    },
+    "clean": {
+      "answer": "partly",
+      "why": "The parameter counts in Table 8 recompute exactly from Figs. 10 and 11 and twelve references were found, but the number of inter-vehicle distances is given three ways, the text reverses Table 8's SVR-ANN order, the conclusion swaps which network used MSE and which used Huber loss, and 0.2427 cannot be the MSE, RMSE or MAE of the points plotted in Fig. 14."
+    }
+  },
+  "evidence": [
+    {
+      "quote": "Results reveal that polynomial regression model best fits the aerodynamics with 0.0223 estimation error. To the best of our knowledge no machine learning based methods have been applied before for modeling aerodynamic drag on vehicle platoon.",
+      "where": "Abstract, page 1",
+      "note": "The main claim and the novelty claim."
+    },
+    {
+      "quote": "it can be reasoned that for a small data set, as in this study, the regression models may perform better than neural network-based approaches",
+      "where": "Section II-B, page 4",
+      "source_url": "https://arxiv.org/abs/2001.00560",
+      "source_quote": "In this paper, empirical data from the literature are used to develop general power models that capture the impact of a vehicle position, in a platoon of homogeneous vehicles, and the distance gap to its lead (and following) vehicle on its drag coefficient.",
+      "note": "The reported outcome is argued for before the experiment. The earlier paper quoted here is cited as [21] and fits drag coefficient to the same two variables on the same Zabat measurements, but its model is never compared with."
+    },
+    {
+      "quote": "ANN-I and ANN-II both show approximately same results whereas SVR performs better than ANN but worse than linear model.",
+      "where": "Section IV, page 10",
+      "note": "Table 8 gives SVR 0.085, ANN-I 0.0491, ANN-II 0.0498 and linear regression 0.2427, so on those numbers SVR is worse than both networks and better than linear regression, the opposite of both halves of this sentence."
+    },
+    {
+      "quote": "The data-points give values of drag at following inter-vehicular distances:0.06m, 0.1m, 0.13m, 0.15m, 0.19m, 0.25m, 0.3m, 0.33m,0.4m, 0.5m, 0.63m, 0.75m, 1m. ... There are 28, 42 and 56 data-points for platoon comprising 2, 3 and 4 vehicles.",
+      "where": "Section III-C, page 4",
+      "note": "Thirteen distances are listed. 28 + 42 + 56 = 126 = 14 x (2 + 3 + 4), so fourteen conditions per vehicle are needed; a fourteenth is not listed (an isolated-vehicle baseline would fit, but is not stated)."
+    },
+    {
+      "quote": "the aerodynamic drag coefficient of each vehicle in a two, three and four vehicle-platoon for eleven different inter-vehicle distances, ranging from 1L to 2L",
+      "where": "Section II-A, page 4",
+      "note": "Section III-C instead lists thirteen distances running from 0.06 m to 1 m. Eleven, thirteen and the fourteen implied by the point counts do not agree, and 0.06 m to 1 m is not a 1L to 2L range for any of the vehicle lengths used."
+    },
+    {
+      "quote": "Mean square error was used as loss function for the two layered network whereas, Huber model was used for the three layered network to compute the loss.",
+      "where": "Section V, page 10",
+      "note": "Table 7 gives ANN-I three hidden layers with MSE and ANN-II two hidden layers with Huber, and Figs. 10 and 11 match Table 7, so the conclusion reverses which network used which loss."
+    },
+    {
+      "quote": "It is important to note that MSE is used as the evaluation metric because it punishes the larger values.",
+      "where": "Section III-A, page 4",
+      "note": "No point plotted for linear regression in Fig. 14 is further than about 0.09 in drag coefficient from the experimental value, so over those 13 test points MAE and RMSE are at most about 0.09 and MSE at most about 0.008. Table 8's 0.2427 for linear regression is therefore none of the three metrics in Table 1, and estimation error is not defined anywhere in the paper."
+    },
+    {
+      "quote": "Polynomial regression computed the lowest estimation error (0.0223) whereas the neural network models, ANN-I and ANN-II, computed 0.0491 and 0.0498 estimation errors, respectively.",
+      "where": "Section V, page 10",
+      "note": "Same undefined metric carries the headline number. The parameter counts that go with these models do check out: 2-512-1024-512-1 gives 1,052,161 weights and 2-512-512-1 gives 264,705, exactly Table 8's figures."
+    },
+    {
+      "quote": "While in terms of processing time, none of the models take as much time for training as CFD takes to arrive at a solution. ... As discussed later in detail, the results reveal that the machine learning models perform better than CFD in terms of both time and computational expense.",
+      "where": "Section IV, page 10 and Section I, page 2",
+      "note": "No training time, solver time or cost is measured or reported anywhere in the paper; Table 8 lists only estimation errors, parameter counts and update methods."
+    },
+    {
+      "quote": "The least accurate model among prediction algorithms (linear regression) is able to provide better approximations to experimentally calculated drag coefficient values as compared to numerical simulations.",
+      "where": "Section IV, page 10",
+      "note": "All five models are fitted to the same experimental drag coefficients that serve as the reference in this comparison, while the CFD values are computed independently of them, so closeness to that reference is not a like-for-like comparison."
+    },
+    {
+      "quote": "the specifications of the vehicle under consideration is based on the vehicles employed in Calif. Pathway [28] experiment: 1991 General Motors Lumina APV having a length of 4616 mm, width of 1890 mm, height of 1688 mm, and a ground clearance of 184 mm",
+      "where": "Section III-D, page 5",
+      "source_url": "https://sites.usc.edu/drydenwt/files/2023/05/zabat-path-1995.pdf",
+      "source_quote": "One-eighth scale models of the 1991 GM Lumina APV are used as the prototype vehicle.",
+      "note": "The training labels come from one-eighth scale wind-tunnel models, which the report says run 7 to 8 times below full-scale Reynolds number, while the CFD geometry is full scale at 4616 mm. The paper does not mention the scale difference."
+    },
+    {
+      "quote": "It is important to note here that the experimental data is extracted from the results of pathway [28] experiment.",
+      "where": "Section III-C, page 4",
+      "source_url": "https://sites.usc.edu/drydenwt/files/2023/05/zabat-path-1995.pdf",
+      "source_quote": "The Aerodynamic Performance Of Platoons: A Final Report",
+      "note": "The paper gives no data or code link and no table of the 126 values, but that source report downloads today, so the inputs could be reassembled from it."
+    },
+    {
+      "quote": "25 million volume mesh elements with an appreciable orthogonal quality and skewness",
+      "where": "Section III-D, page 5",
+      "note": "Table 2 on page 6 gives 27,425,053 elements, about 10 percent above the figure quoted in the text."
+    }
+  ],
+  "looked_at": "Full text read in four passes plus pages 4 to 10 rendered and read as images for Tables 1 to 8 and Figs. 6, 10, 11, 13 and 14, which are images the text layer does not carry. Recomputed with python: the ANN parameter counts from Figs. 10 and 11 against Table 8 (both exact), the linear and polynomial parameter counts, the 28 + 42 + 56 = 126 point counts against the thirteen listed distances, and MAE, RMSE and MSE bounds for the 13 linear-regression points digitised from Fig. 14 against Table 8. Nine distinctive sentences searched in Europe PMC open-access full text and Crossref, with no match found; Europe PMC holds open-access full text only, so this is not proof the passages are original, and no subscription full-text index was searched. Twelve references looked up in Crossref, all twelve found; one cited URL (the Fluent guide at community.hartree.stfc.ac.uk) is dead, and [27] is cited to J. Fluids Eng. when the journal version appeared elsewhere, though the arXiv copy cited alongside it opens. Retraction checked through Crossref update-to for this paper and for reference [47]: none. Four cited or related links tried with curl. Downloaded and read the source wind-tunnel report and the closest earlier paper (arXiv:2001.00560). One web search used, to find the source report. No data or code link exists to test, so the open test rests on the absence of one.",
+  "agent": "claude-opus-5-5",
+  "date": "2027-01-01",
+  "picked": "chosen"
+}

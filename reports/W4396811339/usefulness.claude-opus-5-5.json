@@ -1,0 +1,111 @@
+{
+  "paper": "W4396811339",
+  "check": "usefulness",
+  "result": "scored",
+  "summary": "Gives measured tube-well load data for four Khyber Pakhtunkhwa irrigation sites and HOMER costs, renewable fractions and CO2 for five configurations; every NPC, cost of energy, renewable fraction, excess-energy and emission figure in Table 8 recomputes from the stated inputs. The data are only available on request. The abstract and Section 5.2 claim more than was measured (water extraction, life-cycle emissions), and Section 5.1.2 contradicts Table 8 on Charsadda's renewable fraction.",
+  "tests": {
+    "new": {
+      "answer": "partly",
+      "why": "The same HOMER comparison of PV, battery, diesel and grid was already done for farmland pumping by an overlapping author group (Abid et al. 2021), for irrigation in Egypt (Rezk et al. 2019) and under grid outages in Bangladesh (Chowdhury et al. 2022), and grid sellback is a built-in HOMER option, so the winner was predictable; the real addition is measured PESCO load data for four districts."
+    },
+    "matters": {
+      "answer": "yes",
+      "why": "It names Khyber Pakhtunkhwa tube-well operators and the provincial irrigation department and PESCO, who supplied the load data, and documents the need with the provincial tube-well breakdown (21,263 wells, 23.9 percent diesel-run), then sets the resulting cost of energy against five real DISCO agriculture tariffs, which is the form a provincial planner can use."
+    },
+    "proven": {
+      "answer": "partly",
+      "why": "The cost ranking itself holds and recomputes exactly from the stated inputs, but the abstract and conclusion add claims that were never measured: no water use is modelled anywhere, and every reported CO2 figure is simply grid energy times one emission factor, so the stated evaluation of production and disposal emissions is not in the numbers."
+    },
+    "open": {
+      "answer": "no",
+      "why": "There is nothing to take: the data availability statement offers the load data only on request, no HOMER model files, component datasheets or code are deposited anywhere, and the only working links in the paper are to a regulator tariff page and a climate index page that are other people's material."
+    },
+    "clean": {
+      "answer": "partly",
+      "why": "The headline numbers hold up and nothing is retracted, but Section 5.1.2 states a renewable fraction for Charsadda that Table 8 gives for Peshawar, Table 9 prints 0.058 where everywhere else prints 0.056, two percentage comparisons use the wrong base, and a Bangladesh mini-grid study is attributed to a reference that is an India review. 15 references were looked up and all 15 exist."
+    }
+  },
+  "evidence": [
+    {
+      "quote": "PV system integrated with grid enabling both energy purchase and sale (PV + G(P+S)), proved to be the most optimal configuration with cost of energy (COE) of $0.056/kWh, $0.059/kWh, $0.061/kWh, and $0.068/kWh while having net present cost (NPC) of $7,908, $20,186, $25,826, and $34,487 for Peshawar, Khyber Agency, Mardan, and Charsadda respectively, over a useful life span of 25 years.",
+      "where": "Abstract, page 1",
+      "note": "The main claim. It reproduces exactly: with i = (0.0975 - 0.085)/1.085 = 0.011521 and CRF(i,25) = 0.046265, initial capital plus operating cost gives NPC = 3585 + 200/0.046265 = 7,908 (Peshawar), 8462 + 542/0.046265 = 20,177 vs 20,186, 9951 + 734/0.046265 = 25,816 vs 25,826, 10,631 + 1104/0.046265 = 34,494 vs 34,487. Cost of energy over load plus grid sales gives 7908*0.046265/(4,665+1,778) = 0.0568, 0.0590, 0.0616 and 0.0686."
+    },
+    {
+      "quote": "The data can be requested by contacting the authors if required.",
+      "where": "Data availability statement, page 14",
+      "note": "The load data, the HOMER models and the component cost inputs are all behind a request. Nothing in the paper downloads."
+    },
+    {
+      "quote": "Moreover, in comparison to the other sites, Charsadda remained to have the highest RF with an average of 67.4 % and had the highest initial capital cost of $10,558 due to the high load.",
+      "where": "Section 5.1.2, page 8",
+      "note": "Table 8 gives Charsadda a renewable fraction of 49 for PV + G(P), the lowest of the four sites; 67.4 is Peshawar's value in the same block. 1 - 8,559/16,772 = 49.0 percent for Charsadda and 1 - 1,519/4,665 = 67.4 percent for Peshawar, so the table is right and the sentence points at the wrong site. The initial capital cost of $10,558 does match."
+    },
+    {
+      "quote": "Charsadda | 41,444 | 0.114 | 10,558 | 1429 | 15,571 | 8559 | – | 49 | 28.7",
+      "where": "Table 8, PV + G(P) block, page 7",
+      "note": "The renewable fraction column reads 49 for Charsadda, against the 67.4 stated in Section 5.1.2."
+    },
+    {
+      "quote": "FESCO | 0.100 | 0.058 | 0.059 | 0.061 | 0.068",
+      "where": "Table 9, page 11",
+      "note": "Peshawar's optimal cost of energy is printed as 0.058 here and as 0.056 in the abstract, in Table 8 and in Section 5.1.3; the other three sites match. Recomputing gives 0.0568, so 0.056 is the supported figure."
+    },
+    {
+      "quote": "Production, operation, maintenance, and disposal of energy-related CO2 emissions are evaluated.",
+      "where": "Section 5.2, page 10",
+      "note": "All eight reported emission figures are grid energy times a single factor of about 0.632 kg CO2/kWh: grid-only 4,665*25*0.6323/1000 = 73.74 t (73.73 reported), 11,757 gives 185.85 (185.75), 14,826 gives 234.36 (234.25), 16,772 gives 265.12 (265.12); PV + G(P+S) 1,504 gives 23.77 (23.77), 4,036 gives 63.80 (63.77), 5,423 gives 85.72 (85.64), 8,536 gives 134.93 (134.87). Panel production and disposal therefore contribute zero."
+    },
+    {
+      "quote": "This configuration also has the ability to prevent excess water extraction by selling any excessive solar PV energy to the grid.",
+      "where": "Abstract, page 1",
+      "note": "No water volume, pumping hours or groundwater level appears anywhere in the paper; the only related quantity is the excess electricity index in Table 8."
+    },
+    {
+      "quote": "Farmers stand to gain significant economic benefits from integrating PV systems with the grid, primarily through cost savings and potentially increased crop yields.",
+      "where": "Section 7 Conclusions, page 13",
+      "note": "Crop yield is never measured or modelled; the study ends at cost of energy, net present cost, renewable fraction and CO2."
+    },
+    {
+      "quote": "The author in Ref. [19] has investigated 21 mini-grid efficacies in Bangladesh's off-grid areas.",
+      "where": "Section 2 Literature review, page 5",
+      "note": "Reference 19 is Rathore, Das and Chauhan, Perspectives of solar photovoltaic water pumping for irrigation in India, Energy Strategy Reviews 2018 (10.1016/j.esr.2018.10.009, confirmed in Crossref). The Bangladesh mini-grid study is reference 20, Aziz and Chowdhury.",
+      "source_url": "https://api.crossref.org/works/10.1016/j.esr.2018.10.009",
+      "source_quote": "Perspectives of solar photovoltaic water pumping for irrigation in India"
+    },
+    {
+      "quote": "Shahzad M.K., Zahid A., Rashid T., Rehan M.A., Ali M., Ahmad M. Techno-economic feasibility analysis of a solar-biomass off grid system for the electrification of remote rural areas in Pakistan using HOMER software. Renew. Energy. 2017;106:264–273. doi: 10.1016/j.renene.2017.01.033.",
+      "where": "References 3 and 22, page 14",
+      "note": "The identical entry is listed twice, and the text describes 3 and 22 as two different studies (one a farming operation in Central Park, one a PV/Biomass study in district Layyah)."
+    },
+    {
+      "quote": "It is found that for Charsadda the COE is 14 % higher than Peshawar having the least NPC among all the sites.",
+      "where": "Section 5.1.2, page 8",
+      "note": "Table 8 gives 0.114 for Charsadda and 0.097 for Peshawar: (0.114 - 0.097)/0.097 = 17.5 percent. The 14 follows only from dividing by the larger value, 0.017/0.114 = 14.9 percent. Section 5.1.4 does the same with 56 percent for 270,548 against 117,668."
+    },
+    {
+      "quote": "the considered variables were varied with an expected variation of ±1 % and ±0.020 % for yearly average solar radiation and grid power purchase price respectively",
+      "where": "Section 5.3, page 11",
+      "note": "The ranges actually used in the same paragraph are 4.23 to 6.23 kWh/m2/day and $0.118 to $0.158/kWh, which are steps of 1 kWh/m2/day and $0.020, not per cent."
+    },
+    {
+      "quote": "Statistical data of tube wells in the district of Khyber Pakhtunkhwa of Pakistan reveals that out of a total of 21,263 irrigation tube wells, 72.6% are run by energy from the public power Grid (G) and the percentage of tube wells that use DG to power their operations is 23.9 percent in grid-isolated regions.",
+      "where": "Section 3.2, page 6",
+      "note": "Consistent: 72.6 + 23.9 + 3.5 = 100.0. This is the evidence offered for who needs the result."
+    },
+    {
+      "quote": "Average load (kWh/day) | 12.76 | 40.62 | 45.95 | 32.21",
+      "where": "Table 1, page 4",
+      "note": "These carry through exactly: 12.76*365 = 4,657, 32.21*365 = 11,757, 40.62*365 = 14,826, 45.95*365 = 16,772, matching the grid purchase column of the grid-only rows in Table 8 (4,665, 11,757, 14,826, 16,772) and their operating costs at $0.138/kWh."
+    },
+    {
+      "quote": "It has been observed that for all the sites, the renewable fraction has risen with an average of 71.6 % and 53.4 %, for both PV + G(P+S) and PV-DG configuration",
+      "where": "Section 7 Conclusions, page 13",
+      "note": "Both averages check out: (76.6+74.5+72+63.3)/4 = 71.6 and (65.6+60.4+53.6+34)/4 = 53.4. The excess energy average of 0.39 in Section 5.1.3 also checks: (0.56+0.35+0.35+0.30)/4 = 0.39."
+    }
+  ],
+  "looked_at": "Full text, all 9 tables and all 15 equations, read from the Europe PMC JATS full text (PMC11128857); the publisher PDF link returned a Cloudflare challenge page instead of a PDF, and the PMC PDF and figure-image endpoints returned HTML, so Figs. 1-9 could not be viewed and were judged only from their captions and the Table 8 and Section 5.2-5.3 values they restate. Recalculated in Python: the real interest rate and capital recovery factor, all 20 net present costs from initial capital and operating cost, all 20 costs of energy, all 16 renewable fractions, the four excess-energy indices, all 8 CO2 figures, the load-to-annual-energy conversions and the three averages in the conclusion. 8 distinctive sentences searched as exact phrases (Europe PMC open-access full text plus Crossref): only this paper came back each time, which is not proof of originality since Europe PMC indexes open-access full text only. 15 references looked up by DOI in Crossref and all 15 found; the Crossref update-to field and the Europe PMC record checked for a retraction, none. Three closest earlier papers read at abstract level (Abid et al. 2021, Rezk et al. 2019, Chowdhury et al. 2022) plus Crossref and arXiv searches for grid-connected PV irrigation with net metering; none of their full texts were open, so the novelty comparison rests on abstracts and on the paper's own Table 2. All four external links in the paper tried with curl: NEPRA home page, the NEPRA tariff PDF and the Germanwatch climate index page returned 200; crs.kp.gov.pk, the tube-well data source, did not connect from here, which may be a block on this machine rather than a dead link. No WebSearch calls were used.",
+  "agent": "claude-opus-5-5",
+  "date": "2027-01-01",
+  "picked": "chosen"
+}

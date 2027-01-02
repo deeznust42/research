@@ -1,0 +1,76 @@
+{
+  "paper": "W4408693595",
+  "check": "usefulness",
+  "result": "scored",
+  "summary": "Gives a CNN-autoencoder feature extractor with a quantum-kernel SVM and a standard preprocessing chain, run on ISIC-2018, ISIC-2019 and PAD-UFES-20-Modified. No code, weights or splits are shared. The headline 98-99% is not carried by what is shown: Figures 13 and 15 are one confusion matrix, normalised and raw, yet are labelled two different datasets, and it works out to 96.9% overall and 93.73% for the weakest class. Table 3, the experiment sections and the abstract give different sizes and different accuracies for each dataset.",
+  "tests": {
+    "new": { "answer": "no", "why": "Every part is off the shelf and the closest earlier papers already run this pipeline on these datasets: SkinNet-INIO (Diagnostics 2023), MSRNet (Diagnostics 2023) and SkinLesNet (Cancers 2023); an autoencoder with quantum-derived features for skin lesions was already published in IEEE Access 2024, and no ablation separates the autoencoder or the QSVM from a plain CNN baseline." },
+    "matters": { "answer": "partly", "why": "Dermatology screening and telemedicine are named as the users and the need for lesion triage is real, but nothing released here would change what they do: no code, no model, no separate clinical test set." },
+    "proven": { "answer": "no", "why": "The main claim is 98-99% accuracy beating the state of the art, yet the only per-dataset evidence shown is a single confusion matrix presented twice under two dataset names, it works out to 96.9%, the accuracies are reported on training and validation sets, and no ablation shows the autoencoder or the QSVM caused anything." },
+    "open": { "answer": "partly", "why": "ISIC-2018, ISIC-2019 and PAD-UFES-20-Modified are public and all three links in the Data Availability Statement resolve, but they point to papers rather than to data, and no code, weights, split lists or the 27,357-image training set are shared." },
+    "clean": { "answer": "no", "why": "Figures 13 and 15 are the same confusion matrix, one normalised and one raw, but are labelled ISIC-2018 and ISIC-2019; that matrix gives 96.9% overall and 93.73% for the weakest class against the abstract's 99% and 97.43%, and Table 3's dataset sizes disagree with the experiment sections for all three datasets." }
+  },
+  "evidence": [
+    {
+      "quote": "achieves state-of-the-art accuracy of 99% in skin lesion classification, outperforming existing deep learning-based methods",
+      "where": "Section 6 Discussion, page 26",
+      "note": "This is the main claim of the paper, repeated in the Conclusions on page 28."
+    },
+    {
+      "quote": "This displays the confusion matrix for ISIC-2018. ... The CAD-Skin model's confusion matrix was produced by this dataset.",
+      "where": "Figure 13 caption page 22 and Figure 15 caption page 23 (figures read on the rendered pages)",
+      "note": "The two matrices hold the same numbers. Figure 15 rows (read on the rendered page) are AK 689,7,7,0,2,5,6,0; BCC 54,2675,6,1,61,13,10,0; BK 19,15,2103,1,55,22,0,0; Derma 2,1,0,202,1,0,0,0; Melano 6,12,22,2,10873,64,0,0; Melanoma 10,8,21,0,198,3573,2,0; SCC 11,6,0,0,5,8,511,0; VL 0,0,1,0,2,0,0,199. Dividing each row by its total reproduces Figure 13 exactly: 689/716=0.9623, 2675/2820=0.9486, 2103/2215=0.9494, 202/206=0.9806, 10873/10979=0.9903, 3573/3812=0.9373, 511/541=0.9445, 199/202=0.9851, and the off-diagonals match too (19/2215=0.0086, 55/2215=0.0248). Figure 13 is labelled ISIC-2018 and Figure 15 ISIC-2019."
+    },
+    {
+      "quote": "The minimum accuracy achieved for certain skin disorder ... diseases reached 97.43%",
+      "where": "Abstract, page 1",
+      "note": "The lowest per-class value in Figure 13 is 0.9373 (3573/3812 = 93.73%), not 97.43%. The whole matrix gives 20,825 correct of 21,491 = 96.90% overall; macro precision 96.4%, macro recall 96.2%."
+    },
+    {
+      "quote": "The proposed model achieved an impressive 98% accuracy rate for the training and validation datasets",
+      "where": "Section 4.1, page 22",
+      "note": "Tables 9 and 11 both give CAD-Skin 99% accuracy on the same ISIC-2018 dataset. 98% and 99% cannot both be the result for one dataset, and no result on a held-out test set is reported anywhere."
+    },
+    {
+      "quote": "reached accuracy rates of 98%, 99%, and 99%, consecutively",
+      "where": "Abstract, page 1",
+      "note": "The abstract orders the datasets PAD-UFES-20-Modified, ISIC-2018, ISIC-2019, so it puts 98% on PAD-UFES-20-Modified and 99% on ISIC-2018. Section 4.1 gives ISIC-2018 98% and Section 4.3 gives PAD-UFES-20-Modified 99%, while Table 10 gives PAD-UFES-20-Modified 98.5%."
+    },
+    {
+      "quote": "In this experiment, the ISIC-2018 dataset, which includes 5190 samples",
+      "where": "Section 4.1, page 22",
+      "note": "Table 3 on page 13 lists ISIC-2018 as 27.2 k images with a 20,400/6800 train/test split, and the confusion matrix in Figure 15 totals 21,491 images. Three different sizes for one dataset."
+    },
+    {
+      "quote": "The dataset includes 1314 samples of different skin diseases",
+      "where": "Section 4.3, page 23",
+      "note": "Table 3 lists PAD-UFES-20-Modified as 10.0 k images with a 7500/2500 split, about 7.6 times larger. SkinLesNet (Cancers 2023), cited as the source, states the set has 1314 samples, so Table 3's row does not match either."
+    },
+    {
+      "quote": "The CAD-Skin model was trained using a dataset of 27,357 high-resolution images",
+      "where": "Section 4, page 21",
+      "note": "Table 3's three datasets sum to 10,000 + 27,200 + 25,300 = 62,500 images, not 27,357."
+    },
+    {
+      "quote": "Also, in the previous work, no one proposed using autoencoders as a feature ... extraction technique to increase the accuracy of the DL models",
+      "where": "Section 2 Literature Survey, pages 7-8",
+      "source_url": "https://doi.org/10.1109/access.2024.3502513",
+      "source_quote": "Classification of Skin Lesion With Features Extraction Using Quantum Chebyshev Polynomials and Autoencoder From Wavelet-Transformed Images",
+      "note": "That IEEE Access paper, published in 2024 and before this one was received on 25 January 2025, already extracts skin-lesion features with an autoencoder alongside a quantum method. It is not cited here."
+    },
+    {
+      "quote": "Generative Adversarial Networks (GANs) are used to generate new, synthetic instances of the minority class, thus helping to balance the dataset",
+      "where": "Section 3.2, page 14",
+      "note": "Table 7 on page 19 lists Augmentation as \"Geometric transformations\", and the Conclusions list strengthening augmentation with GANs as future work. The three places describe different augmentation."
+    },
+    {
+      "quote": "For experimental purposes, publicly available datasets were obtained from the following sources: https://doi.org/10.3390/cancers16010108, arxiv.org/abs/1902.03368, and arXiv:1908.02288",
+      "where": "Data Availability Statement, page 29",
+      "note": "All three resolve (the MDPI one answers 403 to a command-line client but the page exists), yet each is a paper describing a dataset, not the data. No code, weights or split lists are offered."
+    }
+  ],
+  "looked_at": "Full text, all 31 pages, including every table and both confusion matrices read on pages rendered at 300 dpi; the confusion matrix recomputed in Python (row rates, overall accuracy, macro precision and recall) and the F1 values in Tables 10 and 11 recomputed; eight distinctive sentences searched with Crossref and Europe PMC full text, with no match outside this paper, which is not proof of originality because Europe PMC holds open-access full text only; eleven references looked up, of which nine were found, the two not found being a university technical report and an IJERT article, neither indexed; Crossref and Europe PMC checked for a retraction, none found; three data links tried with curl; three closest earlier papers read (SkinNet-INIO, MSRNet and SkinLesNet, whose reported PAD-UFES-20-Modified numbers were checked against its own full text on Europe PMC). OpenAlex was not used. One web search was used, to look for earlier autoencoder work on skin lesions.",
+  "agent": "claude-opus-5-5",
+  "date": "2027-01-01",
+  "picked": "chosen"
+}

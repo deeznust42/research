@@ -1,0 +1,96 @@
+{
+  "paper": "W4386891338",
+  "check": "usefulness",
+  "result": "scored",
+  "summary": "Gives the first in vivo test of c28MS, a plant-derived compound predicted to bind both HK2 and GLS, in the K/BxN mouse model, plus public scRNA-seq data and code and an analysis showing that HK2/GLS double-positive synovial fibroblasts form a distinct subset that grows at peak disease. What is missing is the dual part: no arm gives the two single inhibitors together, no enzyme activity is measured, and the authors state they could not show the compound beats 3BrPy, so the “synergistic” of the title is never tested.",
+  "tests": {
+    "new": {
+      "answer": "partly",
+      "why": "Arthritis models already responded to single targets (Bustamante 2018, HK2 deletion cuts K/BxN severity; Takahashi 2017, GLS1 inhibition helps SKG mice), and the compound comes from the group’s own 2022 docking paper; what is added is the HK2/GLS double-positive fibroblast subset, found by reanalysing two existing datasets, and a first in vivo run of the compound."
+    },
+    "matters": {
+      "answer": "yes",
+      "why": "RA immunometabolism and fibroblast-targeted drug discovery is a real, named field, and the paper documents its need by citing that current medicines do not target the dysregulated functioning of FLS; it hands that field a public dataset, working code and a commercially available compound to test."
+    },
+    "proven": {
+      "answer": "partly",
+      "why": "The main result holds: c28MS lowers RAFLS invasion, migration and proliferation and clearly reduces clinical and histological scores in K/BxN mice. But the dual and synergistic claim is never tested against the two single inhibitors given together, no enzyme activity assay is shown, and three statements in the text claim more than the figures print."
+    },
+    "open": {
+      "answer": "yes",
+      "why": "GSE230145 is public with 12 samples and a downloadable RAW archive, the analysis code is public at chrismahony/Ahmed-et-al.-2023 with three R scripts, the human data is the published ImmPort study SDY998, and a supplementary file downloaded at the first try."
+    },
+    "clean": {
+      "answer": "partly",
+      "why": "Fourteen references were looked up and all exist, eleven distinctive sentences returned only this paper, and there is no retraction; the slips are a TNF dose printed as 10 ng/ml in Reagents and 5 ng/ml in the ELISA method and Fig. 5 legend, and figure panel letters cited wrongly in two places."
+    }
+  },
+  "evidence": [
+    {
+      "quote": "Our findings imply that dual inhibition of glycolysis and glutaminolysis could be an effective approach for the treatment of RA.",
+      "where": "Abstract, Conclusion",
+      "note": "This is the main claim. What is tested is one compound against vehicle and against each single inhibitor, never the two single inhibitors given together."
+    },
+    {
+      "quote": "we were unable to establish that our compound is superior to 3BrPy, possibly due to 3BrPy’s ability to act on multiple enzymes beyond HK2",
+      "where": "Discussion",
+      "note": "3BrPy is the glycolysis-only comparator, so the advantage of hitting both enzymes with one molecule is not measured anywhere."
+    },
+    {
+      "quote": "c28MS was also able to reduce the strikingly high levels of all three pathogenic markers in RAFLS after TNF stimulation",
+      "where": "Results, Blocking glucose and glutamine consumption modulates the TNF-induced IL-6, MMP-3, and CCL2 production in RAFLS",
+      "note": "For DMSO_S against 28MS_S in glucose medium, Fig. 5C prints p = 0.26 for CCL2 and Fig. 5D prints p = 0.1 for MMP3; only IL-6 in Fig. 5B carries a significance mark. Read on the rendered figure image."
+    },
+    {
+      "quote": "c28MS was more effective in decreasing RAFLS proliferation than CB839 under glucose-deprived conditions (Fig. 4K, L).",
+      "where": "Results, Inhibiting the glucose and glutamine metabolism by c28MS reduces RAFLS invasion, migration, and proliferation",
+      "note": "In the MTT panel the printed p value between 10% CB839 and 10% 28MS is 0.07; the EdU panel beside it does carry a significance mark, so one of the two assays supports the sentence. Read on the rendered figure image."
+    },
+    {
+      "quote": "the compound successfully suppressed inflammatory arthritis both when injected before the arthritis induction and at the arthritis peak",
+      "where": "Discussion",
+      "note": "No experiment that starts treatment at the peak is described anywhere in Methods or in the Fig. 6 legend."
+    },
+    {
+      "quote": "Mice were treated with vehicle and compound 28MS(2.5 mg/kg) from day 0 to 10.",
+      "where": "Methods, Serum transfer-induced arthritis (STIA) inhibition with c28MS compound",
+      "note": "The only dosing schedule given, for both in vivo experiments, starts on the day of serum transfer; the Fig. 6 legend repeats it as daily from day 0 until day 10."
+    },
+    {
+      "quote": "Our study results propose that glutaminolytic and glycolytic pathways are upregulated in RAFLS",
+      "where": "Conclusion",
+      "note": "No healthy or non-RA FLS comparison appears in the paper; the upregulation is carried in from earlier work cited as [8, 9, 11]."
+    },
+    {
+      "quote": "Tumor necrosis factor (TNF, 10 ng/ml) was acquired from R&D Systems Inc.",
+      "where": "Methods, Reagents",
+      "note": "The ELISA method says TNF alpha stimulation (5 ng/ml) and the Fig. 5 legend says TNF (5 ng/mL), so the two places disagree on the stimulation dose."
+    },
+    {
+      "quote": "double-positive and Gls-positive were more associated with ECM modulation (Fig. 2F)",
+      "where": "Results, Hexokinase- and glutaminase-driven differential gene expression",
+      "note": "The GO term dot plot is panel E, as the Fig. 2 legend itself states. Fig. 4 has the same slip: the text cites Fig. 4G-J for glucose-free invasion and migration and Fig. 4K, L for proliferation, while the printed panels are H-K and L, M. Read on the rendered figure images."
+    },
+    {
+      "quote": "Murine data is available at GSE230145.",
+      "where": "Methods, Single-cell RNA sequencing from serum transfer-induced arthritis (STIA) model",
+      "note": "GSE230145 is public, 12 samples, with GSE230145_RAW.tar listed for download; one supplementary file of the article downloaded at 43,896 bytes."
+    },
+    {
+      "quote": "Full analysis code is available at chrismahony/Ahmed-et-al.-2023 (github.com).",
+      "where": "Methods, Single-cell RNA sequencing from serum transfer-induced arthritis (STIA) model",
+      "note": "The repository answers 200 and holds README.md, analysis_mouse.R, human.R and mouse_preprocessing.R."
+    },
+    {
+      "quote": "In our previous study [20], we discovered novel compounds with the potential of dual inhibition of key enzymes of glycolysis and glutaminolysis, i.e., HK2 and GLS.",
+      "where": "Introduction",
+      "source_url": "https://doi.org/10.3390/life12081148",
+      "source_quote": "Compound 28MS exhibited an equally strong binding profile for both HK2 (-8.19 kcal/mol) and GLS1 (-8.99 kcal/mol).",
+      "note": "The compound and the dual-inhibition idea come from the same group’s 2022 docking paper, which is cited; this study is the in vitro and in vivo follow-up that paper asked for."
+    }
+  ],
+  "looked_at": "Full text, figures and references from the publisher XML at Europe PMC (the publisher PDF link returned a block page, so the XML was used); all six figures downloaded and read as images, with Fig. 3D, 4L, 4M, 5C and 5D enlarged to read the printed p values; cell counts in Fig. 2A added up (3,423 + 3,521 + 2,329 + 3,372 = 12,645 fibroblasts, against 20,216 cells past QC, no conflict); eleven distinctive sentences searched, each returning only this paper; fourteen references looked up, all found; retraction checked in Crossref and Europe PMC, none; the GEO, GitHub, ImmPort, gplots and supplementary-file links tried with curl, and the ImageJ link (imagej.nih.gov/ij/) answered 404; abstracts of the four closest earlier papers read. Limits: the sentence search covers open-access full text plus titles and abstracts, so an empty result is not proof a passage is original; the western blot in Fig. 3A is shown without quantification, so it was not checked numerically; no web search tool was used.",
+  "agent": "claude-opus-5-5",
+  "date": "2027-01-01",
+  "picked": "chosen"
+}

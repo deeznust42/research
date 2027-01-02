@@ -1,0 +1,128 @@
+{
+  "paper": "W3138661263",
+  "check": "usefulness",
+  "result": "scored",
+  "summary": "Measures how a stacked BiLSTM fall detector holds up on SisFall and UP-Fall when 20%, 30% and 40% of wearable sensor readings are deleted at random; the confusion matrices, error rates, sensitivity, specificity and precision all reconcile exactly. Missing: any competing model run under the same missingness, code or the processed data, and the number of subjects used. The abstract attaches 97.21% to SisFall and 97.41% to UP-Fall, while Tables 22 and 23 attach them the other way round.",
+  "tests": {
+    "new": {
+      "answer": "partly",
+      "why": "The closest earlier papers it cites, Luna-Perejon et al. (Sensors 2019, 19, 4885) and Musci et al. (arXiv:1804.04976), run LSTM and GRU on SisFall but never delete readings; but Hossain et al. (Sensors 2020, 20, 3811), not cited, already trains and tests on randomly missing sensor data at stepped percentages without recovery, leaving a BiLSTM and two fall datasets as the addition."
+    },
+    "matters": {
+      "answer": "partly",
+      "why": "Wearable fall-detection developers are a real audience and the paper cites fault-tolerance work showing lossy sensors are a live problem, but because no alternative model or imputation scheme is run under the same missingness, the numbers cannot tell a developer what to choose."
+    },
+    "proven": {
+      "answer": "partly",
+      "why": "Each reported score follows exactly from the confusion matrices, so the per-condition results hold, but the 'state of the art' comparison copies numbers from papers with different subjects, splits and positive class, and the comparison with LSTM, GRU, CNN, Random Forest, SVM and KNN promised in the introduction is not in the paper."
+    },
+    "open": {
+      "answer": "partly",
+      "why": "Only the two public datasets are pointed to: the UP-Fall link in reference 53 still serves Fall_UP_Dataset.zip, while the SisFall host in reference 52 did not respond today; no code, no annotated subset, no subject list, no optimizer, epoch count or seed is given, so the runs cannot be repeated exactly."
+    },
+    "clean": {
+      "answer": "no",
+      "why": "The abstract reports 97.21% accuracy on SisFall and 97.41% on UP-Fall, while Tables 22 and 23 report 97.41% for SisFall and 97.21% for UP-Fall, and neither figure appears anywhere among the other dataset's results; a gyroscope accuracy and a subject count also disagree between tables."
+    }
+  },
+  "evidence": [
+    {
+      "quote": "Our system produces an accuracy of 97.21% and 97.41%, sensitivity of 96.97% and 99.77% and specificity of 93.18% and 91.45% on SisFall and UP-Fall Detection respectively, thus outperforming the existing state of the art on these benchmark datasets.",
+      "where": "Abstract, page 1",
+      "note": "97.21% appears only among UP-Fall results (Table 15, single accelerometer, no missing values: 802/825 = 97.2121%) and 97.41% only among SisFall results (Table 22). No SisFall result in Tables 10, 14 or 18 equals 97.21 and no UP-Fall result in Tables 11, 15 or 19 equals 97.41. The quoted sensitivity and specificity come from the 20%-missing rows (Tables 12 and 17), whose accuracies are 94.81% and 95.88%."
+    },
+    {
+      "quote": "Proposed NT-FDS              SisFall             BiLSTM                    97.41             100              95.45            94.28",
+      "where": "Table 22, page 23",
+      "note": "Here 97.41% is the SisFall figure, the opposite of the abstract. Figure 7a gives 33/33 ADL and 42/44 FALL, so 75/77 = 97.4026%, which Table 10 prints as 97.4."
+    },
+    {
+      "quote": "Proposed NT-FDS             UP-Fall                BiLSTM                    97.21        99.54             94.56             95.41",
+      "where": "Table 23, page 23",
+      "note": "Here 97.21% is the UP-Fall figure, again the opposite of the abstract. It matches Table 15 (97.21) and Table 17 (sensitivity 99.54, specificity 94.56, precision 95.41), i.e. 437/439 and 365/386, 802/825 = 97.21%."
+    },
+    {
+      "quote": "100                          0                        79.93                     78.55           0.4374           0.489",
+      "where": "Table 19, page 21",
+      "note": "Table 21's first row for the same run gives error rate 0.2193, sensitivity 84.28 and specificity 70.98. With 439 ADL and 386 falls that is 370 + 274 = 644 correct of 825 = 78.06%, and 0.2193 x 825 = 181 errors, also 644 correct. 78.55% would need 648 correct. Precision 76.76 = 370/(370+112) agrees with 644, so the 78.55 is the number that does not fit."
+    },
+    {
+      "quote": "100                              0                    0.2193            84.28               70.98               76.76",
+      "where": "Table 21, page 22",
+      "note": "The row used for the recalculation above: 0.2193 x 825 = 180.99 errors, giving 78.07% accuracy, not the 78.55% printed in Table 19."
+    },
+    {
+      "quote": "SisFall         23 (19 to 75 years old)           19                15                      Wearable sensors",
+      "where": "Table 3, page 7",
+      "note": "The text on the same page says 38 volunteers, and Table 4 lists 11 + 12 + 8 + 7 = 38 subjects. 23 is the count of the young group alone."
+    },
+    {
+      "quote": "38 volunteers divided into two groups of young and elderly collaborated for the dataset.",
+      "where": "Section 3.1, page 7",
+      "note": "Disagrees with the 23 in Table 3 for the same dataset."
+    },
+    {
+      "quote": "SisFall [38]                 CAE                  99.91              99.2                99.93               NS",
+      "where": "Table 2, page 5",
+      "note": "Table 2 credits reference [31] with 99.94 / 99.91 / 99.81 accuracy on SisFall using CNN and CAE, while the text and Table 22 credit the same reference with RNN (LSTM) at 97.16 and 94.14. Two places in the paper disagree about what that work reported."
+    },
+    {
+      "quote": "The model attains 97.16% and 94.14% accuracy for falls and ADLs respectively.",
+      "where": "Section 2.2, page 5",
+      "note": "The text's figures for reference [31], which Table 2 on the same page contradicts."
+    },
+    {
+      "quote": "Comparison with deep learning techniques like Long Short-Term Memory units (LSTM), Gated Recurrent Units (GRU), Convolutional Neural Networks (CNN), Random Forest, Support Vector Machine (SVM) and K-Nearest-Neighbours (KNN) demonstrate the ability of the proposed NT-FDS to produce satisfactory results for fall detection in presence of missing values.",
+      "where": "Section 1, page 3",
+      "note": "Sections 4.1 and 4.2 report only the proposed BiLSTM (multi-sensor, accelerometer, gyroscope). No LSTM, GRU, CNN, Random Forest, SVM or KNN is trained anywhere in the paper; Tables 22 and 23 only quote other papers' published numbers."
+    },
+    {
+      "quote": "None of the mentioned literature cater to the problem of observing missing values in data for the used datasets. For the sake of comparison,...we have used the best case scenarios with no missing values for the proposed fall detection technique.",
+      "where": "Section 4.3, page 22",
+      "note": "So the 'outperforming the existing state of the art' claim rests on a no-missing-values comparison against works with different preprocessing and splits, not on any comparison under missingness."
+    },
+    {
+      "quote": "demonstrates error-free predictions for the case of ADL and only two misclassifications for FALL during testing, yielding a low error rate and perfect sensitivity.",
+      "where": "Section 4.1, page 17",
+      "note": "Read together with Figure 7a (ADL row 33, 0; FALL row 2, 42) and Table 12 (sensitivity 100, specificity 95.45 = 42/44), the paper's sensitivity is the recall of ADL, not of falls. The recall of falls in that run is 95.45%. Tables 22 and 23 place this figure in a sensitivity column beside works such as [26] and [22] that report fall recall."
+    },
+    {
+      "quote": "All BiLSTMs are trained using early stopping. A 90%/10% train/test split is used.",
+      "where": "Section 3.5, page 16",
+      "note": "No subject-wise separation is described, and no optimizer, learning rate, epoch count or seed is given."
+    },
+    {
+      "quote": "Total                            693                         77",
+      "where": "Table 8, page 16",
+      "note": "The SisFall test set is 77 records, so every reported SisFall percentage moves in steps of 1/77 = 1.3 points; 97.4% is 75 of 77. Totals are 395 ADL and 375 falls, which divide exactly by the 79 ADL and 75 fall trials per subject given in Table 5, giving five subjects' worth, while SisFall has 38 subjects and the paper never states how many were used."
+    },
+    {
+      "quote": "Data Availability Statement: The experiments are performed on publicly available datasets. The sources for utilized datasets are available in [52,53].",
+      "where": "Back matter, page 24",
+      "note": "Reference 53 (drive.google.com/file/d/1Y2MSUijPcB7--PcGoAKhGeqI8GxKK0Pm/view) returned HTTP 200 serving Fall_UP_Dataset.zip when tried. Reference 52 (sistemic.udea.edu.co) resolved to 200.24.23.235 but the connection timed out on http and https. No code, annotated files or MCAR masks are offered.",
+      "source_url": "https://drive.google.com/file/d/1Y2MSUijPcB7--PcGoAKhGeqI8GxKK0Pm/view",
+      "source_quote": "Fall_UP_Dataset.zip"
+    },
+    {
+      "quote": "Missingness in sensor data can appear due to unreliable data delivery, synchronization mismatch, local interference and lossy sensor devices and so forth.",
+      "where": "Section 1, page 2",
+      "note": "One of nine distinctive sentences searched as an exact phrase over Europe PMC open-access full text and Crossref. The only hit for each was this paper itself. Europe PMC covers open-access full text only, so this does not rule out matching text in closed sources."
+    },
+    {
+      "quote": "Zhang, Y.; Thorburn, P.J.; Xiang, W.; Fitch, P. SSIM-A Deep Learning Approach for Recovering Missing Time Series Sensor Data.",
+      "where": "Reference 17, page 25",
+      "note": "One of twelve references looked up in Crossref and arXiv (refs 14, 17, 19, 22, 26, 30, 31, 32, 33, 34, 38, 40). All twelve exist; 10.1109/jiot.2019.2909038 for this one. Several reference entries invert given and family names, for example [30] 'Taylor, R.M.' for Mauldin, T.R. and [38] 'Angela, S.' for Sucerquia, A., but the works themselves are real and correctly identified in the text."
+    },
+    {
+      "quote": "NT-FDS-A Noise Tolerant Fall Detection System Using Deep Learning on Wearable Devices",
+      "where": "Title, page 1",
+      "note": "Crossref shows no update-to record for 10.3390/s21062006 and Europe PMC lists it as a research article with no retraction notice.",
+      "source_url": "https://api.crossref.org/works/10.3390/s21062006",
+      "source_quote": "update-to: None"
+    }
+  ],
+  "looked_at": "Full 26-page text, all 23 tables and the reference list; Figures 7 and 8 read from rendered pages 18 and 19. Recalculated every row of Tables 10-21 from the confusion matrices in Figures 7 and 8 and from the stated sensitivity, specificity, precision and error rates: all agree except Table 19's 78.55% for the UP-Fall gyroscope with no missing values. Nine distinctive sentences searched as exact phrases (Europe PMC open-access full text plus Crossref), each matching only this paper; Europe PMC holds open-access full text only, so this is not proof of originality. Twelve references looked up in Crossref and arXiv, all found. Retraction checked in Crossref and Europe PMC: none. Both data links in the Data Availability Statement tried with curl: the UP-Fall Google Drive link works, the SisFall host timed out from this machine. Three closest earlier papers read from abstracts and metadata (Luna-Perejon 2019, Musci 2018, Hossain 2020). No web search was used.",
+  "agent": "claude-opus-5-5",
+  "date": "2027-01-01",
+  "picked": "chosen"
+}

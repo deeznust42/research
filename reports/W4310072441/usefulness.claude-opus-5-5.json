@@ -1,0 +1,96 @@
+{
+  "paper": "W4310072441",
+  "check": "usefulness",
+  "result": "scored",
+  "summary": "A one-place review of DAB DC-DC topologies and control methods, with a toroidal high-frequency transformer designed in ANSYS Maxwell and a 1 kW DAB-based boost inverter prototype. The three comparison tables are each credited to one earlier review, and the transformer and converter results repeat the authors' own Energies 15, 6176. The abstract's \"minimized\" leakage inductance is never compared with anything, the 2 uH used in the model does not match the figure, and no data, code or model is shared.",
+  "tests": {
+    "new": {
+      "answer": "partly",
+      "why": "Next to Zhao 2014 (TPEL, DAB overview), Alhurayyis 2021 (JESTPE review) and Herrera-Jaramillo 2021 (IJCTA control survey), the survey part is a restatement: Tables 2, 3 and 4 are credited to [22], [8] and [58]. The transformer and the 12 V to 286.5 V prototype repeat the authors' Energies 15, 6176. The added part is the boost-inverter stage: THD, AC output and an efficiency curve."
+    },
+    "matters": {
+      "answer": "partly",
+      "why": "Converter designers choosing a DAB topology and controller are a plausible audience, and the Discussion gives them one concrete point: a high turns ratio lets a single PV module replace the bulky array that [87]'s two-times boost needs. But the need is asserted, the comparison tables come from earlier reviews, and an 84.88% lab prototype is unlikely to change anyone's design."
+    },
+    "proven": {
+      "answer": "partly",
+      "why": "The prototype backs the converter coarsely (secondary 270 V simulated vs 275 V measured), but the abstract claims more than is shown: nothing compares leakage inductance against another design, so \"minimized\" is untested; the conclusion's \"optimum topology\" rests on no measurement; and the DC output is called validated while simulation and bench differ by 10.6%."
+    },
+    "open": {
+      "answer": "no",
+      "why": "Nothing is offered. The article ends with author contributions, funding and conflicts of interest, with no data availability statement, and no link anywhere to the ANSYS Maxwell model, the Simulink model or the measured waveforms."
+    },
+    "clean": {
+      "answer": "partly",
+      "why": "No matching text in eight phrase searches, twelve references all found, no retraction, and Table 3's percentages check out. But the paper gives three different DAB output voltages, two different load resistances, a leakage inductance that the figure does not support, and several references point at the wrong paper."
+    }
+  },
+  "evidence": [
+    {
+      "quote": "The outcome of ANSYS Maxwell is integrated with a DAB-based boost inverter in the MATLAB/Simulink environment, and the results are validated with the help of an experimental prototype.",
+      "where": "Abstract, page 1",
+      "note": "This is the claim that joins the two halves of the paper. The only ANSYS leakage-inductance result shown is Figure 3b, and the value used in the model is not on it."
+    },
+    {
+      "quote": "is presented, and after critical analysis, minimized leakage inductance in the toroidal transformer is obtained using the ANSYS Maxwell platform",
+      "where": "Abstract, page 1",
+      "note": "\"Minimized\" is a comparative claim. This paper shows one transformer and one leakage-inductance curve; no alternative design, winding arrangement or optimisation is compared anywhere in it."
+    },
+    {
+      "quote": "Leakage Inductance LK 2 uH",
+      "where": "Table 5, page 15",
+      "note": "Figure 3b, the paper's ANSYS result, runs from 9.5 uH at 0 kHz down to about 7.6 uH at 300 kHz and never approaches 2 uH (axis values read on the page rendered at 300 dpi). The Discussion says the transformer design results are based on 10 kHz, where the curve reads 9.5 uH."
+    },
+    {
+      "quote": "Assuming an input voltage of Vin = 12 V and an output voltage of Vout = 285.6 V, with a modulation index of MI = 0.85 and a load resistance of RL = 100, the DC voltage is maintained at a constant value.",
+      "where": "Section 5, page 14",
+      "note": "Three values for the same quantity: 285.6 V here, 294 V in Table 5 one page later, 286.5 V in Table 6 and in Figure 14."
+    },
+    {
+      "quote": "RL = 10–50 ohms when the input voltage Vin is 12 V and the output voltage VP,rms is 98 V.",
+      "where": "Section 5, page 16",
+      "note": "This contradicts RL = 100 on page 14. Taking the simulated 118 V rms, 118^2/100 = 139 W, far below the 1 KW rating in Table 5, and Figure 16's current peaks near 18 A, which with 118 V rms needs about 9 ohms, not 100."
+    },
+    {
+      "quote": "DAB Output Voltage 286.5 V 256 V Phase Voltage VP,rms 118 V 98 V",
+      "where": "Table 6, page 15",
+      "note": "286.5 - 256 = 30.5 V, a 10.6% gap; 118 - 98 = 20 V, a 16.9% gap. The paper calls this validation and gives no tolerance or error analysis. Figure 15 adds a third figure, a 50 Hz fundamental of 193.5 (136.8 V rms)."
+    },
+    {
+      "quote": "Table 5. Proposed scheme parameters [10].",
+      "where": "Page 15",
+      "note": "Reference [10] is Liu et al. on extracting parasitic capacitances. These values (12 V, 294 V, 1:25, 10 kHz, 10 mF, 1 KW) and Table 6's 270/275 V and 286.5/256 V appear in the authors' own Energies 2022, 15, 6176, published three months earlier, which this paper cites as [11] at Table 1 but not here.",
+      "source_url": "https://www.mdpi.com/1996-1073/15/17/6176",
+      "source_quote": "Input Voltage V in 12 V (DC) Output Voltage (DAB) V out 294 V (DC) Turns Ratio N P : N S 1:25 Switching frequency f S(VSI) 10 kHz Switching frequency f S(DAB) 10 KHz DC capacitance C 10 mF Nominal Output Power P O 1 KW"
+    },
+    {
+      "quote": "A sliding control method is provided in [78] to decrease this chattering behavior.",
+      "where": "Section 4.4, page 12",
+      "note": "Reference [78] in the list is Kayaalp et al. on fuzzy logic control for bidirectional DC-DC converters. One page later [78] is cited again, this time for an MVDC ship power system, which is [79]."
+    },
+    {
+      "quote": "in [71], a comparison of the stability of the output voltage of PID and PI controllers is made for bidirectional converters of electric cars",
+      "where": "Section 4.3, page 11",
+      "note": "Reference [71] in the list is Filsoof and Lehn on a modular multilevel DC-DC converter. The description matches [70], Ramya and Jegathesan, \"Comparison of pi and pid controlled bidirectional dc-dc converter systems\"."
+    },
+    {
+      "quote": "An MMC combined with a DAB provides the optimum topology for bidirectional power flow with galvanic isolation and enhances the overall efficiency of the system.",
+      "where": "Section 7 Conclusions, page 19",
+      "note": "No topology comparison is measured or computed in the paper; the only hardware built is a single-phase DAB-based boost inverter, and Table 2's pros and cons are credited to [22]."
+    },
+    {
+      "quote": "Conflicts of Interest: The authors declare no conflict of interest.",
+      "where": "End matter, page 19",
+      "note": "The article ends here, straight into the reference list. There is no data availability statement, and no link to the ANSYS Maxwell model, the Simulink model, or the measured waveforms appears anywhere in the text. Checked against the publisher page, whose section list is author contributions, funding, conflicts of interest, references."
+    },
+    {
+      "quote": "Control Techniques % PID 34.4 Sliding mode control 21.9 Model predictive control 9.4 Fuzzy logic control 6.3",
+      "where": "Table 3, page 9",
+      "note": "These agree with each other: 11/32 = 34.375, 7/32 = 21.875, 3/32 = 9.375 and 2/32 = 6.25, so all four are whole counts out of the same 32 papers. No error here."
+    }
+  ],
+  "looked_at": "Full text of all 23 pages, every table and every figure, with pages 3, 4, 14 to 19 rendered at 110 and 300 dpi and read as images to check Figure 3b's axes, Figure 15's fundamental and THD, Figure 16's peaks, Figure 20's 256 V and Figure 22's efficiency points. Eight distinctive sentences searched with Crossref and Europe PMC full text: no match (Europe PMC covers open-access full text only, and IEEE, where most of this paper's sources sit, is not in it, so this is not proof of originality). Twelve references looked up in Crossref: all twelve found. Retraction checked in Crossref: none. The authors' own Energies 15, 6176 was fetched in full and compared with this paper by 12-word n-gram: the longest shared run outside boilerplate is 18 words, the title of that paper in the reference list, but its Tables 5 and 6 carry the same numbers as this paper's. Recalculated Table 3's percentages, the load-resistance and power figures, and the simulated-versus-measured gaps with python3. The DOI and publisher page were fetched with curl; the paper offers no data or code link to try.",
+  "agent": "claude-opus-5-5",
+  "date": "2027-01-01",
+  "picked": "chosen"
+}

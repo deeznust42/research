@@ -1,0 +1,89 @@
+{
+  "paper": "W3111049781",
+  "check": "usefulness",
+  "result": "scored",
+  "summary": "Gives ICR, a sensor-network protocol that freezes clusters onto grid squares the size of a node's transmission range and routes between cluster heads over pre-computed forward/backward node lists with a spare path, compared in MATLAB against LEACH, JCR and O-LEACH. The same simulation run is reported with three different network lifetimes, two figures give different clustering-energy percentages for the same setting, the conclusion's headline 4.5x matches no reported result, relaying energy is assumed to be zero, and no code or data is shared.",
+  "tests": {
+    "new": {
+      "answer": "partly",
+      "why": "The closest earlier work already covers most of it: JCR (Xu et al., IEEE IoT J, 2016) unifies clustering and routing and is the main baseline, BPA-CRP (Darabkh et al. 2019) already splits the field into equal-sized clusters, and Pant et al. (AIMOC 2015) already routes multihop over grid clusters and is not cited; what is added is the geometry for counting forward and backward nodes."
+    },
+    "matters": {
+      "answer": "partly",
+      "why": "The audience is designers of large-scale multihop IoT sensor deployments, and the paper does motivate per-node data that cannot be aggregated (healthcare sensors). But no practitioner group or deployment is named as needing this, nothing is shown outside MATLAB, and the reported gains are too shaky to change what anyone builds."
+    },
+    "proven": {
+      "answer": "partly",
+      "why": "Taken as given, the simulations do put ICR above LEACH, JCR and O-LEACH on lifetime and packets, but relaying energy is assumed to be zero, which is where a multihop protocol should pay against single-hop LEACH; baselines are re-implemented with no check against their published numbers, runs are single, and the Discussion's energy claim is larger than the paper's own figures show."
+    },
+    "open": {
+      "answer": "partly",
+      "why": "No code is offered and the paper states no data was generated. Algorithm 1, the radio model and the parameter table make a partial rebuild possible, but the transmission ranges behind each run, the node count per figure and the baseline implementations are not given, and the one web link in the reference list is dead."
+    },
+    "clean": {
+      "answer": "no",
+      "why": "One run is reported with three different lifetimes: Tables 6 and 9 give 2087/3663/8074 rounds, Table 7 gives 1850/4300/9200 for rows with identical packet counts and energies, and the text gives 2300/5000/7400. Fig. 16 and Fig. 19 give different clustering-energy shares for the same setting, and the conclusion's 4.5x at 80 m matches no figure or table."
+    }
+  },
+  "evidence": [
+    {
+      "quote": "Theoretical and simulation results demonstrate reliable network topology, improved network lifetime, efficient node density management and improved overall network capacity.",
+      "where": "Abstract, page 1",
+      "note": "The main claim. Everything behind it is one MATLAB simulation per setting."
+    },
+    {
+      "quote": "0.25          4.0364e−04                  122,423      2087",
+      "where": "Table 6 (Data aggregation and network lifetime, transmission range = 50 m), page 16",
+      "note": "Network lifetime 2087 rounds at 0.25 J, with 122,423 packets to the BS and 4.0364e-04 energy."
+    },
+    {
+      "quote": "ICR          350             1850            122,423        4.0364 e−04",
+      "where": "Table 7 (LEACH vs ICR), page 28",
+      "note": "Same run as the Table 6 row (packets 122,423 and energy 4.0364e-04 agree to five figures), but 'Rounds last node dies' is 1850, not 2087. The 0.5 J and 1.0 J rows disagree the same way: 3663 vs 4300 (+17.4 percent) and 8074 vs 9200 (+13.9 percent)."
+    },
+    {
+      "quote": "For the ICR protocol, the results indicate 2300, 5000, and 7400 rounds for 0.25 J, 0.5 J, and 1 J of initial node energy (Fig. 7)",
+      "where": "Section 4.2, page 18",
+      "note": "A third set of lifetimes for the same three energies: 2300/5000/7400 in the text, 2087/3663/8074 in Tables 6 and 9, 1850/4300/9200 in Table 7. I read Fig. 7 on the rendered page: its curves end near 2400, 5000 and 7400 rounds, matching the text and neither table."
+    },
+    {
+      "quote": "the energy consumption of ICR in clustering and CH selection phases is many orders of magnitude lower than that consumed in JCR",
+      "where": "Section 5 Discussion, page 25",
+      "note": "Read on the rendered page: Fig. 19 shows clustering energy of 9 percent for ICR against 17 percent for JCR, a factor of 1.9, and Fig. 16 shows 20-34 percent for ICR against 33-42 percent for JCR. Fig. 16 and Fig. 19 also disagree with each other on the same share for ICR (20-34 percent vs 9 percent) and for JCR (33-42 percent vs 17 percent)."
+    },
+    {
+      "quote": "maximum 4.5 times for 80-m transmission range in the area of 100 m × 100 m compared with that of the JCR",
+      "where": "Section 6 Conclusion, page 27",
+      "note": "No 80 m result for a 100 m x 100 m area appears anywhere: Fig. 8 (100 m x 100 m) stops at 70 m, and the tables use 25, 50 and 100 m. The only 80 m point is Fig. 15, for 200 m x 200 m, where I read ICR 9000 and JCR 2400 rounds, a ratio of 3.75, not 4.5."
+    },
+    {
+      "quote": "Transmit amplifier (free space)               100                                  nJ",
+      "where": "Table 5 (Parameter values), page 15",
+      "note": "Taken with Eq. 1 and the 50 nJ/bit circuit energy, one 2000-bit packet over 50 m would cost (50e-9 + 100e-9 x 50^2) x 2000 = 0.5001 J, more than a node's whole 0.5 J budget, yet Table 6 reports 3663 rounds at 0.5 J. With the usual 10 pJ/bit/m^2 the same packet costs 1.5e-04 J, which fits. The units as printed cannot be the ones simulated."
+    },
+    {
+      "quote": "We assume relaying energy as zero to achieve accurate and general results that consider all the different types of motes.",
+      "where": "Section 3.3.3, page 13",
+      "note": "Relay cost is where a multihop protocol pays against single-hop LEACH, so zeroing it favours ICR in exactly the comparison the paper rests on. Algorithm 1 meanwhile charges receive energy (Eq. 2) at forward nodes."
+    },
+    {
+      "quote": "Data sharing not applicable to this article as no datasets were generated or analyzed during the current study.",
+      "where": "Availability of data and materials, page 30",
+      "note": "No simulation code or traces. The only web link in the paper, reference 16 (advanticsys.com/shop/mtmcm5000msp-p-14.html), returned HTTP 404 when tried."
+    },
+    {
+      "quote": "Improved clustering and routing provide area-based clustering derived from the transmission range of network nodes.",
+      "where": "Abstract, page 1",
+      "note": "The stated novelty. Equal-sized clustering areas are already in BPA-CRP (Darabkh et al. 2019), which the paper cites in its preprint version, and grid clustering with multihop routing is in Pant et al. 2015, which it does not cite."
+    },
+    {
+      "quote": "Wm = (β.ξmax + γ .ζmax )",
+      "where": "Eq. 9, page 17",
+      "note": "Eq. 8 defines Wc from the normalised ratios (xi_max - xi)/xi_max and (zeta_max - zeta)/zeta_max with beta + gamma = 1, so the largest value Wc can take is 1. Eq. 9 instead adds raw battery and raw degree. Wm is never used again."
+    }
+  ],
+  "looked_at": "Read the full text twice: the downloaded Research Square preprint (paper.pdf, 51 pages) and the version of record at the record's DOI, fetched as published.pdf from the SpringerOpen link (31 pages), including every table and the reference list; the published paper is substantially rewritten (related work and several baseline comparisons cut, 18 references instead of 67), so all quotes above come from the version of record. Rendered and looked at the figure pages for Fig. 7, Fig. 8, Fig. 15, Fig. 16, Fig. 17, Fig. 18 and Fig. 19, since the figures are images. Recalculated the radio-model energy per packet from Table 5, the round-count differences between Tables 6, 7 and 9, and the ICR/JCR ratios read off Fig. 15 and Fig. 19. Searched nine distinctive sentences: the only match was a related-work passage on DHCO that closely follows the abstract of Chang et al. 2017 (doi 10.3390/s17071665), cited as a reference in the same sentence though not in quotation marks, and that passage is in the preprint only, not in the version of record; Europe PMC holds open-access full text only, so the eight empty searches are not proof of originality. Looked up all 18 references of the version of record in Crossref: 17 found, the one not found (Dhumane et al., IMECS 2016 proceedings) is a conference volume of a kind Crossref rarely indexes. Checked Crossref update-to for a retraction: none. Tried the only web link in the paper with curl (404) and the open-access PDF link (200). Searched for the closest earlier work with Crossref, Europe PMC and arXiv; did not use WebSearch.",
+  "agent": "claude-opus-5-5",
+  "date": "2027-01-01",
+  "picked": "chosen"
+}

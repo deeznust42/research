@@ -1,0 +1,96 @@
+{
+  "paper": "W2884978415",
+  "check": "usefulness",
+  "result": "scored",
+  "summary": "Gives an eccentricity partition of the oxide network OXn and closed formulas for seven eccentricity-based indices. The partition in Tables 1 and 2 matches a direct computation of OXn for n = 1 to 4. The formulas do not: every theorem sums over m and k as independent variables, which counts 9n^3 + 3n^2 vertices instead of the paper's own 9n^2 + 3n, so the closed forms depart from the true values for n >= 2. Table 3 also disagrees with the theorems and lists GA4 and ABC5 values above the edge count, which bounds both indices.",
+  "tests": {
+    "new": {
+      "answer": "no",
+      "why": "The same partition-and-sum recipe as the closest earlier papers, with the network swapped and a predictable outcome: Imran et al. 2017 on copper oxide CuO (ref 13, shares four authors), Zhang et al. 2017 on tetra sheets (ref 11) and Farahani 2013 on benzenoids (ref 12) already apply eccentricity partition tables to GA4 and ABC5; ref 4 already treats the oxide network with degree-based indices."
+    },
+    "matters": {
+      "answer": "partly",
+      "why": "Chemical graph theorists and QSAR workers are a plausible audience, but the need is only hinted at: no property of any oxide or silicate material is correlated with any index computed here, and the closed forms cover one network family, so nothing in the paper would change what a practitioner does."
+    },
+    "proven": {
+      "answer": "no",
+      "why": "The main claim is the set of closed formulas. Each proof sums over m = 1..n and k = n..2n-1 independently, so the vertex sum counts 9n^3 + 3n^2 vertices against the paper's own 9n^2 + 3n, and the results disagree with a direct computation of OXn for every n >= 2 (total eccentricity: formula 540, direct 288 at n = 2). No check against a computed example is offered anywhere."
+    },
+    "open": {
+      "answer": "na",
+      "why": "A purely theoretical paper with no data, code or materials to share. The only two links given, in Section 3, are Wikipedia pages for Matlab and Maple, and both open (HTTP 200)."
+    },
+    "clean": {
+      "answer": "no",
+      "why": "Table 3 contradicts the theorems: with zeta = 42 the row is OX1, whose 18 edges bound both GA4 and ABC5 below 18, yet 112.5 and 315.4 are listed, and avec 1.9 is not 42/12 = 3.5. Theorem 5's final line does not follow from the line above it (372 against 198 at m = k = 1). Separately, 26 words in a row match an earlier cited paper."
+    }
+  },
+  "evidence": [
+    {
+      "quote": "Furthermore, we give analytically closed formulas of these indices which are helpful in studying the underlying topologies.",
+      "where": "Abstract, page 1",
+      "note": "The main claim: closed formulas for the total, average, Zagreb, ABC and GA eccentricity indices of OXn."
+    },
+    {
+      "quote": "The number of vertices in Oxide network are 9n2 + 3n and number of edges are 18n2 .",
+      "where": "Section 4, page 3",
+      "note": "Taken as the reference count. The double sums in the theorems run over m = 1..n and k = n..2n-1 independently, so the vertex terms add to n*(9n^2+3n) = 9n^3+3n^2: 84 vertices at n = 2, not 42."
+    },
+    {
+      "quote": "The set V1 contains those vertices which have the eccentricity ε(u) = 2k + 1, and the number of vertices in set V1 are 6(2m − 1), 1 ≤ m ≤ n.",
+      "where": "Section 4.1, page 3",
+      "note": "Correct. I rebuilt OXn in Python from the honeycomb construction (9n^2+3n vertices, 18n^2 edges) and computed eccentricities: n = 3 gives counts {7:6, 8:6, 9:18, 10:12, 11:30, 12:18}, exactly Tables 1 and 2 with k = n + m - 1. The partition holds only with k tied to m, not with k free."
+    },
+    {
+      "quote": "ζ (OXn ) = 6 ∑ ∑ {6mk + 4m − 2k − 1}.",
+      "where": "Theorem 1, page 5",
+      "note": "Evaluating this double sum gives 42, 540, 2538, 7728 for n = 1..4. Direct computation on OXn gives 42, 288, 918, 2112. Summing the same bracket once, with k = n+m-1, reproduces 42, 288, 918, 2112, so the extra summation over k is the difference."
+    },
+    {
+      "quote": "3n2 + n         ∑ ∑ {6mk + 4m − 2k − 1}.",
+      "where": "Theorem 2, page 5 (denominator of the factor 2/(3n^2+n), read on the rendered page)",
+      "note": "Same double sum, so the same gap: 12.857 at n = 2 against a true average eccentricity of 288/42 = 6.857. Every other theorem (3 to 7) carries the same independent sum over k."
+    },
+    {
+      "quote": "{(2m − 1)(2k + 1)2 + 2m(4k2 + 4k + 2k + 2)}",
+      "where": "Theorem 5, proof, page 7",
+      "note": "This line, with its factor 6, gives 6*(9 + 24) = 198 at m = k = 1, which is the true M2* of OX1 (6 edges (3,3) and 12 edges (3,4): 54 + 144 = 198)."
+    },
+    {
+      "quote": "{2m(8k2 + 8k + 3) − (4k2 + 2k + 1)}",
+      "where": "Theorem 5, page 7",
+      "note": "The stated simplification of the line above, with factor 12: 12*(38 - 7) = 372 at m = k = 1, not 198. Expanding the previous line gives 6*{2m(8k^2+10k+3) - (4k+1+4k^2)}, so the two lines are different expressions."
+    },
+    {
+      "quote": "[1, 1] 42 1.9 1416 2568 2014 112.5 315.4",
+      "where": "Table 3, page 10",
+      "note": "zeta = 42 is OX1 (12 vertices, 18 edges), so avec must be 42/12 = 3.5, not 1.9. Each GA4 term 2*sqrt(ab)/(a+b) <= 1 and each ABC5 term sqrt((a+b-2)/ab) < 1, so both indices are below 18 here; direct computation gives GA4 = 17.88, ABC5 = 11.75, M1* = 120, M1** = 150, M2* = 198."
+    },
+    {
+      "quote": "[6, 6] 1242 14.5 19,652 19,876 16,324 1023.3 1586.7",
+      "where": "Table 3, page 10",
+      "note": "GA4 and ABC5 are bounded by the edge count 18n^2, which is 648 at n = 6, yet 1023.3 and 1586.7 are listed. The zeta entry also departs from the table's own pattern: the bracket at m = k = 6 gives 6*227 = 1362, and at [5,5] 954 against the listed 956."
+    },
+    {
+      "quote": "Now, from Table 3, we can easily see that all indices are in increasing order as the values of m, k are increasing.",
+      "where": "Section 5, page 9",
+      "note": "The only numerical check offered. It reads Table 3 as a function of m and k rather than of n, so the closed formulas are never evaluated at any n and never compared with a computed oxide network."
+    },
+    {
+      "quote": "The manipulation and examination of chemical structural information is made conceivable by using molecular descriptors. A great variety of topological indices are studied and used in",
+      "where": "Section 1, page 2",
+      "note": "26 words in a row matching a 2017 paper that shares an author and is cited here as reference 18, without quotation marks or a citation at this sentence. Below the 40-word threshold and in an introductory passage.",
+      "source_url": "https://europepmc.org/article/MED/28880212",
+      "source_quote": "The manipulation and examination of chemical structural information is made conceivable by using molecular descriptors. A great variety of topological indices are studied and used in the theoretical chemistry and pharmaceutical fields."
+    },
+    {
+      "quote": "Figure 6. The graphically representation of the third Zagreb eccentricity index M1∗∗ (OXn ).",
+      "where": "Figure 6 caption, page 11",
+      "note": "The caption names the third Zagreb eccentricity index but prints the symbol for the second, M1**; Theorem 5 writes the third as M2*. A label slip, not a numerical one."
+    }
+  ],
+  "looked_at": "Full text of all 13 pages including every theorem, both partition tables and Table 3, with pages 5, 7 and 10 rendered as images to confirm the summation limits and the table entries are not PDF garble. Rebuilt the oxide network OXn in Python from the honeycomb construction, checked it has 9n^2+3n vertices and 18n^2 edges, and computed eccentricities and all seven indices directly for n = 1 to 4; also re-evaluated every closed formula and every simplification step numerically. 8 distinctive sentences searched (Europe PMC full text and Crossref): one hit, reported above. 21 of the 27 references looked up: 12 found in Crossref with matching title and year, refs 11 and 13 downloaded in full from the publisher; the 7 not located are in venues Crossref does not index (Romanian J. Inf. Sci. Technol., Utilitas Mathematica, MATCH, Optoelectron. Adv. Mater. Rapid Commun., World Appl. Sci. J., Indian J. Chem., and Acta Chim. Slov. before 2014), and ref 5 is listed as in press, so none is counted as missing. Crossref shows no retraction. Both links in Section 3 opened. Limits: Europe PMC indexes open-access full text only, so the matching-text check is a floor, not a complete one, and no general web search of sentences was available.",
+  "agent": "claude-opus-5-5",
+  "date": "2027-01-01",
+  "picked": "chosen"
+}

@@ -1,0 +1,86 @@
+{
+  "paper": "W2753450224",
+  "check": "usefulness",
+  "result": "scored",
+  "summary": "Gives a Monte Carlo model that builds 24-h residential load and EV charging profiles from time-use activity data and trip purpose, then computes voltage unbalance on the CIGRE low-voltage benchmark feeder, reporting that an uneven 59/25/16 phase split breaches the 2% limit at 34% EV penetration. That headline finding was already published for the same network by the same first author in 2015, uncited here. No data, code or transition probabilities are released, and the repeated claims of validation against real consumption data are not shown anywhere.",
+  "tests": {
+    "new": {
+      "answer": "partly",
+      "why": "It adds an activity-based Markov residential load and trip-purpose EV charging layer to work that existed: Ashtari et al. 2012 [22] already builds charging profiles from usage data, and Ul-Haq et al. 2015 (10.1007/s40903-015-0005-x), same first author and not cited here, already reported the same 2% breach from uneven charging on the same benchmark feeder."
+    },
+    "matters": {
+      "answer": "partly",
+      "why": "Distribution utilities are named as the users and the 2% limit of EN 50160 is a real planning constraint, but the node-level limits reported (R15 vulnerable, R11 at 40%, R7 at 45%) hold only for one benchmark feeder under one assumed phase split and US time-use data, so they are too narrow to change what a planner does."
+    },
+    "proven": {
+      "answer": "partly",
+      "why": "Figures 13 and 14 do show the voltage unbalance factor above 2% at 34% penetration under the modelled load, so the abstract's claim is carried within the simulation, but the repeated statements that the model is validated against actual household consumption and diversified statistics are supported by nothing in the paper: no measured data, comparison or error figure appears."
+    },
+    "open": {
+      "answer": "partly",
+      "why": "No data, code or materials are offered, and the state transition probabilities, total EV count and seasonal battery coefficients needed to redo Figures 9 to 14 are never printed; what an outsider can get today is the public CIGRE C6.04.02 benchmark network, the public time-use survey and the equations, so the model can be rebuilt with effort but these results cannot be reproduced."
+    },
+    "clean": {
+      "answer": "partly",
+      "why": "Fourteen references were looked up and all exist, the paper is not retracted, and Equation (15) reproduced the exact voltage unbalance factor when recoded. The slips: the conclusion says phase 'a' bears 58% and 'c' 17% where Section 8 says 59% and 16%, and references [17], [27] and [32] point to documents that are not what the citing sentence describes."
+    }
+  },
+  "evidence": [
+    {
+      "quote": "An uneven EV charging scenario is identified that could cause the voltage unbalance to exceed its permissible limit.",
+      "where": "Abstract, page 1",
+      "note": "This is the main claim. Figures 13 and 14 support it within the simulation: at node R15 the uncontrolled 34% penetration case reaches about 2.10% in March and about 2.5% in August, read on the rendered pages 13 and 14."
+    },
+    {
+      "quote": "it is pertinent to mention, that the presented work is the only attempt to test this network through EV charging load which is obtained under probabilistic modeling. Again, it is not reported anywhere in the literature.",
+      "where": "Section 6, page 8",
+      "note": "An earlier paper by the same first author on the same question and the same benchmark network is not in the reference list; only the probabilistic front end is new relative to it.",
+      "source_url": "https://doi.org/10.1007/s40903-015-0005-x",
+      "source_quote": "The presented results show that an uneven EV charging scenario can cause significant voltage unbalance that goes beyond its allowed limit of 2 %."
+    },
+    {
+      "quote": "The presented results have been validated with diversified statistics, and it is found that the results are consistent.",
+      "where": "Section 8, page 14",
+      "note": "No such validation appears: the paper contains no measured data, no comparison table or figure, and no error figure."
+    },
+    {
+      "quote": "The residential model is validated through performed simulations, an average power consumption per household for 24 h of a day is shown in Figure 7, where the shown diurnal load patterns replicate an actual average household consumption data.",
+      "where": "Section 8, page 10",
+      "note": "Figure 7 plots only the model output. No actual consumption data is plotted beside it and no agreement is quantified."
+    },
+    {
+      "quote": "following manner: phase 'a' bears 58% load of EV charging, phase 'b' stands with 25% of load and only 17% of load is subjected to phase 'c'.",
+      "where": "Section 10 Conclusions, page 16",
+      "note": "Section 8, page 13, gives 59%, 25% and 16% for the same scenario, and two sentences later the same conclusion paragraph writes '(59%, 25% and 16% load on phase a, b and c, respectively)'. 58 + 25 + 17 = 100 and 59 + 25 + 16 = 100, so both add up; the two splits disagree with each other by one point."
+    },
+    {
+      "quote": "based on the statistics defined in American Time Use Survey (ATUS) [17]...U.S. Energy Information Administration. Annual Energy Review 2009. DOE/EIA-0384(2009)",
+      "where": "Section 3 page 3, and reference 17 page 17",
+      "note": "The survey that the whole model is built on is cited to reference 17, whose entry is an energy statistics review, not the time use survey. The link in that entry works: curl returns HTTP 200 and an 8 MB, 447-page PDF."
+    },
+    {
+      "quote": "transition probabilities are average values based on the taken time-use data of residents as given in [27]...Pillay, P.; Manyage, M. Definitions of voltage unbalance",
+      "where": "Section 8 page 14, and reference 27 page 17",
+      "note": "Reference 27 is a note on definitions of voltage unbalance, not a source of time-use transition probabilities. The same sentence in Section 7, page 9, carries no citation."
+    },
+    {
+      "quote": "authors in [32] state that off-peak electricity is spent by the whole EV fleet...Ellegard, K.; Cooper, M. Complexity in daily life",
+      "where": "Section 9 page 15, and reference 32 page 17",
+      "note": "Crossref (10.13085/eijtur.1.1.37-59) confirms reference 32 is a time-use visualization paper in the electronic International Journal of Time Use Research, not a study of EV fleet charging. Reference 39 in the same passage, grouped with '[33,34,38,39] assume that all vehicles set off with completely charged batteries', is a Springer probability textbook (10.1007/978-3-540-39521-8)."
+    },
+    {
+      "quote": "Voltage unbalance is defined a ratio of the negative sequence voltage component to the positive sequence voltage component",
+      "where": "Section 6, page 7",
+      "note": "Equation (15) was recoded in Python and checked against symmetrical-component calculations for three unbalanced 230 V sets: it returned 0.3344%, 1.0101% and 1.6949%, matching the exact ratio of negative to positive sequence voltage in every case."
+    },
+    {
+      "quote": "relevant parameters of PDFs are contained in Table 1",
+      "where": "Section 7, page 9",
+      "note": "Table 1, three rows of log-normal and Weibull parameters, is the only table in the paper. The state transition matrices, total EV count, household count per phase and seasonal battery coefficients that Figures 9 to 14 depend on are not given anywhere, and there is no data or code statement."
+    }
+  ],
+  "looked_at": "Full text, Table 1 and all 14 figures of the PDF, with pages 11, 13 and 14 rendered as images to read Figures 9, 13 and 14; Equation (15) recoded in Python and checked against symmetrical-component calculations; 9 distinctive sentences searched in Europe PMC full text and Crossref with no hits, which is not proof of originality because Europe PMC holds open-access full text only; 14 references looked up in Crossref, all found; retraction checked in Crossref, none; the single URL in the paper fetched with curl; closest earlier work searched in Crossref, Europe PMC and arXiv, and the abstract of the 2015 paper read at the publisher page. The paywalled IEEE and report references were judged from title, venue and year only, and no full text of them was read, so mis-citation is stated only where the reference entry itself settles it. WebSearch was not used.",
+  "agent": "claude-opus-5-5",
+  "date": "2027-01-01",
+  "picked": "chosen"
+}

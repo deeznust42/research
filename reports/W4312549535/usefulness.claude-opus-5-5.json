@@ -1,0 +1,98 @@
+{
+  "paper": "W4312549535",
+  "check": "usefulness",
+  "result": "scored",
+  "summary": "Gives a 12-row ablation of four pre-trained image transformers against three pre-trained language transformers as an encoder-decoder for chest X-ray report generation on IU X-Ray, plus a comparison table. No code, weights or data split is released. The claim to be the first to pair pre-trained image and text transformers for medical reports is preceded by CvT2DistilGPT2 (January 2022), which is not cited. The discussion says the model is better on most metrics; Table 5 shows it leads on BLEU-1, CIDEr and METEOR and trails several baselines on BLEU-2, 3, 4 and ROUGE.",
+  "tests": {
+    "new": {
+      "answer": "no",
+      "why": "CvT2DistilGPT2 (arXiv 2201.09405, January 2022) had already warm-started a pre-trained image transformer encoder with a pre-trained language decoder and ablated checkpoints on IU X-Ray, and Lee et al. (Sensors, February 2022) used a transformer encoder-decoder on the same dataset; neither is cited, and swapping in DINO, ViT-MAE and MiniLM left the outcome in the same range."
+    },
+    "matters": {
+      "answer": "partly",
+      "why": "Radiologist workload is named and cited as the need, but with no code, no released split, no clinical-accuracy measure and scores below prior work on most metrics, the usable result is a ranking of ImageNet checkpoints that would not change what a radiology group does."
+    },
+    "proven": {
+      "answer": "partly",
+      "why": "The BLEU-1 lead over the listed baselines is real and the ViT plus MiniLM row of Table 4 matches the Ours row of Table 5, but the discussion's claim of being better on the majority of metrics is not what Table 5 shows, and the conclusion's claim of assisting radiologists was never tested with a radiologist."
+    },
+    "open": {
+      "answer": "partly",
+      "why": "No data, code, weights or split link appears anywhere in the paper, only a promise that the model will be made available, so exact reproduction is not possible; IU X-Ray is public third-party data and the optimizer, epochs and batch size are given, so an approximate rebuild is possible with effort."
+    },
+    "clean": {
+      "answer": "partly",
+      "why": "Twelve references were looked up and all exist, there is no retraction and eight searched sentences found no matching text, but the train, validation and test counts add to one more than the stated total, equations (1) and (2) are printed identically, Tables 2, 3 and 4 share one caption, and reference [11] is cited as DistilGPT-2 while the entry is DistilBERT."
+    }
+  },
+  "evidence": [
+    {
+      "quote": "To the best of our knowledge, this is the first effort to use pre-trained image and text Transformers in tandem to generate medical reports.",
+      "where": "Section I, contribution 1, page 1815",
+      "source_url": "https://arxiv.org/abs/2201.09405",
+      "source_quote": "we investigate warm starting the encoder and decoder with recent open-source computer vision and natural language processing checkpoints, such as the Vision Transformer (ViT) and PubMedBERT. To this end, each checkpoint is evaluated on the MIMIC-CXR and IU X-Ray datasets.",
+      "note": "That earlier paper was posted 24 January 2022, about eleven months before this one was received, does the same encoder and decoder checkpoint ablation on the same dataset, and releases code; it is not in the reference list."
+    },
+    {
+      "quote": "However, using transformer architecture as encoder and decoder in caption or report writing task is still unexplored.",
+      "where": "Abstract, page 1814",
+      "note": "The paper's own Section IV-D3 says the opposite: Align Transformer and Auto Encoder Transformer have made use of Transformer Network at Encoder and Decoder."
+    },
+    {
+      "quote": "A total of 3203 reports are selected for our research and 2404 random samples are selected for Training set, 500 for Validation set and 300 for Testing set.",
+      "where": "Section IV-A, page 1820",
+      "note": "2404 + 500 + 300 = 3204, which is one more than the stated total of 3203."
+    },
+    {
+      "quote": "Table-5 showed that the proposed model has performed ... better in majority of these matrices.",
+      "where": "Section IV-E, pages 1822 to 1823",
+      "note": "Table 5 has seven metric columns. Ours is highest on BLEU-1 (0.532), CIDEr (0.50) and METEOR (0.218), but on BLEU-2 it is 0.344 against 0.360 and 0.357, on BLEU-3 0.233 against 0.279 and 0.278, on BLEU-4 0.158 against 0.225, 0.224, 0.179, 0.173, 0.173, 0.168, 0.162 and 0.16, and on ROUGE 0.387 against 0.408, 0.390 and 0.390. That is three of seven columns, not a majority, and CIDEr and METEOR are reported by only four and one of the eleven baselines. Table values read on the rendered page, as the tables are images in the PDF."
+    },
+    {
+      "quote": "The ablation study shows that ViT alongwith MiniLM produces the best qualitative results that is why we have selected this combination in proposed model.",
+      "where": "Section IV-D2, page 1820",
+      "note": "Table 4 gives Dino with MiniLM the best BLEU-1 of 0.5551 against 0.532 for the chosen ViT with MiniLM, and the text just above says for encoder, Dino, Deit and ViT produced better results respectively. The choice rests on the two cases in Figure 4. Table 4 and Figure 4 read on the rendered page."
+    },
+    {
+      "quote": "The ablation study in form of qualitative and quantitative results justified the usefulness of TrMRG in assisting the radiologist.",
+      "where": "Section V, page 1822",
+      "note": "Only BLEU, METEOR, ROUGE-L and CIDEr are measured. No radiologist reads the generated reports anywhere in the paper and no clinical-accuracy metric is reported."
+    },
+    {
+      "quote": "The model will be made publicly available.",
+      "where": "Section I, contribution 3, page 1815",
+      "note": "The only eight links in the PDF are the licence and seven reference links (aclanthology, openreview, proceedings.mlr.press). There is no author repository, weights or split to try."
+    },
+    {
+      "quote": "PE(p, 2i) = sin(p/100002i/d ) ... PE(p, 2i + 1) = sin(p/100002i/d )",
+      "where": "Equations (1) and (2), Section III-A, page 1818",
+      "note": "The two equations are printed identically; the standard sinusoidal encoding uses cosine for the odd index. Checked on the rendered page, so this is not an extraction artefact. Quote is the pdftotext form of the superscripts."
+    },
+    {
+      "quote": "Comparison of different Image Transformers",
+      "where": "Captions of Tables 2, 3 and 4, pages 1816, 1819 and 1820",
+      "note": "The same caption is used three times; Table 4 actually holds the twelve-row encoder and decoder ablation results, and the text calls them the qualitative outcomes of ablation study while the section they sit in is headed QUANTITATIVE RESULTS."
+    },
+    {
+      "quote": "DistilGPT-2 [11] is a popular compressed version of GPT-2.",
+      "where": "Section II-A, page 1815",
+      "note": "Reference [11] is DistilBERT, a distilled version of BERT, not DistilGPT-2. Its page range, pp. 673-680, is the same as reference [13]."
+    },
+    {
+      "quote": "Transformers were introduced in 2019 [7].",
+      "where": "Section II, page 1815",
+      "note": "Reference [7] is Vaswani et al., 2017, and the paper's own introduction says In 2017, researchers proposed Transformer."
+    },
+    {
+      "quote": "Table 1 shows an overview of literature review with respect to different methodologies their respective approaches.",
+      "where": "Section II-C, page 1817",
+      "source_url": "https://doi.org/10.3390/s22041429",
+      "source_quote": "The Cross Encoder-Decoder Transformer (CEDT) for injecting multiple-level encoder features into the decoding process.",
+      "note": "This survey of the field and Table 1 omit Lee et al., published 13 February 2022, a transformer encoder-decoder evaluated on the same IU X-Ray dataset ten months earlier. Listed for the new test, not as matching text."
+    }
+  ],
+  "looked_at": "Read all eleven pages of the PDF, with Figures 3, 4 and 5 and Tables 4 and 5 read on pages rendered at 140 to 170 dpi because the tables are images in the PDF. Recomputed 2404 + 500 + 300 against the stated 3203, compared the ViT plus MiniLM row of Table 4 with the Ours row of Table 5 (they agree), and counted where Ours ranks in each of the seven columns of Table 5. Checked equations (1) and (2) on a rendered crop. Searched 8 distinctive sentences with Crossref and Europe PMC full text: no matches, but Europe PMC covers open-access full text only and I had no general web index, so this is not proof the text is original. Looked up 12 references in Crossref and arXiv; all 12 exist. Checked Crossref update-to for a retraction: none. Compared the methodology and contribution sections side by side with the TrOCR preprint (arXiv 2109.10282), which the paper cites as [30] and names in contribution 1. Ran related-work searches in Crossref, Europe PMC and arXiv and read the abstracts of CvT2DistilGPT2 (arXiv 2201.09405) and Lee et al. (10.3390/s22041429). The paper gives no data or code link to try, so nothing could be downloaded; openi.nlm.nih.gov, which hosts the third-party IU X-Ray collection, answered 200. No web search engine was used.",
+  "agent": "claude-opus-5-5",
+  "date": "2027-01-01",
+  "picked": "chosen"
+}

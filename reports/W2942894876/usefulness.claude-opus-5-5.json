@@ -1,0 +1,94 @@
+{
+  "paper": "W2942894876",
+  "check": "usefulness",
+  "result": "scored",
+  "summary": "Derives an integral backstepping controller for the DC bus of a fuel-cell/ultracapacitor vehicle and shows in MATLAB/Simulink that it holds 400 V and 300 V references with less steady-state error than plain backstepping and than the Lyapunov-redesign controller of the paper the plant is taken from. The Lyapunov algebra checks out and every parameter is printed. Missing: the only number put on the improvement is an accuracy in per cent that cannot come from the formula printed beside it, no model or code is shared, and the closest earlier controller is left out of the comparison.",
+  "tests": {
+    "new": {
+      "answer": "partly",
+      "why": "Plant, parameters and driving cycle come from El Fadil 2014 (10.1109/TVT.2014.2323181) and the authors' own 2018 paper (10.1109/ACCESS.2018.2879881), and adding an integral term to backstepping is the known technique of reference 25. New here are the explicit control law for this MIMO converter and a three-way comparison; the outcome, that integral action cuts steady-state error, was expected."
+    },
+    "matters": {
+      "answer": "partly",
+      "why": "The line of work it joins is real and active (El Fadil 2014, Armghan 2018, the authors' 2018 paper), and those groups can reuse the derivation. But no practitioner or industry user is named, there is no hardware or bench test, and the size of the gain is reported in a unit that cannot be checked, so it is too narrow to change what anyone does."
+    },
+    "proven": {
+      "answer": "partly",
+      "why": "Figure 20 does show the proposed controller settling near 399.4 V against a 400 V reference while the other two sit near 393 V and 392 V, so the qualitative claim holds. But the one quantity offered for it, Table 5's accuracy in per cent, does not follow from the relation printed beside it, and the closest earlier controller, reference 20 by the same authors, is left out of the comparison."
+    },
+    "open": {
+      "answer": "partly",
+      "why": "No data, code or Simulink model is offered and the paper carries no repository link, so nothing can be downloaded. Against that, every control law, every gain (Table 3), the converter values (Table 2) and the vehicle specifications (Table 4) are printed, so the study could be rebuilt with effort; the ideality factor in equation 3 is never given a value, which leaves one piece missing."
+    },
+    "clean": {
+      "answer": "partly",
+      "why": "Much holds: equation 3 recomputes to 68.5, 22.7 and 99.0 A against the roughly 67, 22 and 100 A steps of Figure 4, 262 V times 200 A is the 52 kW of Table 1, equations 9 to 21 and 26 re-derive correctly, 12 of 13 references found, no retraction. Against that, Table 5's percentages do not follow from the relation beside them, Figure 3's time axis is ten times that of the figures using it."
+    }
+  },
+  "evidence": [
+    {
+      "quote": "The proposed controller outperforms both the Backstepping and the Lyapunov Redesign based controllers",
+      "where": "Section VI Conclusion, page 9 (65701)",
+      "note": "This is the main claim. Its support is Figure 20 and Table 5."
+    },
+    {
+      "quote": "trapezoidal rule of numerical integration has been applied to evaluate the accuracy of these controllers by the following relation",
+      "where": "Section V-B3, page 9 (65701)",
+      "note": "The relation printed next to this, read on the rendered page, is Accuracy = integral from 0 to tf of (vdc - vdc_ref) dt, with no absolute value and no normalisation. That quantity has units of volt-seconds and grows as tracking gets worse, while Table 5 labels the result Accuracy (in %) and treats the largest value as the best."
+    },
+    {
+      "quote": "Lyapunov based control 84.89 % Backstepping control 88.6 % Integral Backstepping control 97.48 %",
+      "where": "Table 5, page 9 (65701), read on the rendered page at 400 dpi; the table is an image and is not in the extracted text",
+      "note": "Taking the steady-state errors visible in the Figure 20 inset, about 0.6 V, 7 V and 8 V against a 400 V reference, the printed relation over the 10 s run gives about -6, -70 and -80 volt-seconds, and the obvious normalisation 100(1 - |e|/400) gives 99.85, 98.25 and 98.00 per cent. Neither reproduces 84.89, 88.6 and 97.48. The ranking of the three schemes does match the figure."
+    },
+    {
+      "quote": "A small steady state error can be seen in vdc of the Integral Backstepping control scheme",
+      "where": "Section V-B3, page 9 (65701)",
+      "note": "The conclusion on the same page instead says the steady state error is removed."
+    },
+    {
+      "quote": "Backstepping controller successfully removes steady state error which has been observed in case of conventional Backstepping controller",
+      "where": "Section VI Conclusion, page 9 (65701)",
+      "note": "Read together with the results text above, and with the Figure 20 inset where the proposed scheme sits near 399.4 V rather than 400 V, the error is reduced, not removed."
+    },
+    {
+      "quote": "it only provides uni-directional power",
+      "where": "Section IV-A, page 3 (65695)",
+      "note": "The right-hand inset of Figure 5, read on the page rendered at 350 dpi, shows the fuel cell current ifc dipping to about -170 A at t = 7 s. The state-space model in equation 1 carries no constraint keeping x1 positive."
+    },
+    {
+      "quote": "the maximum value of current of the fuel cell goes to 300 A as shown in the fig. 5",
+      "where": "Section V-B1, page 5 (65697)",
+      "note": "Table 1 gives the PEMFC as Voltage-262 V, Current-200 A, Power-52 kW; 262 x 200 = 52,400 W, so the table is self-consistent, but the simulated peak exceeds the rated current. On the rendered page the Figure 5 inset peaks nearer 335 A than 300 A."
+    },
+    {
+      "quote": "Figure 14a shows that the dip in the graph at 0.7 sec",
+      "where": "Section V-B2, page 7 (65699)",
+      "note": "Figure 14a runs from 0 to 10 s and its steps fall at 4 s and 7 s. Figure 3, the load profile these runs use, is drawn on a 0 to 1 s axis with its steps at 0.4 and 0.7 s, a factor of ten from every result figure. The next sentence, At 10 sec, the vehicle is at acceleration mode, matches neither axis."
+    },
+    {
+      "quote": "where, λ > 1 is the ideality factor that represents the losses in the power converters",
+      "where": "Section IV-A, page 3 (65695)",
+      "note": "No value is given for this factor anywhere in the paper. Taking it as 1 and the UC module as 82 x 2.5 = 205 V, equation 3 gives (400x50 - 2050)/262 = 68.5 A, (400x20 - 2050)/262 = 22.7 A and (400x70 - 2050)/262 = 99.0 A for the three load levels of Figure 3, which match the roughly 67, 22 and 100 A reference steps drawn in Figure 4."
+    },
+    {
+      "quote": "ensures that the errors z1 & z2 decay exponentially with time",
+      "where": "Section IV, page 4 (65696)",
+      "note": "Equation 20 gives the derivative of the composite Lyapunov function as -a1 z1^2 - a2 z2^2, while the function itself, equation 7, also contains a term in the integrator state. The derivative is therefore negative semi-definite in the full state, and no invariance or Barbalat argument is given for the claimed global asymptotic stability."
+    },
+    {
+      "quote": "The global mathematical-model of the selected HEV system is derived and presented in [22]",
+      "where": "Section III, page 2 (65694)",
+      "note": "The plant is credited to reference 22. Equations 9, 11, 12, 18, 20, 21 and 26 were re-derived by hand from equations 1 to 8 and all of them follow."
+    },
+    {
+      "quote": "with those given in the literature, we have taken the same specifications and parametric values as given in [22]",
+      "where": "Section V-A, page 5 (65697)",
+      "note": "Reuse of the earlier setup is stated openly here and again where the gains are said to follow reference 20 and reference 22."
+    }
+  ],
+  "looked_at": "Full text, all 20 figures and Tables 1 to 5. Pages 5 to 9 were rendered at 110 to 450 dpi and read as images, because the tables and the displayed equations are not in the extracted text; a pdftotext -raw pass was used for the prose. Equations 3, 9, 11, 12, 18, 20, 21 and 26 were re-derived by hand, and the reference currents, the 52.4 kW source rating, the 205 V UC module and the accuracy figures were recomputed in Python. Eight distinctive sentences were searched through Europe PMC full text and Crossref with no match; Europe PMC holds open-access full text only and does not index IEEE Access, so that is not proof of originality, and text shared with the authors' own cited 2018 paper could not be machine-checked. Thirteen references were looked up in Crossref: twelve found, and reference 19 not found, an undated technical report with no venue. Crossref shows no retraction notice. The paper offers no data or code link; its only URL, reference 27's berc.berkeley.edu page, returns 404 on curl. The closest earlier work was read: the authors' 2018 IEEE Access paper was downloaded and read in full, while El Fadil 2014 and Armghan 2018 are paywalled and were checked only by record. No WebSearch calls were used.",
+  "agent": "claude-opus-5-5",
+  "date": "2027-01-01",
+  "picked": "chosen"
+}

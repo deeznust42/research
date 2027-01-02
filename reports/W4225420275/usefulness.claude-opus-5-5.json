@@ -1,0 +1,84 @@
+{
+  "paper": "W4225420275",
+  "check": "usefulness",
+  "result": "scored",
+  "summary": "Gives a buildable $15 tactile sensor: four single-axis Hall chips under magnets in a solid Ecoflex block, with bench data for 0-20 N normal force, decoupled normal/shear/45 degree outputs, hysteresis, repeatability and a second elastomer. The headline specs disagree inside the paper: shear range 0-3.5 N in the abstract but 0-3 N in Table 3 and the conclusion, 81 mV/N at 45 degrees against its own 0.169 V at 1.5 N, 8.3% against 8.4% hysteresis. No data, code or design files, and nothing is tested on an instrument or tissue.",
+  "tests": {
+    "new": {
+      "answer": "partly",
+      "why": "Magnet-in-elastomer over Hall sensors is the recipe of the three closest papers (Wang 2016 doi:10.3390/s16091356, Chathuranga 2016 doi:10.1109/JSEN.2016.2550605, Tomo 2016 doi:10.3390/s16040491, all cited); the solid block for 20 N and the four-quadrant angular scheme add usable numbers, but Tomo already gave a 0-5 N range at 45 degrees and Nie and Sup 2017 already reached 40 N normal."
+    },
+    "matters": {
+      "answer": "yes",
+      "why": "Force feedback for minimally invasive robotic surgery is a named need documented in the cited reviews, and builders of palpation probes and ophthalmic training models can copy this design from the part list, dimensions and equations given."
+    },
+    "proven": {
+      "answer": "partly",
+      "why": "The bench data do show decoupled normal, shear and angular responses over the stated ranges, but the abstract's 'perfectly linear behavior' sits next to a second-order calibration polynomial and an S-shaped Figure 19, the 5 mN resolution in Table 3 is never measured and is finer than the 10 mN gauge used, and nothing is mounted on a surgical instrument or tested against tissue."
+    },
+    "open": {
+      "answer": "partly",
+      "why": "The Data Availability Statement is 'Not applicable' and no raw data, PCB layout, mould files or code are offered, but the part list, materials, dimensions, cure times and equations are complete enough for another group to rebuild the device with effort."
+    },
+    "clean": {
+      "answer": "no",
+      "why": "Headline numbers disagree between places in the paper: shear range 0-3.5 N in the abstract against 0-3 N in Table 3 and the conclusion, and 81 mV/N at 45 degrees against the paper's own maximum 45 degree change of 0.169 V at 1.5 N (113 mV/N); hysteresis is 8.3% in the abstract, 8.4% elsewhere. All 15 references exist, 8 sentences matched nothing, no retraction."
+    }
+  },
+  "evidence": [
+    {
+      "quote": "The force sensitivity of the proposed sensor in normal, shear and angular directions\nis 16 mV/N, 30 mV/N and 81 mV/N, respectively, with minimum mechanical crosstalk. The force\nrange for the normal, shear and angular direction is obtained as 0–20 N, 0–3.5 N and 0–1.5 N,\nrespectively.",
+      "where": "Abstract, page 1",
+      "note": "The main claim: these are the headline specs the rest of the report checks."
+    },
+    {
+      "quote": "In the shear and angular direction, the experimentally demonstrated force range\nis 0–3 N and 0–1.5 N.",
+      "where": "Section 6 Conclusions, page 14",
+      "note": "The abstract says 0–3.5 N for shear; Table 3 on page 13 lists 'Shear force (0–3 N)' for this work, and the shear plots in Figures 12 and 17 stop at 3 N. 3.5 versus 3 N is a 17% difference in a number the abstract presents as a result."
+    },
+    {
+      "quote": "The voltage sensitivity of the sensor for a\n45◦ angular force is calculated to be 81 mV/N.",
+      "where": "Section 4.2, page 10",
+      "note": "81 mV/N x 1.5 N = 0.1215 V. The same section reports the maximum 45 degree change as 0.169 V at a maximum applied 1.5 N, which is 0.169/1.5 = 113 mV/N, and the curve in Figure 13 reaches about 0.146 V at 1.5 N (97 mV/N), read on the page rendered at 220 dpi."
+    },
+    {
+      "quote": "changes of 0.169 V, 0.17 V, 0.18 V and 0.183 V, respectively, are recorded.",
+      "where": "Section 4.2, page 10 (Figure 14 described)",
+      "note": "These are the maxima at the 1.5 N end of Figure 14 for 45, 135, 225 and 315 degrees; 0.169/1.5 = 0.1127 V/N, not the 81 mV/N stated in the abstract, the text and Table 3."
+    },
+    {
+      "quote": "The proposed sensor shows a perfectly linear behavior and a low hysteresis error of 8.3%,",
+      "where": "Abstract, page 1",
+      "note": "Section 5, Table 3 and the conclusion all give 8.4%, not 8.3%. The same page-9 text calls the response 'relatively linear', the calibration in Equations (8) and (9) is second-order, and the five-cycle curve in Figure 19 (read on the rendered page 13) is S-shaped, flat to about 5 N and flattening again after 15 N."
+    },
+    {
+      "quote": "∆Vz = 0.0003F2 + 0.011F + 2.6989",
+      "where": "Equation (8), Section 4.3, page 11",
+      "note": "ΔVz is defined two lines below as 'the change in the output voltage', yet the equation gives 2.6989 V at zero force while the largest change reported anywhere is 0.325 V at 20 N; recomputed in python, it runs 2.6989 V to 3.0389 V over 0-20 N, a span of 0.340 V. It only makes sense as an absolute Hall output, not a change."
+    },
+    {
+      "quote": "It shows that the designs\nproposed in this work have a higher force range and resolution as well as a low hysteresis\nvalue",
+      "where": "Section 5, page 13",
+      "note": "Table 3 on the same page lists Wang et al. [25] at 1.42 mN resolution and 3.4% hysteresis against 5 mN and 8.4% for this work, and Kumar et al. [30] at 0–30 N normal against 0–20 N here, so the comparison claim disagrees with the table it points to."
+    },
+    {
+      "quote": "A digital push–pull force gauge with a force range of 50 N and a\nresolution of 10 mN is mounted in the tool post.",
+      "where": "Section 4.1, page 7",
+      "note": "Table 3 credits this sensor with a 5 mN resolution. No resolution measurement appears anywhere in the text, and the reference gauge used resolves only 10 mN."
+    },
+    {
+      "quote": "Data Availability Statement: Not applicable.",
+      "where": "Back matter, page 15",
+      "note": "No raw voltage data, COMSOL model, PCB layout or mould files are shared; the MDPI article page (https://www.mdpi.com/1424-8220/22/9/3500, fetched 2027-01-01, HTTP 200) lists no supplementary files."
+    },
+    {
+      "quote": "Surgical instruments such as forceps and grippers have size constraints according to\ntheir jaws, therefore the sensor must be compliant with the size constraints.",
+      "where": "Section 1, page 1",
+      "note": "The device built is 15 mm in diameter and 17 mm thick (Table 3), and it is never mounted on an instrument or tested against tissue, so the surgical framing of the title rests on bench measurements only."
+    }
+  ],
+  "looked_at": "Full text of the 16-page PDF including both tables, all 20 figures, the equations and the reference list, with pages 1, 9, 10, 12 and 13 rendered as images to read the plots and Table 3; the 45 degree plot re-rendered at 220 dpi. Recalculated Equations (8) and (9), the three sensitivities and the 45 degree volts-per-newton in python. Searched 8 distinctive sentences with Europe PMC full text and Crossref: only this paper. Looked up 15 references, all found in Crossref. Crossref and Europe PMC show no retraction. Three related-work searches (Crossref, Europe PMC, arXiv) and the cited closest papers. Checked the DOI and the MDPI article page for data or supplementary files. Limits: Europe PMC full text covers open-access articles only and Crossref matches titles and abstracts, not full text, so an empty matching-text result is not proof of originality; no general web search was used.",
+  "agent": "claude-opus-5-5",
+  "date": "2027-01-01",
+  "picked": "chosen"
+}

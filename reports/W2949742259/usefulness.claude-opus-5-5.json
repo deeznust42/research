@@ -1,0 +1,115 @@
+{
+  "paper": "W2949742259",
+  "check": "usefulness",
+  "result": "scored",
+  "summary": "Gives invariant linearizability criteria for systems of two second-order PDEs and ODEs that come from a scalar complex ODE, by splitting Lie's conditions into real and imaginary parts, with worked examples and closed-form solutions. Both theorems are stated as necessary and sufficient, but each proof argues only the sufficient direction from an assumed analytic structure. Five displayed formulas in the examples do not hold: a linearizing transformation with its fractions the wrong way up, one that contradicts its own linear system, and a claimed solution that does not satisfy its equation.",
+  "tests": {
+    "new": {
+      "answer": "yes",
+      "why": "The closest earlier papers give nothing like it: Mahomed and Qadir's geometric criteria (Nonlinear Dynamics 48 (2007) 417; J. Nonlin. Math. Phys. 16 (2009) 1) reach only ODE systems with a 15-dimensional algebra, Wafo Soh and Mahomed (Int. J. Nonlinear Mech. 36 (2001) 671) only ODE systems, and the authors' 2009 complex symmetry paper treated symmetries, not linearization."
+    },
+    "matters": {
+      "answer": "yes",
+      "why": "Researchers doing symmetry analysis of differential equations are the named users, and the literature shows the gap the paper fills, since the geometric method reaches only maximally symmetric systems while less symmetric linearizable systems are known to exist, and the method yields closed-form solutions of coupled systems the paper says are hard to get otherwise."
+    },
+    "proven": {
+      "answer": "partly",
+      "why": "The construction works and the criteria do follow from splitting Lie's conditions, but Theorems 1 and 3 are stated as 'if and only if' and 'necessary and sufficient' while each proof starts by assuming the very thing the converse needs (an analytic structure, or the existence of the complex coefficient functions) and argues only that such a system is linearizable."
+    },
+    "open": {
+      "answer": "na",
+      "why": "The paper is theorems and worked examples, with no data, code or materials to share; the full text itself is free on arXiv."
+    },
+    "clean": {
+      "answer": "partly",
+      "why": "Twelve references were looked up and all exist, eight sentences were searched with no match and there is no retraction, but five displayed formulas in the worked examples are wrong, including a transformation that contradicts the linear system it is said to produce and an expression presented as a solution that does not satisfy its equation; the theorems and their conditions are not affected."
+    }
+  },
+  "evidence": [
+    {
+      "quote": "Here complex methods for a scalar ordinary dif-\nferential equation are used for linearizing systems of two second-order ordinary and partial\ndifferential equations, which can use the power of the geometric method for writing the solu-\ntions.",
+      "where": "Abstract, page 1",
+      "note": "The main claim: complex methods give linearization criteria and solutions for systems of two ODEs and PDEs."
+    },
+    {
+      "quote": "is complex-linearizable if and only if the functions, w1 and w2 , are at most cubic in h and l,",
+      "where": "Theorem 1, page 4",
+      "note": "Stated as an equivalence."
+    },
+    {
+      "quote": "Proof. We firstly assume an analytic structure on the manifold and that there exists a",
+      "where": "Proof of Theorem 1, page 5",
+      "note": "The proof assumes the system comes from a complex ODE, which is what the 'only if' direction would have to establish; it then shows only that such a system is linearizable."
+    },
+    {
+      "quote": "Theorem 3. The necessary and sufficient condition for a system of two second-order ODEs",
+      "where": "Theorem 3, page 10",
+      "note": "Its proof begins 'Suppose that there exists complex functions,' and ends 'Hence the system of ODEs (38) can be solved by complex linearization', so again only the sufficient direction is argued."
+    },
+    {
+      "quote": "which satisfy all the conditions of Theorem 2. Therefore (18) leads to the linearizing trans-\nformation,",
+      "where": "Section 3, Example 1, page 7",
+      "note": "The transformation (19) printed after this line has F and G with the fractions the wrong way up: it reads F = (x^2-y^2)/2 - (f^2+g^2)/(xf+yg), G = xy - (f^2+g^2)/(yf-xg), while the complex map U = z^2/2 - z/u it comes from gives (xf+yg)/(f^2+g^2) and (yf-xg)/(f^2+g^2). Checked in Python on the exact solution u = 2(z-a)/(z^2-2az-2b) of the corresponding complex equation at z = 0.4+0.25i with a = 0.5+0.3i, b = -1.2+0.8i: F+iG must equal aZ+b = 5.1465-3.4195i; the printed form gives 0.2449-0.1841i, the other way up gives 5.1465-3.4195i. The printed form also fails the scaling of the equation. Read on the rendered page 7."
+    },
+    {
+      "quote": "and it reduces system (43) into the linear system of ODEs",
+      "where": "Section 4, Example 1, page 11",
+      "note": "The transformation (44) printed just above reads chi = x/(x^2+f^2), but (46) defines w1 = w1(1/chi), which needs chi = 1/x, and x is the real independent variable here. Taking w1 = w2 = 0 in (43) gives uu'' = u'^2, whose solutions are u = exp(ax+b), so Upsilon + i zeta = (1/x)log u = a + b/x is linear in 1/x, confirming chi = 1/x. Read on the rendered page 11."
+    },
+    {
+      "quote": "g ′′ = 2f ′g ′ − xg ′ ,",
+      "where": "Equation (61), page 13",
+      "note": "Putting w1 = 1, w2 = 0 in the system (54) gives g'' = 2(f'-x)g' = 2f'g' - 2xg', and the general solution (62) stated right below satisfies that, not the printed line: at x = 0.6 with a = 0.3+0.7i, b = 2.1-1.3i, g'' = 0.25123, 2f'g' - 2xg' = 0.25123, 2f'g' - xg' = 0.44920."
+    },
+    {
+      "quote": "g = α2 − arctan",
+      "where": "Equation (62), page 13",
+      "note": "The fraction printed under the arctan is beta2/(beta2 - x); the imaginary part of (60) is arctan(beta2/(beta1 - x)). With the same numbers, Im u = 1.41409, which the beta1 form gives exactly and the printed beta2 form misses (0.09995). The same line prints - ln 2 where (60) has + ln 2."
+    },
+    {
+      "quote": "the solution of (56) is",
+      "where": "Section 4, Example 3, page 13",
+      "note": "Equation (64) printed below it, u = x^2/2 + sqrt((b-x)/(2a)), does not satisfy (56) with w = 1/(2u-x^2): at x = 0.7, a = 0.4+0.2i, b = 3.0-0.5i the left side is 0.9271-0.0065i and the right side 1.0365+0.0033i. Writing v = u - x^2/2 the equation is v'' = v'^2/(2v), whose solutions are v = (Cx+D)^2/4; that form checks out numerically to 9 decimal places. The R(x) and theta(x) of (65) are built on (64), and theta is printed as a bare ratio where an arctan is needed."
+    },
+    {
+      "quote": "Chandrasekar VK, Senthilvelan M and Lakshmanan M, A nonlinear oscillator with unusual\n     dynamical properties, Phys. Rev. E 72 (2006) 066203.",
+      "where": "Reference [8], page 15",
+      "note": "The paper at that volume and article number exists but is titled 'Unusual Lienard-type nonlinear oscillator' and is dated 2005.",
+      "source_url": "https://api.crossref.org/works/10.1103/PhysRevE.72.066203",
+      "source_quote": "Unusual Liénard-type nonlinear oscillator | ['Physical Review E'] | 2005"
+    },
+    {
+      "quote": "Feroze T, Mahomed F M and Qadir A, The connection between symmetries of geodesic equa-\n     tions and the underlying manifold, Nonlinear Dynamics, 45 (2005) 65.",
+      "where": "Reference [13], page 15",
+      "note": "It exists in Nonlinear Dynamics 45 at page 65, under the title 'The Connection Between Isometries and Symmetries of Geodesic Equations of the Underlying Spaces' and dated 2006.",
+      "source_url": "https://api.crossref.org/works/10.1007/s11071-006-0729-y",
+      "source_quote": "The Connection Between Isometries and Symmetries of Geodesic Equations of the Underlying Spaces | ['Nonlinear Dynamics'] | 2006"
+    },
+    {
+      "quote": "However, it only applies to the class of maximum\nsymmetry and it is known that some less symmetric systems of ODEs are also linearizable\n[39]. A method that retains the power of geometry, but applies to the less symmetric cases\nis needed.",
+      "where": "Section 5, page 14",
+      "note": "The gap this paper is aimed at, with the earlier paper that documents it."
+    },
+    {
+      "quote": "which would have been difficult to obtain by other means.",
+      "where": "Section 4, Example 2, page 12",
+      "note": "Said of the closed-form solution (53) of the coupled modified Emden system, which I checked: the real and imaginary parts of u = 2(x-a)/(x^2-2ax-2b) match (53) term for term."
+    },
+    {
+      "quote": "It seems that, when the\nC-REs are preserved, we obtain linearizing transformations and when they are not preserved\nwe are not able to linearize the system.",
+      "where": "Section 5, page 14",
+      "note": "The paper is open that the ODE case rests on an observation rather than a proof."
+    },
+    {
+      "quote": "Use of Complex Lie Symmetries for Linearization of Systems of",
+      "where": "Title of the other arXiv paper found in the same folder",
+      "note": "The four conditions of Theorem 1 and part of Section 3 appear word for word in the authors' earlier arXiv preprints 0711.4914 and 0711.4921; the arXiv note on the latter says this paper is the two of them combined, so the shared text is the authors' own earlier version of this work. Longest shared prose run outside equations and the reference list is eleven words.",
+      "source_url": "https://arxiv.org/abs/0711.4921",
+      "source_quote": "This paper along with its first part ODE-I were combined in a single research paper \"Linearizability criteria for systems of two second-order differential equations by complex methods\" which has been published in Nonlinear Dynamics."
+    }
+  ],
+  "looked_at": "Full text of the 17-page arXiv v3 that matches the published article, every theorem, example and reference; pages 7, 11 and 13 rendered as images to rule out PDF garbling; four example results recalculated in Python against exact solutions; three related-work searches; eight distinctive sentences searched in Europe PMC full text and Crossref, which cover open-access full text only, so no hit there is not proof a passage is original; twelve references looked up in Crossref, all found; a Crossref retraction check; the DOI and arXiv links tried with curl. The paper has no data or code links to try. WebSearch was not used.",
+  "agent": "claude-opus-5-5",
+  "date": "2027-01-01",
+  "picked": "chosen"
+}

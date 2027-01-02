@@ -1,0 +1,119 @@
+{
+  "paper": "W3199939781",
+  "check": "usefulness",
+  "result": "scored",
+  "summary": "Gives the first engine dataset for Azolla pinnata biodiesel: 17 Box-Behnken runs on a variable-compression CI engine, five regression models and a desirability optimum (81.2% load, CR 17.5, B10), all printed in an open-access paper, and the fit statistics reproduce. But the data do not hold together: two runs report more CO2 per kWh than the fuel burned can contain, BTE and BSFC imply fuel heating values from 31.5 to 54.2 MJ/kg, and the validation error repeated in the conclusions is ten times what Table 9's own numbers give.",
+  "tests": {
+    "new": {
+      "answer": "partly",
+      "why": "Sharma 2021 (10.1115/1.4052237) and Billa et al. 2020 (10.1080/15567036.2019.1704312) already apply Box-Behnken MORSM with desirability to a biodiesel CI engine, Murugapoopathi 2020 (10.1007/s00231-020-02961-3) does RSM on a variable-compression engine, and Subramaniam et al. 2020 already ran algal blends; only the Azolla pinnata feedstock is new, and I found no earlier engine study on it."
+    },
+    "matters": {
+      "answer": "partly",
+      "why": "Engine researchers working on third-generation feedstocks can use the Azolla pinnata fuel properties and blend data, but the result is a desirability optimum for one single-cylinder bench engine, and the stated motivation is Sustainable Development Goal 7 in general, which names no group that would act differently."
+    },
+    "proven": {
+      "answer": "partly",
+      "why": "R, R2, MAPD, RMSE and NSE recomputed from Table 7 match Table 8 to the last digit, so the models do fit the data they were fitted to, but these are in-sample fits of ten-term models to seventeen runs with no hold-out, and the claimed dependability and robustness rest on one unreplicated confirmation run."
+    },
+    "open": {
+      "answer": "partly",
+      "why": "Nothing is deposited and the Data Availability Statement is 'Not applicable', so there is no link to try; the full design matrix, every observed and predicted value and all five equations are printed in the open-access article, so the modelling can be rebuilt, and I did rebuild it, though one of the five equations does not reproduce its own table."
+    },
+    "clean": {
+      "answer": "no",
+      "why": "Two runs report more CO2 per kWh than the fuel burned could contain, BTE and BSFC imply heating values of 31.5 to 54.2 MJ/kg against Table 2's 41.14 to 43.62, and the 7.29% validation error repeated in the conclusions is 0.72% by Table 9's own numbers. Ten references were looked up and all exist, there is no retraction, and eight sentences were searched with no match."
+    }
+  },
+  "evidence": [
+    {
+      "quote": "The proposed MORSM-based technique's dependability and robustness validate the experimental methods.",
+      "where": "Abstract, page 1",
+      "note": "The main claim. It rests on in-sample fit statistics for five models built from 17 runs, plus one unreplicated confirmation run at the optimum."
+    },
+    {
+      "quote": "26.33              252.10                955.36",
+      "where": "Table 3, run 9, page 6",
+      "note": "BSFC 252.10 g/kWh with CO2 955.36 g/kWh is 3.79 g CO2 per g of fuel. Complete combustion of pure carbon gives 44/12 = 3.667 g CO2 per g, so no fuel can reach 3.79. Run 10 (253.40 g/kWh, 993.24 g/kWh) gives 3.92. The other 15 runs fall between 2.82 and 3.16, which is consistent."
+    },
+    {
+      "quote": "26.42              253.40                993.24",
+      "where": "Table 3, run 10, page 6",
+      "note": "993.24 / 253.40 = 3.920 g CO2 per g of fuel, against a ceiling of 3.667 for pure carbon. 253.40 x 44/12 = 929.1 g, so 64 g/kWh more CO2 is reported than the carbon supplied allows."
+    },
+    {
+      "quote": "25.99              437.40            1341.93",
+      "where": "Table 3, run 13, page 6",
+      "note": "BTE = 3600 / (BSFC x LCV). Run 13 (25.99%, 437.40 g/kWh) implies LCV = 3600/(0.2599 x 437.40) = 31.7 MJ/kg; run 9 (26.33%, 252.10 g/kWh) implies 54.2 MJ/kg. Table 2 gives 41.14 MJ/kg for the biodiesel and 43.62 for diesel, so blend values span only 42.4 to 43.4. Across all 17 runs the implied LCV ranges 31.5 to 54.2 MJ/kg."
+    },
+    {
+      "quote": "LCV                          MJ/kg                  43.62                 41.14",
+      "where": "Table 2, page 5",
+      "note": "The heating values that fix the BTE/BSFC relation. Blend LCVs span only 42.38 to 43.37 MJ/kg, yet at 62.5% load BTE is flat at 25.33-26.42% while BSFC spans 252.10-438.00 g/kWh, a 74% spread the fuel cannot account for."
+    },
+    {
+      "quote": "%Error            7.29%      1.6%          1.96%         4.19%        2.03%",
+      "where": "Table 9, page 19",
+      "note": "Table 9 gives predicted BTE 30.14% and experimental 30.36%. |30.14 - 30.36| / 30.36 = 0.72%, not 7.29%. The other four errors check out: BSFC 4.91/302.45 = 1.62%, CO2 20.26/1051.25 = 1.93%, PM 0.018/0.411 = 4.38%, NOx 25.65/1287.4 = 1.99%. Read on the rendered page as well as in the text."
+    },
+    {
+      "quote": "The predictions were all within 7.29% of the experimental findings.",
+      "where": "Section 5 Conclusions, page 20",
+      "note": "The 7.29% figure from Table 9 is carried into Section 4.2 and the conclusions as the validation bound. By Table 9's own numbers the largest error is 4.38% (PM) and the BTE error is 0.72%."
+    },
+    {
+      "quote": "Z2                    0.4987                <0.0001                8240.282                0.0010",
+      "where": "Table 5, row Z2, page 8",
+      "note": "An F-value below 1 cannot give p < 0.0001; in the same column 1.86 is paired with p = 0.0054 and 0.8640 with p = 0.0305, so the ordering is impossible. The column headed F-Value holds sums of squares: from Table 7 I get SS_model = 338.05 for BTE (listed 338.01), 118,682 for BSFC (118,697.6), 837,689 for CO2 (8.377 x 10^5), 0.1206 for PM (0.122003) and 5.15 x 10^6 for NOx (5.116 x 10^6). Read on the rendered page."
+    },
+    {
+      "quote": "PM = −9.97587 + 0.0057L + 1.148CR + 0.000244BR - 0.0000149L × CR",
+      "where": "Equation (8), Section 2.5.1, page 7",
+      "note": "Evaluated as printed (checked against the rendered page, not only the extracted text), Equation (8) returns negative PM at 11 of the 13 distinct design points: -0.340 g/kWh at the centre point 62.5/17.5/30 where Table 7 reports 0.35, and -0.66 g/kWh at the reported optimum 81.2/17.5/10 where Table 9 reports 0.429. Equations (6) and (7) reproduce their Table 7 predictions to within 0.5%."
+    },
+    {
+      "quote": "Theil’s U1         0.0042            0.014           0.0073            0.022           0.019",
+      "where": "Table 8, page 11",
+      "note": "Computing Equation (14), the U2 definition, from Table 7 gives 0.0042, 0.0140, 0.0074, 0.0231 and 0.0191, which is this U1 row. Equation (13) gives 0.0083, 0.0281, 0.0147, 0.0459 and 0.0383, matching neither row, so the U2 row quoted in the abstract as 0.0449 to 0.1804 cannot be reproduced from Table 7 by either printed equation."
+    },
+    {
+      "quote": "The results show Theil’s uncertainty for the model’s predictive...capability (Theil’s U2) to be between 0.0449 and 0.1804.",
+      "where": "Abstract, page 1",
+      "note": "This headline range is the Table 8 row labelled U2, the row that neither Equation (13) nor Equation (14) reproduces from Table 7."
+    },
+    {
+      "quote": "B30 (30% algal biodiesel + 80%",
+      "where": "Section 2.3, page 5",
+      "note": "30% + 80% = 110%. B10 and B50 on the same line add to 100%, so this is a secondary slip, listed for completeness rather than as a reason for the answer."
+    },
+    {
+      "quote": "The observed and model-predicted values of NOx , H.C., and C.O. emissions are listed in Table 7.",
+      "where": "Section 3.1.2, page 12",
+      "note": "Table 7 lists BTE, BSFC, CO2, PM and NOx. HC and CO are not measured or reported anywhere in the paper."
+    },
+    {
+      "quote": "the use of intelligent optimization techniques like multi-objective",
+      "where": "Section 1, page 3",
+      "note": "The novelty claim, continuing 'has not been well studied in the literature'. References [18], [19], [26], [28], [30] and [41] in this paper are RSM or MORSM optimisations of biodiesel CI engines, including two by the first author."
+    },
+    {
+      "quote": "Data Availability Statement: Not applicable.",
+      "where": "Back matter, page 20",
+      "note": "The only statement about data. No repository, no supplementary file and no code link appears anywhere in the paper; the MDPI article page returned HTTP 403 to my client, so I could not check for supplementary files there."
+    },
+    {
+      "quote": "Kashyap et al. [41] and Sharma [18] also present similar trends for BTE",
+      "where": "Section 3.2.1, page 13",
+      "note": "For the new test: the paper reports each of its trends as matching earlier work, here and for BSFC (Uslu et al. [28], Kataria et al. [43]), PM (Sharma [21], Billa et al. [30]) and NOx (Kataria et al. [43], Dubey et al. [45])."
+    },
+    {
+      "quote": "The United Nations General Assembly (UNGA) created the Sustainable Develop-",
+      "where": "Section 1, page 1",
+      "note": "For the matters test: the stated motivation is Sustainable Development Goal 7 in general. No industry, practitioner group or named user of the result appears in the paper."
+    }
+  ],
+  "looked_at": "Full text of the 22-page PDF including all nine tables, the reference list and the back matter, with pages 7, 8 and 19 rendered and read as images to confirm Tables 4, 5, 6 and 9 and Equations (8) to (12) were not garbled by text extraction. Recomputed in Python: a carbon balance on all 17 runs of Table 3; BTE from BSFC and the Table 2 heating values for all 17 runs; R, R2, MAPD, RMSE, NSE and both Theil indices from Table 7 against Table 8; ANOVA sums of squares against the F-Value columns of Tables 5 and 6; all five regression equations at all 13 distinct design points and at the reported optimum; the five percentage errors in Table 9; and the combined desirability in Figure 12 (0.77 from the five individual bars). Eight distinctive sentences searched as exact phrases in Europe PMC full text and in Crossref titles and abstracts: no match. Europe PMC holds open-access full text only and Crossref does not index full text, so this is not proof the passages are original. Ten references looked up in Crossref, all ten found. Crossref retraction check on the DOI: no notice. Four closest earlier papers checked and their records read. The MDPI article page and PDF URL both returned HTTP 403 to my client, so the publisher page and any supplementary material could not be opened; the PDF itself was already in hand. No web search was used.",
+  "agent": "claude-opus-5-5",
+  "date": "2027-01-01",
+  "picked": "chosen"
+}

@@ -1,0 +1,93 @@
+{
+  "paper": "W3166156627",
+  "check": "usefulness",
+  "result": "scored",
+  "summary": "Gives a day-ahead load and price forecaster for ISO New England that stacks EEMD, Kalman smoothing, a BiLSTM encoder-decoder and the interpretable multi-head attention of the Temporal Fusion Transformer, with seasonal error tables against five deep-learning baselines. Every component comes from earlier work, no code or prepared data is released, and errors are given only on normalized data. The summer load MAE in Figure 10 is larger than the summer RMSE in Table 2 for the same model and season, and the stated overall averages do not follow from either.",
+  "tests": {
+    "new": {
+      "answer": "partly",
+      "why": "Each part is earlier work, and the closest earlier papers cover both halves: Lim et al. 2019 (arXiv:1912.09363), whose interpretable multi-head attention and three interpretability use cases are taken over here; Zhou et al. 2019 (EEMD with LSTM for price); and Bedi and Toshniwal 2018 (EMD with deep learning for demand). What is added is the assembly and the attention read-out on one market."
+    },
+    "matters": {
+      "answer": "partly",
+      "why": "Market bidders, load-serving entities and demand-response programs are named, and the cited figure of $300,000 a year per 1% of load error shows the need, but every error is reported on normalized data with no MW or $/MWh value and no released model, so the result is too narrow for those groups to act on."
+    },
+    "proven": {
+      "answer": "partly",
+      "why": "Taken as given, both tables put the proposed model below the five baselines in every season for load and price, but it is a single run against self-built deep-learning baselines with no classical or naive benchmark and no significance test, and claims such as identical hyperparameters confirming generalization reach past what is shown."
+    },
+    "open": {
+      "answer": "partly",
+      "why": "The ISO New England data page cited as reference [50] still answers (HTTP 200 on 2027-01-01), but no code, no prepared dataset and no learning rate, batch size, EEMD noise setting, CatBoost setting or split dates are given, so a rebuild would take real work."
+    },
+    "clean": {
+      "answer": "no",
+      "why": "Figure 10 puts the summer load MAE of the proposed model at about 0.042 while Table 2 puts its summer RMSE at 0.0262, and mean absolute error cannot exceed root mean square error on the same errors; the same gap appears for four of the five baselines in that season."
+    }
+  },
+  "evidence": [
+    {
+      "quote": "The proposed method produces considerably accurate results in comparison to existing benchmarks.",
+      "where": "Abstract, page 1",
+      "note": "The main claim. Support is Tables 2 and 3 and Figures 10 and 13: four seasons, two targets, five deep-learning baselines, one run each."
+    },
+    {
+      "quote": "The average MAE score of 24-hours system load forecasting with respect to various seasons resulted by the MHSA-S2S model and other five existing DL methods.",
+      "where": "Figure 10 caption, page 11",
+      "note": "Bar heights measured on the page rendered at 400 dpi, calibrated on the 0.00 and 0.10 axis lines. Summer: MHSA-S2S 0.042, Stacked BiLSTM 0.046, Stacked BiGRU 0.055, TCN 0.064, Ensemble Network 0.064, Standard S2S 0.054."
+    },
+    {
+      "quote": "Average RMSE score of various seasons resulted by MHSA-S2S and other five existing DL-based methods for ISO New England day-ahead system load forecast.",
+      "where": "Table 2 caption, page 11",
+      "note": "Summer row, read on the rendered page: MHSA-S2S 0.0262, w/o EEMD 0.0299, Stacked BiLSTM 0.0484, Stacked BiGRU 0.0535, Ensemble Network 0.0623, TCN 0.0565, Standard S2S 0.0420. MAE is at most RMSE on the same errors, so 0.042 > 0.0262 (MHSA-S2S), 0.055 > 0.0535, 0.064 > 0.0565, 0.064 > 0.0623 and 0.054 > 0.0420 cannot all be the same season. Table 2 also makes Fall the worst season (0.0529) while Figure 10 makes Summer the worst."
+    },
+    {
+      "quote": "The model produces the average MAE score of 0.0233 and average RMSE score of 0.0322 on overall out-of-sample data.",
+      "where": "Section IV-E-1, page 10",
+      "note": "The four seasonal RMSE values in Table 2 average (0.0262 + 0.0529 + 0.0359 + 0.0263) / 4 = 0.0353, and a pooled RMSE over the same four quarters is at least that average, not 0.0322. The four seasonal MAE bars in Figure 10 average (0.021 + 0.042 + 0.029 + 0.021) / 4 = 0.028, not 0.0233."
+    },
+    {
+      "quote": "Signal processing techniques like EEMD and Kalman smoothing proved to be notable factors for further improving the model accuracy.",
+      "where": "Section IV-E-1, page 10",
+      "note": "Table 2's own ablation column goes the other way in Fall: MHSA-S2S 0.0529 against MHSA-S2S w/o EEMD 0.0526, and in Winter the gap is 0.0359 against 0.0365. Table 3 (price) has no ablation column at all, and Kalman smoothing is never removed on its own."
+    },
+    {
+      "quote": "The hyperparameter settings are identical for both system load and LMP forecasting tasks which confirms the better generalization ability of the proposed model to handle different sorts of datasets.",
+      "where": "Section IV-C, page 9",
+      "note": "Two series from the same market over overlapping years, each with its own trained model, cannot confirm generalization to different sorts of datasets."
+    },
+    {
+      "quote": "We barrow the same approach used as in [45].",
+      "where": "Section III-C-3, page 8",
+      "note": "The interpretable multi-head attention of equations 10 and 11, and the three interpretability scenarios of Section V, follow reference [45] (Lim et al., Temporal Fusion Transformers). The paper credits it here and again in Section V.",
+      "source_url": "https://arxiv.org/abs/1912.09363",
+      "source_quote": "showcase three practical interpretability use-cases of TFT"
+    },
+    {
+      "quote": "We believe that this is the first study which is solely focused on model interpretability relating to electricity load and price forecasting problem.",
+      "where": "Section V, page 12",
+      "note": "A priority claim with no survey behind it; reference [45], published earlier, already demonstrates the same three interpretability use cases and includes an electricity dataset."
+    },
+    {
+      "quote": "The proposed MHSA-S2S method is evaluated on a testing dataset for the year 2019.",
+      "where": "Section IV-E-1, page 10",
+      "note": "The out-of-sample windows listed in Table 2 run Mar2019-May2019, Jun2019-Aug2019, Sep2019-Nov2019 and Dec2019-Feb2020, that is March 2019 to February 2020."
+    },
+    {
+      "quote": "Set of input features for system load and locational marginal price target variables.",
+      "where": "Table 1 caption, page 9",
+      "note": "The system load row lists Dry bulb, Hour, Previous day average load, Load_t, Load_t-24, Load_t-168 and Load IMF's, with no dew point and no time index, yet Table 4 reports attention weights for the load model on Dry Bulb, Dew Point, Hour, Time Index and the target's previous time step value."
+    },
+    {
+      "quote": "T. Hong, \"Crystal ball lessons in predictive analytics,\" EnergyBiz Mag., vol. 12, no. 2, pp. 35-37, 2015.",
+      "where": "Reference [2], page 14",
+      "note": "The only one of fourteen references looked up that could not be matched; it is a trade magazine column, which is normally not indexed. The other thirteen, including [1], [3], [5], [12], [18], [22], [29], [37], [41], [42], [46] and [52], were found with matching title, venue and year.",
+      "source_url": "https://api.crossref.org/works?query.bibliographic=Crystal+ball+lessons+in+predictive+analytics+EnergyBiz",
+      "source_quote": "No match found"
+    }
+  ],
+  "looked_at": "Full text of the PDF including all equations, both results tables and the reference list, with pages 9, 11 and 12 rendered at 350-400 dpi and read as images because the tables are not in the text layer; Figure 10 and Figure 13 bar heights measured in pixels against the axis. Recalculated the seasonal means and the pooled RMSE bound in Python and compared abstract, text, Tables 1-4 and Figures 10-13 against each other. Nine distinctive sentences searched with Crossref and Europe PMC full text, no matching text found; Europe PMC holds open-access full text only, so that is not proof of originality, and Crossref searches titles and abstracts only. Fourteen references looked up in Crossref, thirteen found. Checked Crossref for a retraction notice: none. Tried the data and event links in references [50], [51] and the arXiv links with curl: ISO New England 200, arXiv 200, the Harvard event page 403. Three related-work searches for the closest earlier papers. No web search was used.",
+  "agent": "claude-opus-5-5",
+  "date": "2027-01-01",
+  "picked": "chosen"
+}

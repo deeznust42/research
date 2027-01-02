@@ -1,0 +1,64 @@
+{
+  "paper": "W2848095124",
+  "check": "usefulness",
+  "result": "scored",
+  "summary": "Shows on an existing seven-day recording of 10 able-bodied and 6 transradial amputee subjects that a stacked sparse autoencoder classifies 11 hand motions with lower error than LDA, for surface and intramuscular EMG alike. The recordings and the code are not shared, and the abstract's headline between-day error comes from folds that mix both days; the real day-to-day errors, shown only in a figure, are about 32-78%. Two summary numbers disagree with the paper's own tables.",
+  "tests": {
+    "new": {
+      "answer": "partly",
+      "why": "Waris et al. 2018 (10.1016/j.jelekin.2018.04.004, cited as [25]) already reported within- and between-day sEMG and iEMG classification for these same 10 able-bodied and 6 amputee subjects with LDA, and already found sEMG the better of the two; this adds an off-the-shelf MATLAB autoencoder to that dataset, though no earlier paper had put a deep network on multi-day iEMG."
+    },
+    "matters": {
+      "answer": "yes",
+      "why": "Myoelectric prosthesis control engineers are the named users: the paper shows the field's problem (control degrading across days, LDA used in the commercial COAPT hand and in online studies), and the result that invasive intramuscular wires buy nothing over surface electrodes across days, while a deep network narrows the gap, bears directly on what that group builds."
+    },
+    "proven": {
+      "answer": "partly",
+      "why": "The SSAE-beats-LDA result is consistent across four datasets and three validation schemes, but the abstract's between-day figure of 7.19% comes from eight-fold folds whose training data include both days, while the paper's own between-days analysis, reported only as bars in Figure 8, gives roughly 32% to 78% error; and the control claim rests on offline error alone."
+    },
+    "open": {
+      "answer": "no",
+      "why": "The EMG recordings, the trained networks and the analysis code are nowhere: the paper has no data availability statement and no supplementary material (the article page lists none), and the only resource it points to is a third party's LDA toolbox, so nobody outside the group can redo these results."
+    },
+    "clean": {
+      "answer": "partly",
+      "why": "Recomputing Tables 1 and 2 reproduces three summary numbers exactly (11.93, 1.76 and 8.37 points) but gives 18.59 where the text says 21.59, and 7.81% where the abstract says 7.19% although its LDA counterpart 22.25% matches to 0.01; the amputee mean age is 34.5 in the abstract and 34.8 in the methods. Twelve references exist, eight sentences matched nothing, no retraction."
+    }
+  },
+  "evidence": [
+    {
+      "quote": "The results obtained in this study imply that SSAE can significantly improve the performance of pattern recognition-based myoelectric control scheme and has the strength to extract deep information hidden in the EMG data.",
+      "where": "Abstract, page 1",
+      "note": "The main claim. Everything measured is offline classification error on recordings made earlier; no control task, prosthesis use or user testing appears anywhere."
+    },
+    {
+      "quote": "SSAE outperformed LDA by 11.93 and 21.59 percentage points for both healthy and transradial amputee subjects, respectively (Figure 6).",
+      "where": "Section 3.4, page 8",
+      "note": "Averaging the 21 off-diagonal cells of Table 2 gives SSAE 14.00 and LDA 32.58, a difference of 18.59 points, not 21.59. The healthy figure checks out: Table 1 gives SSAE 4.10 and LDA 16.03, difference 11.93. The same sentence points to Figure 6, which is the within-day comparison, not this analysis."
+    },
+    {
+      "quote": "In the between-day analysis, SSAE outperformed LDA (7.19 ± 9.55% vs. 22.25 ± 11.09%) using both sEMG and iEMG data from both able-bodied and amputee subjects.",
+      "where": "Abstract, page 1",
+      "note": "Averaging Tables 1 and 2 over 10 healthy and 6 amputee subjects gives LDA (16.03*10 + 32.58*6)/16 = 22.24, matching 22.25, but SSAE (4.10*10 + 13.998*6)/16 = 7.81, not 7.19."
+    },
+    {
+      "quote": "Classification errors were calculated for each pair using eight-fold cross validation (eight repetitions for each movement per two days, so each repetition constitutes a separate fold), which were averaged over all pairs for each subject.",
+      "where": "Section 3.4, page 8",
+      "note": "This is the analysis the abstract's 7.19% comes from, and seven of the eight folds used for training contain data from both days, so it does not measure training on one day and testing on another. Figure 8, the analysis that does, shows means of about 32% (healthy sEMG, SSAE) to about 78% (amputee iEMG, LDA); those numbers appear nowhere in the text or abstract. Values read on the rendered page 10 at 300 dpi."
+    },
+    {
+      "quote": "Ten able-bodied (male, mean age ± SD = 24.5 ± 22.02% years) and six transradial amputee",
+      "where": "Section 2.1, page 3",
+      "note": "The abstract gives the amputee mean age as 34.5 years, the methods as 34.8. Both standard deviations are printed with a percent sign, so as written they are not years: a SD of 22.02 years about a mean of 24.5 is not possible for these participants."
+    },
+    {
+      "quote": "The signals were then classified with SSAE (as detailed below) [56,57] and a state-of-the-art LDA from a publicly available myoelectric control library (MECLAB) [24].",
+      "where": "Section 2.3, page 4",
+      "note": "The only resource the paper points anyone to is somebody else's LDA toolbox. There is no data availability statement, no repository, no supplementary file (the MDPI article page was fetched and lists none) and no offer to share on request, so the seven-day surface and intramuscular recordings behind every result cannot be obtained."
+    }
+  ],
+  "looked_at": "Read all 14 pages including both day-pair matrices and the reference list, and rendered pages 4, 7 and 10 to read Figures 2, 5, 6 and 8, whose values exist only as bars. Recomputed both tables in Python: the text's 11.93, 1.76 and 8.37 point differences and the abstract's 1.38% and 8.09% within-day means all reproduce, 21.59 and 7.19 do not. Searched 8 distinctive sentences (Europe PMC open-access full text plus Crossref): no match, which is not proof of originality since Europe PMC indexes open-access full text only. Looked up 12 references in Crossref: all 12 exist. Checked Crossref for a retraction: none. Tried the only two external links (the UFLDL tutorial in reference 65 and the article page); there is no data or code link to try. Found the closest earlier work with the local search tool and read the abstract of Waris et al. 2018 in Europe PMC; its full text is paywalled, so the comparison rests on its abstract and on how this paper describes it. WebSearch was not used.",
+  "agent": "claude-opus-5-5",
+  "date": "2027-01-01",
+  "picked": "chosen"
+}
