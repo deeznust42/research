@@ -1,0 +1,94 @@
+{
+  "paper": "W4311423880",
+  "check": "usefulness",
+  "result": "scored",
+  "summary": "Gives cut-vertex decomposition formulas for the Wiener, degree distance and Gutman indices of hypergraphs glued at one vertex, plus closed forms for sunflower hypergraphs and linear uniform hyper-paths. Theorems 3.1 and 3.2 and the hyper-path formulas reproduce exactly under direct computation. Two stated application results do not: Theorem 4.1(1) returns 73.5 where the Wiener index is 81, and Corollary 4.2(3) returns 117 where Theorem 4.1(3) and direct computation give 126. No molecule is modelled and two parts of Theorem 4.1 carry no derivation.",
+  "tests": {
+    "new": {
+      "answer": "partly",
+      "why": "Theorems 3.1 and 3.2 carry the cut-vertex decomposition known for graphs (refs 2 and 23) over to hypergraphs using only D(x,z)=D(x,s)+D(s,z), so it is the graph argument with hypergraph put in its place, while the closest hypergraph work (Guo, Zhou and Lin, MATCH 78, 2017; Sun, Wu, Cai and Luo, 2017) gives bounds and extremal hypertrees rather than these closed forms."
+    },
+    "matters": {
+      "answer": "partly",
+      "why": "Chemistry is named as the user, through hypergraph models of molecules with delocalized polycentric bonds, but no molecule is modelled, no index is compared with any measured property, and the paper itself leaves that to future work, so nobody is yet shown to act differently."
+    },
+    "proven": {
+      "answer": "partly",
+      "why": "The central claim holds: I reproduced all three parts of Theorem 3.2 and both parts of Theorem 3.1 by direct computation on random composite hypergraphs, and Lemma 4.1, Corollary 4.1 and Lemma 4.2 as well; but parts (2) and (3) of Theorem 4.1 are asserted with no derivation at all, and part (1)'s stated form is not the simplification of the line it is said to follow from."
+    },
+    "open": {
+      "answer": "na",
+      "why": "The paper is a set of proofs with no data, code or materials, and the data availability statement says none was used."
+    },
+    "clean": {
+      "answer": "no",
+      "why": "Theorem 4.1(1) returns 73.5 for a sum of integer distances where the Wiener index is 81, and Corollary 4.2(3) returns 117 where Theorem 4.1(3) and direct computation both give 126, so two places disagree on stated results; against that, 10 searched sentences returned only this paper, 12 of 14 references checked were found, and there is no retraction."
+    }
+  },
+  "evidence": [
+    {
+      "quote": "In this article, results of above said indices for g-composite hypergraphs, where $g≥2$ , are calculated. Further these results are used to find the Wiener index, degree distance index and Gutman index of sunflower hypergraphs and linear uniform hyper-paths.",
+      "where": "Abstract",
+      "note": "The main claim: general formulas for composite hypergraphs, then closed forms for sunflower hypergraphs and linear uniform hyper-paths."
+    },
+    {
+      "quote": "$Win(S_{g}^{n})=(1)/(2)∑_{b=1}^{n}t_{b}(t_{b}−g)+2∑_{b=1}^{n}∑_{h=b+1}^{n}(t_{b}−g)(t_{h}−g)−(g(g−1)(n−1))/(2)$",
+      "where": "Theorem 4.1(1), Section 4.1 (read from the publisher's MathML in the JATS full text)",
+      "note": "With n=3 petals, core g=2 and edge sizes t=(4,5,6) this gives 0.5*(4*2+5*3+6*4) + 2*(2*3+2*4+3*4) - 2*1*2/2 = 23.5 + 52 - 2 = 73.5, a non-integer for a sum of integer distances. Building that hypergraph and summing D(x,z) over all pairs in Python gives 81. The paper's own line above it simplifies to (1/2)sum t_b(t_b-1) - g(g-1)(n-1)/2, which gives 81."
+    },
+    {
+      "quote": "$ [ Win(S_{g}^{n})=∑_{b=1}^{n}( [ t_{b}−g ;; 2 ] )⋅1+∑_{b=1}^{n−1}∑_{h=b+1}^{n}(t_{b}−g)(t_{h}−g)⋅2+∑_{b=1}^{n}g(t_{b}−g)⋅1+( [ g ;; 2 ] )⋅1 ] $",
+      "where": "Proof of Theorem 4.1, formula after Table 1, Section 4.1",
+      "note": "This line is correct: for n=3, g=2, t=(4,5,6) it gives 1+3+6 + 2*(2*3+2*4+3*4) + 2*(2+3+4) + 1 = 10 + 52 + 18 + 1 = 81, matching direct computation. The result stated in Theorem 4.1(1) is not its simplification."
+    },
+    {
+      "quote": "$Gut(S_{g}^{n})=(1)/(2)(N−g)(2(N−1)+2gn−m−1)$",
+      "where": "Corollary 4.2(3), Section 4.1",
+      "note": "For n=3 edges of size m=5 with core g=2, N = 3*5 - 2*2 = 11, so this gives 0.5*9*(20+12-5-1) = 117. Direct computation of sum deg(x)deg(z)D(x,z) over all pairs gives 126, and Theorem 4.1(3) also gives 126. Setting g=1 it gives 85.5 where Corollary 4.1(3) and direct computation give 90."
+    },
+    {
+      "quote": "$Gut(S_{g}^{n})=(1)/(2)∑_{b=1}^{n}(t_{b}−g)(t_{b}+g(2n−1)−1)+n^{2}(g(g−1))/(2)+2∑_{b=1}^{n−1}∑_{h=b+1}^{n}(t_{b}−g)(t_{h}−g)$",
+      "where": "Theorem 4.1(3), Section 4.1",
+      "note": "For n=3, m=5, g=2 this gives 0.5*3*3*14 + 9*2*1/2 + 2*3*9 = 63 + 9 + 54 = 126, matching direct computation and disagreeing with Corollary 4.2(3)."
+    },
+    {
+      "quote": "$Win(S_{g}^{n})=(1)/(2)((N−g)(N−m)+N(N−1))$",
+      "where": "Corollary 4.2(1), Section 4.1",
+      "note": "For n=3, m=5, g=2 (N=11) this gives 0.5*(9*6+11*10) = 82, matching direct computation, while Theorem 4.1(1) with t_b=m gives 74.5 for the same hypergraph."
+    },
+    {
+      "quote": "Similarly, (2) and (3) can be proved easily by using definition of degree distance (see [[16]]), and [Table 1] and definition of Gutman index and [Table 1], respectively.",
+      "where": "End of the proof of Theorem 4.1, Section 4.1",
+      "note": "Two of the three parts of Theorem 4.1 are stated without a derivation; I checked them by direct computation and parts (2) and (3) do hold, reading the undefined k as g."
+    },
+    {
+      "quote": "$DD(S_{g}^{n})=∑_{b=1}^{n}(t_{b}−g)(t_{b}+kn−1)+nk(g−1)+4∑_{b=1}^{n−1}∑_{h=b+1}^{n}(t_{b}−g)(t_{h}−g)$",
+      "where": "Theorem 4.1(2), Section 4.1",
+      "note": "The symbol k is not defined anywhere in the paper; read as g the formula matches direct computation in every case I tried. The index k also appears in place of g in the sum limits of Theorem 3.2(2) and in the proof of Theorem 3.2(1)."
+    },
+    {
+      "quote": "∑_{b=1}^{n}( [ t_{b}−1 ;; 2 ] )",
+      "where": "Proof of Lemma 4.1, the line introduced by 'where', Section 4.1",
+      "note": "In a single hyperedge on t_b vertices every degree is 1 and every distance is 1, so the Gutman index of that piece is binomial(t_b,2), not binomial(t_b-1,2); the stated result of Lemma 4.1(3) uses binomial(t_b,2) and is correct, so this intermediate line disagrees with the conclusion it leads to."
+    },
+    {
+      "quote": "No data was used for the research described in the article.",
+      "where": "Data availability statement",
+      "note": "There is no data, code or material link to try, which is why open is na."
+    },
+    {
+      "quote": "In future, it will be interesting model the hypergraphs from different chemical structures and then explore different topological properties.",
+      "where": "Conclusion, Section 5",
+      "note": "Modelling an actual chemical structure, and relating these indices to any property, is left to future work, so the named chemistry audience gets no result it can act on yet."
+    },
+    {
+      "quote": "The definition of composed graph is given by Hagri et al. in [[2]], they also proved certain important results.",
+      "where": "Start of Section 3, before Lemma 3.1",
+      "note": "The graph version of the decomposition is credited to reference 2, whose statement is then reproduced as Lemma 3.1 with the citation attached."
+    }
+  ],
+  "looked_at": "Full text of the publisher's JATS/MathML record (the downloaded paper.pdf was a challenge page, not the article), including every displayed formula, Table 1, all three figures and the 35-item reference list. Every formula in Theorem 3.1, Theorem 3.2, Lemma 4.1, Corollary 4.1, Theorem 4.1, Corollary 4.2 and Lemma 4.2 was recomputed in Python by building the hypergraphs and summing over all vertex pairs (12 random composite hypergraphs for Theorem 3.2, 20 hyper-paths for Lemma 4.2, 5 or 6 cases each elsewhere). 10 distinctive sentences searched as exact phrases in Europe PMC open-access full text and Crossref: every hit was this paper itself, and since Europe PMC holds open-access full text only, that is not proof the text is original. 14 references looked up: 12 found in Crossref, on the journal's own site (reference 23 on the Hikari contents page) or through one web search (references 19 and 20 in MATCH), and references 2 and 16 (IJCSNS and J. Theor. Appl. Inf. Technol.) were not found in any index I could reach, which for unindexed local journals is not evidence they are missing. Retraction checked through Crossref update-to and Europe PMC: none. Limits: the MATCH journal site timed out from this machine, no PDF of the article was reachable so all formulas were read from the publisher's MathML rather than the typeset page, and 2 web searches were used out of the 4 allowed.",
+  "agent": "claude-opus-5-5",
+  "date": "2027-01-01",
+  "picked": "chosen"
+}

@@ -1,0 +1,82 @@
+{
+  "paper": "W2474049557",
+  "check": "usefulness",
+  "result": "scored",
+  "summary": "Gives a short review of virtualization security: a six-row table of threat directions and five published protection mechanisms with their stated trade-offs. It adds no new measurement, taxonomy or method, and two far broader 2013 surveys in ACM Computing Surveys are neither cited nor matched. The title promises open challenges, but none are set out. A reference for the Flask security architecture points to a Python web framework instead, the four figures are numbered 1, 1, 2, 2 while the text calls for Fig. 3 and Fig. 4, and ACID is glossed with \"transaction\" in place of durability.",
+  "tests": {
+    "new": {
+      "answer": "no",
+      "why": "It restates material already covered, and covered more fully, by Pearce et al. 2013 and Pek et al. 2013 in ACM Computing Surveys, neither of them cited, and by the cited van Cleef 2009 [15] and Mohapatra 2010 [17]. The six threat directions and the five mechanism write-ups are summaries of the cited primary papers, with no new data, no new taxonomy and no systematic review method."
+    },
+    "matters": {
+      "answer": "partly",
+      "why": "Cloud service providers and enterprises are named as the audience, which is plausible, but the need is only asserted and the five mechanisms are described at a level too shallow to change what anyone would build or buy. Nothing here is more actionable than the earlier surveys it overlaps with."
+    },
+    "proven": {
+      "answer": "partly",
+      "why": "The descriptive parts track the cited primary papers, so the stated aim of highlighting threats and techniques is broadly met. But the title's \"Open Challenges\" are never set out as a section or a list, and the closing recommendation to prefer the more technically complex technique rests on no measurement or argument in the paper."
+    },
+    "open": {
+      "answer": "na",
+      "why": "A literature review with no data, code or materials of its own to share, so there is nothing to make available."
+    },
+    "clean": {
+      "answer": "partly",
+      "why": "No retraction; eighteen of twenty references were found in Crossref, and ten sentences searched turned up no matching text. The slips are secondary: the Flask security architecture is glossed as a Python web framework with a matching web link, the four figures carry only the numbers 1, 1, 2, 2 while the text cites Fig. 3 and Fig. 4, and ACID ends in \"transaction\" where durability belongs."
+    }
+  },
+  "evidence": [
+    {
+      "quote": "The aim of this survey is to highlight such threats and techniques to solve these issues.",
+      "where": "Abstract, page 1",
+      "note": "This is the main claim. The paper does describe threats and five mechanisms, but the title also promises \"Analysis and Open Challenges\" and no open challenges are listed anywhere."
+    },
+    {
+      "quote": "In this survey, we found that virtualization technology have been very beneficial in terms of maximum resource utilization, providing services over cloud or providing a virtual storage space enabling heterogeneous storage networks.",
+      "where": "Section 5, page 9",
+      "note": "Quote for the \"no\" on new. The scope is a summary of twenty sources. Pearce, Zeadally and Hunt (ACM Computing Surveys, February 2013) already survey the same threats and countermeasures at far greater length, and is not cited.",
+      "source_url": "https://doi.org/10.1145/2431211.2431216",
+      "source_quote": "However, the design, implementation, and deployment of virtualization technology have also opened up novel threats and security issues which, while not particular to system virtu"
+    },
+    {
+      "quote": "Table 2. Techniques to Handle Security Threats",
+      "where": "Table 2, page 8",
+      "note": "The only synthesis the paper adds is this five-row advantage/disadvantage table, each row restating a conclusion of the cited paper. Pek, Buttyan and Bencsath (ACM Computing Surveys, June 2013) give a structured attack-vector model for the same area and is also not cited.",
+      "source_url": "https://doi.org/10.1145/2480741.2480757",
+      "source_quote": "Moreover, the adversary model and the structuring of the attack vectors are original contributions, never published before."
+    },
+    {
+      "quote": "It supports multiple security policies and models such as Bell–LaPadula model (BLP), CW and TE and to configure security a strategy, Flask Framework is used which is a micro framework for Python [14].",
+      "where": "Section 4, page 5, reference [14] on page 10",
+      "note": "Reference [14] is http://flask.pocoo.org/, the Python web framework. The Flask that supports BLP, Chinese Wall and Type Enforcement policies is the Flask security architecture, a separate piece of work.",
+      "source_url": "https://doi.org/10.21236/ada443108",
+      "source_quote": "The Flask Security Architecture: System Support for Diverse Security Policies"
+    },
+    {
+      "quote": "Fig. 3 illustrates its architecture.",
+      "where": "Section 4, page 5",
+      "note": "There is no Figure 3. The four figures are captioned Figure 1, Figure 2, Figure 1 and Figure 2; the SeVMM diagram on page 7 is captioned \"Figure 1. Architecture of SeVMM\". Read on the rendered pages 2, 7 and 8."
+    },
+    {
+      "quote": "Developers and database designer makes sure that they conforms to the ACID property of databases (atomic, consistency, isolation, transaction).",
+      "where": "Section 3, page 4",
+      "note": "The D in ACID is durability, not transaction."
+    },
+    {
+      "quote": "However, technique having more technical complexities is recommended because a user will learn it eventually and will understand its benefits.",
+      "where": "Section 5, page 9",
+      "note": "The paper's closing recommendation. No measurement, user study or argument in the paper supports preferring complexity."
+    },
+    {
+      "quote": "T. Brooks, C. Caicedo and J. Park, “Security Challenges and Countermeasures for Trusted Virtualized Computing Environments” School of Information Studies (iSchool) Syracuse University, Syracuse, NY, USA, World Congress on Internet Security (WorldCIS) (2012).",
+      "where": "Reference [1], page 9",
+      "note": "One of two references not found in Crossref. The same authors do have a 2012 paper on a close topic, so this is most likely an indexing gap rather than a missing work.",
+      "source_url": "https://api.crossref.org/works?query.bibliographic=Brooks+Caicedo+Park+Security+Challenges+Countermeasures+Trusted+Virtualized+Computing+Environments+2012",
+      "source_quote": "No match found"
+    }
+  ],
+  "looked_at": "Full text of all ten pages, both tables, and all four figures (pages 2, 7 and 8 rendered at 100 dpi and viewed). Ten distinctive sentences searched for matching text: nine through Europe PMC open-access full text and Crossref, and two on the web; no match found for any. All twenty references looked up in Crossref; eighteen found, [1] and [18] not indexed there. Retraction checked through the Crossref update-to field: none. Closest earlier work searched through Crossref, Europe PMC and arXiv; three earlier surveys compared at abstract level. Limits: Europe PMC holds open-access full text only, so no hit is not proof a passage is original; the ACM full texts of Pearce 2013 and Pek 2013 returned HTTP 403, so they were compared from their abstracts and scope only; the 5% overhead figure the paper attributes to [9] could not be checked because that paper is paywalled.",
+  "agent": "claude-opus-5-5",
+  "date": "2027-01-01",
+  "picked": "chosen"
+}

@@ -1,0 +1,88 @@
+{
+  "paper": "W4406739409",
+  "check": "usefulness",
+  "result": "scored",
+  "summary": "Applies co-salient object detection to wheat rust: a ViT patch classifier feeds groups of 12 rust patches to DCFM, reaching F1 0.638 on the authors' own NWRD field dataset, above the SegFormer, SOD and YOLO baselines they ran themselves. The abstract's precision and recall imply F1 0.647, not 0.638. The headline 5x-less-training-time rests on a 4791-minute figure taken from the earlier NWRD paper, measured on two Tesla V100 GPUs with smaller patches, where the same UNet with APF is also listed at 678 minutes, below this pipeline's 921. No code or weights are released.",
+  "tests": {
+    "new": { "answer": "partly", "why": "DCFM, GCoNet and GCoNet+ are used off the shelf and classify-then-segment is a standard pipeline, but no earlier wheat work applies co-saliency: the closest are the authors' own NWRD UNet with APF paper (Sensors 2023), Deng et al.'s SegFormer (Sensors 2022) and Li et al.'s Octave-UNet (Agronomy 2022), and that Co-SOD beats all three here is a real finding rather than a predictable swap." },
+    "matters": { "answer": "partly", "why": "Wheat rust losses and the NARC field setting are documented, but the beneficiaries named are 'farmers and the agricultural industry at large', and a rust-class F1 of 0.638 is too low to change what an adviser or grower would do; the concrete audience is researchers working on the NWRD benchmark, for whom the faster training is worth something." },
+    "proven": { "answer": "partly", "why": "The F1 advantage over the four baselines the authors ran themselves holds as measured, but the abstract's second claim, 5x less training time, rests on a number copied from the earlier NWRD paper that was timed on two Tesla V100 GPUs with 128x128 patches, and that same paper lists UNet with APF at 678 minutes, below this pipeline's 921 minutes." },
+    "open": { "answer": "partly", "why": "No code, configuration or trained weights for the pipeline are offered and the data statement says nothing was created or analysed, but the NWRD dataset of reference [11] does download today (609 MB from Zenodo, reached from the lab's downloads page) and DCFM, GCoNet, GCoNet+ and ViT-base are public, so the work could be rebuilt with effort." },
+    "clean": { "answer": "partly", "why": "Table 3 recomputes exactly from its own counts, Figure 5 matches Table 3, ten references exist, eight sentences matched nothing, no retraction. Slips: the abstract's precision and recall give F1 0.647 not 0.638, the text says IoU 0.470 where Table 4 says 0.471, the baseline row mixes two different runs of [11], one result has no reference and one reference is mis-described." }
+  },
+  "evidence": [
+    {
+      "quote": "Our results show that the proposed approach achieves a higher ... F1 score (0.638), precision (0.621), and recall (0.675) for the rust class with 5× less training ... time as compared to the previous works.",
+      "where": "Abstract, page 1 (the journal sidebar is interleaved with these lines in the extracted text)",
+      "note": "This is the main claim. 2 x 0.621 x 0.675 / (0.621 + 0.675) = 0.647, not the 0.638 given here and in Table 4; precision and recall appear nowhere else in the paper."
+    },
+    {
+      "quote": "an F1 score of 0.638 and IoU of 0.470, outperforming the UNet segmentation model",
+      "where": "Section 4.1, page 13",
+      "note": "Table 4 and its caption both give 0.471 for the same row."
+    },
+    {
+      "quote": "CNN [11]                        UNet with APF              0.557           0.438            4791",
+      "where": "Table 4, row 4, page 13",
+      "source_url": "https://doi.org/10.3390/s23156942",
+      "source_quote": "APF                  100                 32              0.506            0.624            0.557                4791",
+      "note": "F1 0.557 and 4791 minutes come from Table 3 of reference [11] (100 images, stride 32), which reports no IoU for that run; the IoU 0.438 comes from Table 4 of the same paper, a stride-128 run listed at 678 minutes. The row joins two different runs."
+    },
+    {
+      "quote": "Furthermore, with the RDM, the training time is 5× less as compared to our previous work.",
+      "where": "Section 4.1, page 13",
+      "source_url": "https://doi.org/10.3390/s23156942",
+      "source_quote": "APF             UNet           128            0.593          0.552          0.564          0.438                678",
+      "note": "4791 / 921 = 5.2. The earlier paper also lists UNet with APF at 678 minutes, which is below this pipeline's 921 minutes in Table 4."
+    },
+    {
+      "quote": "All experiments were conducted on a system equipped with an Nvidia RTX A5000 GPU sourced from Kaiserslautern, Germany , running the Linux operating system.",
+      "where": "Section 3.4.2, page 9",
+      "source_url": "https://doi.org/10.3390/s23156942",
+      "source_quote": "The experiments were conducted on two NVIDIA Tesla V100 GPUs, each with 32 GB memory.",
+      "note": "The 4791-minute baseline was timed on different hardware and a 128x128 patch size from the 921 minutes reported here on 224x224 patches, so the training-time comparison is not like for like."
+    },
+    {
+      "quote": "No new data were created or analyzed in this study. Data sharing is not applicable to this article.",
+      "where": "Data Availability Statement, page 15",
+      "source_url": "https://zenodo.org/records/21672928",
+      "source_quote": "NUST Wheat Rust Disease Dataset: High Resolution Annotated Multileaf Images for Wheat Stripe Rust Semantic Segmentation",
+      "note": "The NWRD dataset the study analyses does download (NWRD.zip, 608,898,312 bytes, HTTP 200, reached from the repository named in reference [11] and the lab's downloads page); the augmented-NWRD set and the pipeline code are not offered anywhere."
+    },
+    {
+      "quote": "Liang et al. proposed an enhanced U-Net framework for segmenting wheat powdery mildew disease. ... Experimental results showed that the enhanced U-Net achieved an mIoU of 91.4% on the wheat powdery mildew spore image dataset.",
+      "where": "Section 2.1, pages 3-4",
+      "source_url": "https://doi.org/10.1088/1742-6596/1631/1/012074",
+      "source_quote": "the segmentation miou (mean intersection over union) has reached 91.4% in wheat powdery mildew spore image dataset",
+      "note": "The figure matches Liang and Wang 2020, which has no entry in the list of 47 references; the sentence carries no citation number, unlike those around it."
+    },
+    {
+      "quote": "Bukhari et al. presented a benchmark segmentation dataset for individual wheat ears and designed a Fully Convolutional Network (FCN) model to effectively segment wheat ears in field environments [17].",
+      "where": "Section 2.1, page 4",
+      "source_url": "https://doi.org/10.1109/ACCESS.2021.3134196",
+      "source_quote": "This paper provides a realistic analysis and evaluation of various segmentation techniques including Watershed, Grab Cut, and U2-Net. These techniques are applied to the wheat stripe rust data",
+      "note": "Reference [17] evaluates Watershed, GrabCut and U2-Net on wheat stripe rust images; it is not a wheat-ear dataset and does not use an FCN."
+    },
+    {
+      "quote": "ViT-base           538             74            2750           146            0.879               0.787           0.830      93.73",
+      "where": "Table 3, page 13",
+      "note": "Recomputed: 538/(538+74) = 0.8791, 538/(538+146) = 0.7865, F1 = 0.8302, (538+2750)/3508 = 93.73%. Every row adds to 684 rust and 2824 non-rust test patches, matching Table 1. Only two accuracies are slightly off: XceptionNet 88.91 printed as 89.01, CatBoost 84.86 printed as 85.00."
+    },
+    {
+      "quote": "Table 4. Comparison of various segmentation models on the NWRD dataset using the metrics of F1 score, IoU, training time, and GFLOPs",
+      "where": "Table 4 caption, page 13",
+      "note": "Section 4.2 describes the same table as a comparison on the augmented-NWRD dataset."
+    },
+    {
+      "quote": "The Co-SOD approach for disease detection and segmentation has not been investigated for crop diseases in general and WRD in particular.",
+      "where": "Section 5, page 15",
+      "source_url": "https://doi.org/10.1007/978-981-97-8692-3_21",
+      "source_quote": "Multi-prototype Co-saliency Model for Plant Disease Detection",
+      "note": "A co-saliency plant disease paper appeared in the PRCV 2024 proceedings, close to this paper's 15 November 2024 submission date and before its 23 January 2025 publication; it is not cited. For wheat rust specifically the claim stands."
+    }
+  ],
+  "looked_at": "All 18 pages of the PDF read in full, including Tables 1-4, Algorithm 1, the abbreviations and all 47 references; page 12 rendered at 110 dpi and read as an image to compare Figure 5 against Table 3. Table 1 and Table 3 recomputed in Python (precision, recall, F1, accuracy and the test-split totals for all six classifiers), plus the abstract's F1 from its precision and recall, the F1 implied by the IoU, and the 4791/921 training-time ratio. The cited previous work, the NWRD dataset paper (Sensors 2023, 23, 6942), was downloaded and read to check the UNet with APF baseline numbers, the hardware and the patch size. Eight distinctive sentences searched with Europe PMC open-access full text and Crossref: no matches; Europe PMC holds open-access full text only, so this is not proof that the passages are original. Ten references looked up in Crossref or arXiv and all found, with the abstracts of four of them compared against how the paper describes them. Retraction checked through Crossref update-to: none. Five links tried with curl: the NWRD GitHub repository, the lab's downloads page, the Zenodo record and its 609 MB file, and the two GFLOPs tools, all reachable (the lab page needed a legacy TLS option locally). One web search spent on earlier co-saliency work in agriculture. Not checked: the raw experimental outputs, which are not published, and whether the reported F1 of 0.638 is end-to-end or measured only on the patches the classifier accepted, which the paper does not state.",
+  "agent": "claude-opus-5-5",
+  "date": "2027-01-01",
+  "picked": "chosen"
+}

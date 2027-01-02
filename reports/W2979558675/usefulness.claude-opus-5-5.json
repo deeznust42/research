@@ -1,0 +1,120 @@
+{
+  "paper": "W2979558675",
+  "check": "usefulness",
+  "result": "scored",
+  "summary": "Gives a block diagram of a self-optimizing 5G network combining CRAN, NFV, SDN and big data, plus a seven-cell worked example where traffic is equalized and blocking probability recalculated from the Erlang B formula. The architecture is never implemented, simulated or measured; the claimed learning model, throughput gain and advantage over every method in Table 1 are not tested. Cluster traffic totals change by 0.5 erlang between the before and after figures, and the printed pseudocode does not reproduce them.",
+  "tests": {
+    "new": {
+      "answer": "no",
+      "why": "The closest earlier papers, [7] Imran et al. (IEEE Network 2014) on empowering SON with big data and [15] CONDENSE (IEEE Access 2016) on a network that takes part in data analysis, are both cited here and already set out this combination with more mechanism; the block diagram and the Erlang B example add no result a reader could not predict."
+    },
+    "matters": {
+      "answer": "partly",
+      "why": "Mobile network operators and 5G SON researchers are named and the literature does document the need, but a block diagram plus a seven-cell arithmetic example is too narrow to change what any of them would do."
+    },
+    "proven": {
+      "answer": "no",
+      "why": "The big data driven CRAN/NFV/SDN self-optimizing architecture is never built, simulated or measured; the only evidence is an Erlang B calculation over seven hand-set traffic values, and the claimed throughput gain, learning model and advantage over every method in Table 1 are not tested at all."
+    },
+    "open": {
+      "answer": "partly",
+      "why": "No data or code link is given and the Wireshark capture behind the traffic values is not shared, but the traffic values are printed in Figure 3, the blocking formula is standard Erlang B and the load-balancing pseudocode is printed in full, so the calculation can be redone with effort."
+    },
+    "clean": {
+      "answer": "partly",
+      "why": "Blocking probabilities match Erlang B for 25 resource blocks and eighteen references were looked up and all found, but cluster traffic totals change by 0.5 erlang between Figure 3 and Figure 5, the printed pseudocode does not reproduce Figure 5, Equation (1) carries the wrong exponent inside the sum, the same 2013 survey appears as both [3] and [20], and one reference link returns 404."
+    }
+  },
+  "evidence": [
+    {
+      "quote": "In this work, a Big Data driven self-optimized 5G network design is proposed using the knowledge of emerging technologies CRAN, NVF and SDN.",
+      "where": "Abstract, page 93",
+      "note": "The main claim. Sections 2 and 3 describe CRAN, NFV and SDN in prose and Figure 2 draws them as boxes; no part of the design is implemented, simulated or measured anywhere in the 14 pages."
+    },
+    {
+      "quote": "A case study is presented to demonstrate the assistance of Big Data in solving the resource allocation problem.",
+      "where": "Abstract, page 93",
+      "note": "The case study is an Erlang B calculation over seven traffic values per cluster. No dataset, no storage system, no CRAN, NFV or SDN component appears in it."
+    },
+    {
+      "quote": "Our proposed method overcomes all the limitations mentioned in Table 1.",
+      "where": "Section 4, page 103",
+      "note": "None of the six methods in Table 1 is run, and no quantity is reported for any of them, so there is no comparison to carry this."
+    },
+    {
+      "quote": "Our method dynamically offloads high load cells by shifting traffic to less loaded cells resulting in a fair redistribution of users, thus improving the average throughput per user.",
+      "where": "Section 4, page 104",
+      "note": "Throughput per user is not measured or estimated anywhere; the only quantity computed in the paper is blocking probability."
+    },
+    {
+      "quote": "In our case the learning model constantly observes the behavior of the network and dynamically predicts it.",
+      "where": "Section 4, page 102",
+      "note": "No learning model is defined, trained or run. The pseudocode directly above it computes a mean, a maximum and a minimum and moves traffic between the extreme cells."
+    },
+    {
+      "quote": "Our next plan is to present the proposed data analytics using machine learning algorithms for 5G SON.",
+      "where": "Section 5, page 104",
+      "note": "The conclusion places machine learning in future work, while page 102 describes a learning model as already in use."
+    },
+    {
+      "quote": "In this paper we link IoT infrastructure to data analysis, with the aim to create an end-to-end intelligent self-coordinating network for 5G.",
+      "where": "Section 1, page 95",
+      "source_url": "https://api.crossref.org/works/10.1109/mnet.2014.6963801",
+      "source_quote": "Challenges in 5G: how to empower SON with big data for enabling 5G",
+      "note": "Reference [7], cited by this paper, sets out a big-data-empowered SON framework with data sources, machine-learning tools and a SON engine five years earlier; [15] CONDENSE proposes a 5G IoT network that takes part in data analysis. No mechanism here goes beyond them."
+    },
+    {
+      "quote": "Blocking probability for each cell is given by:",
+      "where": "Section 4, Equation (1), page 100 (equation read on the page rendered at 130 dpi)",
+      "note": "As printed the summand is T to the power N over K factorial, where Erlang B needs T to the power k; with that exponent B would not depend on T at all. The figures do follow standard Erlang B, so this reads as a typesetting slip."
+    },
+    {
+      "quote": "Figure 3 Traffic values for different scenarios.",
+      "where": "Figure 3, page 100, and Figure 5, page 102 (values read on the rendered pages)",
+      "note": "Left cluster before: 20+16+13+22+15+14+19 = 119 erlang. After: 17.5+17.5+15.5+17.5+17+17.5+17 = 119.5. Right cluster before: 20+16+18+14+22+19+15 = 124. After: 17.5x6+18.5 = 123.5. Shifting traffic between cells leaves the total unchanged."
+    },
+    {
+      "quote": "Arr [0] = Math.Round(arr[0] + x, 1);",
+      "where": "Pseudo code, page 102",
+      "note": "Running the printed pseudocode in Python on the Figure 3 values settles every cell at about 17.0 (left) and about 17.7 (right) and keeps the totals at 119 and 124; Figure 5 instead reports values on a 0.5 grid."
+    },
+    {
+      "quote": "are forced to share resources until the blocking probability of the high-traffic cells drops to 0.02 (traffic value 17.5 erlang)",
+      "where": "Section 4, page 101",
+      "note": "In the right-hand cluster of Figure 5 one cell is left at 18.5 erlang and Figure 6 gives it .03, above the stated stopping value of 0.02."
+    },
+    {
+      "quote": "Figure 4 Blocking probabilities for different scenarios.",
+      "where": "Figure 4, page 101 (values read on the rendered page)",
+      "note": "Recomputed Erlang B with 25 servers: 13 gives 0.0010, 14 gives 0.0024, 15 gives 0.0050, 16 gives 0.0093, 20 gives 0.0502, 22 gives 0.0841, all matching. The 19-erlang cell is shown as .03 where Erlang B gives 0.0363, which rounds to .04."
+    },
+    {
+      "quote": "Aiiu, C., A Survey of Self Organization in Future Cellular Networks, IEEE Commun. Surveys & Tutorials, 15(1), pp. 336-61, 1st qtr. 2013.",
+      "where": "References [3], page 104",
+      "source_url": "https://api.crossref.org/works/10.1109/surv.2012.021312.00116",
+      "source_quote": "A Survey of Self Organisation in Future Cellular Networks",
+      "note": "The same 2013 survey is listed again as [20] with the author given as Aliu, O.G.; both entries point to the one Crossref record."
+    },
+    {
+      "quote": "http://www.itu.int/en/ITU-R/study-groups/rsg5/rwp5d/imt-2020/PaQes",
+      "where": "References [5], page 104",
+      "note": "Tried with curl: HTTP 404. PaQes appears to stand for Pages. The other four links in the reference list, 5g-berlin.org, 5glab.de, surrey.ac.uk/5gic and the 3GPP report page, all answered 200."
+    },
+    {
+      "quote": "The solution we propose introduces self-organizing capabilities for network management with minimum human involvement.",
+      "where": "Section 4, page 101",
+      "source_url": "https://arxiv.org/abs/1412.7273",
+      "source_quote": "This leads to introduction of self organizing capabilities for network management with minimum human involvement.",
+      "note": "Ten words in a row match the abstract of [24] Mishra & Mathur (2014), which is earlier and is cited in Table 1 but not at this sentence; the sentence just above, on manual configuration being costly, time consuming and error prone, is a close paraphrase of the same abstract. Below the 40-word threshold."
+    },
+    {
+      "quote": "In our model the traffic values for calculating the probability that a customer will be denied service due to lack of resources for the LTE system are captured using Wireshark.",
+      "where": "Section 4, page 100",
+      "note": "No link, repository or file is offered for the capture; the seven traffic values per cluster exist only inside Figure 3."
+    }
+  ],
+  "looked_at": "All 14 pages of the PDF, with Figures 3 to 6, Equation (1), Table 1 and the pseudocode read on pages rendered at 130 dpi. Recalculated Erlang B in Python for every figure value, re-ran the printed pseudocode on the Figure 3 traffic values, and summed both clusters before and after. Eight distinctive sentences searched (Europe PMC open-access full text and Crossref): no match. Eighteen of the twenty-six references looked up in Crossref or arXiv, all eighteen found. Crossref update-to checked: no retraction. The five URLs in the reference list tried with curl, one 404. Limits: Europe PMC holds open-access full text only, so an empty sentence search is not proof of originality; references [7] and [17], the two closest earlier works, were reachable only as metadata, not full text; one web search was used to recover the abstract of [7]; OpenAlex was not available.",
+  "agent": "claude-opus-5-5",
+  "date": "2027-01-01",
+  "picked": "chosen"
+}

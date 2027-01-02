@@ -1,0 +1,79 @@
+{
+  "paper": "W4407168282",
+  "check": "usefulness",
+  "result": "scored",
+  "summary": "Gives an osteoporosis classifier that runs local phase quantization over calcaneus radiographs and feeds the result to a VGG-16 with channel and spatial attention placed after the second convolutional layer, with an ablation over four classifiers and eight train/test settings. The evaluation counts do not agree: the dataset section describes 174 images (87 per class) while the confusion matrix totals 116 (58 per class), and the ablation table gives 76.9 for the same setting that the result tables give as 74.1. No data or code link anywhere.",
+  "tests": {
+    "new": {
+      "answer": "partly",
+      "why": "Every component is already in the cited literature: Mebarkia et al. [26] build osteoporosis features from LPQ, Nemati et al. [23] show a gradient map before a CNN is what makes calcaneus radiographs learnable, and Su et al. [20] fuse hand-crafted with CNN features on the same images; new here is only the early placement of attention, which the ablation does measure."
+    },
+    "matters": {
+      "answer": "partly",
+      "why": "The need for radiograph-based opportunistic screening is named and backed with citations, but at 74.1% accuracy and 65.5% sensitivity, below several calcaneus results the paper itself lists in Table 1, no screening practice would change, so the value is to other bone-texture researchers as one more ablation."
+    },
+    "proven": {
+      "answer": "partly",
+      "why": "The authors' own ablation, repeated ten times with standard deviations, does support a gain over their VGG baselines, but the comparison tables are largely adapted from other papers, no statistical test is given, the stronger calcaneus results in the paper's own Table 1 are never compared against, and the abstract's spatial-region claim is not what equation (10) does."
+    },
+    "open": {
+      "answer": "partly",
+      "why": "No data link, code link or availability statement appears anywhere in the paper; the third-party ISBI 2014 challenge images are obtainable only by request from the organisers, while the method itself (equations, attention placement, SVM cost 1, gamma 0.1, 10-fold) is described in enough detail for a determined reimplementation."
+    },
+    "clean": {
+      "answer": "no",
+      "why": "The confusion matrix for the headline result sums to 116 images (58 per class) while the dataset section states 174 subjects, 87 per class, and the ablation table reports 76.9 for the same proposed method with SVM at 10-fold that the result tables and the confusion matrix put at 74.1; ten references were looked up and all exist, and there is no retraction."
+    }
+  },
+  "evidence": [
+    {
+      "quote": "Our proposed method achieved an accuracy of 74.1%.",
+      "where": "Abstract, page 1",
+      "note": "The headline claim. From the confusion matrix (48, 10, 20, 38, read on the rendered page 8): (48+38)/116 = 74.14%, sensitivity 38/58 = 65.52%, specificity 48/58 = 82.76%, and the macro F-score (71.70 + 76.19)/2 = 73.94%, which matches the 74.1 / 65.5 / 82.7 / 73.9 row of Table 3."
+    },
+    {
+      "quote": "The dataset comprised 174 subjects, equally divided between 87 healthy controls (CC) and 87 osteoporosis (OS) cases.",
+      "where": "Section IV-A Dataset, page 6",
+      "note": "Under 10-fold cross-validation every subject is classified once, so the confusion matrix should total 174. Its four cells (48, 10, 20, 38, read on the rendered page 8) total 116, with 58 in each class. The two places disagree on the size of the evaluation set."
+    },
+    {
+      "quote": "Confusion matrix for classification results with the proposed feature extraction framework using 10-fold cross validation.",
+      "where": "Table 5 caption, page 8",
+      "note": "The table body is an embedded image; read on the rendered page at 300 dpi the cells are controls 48 / 10 and osteoporosis 20 / 38, i.e. 116 instances against the 174 stated in Section IV-A."
+    },
+    {
+      "quote": "Overall accuracies with standard deviations obtained in ablation studies.",
+      "where": "Table 6 caption, page 9",
+      "note": "Read on the rendered page 9, the SVM row for the proposed method at 10-fold is 76.9 +/- 1.7, while Table 3, Table 4 and the confusion matrix give 74.1 for the same method, classifier and protocol; 74.1 lies outside the stated 76.9 +/- 1.7."
+    },
+    {
+      "quote": "Spatial attention is achieved through average pooling followed by exponential weighting to focus on relevant spatial regions within the images.",
+      "where": "Abstract, page 1",
+      "note": "Paired with the equation below: the weight depends only on the channel index, so it cannot select spatial regions."
+    },
+    {
+      "quote": "scale(i, j, c) = exp(−avgpool(c))",
+      "where": "Equation (10), Section III-D, page 5 (also Algorithm 1, page 6)",
+      "note": "avgpool(c) is a single number per channel, so scale is constant over i and j despite the notation; the 'spatial attention layer' rescales whole channels rather than spatial regions."
+    },
+    {
+      "quote": "The results have primarily been adapted from [17] and [20].",
+      "where": "Section IV-C Results, page 7",
+      "note": "The hand-crafted comparison in Table 3 is taken from other papers rather than re-run here, and Table 1 of this paper lists calcaneus results of 91.95% [16] and 93.80% [23] that are never placed beside the proposed 74.1%."
+    },
+    {
+      "quote": "while the SVM classification was performed using WEKA",
+      "where": "Section IV-B Parameters, page 7",
+      "note": "This is as close as the paper comes to an availability statement; a search of the full text for 'available', 'http' and 'github' returns nothing but the CC-BY licence line."
+    },
+    {
+      "quote": "Mebarkia et al. [26] employed Gabor filters to extract a feature set, incorporating elements from the histogram of oriented gradients (HOOG) and Local Phase Quantization (LPQ) techniques.",
+      "where": "Section II Related Work, page 2",
+      "note": "LPQ features for osteoporosis radiographs are prior work, cited here, which is why new is not a yes."
+    }
+  ],
+  "looked_at": "Read the full PDF (11 pages) as text plus pdftotext -raw, and rendered pages 3, 6, 7, 8 and 9 at 130 and 300 dpi to read Tables 1-6 and Figure 4, which are embedded images. Recalculated accuracy, sensitivity, specificity and both per-class and macro F-scores from the Table 5 confusion matrix in python, and compared them with Tables 3, 4 and 6 and the abstract. Searched 8 distinctive sentences as exact phrases (Europe PMC open-access full text and Crossref): no matches, and Europe PMC covers open-access full text only, so that is not proof of originality. Looked up 10 references (Crossref): all 10 found. Checked Crossref update-to for a retraction: none. Read about three closest earlier works ([20] Su 2020, [23] Nemati 2021, [26] Mebarkia 2023) and the challenge memo arXiv:1410.2663, and fetched the arXiv abstract of an uncited 2017 study on the same task. Tried the challenge data pages with curl (univ-orleans.fr 404, idpoisson.fr 503); the paper itself gives no data or code link. One web search was used to check how the challenge dataset is distributed. Not checked: the raw images, any re-run of the model, and whether closed-access sources contain matching text.",
+  "agent": "claude-opus-5-5",
+  "date": "2027-01-01",
+  "picked": "chosen"
+}

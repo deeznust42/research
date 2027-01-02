@@ -1,0 +1,93 @@
+{
+  "paper": "W4411339720",
+  "check": "usefulness",
+  "result": "scored",
+  "summary": "Gives a complete L9 Taguchi data set for turning Inconel 718 dry, wet and with MQL, with tool wear rate, specific cutting energy, surface roughness and carbon emissions, plus confirmation runs. All four ANOVA tables and the optimum settings recompute exactly from the data table. The closest earlier paper, from the same school with the same design and three of the same responses, is not cited. The carbon emissions cannot be recomputed: the promised Appendix A and the coolant, tool-life and chip factors are absent. Tool life is claimed but never measured.",
+  "tests": {
+    "new": { "answer": "partly", "why": "The closest earlier paper (Machines 11:1008, 2023, same school, same L9 design on Inconel 718 under dry, wet and MQL, three of the same responses) is not cited; what is added is carbon emissions taken from a published accounting model, although the wear results under a different tool and neat oil do differ from that earlier study." },
+    "matters": { "answer": "partly", "why": "Process planners and shops turning Inconel 718 are a plausible audience, but no specific need is documented beyond general statements, and the advice splits (dry best for energy and emissions, wet best for wear and finish) with the ranking method left to future work." },
+    "proven": { "answer": "partly", "why": "Every trend, the four ANOVA tables and the optimum settings reproduce from Table 6, but the abstract and conclusion say more than was shown: a 23% enhancement in tool life when no tool life was measured, and percentages taken between log-scale wear rates." },
+    "open": { "answer": "partly", "why": "No data file, repository or code link appears and the availability statement is an unfilled template, but Tables 4 to 6 give the design and every response so the machining work could be repeated; the carbon emissions cannot, because the inputs they need are never given." },
+    "clean": { "answer": "partly", "why": "All four ANOVA tables, Table 11 and all eight of Table 12's percentages reproduce from Table 6, 11 references were found and 8 phrases matched nothing, but Table 9's Seq SS column does not match the data, the text's 4.33% and 4.10% disagree with that table's own 4.36% and 4.36%, and the 11% wet-versus-dry figure recomputes as 9%." }
+  },
+  "evidence": [
+    {
+      "quote": "notable enhancements were achieved: 23% reduction in tool wear, 15% decrease in SCE consumption, 8% improvement in Ra, and 12% reduction in CE",
+      "where": "Abstract, page 1",
+      "note": "This is the main claim. All eight values in Table 12's % difference column reproduce as the gap divided by the mean of the two numbers: 0.806/3.502 = 23.0%, 1.559/10.354 = 15.1%, 0.07/0.875 = 8.0%, 0.014/0.112 = 12.5%, and the four worst-case rows likewise. Against the initial run instead, the first two come to 26.0% and 14.0%, so the word reduction does not match the arithmetic used."
+    },
+    {
+      "quote": "Best                    -3.905               -3.099             23%",
+      "where": "Table 12, page 20",
+      "note": "Equation 1 defines R as log(VB/ls), so the gap of 0.806 between these two values is a factor of 10^0.806 = 6.4 in wear per unit cutting length, not a 23% change in wear. A percentage taken between two logarithms is not a percentage change in the quantity."
+    },
+    {
+      "quote": "This improvement in wear resistance under wet conditions was noted to be 11% better than dry machining, with a notable 23% enhancement in tool life observed under optimal wet machining parameters",
+      "where": "Conclusion, page 21",
+      "note": "From Table 6 the mean wear rate R is -2.9870 over the six wet readings and -2.7347 over the six dry readings: a gap of 0.2523, which is 9.2% of the dry mean and 8.8% of the two means averaged, not 11%. Tool life itself is never measured: only flank wear converted to a rate by Equation 1."
+    },
+    {
+      "quote": "Cutting speed       2 0.01934         4.36%   0.0195       0.00967    5.18    0.032",
+      "where": "Table 9, page 16",
+      "note": "Recomputing the analysis of variance from Table 6 in Python gives sums of squares 0.01951 (cutting speed, 4.36%), 0.25534 (feed, 57.12%), 0.01948 (depth of cut, 4.36%), 0.13574 (cooling, 30.37%) and 0.01695 (error, 3.79%). Those match this table's Contribution and Adj SS columns but not its Seq SS column. Tables 7, 8 and 10 reproduce exactly in both columns."
+    },
+    {
+      "quote": "The cutting speed contribution was 4.33% and depth of cut showed 4.10% contribution",
+      "where": "Section 4.3, page 16",
+      "note": "4.33% and 4.10% come from dividing Table 9's Seq SS column by its total. The same table's Contribution column says 4.36% and 4.36%, which is what the Table 6 data give, so the text and the table disagree. The conclusion drawn, that both are minor, is unchanged."
+    },
+    {
+      "quote": "A sample calculation of the carbon emissions for the system is provided in Appendix A for Experiment No. 1 of Table 5",
+      "where": "Section 3.4, page 8",
+      "note": "The 29-page copy read ends with the reference list and contains no Appendix A. The publisher's PDF and supplementary URLs both answered HTTP 403 to an automated request, so whether a supplementary file holds it could not be checked."
+    },
+    {
+      "quote": "The CEF for cutting tools (CEFtool) is determined by considering factors such as the tool mass (Wtool), tool life cycle (Ttool), and machining time (tm)",
+      "where": "Section 3.4, page 9",
+      "note": "Ttool, Wtool, the coolant discharge rate D, the chip volume Vchip and the chip recycling factor CEF'chip are named in the nomenclature and the equations but never given a value, and machining time is not tabulated, so the CE column of Table 6 cannot be recomputed from the paper. Only CEFElec 0.82, CEFtool 34.16, CEFcoolant 0.469, CEF'tool 0.013 and CEF'coolant 0.261 are supplied."
+    },
+    {
+      "quote": "The authors confirm that the data supporting the findings of this study are available within the article [and/or] its supplementary materials",
+      "where": "Data availability statement, page 22",
+      "note": "The bracketed template wording is left unfilled. No repository, data file or code link appears anywhere in the paper; the response values are in Table 6 and the design in Tables 4 and 5."
+    },
+    {
+      "quote": "This study explored the relatively under-researched topic of carbon emissions (CE) during the machining of Inconel 718, a material of significant industrial importance",
+      "where": "Section 2, page 5",
+      "source_url": "https://doi.org/10.3390/machines11111008",
+      "source_quote": "This specific work presents experimental investigations of the use of cooling conditions (dry, MQL and wet) as input variables alongside other input parameters, including depth of cut, feed and cutting speed.",
+      "note": "That 2023 paper is the closest earlier work found: same school, same ML-300 machine, same Yokogawa analyser and TR 110 tester, same Taguchi L9 on Inconel 718 under dry, wet and MQL, same wear-rate equation, and three of the four responses here. It is not in the reference list. No run of 40 or more words is shared between the two texts; the longest overlaps are shared reference titles."
+    },
+    {
+      "quote": "wet cutting resulted in lower wear rates than MQL and dry cutting",
+      "where": "Section 4.1, page 12",
+      "source_url": "https://www.mdpi.com/2075-1702/11/11/1008",
+      "source_quote": "In terms of coolant/lubrication conditions, the value of R was less in MQL in comparison with dry and wet cutting.",
+      "note": "The earlier study from the same school reaches the opposite ranking, and also reports wear falling with cutting speed where this paper reports it rising. The tool and coolant differ (CVD TiCN+Al2O3+TiN with neat oil here, PVD TiAlN with a water-based emulsion there), but the disagreement is not discussed."
+    },
+    {
+      "quote": "Sustainability Analysis of Tool Wear, Energy Efficiency, Surface Quality, and Energy during Dry, MQL, and Wet Turning of Inconel 718",
+      "where": "Title, page 1",
+      "note": "The title lists energy twice and leaves out carbon emissions, which is the fourth response and the part the paper presents as its contribution."
+    },
+    {
+      "quote": "Feed rate played a significant role in SCE, contributing 45.35%, followed by cutting speed (20.40%) and coolant medium (29.85%)",
+      "where": "Conclusion, page 21",
+      "note": "The order is reversed: cooling condition at 29.85% is larger than cutting speed at 20.40%. Both values themselves reproduce from Table 6 (78.315/383.871 = 20.40%, 114.570/383.871 = 29.85%)."
+    },
+    {
+      "quote": "Vc (mm/rev)      f (m/min)     ap (mm)",
+      "where": "Table 11, page 20",
+      "note": "The units are swapped: cutting speed is in m/min and feed in mm/rev, as Table 4 gives them. Figure 10's caption repeats the swap. The values themselves are right, and all eight best and worst settings in Table 11 reproduce from the Table 6 main effects."
+    },
+    {
+      "quote": "———. 2021b. “Quantitative Analysis of Carbon Emissions in Precision Turning",
+      "where": "References, page 26",
+      "note": "The same article is listed twice, as Jiang 2021a and 2021b with the same DOI, and cited as two sources in Section 3.4. Pinheiro et al. 2021a and 2021b are likewise one article under one DOI, and Narita et al. 2008 appears twice, the second time with a garbled title. All 11 references looked up by DOI were found."
+    }
+  ],
+  "looked_at": "Read the full 29-page manuscript, tables and equations included, and rendered pages 16 and 20 as images to read Tables 8 to 12 off the original. Recomputed in Python from Table 6: all four ANOVA tables (sums of squares, contributions, error mean squares and F ratios), every main-effects trend quoted in Sections 4.1 to 4.4, all eight best and worst settings in Table 11, all eight percentages in Table 12, and the conclusion's 11% wet-versus-dry figure. Searched 8 distinctive sentences through Europe PMC full text and Crossref, with no match; Europe PMC covers open-access full text only, so a miss is not proof a passage is original. Looked up 11 references by DOI, all 11 found. Checked Crossref for a retraction on this paper and on the nearest earlier one: none. Searched Crossref, Europe PMC and arXiv for the closest earlier work, read the nearest one in full, and ran a word n-gram comparison against it (longest shared run 24 words, all of it reference titles and affiliations). There is no data or code link to try; the publisher's PDF and supplementary URLs both returned HTTP 403 to an automated request, so supplementary files could not be checked. OpenAlex was not used and no web search was used.",
+  "agent": "claude-opus-5-5",
+  "date": "2027-01-01",
+  "picked": "chosen"
+}

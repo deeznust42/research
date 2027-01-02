@@ -1,0 +1,104 @@
+{
+  "paper": "W4408420394",
+  "check": "usefulness",
+  "result": "scored",
+  "summary": "Gives a triangular inverse shell element (iKS3) built on discrete Kirchhoff assumptions, validated on three standard benchmarks plus a fuselage panel and a degradation defect, matching the FSDT-based iMIN3 with far fewer elements and sensors. No data or code is shared, the repeated computational-efficiency claim is never timed, and the text and the tables disagree on several reported errors and mesh sizes.",
+  "tests": {
+    "new": {
+      "answer": "partly",
+      "why": "The closest earlier work already dropped shear terms from iFEM: Kefal and Oterkus's isogeometric thin-shell iFEM (10.3390/s20092685), the authors' own iKP4 plate element (10.1016/j.compstruc.2024.107551) and Tessler and Spangler's iMIN3. iKS3 ports Batoz's 1980 DKT triangle and Allman drilling into that known framework, but the 16-fold drop in elements against iMIN3 in Case II does say something."
+    },
+    "matters": {
+      "answer": "yes",
+      "why": "Aerospace and marine iFEM shape-sensing groups are the named users, sensor count sets their cost, and the cited literature (Gherlone's 2018 review, Kefal's marine inverse elements) works on exactly that; Case IV reconstructs an Aluminium 2024-T3 fuselage stiffened panel under cabin pressurisation from 120 instrumented elements out of 520."
+    },
+    "proven": {
+      "answer": "partly",
+      "why": "Cases I to III support the accuracy and faster-convergence claims with numbers that recalculate, but two claims reach further: computational efficiency is asserted throughout with no timing, operation count or degree-of-freedom comparison anywhere, and the claim of quantifying degradation rests on a damage-index contour whose true and recovered defect size are never compared."
+    },
+    "open": {
+      "answer": "partly",
+      "why": "The paper carries no data or code link, only a statement that data are available from the corresponding author on request, so nothing can be downloaded today; against that, Appendices A to D give every shape function and coefficient and all five cases give full geometry, material and loading, so it can be rebuilt with effort."
+    },
+    "clean": {
+      "answer": "partly",
+      "why": "Eight sentences searched with no matching text found, sixteen references looked up and all found, no retraction. Slips: the text gives 0.14% where Table 2 gives 0.24% for the same iKS3 run, 24 x 6 where Table 1 says 24 x 8, and 0.24% for the iMIN3 40 x 40 where Table 2 says 0.22%; Equation (35) uses a and b the opposite way round to the definitions beside it."
+    }
+  },
+  "evidence": [
+    {
+      "quote": "The proposed inverse formulation is efficient and requires fewer strain sensors to achieve accurate and reliable displacement field reconstruction than existing inverse elements based on the First Order Shear Deformation Theory (FSDT).",
+      "where": "Abstract, page 20",
+      "note": "Main claim. The sensor part is supported: Table 2 gives iKS3 at 10 x 10 an error of 0.24% and iMIN3 needs 40 x 40 for 0.22%; Table 3 gives iKS3 at 24 x 24 an error of 4.04% and iMIN3 at 32 x 32 a larger 5.19%."
+    },
+    {
+      "quote": "The iKS3 inverse element, using a 10 × 10 discretization, reconstructs the dimensionless transverse displacement with an absolute error of only 0.14%",
+      "where": "Section 3.2, page 29",
+      "note": "Table 2 gives 0.24% for the same run. Recalculated: (4.062 - 4.052) / 4.062 = 0.246%, so the table value is the one that follows from the numbers and the text disagrees with it."
+    },
+    {
+      "quote": "iFEM‐iKS3 10 × 10 −4.052 0.24% abs",
+      "where": "Table 2, page 30",
+      "note": "The table row the sentence above contradicts."
+    },
+    {
+      "quote": "It yields a 0.24% absolute error in predicting maximum displacement",
+      "where": "Section 3.2, page 29",
+      "note": "This is about iMIN3 at 40 x 40, but Table 2 gives that row 0.22%. Recalculated: (4.062 - 4.053) / 4.062 = 0.222%, so the table value is the consistent one."
+    },
+    {
+      "quote": "The reconstructed vertical displacement profiles for the 24 × 6 inverse discretization",
+      "where": "Section 3.1, page 26",
+      "note": "Table 1 lists 24 x 8 for both iFEM-iKS3 and iFEM-iMIN3 in the same case. Read on the rendered page 7 of the PDF as well as in the extracted text."
+    },
+    {
+      "quote": "iFEM‐iKS3 24 × 8 8.766 mm",
+      "where": "Table 1, page 29",
+      "note": "The table row the sentence above contradicts. The 2.86% error in the same row does recalculate: (9.025 - 8.766) / 9.025 = 2.87%."
+    },
+    {
+      "quote": "b = 1.2192 m (length), a = 0.3048 m (width)",
+      "where": "Section 3.1, page 26",
+      "note": "Equation (35), read on the rendered page 7, is V = 4Pa^3/(Etb^3) + 2(4+5v)Pa/(4Etb) = 9.025 mm. Substituting these definitions gives 0.024 mm; swapping a and b gives 9.0256 mm, which matches. Figure 5 also draws a as the short side."
+    },
+    {
+      "quote": "Gauss Locations as per the Gauss Quadrature for triangles in Master Element (A) Rule‐1, (B) Rule‐2, and (C) Rule‐3.",
+      "where": "Figure 4 caption, page 26",
+      "note": "The three panels in the figure itself are labelled Rule 1, Rule 3 and Rule 6, and show 1, 3 and 6 points. Read on the rendered page 7."
+    },
+    {
+      "quote": "This simplification reduces numerical complexity and incurs less computational overhead than more complex formulations that account for shear effects",
+      "where": "Section 3.1, page 28",
+      "note": "No timing, operation count or degree-of-freedom comparison appears anywhere in the paper; searching the full text for CPU, runtime, seconds and computation time returns nothing. The efficiency claim is argued from the absence of shear terms only."
+    },
+    {
+      "quote": "The inverse formulation reveals reliable accuracy in shape‐sensing and defect resolution, successfully detecting and quantifying material degradation defects",
+      "where": "Section 5, page 35",
+      "note": "Case V applies a degradation factor of 0.75 over a region drawn in Figure 18, but neither the region's dimensions nor any recovered size or recovered degradation factor is reported, so the quantifying part is shown only as a damage-index contour."
+    },
+    {
+      "quote": "The contour effectively pinpoints the location of material degradation and enables preliminary sizing of the defect",
+      "where": "Section 4.2, page 35",
+      "note": "Figure 21 peaks near x = 0.15 m, the plate centre, so location is shown. No size is given for the modelled defect to compare the contour against."
+    },
+    {
+      "quote": "The data that support the findings of this study are available from the corresponding author upon reasonable request",
+      "where": "Data Availability Statement, page 36",
+      "note": "The only statement of its kind; the text contains no data, code or repository link. The DOI itself resolves and the article is open access under CC BY."
+    },
+    {
+      "quote": "x32 = x3 − x2 , y23 = y3 − y3",
+      "where": "Appendix B, page 37",
+      "note": "y23 = y3 - y3 is zero as printed; y13 and y32, used in Equations (B1a) to (B1c), are never defined while y31 and y21 are defined but unused. Confirmed on the rendered page 18, so not a text-extraction artefact."
+    },
+    {
+      "quote": "Only 120 inverse elements with discrete strain measures are used to reconstruct the displacement field",
+      "where": "Section 4.1, page 33",
+      "note": "Case IV: Figure 17 gives 1.739 mm for the reference and 1.626 mm reconstructed; (1.739 - 1.626) / 1.739 = 6.50%, matching the 6.49% stated. No table accompanies Cases IV and V."
+    }
+  ],
+  "looked_at": "Full text including all four appendices and Tables 1 to 3; pages 7, 10, 14, 16 and 18 of the PDF rendered and read as images to check equations, tables and figures against the extracted text; Equations (35) and (36) and every error percentage in Tables 1 to 3 recalculated in Python, plus the cabin pressure conversion; eight distinctive sentences searched (Europe PMC open-access full text and Crossref), no match found; sixteen references looked up in Crossref, all found with matching year, journal and pages; Crossref update-to retraction check, none. There is no data or code link in the paper to try. Europe PMC indexes open-access full text only, so the empty phrase searches are not proof that the passages are original, and no web search calls were used.",
+  "agent": "claude-opus-5-5",
+  "date": "2027-01-01",
+  "picked": "chosen"
+}

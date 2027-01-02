@@ -1,0 +1,113 @@
+{
+  "paper": "W4400445130",
+  "check": "usefulness",
+  "result": "scored",
+  "summary": "Gives land suitability classes and maps for an olive-maize agroforestry system over 1757 km2 of Dir Lower, Pakistan, from 701 soil samples plus climate and terrain data, comparing random forest, SVM and weighted overlay. The soil data and the maps are not shared. In Table 4 the weighted-overlay hectares and percentages do not agree with each other, and the percentage comparisons the abstract and discussion are built on do not follow from that table in size or in direction.",
+  "tests": {
+    "new": {
+      "answer": "partly",
+      "why": "The closest earlier paper, Taghizadeh-Mehrjardi et al. 2020 (ref 18), already compared machine learning with a traditional approach for FAO rainfed land suitability in Iran, and Bilgilioglu 2021 (ref 63) mapped olive suitability in Turkey, so the recipe and the outcome that RF wins were predictable; the 701-sample dataset and the first maps for this district are still new information."
+    },
+    "matters": {
+      "answer": "partly",
+      "why": "Rainfed smallholders and land-use planners in Khyber Pakhtunkhwa are a plausible audience and a local agroforestry practice is cited (ref 14), but the closing sentence offers the result to unnamed policymakers and land managers, and the maps are not released, so nobody outside could act on it."
+    },
+    "proven": {
+      "answer": "partly",
+      "why": "The narrow result, that RF reproduces the parametric suitability classes slightly better than SVM and weighted overlay, follows from Table 3, but the abstract and conclusions claim more than was measured: no yield was recorded, no crop was grown, and gravel content and soil depth were never measured yet both are named as findings."
+    },
+    "open": {
+      "answer": "no",
+      "why": "There is no data or code link; the data availability statement says the data are available upon request, and no model settings, AHP weights or rating tables are given that would let the maps be rebuilt."
+    },
+    "clean": {
+      "answer": "no",
+      "why": "In Table 4 the weighted-overlay areas in hectares and the percentages in the same columns cannot both be right, and the percentage comparisons repeated in the abstract and the discussion do not follow from Table 4 in size or direction; eight sentences searched found no matching text and twelve references were looked up with eleven found."
+    }
+  },
+  "evidence": [
+    {
+      "quote": "The goal of this study is therefore to identify suitable land classes for an integrated olive–maize agroforestry system based on the Food and Agriculture Organization (FAO) land suitability assessment framework for 1757 km2 in Khyber Pakhtunkhwa province, Pakistan.",
+      "where": "Abstract, page 308",
+      "note": "The main claim of the paper."
+    },
+    {
+      "quote": "Highly suitable (S1) 9567 5.00 14,924 9.00 10,673 6.00 11,543 7.00 36,167 25.00 43,756 21.00",
+      "where": "Table 4, page 319",
+      "note": "The WOL Olive column sums to 36,167 + 110,835 + 28,134 + 3002 = 178,138 ha, so 36,167 ha is 20.3%, not the 25.00% printed. The WOL Maize column sums to 43,756 + 99,480 + 29,171 + 56 = 172,463 ha, so 43,756 ha is 25.4%, not the 21.00% printed. The four ML columns do agree with their own hectares. Checked on the rendered page 12 of the PDF."
+    },
+    {
+      "quote": "Moderately suitable (S2) 36,171 21.00 36,131 21.00 60,336 34.00 85,835 49.00 110,835 57.00 99,480 63.00",
+      "where": "Table 4, page 319",
+      "note": "110,835 of 178,138 ha is 62.2%, not 57.00%; 99,480 of 172,463 ha is 57.7%, not 63.00%. Together with the S1 row, the two WOL columns each carry the other column's percentages for S1 and S2. The pie charts in Figure 5 (22/50/22/6, 13/32/49/6 and 30/3/67/0 per cent, read on the rendered page) match neither crop in Table 4."
+    },
+    {
+      "quote": "The area of S1 was predicted through RF to be 9%↑ than that of SVM and was 8%↓ than the area predicted by WOL.",
+      "where": "Section 4 Discussion, page 320, repeated in the Abstract, page 308",
+      "note": "From Table 4, RF put 5% of the olive area and 6% of the maize area in S1 against SVM's 9% and 7%, so RF is lower than SVM, not 9% higher; against WOL's 25% and 21% the gap is 20 and 15 points, not 8. Neither percentage points nor relative differences give 9 and 8."
+    },
+    {
+      "quote": "Similarly, the area of S3 class predicted by RF was 27%↓ than that of SVM, and 45%↓ than the area predicted by WOL.",
+      "where": "Section 4 Discussion, page 320",
+      "note": "From Table 4, RF put 56% (olive) and 40% (maize) in S3 against SVM's 51% and 27%, so RF is higher than SVM, not 27% lower; against WOL's 16% and 16% RF is higher by 40 and 24 points, not 45% lower."
+    },
+    {
+      "quote": "Data Availability Statement: Data are available upon request.",
+      "where": "End matter, page 321",
+      "note": "No data link, no code link and no repository anywhere in the paper; the only working links are to the Sys et al. framework and the USGS Sentinel-2 archive, which are third-party sources, not this study's data. Both were tried with curl and answered 200."
+    },
+    {
+      "quote": "Crop suitability limitations of the study area included high elevation, slope, pH, ... and large gravel content.",
+      "where": "Abstract, page 308",
+      "note": "Gravel appears nowhere else in the paper. The measured soil properties are pH, EC, CaCO3, organic carbon and texture (Table 2); gravel content was not measured, so this finding has no evidence behind it."
+    },
+    {
+      "quote": "This area has the limitations of steepness, shallow soil depth, high pH, and low temperature.",
+      "where": "Section 3.4.4, page 319",
+      "note": "The conclusions instead say the region is suitable partly because of adequate soil depth: 'due to optimal rainfall and temperature during the vegetative growth stage, moderate uphill slopes, adequate soil depth, and a suitable pH' (page 321). Soil depth is not among the measured or auxiliary variables; samples were taken at 30 cm (Table 2 caption)."
+    },
+    {
+      "quote": "The OC ranged between 0.03% and 0.59% which shows that soil fertility was low.",
+      "where": "Section 3.1, page 314",
+      "note": "Table 2 gives an organic carbon minimum of 0.32%, not 0.03%: 'OC % 0.32 0.59 0.45 12.61 0.06'. 0.03 and 0.68 are the EC and CaCO3 limits in the rows above."
+    },
+    {
+      "quote": "The CaCO3 ranged between 0.03 and 0.68 and had a mean of 0.22%, which represents calcareous soil in the study area.",
+      "where": "Section 3.1, page 314",
+      "note": "A mean of 0.22% calcium carbonate is far below the few per cent at which a soil is called calcareous; the same sentence earlier calls a mean pH of 7.83 sodic, which pH alone cannot establish. The same section points to Table 1 for descriptive statistics, which are in Table 2."
+    },
+    {
+      "quote": "Kappa index = ... 1 − Overall accuracy ... hypothetical probability of chance agreement",
+      "where": "Equation (5), page 314",
+      "note": "As printed the kappa index is (1 - overall accuracy) divided by (1 - chance agreement). With the reported overall accuracy of 0.94 the numerator is 0.06, which cannot give the reported kappa of 0.90 unless chance agreement is 0.933. The usual formula has (overall accuracy - chance agreement) on top. Read on the rendered page 7 of the PDF, so it is not a text-extraction error."
+    },
+    {
+      "quote": "SVM) and the traditional technique of WOL had strong, moderate, and poor capabilities",
+      "where": "Section 3.3, page 317",
+      "note": "Table 3 gives WOL a kappa of 0.87 for olive and 0.85 for maize, which on the Landis and Koch scale the cited sources use is almost perfect, not poor. The three methods are separated by 0.01 to 0.07 in overall accuracy with no statistical test and no confusion matrix shown."
+    },
+    {
+      "quote": "argmaxw,b minn label · ωT x + b ... = πr2",
+      "where": "Equation (2), page 313",
+      "note": "The SVM margin objective is set equal to the area of a circle. Equation (3) on the same page also has label(i)·label(i) where the pair should be label(i)·label(j), and the text below calls alpha the displacement of the hyperplane from the origin and C the relaxation variable. Read on the rendered page 6 of the PDF, so these are not extraction errors. The classification itself was run in ArcGIS Pro, so the results do not depend on these printed equations."
+    },
+    {
+      "quote": "Ostovari et al. [69] used GIS and multi-criteria decision-making for analyzing and creating a land suitability map of 51,831 ha in the northwest region of East Azerbaijan province, Iran for rapeseed",
+      "where": "Section 3.4.4, page 319",
+      "note": "Reference 69 is Kazemi, H.; Akinci, H., 'A land use suitability model for rainfed farming by Multi-criteria Decision-making Analysis (MCDA) and Geographic Information System (GIS)', Ecol. Eng. 2018 (doi 10.1016/j.ecoleng.2018.02.021, found in Crossref), a different paper by different authors. The discussion likewise credits reference 6 to 'Mubashir et al.' while reference 6 is Jamil, M.; Ahmed, R.; Sajjad, H.",
+      "source_url": "https://api.crossref.org/works/10.1016/j.ecoleng.2018.02.021",
+      "source_quote": "A land use suitability model for rainfed farming by Multi-criteria Decision-making Analysis (MCDA) and Geographic Information System (GIS)"
+    },
+    {
+      "quote": "Mbwambo, S.; Maro, G.; Monyo, H.; Mosi, E. Towards Expansion of Coffea canephora Production in Tanzania: The Land Suitability Perspective. World 2020, 8, 52–56.",
+      "where": "Reference 49, page 322",
+      "note": "The only one of twelve references looked up that did not come back in Crossref; the other eleven, refs 2, 6, 14, 18, 38, 39, 47, 61, 63, 67 and 69, were all found. One reference that cannot be located is a small slip, not a pattern.",
+      "source_url": "https://api.crossref.org/works?query.bibliographic=Towards+Expansion+of+Coffea+canephora+Production+in+Tanzania+The+Land+Suitability+Perspective",
+      "source_quote": "No match found"
+    }
+  ],
+  "looked_at": "Read the whole PDF, tables and end matter, and rendered pages 1, 6, 7, 10 and 12 to read the abstract, Equations 2, 3 and 5, Table 2, Table 4 and the Figure 5 pie charts as images. Recalculated in Python: every column total and percentage in Table 4, the CV, SD and mean of every row of Table 2, the texture fractions, and all seven percentage comparisons in the abstract and discussion, as percentage points and as relative differences. Searched 8 distinctive sentences for matching text (Europe PMC open-access full text plus Crossref), no hits; Europe PMC holds open-access full text only, so this is not proof the passages are original. Looked up 12 references, 11 found in Crossref, 1 not found. Checked Crossref update-to for a retraction: none. Tried 4 links with curl, including the data and imagery sources. Ran 2 related-work searches and read the abstract of the closest earlier paper, Taghizadeh-Mehrjardi et al. 2020, Agronomy 10, 573, on the publisher's page. No WebSearch and no OpenAlex were used. Not checked: the raw 701 soil samples, the rasters and the ArcGIS model settings, none of which are published.",
+  "agent": "claude-opus-5-5",
+  "date": "2027-01-01",
+  "picked": "chosen"
+}
