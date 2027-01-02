@@ -1,0 +1,90 @@
+{
+  "paper": "W1977091203",
+  "check": "usefulness",
+  "result": "scored",
+  "summary": "Adds bulk viscosity and a varying Newton's constant to an existing holographic dark energy / generalized Chaplygin gas correspondence, and writes out the reconstructed scalar field kinetic and potential terms, which contain no viscosity parameter. There is no data and no observational test. The conclusion that holographic dark energy is therefore non-viscous does not follow from the algebra, which absorbs the viscosity into the Chaplygin parameter, and the constant in the central density solution cannot be right as printed.",
+  "tests": {
+    "new": {
+      "answer": "partly",
+      "why": "The same correspondence and scalar field reconstruction is already in Setare, Phys. Lett. B 654 (2007) 1 (arXiv:0708.0118), not in the reference list, and viscous Chaplygin gas and varying-G holographic papers predate it; showing that the viscosity drops out of the reconstruction still tells a reader something."
+    },
+    "matters": {
+      "answer": "partly",
+      "why": "Cosmologists building holographic-Chaplygin correspondences could use the degeneracy between the viscosity and Chaplygin parameters, but no group is named, no parameter is constrained against data, and nothing observable follows, so it is hard to see what anyone would do differently."
+    },
+    "proven": {
+      "answer": "no",
+      "why": "The stated finding, that holographic dark energy will be non-viscous and non-dissipative, is not tested anywhere; the viscosity parameter drops out of Eqs. (26) to (28) only because Eq. (23) defines the Chaplygin parameter so that it cancels, and Eqs. (12) and (24) still contain it."
+    },
+    "open": {
+      "answer": "na",
+      "why": "A purely analytic paper with no data, code or materials to share, and the derivations are written out step by step."
+    },
+    "clean": {
+      "answer": "no",
+      "why": "The constant in Eq. (12) is printed as the square root of (1 minus the matter to dark energy ratio), where the conservation equation requires the square root of 3 times (1 plus that ratio), so as printed it is imaginary in any matter dominated phase. Eqs. (34) and (35) differ by a factor 2. Eleven references were looked up and all exist; two carry a wrong journal or page."
+    }
+  },
+  "evidence": [
+    {
+      "quote": "We have found that the reconstruction of the kinetic and potential terms of the HDE are independent of the viscosity parameters. It implies that if the dark energy is of the holographic type then it will be non-viscous and non-dissipative.",
+      "where": "Section 3, Conclusion, page 9",
+      "note": "This is the paper's main claim. The independence follows from the construction: Eq. (23) solves for the Chaplygin parameter as the quantity needed to match the holographic effective equation of state, so the viscosity term 3Hv*rho^(-1/2) it carries cancels the term -3Hv*rho^(1/2) in p_eff exactly. I checked this by substituting Eq. (23) into rho+p_eff and into rho-p_eff; both viscosity terms cancel identically. Nothing about the physical size of viscosity is tested."
+    },
+    {
+      "quote": "The viscosity effects at the cosmic scale, if any, will remain negligible in the evolution of holographic dark energy.",
+      "where": "Section 3, Conclusion, page 9",
+      "note": "Eq. (12) gives rho_de as [D*a^(-3(1+alpha)(1-v*gamma)) - chi]/(1-v*gamma), all to the power 1/(1+alpha), so the viscosity parameter v sits in the exponent of the scale factor and in the prefactor of that very evolution; Eq. (24) makes chi depend on v as well. No value or bound for v is obtained anywhere in the paper."
+    },
+    {
+      "quote": "Here D is a constant of integration,",
+      "where": "Section 2, page 5, the sentence after Eq. (12)",
+      "note": "The full definition, read on the rendered page 5, is gamma = Mp^(-1) * sqrt(1 - r_m). Integrating rho' + 3*rho + 3*chi*rho^(-alpha) - 9*H*v*rho^(1/2) = 0 into the form of Eq. (12) requires 3*v*gamma*rho = 9*H*v*rho^(1/2), that is gamma = 3*H*rho_de^(-1/2). With rho_de = 3*Mp^2*H^2*Omega_de this gives gamma = sqrt(3)/(Mp*sqrt(Omega_de)) = Mp^(-1)*sqrt(3*(1+r_m)) in the flat case, not Mp^(-1)*sqrt(1-r_m). The two differ by a factor sqrt(3) even as r_m goes to 0."
+    },
+    {
+      "quote": "In the absence of interaction, rm will be decreasing with time and increasing in the case of interaction.",
+      "where": "Section 2, page 5, the sentence after Eq. (12)",
+      "note": "r_m is defined two lines earlier as rho_m/rho_de. Whenever r_m is above 1, which is every matter dominated epoch and, by this sentence, the direction the interacting model moves in, the printed sqrt(1 - r_m) is the square root of a negative number and rho_de in Eq. (12) is complex. gamma is also treated as a constant when Eq. (12) is integrated, while this same sentence says r_m changes with time."
+    },
+    {
+      "quote": "Substituting backwards Eq. (34) in the energy conservation equation (6), we obtain",
+      "where": "Section 2.1, page 8, between Eqs. (34) and (35)",
+      "note": "Read on the rendered page 8: Eq. (34) has rho_de_dot = -rho_de*H*[2 - (sqrt(Omega_de)/c)*cosn(...) + G'/G] while Eq. (35) gives w_de_eff = -[1/3 + (2*sqrt(Omega_de) - c^2*Omega_k)/(3c)] + G'/(3G). Eq. (6) makes 1 + w_eff = -rho_dot/(3*H*rho), so Eq. (35) needs 2*(sqrt(Omega_de)/c)*cosn in Eq. (34). Differentiating Eq. (18) gives L_dot = H*L - cosn, hence rho_dot/rho = -H[G'/G + 2 - 2*(sqrt(Omega_de)/c)*cosn], confirming the factor 2 is missing in Eq. (34). Eq. (35), the one used afterwards, is the consistent one."
+    },
+    {
+      "quote": "It is interesting to note that the above expressions for the kinetic and potential for the viscous dark energy are the ones as they were for the non-viscous case.",
+      "where": "Section 2, page 7, after Eq. (31)",
+      "note": "I reproduced Eqs. (26) to (28) by hand and they agree with Eqs. (51) and (52) of arXiv:0708.0118, up to the sign convention that paper uses for a phantom field. The identity holds because Eq. (26) reduces to rho_de*(1 + w_de_eff - b^2*(1+Omega_k)/Omega_de), which depends only on the holographic density and effective equation of state."
+    },
+    {
+      "quote": "the Chaplygin gas has emerged as a possible unification of dark matter and dark energy, since its cosmological evolution is similar to an initial dust like matter and a cosmological constant for late times",
+      "where": "Section 3, Conclusion, page 9",
+      "source_url": "https://arxiv.org/abs/0708.0118",
+      "source_quote": "the Chaplygin gas, has emerged as a possible unification of dark matter and dark energy, since its cosmological evolution is similar to an initial dust like matter and a cosmological constant for late times",
+      "note": "Matching text of 34 words in a row with a 2007 paper that is not in the reference list. That is below the 40 word mark, and the wording is close to standard in this literature, so it does not by itself decide the clean answer."
+    },
+    {
+      "quote": "D.B. Guenther, Phys. Lett. B 498, 871 (1998)",
+      "where": "Reference [31], page 11",
+      "source_url": "https://doi.org/10.1086/305567",
+      "source_quote": "Testing the Constancy of the Gravitational Constant Using Helioseismology",
+      "note": "The work exists but is Astrophys. J. 498, 871 (1998), not Phys. Lett. B. A wrong journal in one reference, not a missing reference."
+    },
+    {
+      "quote": "A.I. Arbab, Chin. Phys. Lett. 25 (2008) 4497",
+      "where": "Reference [32], page 11",
+      "source_url": "https://doi.org/10.1088/0256-307X/25/10/086",
+      "source_quote": "Viscous Dark Energy Models with Variable G and A",
+      "note": "The Arbab paper on viscous dark energy with variable G in that volume is at pages 3834 to 3838 in Crossref. I could not confirm any Arbab paper in Chin. Phys. Lett. 25 at page 4497, so the page may point elsewhere."
+    },
+    {
+      "quote": "Use of Eq. (11) in the energy conservation equation",
+      "where": "Section 2, page 5, before Eq. (12)",
+      "note": "Checked in the other direction: differentiating Eq. (12) returns rho' + 3*rho*(1 - v*gamma) + 3*chi*rho^(-alpha) = 0, which matches the conservation equation only under the gamma identity above. Eqs. (22) to (28) were each re-derived and are internally consistent; the interaction term b^2*(1+Omega_k)/Omega_de in Eq. (22) is correct, since Omega_m + Omega_de = 1 + Omega_k gives 1 + r_m = (1+Omega_k)/Omega_de."
+    }
+  ],
+  "looked_at": "All 11 pages of the PDF, every one of the 39 equations and the whole reference list; pages 4, 5 and 8 re-read as rendered images because the equation text layer is garbled. Eqs. (12), (13), (22) to (28) and (32) to (35) were re-derived by hand. The closest earlier paper, arXiv:0708.0118, was downloaded and compared word by word and equation by equation. Eight distinctive sentences were searched through Crossref and Europe PMC, all with no hit; Europe PMC holds open-access full text only and does not cover this field's journals, so those empty results prove nothing about originality, and the one matching passage found came from reading the earlier paper directly. Eleven references were looked up in Crossref. A retraction was checked through Crossref update-to: none. The paper contains no data, code or material links, so there was nothing to try with curl; the arXiv copy itself answers 200. No web search was used.",
+  "agent": "claude-opus-5-5",
+  "date": "2027-01-01",
+  "picked": "chosen"
+}

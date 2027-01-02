@@ -1,0 +1,92 @@
+{
+  "paper": "W2803831388",
+  "check": "usefulness",
+  "result": "scored",
+  "summary": "Gives an EXIT-chart optimisation that picks puncturing fractions and modulation sizes per variable-node degree for a hybrid FSO/RF link, and reports up to 2.25 dB gain over the authors' own earlier puncturing-only scheme. The weather robustness claimed in the abstract is represented only by a scintillation index; no code, data or degree distribution is given, so the right-regular results cannot be rebuilt; and equations (16)-(27) drop the node fractions that Fig. 2 shows.",
+  "tests": {
+    "new": {
+      "answer": "partly",
+      "why": "Over the authors' own cited [17] (Radioengineering 2016: puncturing optimisation by EXIT chart on the same hybrid link) and [18], the addition is joint optimisation of modulation size and puncturing per VN degree, which still tells you something; but the contribution bullet repeats [17] nearly word for word, and two close earlier papers, Enayati (IWOW 2015) and Tang (WCSP 2015), are not cited."
+    },
+    "matters": {
+      "answer": "partly",
+      "why": "Designers of coded hybrid FSO/RF links can use a rule for splitting bits and sizing constellations by weather, but the paper names no group beyond 'current market demand', and the gains are measured only against the paper's own regular-code baseline, so it is not shown to change anyone's design choice."
+    },
+    "proven": {
+      "answer": "partly",
+      "why": "The 2.25 dB figure follows from the paper's own contour plots, but the abstract says the algorithm performs well under all weather conditions while the simulations vary only the scintillation index and the two channel powers, with no model for the fog, snow and dust the abstract names, and no comparison with any scheme outside the authors' own line of work."
+    },
+    "open": {
+      "answer": "no",
+      "why": "No data, code or materials link appears anywhere, and the reported right-regular results cannot be rebuilt: the degree fractions, check-node degree, mother code rate and block length behind Figs. 4-7 are never given, the only code stated is the half-rate regular (3,6) code used for the Fig. 3 example, and the lookup-table and curve-fitting coefficients are not published."
+    },
+    "clean": {
+      "answer": "partly",
+      "why": "Equations (16)-(27) leave out the node fractions that Fig. 2 and the text define, so substituting the paper's (18) and (19) into (16) returns twice the optical bits it started from; two references carry details belonging to other works; nothing is retracted, eight sentences searched found no outside match, and eleven of twelve references looked up are in Crossref."
+    }
+  },
+  "evidence": [
+    {
+      "quote": "Simulation results show that the TMA performs well under all weather conditions and gives a performance gain of up to 2.25 dB considering the right-regular LDPC code.",
+      "where": "Abstract, page 30039",
+      "note": "The paper's main claim."
+    },
+    {
+      "quote": "The number of channel symbols transmitted through degree 2 and 4 VNs are given by,",
+      "where": "Section III-B, page 30043, above eq. (18) and (19)",
+      "note": "Eq. (18) is N2 = no(1-p2)/m2 and (19) is N4 = no(1-p4)/m4, with no node fractions. Substituting both into eq. (16) gives optical bits N2*m2/(1-p2) + N4*m4/(1-p4) = no + no = 2*no, not no. Fig. 2 on the same page feeds the two branches with no*v2 and no*v4, and the text under (16) defines v2 and v4, but neither symbol appears in any equation. Read on the rendered page at 110 dpi."
+    },
+    {
+      "quote": "denote the number of symbols corresponding to degree 2 and 4 VNs, being transmitted on the optical(RF) channel",
+      "where": "Section III-B, page 30042, under eq. (16)",
+      "note": "Same omission carried into eq. (24): setting m2 = m4 and p2 = p4 (and likewise on RF) makes (24) equal Rm*NH*(m/(2(1-p)) + m_hat/(2(1-p_hat))), exactly half of eq. (8) for the regular code, so the right-regular objective does not reduce to the regular one. Recomputed in Python with Rm = 0.5, NH = 1000, m = m_hat = 2, p = 0.2, p_hat = 0.3: eq. (8) = 2678.57, eq. (24) = 1339.29."
+    },
+    {
+      "quote": "AGM bit labelling for QPSK and 4-PAM in the respective AWGN RF channel and LN faded optical channel with SI = {0, 0.5, 1.0, 2} is considered. In this way all other parameters of optical channel remains same except the SI is changed.",
+      "where": "Section V, page 30046",
+      "note": "The only weather variable simulated is the scintillation index, while the abstract and conclusion speak of fog, snow and dust; no attenuation model for those appears in the paper."
+    },
+    {
+      "quote": "Numerical example is presented using half rate regular ... LDPC code assuming a single RF channel.",
+      "where": "Section IV-C, page 30045",
+      "note": "The only code specified in the paper, and it is for the Fig. 3 de-mapper example on a single RF channel. For Figs. 4-7 the degree distribution, check-node degree, mother code rate and block length are never stated, and no data, code or materials link appears anywhere in the text or references."
+    },
+    {
+      "quote": "We then extend the algorithm for the quaternary modulations scheme for the hybrid FSO/RF channel. For this we analyze the demapper EXIT curves for different mapping schemes (gray and anti-gray). We provide investigations for 4-PAM and QPSK EXIT over varying channel conditions. Then we simulate the overall EXIT chart curve for the hybrid FSO/RF channel. Since we consider the parallel channel, we also measure the best possible fraction of bits to be transmitted to the respective channel.",
+      "where": "Section I, contributions list, page 30040",
+      "source_url": "https://www.radioeng.cz/fulltexts/2016/16_04_0644_0651.pdf",
+      "source_quote": "We then extend the algorithm for the quaternary modulations scheme for the hybrid FSO/RF channel. For this we analyze the demapper EXIT curves for different mapping schemes (Gray and anti-Gray). We provide investigations for 4-PAM and QPSK EXIT over varying channel conditions. Then we simulate the overall EXIT chart curve for the hybrid FSO/RF channel. Since we consider the parallel channel, we also measure the best possible fraction of bits to be transmitted to the respective channel.",
+      "note": "About 75 words of the stated contribution repeat the authors' earlier paper, reference [17], which is cited in the same list; counted under new, not clean."
+    },
+    {
+      "quote": "According to the best of our knowledge no such analysis is done in the literature.",
+      "where": "Section I, contributions list, page 30040",
+      "source_url": "https://doi.org/10.1109/IWOW.2015.7342264",
+      "source_quote": "Throughput maximization in hybrid FSO/RF communication systems",
+      "note": "S. Enayati, H. Saeedi and N. Mokari, IWOW 2015, pp. 51-54, states the same objective in its title and is not cited; neither is C. Tang, M. Jiang and C. Zhao, 'Analysis and optimization design of P-LDPC coded hybrid FSO/RF systems', WCSP 2015 (10.1109/WCSP.2015.7341331). Both are closed access, so only their titles and venues could be read."
+    },
+    {
+      "quote": "On the performance of free-space optical communication systems over double generalized gamma channel ... IEEE J. Sel. Areas Commun., vol. 33, no. 5, pp. 1829-1840, May 2015, doi: 10.1109/JPHOT.2017.2723422",
+      "where": "Reference [13], page 30047",
+      "source_url": "https://api.crossref.org/works/10.1109/JPHOT.2017.2723422",
+      "source_quote": "On Secrecy Performance of Mixed RF-FSO Systems",
+      "note": "The DOI given for [13] resolves to reference [15], a different paper in IEEE Photonics Journal; the article itself exists under 10.1109/jsac.2015.2432529."
+    },
+    {
+      "quote": "High-availability free space optical and RF hybrid wireless networks ... IEEE J. Sel. Areas Commun., vol. 10, no. 2, pp. 45-53, Apr. 2003",
+      "where": "Reference [8], page 30047",
+      "source_url": "https://api.crossref.org/works/10.1109/mwc.2003.1196402",
+      "source_quote": "High-availability free space optical and RF hybrid wireless networks",
+      "note": "Volume, issue, pages and year are right, but the article appeared in IEEE Wireless Communications, not IEEE J. Sel. Areas Commun. Reference [17] is likewise given as pp. 12-19 where Radioengineering 25(4) carries it at pp. 644-651."
+    },
+    {
+      "quote": "1.25 dB optical power gain is achieved as compared to regular structure at k = 1 bits per hybrid symbol",
+      "where": "Section V, page 30046",
+      "note": "The next sentence reads '1 dB more gain is possible as compared to right-regular structure with partial optimization and 2.25 dB compared to regular structure at k = 1.5 bits per hybrid symbol': 1.25 + 1 = 2.25, but the two gains are read off at different throughputs, k = 1 and k = 1.5."
+    }
+  ],
+  "looked_at": "Full text of all ten pages including every equation, all seven figures and both reference columns, with pages 4, 5 and 8 rendered at 110-300 dpi and read as images to check equations (13)-(29) and Figs. 4 and 7 against the pdftotext output. Recalculated eq. (8), (16), (18), (19) and (24) in Python. Eight distinctive sentences searched as exact phrases in Europe PMC open-access full text and Crossref: no outside match, though Europe PMC holds open-access full text only, so that is not proof of originality, and one of the eight Europe PMC calls was rate-limited on its Crossref leg. Twelve references looked up in Crossref: eleven confirmed, the twelfth (ten Brink, AEU 2000) is not indexed there. Retraction checked in Crossref: none. Read the full open-access text of reference [17] (Radioengineering 2016) for the comparison under new, and checked the two arXiv links in references [20] and [21] with curl (both HTTP 200). Closest earlier work searched with Crossref, Europe PMC and arXiv; one web search was spent trying to read the Enayati 2015 abstract, which is closed access and could not be read, so that paper is described only by its title and venue.",
+  "agent": "claude-opus-5-5",
+  "date": "2027-01-01",
+  "picked": "chosen"
+}

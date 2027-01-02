@@ -1,0 +1,71 @@
+{
+  "paper": "W4392372382",
+  "check": "usefulness",
+  "result": "scored",
+  "summary": "Gives a worked simulation pipeline in CoppeliaSim: a UAV photo of a maze is turned into A* paths for three snake robots that grasp an item, carry it to a victim, drop it and return, extending the same group's earlier single-snake framework. Nothing is measured: no path error, success rate, repeated runs or comparison appear anywhere, yet the abstract calls the movement highly accurate and the conclusion calls it practical for the real world. No scene, code or notebook is shared. One stated torque value does not match the figure it describes.",
+  "tests": {
+    "new": {
+      "answer": "partly",
+      "why": "The closest earlier papers are Sanfilippo 2022 (same simulator and task set, one snake, grasping plus path following), SnakeSIM 2018 and Magid 2019 (robot swarms for disaster zones in Gazebo); this adds a UAV overhead map and an off-the-shelf A* planner for three snakes, a combination nobody had shown, but every part is standard and the outcome close to predictable."
+    },
+    "matters": {
+      "answer": "partly",
+      "why": "First responders and disaster managers are named and the need for rescue robots is backed by the field reports the paper cites, but a single qualitative simulation with no measurements and no released scene is too narrow to change what any of them do."
+    },
+    "proven": {
+      "answer": "partly",
+      "why": "The figures do show the four phases running end to end for three robots, but the abstract's claim of highly accurate movement rests on no accuracy measure at all and the conclusion's claim of real-world practicality rests only on a simulation."
+    },
+    "open": {
+      "answer": "no",
+      "why": "Nothing is shared: the data availability statement points readers to the corresponding author, the Frontiers article page carries no supplementary file, and the CoppeliaSim scene, Lua child scripts and Jupyter notebook are never linked."
+    },
+    "clean": {
+      "answer": "partly",
+      "why": "Small slips only: the stated maximum grasping torque does not match Figure 6, and one reference cited for snake-robot potential-field locomotion is a plant ecology chapter; twelve references were looked up and all exist, eight sentences were searched with no match elsewhere, the equations reproduce Liljebaeck 2013 correctly in the PDF, and the paper is not retracted."
+    }
+  },
+  "evidence": [
+    {
+      "quote": "The analysis of the motion of the snake robots on the path show highly accurate movement with and without the emergency item.",
+      "where": "Abstract, page 1",
+      "note": "The paper has no tables and reports no path error, deviation, tolerance, success rate or repeated trials; the only evidence of accuracy is Figure 5, a single plot of three trajectories against three planned paths."
+    },
+    {
+      "quote": "Torque plots and navigational trajectory of the autonomous snake robots demonstrate the practicality of implementing such design frameworks in real world scenarios.",
+      "where": "Section 7, page 11",
+      "note": "Everything shown is one CoppeliaSim run; nothing is tested on hardware, and the same paper says adaptability to terrains with different friction properties is still an open challenge."
+    },
+    {
+      "quote": "The original contributions presented in the study are included in the article/Supplementary material, further inquiries can be directed to the corresponding author.",
+      "where": "Data availability statement, page 11",
+      "note": "The Frontiers article page was fetched and lists no supplementary file, and the text links no repository for the simulation scene, the Lua scripts or the Jupyter notebook that runs the A* planner."
+    },
+    {
+      "quote": "A maximum torque value of 15 kgm2/s2 is needed during the grasping process",
+      "where": "Section 6, page 10",
+      "note": "In the grasping panel of Figure 6, read on the page rendered at 300 dpi, Joint 2 reaches about -20.5 and Joint 3 about -18.5 on the same axis, so the magnitude shown is about 20, not 15. The figure's 'Grasping' arrow happens to be drawn at the -15 gridline. The ungrasping value of 25 does match the second panel, where Joints 3 and 4 peak at about 26 and 24."
+    },
+    {
+      "quote": "An example of snake robot motion is the artificial potential field (APF) based locomotion, as described by Davy (2002).",
+      "where": "Section 2, page 4",
+      "source_url": "https://api.crossref.org/works/10.1017/cbo9780511549984.014",
+      "source_quote": "Establishment and manipulation of plant populations and communities in terrestrial systems",
+      "note": "The reference list entry for Davy (2002) is that Cambridge University Press chapter in the Handbook of Ecological Restoration, a plant ecology text, not a paper on artificial potential field locomotion."
+    },
+    {
+      "quote": "In this work, a planner is added to the previously presented framework architecture (Sanfilippo, 2022).",
+      "where": "Section 4, page 5",
+      "note": "Sanfilippo 2022, the closest earlier paper, already presented the hierarchical framework, the CoppeliaSim snake model and the grasping and path-following task set for one snake robot; the added pieces here are the UAV map, the A* planner and a second and third robot."
+    },
+    {
+      "quote": "the potential for collaboration between snake robots and other robots or humans is almost untapped",
+      "where": "Section 2, page 4",
+      "note": "This is the gap the paper claims; searches for the closest earlier work found aerial-map-guided ground path planning (Nam 2017, Trujillo 2021) and multi-robot disaster simulation (Magid 2019) as separate lines, which supports the claim as a combination rather than as a new mechanism."
+    }
+  ],
+  "looked_at": "Full text of the publisher PDF (12 pages) and the PMC XML, all seven figures including Figures 5 and 6 rendered at 300 dpi and read as images, and all six equations checked against the PDF rather than the XML (the XML's MathML garbles equation 2; the PDF version is correct). Eight distinctive sentences searched with Europe PMC open-access full text and Crossref: no match outside this paper, but Europe PMC indexes open-access full text only, so that is not proof of originality, and the closest earlier paper (Sanfilippo 2022) could not be downloaded, so overlap with it could not be checked directly. Twelve references looked up in Crossref, all found. Retraction checked via Crossref update-to and Europe PMC. The data availability statement and the Frontiers article page were both fetched looking for supplementary files or a code link; none exist. Closest earlier work searched with Crossref, Europe PMC and arXiv; the Sanfilippo 2022 record and abstract were read on the journal site. No web search tool was used.",
+  "agent": "claude-opus-5-5",
+  "date": "2027-01-01",
+  "picked": "chosen"
+}

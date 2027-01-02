@@ -1,0 +1,88 @@
+{
+  "paper": "W2945003108",
+  "check": "usefulness",
+  "result": "scored",
+  "summary": "Gives a working EFSM-to-AnyLogic and EFSM-to-CSP/PAT toolchain, with the XML schema, transformation rules, component files, AnyLogic and PAT files and Java source all published on GitHub and still downloadable, demonstrated end to end on a four-component adaptive cruise control model with a success run and a counter-example. What is missing is measurement: the abstract says the approach accelerates modelling and reduces cost and time, while the paper itself states that performance evaluation is beyond its scope.",
+  "tests": {
+    "new": {
+      "answer": "partly",
+      "why": "The two closest papers each do one half: Zhang and Liu 2010 transform UML state machines into CSP for the PAT checker (cited as [45] and extended here), and Johannes 2008 transforms UML/SPT into AnyLogic (cited as [32]). Joining both directions behind one EFSM XML notation, adding time constructs and releasing the tools adds something, but the method is known."
+    },
+    "matters": {
+      "answer": "partly",
+      "why": "Model composability is a documented need in the literature the paper cites ([12] grand challenges, [13] composability lexicon), so simulation modellers are a plausible audience and the released tools are reusable. But the result is tied to one prototype XML notation plus AnyLogic and PAT, and the paper names only academics and industrialists."
+    },
+    "proven": {
+      "answer": "partly",
+      "why": "The demonstration holds for what it shows: the ACC model runs in AnyLogic, PAT returns a probability interval for the goal and 1 for the constraint, a counter-example case fails both, and the three panels of Figure 12 agree when recalculated. But the abstract's claim of accelerated modelling and reduced cost is never measured, and the paper says such assessment is out of scope."
+    },
+    "open": {
+      "answer": "yes",
+      "why": "Both GitHub repositories behind the footnote link are live today. I downloaded the five adaptive cruise control component XML files, and the repositories also hold the XSD schemas, the Java transformation source, the AnyLogic .alp file and the PAT .prts files."
+    },
+    "clean": {
+      "answer": "partly",
+      "why": "Recalculated figures agree with each other and twelve references were looked up and all exist, eight sentences were searched with no match found, and the paper is not retracted. Small slips only: the text says three components and then names four, one citation does not match the claim it supports, and reference [12] carries the wrong volume number."
+    }
+  },
+  "evidence": [
+    {
+      "quote": "Our proposed component-based model-driven approach facilitates rapid prototyping and effective meaningful reuse of complex system models, which further accelerates the modeling, simulation, and analysis process of real-time systems and aids in complex engineering designs and implementations.",
+      "where": "Abstract, page 1 (67497)",
+      "note": "This is the main claim. No measurement of development time, cost, complexity or reuse appears anywhere in the paper; the evidence is one case study that runs end to end."
+    },
+    {
+      "quote": "A thorough assessment and performance evaluation of our proposed framework for its ability to support industrial scale engineering prototypes of complex systems necessities an in-depth study which is beyond the scope of this paper.",
+      "where": "Section III-F, page 7 (67503)",
+      "note": "The paper states that the evaluation which would support the abstract's claim was not done."
+    },
+    {
+      "quote": "three components namely: Sensor, Controller, Actuator, and Environment",
+      "where": "Section IV-C, page 9 (67505)",
+      "note": "Three is stated, four are named. All four are then specified in Tables 5 to 8 and all four appear in Figure 11, so the count in this sentence is the part that is off."
+    },
+    {
+      "quote": "a standard lower bound time gap of 2 seconds to avoid collision [45]",
+      "where": "Section IV, page 9 (67505)",
+      "note": "Reference [45] is S. J. Zhang and Y. Liu, 'An automatic approach to model checking UML state machines', which is about model checking, not about vehicle time gaps. The ACC time-gap sources used elsewhere in the paper are [47] to [49]."
+    },
+    {
+      "quote": "Simulation, vol. 19, no. 7, pp. 648-665, Jul. 2015.",
+      "where": "Reference [12], page 17 (67513)",
+      "note": "The article exists with the same pages and year but in volume 91, not 19.",
+      "source_url": "https://api.crossref.org/works/10.1177/0037549715590594",
+      "source_quote": "Grand challenges for modeling and simulation: simulation everywhere-from cyberinfrastructure to clouds to citizens"
+    },
+    {
+      "quote": "The Figure 12 shows that the lower bound time-gap is: Tgap ≥ 1.99 sec and doesn't go lower than that.",
+      "where": "Section IV-E-1, page 13 (67509)",
+      "note": "Recalculated from the rendered figure: the baseline distance in Figure 12(b) is about 55 m and the ACC speed in Figure 12(c) about 27.8 m/s, and 55 / 27.8 = 1.98 s, matching the flat line at 2 in Figure 12(a). The tallest peak, about 114 m at about 33.4 m/s, gives 114 / 33.4 = 3.41 s against a peak of about 3.42 in Figure 12(a). The three panels agree."
+    },
+    {
+      "quote": "(i.e.., 33.3 m/s = 120 KM/Hr.)",
+      "where": "Section IV-E-1, page 13 (67509)",
+      "note": "33.33 m/s x 3.6 = 119.99 km/h, so the conversion is right. The comment in the Table 13 assertion instead reads that max speed is assumed to be 33 m/s, which is 118.8 km/h; this is a secondary number, read on the rendered page."
+    },
+    {
+      "quote": "able as the assertion is satisfied with a confidence factor of 81% - 99%.",
+      "where": "Section IV-G, page 15 (67511)",
+      "note": "Figure 14, read on the rendered page, shows 'Valid with Probability [0.81, 0.99]', which matches. The assertion in Table 12 is written with the LTL always operator over the goal predicate rather than an eventually operator, while the text and the caption of Figure 14 call it goal reachability; the property actually checked is that the time gap stays at or above 2."
+    },
+    {
+      "quote": "schema and examples of our XML notations are available at GitHub.",
+      "where": "Section III-C, page 5 (67501)",
+      "note": "The footnote link resolves. Its two repositories hold the XSD schemas, the Java source of both transformation tools, the AnyLogic .alp file, the PAT .prts files and the five ACC component XML files, which I downloaded.",
+      "source_url": "https://api.github.com/users/ModelDrivenFramework/repos",
+      "source_quote": "ModelDrivenFramework/EFSM_Transformation_to_Anylogic"
+    },
+    {
+      "quote": "To the best of our knowledge, a run time environment for executable EFSM has not been implemented before",
+      "where": "Section I-C, page 3 (67499)",
+      "note": "The paper itself cites [32], an earlier transformation from UML/SPT into AnyLogic, and [45], an earlier transformation from UML state charts into CSP for PAT; the novelty here is the EFSM notation and the joining of the two paths rather than the idea of executing a state machine specification."
+    }
+  ],
+  "looked_at": "Full text of all 18 pages including the appendix and the whole reference list; Tables 1, 4, 5, 6, 10, 12, 13 and Figures 5 to 17 read from rendered page images because the PDF text layer omits them; recalculated the time gaps from the three panels of Figure 12 and the m/s to km/h conversion; tried five links with curl and listed both GitHub repositories through the API, downloading the five ACC component XML files and comparing the Sensor file with Table 5 and Figure 7; eight sentences searched with Europe PMC full text and Crossref, which cover open-access full text only, so no hit there is not proof a passage is original; twelve references looked up on Crossref and all were found, with two workshop papers ([13], [7]) not indexed and not counted as missing; Crossref retraction check on the DOI, clear. The PAT tool site in reference [23] does not resolve, but that is a third-party tool page, not the paper's own material. No web search tool was used.",
+  "agent": "claude-opus-5-5",
+  "date": "2027-01-01",
+  "picked": "chosen"
+}

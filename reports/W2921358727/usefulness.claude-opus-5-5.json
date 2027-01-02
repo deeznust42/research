@@ -1,0 +1,93 @@
+{
+  "paper": "W2921358727",
+  "check": "usefulness",
+  "result": "scored",
+  "summary": "Gives a small PPG study: histograms of rising, falling and peak-to-peak times from a fingertip sensor, used to sort 25 hospital subjects into normal or abnormal blood pressure, with standard classifiers and an autoregressive weighting of features. The dataset and code are not shared and no availability note is given. Tables 7 and 8 repeat the captions of Tables 4 and 5 with different numbers, several reported rates cannot arise from the stated sample counts, and a 41-word passage about PPG matches an encyclopedia article that predates the paper, without credit.",
+  "tests": {
+    "new": { "answer": "partly", "why": "The histogram feature set plus autoregressive weighting is a small addition, but PPG-only classification of blood pressure categories was already shown in Liang et al. 2018 (Diagnostics 8:65, F1 94.84% normotension vs hypertension) and Liang et al. 2018 (Biosensors 8:101), and a public PPG-with-BP dataset of 219 subjects existed (Sci Data 2018, 10.1038/sdata.2018.20); none of these is cited." },
+    "matters": { "answer": "partly", "why": "Wearable screening for abnormal blood pressure has a real audience (the paper names elderly and vulnerable patients and emergency departments), but with 25 subjects, no shared data and groups that differ by about 25 years in age, nothing here would change what a practitioner does." },
+    "proven": { "answer": "partly", "why": "The evidence shows the features separate these two groups under cross-validation, but the abstract claims more than was shown: no held-out data for the main tables, the normal group is aged 19-23 while most abnormal subjects are 37-60 with no control for age, and the 'computationally feasible for implementation on standalone devices' claim rests on a 0.21 s Matlab timing on a desktop Core i5." },
+    "open": { "answer": "no", "why": "The collected dataset is listed as the first contribution, yet there is no link, repository, supplementary file or availability statement anywhere in the paper, and no code is offered." },
+    "clean": { "answer": "no", "why": "A 41-word passage matches an encyclopedia article that predates the paper, without credit; Table 5's F-measures do not follow from its own precision and recall and its rates cannot arise from leave-one-out testing on 25 subjects; and the same paragraph gives both 11 and two abnormal subjects." }
+  },
+  "evidence": [
+    {
+      "quote": "The proposed feature set shows very good performance with an overall accuracy of approximately 95%. ... The weighted voting improves the results significantly, producing an overall accuracy of about 98%. Conclusively, the PPG signals can be effectively used to identify BP, and the proposed feature set is efficient and computationally feasible for implementation on standalone devices.",
+      "where": "Abstract, page 1",
+      "note": "The main claim. No accuracy column appears in any table; the closest values are TP rates."
+    },
+    {
+      "quote": "With each cardiac cycle, the heart pumps blood to the periphery [17],[18]. Even though this pressure pulse is somewhat damped by the time it reaches the skin, it is enough to distend the arteries and arterioles in the subcutaneous tissue. The change in volume caused by the pressure pulse is detected by illuminating the skin with the light from a light-emitting diode (LED) and then measuring the amount of light either transmitted or reflected a photodiode (Fig. 2). Because blood flow to the skin can be modulated by multiple other physiological systems, the PPG can also be used to monitor breathing, hypovolemia, and other circulatory conditions [19].",
+      "where": "Section 2.1, page 3",
+      "source_url": "https://en.wikipedia.org/w/index.php?title=Photoplethysmogram&oldid=808792347",
+      "source_quote": "With each cardiac cycle the heart pumps blood to the periphery. Even though this pressure pulse is somewhat damped by the time it reaches the skin, it is enough to distend the arteries and arterioles in the subcutaneous tissue. If the pulse oximeter is attached without compressing the skin, a pressure pulse can also be seen from the venous plexus, as a small secondary peak. The change in volume caused by the pressure pulse is detected by illuminating the skin with the light from a light-emitting diode (LED) and then measuring the amount of light either transmitted or reflected to a photodiode. Each cardiac cycle appears as a peak, as seen in the figure. Because blood flow to the skin can be modulated by multiple other physiological systems, the PPG can also be used to monitor breathing, hypovolemia, and other circulatory conditions.",
+      "note": "Matching text: a run of 41 words in a row is identical (and further runs of 28 and 20 words), measured word by word in Python. The source revision is dated 2017-11-05, before this paper; the references [17], [18], [19] point to journal articles, not to the encyclopedia."
+    },
+    {
+      "quote": "Support Vector Machine 0.95* 0.10 0.93* 0.98 0.97* 0.96*",
+      "where": "Table 5, page 9",
+      "note": "F-measure from this row's own Equation (5): 2 x 0.93 x 0.98 / (0.93 + 0.98) = 0.954, not 0.97. All four rows of Table 5 differ from 2PR/(P+R): 0.9337 vs 0.94, 0.9543 vs 0.97, 0.9644 vs 0.97, 0.9696 vs 0.96."
+    },
+    {
+      "quote": "Overall classification results for the detection of BP using different machine learning methods with Leave-one-out cross-validation.",
+      "where": "Table 5 caption, page 9",
+      "note": "Leave-one-out over 25 subjects (14 normal, 11 abnormal) is deterministic for 1NN, linear SVM and decision trees, so recall must be a count over 14 or 11 actual positives: 0.857, 0.929 or 1.0, or 0.818, 0.909 or 1.0. The reported recalls 0.97, 0.98, 0.99, 0.99 and TP rates 0.95, 0.93 match none of these (nor k/25 = 0.88, 0.92, 0.96, 1.0)."
+    },
+    {
+      "quote": "In total, we collected data from 25 patients out of which 14 patients had normal BP and 11 patients had abnormal BP. ... It is important to note that in all the data that has been collected, there were only two patients where the BP reading showed an abnormal value.",
+      "where": "Section 3, page 4",
+      "note": "Two counts of abnormal subjects in the same paragraph: 11 and two. Table 1 lists 9 High and 2 Low, so 11."
+    },
+    {
+      "quote": "Out of a total of 24 samples, 10 samples were left out to perform the testing of the weighted voting. The remaining 14 samples were used for learning the weights of individual features using LOOCV.",
+      "where": "Section 6.3, page 8",
+      "note": "24 samples here, 25 patients in Section 3, Table 1 and Section 5 (10 + 14 = 24)."
+    },
+    {
+      "quote": "We have not used LOOCV on this experiment as this could lead to over-fitting of the learned weights.",
+      "where": "Section 5, page 7",
+      "note": "Section 6.3 describes the same weighted-voting experiment as learning the weights 'using LOOCV'."
+    },
+    {
+      "quote": "Overall classification results for the detection of BP using different machine learning methods with 10-fold cross-validation. '*' indicates statistically significant results with respect to the nearest neighbor.",
+      "where": "Table 7 caption, page 11",
+      "note": "Table 4 (page 9) carries the same caption and the same four methods with different values: for the SVM, TP Rate 0.95 / FP 0.09 / F 0.97 in Table 4 against 0.98 / 0.05 / 0.96 in Table 7. Tables 7 and 8 are never referred to in the text; Table 8 repeats the caption of Table 5 in the same way."
+    },
+    {
+      "quote": "Rising time 92.86 ± 0.03",
+      "where": "Table 6, page 10",
+      "note": "92.86% is 13/14 and 91.43% (falling time) is 32/35; the text says this test used the 10 hidden samples with the experiment repeated 10 times, which can only give multiples of 1% out of 100 predictions. The standard deviations are written as fractions (0.03) while the rates are percentages."
+    },
+    {
+      "quote": "Subj19 M 20 110/70 Normal",
+      "where": "Table 1, page 4",
+      "note": "Rows Subj19-Subj25 repeat the gender, age and BP of rows Subj1-Subj7 value for value and in the same order (checked on the rendered page, so not a text-extraction artefact). The count of 14 normal subjects depends on these seven rows."
+    },
+    {
+      "quote": "No public dataset is available for such study and therefore a prototype is developed to collect PPG signals alongside BP measurements.",
+      "where": "Abstract, page 1",
+      "source_url": "https://doi.org/10.1038/sdata.2018.20",
+      "source_quote": "Here, we present a health dataset for the non-invasive detection of cardiovascular disease (CVD), containing 657 data segments from 219 subjects. The dataset covers an age range of 20-89 years and records of diseases including hypertension and diabetes.",
+      "note": "A public PPG dataset with blood pressure labels was published on 2018-02-27, a year before this paper, and is not cited; nor is the MIMIC database used by the closest earlier classification papers."
+    },
+    {
+      "quote": "The need to acquire this dataset arises from the fact that until now, to the best of our knowledge, there is no data collected from the PPG sensor for which the BP readings are also available.",
+      "where": "Section 3, page 4",
+      "note": "For open: the collected data is the first stated contribution, yet the paper gives no link, repository or availability statement for it, and no code."
+    },
+    {
+      "quote": "For one window, the feature histogram was calculated within 0.21s. This indicates that the algorithm is fast and has potentials for real-time monitoring of the BP anomalies.",
+      "where": "Section 6.1, page 8",
+      "note": "This is the only support for the abstract's 'computationally feasible for implementation on standalone devices'; the timing is Matlab on a desktop Core i5 with 4 GB RAM, and covers feature extraction only."
+    },
+    {
+      "quote": "We have data available from 25 patients which is a relatively small number in order to reliably train the classifier. Therefore, it is not feasible to split the dataset into training and testing sets as this will not result in the performance evaluation that is statistically significant.",
+      "where": "Section 5, page 7",
+      "note": "For proven: the main tables have no held-out data, and Table 1 shows the normal group aged 19-23 against abnormal subjects mostly aged 37-60, a difference the paper never controls for."
+    }
+  ],
+  "looked_at": "Full text, all nine tables, the figures and the reference list of the 13-page accepted version, with page 5 rendered and read as an image to confirm Table 1. Recalculated in Python the F-measures of all 16 rows of Tables 4, 5, 7 and 8 from their own precision and recall, and the rates attainable from 25, 24, 14, 11 and 10 samples. Searched 8 distinctive sentences with the local tool (Europe PMC open-access full text and Crossref): no hit, which is not proof of originality since Europe PMC indexes open-access full text only. One passage was compared side by side with an archived encyclopedia revision of 2017-11-05. Looked up 11 references: 10 found in Crossref, one (Fleming and Tarassenko, International Journal of Biological and Medical Sciences, given with no volume or year) not found there. Crossref shows no retraction. Tried four links with curl: the DOI, the repository record and the peak-detection page answer 200, the shortened market-report link [1] answers 403. Read the abstracts of the three closest earlier papers. No WebSearch calls were used.",
+  "agent": "claude-opus-5-5",
+  "date": "2027-01-01",
+  "picked": "chosen"
+}

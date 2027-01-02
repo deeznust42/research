@@ -1,0 +1,130 @@
+{
+  "paper": "W4221101433",
+  "check": "usefulness",
+  "result": "scored",
+  "summary": "Compares six satellite rainfall products against 364 Peninsular Malaysia gauges (2007-2019) and proposes a two-stage random-forest correction of IMERG, checked at 109 held-out stations. The gauge data, the corrected product and the code are all unavailable. The two-stage classify-then-regress structure predates the paper. The headline 55% RMSE reduction and the 125% improvement over linear scaling appear in no figure or table, and Figs 5 and 7 give the corrected IMERG two different hit rates (about 0.77 and about 0.95) and skill scores (0.38 and about 0.85).",
+  "tests": {
+    "new": {
+      "answer": "partly",
+      "why": "A rain/no-rain classifier followed by an amount regressor is the structure of Tao et al. (2018, J. Hydrometeorology), and random-forest merging of satellite rainfall with gauges is Baez-Villanueva et al. (2020, RSE); neither is cited, so what is new is the six-product comparison over 364 Malaysian gauges, including the first SM2RAIN-ASCAT test here."
+    },
+    "matters": {
+      "answer": "partly",
+      "why": "Flood and drought modellers in Peninsular Malaysia are a real audience and the cited literature shows the data gap, but the corrected product is never released, so the result is too narrow to change what they can do today."
+    },
+    "proven": {
+      "answer": "partly",
+      "why": "Holding out 109 stations supports the direction of the result on the metrics that are plotted, but the abstract's 55% RMSE reduction and the whole RMSE comparison with linear scaling and quantile mapping appear in no figure or table, and 'reliably replicate heavy rainfall' rests on two example days."
+    },
+    "open": {
+      "answer": "no",
+      "why": "The gauge data is withheld on the provider's instruction, the code is available from the corresponding author on request, and the bias-corrected IMERG product the paper offers has no link; only the six third-party input products download."
+    },
+    "clean": {
+      "answer": "no",
+      "why": "Figs 5 and 7 give the RF-corrected IMERG two different hit rates (median about 0.77 and about 0.95) and Pierce skill scores (0.38 and about 0.85) for the same validation stations, and the stated 125% improvement does not follow from 55% against 20%."
+    }
+  },
+  "evidence": [
+    {
+      "quote": "Comparison of IMERG and bias-corrected IMERG (BIMERG) revealed an average reduction in RMSE by 55% in simulating observed rainfall.",
+      "where": "Abstract, page 2",
+      "note": "The main quantitative claim. RMSE for the raw and corrected product is not plotted or tabulated anywhere; Fig 3 gives NRMSE for the raw products only, Fig 6 gives NRMSE for RF against ANN, and Fig 7 gives md, PBIAS, hit rate and Pierce skill score."
+    },
+    {
+      "quote": "The RF reduced RMSE in rainfall by 55% compared to 20 % by LS and 24% by QR, indicating about 125% better performance of the newly developed model than LS compared to the IMERG.",
+      "where": "Section 4.3, page 23",
+      "note": "Recalculated: (55-20)/20 = 175% against LS, (55-24)/24 = 129% against QR, and the remaining-error ratio 0.80/0.45 = 1.78, i.e. 78%. No reading of the two stated percentages gives 125%."
+    },
+    {
+      "quote": "HB of IMERG, IMERG(RF) and IMERG(KNN) were 1.20, 1.1 and 1.15, respectively, and the PSS were 0.31, 0.38 and 0.35, respectively.",
+      "where": "Section 4.2.1, page 19",
+      "note": "Fig 5 on page 20 agrees with this: for IMERG(RF) the hit-rate median is about 0.77 (box 0.745-0.785, top whisker about 0.84) and the Pierce skill score median is about 0.38. Fig 7 on page 23 plots the same IMERG(RF) at a hit-rate median of about 0.95 (quartiles 0.91-0.98, lowest point 0.69) and a Pierce skill score median of about 0.85. The two distributions barely overlap. Read on the rendered pages at 300 dpi. A regression step applied only to days already classified as rainy cannot raise the hit rate, which is hits/(hits+misses)."
+    },
+    {
+      "quote": "The codes used in the current study are available from the corresponding author on request.",
+      "where": "Code availability, page 33",
+      "note": "No repository or archive is named."
+    },
+    {
+      "quote": "The observed rainfall data is not available to be shared with a third party as per instruction from the Department of Irrigation and Drainage Malaysia.",
+      "where": "Availability of data and material, page 32",
+      "note": "The five data and preprint links that are given (Zenodo SM2RAIN-ASCAT, NASA GPM, JAXA GSMaP, CHRS, Research Square) all return 200 today, but all five are third-party inputs, not anything this study produced. The BIMERG dataset has no link."
+    },
+    {
+      "quote": "The novelty of the present study is a machine learning-based double bias-correction approach for bias correction of satellite rainfall.",
+      "where": "Section 1, page 5",
+      "source_url": "https://doi.org/10.1175/jhm-d-17-0077.1",
+      "source_quote": "a two-stage framework for precipitation estimation from bispectral information is designed, consisting of an initial rain/no-rain (R/NR) binary classification, followed by a second stage estimating the nonzero precipitation amount",
+      "note": "Tao et al., A Two-Stage Deep Neural Network Framework for Precipitation Estimation from Bispectral Satellite Information, J. Hydrometeorology, February 2018. Same two-stage structure, four years earlier, and not cited. It is applied to retrieval rather than to correcting an existing product."
+    },
+    {
+      "quote": "Recently, machine learning algorithms have also been introduced for satellite precipitation bias correction.",
+      "where": "Section 1, page 5",
+      "source_url": "https://doi.org/10.1016/j.rse.2019.111606",
+      "source_quote": "RF-MEP: A novel Random Forest method for merging gridded precipitation products and ground-based measurements",
+      "note": "Baez-Villanueva et al., Remote Sensing of Environment, 2020: random forest used to reconcile gridded satellite precipitation with gauges. Not cited; the paragraph lists only a genetic algorithm and a neural network."
+    },
+    {
+      "quote": "Though a large bias in the most suitable SBP in Malaysia (IMERG) has been reported, no attempt has been made to correct the bias in SPBs in Peninsular Malaysia.",
+      "where": "Section 1, page 5",
+      "source_url": "https://doi.org/10.2166/nh.2019.071",
+      "source_quote": "Evaluation of bias-adjusted satellite precipitation estimations for extreme flood events in Langat river basin, Malaysia",
+      "note": "Soo et al., Hydrology Research, February 2020; the Langat basin is in Peninsular Malaysia. The same Soo et al. (2020) is cited two pages earlier for a different finding."
+    },
+    {
+      "quote": "The performance of random forest (RF) was better than the k-nearest neighbourhood (KNN) for both classification and regression.",
+      "where": "Abstract, page 2",
+      "note": "Section 3.2 and Section 4.2.2 compare RF with an artificial neural network for regression; KNN is used only as a classifier, and Fig 6 plots RF against ANN."
+    },
+    {
+      "quote": "The R2 value of IMERG was found 0.57 compared to 0.1 for SM2RAIN-ASCAT, 0.15 GsMap, 0.05 PERSIANN-CSS, 0.19 PERSIANN-CDR and 0.04 CHIRPS",
+      "where": "Section 4.1, page 17",
+      "note": "In the R2 panel of Fig 3 the IMERG box has a median near 0.50 (quartiles about 0.31 and 0.545, top whisker about 0.61), PERSIANN-CDR sits near 0.13 and CHIRPS near 0.00. SM2RAIN-ASCAT (about 0.09) and GsMap (about 0.13) do match. Read on the rendered page at 300 dpi."
+    },
+    {
+      "quote": "The mean bias of IMERG for all the days considered for analysis was 158%, which was reduced to -13.3% in BIMERG.",
+      "where": "Section 4.4, page 24",
+      "note": "Section 4.2 on page 19 gives the IMERG bias as a range of -0.39 to 0.64 with a median of -0.16, and the BIAS panel of Fig 3 confirms that range, with no station above about 0.5. The two statements differ in size and in sign; the aggregation also differs (per station against per calendar day), which the text does not say."
+    },
+    {
+      "quote": "Soo et al. (2019) found GSMap-NRT a better product in simulating the flow of the Kelantan River, Malaysia.",
+      "where": "Section 1, page 4",
+      "note": "Soo et al. (2020), Soo et al. (2019), Semire et al. (2012) and Wasko et al. are cited in Section 1 but have no entry in the reference list. They are real work: Crossref finds Soo et al. 2020 in Hydrology Research. Ten listed references were looked up in Crossref and all exist."
+    },
+    {
+      "quote": "convective rainfall and decreases their spatial extents (Wasko et al. Therefore, much higher spatial",
+      "where": "Section 1, page 3",
+      "note": "The citation year, the closing bracket and the end of the sentence are missing in the PDF itself, confirmed by re-extracting with pdftotext -raw and by reading the rendered page."
+    },
+    {
+      "quote": "Five categorical metrics, namely Hit rate (HR), Heidke Skill Score (HSS), Gerrity Skill Score (GSS), Hit Bias (HB) and Pierce Skill Score (PSS), was used to measure the capability of",
+      "where": "Section 3.1, page 11",
+      "note": "Eq. 11 on page 12 divides (Hits x CN) - (FA x Misses) by (FA + CN) + (Hits + Misses). The Pierce skill score divides by the product (Hits + Misses)(FA + CN); with the sum the denominator is the sample size, so the printed formula could not give the 0.31 to 0.38 values reported. Eq. 8 for the Heidke skill score is the standard one. Read on the rendered page."
+    },
+    {
+      "quote": "Fig. 3 Boxplot showing the relative performance of all six SBP in term of (1) Mean Square Error; (2) percentage of bias; (3) coefficient of determination; and (4) Kling–Gupta efficiency.",
+      "where": "Fig. 3 caption, page 17",
+      "note": "The four panels are labelled R2, KGE, NRMSE and BIAS, in that order, and Section 3.1 defines NRMSE, not mean square error; the caption's order does not match the panels."
+    },
+    {
+      "quote": "The performance of newly developed bias correction was compared with two widely used conventional bias correction methods, linear scaling (LS) and quantile regression (QR).",
+      "where": "Section 4.3, page 22",
+      "note": "Fig 7 labels the third method IMERG(QM), i.e. quantile mapping, and panel (c) colours IMERG(QM) the same red as IMERG(RF)."
+    },
+    {
+      "quote": "The BIMERG could reliably replicate the spatial distribution of heavy rainfall events, indicating its potential for hydro-climatic studies like flood and drought monitoring in the study area.",
+      "where": "Abstract, page 2",
+      "note": "Section 4.6 shows two days, 9 December 2007 and 18 December 2014. On the second the text records that 405 mm observed came out as 350 mm, and the calendar-day R2 after correction is given as 0.24."
+    },
+    {
+      "quote": "Rainfall data of 70% of stations or 255 stations were randomly selected for model calibration, while the model performance was evaluated at the remaining 109 stations.",
+      "where": "Section 3.2, page 12",
+      "note": "Checked and consistent: 0.7 x 364 = 254.8, rounded to 255, and 364 - 255 = 109. The stated gauge density also checks out: 363 km2 x 364 = 132,132 km2, about the area of Peninsular Malaysia. The regression numbers in Section 4.2.2 (NRMSE 1.4, R2 0.34, md 0.56 for RF against 2.5, 0.13, 0.43 for ANN) match Fig 6."
+    }
+  ],
+  "looked_at": "Full text of the Research Square preprint of this article, 37 pages including both tables, all fifteen equations and all eleven figures, with Figs 3, 5, 6 and 7 and the equation pages rendered at 110-300 dpi and read as images because the boxplots carry numbers that appear nowhere else; re-extracted with pdftotext -raw to tell garbled text from text that is broken in the PDF. Recalculated in Python: the 255/109 split, the gauge density against the area of Peninsular Malaysia, and the 55/20/24 percentages behind the claimed 125%. Eight distinctive sentences searched in Europe PMC full text and in Crossref, no matches; Europe PMC indexes open-access full text only, so that is not proof the wording is original, and I could not search subscription full text. Ten references looked up in Crossref and all found. Retraction checked on both the journal DOI and the preprint DOI: none. All five data and preprint links tried with curl: all resolve, with the JAXA one redirecting to a service-status page. Three closest earlier papers found through Crossref, Europe PMC and arXiv and read from their abstracts and records; I read only the abstract, not the full text, of Tao et al. 2018 and Baez-Villanueva et al. 2020. I rated the preprint because the Theoretical and Applied Climatology version of record is behind a paywall, so I could not check whether any of these points were changed in it. No WebSearch used.",
+  "agent": "claude-opus-5-5",
+  "date": "2027-01-01",
+  "picked": "chosen"
+}

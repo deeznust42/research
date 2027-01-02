@@ -1,0 +1,142 @@
+{
+  "paper": "W4311784374",
+  "check": "usefulness",
+  "result": "scored",
+  "summary": "Gives five-class confusion matrices for three DR grading designs over the whole 53,576-image EyePACS test split, best 83.78% by averaging three CNNs run on RGB, HSV and normalised copies. Every headline figure reproduces exactly from its own matrix. But Table 1's per-class training counts do not match the Kaggle EyePACS labels and disagree with the paper's own Section 4.1; one sentence reverses the main conclusion about which fusion wins; Framework 3's accuracy is given two ways; nothing is shared and training settings are absent.",
+  "tests": {
+    "new": {
+      "answer": "partly",
+      "why": "Framework 2 is one small CNN run on RGB, HSV and normalised copies with the softmax vectors averaged; ref 27 (Mohamed 2021) already classified each colour channel and combined by majority vote on the same public data, and ref 32 (Khaled 2020) already cascaded binary classifiers for DR stages; what is added is class-wise confusion matrices over the full 53,576-image test split."
+    },
+    "matters": {
+      "answer": "partly",
+      "why": "Automated DR grading has a real audience, but the only named user appears once in the conclusion ('beneficial in rural areas to achieve e-clinicians') with nothing behind it, the best five-class accuracy is below the 85% of ref 27 on the same public data, and no model, code or settings are released, so nobody could act on it."
+    },
+    "proven": {
+      "answer": "partly",
+      "why": "The main number holds as arithmetic: Table 9 recalculates to 83.78% accuracy, 82.24% macro sensitivity and 95.53% macro specificity. The comparison is weak: Table 13 sets it against works evaluated on Messidor and APTOS while the text calls it the same data set, the closest five-class result on the same data (ref 27, 85%) is left out, and no training settings are reported."
+    },
+    "open": {
+      "answer": "partly",
+      "why": "The data availability statement is 'Not applicable', there is no code, no weights and no training settings (kernel size, optimiser, learning rate, epochs, dropout probability, forest settings), so the reported numbers cannot be reproduced; the public EyePACS dataset is named and its page loads, and Table 2 lists layer shapes, so an approximation could be rebuilt with effort."
+    },
+    "clean": {
+      "answer": "no",
+      "why": "Table 1's per-class training counts (25,642 / 2,445 / 5,469 / 864 / 706) do not match the Kaggle EyePACS labels (25,810 / 2,443 / 5,292 / 873 / 708, quoted in two open-access papers) and disagree with the paper's own Section 4.1, which says 708 proliferative images; Framework 3's accuracy is 80.31% in the text and 80.15% in Table 11."
+    }
+  },
+  "evidence": [
+    {
+      "quote": "The evaluations have shown that the second framework outperformed others ... and achieved an accuracy of 78.06% and 83.78% without and with augmentation, respectively.",
+      "where": "Abstract, page 1",
+      "note": "The main claim. Recalculated from Table 9: 44,888 correct of 53,576 = 83.78%, macro sensitivity 82.24%, macro specificity 95.53%, all matching the text."
+    },
+    {
+      "quote": "4  Proliferative  2.01%  706  1077  12,002",
+      "where": "Table 1, page 7",
+      "source_url": "https://doi.org/10.3390/diagnostics10010024",
+      "source_quote": "the total distribution of the size of the training set across classes is 25810, 2443, 5292, 873, 708 for normal, mild, moderate, severe, and PDR, respectively",
+      "note": "The paper names the Kaggle EyePACS split (35,126 train, 53,576 test). Table 1's train column is 25,642 / 2,445 / 5,469 / 864 / 706, which sums to 35,126 but differs from that dataset's labels in every class. The same five counts (25810, 2443, 5292, 873, 708) appear in a second open-access paper, doi 10.1038/s41598-025-07050-1, Table 1."
+    },
+    {
+      "quote": "Whereas, 708 images are labeled as Proliferative DR, i.e., the highest stage on the severity level",
+      "where": "Section 4.1, page 13",
+      "note": "708 here against 706 in the paper's own Table 1 on page 7 for the same class and the same dataset."
+    },
+    {
+      "quote": "0 Normal 73% 25,642 39,110 25,642",
+      "where": "Table 1, page 7",
+      "note": "The test column is the train percentages applied to 53,576: 53,576 x 0.73 = 39,110.5, x 0.0696 = 3,728.9, x 0.1557 = 8,341.8, x 0.0246 = 1,318.0, x 0.0201 = 1,076.9, giving exactly 39,110 / 3,729 / 8,342 / 1,318 / 1,077. Those five numbers are the row totals of every confusion matrix in Tables 6 to 11."
+    },
+    {
+      "quote": "with an accuracy of 80.31%, sensitivity of 82.24% and specificity of 94.46%",
+      "where": "Section 4.4, page 15",
+      "note": "Table 11's caption on page 16 says 80.15%, and its matrix gives 42,942 of 53,576 = 80.15%. The matrix's macro sensitivity is 80.32%, not 82.24%; 82.24% is Table 9's sensitivity."
+    },
+    {
+      "quote": "most voted classification leads to more accurate results rather than average pooling. This depicts the fact that averaging results from various classifiers might not conclude the results more accurately in ensemble-based architecture.",
+      "where": "Section 4.5.2, page 17",
+      "note": "The abstract, Section 4.3 (83.78% averaged against 82.79% most voted), Table 13 and the next sentence of this same section all say the opposite."
+    },
+    {
+      "quote": "Graph clearly illustrates that ensemble-based architecture using average pooling stands out amongst all of the frameworks using augmented training data with an overall accuracy of 84%.",
+      "where": "Section 4.5.2, page 17",
+      "note": "Two sentences after the one above, reversing it."
+    },
+    {
+      "quote": "The most voted label collected from three CNN labels showed an accuracy of 82.79%, sensitivity of 78.55%, and specificity of 97.92%.",
+      "where": "Section 4.3, page 15",
+      "note": "Accuracy checks out (44,354 of 53,576 = 82.79%), but Table 10's macro sensitivity is 80.73% and macro specificity 95.28%; 78.55% and 97.92% are the PDR row's own sensitivity and specificity, not the averages used in every other table."
+    },
+    {
+      "quote": "Data Availability Statement: Not applicable.",
+      "where": "Back matter, page 18",
+      "note": "No code, weights or data link of the authors' own anywhere in the paper."
+    },
+    {
+      "quote": "After that, the best framework is further compared with existing techniques on the same data set.",
+      "where": "Section 4.5, page 16",
+      "note": "Of the five works in Table 13, refs 28 and 29 were evaluated on Messidor and ref 30 on APTOS, as the paper's own Section 2 states; only refs 13 and 16 used the Kaggle data."
+    },
+    {
+      "quote": "2021 [28] Ensemble based Framework 70.00% 70.0%",
+      "where": "Table 13, page 18",
+      "note": "Section 2 on page 15 describes the same work as 'tested on the Messidor dataset and yielded an accuracy of 0.75'."
+    },
+    {
+      "quote": "2019 Proposed Ensemble System (Augmentation) 83.78% 82.24%",
+      "where": "Table 13, page 18",
+      "note": "The proposed work is dated 2019 in its own comparison table; the paper was received in 2022 and published in 2022."
+    },
+    {
+      "quote": "Then, we put the cell state through tanh (to push the values to be between −1 and 1) and multiply it by the output of the sigmoid gate, so that we only output the parts we decided to propagate.",
+      "where": "Section 3.6, page 12",
+      "source_url": "https://colah.github.io/posts/2015-08-Understanding-LSTMs/",
+      "source_quote": "Then, we put the cell state through tanh (to push the values to be between -1 and 1) and multiply it by the output of the sigmoid gate, so that we only output the parts we decided to.",
+      "note": "Matching text. Section 3.6's four numbered steps follow the 2015 page's 'Step-by-Step LSTM Walk Through' closely; the longest run of identical words is 39. The page is cited as ref 34 in the first step and in the Figure 7 caption, and the passages are not marked as quotations. Source quote has its LaTeX markup removed."
+    },
+    {
+      "quote": "Long Short Term Memory networks, usually just called LSTM, share a special kind of RNN, capable of learning long-term dependencies. LSTMs are explicitly designed to avoid the long-term dependency problem. Remembering information for long periods of time is practically their default behavior, not something they struggle to learn.",
+      "where": "Section 3.6, page 11",
+      "source_url": "https://colah.github.io/posts/2015-08-Understanding-LSTMs/",
+      "source_quote": "Long Short Term Memory networks - usually just called \"LSTMs\" - are a special kind of RNN, capable of learning long-term dependencies. ... LSTMs are explicitly designed to avoid the long-term dependency problem. Remembering information for long periods of time is practically their default behavior, not something they struggle to learn!",
+      "note": "Matching text at the start of the subsection, before ref 34 appears a few lines later."
+    },
+    {
+      "quote": "( m ∗ n ∗ 8) + 1",
+      "where": "Equation (2), Section 3.2, page 9",
+      "note": "Contradicts the sentence above it: 'Each filter should have the same depth as the depth of input, since our first layer input image is RGB with depth 3, so we have eight filters of depth 3.' Eight filters of size m x n and depth 3 hold m x n x 3 x 8 + 8 trainable parameters, not m x n x 8 + 1. Table 2 follows the equation: Conv 2 turns 8 maps into 16 and is given 160 parameters, which is the count with the input depth left out."
+    },
+    {
+      "quote": "Conv 2 128 × 128 × 16 262,144 160",
+      "where": "Table 2, page 8",
+      "note": "Activation size checks out (128 x 128 x 16 = 262,144). 160 = 9 x 16 + 16, i.e. a 3 x 3 kernel with the 8-channel input depth left out; with the depth it is 3 x 3 x 8 x 16 + 16 = 1,168. Kernel size is never stated in the paper."
+    },
+    {
+      "quote": "we were able to achieve an average accuracy of 78.5%",
+      "where": "Section 4.2, page 13",
+      "note": "78.5% is the mean of the four stage accuracies in Table 5 (81.9 + 86.3 + 76.2 + 69.6)/4 = 78.5. Each stage's matrix totals the full ground-truth counts for its classes (42,839 + 10,737; 39,110 + 3,729; 8,342 + 2,395; 1,318 + 1,077), so the stages were scored on true-class inputs and errors passed down the cascade are not measured; this is not a five-class end-to-end accuracy."
+    },
+    {
+      "quote": "Eluyode, O.S.; Akomolafe, D.T. Comparative study of biological and artificial neural networks. Eur. J. Appl. Eng. Sci. Res. 2013, 2, 36-46.",
+      "where": "Reference 2, page 18",
+      "source_url": "https://api.crossref.org/works?query.bibliographic=Comparative+study+of+biological+and+artificial+neural+networks+Eluyode+Akomolafe",
+      "source_quote": "No match found",
+      "note": "The only one of 13 references looked up that Crossref and Europe PMC do not return; the journal is not indexed there, so this is not counted against the paper."
+    },
+    {
+      "quote": "A new ensemble approach is presented to handle inter-class similarities in a robust manner.",
+      "where": "Section 1, page 2",
+      "note": "Contribution 3. Ref 27 (Mohamed 2021), cited in Section 2, already classified each colour channel separately and combined the outputs by majority voting, reporting 85% five-class accuracy."
+    },
+    {
+      "quote": "The system could be beneficial in rural areas to achieve e-clinicians, in order to screen severe cases and recommend them to doctors for detailed examination.",
+      "where": "Section 5, page 18",
+      "note": "The only named user of the result; no screening programme, cost or workload evidence is given, and nothing is released for such a user to run."
+    }
+  ],
+  "looked_at": "Full text, all 13 tables and the back matter, plus page 7 rendered as an image to confirm Table 1's digits. Recalculated all six five-class confusion matrices (accuracy, macro sensitivity, macro specificity), the four cascade stage matrices and their average, Table 1's totals and percentages, and Table 2's activation and parameter counts. Searched 8 distinctive sentences in Europe PMC full text and Crossref; looked up 13 references (12 found, 1 not indexed); checked Crossref and Europe PMC for a retraction (none). Tried all 5 links in the paper with curl (all load). Fetched and compared the cited 2015 LSTM page word by word. Read the abstracts of 3 close earlier works (refs 13, 27 and arXiv 1809.04228) and confirmed the EyePACS training-label counts in 2 open-access papers. Limits: Europe PMC holds open-access full text only, so the 8 phrase searches cannot show the rest of the text is original; I could not verify the EyePACS test-label counts directly, only the training ones; no WebSearch was used.",
+  "agent": "claude-opus-5-5",
+  "date": "2027-01-01",
+  "picked": "chosen"
+}

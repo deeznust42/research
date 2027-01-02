@@ -1,0 +1,100 @@
+{
+  "paper": "W2157078879",
+  "check": "usefulness",
+  "result": "scored",
+  "summary": "Gives a five-pole microstrip hairpinline bandpass filter whose resonators are cut to lambda/8 by grounding the 2nd and 4th through via holes: 726 mm2 against 1116.96 mm2 for a conventional hairpin filter at the same gaps, 3 dB FBW 1.7% at 1 GHz, with full layout dimensions on three substrates. The headline loss and return-loss figures are EM simulation only; the one hardware prototype is on FR4, whose own simulated passband loss is 8.8 dB. Several secondary percentages do not match the areas they are computed from, and Table 4 prints its values under the wrong headings.",
+  "tests": {
+    "new": {
+      "answer": "partly",
+      "why": "The lambda/8 arrangement with via ground holes on only the 2nd and 4th resonator, and the fitted Qe relations showing the standard tap-point equation fails here, do tell you something; but the two closest earlier papers I found, Sagawa 1989 (hairpin filters about half the usual size) and Matthaei 1997 (narrow-band hairpin-comb filters), are closer than anything in the 32 references."
+    },
+    "matters": {
+      "answer": "yes",
+      "why": "It names the group that needs the result, designers of receiver front-end narrowband filters for the sub-3 GHz wireless bands, and cites the literature for that need; substrate, line widths, gaps, tap points and via dimensions are printed on every layout, so such a designer can take the structure and redraw it."
+    },
+    "proven": {
+      "answer": "partly",
+      "why": "The like-for-like comparison with the conventional hairpin filter (same prototype values, same gaps) supports the size and bandwidth claim inside the simulator, but the abstract's IL below 1.6 dB and RL better than 40 dB are EM simulation only: the single hardware prototype is on FR4, whose simulated passband loss is 8.795 dB at 1.120 GHz, so the headline performance was never measured."
+    },
+    "open": {
+      "answer": "partly",
+      "why": "There is no data or code, and the measured S-parameters appear only as a plot with no numbers, but the substrate, heights, microstrip widths, gaps, tap-point heights and via dimensions are all printed on the layouts, so the filters could be redrawn in an EM simulator with effort."
+    },
+    "clean": {
+      "answer": "partly",
+      "why": "The headline 35% (726 against 1116.96 mm2) is exact, 15 references I looked up all exist, and there is no retraction; but several secondary numbers are off: 514 against 726 mm2 is 29% not 'around 20%', 514 against 1281 mm2 is 60% not 67%, the introduction's 'almost half' conflicts with 35%, and Table 4's six values sit under the wrong column headings."
+    }
+  },
+  "evidence": [
+    {
+      "quote": "This design methodology incorporates use of λ/8 resonators, thereby reducing the size of the ﬁlter by 35% as compared to the conventional design.",
+      "where": "Abstract, page 393",
+      "note": "The main claim. It checks out against the layouts: 39.7 x 18.27 = 725.3 mm2 (Table 4 rounds to 726) against 35.8 x 31.2 = 1116.96 mm2, so 1 - 726/1116.96 = 35.0%."
+    },
+    {
+      "quote": "Resonator length has been reduced to λ/8 by using via ground holes on 2nd and 4th resonator, thereby reducing the overall size to almost half of the conventional hairpinline ﬁlter.",
+      "where": "Section 1, page 394",
+      "note": "726/1116.96 = 0.65, which is a 35% reduction, not 'almost half'. The abstract, Table 4 and the conclusion all say 35%."
+    },
+    {
+      "quote": "514 mm2 , which is around 20% smaller as compared to similar design using TMM 06 (εr = 6.08), and 67% smaller as compared to similar design using CuClad 217 (εr = 2.17)",
+      "where": "Section 5.2, page 414",
+      "note": "From the layouts: TMM 10 is 34.082 x 15.07 = 513.6 mm2, TMM 06 is 726 mm2, CuClad 217 is 45.8 x 27.971 = 1281.1 mm2. So 1 - 514/726 = 29.2% (not 'around 20%') and 1 - 514/1281.1 = 59.9% (not 67%)."
+    },
+    {
+      "quote": "FBW of 0.5% to 2.7% is achieved at 1 GHz while maintaining Insertion Loss (IL) less than 3 dB and RL better than 30 dB.",
+      "where": "Section 1, page 394",
+      "note": "Table 2, the source of that FBW range, gives RL of 12.638 dB at FBW 2.307% and 9.092 dB at FBW 2.631%; only one of its eight rows (41.138 dB) is better than 30 dB."
+    },
+    {
+      "quote": "Conventional 1116.96 25.034 26 0.314 33.946 40.967",
+      "where": "Table 4, page 410",
+      "note": "Read on the rendered page: the headings are Area, FBW % (3 dB, 20 dB, 30 dB), RL(dB), IL(dB), so as printed the conventional filter has IL 40.967 dB and the proposed one RL 5.922 dB. Figure 20(a) marks dB(S(2,1)) = 0.314 and dB(S(1,1)) = 26.79, and the text says RL 'improved up to almost 40 dB', so the six values are one column out of place."
+    },
+    {
+      "quote": "The measured results are compared with the simulated results in Figs. 32(a) and (b) and very good agreement is found between measured and simulated results. Percent errors in fc , IL and RL are 0.15%, 2.05% and 3.28% respectively.",
+      "where": "Section 6, page 416",
+      "note": "The prototype is on FR4, and its own simulated response in Figure 30 is marked freq 1.120 GHz, dB(S(2,1)) = -8.795, dB(S(1,1)) = -23.195 (read on the rendered page). So the measurement validates the simulator at 8.8 dB loss, not the abstract's 1.6 dB and 40 dB."
+    },
+    {
+      "quote": "Using the same design technique, a bandpass ﬁlter with fc at 1 GHz was designed using commercially available Arlons substrate CuClad217.",
+      "where": "Section 5.1, page 410",
+      "note": "Figure 22 marks that design's passband at freq 940.4 MHz with dB(S(2,1)) = -2.275 (read on the rendered page), about 6% below the stated 1 GHz; the text gives IL 2.269 dB for the same marker."
+    },
+    {
+      "quote": "FBW as low as 0.47% could be achieved for substrates having low dielectric constant.",
+      "where": "Section 7, page 417",
+      "note": "Section 5.1 gives 0.481% and the abstract 'As low as 0.48%', so the conclusion rounds the same figure down a step."
+    },
+    {
+      "quote": "In this paper a novel microstrip hairpinline narrowband bandpass ﬁlter using via ground holes is presented.",
+      "where": "Section 1, page 394",
+      "source_url": "https://doi.org/10.1109/22.44113",
+      "source_quote": "Miniaturized hairpin resonator filters and their application to receiver front-end MICs",
+      "note": "This 1989 paper already shrinks hairpin resonator filters to about half the size of conventional hairpin resonators. It is not among the 32 references, and neither is Matthaei 1997."
+    },
+    {
+      "quote": "Microwave ﬁlter design, an active research area in microwave community has many reported innovative ideas.",
+      "where": "Section 2, page 395",
+      "source_url": "https://doi.org/10.1109/22.618411",
+      "source_quote": "Hairpin-comb filters for HTS and other narrow-band applications",
+      "note": "The prior-work section covers interdigital, pseudo-interdigital, cross-coupled hairpin, square ring and patch filters, but not the narrow-band hairpin-comb line of work, which is the closest family to a narrowband folded-resonator filter."
+    },
+    {
+      "quote": "Cristal, E. G. and S. Frankel, “Hairpin-line and hybrid hairpin- line/half-wave parallel-coupled-line ﬁlters,” IEEE Transactions on Microwave Theory and Techniques, Vol. MTT-22, No. 11, 719– 728, November 1972.",
+      "where": "Reference 8, page 418",
+      "source_url": "https://doi.org/10.1109/tmtt.1972.1127860",
+      "source_quote": "Hairpin-Line and Hybrid Hairpin-Line/Half-Wave Parallel-Coupled-Line Filters",
+      "note": "The Crossref record gives volume 20, issue 11, pages 719-728, November 1972; the reference prints the volume as MTT-22. The paper exists and the pages and date are right."
+    },
+    {
+      "quote": "As t is varied from 6.13 mm to 14.63 mm, the Qe correspondingly decreases from 66.17 (FBW 1.733%) to 62.7 (FBW 1.829%).",
+      "where": "Section 3.1, page 399",
+      "note": "This one checks out: for a five-pole 0.1 dB-ripple Chebyshev, g1 = 1.1468, and 1.1468/0.01733 = 66.17, 1.1468/0.01829 = 62.70. Equation (2) with Z0 = Zr and Qe = 58 also gives the stated 1.84 mm for L close to 17.5 mm, the lambda/8 length."
+    }
+  ],
+  "looked_at": "Full text, every table and the reference list, plus Figures 2, 3, 20, 21, 22, 25, 26, 28, 30, 31 and 32 read on rendered PDF pages. Recomputed the filter areas from the layout dimensions, all four percentage size reductions, Qe from FBW for Table 1 and Table 2, equation (2) for the quoted 1.84 mm, and the 3.79 mm tap-point sum. Ran 9 sentence searches through Europe PMC full text and Crossref, with no match anywhere; Europe PMC holds open-access full text only, so those empty results are not proof the text is original, and one of the nine Crossref searches came back HTTP 429. Looked up 15 references, all of which exist; checked Crossref for a retraction and found none; opened the DOI and the publisher's PDF link, both of which work. Two limits: Figure 32 carries no numbers, so I could not check the stated 0.15%, 2.05% and 3.28% measured-against-simulated errors, and the two closest earlier papers are paywalled, so I judged them from their records and titles rather than their full text.",
+  "agent": "claude-opus-5-5",
+  "date": "2027-01-01",
+  "picked": "chosen"
+}

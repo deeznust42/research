@@ -1,0 +1,110 @@
+{
+  "paper": "W4400292040",
+  "check": "usefulness",
+  "result": "scored",
+  "summary": "Gives a 76.6k article/summary Urdu news dataset (BBC Urdu + DW Urdu), an mT5 cut to a 40k Urdu vocabulary (urT5, 44.78% of mT5's size), Urdu baselines, and a 40-summary human and ChatGPT comparison; the data and checkpoints are public on Hugging Face although the paper says data is on request and links nothing. The first-Urdu-dataset claim does not hold against XL-Sum (2021), which released 40,714 BBC Urdu pairs and is not cited, and the abstract's \"at par with\" English PEGASUS and BART compares ROUGE across different datasets and languages.",
+  "tests": {
+    "new": {
+      "answer": "partly",
+      "why": "The 76.6k dataset and the released urT5 checkpoints are a real resource, but XL-Sum (Hasan et al. 2021) already released 40,714 Urdu article-summary pairs from the same source, BBC Urdu, and fine-tuned mT5 on them, and MassiveSumm (Varab & Schluter 2021) also covers Urdu; neither is cited. The size-cutting method is Abdaoui et al. [42], applied to mT5 as Ushio et al. (2023) also did."
+    },
+    "matters": {
+      "answer": "yes",
+      "why": "Urdu NLP developers are a named group with no public summarization corpus of this size before, and the released dataset and urT5 checkpoints are already being reused, including a 2025 adapter built on mbshr/urt5-base-finetuned."
+    },
+    "proven": {
+      "answer": "partly",
+      "why": "The matched-size comparison holds (urT5-small 36.39 vs mT5-small 36.43 ROUGE-1), but mT5-base is never fine-tuned, so 'no degradation' for urT5-base is untested, and the abstract's 'at par with' PEGASUS and BART compares ROUGE across different datasets and languages. Extractive k is set from the gold summary's token count, so those scores are not a blind setting."
+    },
+    "open": {
+      "answer": "partly",
+      "why": "The paper's own statement is 'available from the corresponding author on reasonable request' and gives no link, but the dataset (mbshr/XSUMUrdu-DW_BBC, CC-BY-4.0, 76,627 rows) and the urT5 checkpoints are public on Hugging Face today and cite this paper; training code is not released."
+    },
+    "clean": {
+      "answer": "partly",
+      "why": "Dataset counts agree (64,540 + 12,089 = 76,629, matching 76.5k and the 72,837-row train split), 14 references checked all exist, no retraction, 8 sentences searched with no match. Slips: the abstract calls 44.78% a reduction while Section 4.2.1 calls it the size retained, and the secondary figures '0.89' and '30k' do not match Table 3."
+    }
+  },
+  "evidence": [
+    {
+      "quote": "Our adapted summarization model urT5 with up to 44.78% reduction in size as compared to mT5 can capture contextual information of low resource language effectively with evaluation score (up to 46.35 ROUGE-1, 77 BERTScore) at par with state-of-the-art models in high resource language English (PEGASUS: 47.21, BART: 45.14 on XSUM Dataset).",
+      "where": "Abstract, page 1",
+      "note": "The main claim. 46.35 and 77.0 match Table 3 (urT5-base, BBC Urdu subset). PEGASUS 47.21 and BART 45.14 are the published XSum English scores, but they are measured on a different dataset in a different language, so 'at par' is not something the experiments can show."
+    },
+    {
+      "quote": "Creation of first summarization dataset (76.5k article, summary pairs) in a low-resource language (Urdu) from publicly available sources reproducible for other languages.",
+      "where": "Section 1.2, page 2",
+      "note": "XL-Sum (2021) already released 40,714 Urdu article-summary pairs crawled from BBC Urdu, the same source as 12,089 of these pairs, and is not cited.",
+      "source_url": "https://aclanthology.org/2021.findings-acl.413.pdf",
+      "source_quote": "Urdu              40,714"
+    },
+    {
+      "quote": "To the best of our knowledge, only one summarization dataset is available in Urdu language [36] having only 50 records, hence making it infeasible for training machine learning algorithm for summarization.",
+      "where": "Section 3.1, page 5",
+      "note": "XL-Sum (Findings of ACL-IJCNLP 2021) and MassiveSumm (EMNLP 2021) both released Urdu news summarization data before this work.",
+      "source_url": "https://doi.org/10.18653/v1/2021.emnlp-main.797",
+      "source_quote": "MassiveSumm: a very large-scale, very multilingual, news summarisation dataset"
+    },
+    {
+      "quote": "was reduced to 44.78% of its original size",
+      "where": "Section 4.2.1, page 9",
+      "note": "This is right: the released weights are 1,043,376,077 bytes against mT5-base's 2,329,735,129, and 1,043,376,077 / 2,329,735,129 = 44.785%. So the size is cut by 55.22%, and the abstract's '44.78% reduction in size' states the retained share as the reduction. The figures quoted here, 2.17GB and 1.04GB, are in mixed units: as printed 1.04 / 2.17 = 47.9%, neither 44.78 nor 55.22."
+    },
+    {
+      "quote": "Experimental results show a competitive evaluation score of 46.35 ROUGE-1 at par with state-of-the-art models despite the reduction of 44.78% in the size of our model, with 40k monolingual vocabulary.",
+      "where": "Section 1.2, page 2",
+      "note": "Second place where the retained share is written as the reduction, disagreeing with Section 4.2.1's 'reduced to 44.78% of its original size'."
+    },
+    {
+      "quote": "In both extractive and abstractive summarization no degradation in the evaluation of adapted models is observed as compared to their actual multilingual models despite a significant reduction in size.",
+      "where": "Section 6.2, page 11",
+      "note": "Supported at small scale (urT5-small 36.39 vs mT5-small 36.43 ROUGE-1 F, Table 3). mT5-base is never fine-tuned, by the paper's own account because it did not fit the free Colab setup, so for urT5-base there is no multilingual counterpart to compare with."
+    },
+    {
+      "quote": "0.89 for reducing 30k training data from 72k",
+      "where": "Section 6.5, page 11",
+      "note": "Table 3 gives urT5-base 39.92 and urT5-base (50% dataset) 39.13, a gap of 0.79 on ROUGE-1 F (0.30 on BERTScore, 0.67 on precision); and half of the 72k training split is about 36k, not 30k."
+    },
+    {
+      "quote": "urT5-base ≈ 1.02GB has +3.6 ROUGE-1 improvement as compared to its comparative sized model mT5-small",
+      "where": "Section 6, page 10",
+      "note": "39.92 - 36.43 = 3.49 for urT5-base; +3.60 is the gap for urT5-base (50% epochs), 40.03 - 36.43. The size is also given as 1.02GB here and 1.04GB in Section 4.2.1."
+    },
+    {
+      "quote": "No of clusters k is found by Number of Sentences N in a Summary × Ratio of Tokens in Article A and Summary Y.",
+      "where": "Section 4.1, page 7",
+      "note": "Read on the rendered page as well as in the extracted text. Fig. 1(e) and 1(f) give mean compression of 16.72% (DW) and 9.72% (BBC), so with N the summary's sentence count (2-3 lines per Section 3.1) k would be below 1; N has to be the article's sentence count for the method to run. The formula also uses the gold summary's token count at test time."
+    },
+    {
+      "quote": "The datasets generated during and analyzed during the current study are available from the corresponding author on reasonable request.",
+      "where": "Data Availability, page 14",
+      "note": "No link is given in the paper, but the data and models are in fact public: https://huggingface.co/datasets/mbshr/XSUMUrdu-DW_BBC (CC-BY-4.0) returns 76,627 rows, 72,837 train and 3,790 test, and mbshr/urt5-base-finetuned cites this paper's arXiv DOI and reports the same scores (40.03 combined, 46.35 BBC, 36.91 DW).",
+      "source_url": "https://huggingface.co/datasets/mbshr/XSUMUrdu-DW_BBC",
+      "source_quote": "Urdu Summarization Dataset containining 76,637 records of Article + Summary pairs scrapped from BBC Urdu and DW Urdu News Websites."
+    },
+    {
+      "quote": "Research has also been made available online which can be utilized for future experiments.",
+      "where": "Section 7, page 14",
+      "note": "True of the Hugging Face release, but it disagrees with the Data Availability statement on the same page and no address is given in either place."
+    },
+    {
+      "quote": "A dataset of 76.5k data points having Article/Summary pairs were scrapped (12k from BBC Urdu and 64.5k from DW Urdu).",
+      "where": "Section 3.1, page 5",
+      "note": "Consistent: Fig. 1(e) counts 64,540 DW and Fig. 1(f) 12,089 BBC, 64,540 + 12,089 = 76,629, and the public dataset holds 76,627 rows with a 72,837-row train split, matching the '72k' used for abstractive training."
+    },
+    {
+      "quote": "The performance of ChatGPT (Dialogue based LM) on this task was lower than our model (designed specifically for summarization of a low-resource language Urdu).",
+      "where": "Section 6.7, page 14",
+      "note": "Fig. 7 gives means over 40 summaries of 0.43 / 0.76 / 0.75 (ROUGE / BERTScore / human) for urT5 against 0.34 / 0.73 / 0.72 for ChatGPT, so the gap is real but small on the two non-ROUGE measures, against a zero-shot model on the authors' own training distribution."
+    },
+    {
+      "quote": "Evaluation has been performed by 10 Human evaluators whose primary language is Urdu and who are qualified to understand the criteria set-up for the evaluation of summaries",
+      "where": "Section 6.6, page 12",
+      "note": "40 summaries and 10 evaluators, with no agreement statistic or per-rater spread reported; the human comparison is read off means in Fig. 6 and Fig. 7."
+    }
+  ],
+  "looked_at": "Full arXiv text (the record's open_copy; the ACM version at dl.acm.org answered 403), all three result tables, Fig. 1, 5, 6 and 7 read on pages rendered at 100-110 dpi, and the reference list. Recomputed in Python: 1,043,376,077 / 2,329,735,129 = 44.785%, 1.04/2.17 = 47.93%, 39.92-36.43 = 3.49, 40.03-36.43 = 3.60, 39.92-39.13 = 0.79, 64,540 + 12,089 = 76,629. Fetched the XL-Sum paper and read its Urdu count (40,714); checked MassiveSumm, Ushio et al. 2023 vocabulary trimming, and a 2023 Urdu abstractive summarization preprint as the closest earlier work. Eight distinctive sentences searched with find.py phrase (Europe PMC open-access full text plus Crossref titles and abstracts): no match, which is not proof of originality since Europe PMC indexes open-access full text only and no general web search engine was used. Fourteen references looked up in Crossref, arXiv and the ACL Anthology: all exist. Retraction check on 10.1145/3675780: none. Tried every link in the paper with curl (Mendeley 1M Urdu News, BBC Urdu, DW Urdu, spaCy, TF C4 catalog): all 200; the authors' dataset and checkpoints were found on Hugging Face by searching the model name urT5, not from the paper. No WebSearch calls were used.",
+  "agent": "claude-opus-5-5",
+  "date": "2027-01-01",
+  "picked": "chosen"
+}

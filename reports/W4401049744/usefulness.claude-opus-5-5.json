@@ -1,0 +1,96 @@
+{
+  "paper": "W4401049744",
+  "check": "usefulness",
+  "result": "scored",
+  "summary": "Gives two closed-form equations for the 28-day strength of fibre-reinforced self-compacting concrete and a downloadable 78-point dataset; the MEP equation reproduces its reported errors on that data. The objective-function value quoted for MEP in the abstract cannot follow from the paper's own formula, and the correlation matrix does not match the deposited dataset. The same author had already published the same GEP and MEP pipeline for self-compacting concrete in 2023, and neither paper is cited.",
+  "tests": {
+    "new": {
+      "answer": "no",
+      "why": "The same first author published the same GEP pipeline for 28-day strength of SCC in 2023 (231 points) and the same MEP pipeline in 2023, neither cited here; this swaps in a 78-point set with a fibre column, and that column correlates with strength at 0.049 in the deposited data, so the outcome was predictable."
+    },
+    "matters": {
+      "answer": "partly",
+      "why": "Concrete mix designers could use a closed-form strength equation, but the only audience named is 'the industry', no practitioner need is cited, and the input labels in Table 2 do not describe a usable mix."
+    },
+    "proven": {
+      "answer": "partly",
+      "why": "Re-running the published MEP equation on the deposited 78 points reproduces the reported errors, so the fit is real, but the abstract's claim of use 'for practical uses' rests on 78 literature points with no independent test set and a fibre term that barely moves strength."
+    },
+    "open": {
+      "answer": "yes",
+      "why": "The supplementary spreadsheet with all 78 mixes downloads today from the article page, and the article itself is open access."
+    },
+    "clean": {
+      "answer": "no",
+      "why": "The MEP objective function of 0.031 in the abstract cannot follow from the paper's own formula and its own performance-index values, and the correlation matrix in Fig. 5 disagrees with the dataset the paper deposited; twelve references were looked up and all exist, and there is no retraction."
+    }
+  },
+  "evidence": [
+    {
+      "quote": "The comparison of MEP and GEP models indicated that GEP gave a simple equation having lesser errors than MEP. The OF value of GEP was 0.029 compared to 0.031 of MEP.",
+      "where": "Abstract, page 1",
+      "note": "This is the main claim and the only number in the abstract that compares the two models."
+    },
+    {
+      "quote": "0.032        0.028          0.049        0.040",
+      "where": "Table 4, row for the performance index, page 12",
+      "note": "The objective function on page 9 is ((N_Training - N_Validation)/N) x p_Training + 2(N_Validation/N) x p_Validation. Those two weights add to (N_Training + N_Validation)/N = 1 for any split, so OF must lie between p_Training and p_Validation. For MEP that is between 0.040 and 0.049 (a 55/23 split gives 0.4103 x 0.049 + 0.5897 x 0.040 = 0.0437), not the 0.031 printed. The same arithmetic gives GEP 0.4103 x 0.032 + 0.5897 x 0.028 = 0.0296, which matches Table 4 exactly."
+    },
+    {
+      "quote": "Notice from Fig. 5 that strength is affected by all the explanatory variables used in the study. It is strongly correlated with cement and is having the weakest correlation with the fibre content.",
+      "where": "Section Data collection, page 8",
+      "note": "Fig. 5 lists no cement variable. Recomputing the correlation matrix from the authors' own supplementary spreadsheet (78 rows) gives r(strength, 'Silica fume') = -0.856 and r(strength, 'Coarse Agg.') = +0.574, where Fig. 5 prints -0.27 and 0.11. Over 2,000 random 70% subsets of that data those two values stayed inside [-0.918, -0.798] and [0.376, 0.730], so no training split explains the gap. Fig. 5 read on the rendered page 8."
+    },
+    {
+      "quote": "However, the subject of utilization of ML algorithms like MEP and GEP for C–S prediction of FR-SCC is comparatively unexplored.",
+      "where": "Section Research significance, page 3",
+      "source_url": "https://api.crossref.org/works/10.47852/bonviewaaes32021606",
+      "source_quote": "Thus, an innovative Machine Learning technique called Gene Expression Programming (GEP) is employed to estimate the strength of SCC. For this purpose, a database consisting of 231 datapoints is constructed using extensive literature search.",
+      "note": "That 2023 paper has the same first author and the same pipeline (70:30 split, MAE, RMSE, R, performance index), as does 'Estimation of 28-Day Compressive Strength of Self-Compacting Concrete Using Multi Expression Programming' (2023, doi 10.3390/asec2023-15525). Neither appears in the 129-item reference list; only the authors' Heliyon 2023 comparison (ref. 114) does."
+    },
+    {
+      "quote": "Silica fume        kg       x1       978        840        913.7     44.62",
+      "where": "Table 2, page 7",
+      "note": "Recomputed from the supplementary spreadsheet this row is exact (max 978, min 840, mean 913.782, sd 44.625), and the spreadsheet carries the same heading, so Table 2 matches the data. But 840-978 kg of silica fume alongside 70-190 kg of fine aggregate and 707-870 kg of coarse aggregate is not a concrete mix, and the text on page 8 instead speaks of a cement variable that Table 2 does not contain."
+    },
+    {
+      "quote": "The output of GEP algorithm given in the form of expression tree represented in Fig. 7 is decoded to get Eq. (2).",
+      "where": "Section Formulization of strength using GEP, pages 11-12",
+      "note": "Read on the rendered page 12, the fourth term is D = ((x0 x4)/-0.137 divided by x3/(x1+827.31)) raised to the fourth power, plus x5. Evaluated that way on the 78 deposited mixes it reaches 2.3e8, and the equation returns predictions up to 2.3e8 MPa against actual values of 28-68 MPa. Drop that power term and Eq. (2) gives MAE 2.19, RMSE 3.30, R2 0.934 and a20 0.974 over all 78 points, which matches Table 4; inverting the inner fraction gives the same. So the model behind it is sound and the printed term is not usable as typeset."
+    },
+    {
+      "quote": "The output of the MEP algorithm is given in the form a C++ code. It is decoded to get the expression given by Eq. (4).",
+      "where": "Section Formulization of strength using MEP, page 13",
+      "note": "Eq. (4) evaluated on all 78 deposited mixes gives MAE 2.771, RMSE 4.336, R2 0.887 and a20 0.923, sitting between the training and validation figures in Table 4 (3.02/2.75, 4.74/3.58, 0.852/0.973, 0.945/0.956). The MEP equation checks out."
+    },
+    {
+      "quote": "Figure 8.  Scatter plot of GEP.",
+      "where": "Figure 8 caption, page 12",
+      "note": "On the rendered page the two panels are headed GEP Training and GEP Validation but both series legends read MEP Training and MEP Validation; Figure 9, the MEP plot, carries the same two legends."
+    },
+    {
+      "quote": "The data used to develop the models is provided in the article.",
+      "where": "Data availability, page 17",
+      "note": "No Table A appears in the article, and the supplementary .docx holds only the caption 'Appendix. Table A. Dataset used for model development.' with no table in it. The supplementary .xlsx does hold all 78 mixes: HTTP 200, 11,713 bytes, fetched with curl, and every number in Table 2 was recomputed from it."
+    },
+    {
+      "quote": "Thus, this study presents a novel approach to predict 28-day compressive strength (C–S) of FR-SCC using Gene Expression Programming (GEP) and Multi Expression Programming (MEP) for fostering its widespread use in the industry.",
+      "where": "Abstract, page 1",
+      "note": "'The industry' is the only audience named anywhere, and no practitioner group or cited request for such an equation appears."
+    },
+    {
+      "quote": "The models were also checked using some external validation checks which also verified that MEP and GEP equations can be used to forecast the strength of FR-SCC for practical uses.",
+      "where": "Abstract, page 1",
+      "note": "The 30% validation set is also the set used to pick hyperparameters and to choose GEP over MEP, so there is no held-out test. In the deposited data fibre content correlates with strength at 0.049, so the fibre-reinforced part of the claim is not tested by these 78 mixes."
+    },
+    {
+      "quote": "The correlations between other variables are less than 0.8 mostly so they will not give rise to the problem of multi-collinearity.",
+      "where": "Section Data collection, page 8",
+      "note": "In the deposited data r(w/c, 'Silica fume') = 0.818 and r('Silica fume', 'Coarse Agg.') = -0.816, both above the 0.8 threshold the paper itself sets one sentence earlier."
+    }
+  ],
+  "looked_at": "All 21 pages of the PDF including every table and the 129 references, with pages 7, 8, 9, 12 and 14 rendered as images to read Table 2, Fig. 5, the objective-function formula, the GEP equation and Table 5. Both supplementary files downloaded with curl; the 78-row spreadsheet was used to recompute every statistic in Table 2, the full correlation matrix, and the predictions of the published GEP and MEP equations, plus 2,000 random 70% subsets. Eight distinctive sentences searched in Europe PMC open-access full text and Crossref, with no match outside this paper; Europe PMC indexes open-access full text only, so that is not proof the text is original. Twelve references looked up by DOI in Crossref, all twelve found. Retraction checked in Crossref and Europe PMC: none. Three closest earlier papers found and their abstracts read. No web search tool was used.",
+  "agent": "claude-opus-5-5",
+  "date": "2027-01-01",
+  "picked": "chosen"
+}

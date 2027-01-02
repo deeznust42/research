@@ -1,0 +1,81 @@
+{
+  "paper": "W4385445685",
+  "check": "usefulness",
+  "result": "scored",
+  "summary": "Gives a five-class endo-perio lesion classifier for periapical X-rays: pretrained AlexNet features plus an SVM get 80 of 81 held-out images right. An earlier paper sharing most of the same authors already did the same five-class periapical lesion task on a custom dataset six months before, and is not cited. The IoT dental film the title rests on is never built or measured, and the promised interface and treatment advice appear nowhere. No data, code or device design is shared. Table 4 disagrees with Figures 13-15 on the comparison classifiers.",
+  "tests": {
+    "new": {
+      "answer": "no",
+      "why": "The same five-class periapical lesion task on a custom small dataset was published six months earlier by a paper sharing most of these authors (Healthcare 2023, 11, 347), which is not cited. Against that, Prajapati et al. 2017 [22] and Mao et al. 2021 [23], swapping Mask-RCNN for pretrained AlexNet features plus an SVM left the outcome predictable, and the IoT half is never tested."
+    },
+    "matters": {
+      "answer": "partly",
+      "why": "Endodontists reading periapical films are a real named group, and the paper points to inconsistency among dentists from contrast variation, magnification and lack of experience. But nothing is released, the test set is 81 images from one institute with no external validation, and the advertised layperson use still needs a clinic X-ray exposure, so no one could act differently on this."
+    },
+    "proven": {
+      "answer": "partly",
+      "why": "The 98% figure is carried by a confusion matrix (Figure 13b, 80 of 81 correct), so the classification result holds on that split. But the abstract promises a graphic user interface, use by a layperson without a dentist, and treatment options, none of which appear anywhere; the IoT film is never measured; and Table 6 compares across different datasets and tasks."
+    },
+    "open": {
+      "answer": "no",
+      "why": "The Data Availability Statement is 'Not applicable'. The 534 radiographs, the trained model and the device schematic and firmware are not shared, the publisher page carries no supplementary files, and the only two working URLs in the paper are a component product page and a trade article."
+    },
+    "clean": {
+      "answer": "partly",
+      "why": "Table 4's KNN and retrained rows are swapped against Figures 13-15 and the running text; the text says 80% training where 453 of 534 is 84.8%; the abstract calls the classifiers unsupervised while the text calls KNN supervised; Table 6 lists 94% where the text gives 0.73 and 0.74. The headline 98% is consistent everywhere, eleven references exist, not retracted."
+    }
+  },
+  "evidence": [
+    {
+      "quote": "It was found that the proposed automated model based on the AlexNet extraction mechanism followed by the SVM classifier achieved an accuracy of 98%, showing the effectiveness of the presented approach.",
+      "where": "Abstract, page 1",
+      "note": "Main claim. Figure 13b (page 14) has diagonal 18 + 19 + 5 + 18 + 20 = 80 of 81, i.e. 98.8%, so the headline number is supported and if anything understated."
+    },
+    {
+      "quote": "Effective detection and classification of dental caries in periapical radiographs by leveraging deep learning techniques such as transfer learning and image augmentation",
+      "where": "Section 1, page 5, first contribution bullet",
+      "note": "An earlier paper sharing most of these authors ran the same five-class periapical lesion problem on a custom annotated dataset, published 25 January 2023, six months before this one was received. It is not in the reference list.",
+      "source_url": "https://doi.org/10.3390/healthcare11030347",
+      "source_quote": "the lightweight Mask-RCNN is evaluated on a custom annotated dataset comprising images of five different types of periapical lesions"
+    },
+    {
+      "quote": "Data Availability Statement: Not applicable.",
+      "where": "Back matter, page 18",
+      "note": "No data, code or materials. The MDPI article page was fetched and lists no supplementary files. The only URLs in the paper are reference [45] (sparkfun.com product page, HTTP 200) and reference [44] (a dentalcompare article); neither is data or code."
+    },
+    {
+      "quote": "the embedded artificial intelligence allows the proposed model to be effectively used by a layperson without the need for a dental expert by indicating any issues with the teeth and subsequent treatment options",
+      "where": "Abstract, page 1",
+      "note": "No interface, no layperson test and no treatment-recommendation step appears anywhere in Sections 3 to 5. Figures 4 and 5 are illustrations of the proposed film, not a built device, and no measurement of the device is reported."
+    },
+    {
+      "quote": "A total of 81 test examples were passed through the retrained model for classification, and 35 examples were misclassified by the retrained network.",
+      "where": "Section 4.3, page 15",
+      "note": "81 - 35 = 46 correct, 46/81 = 56.8%, matching Figure 14a (10 + 9 + 1 + 12 + 14 = 46) and Figure 15c, which shows Retrained 56%. Table 4 gives 69% for the retrained classifier without augmentation. The KNN and retrained rows of Table 4 are swapped in both columns: Figure 13c gives KNN 16 + 19 + 5 + 17 + 20 = 77/81 = 95.1% against Table 4's 97%, and Figure 13a gives retrained 79/81 = 97.5% against Table 4's 95%."
+    },
+    {
+      "quote": "Additionally, Table 5 shows the precision, recall, and f1-score achieved using the proposed classifier.",
+      "where": "Section 4.3, page 15",
+      "note": "Table 5's recalls times the class supports give 18(0.888) + 19(0.684) + 6(0.5) + 18(0.611) + 20(0.9) = 16 + 13 + 3 + 11 + 18 = 61 of 81 = 75.3%, and its precisions give column totals 21 + 21 + 3 + 16 + 20 = 81. That reconstructs Figure 14b, the SVM without augmentation at 75%, not the 98% configuration. The proposed configuration has no per-class precision, recall or F1 anywhere."
+    },
+    {
+      "quote": "Additionally, 80% of the dataset was used for training, and the rest was used for testing.",
+      "where": "Section 4.1, page 13",
+      "note": "Table 2 totals 122 + 124 + 39 + 118 + 131 = 534 and Table 3 totals 453 training and 81 test, so the split is 453/534 = 84.8% and 15.2%, not 80/20. Table 3's rows add up correctly: 104 + 105 + 33 + 100 + 111 = 453 and 18 + 19 + 6 + 18 + 20 = 81."
+    },
+    {
+      "quote": "classification through an unsupervised neural network",
+      "where": "Abstract, page 1",
+      "note": "The classifiers used are SVM and KNN, both supervised, trained on expert labels. Section 3.2.4 on page 13 states 'KNN is a supervised data classifier based on lazy learning'."
+    },
+    {
+      "quote": "The model obtained an accuracy of 0.73 (0.67/0.80) using Resnet18 and an accuracy of 0.74 (0.66/0.82) using Resnext50, with a mean 95% confidence interval (CI).",
+      "where": "Section 2, page 6",
+      "note": "Table 6 on page 17 lists the same methodology, 'Resnet18, Resnext50', at 94%, which the paper's own text contradicts. Tables 1 and 6 attribute it to reference [39], which is the cost-effectiveness study, while the text attributes it to [21], which is Lee et al. on bitewing radiographs."
+    }
+  ],
+  "looked_at": "Full text of the 20-page PDF including the abstract, all six tables, both sets of confusion matrices and the reference list, read in chunks; pages 9, 14, 15 and 17 rendered at 140 dpi and read as images because the confusion matrices and the accuracy bar charts are figures the text layer does not carry. Recalculated in Python: Table 2 and Table 3 totals, the train/test percentage, every diagonal and every row and column sum of Figures 13 and 14, and all of Table 5's precision, recall, F1, macro and weighted averages against Figure 14b. Nine distinctive sentences searched with Europe PMC full text and Crossref; the only hit for each was this paper itself, and since Europe PMC holds open-access full text only, that is not proof the passages are original. Eleven references looked up in Crossref and all were found. Retraction checked in Crossref and Europe PMC, none. The Data Availability Statement and the publisher page were fetched with curl and carry no supplementary files; both URLs in the reference list were tried and return HTTP 200. Four related-work searches run over Crossref, Europe PMC and arXiv. No WebSearch calls were used. Not checked: whether the 534 radiographs overlap the earlier paper's dataset, since neither is available; and whether the train/test split separates patients, which the paper does not say.",
+  "agent": "claude-opus-5-5",
+  "date": "2027-01-01",
+  "picked": "chosen"
+}
