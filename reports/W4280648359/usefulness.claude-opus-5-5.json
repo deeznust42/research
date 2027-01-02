@@ -1,0 +1,88 @@
+{
+  "paper": "W4280648359",
+  "check": "usefulness",
+  "result": "scored",
+  "summary": "Trains a small back-propagation network on 440 CFD cases for four NACA airfoils to predict lift and drag coefficients and reports a near-perfect fit. The dataset is offered only on request and no code is given. There is no baseline model, no runtime comparison with the RANS solver it is offered as an alternative to, and no test on an airfoil or flow condition outside the training grid. The headline error figure agrees with the reported correlation coefficients only when read as a mean squared error, not as the RMSE it is called.",
+  "tests": {
+    "new": {
+      "answer": "no",
+      "why": "The closest earlier work, Moin et al. 2021 (arXiv:2109.12149), already fits ANNs to lift, drag and moment coefficients of differing airfoil geometries across angle of attack, Mach and Reynolds number, and reference 4 here (Yuan et al. 2018) predicted coefficients with a ConvNet; reducing geometry to four fixed airfoil names at one Mach number makes the outcome predictable."
+    },
+    "matters": {
+      "answer": "partly",
+      "why": "The need for cheap surrogates in aerospace design is real and is stated, but the trained model covers four airfoils at a single Mach number, is not released, and use on unseen airfoils is left to future work, so nobody outside the group can act on the result."
+    },
+    "proven": {
+      "answer": "partly",
+      "why": "The narrow claim that the network reproduces the simulated coefficients holds for the sampled grid, but the paper is titled an alternative to RANS without any runtime or cost comparison, states higher accuracy than existing models without running or citing a single baseline, and never tests an airfoil or flow condition outside the training grid."
+    },
+    "open": {
+      "answer": "no",
+      "why": "The data availability statement offers the dataset only from the authors on written request, and no code, trained network, repository or supplementary file is provided."
+    },
+    "clean": {
+      "answer": "partly",
+      "why": "Ten references were looked up and all ten exist, there is no retraction, and the 440 cases match Table 1; but the headline error value agrees with the reported correlation coefficients only if it is a mean squared error rather than the RMSE it is called, the regression plot axes do not reach lift-coefficient magnitudes, and one reference carries a misspelled author name."
+    }
+  },
+  "evidence": [
+    {
+      "quote": "An RMSE value of 3.57 × 10−7 was achieved for the best performance ... validation case with 28 epochs when there were 10 neurons in the hidden layer.",
+      "where": "Abstract, page 1",
+      "note": "The main quantitative claim. The same value appears in Table 2 (page 9) and in Figure 7 (page 11), where the plot is headed Best Validation Performance is 3.5702e-07 at epoch 28. The ellipsis skips a margin note that pdftotext interleaved into the sentence."
+    },
+    {
+      "quote": "Aerodynamic Analyses of Airfoils Using Machine Learning as an Alternative to RANS Simulation",
+      "where": "Title, page 1",
+      "note": "No runtime, cost or hardware comparison between the trained network and the RANS solver is reported anywhere in the paper, so the alternative claim of the title is not measured."
+    },
+    {
+      "quote": "The results showed that the back-propagation neural network (BPNN) that was trained in this study could predict aerodynamic coefficients with a higher accuracy and lower number of prediction errors in the results compared to existing models.",
+      "where": "Section 4, page 11",
+      "note": "No existing model is run or quoted for comparison. Table 2 compares only different neuron counts of the same network, so this comparison rests on nothing in the paper."
+    },
+    {
+      "quote": "Since much less research has been conducted on the application of back-propagation neural networks in aerodynamics, we trained a BPNN model using an aerodynamic dataset that contained varying operating conditions as the input data",
+      "where": "Section 1, page 4",
+      "note": "An earlier preprint does the same task over a wider input space and is not cited.",
+      "source_url": "http://arxiv.org/abs/2109.12149v1",
+      "source_quote": "In this paper, the feasibility of applying Artificial Neural Networks (ANNs) to estimate the aerodynamic coefficients of differing airfoil geometries at varying Angle of Attack, Mach and Reynolds number is investigated."
+    },
+    {
+      "quote": "The dataset that was used in this study can be obtained from the authors upon written request.",
+      "where": "Data Availability Statement, page 13",
+      "note": "The only route to the data. No code, trained weights or supplementary files are offered."
+    },
+    {
+      "quote": "It can be seen that the best RMSE value was attained when the number of neurons in the hidden layer was 10, with RMSE value of 3.57 × 10−7 for the validation case with 28 epochs. The correlation values (R) were very close to 1 for all of the training, validation and testing cases",
+      "where": "Section 4, page 9",
+      "note": "Equation (8) gives R = sqrt(1 - sum(M-P)^2 / sum(M-Ml)^2), so RMSE = SD x sqrt(1-R^2). With R = 0.99994 for validation, sqrt(1-R^2) = 0.010954, so an RMSE of 3.57e-7 needs a target spread of 3.57e-7/0.010954 = 3.3e-5. Figure 8 shows targets running from about 0.015 to 0.19. Reading 3.57e-7 as a mean squared error gives RMSE sqrt(3.57e-7) = 5.98e-4 and a spread of 5.98e-4/0.010954 = 0.055, which does match the figure."
+    },
+    {
+      "quote": "whereas the two output parameters were coefficient of drag (CD ) and coefficient of lift (CL )",
+      "where": "Section 3.1, page 7",
+      "note": "The regression plot in Figure 8, page 12 (read on the rendered page at 300 dpi) has both axes running from about 0.015 to 0.19 in all four panels, a range that does not reach the lift-coefficient values these airfoils produce at angles of attack up to 20 degrees, so the figure does not appear to show both stated outputs."
+    },
+    {
+      "quote": "Numerical simulations were performed on each of the selected airfoils using 10 different Reynolds numbers, in the range of 0.5 to 5 million, at a fixed Mach number of 0.5.",
+      "where": "Section 2.1, page 4",
+      "note": "Mach number is listed as one of the four network inputs in Section 3.1, but it takes the single value 0.5 in all 440 cases, so that input carries no information."
+    },
+    {
+      "quote": "In total, CFD simulations of 440 cases were performed under different flow conditions.",
+      "where": "Section 2.1, page 4",
+      "note": "Recount from Table 1: 4 airfoils x 10 Reynolds numbers x 11 angles of attack (0 to 20 in steps of 2) = 440. The count agrees."
+    },
+    {
+      "quote": "Thegazy, T.; Fazio, P.; Moselhi, O. Developing Practical Neural Network Applications Using Back-Propagation.",
+      "where": "Reference 30, page 14",
+      "note": "The 1994 paper in Computer-Aided Civil and Infrastructure Engineering, doi 10.1111/j.1467-8667.1994.tb00369.x, is by Hegazy, T. Ten references were looked up in Crossref and all ten exist.",
+      "source_url": "https://api.crossref.org/works/10.1111/j.1467-8667.1994.tb00369.x",
+      "source_quote": "Developing Practical Neural Network Applications Using Back-Propagation"
+    }
+  ],
+  "looked_at": "Full text, both tables and every figure caption; pages 11 and 12 rendered as images to read the axis labels and ranges of Figures 7 and 8. Recalculated in Python: the 440-case count from Table 1, and the RMSE implied by Equation (8) and the reported R values. Eight distinctive sentences searched (Europe PMC open-access full text and Crossref): no matches. Ten references looked up in Crossref: all ten found. Crossref retraction check on the DOI: none. Three related-work searches and the abstract of the closest earlier paper read. Limits: Europe PMC holds open-access full text only, so the empty phrase searches are not proof that any passage is original; the publisher page refused an automated request with HTTP 403, so the data statement was read from the PDF; the CFD dataset itself could not be inspected because it is not published; no WebSearch was used.",
+  "agent": "claude-opus-5-5",
+  "date": "2027-01-01",
+  "picked": "chosen"
+}

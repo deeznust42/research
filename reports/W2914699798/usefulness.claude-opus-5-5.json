@@ -1,0 +1,129 @@
+{
+  "paper": "W2914699798",
+  "check": "usefulness",
+  "result": "scored",
+  "summary": "Gives a 57-indicator triple-bottom-line sustainability assessment for Malaysian food manufacturing, Monte Carlo on the quantitative indicators and fuzzy inference on the qualitative ones, with one SME case study; every reported number was reproduced from the paper's own tables. The index does not measure a sustainability level: each indicator is normalised against the company's own minimum or maximum, so the score tracks how wide the reported data range is, and the validation only re-aggregates the same distributions.",
+  "tests": {
+    "new": {
+      "answer": "partly",
+      "why": "Monte Carlo plus fuzzy sets over weighted sustainability indicators in manufacturing is already Pask et al. 2017, cited here as [79] for its normalisation equations only, and the same stochastic-fuzzy pipeline is Behrouzi and Wong 2013, cited as [71] for a Likert scale. What is added is the 57-indicator triple-bottom-line set and the qualitative sub-system, not the integration itself."
+    },
+    "matters": {
+      "answer": "partly",
+      "why": "Malaysian food manufacturing SMEs are named and [39,40] are cited for their lag in sustainability practice, so the audience is real and documented. But the output is one unit-less index for one anonymous company, it needs Crystal Ball and Matlab, and the indicator weights sit in an unpublished report, so it is too narrow to change what a manager does."
+    },
+    "proven": {
+      "answer": "no",
+      "why": "The index cannot carry the claim of measuring a sustainability level. Each quantitative indicator is normalised against the minimum or maximum of the company's own three data points, so the max point normalises to 1 for all 48 of them and the score reflects range width, not burden. Table 9 even ranks a 2-3 rating above a 3-5 one. The validation re-aggregates the same triangular distributions."
+    },
+    "open": {
+      "answer": "partly",
+      "why": "No data or code link, no software, and the 144 fuzzy rules are not listed; the indicator weights come from [78], an unpublished UTM research report. But Tables 1-9 hold the whole case-study input, and from them the reported scores were rebuilt, including the quantitative sub-system score 0.404 exactly, so the work can be redone with effort."
+    },
+    "clean": {
+      "answer": "partly",
+      "why": "All 48 normalisations, the three dimension scores, 0.518, 0.404, 0.42 and the 0.01 validation gaps reproduce; 11 references looked up, 9 found in Crossref and 2 in non-indexed local journals; no retraction; 8 sentences searched with no match. Slips only: Table 6 prints 1550 where 15500 is needed, and the 0.837/0.163 sub-system weights come out as 0.8715/0.1285 from the paper's own tables."
+    }
+  },
+  "evidence": [
+    {
+      "quote": "An overall unit-less sustainability index was calculated to evaluate the current sustainability level.",
+      "where": "Abstract, page 1",
+      "note": "The main claim: the index reports the case company's sustainability level, placed on the 0-1 scale of Table 4."
+    },
+    {
+      "quote": "as the minimum score among the three-point data",
+      "where": "Section 4, Step 4, page 6",
+      "note": "For a negative indicator the divisor is the company's own smallest of its three points, so the normalised triple is (f1/f3, f1/f2, 1). The max point is 1 in every one of the 48 quantitative rows of Tables 6-8. The normalised score therefore carries no information about the size of the emission or cost, only about the ratio between the three reported points."
+    },
+    {
+      "quote": "Halal food VL to VH Soc-F-6 + 3 5 5 5 n/a 0.6 1 1",
+      "where": "Table 9, page 13",
+      "note": "Compare with Soc-F-8 below: the better-rated indicator gets the lower normalised minimum."
+    },
+    {
+      "quote": "Soc-F-8 + 2 3 3 3 n/a 0.667 1 1",
+      "where": "Table 9, page 13",
+      "note": "Rated 2-3 out of 5, it normalises to 0.667-1, above Halal food's 0.6-1, which was rated 3-5 out of 5. 3/5 = 0.6 and 2/3 = 0.667, so the self-referential normalisation puts the worse-performing indicator ahead of the better one."
+    },
+    {
+      "quote": "The results unveiled that the case company could improve its sustainability performance more effectively by decreasing the amount of air emissions, polluted wastewater, etc., and improving the working conditions.",
+      "where": "Abstract, page 1",
+      "note": "Not carried by the numbers. The three air-emission rows Env-12, Env-13 and Env-14 have normalised weighted means of 0.0482/0.0522, 0.0443/0.0473 and 0.0413/0.0441, i.e. 92-93% of their weight, because their three data points are 2-6% apart; Env-8 water reaches only 0.0338/0.0587 = 58% because its points span 0.2 to 0.5. The attribution follows from range width, not from emission size."
+    },
+    {
+      "quote": "Overall, no aspect category scored 0.2 or higher and this showed that various opportunities exist for improvement.",
+      "where": "Section 5, page 16",
+      "note": "A floor, not a finding. Rebuilding the three Mamdani systems from Tables 1, 2 and 10 reproduces 0.175, 0.171 and 0.172 (0.1796, 0.1763, 0.1774). Their inputs are weighted values of about 0.04, so they sit in the 'low' set whatever the Likert answers were. Feeding the best possible inputs gives 0.183, 0.191, 0.181, a sub-system score of 0.555 against the case company's 0.518; the worst possible gives 0.328. No company can score above 0.56 here."
+    },
+    {
+      "quote": "findings showed an insignificant difference and confirmed the robustness and reliability of the ... proposed method for ... sustainability assessment.",
+      "where": "Section 6.1, page 18 (the PDF text layer overlays the published and peer-review versions here, so the sentence is quoted in fragments)",
+      "note": "The validation simulates the same triangular distributions at dimension level instead of indicator level. The mean of a sum of triangulars equals the sum of the means, so agreement to 0.01 is arithmetic, not evidence about the method. Summing the triangular means of Tables 6-8 with the sign of each indicator gives 0.767, 0.425 and 0.164 against the reported 0.77, 0.43 and 0.16, so no simulation is needed at all and no interval is reported for the index."
+    },
+    {
+      "quote": "Environmental 0.77",
+      "where": "Table 12, page 15",
+      "note": "Reproduced analytically: signed sum of triangular means = -0.7671. Economic -0.425 against 0.43 and social +0.1641 against 0.16."
+    },
+    {
+      "quote": "The integrated usage of stochastic and fuzzy approaches is hard to be found for sustainability assessment purposes, especially in manufacturing.",
+      "where": "Section 2.3, page 4",
+      "note": "Reference [79] of this paper is that combination, in manufacturing, with expert-weighted indicators and a case study, and it carries the uncertainty through to mean, standard deviation and variance, which this paper does not.",
+      "source_url": "https://doi.org/10.1016/j.jclepro.2016.10.038",
+      "source_quote": "A hybrid multi-criteria approach using Fuzzy set theory and Monte Carlo simulation has been developed to help evaluate the sustainability of alternative improvement options."
+    },
+    {
+      "quote": "it is hard to find a sustainability assessment method that considers both stochastic and fuzzy uncertainties concurrently",
+      "where": "Abstract, page 1",
+      "note": "Reference [71] of this paper, by the same co-author, is an integrated stochastic-fuzzy model with 28 weighted measures in four categories and an index tied to fuzzy linguistic terms, cited here only for its 1-5 Likert scale.",
+      "source_url": "https://doi.org/10.1007/s00170-013-4966-1",
+      "source_quote": "An integrated stochastic-fuzzy modeling approach for supply chain leanness evaluation"
+    },
+    {
+      "quote": "Currently, the Malaysian food manufacturing industry lags behind in applying sustainability practices in its operations [39,40].",
+      "where": "Section 1, page 3",
+      "note": "The named audience for the matters test; [39] and [40] were both found in Crossref."
+    },
+    {
+      "quote": "15500 16500 17353 n/a 1550",
+      "where": "Table 6, row Env-15, page 10",
+      "note": "The same row's normalised scores are 0.893, 0.939, 1. 15500/17353 = 0.893 and 15500/16500 = 0.939, while 1550/17353 = 0.0893, so the printed 1550 is a one-digit slip for 15500. The normalised and weighted columns are right, so nothing downstream changes."
+    },
+    {
+      "quote": "The weights of the quantitative indicators based sub-system (0.837) and qualitative indicators based sub-system (0.163) were calculated based on the indicators' weights in each sub-system, as given in [78].",
+      "where": "Section 4.5, page 16",
+      "note": "The weights in Tables 6-9 sum to 2.6149 for the 48 quantitative indicators and 0.3854 for the 9 qualitative ones, giving 0.8715 and 0.1285, not 0.837 and 0.163. The source is [78], which is not public, so the step cannot be checked. It does not move the result: 0.518*0.1285 + 0.404*0.8715 = 0.419, still 0.42."
+    },
+    {
+      "quote": "These indicators were reported in [78].",
+      "where": "Section 3, Step 2, page 5",
+      "note": "Reference [78] is 'Development of Weighted Triple-Bottom Line Sustainability Indicators for the Malaysian Food Manufacturing Industry Using the Delphi Method; Research Report; Universiti Teknologi Malaysia', an internal report with no DOI at the time of publication. Crossref has only the later journal version, 10.1016/j.jclepro.2019.04.399, published April 2019, after this paper.",
+      "source_url": "https://api.crossref.org/works?query.bibliographic=Development+of+weighted+triple-bottom+line+sustainability+indicators+Malaysian+food+manufacturing+Delphi",
+      "source_quote": "Development of weighted triple-bottom line sustainability indicators for the Malaysian food manufacturing industry using the Delphi method"
+    },
+    {
+      "quote": "Hall, T.J. The triple bottom line: What is it and how does it work? Indiana Bus. Rev. 2011, 86, 4-8.",
+      "where": "Reference [21], page 19",
+      "note": "Not indexed in Crossref. The Indiana Business Review is a real publication of Indiana University that is not deposited, so this counts as not indexed rather than not existing.",
+      "source_url": "https://api.crossref.org/works?query.bibliographic=The+triple+bottom+line+What+is+it+and+how+does+it+work+Indiana+Business+Review",
+      "source_quote": "No match found"
+    },
+    {
+      "quote": "Chen, S.-H.; Hsieh, C.H. Graded mean representation of generalized fuzzy numbers.",
+      "where": "Reference [80], page 23",
+      "note": "Not indexed in Crossref. The Journal of the Chinese Fuzzy Systems Association is not deposited; the paper is widely cited elsewhere, so not indexed rather than not existing. These two are the only ones of 11 checked that were not found.",
+      "source_url": "https://api.crossref.org/works?query.bibliographic=Graded+mean+representation+of+generalized+fuzzy+numbers",
+      "source_quote": "No match found"
+    },
+    {
+      "quote": "The overall performance score of the quantitative indicators based sub-system generated by the FIS was 0.404.",
+      "where": "Section 4.4.1, page 16",
+      "note": "Reproduced exactly. Rebuilding the dimension-level Mamdani system from Tables 1, 2 and 3 with inputs 0.77, 0.43 and 0.16, reversing the grades for the environmental and economic dimensions, gives 0.4040. The total also checks: 0.518*0.163 + 0.404*0.837 = 0.4226, rounded to 0.42."
+    }
+  ],
+  "looked_at": "Full text from the pdftotext -layout extraction, and all 14 tables. The six figures are images and could not be read, so anything about them comes from their captions and from the values quoted in the text. Recomputed in Python all 48 quantitative normalisations, the three dimension scores of Table 12, the three fuzzy aspect scores of Table 11, the quantitative sub-system score 0.404 and the total index, rebuilding the Mamdani rule bases from the examples in Table 10, and computed the best and worst scores the qualitative sub-system can reach. Searched 8 distinctive sentences in Europe PMC full text and Crossref: no match, and Europe PMC holds open-access full text only, so that is not proof the text is original; no full-text search of closed-access journals was possible, which is the main limit on the clean test. Looked up 11 references in Crossref, 9 found. Checked Crossref update-to for a retraction: none. Tried the three links in the paper with curl; there is no data or code link to test, and MDPI answers 403 to a HEAD request although the PDF itself is open access. Read the abstracts of the two closest earlier papers through Semantic Scholar. Used 1 web search, for reference [71], which returned no full abstract, so its method is described from its title and a library record only.",
+  "agent": "claude-opus-5-5",
+  "date": "2027-01-01",
+  "picked": "chosen"
+}

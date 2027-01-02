@@ -1,0 +1,101 @@
+{
+  "paper": "W3001033631",
+  "check": "usefulness",
+  "result": "scored",
+  "summary": "Gives an explicit rotating dyonic black hole metric with a global monopole in a Kiselev-type perfect fluid, with ergoregion, shadow and energy-emission curves. Every derivation I redid holds: the metric solves the field equations, the Gauss-Bonnet integral gives 2, and the shadow trends reproduce. The recipe is the one the lead author had already used for rotating black holes in perfect fluid dark matter, with the matter swapped. Two displayed equations in the central derivation contradict a third, and the section cross-references are wrong.",
+  "tests": {
+    "new": {
+      "answer": "partly",
+      "why": "Closest earlier papers: Haroon et al., Phys. Rev. D 99, 044015 (2019), same lead author and the same Newman-Janis-then-shadow recipe for perfect fluid dark matter; Hou, Xu and Wang, JCAP 12, 040 (2018); Teixeira Filho and Bezerra, Phys. Rev. D 64, 084009 (2001). The metric and the celestial coordinates for a non-flat asymptotic are new, but the shadow trend follows from the known deficit factor."
+    },
+    "matters": {
+      "answer": "partly",
+      "why": "The audience named is the black hole shadow community working towards EHT data, and later papers do build on this metric. But no bound on any parameter is drawn from an observation, the monopole and fluid values are chosen so the curves separate on a plot, and a reader in that field would not do anything differently."
+    },
+    "proven": {
+      "answer": "partly",
+      "why": "What I could redo holds: Eq. (19) solves Eqs. (17)-(18) with the density of Eq. (20), the integral of Eq. (55) gives 2.000000, and the shadow trends reproduce. But the rotating metric is only asserted to solve the field equations by citing [50], Maxwell's equations are never checked for Eq. (43), and Eq. (47) gives unequal pressures, not the perfect fluid of the title."
+    },
+    "open": {
+      "answer": "na",
+      "why": "A purely analytic paper: no data, code or materials, and no availability statement. The metric and shadow equations are given in full and I regenerated the trends of Figures 3-5 from them in Python; the arXiv copy and the DOI both resolve."
+    },
+    "clean": {
+      "answer": "partly",
+      "why": "Slips only, and no main number is wrong. Eq. (71) and Eq. (74) each disagree with Eq. (73) by a factor of two, but the figures match the corrected forms. Five section cross-references point at the wrong sections, three references are never cited and one has no journal or year. Eleven references looked up all exist, eight sentences searched, no retraction."
+    }
+  },
+  "evidence": [
+    {
+      "quote": "In this paper we revisit and extend the prior work of Filho and Bezerra [1] to rotating dyonic global monopoles in presence of a perfect fluid.",
+      "where": "Abstract, page 1",
+      "note": "The main claim. The static metric of Eq. (19) does solve Eqs. (17) and (18): with f = 1 - 8*pi*g^2 - 2M/r + Q^2/r^2 - v*r^(-1-3w), r*f' + f - 1 + 8*pi*g^2 + Q^2/r^2 = 3*w*v*r^(-1-3w), which cancels 8*pi*rho for rho = -3*w*v/(8*pi*r^(3+3w)), exactly Eq. (20); Eq. (18) then closes to 0 identically."
+    },
+    {
+      "quote": "Combining Eqs. (70-71) results in",
+      "where": "Section V, page 16",
+      "note": "Eq. (72) gives A(r) = d(Delta)/dr / (2r), so Eq. (71) should read 4(r^2+a^2-a*xi) - 2[eta+(xi-a)^2]A(r) = 0. As printed, Eq. (71) with Eq. (70) yields a*xi = r^2 + a^2 - 4*Delta/A(r), while Eq. (73) prints 2*Delta/A(r). Eq. (73) is the correct one."
+    },
+    {
+      "quote": "It is worth mentioning here that impact parameters",
+      "where": "Section V, page 16, just after Eq. (74)",
+      "note": "Eq. (74) prints eta = 4*Delta/A^2 - (1/a^2)(r^2 - Delta/A^2)^2; its own Eq. (73) gives (r^2 - 2*Delta/A)^2. Read on the rendered page 16 to rule out PDF garbling. For M=1, a=0.42, Q=0.01, the printed form gives beta up to 19.8 and alpha up to 185; the corrected form gives alpha in -4.29 to 5.99 and beta at most 5.20, which is what Figure 3 shows."
+    },
+    {
+      "quote": "Hence the surface topology is a 2-sphere at the event horizon, since we know that",
+      "where": "Section III A, page 12, after Eq. (56)",
+      "note": "Checked: for the horizon metric of Eq. (49) with r+ = 1.7, a = 0.6 the Ricci scalar computed numerically matches Eq. (54) to six decimals, and the integral of Eq. (55) gives 2.000000. The horizon 2-geometry depends only on r+ and a, so this result is the same as for Kerr and does not depend on the monopole or the fluid."
+    },
+    {
+      "quote": "The dependence of Rs on parameter γ is such that as γ increases the radius Rs also increases.",
+      "where": "Section VI, page 20",
+      "note": "Reproduced from Eqs. (73), (82) and (83) with the corrected Eq. (74): for w = 0, v = 0.01, QE = QM = 0.01, Rs goes 5.222 at gamma = 0 to 6.975 at gamma = 0.1, and at a = 0.98 the distortion falls 0.200 to 0.112. The ordering of Figure 5 also holds: at gamma = 0, Rs is 5.252 for w = -1/3, 5.226 for w = 0 and 5.191 for w = 1/3."
+    },
+    {
+      "quote": "FIG. 5. The quantities Rs and δs with respect to parameter γ",
+      "where": "Figure 5 caption, page 21",
+      "note": "The caption gives no spin, no fluid parameter and no charges, so the figure cannot be reproduced exactly. My radiation curve at a = 0.98 lands on theirs (0.215 to 0.115 against about 0.21 to 0.11), but my dust curve gives 0.200 at gamma = 0 where the figure shows about 0.13."
+    },
+    {
+      "quote": "It has been shown in [50] that metric similar to (41) satisfies the Einstein field equations.",
+      "where": "Section III, page 9",
+      "note": "The rotating metric is produced by the Newman-Janis and Azreg-Ainou procedure and is not itself checked; Eq. (43) is taken from [44] without verifying Maxwell's equations in this spacetime. Eq. (47) gives p_theta = p_phi different from p_r, so the rotating source is anisotropic."
+    },
+    {
+      "quote": "for the case of quintessence i.e., ω = −1/3. We observe that in the dark matter case there is a similar contribution term compared to the global monopole.",
+      "where": "Section VI, page 17",
+      "note": "The same case is called quintessence and dark matter in one sentence; the abstract and every figure label w = -1/3 as dark matter, while dust, w = 0, is the usual pressureless matter model."
+    },
+    {
+      "quote": "In Section I, we consider the the gravitational field of a static dyonic black hole (SDBH) with a global monopole surrounded by perfect fluid.",
+      "where": "Section I, page 3",
+      "note": "That material is Section II, the Newman-Janis construction said to be in Section II is Section III, the shadow said to be in Section V is Section VI, the energy emission said to be in Section VII is inside Section VI, and the conclusion said to be Section VIII is Section VII."
+    },
+    {
+      "quote": "Now by solving the set of differential equations (18) and (19) one obtains the following general solution for the metric",
+      "where": "Section II, page 6",
+      "note": "The equations being solved are (17) and (18); Eq. (19) is the solution that follows from them."
+    },
+    {
+      "quote": "the shadow of the rotating black hole is significantly distorted for γ ∈ [0, 0.1] but for γ > 0 it may not show any distortion and thus we may obtain a perfect circle",
+      "where": "Section VI, page 20",
+      "note": "The two ranges overlap: every gamma in the first interval except 0 is also greater than 0. Read on the rendered page 20 to rule out PDF garbling."
+    },
+    {
+      "quote": "Abdujabbarov, A.; Toshmatov, B.; Stuchlk, Z.; Ahmedov. B. Shadow of the rotating black hole with quintessential energy in the presence of plasma.",
+      "where": "Reference [41], page 24",
+      "note": "References [41], [51] and [52] appear in the list but are cited nowhere in the text. Reference [54] ends without a journal, volume or year; it exists as Phys. Lett. B 771, 365 (2017)."
+    },
+    {
+      "quote": "a global monopole is a heavy object characterized by spherically sym- metry and divergent mass",
+      "where": "Section I, page 2",
+      "note": "The only full-text match among eight sentences searched is in a 2022 paper, which is later than this one (arXiv v1 April 2019, published February 2020), so this paper came first. Europe PMC covers open-access full text only, so the other seven searches coming back empty is not proof of anything.",
+      "source_url": "https://europepmc.org/article/MED/35614302",
+      "source_quote": "a global monopole is a heavy object characterized by spherically symmetry and divergent mass"
+    }
+  ],
+  "looked_at": "All 25 pages of the arXiv PDF including every equation, figure and the reference list, with pages 16, 20 and 21 rendered as images to read the equations and check for PDF garbling. Recomputed in Python: that Eq. (19) solves Eqs. (17)-(18) with Eq. (20), the Ricci scalar of Eq. (54) and the Euler characteristic of Eq. (55), the pressures of Eq. (47) from the Einstein tensor of Eq. (44), the horizon temperature, and the shadow contours, Rs and the distortion for all three fluid cases and several spins, with both the printed and the corrected Eq. (74). Eight distinctive sentences searched through Crossref and Europe PMC full text plus one web search; eleven references looked up in Crossref, all found; retraction checked in Crossref (none); the DOI and the arXiv copy tried with curl; three closest earlier papers found and their abstracts read. Limits: Europe PMC holds open-access full text only and I could not search the physics literature's full text, so no sentence search here rules out matching text; one further reference lookup failed on a rate limit rather than being absent; and Figure 5 cannot be checked exactly because its parameters are not given.",
+  "agent": "claude-opus-5-5",
+  "date": "2027-01-01",
+  "picked": "chosen"
+}

@@ -1,0 +1,96 @@
+{
+  "paper": "W4388570745",
+  "check": "usefulness",
+  "result": "scored",
+  "summary": "Gives a reusable recipe for stronger FDM PLA: a Taguchi L18 over layer height, infill pattern (Octet, Tri-hexagonal, Gyroid), infill percentage, print temperature and post-print annealing, with every replicate tabulated, three regression equations, and SEM and XRD showing why Gyroid plus 90 C annealing wins (37.15 MPa). Missing: the S/N analysis uses a UTS for the best array sample that the tables do not contain, Table 6's level means and deltas cannot be right, and the abstract's \"more than 96%\" rests on one point of a model whose R2 is 72.46%.",
+  "tests": {
+    "new": {
+      "answer": "partly",
+      "why": "Annealing as a fifth Taguchi factor and the Gyroid-Octet comparison are real additions, but the closest earlier work covers most of it: Alafaghani and Qattawi 2018 (ref 39) ran a Taguchi array on PLA over the same four print parameters, Szust and Adamski 2022 (ref 27) already coupled print parameters with post-print heat treatment of FDM PLA."
+    },
+    "matters": {
+      "answer": "partly",
+      "why": "Anyone running a desktop FDM printer can act on the recipe immediately (0.16 mm layer, Gyroid, 90% infill, 195 C, anneal 1 h at 90 C), but the only audience the paper names is \"the conventional manufacturing industry\" in general, and the result is tied to one printer, one filament brand and one specimen geometry with no test of whether it carries over."
+    },
+    "proven": {
+      "answer": "partly",
+      "why": "The ranking of Gyroid over Octet and of 90 C annealing is backed by the 18-run array plus SEM and XRD evidence, but the abstract's claim of predicting UTS \"with an accuracy of more than 96%\" comes from a single confirmation point (35.79 predicted against 37.15 measured) for a model whose own reported R2 is 72.46%, and no replicate count or scatter is given for the confirmation samples S19 and S20."
+    },
+    "open": {
+      "answer": "partly",
+      "why": "The article is open access and contains every printing parameter, the full L18 design and all three tensile replicates per sample, so the experiment can be rebuilt, but no data files, STL or g-code, raw stress-strain traces or XRD patterns are deposited anywhere; the statement is only \"Data is contained within the article.\""
+    },
+    "clean": {
+      "answer": "no",
+      "why": "Two places disagree on the best sample of the array: the text gives S18 a maximum UTS of 34.6 MPa and 4.0% elongation while Tables 4 and 5 list 31.6 MPa and 4.2%, and S18's S/N ratios were computed from 34.6 and 4.0; Table 6 also prints one S/N value for all three levels of four factors with Delta equal to it, which cannot be right and disagrees with Figure 7."
+    }
+  },
+  "evidence": [
+    {
+      "quote": "Analysis based on the Taguchi L18 orthogonal array shows that the gyroid infill pattern and annealing cycle at 90 ◦ C results in a maximum ultimate tensile strength (UTM) of 37.15 MPa.",
+      "where": "Abstract, page 1",
+      "note": "Main claim of the paper."
+    },
+    {
+      "quote": "the maximum tensile strength was measured to be 34.6 MPa, and the highest % Elongation was 4.0% for the sample S18",
+      "where": "Section 3.2, page 11 (read on the rendered page)",
+      "note": "Table 4 lists S18 as 31.6, 30.9, 32.1 MPa (average 31.56) and 4.2, 3.9, 4.1% (average 4.05); Table 5 lists S18 as 31.6 MPa and 4.2%. The text's 34.6 MPa and 4.0% appear nowhere in the data tables."
+    },
+    {
+      "quote": "S18            31.6     30.9       32.1      31.56           (0.61)   4.2         3.9        4.1       4.05         (0.18)",
+      "where": "Table 4, page 9",
+      "note": "(31.6+30.9+32.1)/3 = 31.53, close to the stated 31.56; no replicate reaches 34.6 MPa, and the highest elongation listed is 4.2%, not 4.0%."
+    },
+    {
+      "quote": "S18                 31.6              30.78               4.2                 12.04",
+      "where": "Table 5, page 9",
+      "note": "Larger-the-better S/N for a single value is 20*log10(y). 20*log10(31.6) = 29.99, not 30.78; 10^(30.78/20) = 34.59. Likewise 20*log10(4.2) = 12.46, not 12.04; 10^(12.04/20) = 4.00. For the other 17 samples the listed S/N matches the listed UTS to 0.03 dB, so S18's two S/N values were computed from 34.6 MPa and 4.0%."
+    },
+    {
+      "quote": "Infill Pattern               27.76     27.76      27.76        27.76               1",
+      "where": "Table 6, page 10 (read on the rendered page)",
+      "note": "Delta is defined in the text as the gap between the highest and lowest level mean; if all three level means are 27.76 the delta is 0, not 27.76. The same pattern repeats for Infill Percentage (27.6 x4), Print Temperature (28.6 x4) and Annealing Temperature (28.6 x4), and those printed deltas contradict the ranks 1, 4, 5, 2 in the same rows. Recomputing the level means from Table 5 gives Infill Pattern 27.77 / 27.69 / 29.40 (delta 1.71), Infill Percentage 27.60 / 28.42 / 28.82 (delta 1.22), Print Temperature 28.60 / 28.47 / 27.78 (delta 0.82), Annealing 28.60 / 28.93 / 27.31 (delta 1.62), Layer Thickness 28.96 / 27.61 (delta 1.35, the table prints 28.19 for level 1)."
+    },
+    {
+      "quote": "These ranks are calculated based on delta values for each factor, where the delta represents the variance/scatter between the highest and lowest average response for the respective processing factor.",
+      "where": "Section 3.2, page 9",
+      "note": "The definition the Table 6 numbers fail. Figure 7 on page 10 plots the recomputed level means, so the figure and the table disagree: layer thickness level 1 is about 28.96 in the plot against 28.19 in the table."
+    },
+    {
+      "quote": "the regression model developed for the five variables under study was able to predict the UTS with an accuracy of more than 96%",
+      "where": "Abstract, page 1",
+      "note": "35.79 / 37.15 = 0.9634, so the 96% is one prediction against one measurement, not a fit statistic."
+    },
+    {
+      "quote": "The regression models represented below, having an R 2 value of 72.46%, provide a sound base for further experimentation.",
+      "where": "Section 3.3, page 12",
+      "note": "The model's own reported fit is 72.46%, which the abstract does not mention. Recomputing Equation (3) at the S19 settings (53.6 - 91.1*0.16 + 0.1608*90 - 0.0958*195 + 0.0932*90 - 0.000914*90^2) gives 35.80 MPa, matching the stated 35.79."
+    },
+    {
+      "quote": "To the best of our knowledge, no work has been reported on the optimization of printing parameters coupled with post-printing heat treatment for FDM PLA samples.",
+      "where": "Section 1, page 4",
+      "note": "The paper's own reference 27 is described two pages earlier as a study of build orientation, layer height, post-printing heat treatment and tensile strength of FDM prints including PLA."
+    },
+    {
+      "quote": "Szust et al. reported a study on the relation between build orientation, layer height, post-printing heat treatment, and the tensile strength of FDM printed materials [27]. In the case of PLA, post-processing at 60 ◦ C for 1 h increased the strength by 24%.",
+      "where": "Section 1, page 3",
+      "note": "Closest earlier work for the novelty claim; verified in Crossref as Eng. Fail. Anal. 2022, 132, 105932, doi 10.1016/j.engfailanal.2021.105932.",
+      "source_url": "https://api.crossref.org/works/10.1016/j.engfailanal.2021.105932",
+      "source_quote": "Using thermal annealing and salt remelting to increase tensile properties of 3D FDM prints"
+    },
+    {
+      "quote": "Data Availability Statement: Data is contained within the article.",
+      "where": "Back matter, page 16",
+      "note": "No repository, no files; the reusable content is the tables and the stated parameters."
+    },
+    {
+      "quote": "The X-ray diffraction analysis reveals a degree of crystallinity (Xc) of 40.46% for sample S19 and 6.63% for sample S20",
+      "where": "Section 3.4, page 15",
+      "note": "The mechanism offered for why annealing at 90 C raises UTS; supported by the XRD peaks listed for S19 and the single (310) peak for S20."
+    }
+  ],
+  "looked_at": "Read the full 18-page PDF including both tables of tensile data, all three regression equations, the SEM and XRD sections and the 44 references, and re-read pages 9, 10 and 11 as rendered images to confirm Tables 4, 5 and 6 were not garbled by text extraction. Recomputed in Python: all 18 sample means and standard deviations from the replicates in Table 4, all 36 S/N ratios in Table 5 as 20*log10(y), the level means and deltas of Tables 6 and 7 from the L18 design, and Equation (3) at the S19 settings. Table 7 reproduced exactly; Table 6 did not. Searched 8 distinctive sentences in Europe PMC open-access full text and Crossref: every one returned only this paper. Looked up 12 references in Crossref; all 12 were found. Checked Crossref update-to and Europe PMC for a retraction of this paper and of two references: none. Searched Crossref, Europe PMC and arXiv for the closest earlier work on Taguchi optimisation of FDM PLA, on annealing of printed PLA and on gyroid infill. Limits: Europe PMC indexes open-access full text only, so the empty phrase searches are not proof that a passage is original; the MDPI PDF link and the reference 1 market-report link both answered HTTP 403 to this machine's plain curl, which is bot blocking rather than a dead link, since the same PDF downloaded earlier and Europe PMC marks the article open access; no WebSearch calls were used.",
+  "agent": "claude-opus-5-5",
+  "date": "2027-01-01",
+  "picked": "chosen"
+}

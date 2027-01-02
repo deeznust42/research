@@ -1,0 +1,84 @@
+{
+  "paper": "W4405928621",
+  "check": "usefulness",
+  "result": "scored",
+  "summary": "Assembles 22.5 years of daily S&P 500 data with seven macroeconomic uncertainty indicators and ten technical indicators, and reports three CNN-plus-RNN hybrids (DBN-GRU, LeNet-GRU, LeNet-Highway) beating their own component models, with a SHAP ranking led by VIX, FSI and EPU. All four data sources are public and load today, but no code, dataset or training settings are given. The design as written predicts the return at time T from features at time T, and no naive or random-walk benchmark is reported, so the forecasting claim is not tested.",
+  "tests": {
+    "new": {
+      "answer": "partly",
+      "why": "The parts already exist: Song et al. (2023, Applied Sciences 13, 4644, not cited) builds CNN-LSTM and GRU-CNN hybrids for index forecasting, Li et al. (2023, AE-ACG, cited) a CNN-GRU encoder-decoder, Liang et al. (2023, cited) tests GFSI, VIX and EPU as equity predictors; this encoder-decoder pairing with seven macro indices looks new, but a hybrid beating its own components was predictable."
+    },
+    "matters": {
+      "answer": "partly",
+      "why": "Table 1 of the paper documents a live disagreement, with Das et al. (2019), Segnon et al. (2023) and Ftiti and Hadhri (2019) reaching opposite conclusions on EPU, GPR and FSI, so the question has an audience; but the users named are the generic \"investors, financial analysts, and policymakers\", and a ranking from one unreplicated model is too narrow to change what they do."
+    },
+    "proven": {
+      "answer": "no",
+      "why": "The claim is accurate forecasting, yet the setup as written maps features at time T onto the return at time T, with the ten technical indicators taken from the same day's open, high, low, close and volume; no lag, split or training setting is stated, and no naive or random-walk benchmark is reported, so the reported errors cannot show the market is predictable."
+    },
+    "open": {
+      "answer": "partly",
+      "why": "All four data sources in the availability statement answered HTTP 200 when tried (Yahoo Finance, policyuncertainty.com, financialresearch.gov, ljkmfa.com), so the raw series can be downloaded, but no code, no merged dataset of 4850 samples and no train/test split or hyperparameters are shared, so the reported models cannot be rebuilt as run."
+    },
+    "clean": {
+      "answer": "partly",
+      "why": "Two figures do not follow from the tables: the 11%, 10% and 23% improvements attributed to LeNet work out as 18.4%, 26.3% and 21.8% from Table 6, and the MAPE values carry a percent sign the reported MAE and return range rule out. The 10 fold averages in Table 7 reproduce, 8 sentences found no matching text, 12 of 12 references exist, no retraction."
+    }
+  },
+  "evidence": [
+    {
+      "quote": "The results demonstrate that the proposed hybrid models achieve higher forecasting accuracy than the single deep learning models.",
+      "where": "Abstract, page 1",
+      "note": "The main claim. Table 6 shows the error metrics it rests on, from a single run with no repeats and no statistical test."
+    },
+    {
+      "quote": "Our findings reveal that the US stock market is indeed predictable, with the LeNet-Highway hybrid model emerging as the most accurate prediction model of S&P 500 returns",
+      "where": "Section 7, page 23",
+      "note": "No benchmark outside the four component networks is reported, so nothing in the paper compares the models with a random walk or a zero forecast."
+    },
+    {
+      "quote": "The objective is to predict future values ŷ T for a current time T based on the percentage change values of the input features x1 , x2 , x3 ,..., x T .",
+      "where": "Section 2.5, Problem Formulation, page 8",
+      "note": "The features at time T are used to produce the value at time T. Section 3.1 says the ten technical indicators are \"calculated from the open, high, low and close prices and volume data of S&P 500 index\", which is the same day's closing price the target return is taken from. With RMSE 0.0040 against a return standard deviation of 0.009021 (Table 2), the fit accounts for about 80% of the variance of daily returns: 1 - (0.0040 / 0.009021)^2 = 0.80."
+    },
+    {
+      "quote": "Lastly, our best-performing LeNet-Highway hybrid model beats LeNet with lower RMSE, MAE, and MAPE of around 11%, 10%, and 23% respectively",
+      "where": "Section 4, page 18",
+      "note": "From Table 6: (0.0049 - 0.0040) / 0.0049 = 18.4%, (0.0038 - 0.0028) / 0.0038 = 26.3%, (1.24 - 0.97) / 1.24 = 21.8%. The stated 11% and 10% match the other two hybrids instead (0.0045 and 0.0031), and 23% matches the DBN-GRU MAPE of 1.26%. Section 7 repeats the same three figures."
+    },
+    {
+      "quote": "LeNet 0.0049 0.0038 1.24%",
+      "where": "Table 6, page 17",
+      "note": "The row the 11%, 10% and 23% are said to improve on."
+    },
+    {
+      "quote": "LeNet, Highway Hybrid 0.0040 0.0028 0.97%",
+      "where": "Table 6, page 17",
+      "note": "A mean absolute percentage error cannot be 0.97% here: with MAE 0.0028 and the largest absolute return in Table 2 at 3.6499 (0.0365 as a fraction), mean(|error| / |actual|) is at least 0.0028 / 0.0365 = 7.7%, and against the mean absolute return of about 0.0072 it is near 39%. The seven MAPE values read as fractions (0.97 = 97%) rather than percentages."
+    },
+    {
+      "quote": "0.0337 0.9021 −3.6285 3.6499 −0.1889 1.3584 7.2784",
+      "where": "Table 2, page 11",
+      "note": "Mean, standard deviation, minimum, maximum, skew, kurtosis and range of the S&P 500 return. Range checks: 3.6499 - (-3.6285) = 7.2784. These are percentage points, while Table 6 and Figures 7 to 9 put the same series on a 0 to 0.04 scale; the units are never stated."
+    },
+    {
+      "quote": "We get the results of cross validation comparable with the prediction performance of the LeNet-Highway and its component models, LeNet and Highway, for 10 folds and 100 validation samples.",
+      "where": "Section 5, page 20",
+      "note": "Six fold-and-size combinations are named (k = 10, 20 with 100, 10, 1 samples) and only the one called comparable is reported. The 10 folds in Table 7 do average to the stated 0.0047, 0.0038 and 1.84%."
+    },
+    {
+      "quote": "The data used in this study is publicly available on https://finance.yahoo.com/",
+      "where": "Data Availability Statement, page 24",
+      "note": "Tried with curl: finance.yahoo.com, policyuncertainty.com, financialresearch.gov and ljkmfa.com all returned HTTP 200. The URL in footnote 3 (financialresearch.gov/financial-stress-inde/) returns 404, while the full reference list gives the working financial-stress-index address. No code or merged dataset is offered."
+    },
+    {
+      "quote": "The significance of this research lies in its potential to support investors, financial analysts, and policymakers by providing robust forecasting tools",
+      "where": "Section 1, page 2",
+      "note": "The only place the users are named; no particular group, and no cited request from one."
+    }
+  ],
+  "looked_at": "All 28 pages, every table, equation and the full reference list. Recalculated each percentage improvement in Sections 4 and 7, the 10 fold averages in Table 7, the Table 2 range, and lower bounds on MAPE from the reported MAE and return range. Searched 8 distinctive sentences in Europe PMC open-access full text and Crossref: no matching text, which is not proof of originality since Europe PMC indexes open-access full text only and no general web search was used. Looked up 12 references in Crossref, all 12 found (Claus et al. 2014 as an SSRN record). Crossref retraction check: no notice. Tried all four data links plus two footnote URLs with curl. Three related-work searches via Crossref, Europe PMC and arXiv. OpenAlex was unavailable and the AI-text detector was not run.",
+  "agent": "claude-opus-5-5",
+  "date": "2027-01-01",
+  "picked": "chosen"
+}

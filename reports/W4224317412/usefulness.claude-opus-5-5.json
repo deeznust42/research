@@ -1,0 +1,98 @@
+{
+  "paper": "W4224317412",
+  "check": "usefulness",
+  "result": "scored",
+  "summary": "Gives the complete measured data set for a 2^3 factorial of cure temperature, time and autoclave pressure on a prepreg CFRP (24 tensile, 24 impact and 24 hardness results), with ANOVA and regression models that recompute exactly and are checked against nine further experiments. Impact toughness peaks at 3 bar while tensile strength and hardness peak at 7 bar. The composite desirability column of Table 7 is the product of the three desirabilities divided by three, not the geometric mean Equation (6) defines, and the 59.6% impact gain uses a baseline found nowhere in the data.",
+  "tests": {
+    "new": {
+      "answer": "partly",
+      "why": "A 2^3 factorial with ANOVA and a Derringer-Suich desirability trade-off is textbook, and cure-cycle optimisation of fibre composites was already done by Hernandez 2013 (Compos. Sci. Technol. 85), Singh 2018 (J. Build. Eng. 16) and Seretis 2018 (Mater. Res. 21), all cited. What is added is the measured size of the tensile-versus-impact conflict across pressure for one prepreg."
+    },
+    "matters": {
+      "answer": "partly",
+      "why": "Autoclave process engineers making prepreg CFRP aircraft skin are a real named audience, and the paper shows the manufacturer-recommended cycle is not the best of the eight tried. But the prepreg is never identified by supplier or grade, so only the procedure transfers, and the procedure is standard DOE that such a group would already run."
+    },
+    "proven": {
+      "answer": "partly",
+      "why": "Which of the eight cycles gives the highest tensile strength, impact toughness and hardness is carried by three replicates per cell, and the models are checked against nine separate runs to within 5.9%. But every reported optimum sits on a corner of a two-level design, so optimum means best corner, and the void mechanism invoked throughout is never measured."
+    },
+    "open": {
+      "answer": "partly",
+      "why": "All 72 measurements are printed in Table 2 and the nine validation runs in Table A1, so the whole statistical analysis can be and was redone from the article alone. There is no data availability statement, no deposited files or code, and the prepreg system is described only as a DGEBA-epoxy unidirectional CFRP with no supplier or grade, so the experiment itself cannot be repeated."
+    },
+    "clean": {
+      "answer": "no",
+      "why": "Every value in the Composite Desirability column of Table 7, and both averages in Table 8, equal the product of the three desirabilities divided by three, not the geometric mean the paper's own Equation (6) defines: 0.271 is not the geometric mean of 1.000, 0.909 and 0.894, which is 0.933. The 59.6% impact gain also rests on a 10.9 J baseline found nowhere in the data."
+    }
+  },
+  "evidence": [
+    {
+      "quote": "A concept of composite desirability function was used to achieve simultaneous optimiza- tion of conflicting tensile strength and impact toughness properties for the specific application of aircraft skin.",
+      "where": "Abstract, page 1",
+      "note": "This is the main claim about the multi-response part of the work, and Tables 7 and 8 are its output."
+    },
+    {
+      "quote": "The individual desirability di was then combined by using the geometric mean, as expressed in Equation (6):",
+      "where": "Section 3.3, page 13",
+      "note": "Equation (6) is D = (prod d_i)^(1/n). Recomputing all 24 rows of Table 7 from the printed d values: 1.000 x 0.909 x 0.894 = 0.8124, and 0.8124 / 3 = 0.2708, the reported 0.271; the geometric mean is 0.8124^(1/3) = 0.933. The same divide-by-three reproduces all 24 reported values, e.g. 0.451 x 0.397 x 0.419 = 0.0750, /3 = 0.025 as printed, and 0.706 x 0.625 x 0.450 = 0.1986, /3 = 0.066 as printed."
+    },
+    {
+      "quote": "The largest composite desirability values (i.e., 0.271, 0.222, and 0.288 (avg = 0.260)) were obtained at CC8",
+      "where": "Section 3.3, page 14",
+      "note": "Using Equation (6) the CC8 rows give 0.933, 0.874 and 0.952 (avg 0.920) and the CC4 rows give 0.822, 0.811 and 0.842 (avg 0.825), against the 0.260 and 0.187 printed in Table 8. The ranking of CC8 over CC4 is unchanged, but none of the printed composite values can be right."
+    },
+    {
+      "quote": "It was observed from the surface plots of Figure 10b that MRCC produced an average impact toughness of 10.9 J.",
+      "where": "Section 3.2.2, page 12",
+      "note": "Table 2 gives three MRCC/CC7 impact values, 11.19, 11.00 and 12.03 J, mean 11.407 J, and Equation (3) evaluated at 120 C, 120 min, 7 bar gives 11.38 J. With 11.41 J the gain to 17.4 J is 52.5%, and with 11.38 J it is 52.9%, not 59.6%. 10.9 J appears nowhere else in the paper."
+    },
+    {
+      "quote": "but the IT was maximized to 17.4 J (59.6% improvement) at CC4",
+      "where": "Conclusions, page 15",
+      "note": "(17.4 - 10.9) / 10.9 = 59.6%, so the figure quoted in the Conclusions and in Table 6 follows from the 10.9 J baseline that disagrees with Table 2 and with Equation (3)."
+    },
+    {
+      "quote": "Total                    23             458,503",
+      "where": "Table 3, page 8",
+      "note": "Recomputing from the 24 tensile values in Table 2 gives a total sum of squares of 458,498 and a pure error of 50,158 against the printed 458,503 and 50,159. Every sum of squares in Tables 3, 4 and 5 reproduces this closely (impact toughness and hardness to the last digit: 728.226 and 419.85 total, 135.233, 526.500, 7.695, 38.837, 5.812, 0.165, 8.556 for impact), so the analysis is genuinely computed from the printed data."
+    },
+    {
+      "quote": "The experimental error found between regression and Phase I experimental results varied between 2.1 to 5.9%, (Table A1) which is within acceptable experimental error.",
+      "where": "Appendix A, page 16",
+      "note": "Every regression value in Table A1 reproduces from Equations (2) to (4) to the printed two decimals, and every percentage error reproduces to within 0.07. The caption of the same table gives the range as 2.02 to 5.87%, while the text says 2.1 to 5.9%."
+    },
+    {
+      "quote": "The composite material used for this research work is a prepreg unidirectional carbon fiber reinforced plastic.",
+      "where": "Section 2, page 3",
+      "note": "The prepreg is never identified by supplier or product grade anywhere in the article, although the three test machines are named by maker and model. There is no data availability statement and no supplementary file; the data itself is printed in Table 2 and Table A1."
+    },
+    {
+      "quote": "The first level of Pau was selected lower than MRCC-defined Pau , i.e., 3 bar, to explore the ... probability of improvement in impact toughness, which increases with decreasing Pau",
+      "where": "Section 2.1.3, page 5",
+      "note": "The direction of the pressure effect on impact toughness, the paper's most interesting result, was taken from reference [19] and used to choose the levels, so the qualitative outcome was expected before the experiments."
+    },
+    {
+      "quote": "It is therefore suggested to include microstructural analysis of CFRP laminate to validate the effect of porosity on the understudy properties of CFRP.",
+      "where": "Section 5, Future Work, page 15",
+      "note": "Void and resin content is the mechanism offered for the impact-toughness result in Section 3.2.2, and the paper states here that it was not measured."
+    },
+    {
+      "quote": "Olivier, P.; Cottu, J.P.; Ferret, B. Effects of cure cycle pressure and voids on some mechanical properties of carbon/epoxy laminates.",
+      "where": "Reference 18, page 17",
+      "note": "The article exists but the page range and journal in the citation do not match the record.",
+      "source_url": "https://doi.org/10.1016/0010-4361(95)96808-j",
+      "source_quote": "Effects of cure cycle pressure and voids on some mechanical properties of carbon/epoxy laminates | Composites | vol 26 | issue 7 | page 509-515"
+    },
+    {
+      "quote": "Aronhime, M.T.; Gillham, J.K. Time-Temperature-Transformation (TTT) cure diagram a review. Polymer 1986, 78, 83–113.",
+      "where": "Reference 44, page 18",
+      "note": "Volume 78, pages 83-113 is the Advances in Polymer Science item, not a Polymer volume; the work exists under a slightly different title.",
+      "source_url": "https://doi.org/10.1007/bfb0035358",
+      "source_quote": "Time-temperature-transformation (TTT) cure diagram of thermosetting polymeric systems | Advances in Polymer Science"
+    }
+  ],
+  "looked_at": "Full text of the 18-page article including both tables of results, the five ANOVA and desirability tables, the figure captions and Appendix A; pages 12, 13 and 14 were also rendered as images and read directly to confirm Table 7, Equation (6) and the 10.9 J sentence. Recomputed in Python from Table 2: all three total and pure-error sums of squares, all seventeen factorial sums of squares in Tables 3 to 5, the three R-squared values, all 24 predictions of Equations (2) to (4), all 72 individual desirability values and all 24 composite desirability values of Table 7, the two averages of Table 8, and all 54 regression values and error percentages of Table A1. Eight distinctive sentences searched for matching text with Crossref and Europe PMC full text, no hits; Europe PMC indexes open-access full text only, so this is not proof the passages are original and no subscription-only source could be searched. Twelve references looked up in Crossref, all found. Crossref update-to checked: no retraction. Three closest earlier papers identified and their abstracts read. No data or code links exist in the article, so none could be tried. No web search was used; all searching was done with the local Crossref, Europe PMC and arXiv tool.",
+  "agent": "claude-opus-5-5",
+  "date": "2027-01-01",
+  "picked": "chosen"
+}

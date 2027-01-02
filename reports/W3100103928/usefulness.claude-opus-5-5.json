@@ -1,0 +1,91 @@
+{
+  "paper": "W3100103928",
+  "check": "usefulness",
+  "result": "scored",
+  "summary": "Gives a hydrothermal route to flower-like MoS2 grown on reduced graphene oxide and a full three-electrode workup (CV, charge-discharge, impedance, 10,000 cycles) in 1 M KCl. The headline 850 F/g does not follow from the paper's own data: 552.5 C/g over 850 F/g implies a 0.65 V window, but Figures 4B and 6B show -0.4 to +0.4 V, and the stated 459 s discharge at 1 A/g gives 459 C/g and about 574 F/g. A Trasatti fit of the same voltammograms caps the charge at 322 C/g. No data or code, and the electrode mass is never given.",
+  "tests": {
+    "new": {
+      "answer": "no",
+      "why": "The approach and almost the title repeat Firmiano et al., Adv. Energy Mater. 2014, 'Supercapacitor Electrodes Obtained by Directly Bonding 2D MoS2 on Reduced Graphene Oxide'; flower-like MoS2 on graphene by the same thiourea route is in Sun et al. 2016 and Wei et al. 2019, and Table 1 lists eleven earlier MoS2/graphene electrodes, so swapping in 1 M KCl gave the expected result."
+    },
+    "matters": {
+      "answer": "partly",
+      "why": "Supercapacitor electrode chemists are a real audience and the paper sits in that literature, but no user group is named beyond 'energy storage devices', nothing is assembled into a device, and no energy or power density is reported, so it reads as one more entry in a crowded comparison table."
+    },
+    "proven": {
+      "answer": "partly",
+      "why": "Taken as measured, the composite does outperform pure MoS2 in voltammetry, charge-discharge and cycling, but the comparison is weak: no bare Ni foam blank is reported although Ni foam in aqueous electrolyte is itself electroactive, the active mass is never stated, and no repeats or full-cell test support the high-performance framing."
+    },
+    "open": {
+      "answer": "partly",
+      "why": "The synthesis is written out in enough detail to remake the material, but the data availability statement offers only the article itself, there is no code, no deposited data and no supplementary file, and the mass loading needed to reproduce any gravimetric number is never given."
+    },
+    "clean": {
+      "answer": "no",
+      "why": "The headline 850 F/g cannot be recovered from the paper's own data: 552.5 C/g over 850 F/g implies a 0.65 V window while Figures 4B and 6B show -0.4 to +0.4 V for that same electrode, the stated 459 s discharge at 1 A/g gives 459 C/g and about 574 F/g, and the Trasatti fit of the same voltammograms puts the total charge at 322 C/g."
+    }
+  },
+  "evidence": [
+    {
+      "quote": "The capacitance of MoS2 and MoS2/rGO were found to be 297 F/g (66 mAh/g or 238 C/g) ... and 850 F/g (153.5 mAh/g or 552.5 C/g) at 1 A/g respectively, with 95.3% retention in ... capacitance after 10,000 cycles at 2 A/g.",
+      "where": "Abstract, page 1",
+      "note": "This is the main claim. The two conversions use different potential windows: 238 / 297 = 0.801 V for MoS2, but 552.5 / 850 = 0.650 V for MoS2/rGO. Figures 4A,B and 6A,B (read on the rendered pages 5 and 7) both run from -0.4 V to +0.4 V vs Ag/AgCl for both electrodes, one 0.80 V window."
+    },
+    {
+      "quote": "MoS2/rGO/Ni has a remarkably higher discharge time (459 s) as ... compared to its counterpart, which has a discharge time of 266 s",
+      "where": "Results, page 8",
+      "note": "At 1 A/g the capacity in C/g is the discharge time in seconds: 1 x 459 = 459 C/g, not the 552.5 C/g reported, and 459 / 0.80 = 574 F/g, not 850 F/g. Reaching 850 F/g from 459 s needs a 0.54 V window. I also measured Figure 6B off the rendered page: charge to +0.43 V at 404 s, discharge to -0.396 V at 853 s, so 449 s over 0.83 V, about 543 F/g."
+    },
+    {
+      "quote": "MoS2/rGO were found to be 281 F/g (62.5 mAh/g or 225 C/g) and ... 846 F/g (153 mAh/g or 550 C/g) at 2 mV/s, respectively.",
+      "where": "Electrochemical Measurements, page 7",
+      "note": "The same split appears in the voltammetry numbers: 225 / 281 = 0.801 V for MoS2 against 550 / 846 = 0.650 V for MoS2/rGO, although Figure 4A and Figure 4B share the -0.4 to +0.4 V axis."
+    },
+    {
+      "quote": "charge contribution of the composite electrode was around ... 322 C/g, which is approximately 1.3 times greater than the ... pure MoS2 electrode.",
+      "where": "Electrochemical Measurements, page 7",
+      "note": "Figure 5A's printed fit y = 0.0027x + 0.0031 gives qT = 1/0.0031 = 323 C/g and Figure 5D's y = 0.0057x + 0.0039 gives 256 C/g, so those recalculate correctly. But a Trasatti total extrapolated to zero scan rate is the ceiling on charge at any finite rate, and 322 C/g sits well below the 550 C/g at 2 mV/s and 552.5 C/g at 1 A/g reported from the same electrode."
+    },
+    {
+      "quote": "Herein, we have fabricated hierarchal MoS2 ﬂowers on GO ... sheets using a simplistic hydrothermal scheme, and prepared ... hybrid nanostructures are employed as potential electrode ... materials for supercapacitor applications.",
+      "where": "Introduction, page 2",
+      "source_url": "https://doi.org/10.1002/aenm.201301380",
+      "source_quote": "Supercapacitor Electrodes Obtained by Directly Bonding 2D MoS2 on Reduced Graphene Oxide",
+      "note": "The closest earlier paper, cited here as Firmiano et al. (2014) and listed in Table 1 at 265 F/g, carries almost this paper's title and the same idea of growing MoS2 straight onto reduced graphene oxide for supercapacitors. Sun et al. 2016 (J. Power Sources, 410 F/g) and Wei et al. 2019 (ACS Omega, flower-like MoS2) cover the hierarchical flower morphology."
+    },
+    {
+      "quote": "transportation. The average pore size of pure MoS2 was 24 Å, ... while for those of MoS2/rGO (average pore size 58 Å) an ... increment of 24 Å in pore size was seen",
+      "where": "Physicochemical Characterization, page 3",
+      "note": "58 - 24 = 34 Å, not the 24 Å stated. Checked on the rendered page 3, so it is not a text extraction problem. A secondary number."
+    },
+    {
+      "quote": "MoS2 1.089 0.159 1.548 0.654",
+      "where": "Table 2, page 9",
+      "note": "a2 is the constant phase element exponent, which by definition lies between 0 and 1; the fitted 1.548 for pure MoS2 is outside that range. Read on the rendered page 9. A secondary number."
+    },
+    {
+      "quote": "MoO3 + 3H2 S + 2H2 O → MoO2 + SO",
+      "where": "Equation 3, page 3",
+      "note": "As printed on the rendered page this is MoO3 + 3H2S + 2H2O to MoO2 + SO4(2-) + 2H(+): left side Mo1 O5 H10 S3, right side Mo1 O6 S1 H2, so sulfur, hydrogen and oxygen do not balance. Equations 1, 2 and 4 do balance. A proposed mechanism step, not a measurement."
+    },
+    {
+      "quote": "Naﬁon, followed by 1 h sonication) until the desired mass ... loading was achieved.",
+      "where": "Experiment section, page 2",
+      "note": "The active mass per electrode is never given anywhere in the paper, so no gravimetric value can be recomputed from the raw currents and times."
+    },
+    {
+      "quote": "All datasets presented in this study are included in the article.",
+      "where": "Data Availability Statement, page 9",
+      "note": "There is no data link, code link or supplementary file to try; the article itself and its DOI both resolve (HTTP 200)."
+    },
+    {
+      "quote": "Energy storage devices are the ultimate ﬂexible solution to overcome energy deﬁciency.",
+      "where": "Abstract, page 1",
+      "note": "The stated audience goes no further than this; the work stops at a three-electrode half cell, with no device, energy density or power density."
+    }
+  ],
+  "looked_at": "Full text, all seven figures, three tables and the reference list; pages 3 and 5 to 9 rendered as images and read, because the equations and figure axes matter. Recalculated in python: the F/g to C/g to mAh/g conversions for both electrodes, the Trasatti intercepts in Figures 5A and 5D, the pore-size difference, and the atom balance of Equations 1 to 4. Measured the 1 A/g charge-discharge curves off Figures 6A and 6B pixel by pixel. Eight distinctive sentences searched as exact phrases in Europe PMC open-access full text and in Crossref: no matches, but that index covers open-access text only, so this is not proof the passages are original and I could not check the closed-access earlier papers' wording. Twelve references looked up by DOI, all twelve found. Crossref update-to checked: no retraction. The article and DOI links tried with curl, both 200; no data or code links exist to test. All searching used the local Crossref, Europe PMC and arXiv tool; no WebSearch calls were made.",
+  "agent": "claude-opus-5-5",
+  "date": "2027-01-01",
+  "picked": "chosen"
+}

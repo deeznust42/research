@@ -1,0 +1,107 @@
+{
+  "paper": "W4401322676",
+  "check": "usefulness",
+  "result": "scored",
+  "summary": "Gives a downloadable 246-mix bentonite plastic concrete dataset, three 28-day strength models (MEP, GEP, AdaBoost), SHAP analysis and a GUI. The supplementary data file opens today. But Eq. (1), run on that same data, gives R 0.794 and RMSE 4.47, not the reported 0.923/0.959 and 2.57/2.02; Eq. (2)'s constant -38.93 disagrees with Table 5's -8.776, which does reproduce the GEP numbers. The material, the target property and the dataset all come from earlier papers the study cites while calling the area unexplored.",
+  "tests": {
+    "new": {
+      "answer": "no",
+      "why": "Reference 85 (Thapa 2024), the source of the 246 points, already predicted bentonite plastic concrete strength with 36 AI models; reference 7 (Amlashi 2019) gave soft-computing formulas for the same property; Khan 2024 in this same journal applied MEP plus SHAP to it and is not cited. Running GEP and AdaBoost on the same data gave the expected ordering."
+    },
+    "matters": {
+      "answer": "partly",
+      "why": "Cut-off wall and dam builders are named and the cost of 28-day testing is shown, so the audience is real, but models for this exact material already exist, the GUI is not distributed, and Table 2 gives the mix quantities as 'kg' with no volume basis, so a practitioner cannot apply the equations unambiguously."
+    },
+    "proven": {
+      "answer": "partly",
+      "why": "Taken as given, the reported metrics support a good fit on one 70/30 split of one literature dataset, with no cross-validation and no independent mix; but the stated result that AdaBoost has the highest correlation does not hold in the paper's own Table 6, where MEP tests at 0.959 against AdaBoost's 0.936."
+    },
+    "open": {
+      "answer": "yes",
+      "why": "All 246 mixes with their strengths download today as the journal's supplementary spreadsheet, and Table 2 recomputes from it, even though the data availability statement offers the data only on request. No code or GUI is shared."
+    },
+    "clean": {
+      "answer": "no",
+      "why": "Eq. (1) on the paper's own supplementary data gives R 0.794 and RMSE 4.47 against the reported 0.923/0.959 and 2.57/2.02, and the best of all 720 input orderings is R 0.805. Eq. (2)'s constant -38.93 disagrees with Table 5's G3C0 -8.776, which does reproduce the reported GEP values. Ten references and three more were looked up and all exist; not retracted."
+    }
+  },
+  "evidence": [
+    {
+      "quote": "However, AdaBoost surpassed both MEP and GEP in terms of accuracy and demonstrated a lower testing RMSE of 1.66 compared to 2.02 for MEP and 2.38 for GEP.",
+      "where": "Abstract, page 1",
+      "note": "The main claim: three models predict 28-day strength well and AdaBoost is the most accurate."
+    },
+    {
+      "quote": "Thus, it is evident from Fig. 8 that the developed MEP equation can be used to accurately forecast fc ′ of BPC.",
+      "where": "MEP result, page 11",
+      "note": "I typed Eq. (1) in exactly as printed (read on the page rendered at 300 dpi) and ran it on all 246 rows of the supplementary file: R = 0.794, RMSE = 4.47, MAE = 2.75. On the first 172 rows R = 0.790, on the last 74 R = 0.769; over 500 random 172-row subsets the highest R was 0.838, and over all 720 orderings of the six inputs the highest was R = 0.805. Cement alone correlates 0.843 with strength in the same data."
+    },
+    {
+      "quote": "RMSE             2.36        2.38       2.57         2.02       1.22         1.66",
+      "where": "Table 6, page 13",
+      "note": "Reported MEP RMSE 2.57 training and 2.02 testing, against 2.69 and 7.06 from Eq. (1) on the same data split in the order the curve-fitting plots suggest."
+    },
+    {
+      "quote": "G3C0     −8.776",
+      "where": "Table 5, page 12",
+      "note": "Eq. (2) prints this gene-3 constant as -38.93. With -38.93 the equation gives R = 0.806 and RMSE = 8.67 on all 246 rows; with Table 5's -8.776 it gives R = 0.922 and RMSE = 2.50, close to the reported 0.936/0.932 and 2.36/2.38."
+    },
+    {
+      "quote": "various ML techniques but there is still a lack of work focusing on strength prediction of concrete containing clay and bentonite",
+      "where": "Previous studies regarding concrete strength prediction using ML techniques, page 3",
+      "note": "Reference 7 in the same list is Amlashi et al. 2019, 'Soft computing based formulations for slump, compressive strength, and elastic modulus of bentonite plastic concrete', and reference 108 is an ANN and SVM model for bentonite/sepiolite plastic concrete strength.",
+      "source_url": "https://doi.org/10.1016/j.jclepro.2019.05.168",
+      "source_quote": "Soft computing based formulations for slump, compressive strength, and elastic modulus of bentonite plastic concrete"
+    },
+    {
+      "quote": "85. Thapa, I., Kumar, N., Ghani, S., Kumar, S. & Gupta, M. Applications of bentonite in plastic concrete: A comprehensive study on",
+      "where": "References, page 22",
+      "note": "This is where the 246 points come from. It already predicted the same property on the same mixes.",
+      "source_url": "https://doi.org/10.1007/s42107-023-00966-x",
+      "source_quote": "The present research systematically explores the application of 36 distinct AI models denoted as MD1–MD36, integrating artificial neural networks (ANN) in combination with multiple metaheuristic optimizers. A comprehensive assessment of these AI models discloses MD29 as the most adept, demonstrating a commendable accuracy of 96% throughout both the training and testing phases."
+    },
+    {
+      "quote": "subject of prediction of mechanical properties particularly compressive strength is relatively unexplored. Thus,",
+      "where": "Research significance, page 4",
+      "note": "A paper in the same journal five months earlier applied multi-expression programming and SHAP to bentonite plastic concrete compressive strength; it is not cited here.",
+      "source_url": "https://doi.org/10.1038/s41598-024-56088-0",
+      "source_quote": "this study explores the multi-expression programming (MEP) technique to predict the key characteristics of BPC, such as slump, compressive strength"
+    },
+    {
+      "quote": "R            0.936           0.932      0.923        0.959      0.962        0.936",
+      "where": "Table 6, page 13",
+      "note": "Columns are GEP training, GEP testing, MEP training, MEP testing, AdaBoost training, AdaBoost testing. In the testing phase MEP (0.959) is above AdaBoost (0.936)."
+    },
+    {
+      "quote": "relation 0f. 0.962 compared to 0.936 of GEP and 0.926 of MEP. Similarly, the value of objective function was",
+      "where": "Conclusions, page 18",
+      "note": "0.926 is in no row of Table 6; the MEP training value there is 0.923. The comparison also uses training values only, where the testing column reverses the order for MEP."
+    },
+    {
+      "quote": "25%                    108.1          452.08             695.40                 295.7      49.80            45.03    2.485",
+      "where": "Table 2, page 8",
+      "note": "Recomputing the 25th percentile from the 246 supplementary rows gives 108.10, 452.08, 695.40, 259.75, 49.80, 45.03, 2.485: every cell matches except water, printed 295.7 against 259.75."
+    },
+    {
+      "quote": "The dataset used in this study is available with the authors and available upon reasonable request.",
+      "where": "Data availability, page 20",
+      "note": "The full 246-row dataset is in fact published as the article's supplementary spreadsheet and downloads without a login.",
+      "source_url": "https://static-content.springer.com/esm/art%3A10.1038%2Fs41598-024-69271-0/MediaObjects/41598_2024_69271_MOESM1_ESM.xlsx",
+      "source_quote": "S. No\tCement\tCoarse aggregate\tFine aggregate\tWater\tBentonite\tClay\tCompressive Strength"
+    },
+    {
+      "quote": "that the correlation values between different variables is less than 0.8 for most of the cases",
+      "where": "Data correlation, page 8",
+      "note": "Figure 6 plots only six of the seven variables: coarse aggregate is absent. Recomputed from the data, water and clay correlate 0.849, above the 0.8 the paper sets as the threshold."
+    },
+    {
+      "quote": "invaluable tool for professionals in the civil engineering industry and different stakeholders to effectively predict",
+      "where": "Graphical user interface (GUI), page 18",
+      "note": "No link or file for the GUI is given, and its usefulness is not tested with any user or any mix outside the dataset."
+    }
+  ],
+  "looked_at": "Full text, all six tables, the figures and all 110 references; equation pages re-rendered at 300 dpi and read as images because the extracted text garbled them. Downloaded the supplementary spreadsheet, recomputed every cell of Table 2 from its 246 rows, and evaluated Eq. (1) and Eq. (2) on all 246 points, on the first 172 and last 74, on 500 random 172-row subsets and on all 720 orderings of the six inputs. Eight distinctive sentences searched in Europe PMC open-access full text: seven returned only this paper, one returned none, and one also matched a 2025 paper by the same first author, which came later. Europe PMC holds open-access full text only, so these searches cannot show that a passage is original. Thirteen references looked up in Crossref, all found; retraction checked in Crossref and Europe PMC, none. Read the abstracts of the two closest earlier papers (Thapa 2024, Khan 2024) and the titles and venues of two more (Amlashi 2019, Ghanizadeh 2018). No WebSearch calls were used. I could not test the AdaBoost model or the GUI, as neither is published.",
+  "agent": "claude-opus-5-5",
+  "date": "2027-01-01",
+  "picked": "chosen"
+}

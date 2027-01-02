@@ -1,0 +1,91 @@
+{
+  "paper": "W2994132924",
+  "check": "usefulness",
+  "result": "scored",
+  "summary": "Gives a complete dry/wet/cryogenic turning dataset for Ti-6Al-4V (18 measurements of wear rate, specific cutting energy and roughness) and contribution ratios from a Taguchi L9; all three ANOVA tables recompute exactly from Table 5. The headline gains do not follow from the paper's own validation table: 0.9390 against 1.0004 is 6.1 %, not the 10 % claimed for energy, and 0.98 against 1.13 is 13.3 %, not 9 %. Tool life is said to improve by 33 % but was never measured, and nothing is deposited.",
+  "tests": {
+    "new": {
+      "answer": "partly",
+      "why": "Mia et al. (2019, J. Clean. Prod.) already optimised tool wear, roughness and specific cutting energy in cryogenic turning of Ti-6Al-4V, and Sivaiah and Chakradhar (2018) already treated cooling condition as an input level; adding a wet level and depth of cut in one L9 does yield contribution ratios nobody had, but every trend matches what those papers and Venugopal et al. (2007) report."
+    },
+    "matters": {
+      "answer": "partly",
+      "why": "Ti-6Al-4V machining shops weighing cryogenic cooling are a real audience and the paper cites coolant as about 20 % of manufacturing cost, but the numbers come from nine runs on one machine with one uncoated carbide insert, and the cost comparison that would drive a decision is deferred to future work."
+    },
+    "proven": {
+      "answer": "partly",
+      "why": "Cryogenic cooling does give the lowest mean wear rate, energy and roughness in their own data, and I reproduced all three ANOVA tables exactly from Table 5, but each quantified gain rests on a single unreplicated confirmation run, the supporting aluminium test is described with no data shown, and tool life is claimed although only flank wear of a fresh insert per run was measured."
+    },
+    "open": {
+      "answer": "partly",
+      "why": "No data or code are deposited and the paper states no data sets were used, but every measured response is printed in Table 5 and the machine, insert, coolant flow rates and parameter levels are given, so the runs could be rebuilt with effort."
+    },
+    "clean": {
+      "answer": "no",
+      "why": "The abstract, the conclusion and Table 10 all claim about 10 % better specific cutting energy, yet Table 10's own figures, 0.9390 against 1.0004, give 6.1 %, and no baseline in the paper reaches 10 % (Taguchi mean prediction 5.5 %, S/N prediction 6.7 %); the roughness row reads 9 % where 0.98 against 1.13 is 13.3 %, and Table 7's SD and R-Sq do not follow from its own sums."
+    }
+  },
+  "evidence": [
+    {
+      "quote": "Tool wear was improved by 33 % whereas specific cutting energy and surface roughness were improved by 10 % and 9 % respectively by adapting the optimum machining conditions.",
+      "where": "Abstract, page 561",
+      "note": "The main quantified claim. Each figure is supposed to come from Table 10, page 569."
+    },
+    {
+      "quote": "Best                  0.9390           1.0004                 10 %",
+      "where": "Table 10, SCE row, page 569",
+      "note": "(1.0004 - 0.9390) / 1.0004 = 0.0614, i.e. 6.1 %, not 10 %. Using the Taguchi additive prediction from Table 5 instead of the printed baseline gives 0.9937, i.e. 5.5 %; the smaller-is-better S/N prediction gives 1.0063, i.e. 6.7 %. No baseline in the paper gives 10 %."
+    },
+    {
+      "quote": "About 10 % improvement in energy consumption was achieved by use of optimum machining parameters under cryogenic conditions.",
+      "where": "Conclusion, second bullet, page 568-569",
+      "note": "Repeats the 10 % that Table 10's own columns do not produce (6.1 %)."
+    },
+    {
+      "quote": "Best                     0.98             1.13                  9 %",
+      "where": "Table 10, Ra row, page 569",
+      "note": "(1.13 - 0.98) / 1.13 = 0.1327, i.e. 13.3 %, not 9 %. 9 % is what the validation result gives against the Taguchi mean prediction of 1.0833 (9.5 %), a different baseline from the one printed beside it, and that same rule applied to SCE gives 5.5 %, not 10 %."
+    },
+    {
+      "quote": "Wear rate R        Best                 −6.3982         −6.2215                  33 %",
+      "where": "Table 10, wear row, page 569",
+      "note": "This row is consistent once R is read as a log: 10^(-6.3982) / 10^(-6.2215) = 0.666, so 33 %. The plain difference of the two printed values is 2.8 %, so the column mixes two rules."
+    },
+    {
+      "quote": "SD = 0.0262233, R-Sq = 97.44 %, R-Sq(pred) = 93.94 %",
+      "where": "Table 7 (ANOVA for SCE), page 567",
+      "note": "The same table gives error Seq SS 0.014297 of total 0.158577 (9.02 %), so R-Sq = 1 - 0.014297/0.158577 = 90.98 % and SD = sqrt(0.014297/9) = 0.0399. The F values printed do follow from 0.001589, so the SS column and the SD/R-Sq line disagree. Tables 6 and 8 both check out."
+    },
+    {
+      "quote": "The tool life ... was further improved by 33 % when cryogenic machin- ... ing was carried out at optimum machining parameters.",
+      "where": "Conclusion, first bullet, page 568",
+      "note": "Tool life was not measured: Section 2.1 says each run used a new insert, and the response is flank wear rate R after one cut. The abstract states the same 33 % as tool wear, not tool life."
+    },
+    {
+      "quote": "The result showed that Al even at the present research speed displayed a decrease in SCE with increasing speed.",
+      "where": "Section 3.2, page 566",
+      "note": "This aluminium control experiment is used to defend the opposite SCE-versus-speed trend, but no data, table or figure for it appears anywhere in the paper."
+    },
+    {
+      "quote": "The motivation of present study was to ... combine dry, wet and cryogenic conditions as a single input ... variable for comparison. In addition depth of cut was also ... incorporated to study its effect on output responses.",
+      "where": "Section 1, page 562",
+      "note": "The stated novelty. The closest earlier paper already covers cryogenic Ti-6Al-4V turning with specific energy and roughness as responses.",
+      "source_url": "https://doi.org/10.1016/j.jclepro.2018.10.334",
+      "source_quote": "this research work studies the cutting force, specific energy, temperature, surface quality (i.e. surface roughness), and material removal rate under the impingement of LN2 as mono-jet and dual-jets"
+    },
+    {
+      "quote": "No data sets were used in this article.",
+      "where": "Data availability, page 569",
+      "note": "There is no repository, supplement (the publisher's supplement URL returns 404) or code link; the 18 measured responses in Table 5 are all a reader gets."
+    },
+    {
+      "quote": "f (mm rev−1 )           2    0.55751        0.557511       0.278755          622.48          0.000       35.15 %",
+      "where": "Table 6 (ANOVA for wear rate), page 565",
+      "note": "Recomputed from Table 5 in Python: f SS 0.557511 (35.15 %), v 0.704104 (44.39 %), d 0.028358 (1.79 %), CC 0.292055 (18.41 %), replicate error 0.004030 (0.25 %), total 1.586058. Every Seq SS, F value and contribution ratio in Tables 6, 7 and 8 matches to the printed digits."
+    }
+  ],
+  "looked_at": "Full text, all ten tables, the figures and the appendix, with pages 567 and 569 rendered and read as images to confirm Tables 7 and 10. Recomputed in Python from Table 5: all three ANOVA tables (every Seq SS, adjusted MS, F value and contribution ratio matches), the Table 10 percentages against the printed columns, against the Taguchi additive prediction and against the smaller-is-better S/N prediction, and the 33 % and 4 % wear figures read as log ratios. Eight distinctive sentences searched in Europe PMC open-access full text and in Crossref: no match, which is not proof of originality because Europe PMC holds open-access full text only and no general web search was used. Nineteen references looked up in Crossref: seventeen found, two not indexed there (a 1981 Werkstatt und Betrieb trade article and a 2012 Journal of Achievements in Materials and Manufacturing Engineering article), both plausible gaps in Crossref coverage. Crossref retraction check on 10.5194/ms-10-561-2019: no update-to, no notice. Three searches for the closest earlier work and the abstracts of the two closest read. The publisher PDF link returns HTTP 200; the supplement URL returns 404; the paper contains no other data or code link.",
+  "agent": "claude-opus-5-5",
+  "date": "2027-01-01",
+  "picked": "chosen"
+}

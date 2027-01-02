@@ -1,0 +1,127 @@
+{
+  "paper": "W4293526650",
+  "check": "usefulness",
+  "result": "scored",
+  "summary": "Gives construction supply chain practitioners in developing countries a ranked list of 15 risks and 16 resilient capabilities, a 29-link causal loop diagram, a Vensim system dynamics model, and a working supplement holding all 240 RII values. But the paper reports 60 survey respondents while every RII value in its own supplement is an exact multiple of 1/153, i.e. 51 respondents; Table 4 lists 0.75 for a link the supplement scores 0.712; and the printed equations do not reproduce the simulation figures.",
+  "tests": {
+    "new": {
+      "answer": "partly",
+      "why": "A known recipe with a new factor set: the cited companion papers Amin et al. 2022 (Buildings 12, 766) and Jahan et al. 2022 (Buildings 12, 701) run the same literature-scoring, RII, causal-loop, Vensim pipeline. The ranked risk-capability map is still new information, but Ekanayake et al. 2020 (ECAM) covered construction supply chain capabilities for resilience and is not cited."
+    },
+    "matters": {
+      "answer": "partly",
+      "why": "The audience is named clearly, construction supply chain managers in developing countries, and 10 industry professionals were shown the model. But the output is a generic ranked list headed by health pandemics and budget overruns plus three generic recommendations, and the paper says the model cannot give project-specific advice."
+    },
+    "proven": {
+      "answer": "partly",
+      "why": "Taken as given, the survey supports which risks and capabilities respondents rank highest. The quantitative half does not: the four curves follow from the authors' own chosen signs and coefficients over an assumed 6-month horizon, with no initial values, units or comparison to any real project. The abstract's 'enhance their resilience' is never measured."
+    },
+    "open": {
+      "answer": "partly",
+      "why": "Supplementary Table S1 with all 240 RII values downloads today (GET works; MDPI answers HEAD with 404), and the article is open access. The raw survey responses are offered only on request and the Vensim model is not shared; the printed Equations (2)-(5) give no outflows, initial values or time step, so the simulations cannot be rebuilt."
+    },
+    "clean": {
+      "answer": "no",
+      "why": "All 240 RII values in the paper's own supplement are exact multiples of 1/153 = 1/(3 x 51), so N = 51, while the paper states N = 60 in Equation (1), Sections 3.3 and 3.4 and the conclusions. Table 4 lists 0.75 for budget overruns to process improvement, which the supplement scores 0.712418301. Ten references looked up, all exist; no retraction."
+    }
+  },
+  "evidence": [
+    {
+      "quote": "The SD technique is used to assess the complexity and integrated effect of SC risks on construction projects to enhance their resilience.",
+      "where": "Abstract, page 1",
+      "note": "The main claim. The model is built and simulated, but no measure of resilience, efficiency or performance is taken anywhere in the paper."
+    },
+    {
+      "quote": "N = total number of respondents (i.e., 60 in this research).",
+      "where": "Equation (1) definitions, Section 3.3, page 11",
+      "note": "RII = sum(W)/(A*N) with A = 3, so values must be multiples of 1/(3*60) = 1/180. I parsed all 240 values out of the paper's own Table S1 and tested denominators in Python: 240 of 240 are exact multiples of 1/153 = 1/(3*51), and only 6 of 240 are multiples of 1/180. Example: 0.751633987 * 153 = 115 exactly, 0.751633987 * 180 = 135.29. The RII values were computed with 51 respondents, not 60.",
+      "source_url": "https://www.mdpi.com/article/10.3390/buildings12091322/s1",
+      "source_quote": "People, products & assets visibility (real-time data on location)   0.751633987"
+    },
+    {
+      "quote": "A total of 60 responses from 14 developing countries were collected.",
+      "where": "Section 3.3, page 11",
+      "note": "Repeated in Section 3.4 ('The survey received a total of 60 responses') and in the conclusions ('only 60 responses were collected'), all against the 1/153 denominator of every value in Table S1."
+    },
+    {
+      "quote": "The collected survey data revealed 29 relations (Table 4) between SC risks and RCs as the most important ones having RII ≥ 0.75",
+      "where": "Section 3.3, page 11",
+      "note": "Counting the supplement's 240 values in Python gives 27 at or above 0.75, not 29. The two extra rows in Table 4 are budget overruns to process improvement (0.712418301 in Table S1) and transportation disruption to asset visibility (0.745098039).",
+      "source_url": "https://www.mdpi.com/article/10.3390/buildings12091322/s1",
+      "source_quote": "29   Process improvements (to reduce lead times)   0.712418301"
+    },
+    {
+      "quote": "Budget overruns/unplanned expenses ... Process improvement − 0.75",
+      "where": "Table 4, page 12",
+      "note": "Table S1 row 29, the same pair, reads 0.712418301. Table 4 and Table S1 disagree on this value, and this link is one of the two arrows that make up balancing loop B2 in Figure 5.",
+      "source_url": "https://www.mdpi.com/article/10.3390/buildings12091322/s1",
+      "source_quote": "29   Process improvements (to reduce lead times)   0.712418301"
+    },
+    {
+      "quote": "The field score of each variable in the final detailed survey was calculated and then normalized to be used as the coefficient for the respective variable present in the Equations (2)–(5) used in the SD model.",
+      "where": "Section 4.10, page 18 (read in pdftotext -raw output)",
+      "note": "Equations (2) to (4) use coefficients of 0.034 to 0.037, matching the normalized scores in Tables 2 and 3. Equation (5) uses 0.7 and 0.9, about 25 times larger, although Table 3 scores its two inputs at 0.029627835 (alternative technology development) and 0.026429541 (customers demand forecasting)."
+    },
+    {
+      "quote": "Stock-C6 = (0.7 × C7 + 0.9 × C8)",
+      "where": "Equation (5), page 19",
+      "note": "This is the only stock that grows in the simulations (Figure 16, rising from 1.0 to about 1.175 over six months), and the paper reads that rise as 'the strong impact of RCs on the system'. Separately, the net coefficient of Equation (2) is +0.036 (0.034 + 0.035 + 0.036 - 0.034 - 0.035), yet Figure 14 shows that stock decaying to zero, so the printed equations alone do not reproduce the figures; no outflow equations are given."
+    },
+    {
+      "quote": "Overall, 50 completed responses were received.",
+      "where": "Section 3.2, page 10",
+      "note": "The country breakdown in the same paragraph totals 63 (30+1+4+1+7+1+3+2+3+2+7+2), and the job-title breakdown totals 51 (12+11+7+10+6+5). The experience breakdown (29+6+7+8) does total 50."
+    },
+    {
+      "quote": "all the responses were received from countries that include Pakistan (30), India (01), UAE (04), Afghanistan (01), Uzbekistan (7), Iran (1), Saudi Arabia (3), Morocco (2), Bahrain (3), Qatar (2), Turkey (7), and Oman (2).",
+      "where": "Section 3.2, page 10",
+      "note": "These sum to 63 responses against the 50 completed responses stated two sentences later."
+    },
+    {
+      "quote": "As a result, 45% of the professionals responded with moderate understanding and 55% had an advanced understanding of the topic.",
+      "where": "Section 3.2, page 10",
+      "note": "With 50 respondents a percentage must be a multiple of 2; 45% of 50 is 22.5 people and 55% is 27.5."
+    },
+    {
+      "quote": "As a result, 44 RCs were identified.",
+      "where": "Section 3.2, page 9",
+      "note": "Section 5 says the same count is 46: '13 key RCs were identified that were subdivided into 46 factors'. Table 3's heading uses 44 ('16 RCs ... out of 44')."
+    },
+    {
+      "quote": "13 key RCs were identified that were subdivided into 46 factors.",
+      "where": "Section 5, page 22",
+      "note": "Disagrees with the 44 stated in Section 3.2 and used for Table 3."
+    },
+    {
+      "quote": "The greater the impacts of the health pandemic, the greater the disruptions in the SC, and the inventory management will decline.",
+      "where": "Section 4.1, page 13",
+      "note": "Table 4 gives the polarity of health pandemic to inventory management system as '+', a direct relation, which is the opposite direction. Polarity read on the rendered page 12 as well as in the text layer."
+    },
+    {
+      "quote": "Data are available with the first author and can be shared upon reasonable request.",
+      "where": "Data Availability Statement, page 24",
+      "note": "The raw survey responses and the Vensim model file are not shared. The supplementary Table S1 link does work and returns a 205 KB PDF of all 240 RII values."
+    },
+    {
+      "quote": "The novelty of this research lies in identifying the critical construction SC risks",
+      "where": "Section 1, page 4",
+      "note": "The same literature-scoring plus RII plus causal-loop-diagram plus Vensim pipeline appears in the cited companion papers Amin et al. 2022 (Buildings 12, 766) and Jahan et al. 2022 (Buildings 12, 701); the factor set is what changes here."
+    },
+    {
+      "quote": "these models cannot deliver project-specific advice to specialists",
+      "where": "Section 6, page 23",
+      "note": "The paper's own limit on what a practitioner can take from the model, against the abstract's claim that it helps 'improve organizational policymaking, project efficiency, and performance'."
+    },
+    {
+      "quote": "Chan et al. [56] identified 11 key SC risks in the Ghana construction industry",
+      "where": "Section 2.1, page 6",
+      "note": "Reference 56 is 'Critical barriers to green building technologies adoption in developing countries: The case of Ghana' (J. Clean. Prod. 2018, doi 10.1016/j.jclepro.2017.10.235), which is about green building technology barriers. The same reference is also cited in Section 3.3 for the central limit theorem.",
+      "source_url": "https://api.crossref.org/works/10.1016/j.jclepro.2017.10.235",
+      "source_quote": "Critical barriers to green building technologies adoption in developing countries: The case of Ghana"
+    }
+  ],
+  "looked_at": "Read the full text, all four tables and all seventeen figures; Table 4, Figure 13 and the four behaviour-over-time graphs were read on pages rendered at 120-150 dpi because the PDF text layer interleaves two column layouts, and pdftotext -raw was used for the rest. Downloaded the supplementary Table S1 (205 KB PDF, 240 RII values), parsed it and recomputed the RII denominator, the 0.75 cut-off count and every Table 4 entry in Python; also recomputed both 60/40 weighting columns and both cumulative columns of Tables 2 and 3, the survey role, country, experience and qualification totals, and the Equation (2) net coefficient. Looked up ten references in Crossref, and for one (Rooshdi et al., Chem. Eng. Trans. 63) on the journal's own site after Crossref returned nothing: all ten exist. Searched eight distinctive sentences through Crossref and Europe PMC full text with no matches; Europe PMC holds open-access full text only, so an empty result there is not proof a passage is original, and no general web search was used at all (0 WebSearch calls), so the matching-text check is weaker than a full web search would be. Fetched the full text of three companion papers by overlapping authors (Buildings 12/701, Buildings 12/766, Architecture 1/12) and compared method wording passage by passage: the validation and causal-loop paragraphs are close paraphrases of Buildings 12/766, which is cited as reference 70, and nothing reached 40 words in a row. Checked Crossref update-to for a retraction: none. Tested the supplementary and PDF links and three sibling DOIs with curl. Searched for closer prior work with Crossref, Europe PMC and arXiv.",
+  "agent": "claude-opus-5-5",
+  "date": "2027-01-01",
+  "picked": "chosen"
+}

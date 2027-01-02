@@ -1,0 +1,109 @@
+{
+  "paper": "W4415961255",
+  "check": "usefulness",
+  "result": "scored",
+  "summary": "Gives a MILP model of an import-dependent country's downstream fuel network (5 refineries, 2 ports, 25 depots, 3,500 stations, 2 products, 3 transport modes) and prices four disruptions with 50 Monte Carlo scenarios each: average cost up 45%, imports up about 5.6 times, road flow up. No data or code are shared. Several headline numbers do not hold together: Table 9's import percentages contradict the same paragraph's \"over five times\", Fig. 4 puts the demand disruption lowest while the text calls it the costliest, and the text denies the HSD imports Table 4 reports.",
+  "tests": {
+    "new": {
+      "answer": "partly",
+      "why": "The multi-echelon, multi-product, multi-modal MILP is the recipe of Kazemi and Szmerekovsky 2015 (its own ref 32) and Fernandes et al. 2013 (ref 17), and disruption scenarios over a downstream oil network were already done by Ni et al. 2022 (ref 16); the additions are a Monte Carlo sampling layer and an import-dependent national case, which still tells you the size of the cost response."
+    },
+    "matters": {
+      "answer": "partly",
+      "why": "Fuel distributors, refiners and energy ministries in import-dependent countries are named as the audience and the literature it cites shows that need, but the company, network and cost data are withheld and the advice it ends on (diversify modes, add pipeline redundancy, hold more stock) is generic enough that no operator would act differently."
+    },
+    "proven": {
+      "answer": "partly",
+      "why": "The cost rise and the shift of volume to road and imports follow from Tables 3 to 9 and Fig. 3, but the introduction claims resilience is gained \"without significant escalation in transportation costs\" while the same model reports a 45% rise, the ranking of which disruption costs most is not what Fig. 4 shows, and the model is never checked against any observed cost."
+    },
+    "open": {
+      "answer": "no",
+      "why": "There is no data or code link: the paper offers its datasets only from the corresponding author on request, the article page carries no supplementary files, and the network, cost and demand parameters are not printed in the paper either."
+    },
+    "clean": {
+      "answer": "no",
+      "why": "Table 9's import percentages (65, 86, 73) cannot be reconciled with Table 4 or with the same paragraph saying imports rose over five times, Fig. 4 shows the demand disruption as the cheapest of the four while the text calls it the costliest, and the deterministic section says no HSD was imported while Table 4 reports 1,004,719 from Port 2."
+    }
+  },
+  "evidence": [
+    {
+      "quote": "Results reveal increased transportation costs and significant flow modifications between entities.",
+      "where": "Abstract, page 1",
+      "note": "The main claim. The cost rise (1,067,342,436 PKR to 1,553,475,313 PKR) and the flow shifts are shown in Tables 3 to 9."
+    },
+    {
+      "quote": "PMG imports also increased at both locations by 86% and 73%, respectively.",
+      "where": "Section \"Computational results for the case wise Monte Carlo simulations\", page 11",
+      "note": "Table 4 gives deterministic PMG imports of 1,705,883 (Port 1) and 1,303,561 (Port 2); Table 9 gives 12,190,087 and 4,765,833. 12,190,087/1,705,883 = 7.15, i.e. +615%, not 86%; 4,765,833/1,303,561 = 3.66, i.e. +266%, not 73%."
+    },
+    {
+      "quote": "Regarding imports, both products have witnessed an increase of over five times their deterministic values.",
+      "where": "Section \"Computational results for the case wise Monte Carlo simulations\", page 10",
+      "note": "Totals agree with this: HSD (2,747,850+2,893,636)/1,004,719 = 5.61 and PMG (12,190,087+4,765,833)/(1,705,883+1,303,561) = 5.63. The 65%, 86% and 73% in Table 9, two sentences later, cannot both be right."
+    },
+    {
+      "quote": "2        2,893,636     4,765,833   65         73",
+      "where": "Table 9, page 11",
+      "note": "Port 2 HSD goes from 1,004,719 (Table 4) to 2,893,636, a ratio of 2.88, i.e. +188%, not 65%."
+    },
+    {
+      "quote": "Disruptions caused by increase in demand for fuel caused the most increase in the overall supply chain cost.",
+      "where": "Section \"Computational results for the case wise Monte Carlo simulations\", page 11, with Fig. 4 on page 12 (read on the rendered page)",
+      "note": "In Fig. 4 the D2 line sits lowest of the four across all 50 scenarios (about 1.42 to 1.55 billion PKR) and D3 sits highest (about 1.50 to 1.56 billion). Disruption 2 is the demand surge and Disruption 3 the transport-cost rise, which the text on the same page calls a lesser impact, so figure and text disagree on which disruption costs most."
+    },
+    {
+      "quote": "Increase in transport cost impacted the supply chain network to a lesser extent compared to supply and demand side disruptions.",
+      "where": "Section \"Computational results for the case wise Monte Carlo simulations\", page 12",
+      "note": "Fig. 4 shows D3, the transport-cost disruption, as the highest of the four curves for most of the 50 scenarios."
+    },
+    {
+      "quote": "With an excess of HSD production by the domestic refineries, no further imports were necessary through the ports.",
+      "where": "Section \"Computational results for the deterministic model\", page 8",
+      "note": "Table 4 of the same deterministic model reports Port 2 supplying 1,004,719 of HSD to depots by pipeline."
+    },
+    {
+      "quote": "While uncertainties lead to increased costs, they drive adaptive changes, enhancing the supply chain’s resilience without significant escalation in transportation costs.",
+      "where": "Introduction, page 2",
+      "note": "The same model reports a 45% average cost increase and the conclusion says up to 50%, so the introduction understates what was found."
+    },
+    {
+      "quote": "The average minimum cost for the Monte Carlo simulation is 1,553,475,313 PKR, compared to the deterministic model’s 1,067,342,436 PKR, reflecting a 45% increase.",
+      "where": "Section \"Sensitivity analysis\", page 10",
+      "note": "1,553,475,313/1,067,342,436 = 1.4555, so 45.5%: this one checks out."
+    },
+    {
+      "quote": "Disruption 2: Low demand and constant refinery output.",
+      "where": "Section \"MONTE CARLO simulation based on the proposed model\", page 7",
+      "note": "The results section describes Disruption 2 as a demand surge of 22% for HSD and 32% for PMG, the opposite of low demand."
+    },
+    {
+      "quote": "The refineries production capacities vary between 0.8 million to 3.0 million liters per day",
+      "where": "Section \"Parameter setup\", page 7",
+      "note": "Five refineries at up to 3.0 million a day cap supply at 15 million, but the Table 3 refinery totals for one day sum to 9,894,462 HSD + 10,335,685 PMG = 20,230,147, above that cap, and the tables are labelled tons while Fig. 2's axis is Litres."
+    },
+    {
+      "quote": "Total         326,852        1,269,769     980,980     2,348,360    8,586,630    6,717,556",
+      "where": "Table 3, page 8",
+      "note": "The column totals add up: 12,588+121,439+36,194+54,204+102,427 = 326,852 and the rest match to within 1 of the printed value."
+    },
+    {
+      "quote": "The datasets used and/or analyzed during the current study are available from the corresponding author on reasonable request.",
+      "where": "Data availability, page 13",
+      "note": "No data or code link anywhere; the nature.com article page returns 200 and lists no supplementary files."
+    },
+    {
+      "quote": "The Python 3.11 programming language is employed to build the designed model, with PuLP 2.7 serving as the primary solver.",
+      "where": "Section \"MONTE CARLO simulation based on the proposed model\", page 7",
+      "note": "The solver is named but no model file, script or parameter set is published."
+    },
+    {
+      "quote": "Wang, B., Liang, Y., Zheng, T., Yuan, M. & Zhang, H. Optimisation of a downstream oil supply chain with new pipeline route planning. Chem. Eng. Res. Des. 145, 300–313 (2019).",
+      "where": "Reference 33, page 14",
+      "note": "The same work is already reference 10; both entries were confirmed in Crossref as doi 10.1016/j.cherd.2019.03.009. In-text, reference 20 is used for both Ribas et al. and Kazemi et al. These are small slips, not the basis for the clean answer."
+    }
+  ],
+  "looked_at": "Full text of the PDF including all nine tables, four figures, the equations and the reference list, with pages 8, 9, 11 and 12 rendered as images to read Tables 2 to 9 and Figs. 3 and 4 directly. Recalculated every table total and the cost, demand, import and transshipment ratios in Python. Nine distinctive sentences searched with Crossref and Europe PMC full text: only this paper came back. Ten references looked up in Crossref: eight found; refs 4 and 14 (a local journal and a 2012 conference paper) were not indexed there. Retraction checked via Crossref update-to and Europe PMC: none. Data and supplementary links tried with curl. Three related-work searches run. Limits: Europe PMC indexes open-access full text only, so no hit there is not proof a passage is original; the parameter data behind the model is not published, so the optimisation itself could not be rerun; figure values were read off the printed charts, not from underlying numbers. No WebSearch calls were used.",
+  "agent": "claude-opus-5-5",
+  "date": "2027-01-01",
+  "picked": "chosen"
+}

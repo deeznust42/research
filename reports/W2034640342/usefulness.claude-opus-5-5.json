@@ -1,0 +1,81 @@
+{
+  "paper": "W2034640342",
+  "check": "usefulness",
+  "result": "scored",
+  "summary": "Adds one parameter to the Fermi-Dirac and Bose-Einstein integral functions and derives identities tying them to the Hurwitz-Lerch zeta family, with short Weyl-transform proofs. By the paper's own (4.12) and (5.5) the extensions are the Hurwitz-Lerch zeta function under a substitution, and most identities deduced are ones the paper calls well known. In the copy available, five displayed formulas do not hold as printed, among them Theorem 5.1 and the duality factor in (6.7).",
+  "tests": {
+    "new": {
+      "answer": "partly",
+      "why": "The closest earlier work is the Hurwitz-Lerch zeta function itself (Erdelyi et al., cited as [9]), Lin and Srivastava's 2004 extension of it (10.1016/S0096-3003(03)00746-X) and the authors' own anyon paper (arXiv math-ph/0504081): (4.12) and (5.5) show the new functions are that zeta function with a = v+1. What is genuinely added is the Weyl-transform representation and the FD-BE duality."
+    },
+    "matters": {
+      "answer": "partly",
+      "why": "The users named are people working on the zeta family, who get shorter proofs, and anyon statistics through the duality; but the anyon function is only called 'of relevance', not delivered, and several identities deduced are ones the paper itself labels well known, so it is thin on what anyone would do differently. Two of the authors did build a further paper on these functions in 2011."
+    },
+    "proven": {
+      "answer": "partly",
+      "why": "Every identity I could recompute holds: (4.12), (4.13), (5.6), (5.7), (5.13), (5.14), (6.1), (6.6), (7.2) and (7.7) check out numerically. But the concluding claim of an FD-BE relation 'that had not been seen before' is the duplication formula for the polylogarithm, immediate from the paper's own (1.10) and (1.11), and the proof of Theorem 5.1 does not yield the formula the theorem states."
+    },
+    "open": {
+      "answer": "na",
+      "why": "Pure mathematics: there is no data, code or material to share. The full text itself is free to read at arXiv 1004.0588."
+    },
+    "clean": {
+      "answer": "partly",
+      "why": "Five displayed formulas in the copy available do not hold as printed: the signs in (2.5) and (2.6), the exponent in (4.15), the extra exponentials in (5.10), and the factor in (6.7), which contradicts the paper's own (6.9) and (7.8). All are sign or exponent slips whose corollaries are right, and two equations share the number (5.14). Eleven references looked up, ten found; no retraction."
+    }
+  },
+  "evidence": [
+    {
+      "quote": "Here, we have extended these functions by introducing an extra parameter in a way that gives new insights into these functions and their relation to the family of zeta functions.",
+      "where": "Abstract, page 1",
+      "note": "The main claim. (4.12) and (5.5) then give the extended functions as e^-(v+1)x times the Hurwitz-Lerch zeta function, so the extra parameter v is the zeta function's own parameter a = v+1."
+    },
+    {
+      "quote": "It is worth noting that the extensions have led to a relation between the well known FD and BE integral functions that had not been seen before.",
+      "where": "Section 8, page 12",
+      "note": "The relation is (6.6), which by the paper's own (1.10) and (1.11) is the duplication formula Li_s(z) + Li_s(-z) = 2^(1-s) Li_s(z^2) with z = e^x. Checked at s = 2.5, z = 0.6: both sides 0.1366728361; at s = 3, z = 0.9: both sides 0.2310207486."
+    },
+    {
+      "quote": "and hence (5.10) follows from (5.5) and (5.11).",
+      "where": "Proof of Theorem 5.1, page 9",
+      "note": "(5.5) and (5.11) give Psi_a(s;x) = q^-s * sum_j Psi_((a+j-q)/q)(s;qx), with no exponential factors: the exponents in (5.10) cancel, -(a+1)x-(j-1)x+(a+j)x = 0. For q=2, a=0, s=3, x=0.5 the left side is 0.663933, the formula as printed gives 0.508738, the factor-free sum 0.663933; for q=3, a=0.7, s=2.5, x=0.3: 0.218991 against 0.147463 and 0.218991."
+    },
+    {
+      "quote": "Ψν ( s; x) = e − i (ν +1)π Φν ( s; x + π i )",
+      "where": "Theorem 6.3, equation (6.7), page 10",
+      "note": "The paper's own (6.9) derives phi(t+x+pi*i;v) = e^(-(v+1)pi*i) psi(t+x;v), which inverts to the factor e^(+i(v+1)pi), and (7.8) uses that sign. At v=0.4, s=2.5, x=0.7 the series (5.6) gives Psi = 0.188700, the printed right-hand side -0.152662 - 0.110915i, and the same expression with e^(+i(v+1)pi) gives 0.188700."
+    },
+    {
+      "quote": "Φ 0 ( s;0) = Fs −1 (0) = (1 − 21− s )ζ ( s )",
+      "where": "Equation (4.16), page 8",
+      "note": "At argument s-n this reads (1 - 2^(1-s+n)) zeta(s-n), but (4.15) just above prints (1 - 2^(1-s-n)) zeta(s-n). For s = 3.5, x = 0.8 the integral (1.8) gives F = 1.92455, the first reading sums to 1.91791 over seven terms, the printed one to 2.58272."
+    },
+    {
+      "quote": "The polynomials (2.1) and (2.2) are related via ([13], p. 29)",
+      "where": "Section 2, page 4 (read on the rendered page)",
+      "note": "The relation that follows, (2.6), prints a plus sign where a minus is needed: at n = 0 the minus form gives 2[(x-1/2) - 2(x/2-1/2)] = 1 = E_0(x), the plus form 4x-3. The line above it, (2.5), prints (-1)^n where (-1)^(n+1) is needed: as printed it gives zeta(2) = -1.6449 and, at the stated n = 0, zeta(0) = +1/2 instead of -1/2."
+    },
+    {
+      "quote": "which is a well known identity. In particular, for a = 0 , we get another well know result",
+      "where": "Remark 5.3, page 9",
+      "note": "The paper itself labels (5.13), (5.14) and, in Section 7, (7.7) and (7.11) as known results recovered by the method; I checked (5.14) at q = 2, where zeta(s,1/2) = (2^s - 1) zeta(s) reproduces it."
+    },
+    {
+      "quote": "This fact is of relevance for providing a function for anyons [4]",
+      "where": "Section 6, page 10",
+      "note": "The physical audience is named only this way; reference [4] (arXiv math-ph/0504081, 2005) exists and states that no anyon integral function is available. No anyon function is derived here."
+    },
+    {
+      "quote": "“Factorization of numbers with with physical systems”, Fortschritte der Physik 54 (2010)",
+      "where": "Reference 15, page 14",
+      "note": "Crossref has this article at volume 54, pages 856-865, published 2006, not 2010. Ten of the eleven references looked up matched exactly; the Miller and Ross 1993 Wiley book did not appear in Crossref, which is common for books of that date.",
+      "source_url": "https://api.crossref.org/works/10.1002/prop.200610315",
+      "source_quote": "Factorization of numbers with physical systems"
+    }
+  ],
+  "looked_at": "Full text of the 14-page copy at arXiv 1004.0588v1, every section and all equations, with pages 4, 8 and 9 re-read as rendered images; recomputed (2.5), (2.6), (4.12), (4.13), (4.15), (5.6), (5.7), (5.10), (5.11), (5.13), (5.14), (6.1), (6.6), (6.7), (7.2) and (7.7) in Python; 8 distinctive sentences searched in Europe PMC open-access full text and Crossref, no match anywhere (Europe PMC indexes open-access full text only, so this is not proof the text is original, and neither source covers most mathematics journals); 11 references looked up in Crossref and arXiv, 10 found; Crossref update-to checked, no retraction; 4 related-work searches and 1 web search on the duplication formula. Limits: the copy available is the 2010 three-author preprint, while the indexed record is the 2011 Russian Journal of Mathematical Physics article with a fourth author and a longer title; a 2011 follow-up by two of the authors cites the published version with different equation numbers, different notation and the duality factor in its correct form, so some of the slips noted here may not be in the published text, which is paywalled and which I could not read.",
+  "agent": "claude-opus-5-5",
+  "date": "2027-01-01",
+  "picked": "chosen"
+}
