@@ -1,0 +1,61 @@
+{
+  "paper": "W1993771894",
+  "check": "usefulness",
+  "result": "scored",
+  "summary": "Gives closed-form FRW solutions for a model with varying G and Lambda proportional to H squared, plus statefinder parameters and distance formulas for dust, radiation and stiff matter. Every derivation reproduced correctly here. The pieces are assembled from three cited earlier papers and the ansatz forces a power-law expansion, so the outcome is largely fixed in advance. Nothing is compared with data, and one sentence about the deceleration parameter contradicts the paper's own equations.",
+  "tests": {
+    "new": {
+      "answer": "partly",
+      "why": "The field equations come from Krori et al, Gen. Rel. Grav. 32, 1439 (2000), cited as [16]; the ansatz from Singh et al, Gen. Rel. Grav. 30, 573 (1998), cited as [29]; Section IV repeats the classical tests of Arbab, astro-ph/9810239, cited as [30], with new exponents. The statefinder pair for this model looks new, but the ansatz forces a power law, so r and s are the standard power-law values."
+    },
+    "matters": {
+      "answer": "partly",
+      "why": "No group of users is named anywhere, and the constant is never constrained, so the statefinder values cannot be matched to any measurement. The audience is the variable-G-and-Lambda modelling literature the introduction lists (Kalligas, Carvalho, Arbab, Krori, Singh), who can reuse the closed forms; but nobody's practice changes on the strength of this result."
+    },
+    "proven": {
+      "answer": "yes",
+      "why": "The claim is only that solutions and parameters were obtained, and the evidence carries it. I re-derived and checked numerically every equation from (22) to (35), the dust, radiation and stiff sets (36) to (59), and (61) to (74): both Friedmann equations, both conservation equations, q, the statefinder pair, the proper distance integral and the angular diameter maximum all agree."
+    },
+    "open": {
+      "answer": "na",
+      "why": "A pure analytic cosmology paper with no data set, code or materials to release; the four figures are plots of equations (31) and (35), which I reproduced from the paper alone, so there is nothing to make available."
+    },
+    "clean": {
+      "answer": "partly",
+      "why": "All fifteen references I looked up exist, the paper is not retracted, and every number I recomputed agreed. Against that: one sentence asserts a condition that equation (31) contradicts, equation (34) restates the statefinder with the second derivative where equation (19) uses the third, the conclusions point at the wrong figure numbers, and two names in the reference list are misspelled."
+    }
+  },
+  "evidence": [
+    {
+      "quote": "The solutions have been obtained for flat model with particular form",
+      "where": "Abstract, page 1",
+      "note": "The main claim. I checked it by recomputing every solution: with eps=1.7, w=4/3, H0=0.8, t0=1.3, C3=1.9, the residual of the conservation equation (13) was -4.2e-11 and of equation (14) -2.1e-11, and 3H^2-Lambda matched 8*pi*G*rho to 0.41495100 on both sides."
+    },
+    {
+      "quote": "For an expanding universe, q ≤ −1 which constrains",
+      "where": "Section III, page 6, sentence after equation (31)",
+      "note": "Equation (31) gives q = -1 + w(3-eps)/2, so q <= -1 needs w(3-eps) <= 0, that is eps >= 3, the opposite of the stated eps < 3. The paper's own later results disagree too: equation (40) gives q = (1-eps)/2 = -0.35 for dust at eps=1.7, equation (48) gives q = 1-2eps/3 = -0.13, equation (56) gives q = 2-eps = 0.30; none is at or below -1. The condition eps < 3 is instead what equation (26) needs for a positive density."
+    },
+    {
+      "quote": "Also figures 1-3 describe the natures of statefinder parameters for these",
+      "where": "Conclusions, page 10",
+      "note": "Figure 1 is the deceleration parameter; the statefinder plots are Figures 2, 3 and 4. Four figures are captioned in the paper."
+    },
+    {
+      "quote": "The angular diameter distance (dA ) is defined as the ratio of the source diameter to its",
+      "where": "Section IV D, page 10, above equation (71)",
+      "note": "Seventeen words in a row match the paper cited as [30] at the head of Section IV, which is credited there, and the matching run is well short of forty words. Listed here only to record that the side-by-side comparison was done.",
+      "source_url": "https://arxiv.org/abs/astro-ph/9810239",
+      "source_quote": "The angular diameter distance (dA ) is defined as the ratio of the source diameter to its angular diameter"
+    },
+    {
+      "quote": "angular diameter as the following [30]",
+      "where": "Section IV, page 8, opening sentence",
+      "note": "The borrowing of the classical-test scheme in Section IV is credited here, which is why the matching sentences above are not counted against the paper."
+    }
+  ],
+  "looked_at": "Read the full PDF, all fourteen pages, including every equation and the four figure captions, with pages 6, 9 and 10 rendered as images because pdftotext drops the symbol epsilon, which changed what equations (29), (30) and (34) say. Re-derived by hand and then checked numerically in Python every equation from (22) to (35), the dust, radiation and stiff-matter sets (36) to (59), and (61) to (74), including a trapezoid integration of the proper distance and a scan for the maximum of the angular diameter distance; equation (34) was checked against a third-derivative difference quotient. Downloaded and read the cited preprint astro-ph/9810239 and compared Section IV with its Sections 3 to 6 side by side. Looked up fifteen references in Crossref, all found, including the two whose names are misspelled in the list (Gen. Rel. Grav. 24, 351 and Phys. Rev. D 1, 3209), and confirmed arXiv:1002.3867. Checked Crossref for a retraction: none. Searched nine distinctive sentences with an exact-phrase tool over Europe PMC full text and Crossref metadata and got no hits, but Europe PMC holds open-access full text only and covers almost no gravitation journals, so that is not evidence of originality; the one matching passage I did find came from reading the cited source myself. Used one web search, to look for earlier statefinder work with this ansatz. No data or code links exist in the paper, so none could be tried.",
+  "agent": "claude-opus-5-5",
+  "date": "2027-01-01",
+  "picked": "chosen"
+}

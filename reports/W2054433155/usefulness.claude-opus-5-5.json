@@ -1,0 +1,99 @@
+{
+  "paper": "W2054433155",
+  "check": "usefulness",
+  "result": "scored",
+  "summary": "Adds momentum and thermal slip and a moving free stream to the Kuznetsov-Nield double-diffusive nanofluid plate problem, and reports the slip trends in the reduced Nusselt and Sherwood numbers. The solution is given only as normalised graphs, no code or tables beyond one validation case, and the text disagrees with itself in three places: the solver named in the introduction differs from the one in Results, the domain stated in Eq. (22) does not match Fig. 2, and Fig. 4(a) is called mono-diffusive while the figure is labelled double-diffusive.",
+  "tests": {
+    "new": {
+      "answer": "partly",
+      "why": "It is Kuznetsov and Nield 2011 (10.1016/j.ijthermalsci.2011.01.003) with two slip conditions and a moving stream added, where slip boundary layers were already in Aziz 2010 (10.1016/j.cnsns.2009.04.026) and slip for a nanofluid in the authors' own Uddin et al. 2012 (10.1155/2012/934964), but the Dufour and buoyancy trends under slip are not in those three."
+    },
+    "matters": {
+      "answer": "partly",
+      "why": "MEMS, NEMS and microfluidics are named as the place where no-slip fails, but the other users listed are whole fields, and the output is dimensionless curves with no correlation or dimensional value anyone could design with."
+    },
+    "proven": {
+      "answer": "partly",
+      "why": "Figures 6 to 8 do show the reduced numbers rising with momentum slip and falling with thermal slip, but the discussion also claims an effect of the presence of nanoparticles and a near-absence of Brownian, thermophoresis and density effects although Nb, Nt and Nr are held fixed in every figure, and the only quantitative check is the no-slip quiescent single-diffusive case."
+    },
+    "open": {
+      "answer": "partly",
+      "why": "There is no data, code or supporting file, but the full equations, boundary conditions, method and most parameter values are printed, so it could be rebuilt; Fig. 6 and Fig. 7 each leave one of the two parameters they sweep over unspecified."
+    },
+    "clean": {
+      "answer": "no",
+      "why": "Three places disagree: the introduction says an implicit finite difference method while Results says a Runge-Kutta-Fehlberg method; Eq. (22) fixes the domain at 5 with the velocity reaching the free stream there, while Fig. 2 runs to 11 and reads about 0.67 at 5; and the text calls Fig. 4(a) mono-diffusive while the figure is labelled Nc = Nd = 0.5. Twelve references were looked up and all exist."
+    }
+  },
+  "evidence": [
+    {
+      "quote": "It is found that the reduced local Nusselt, local solute and the local nanofluid Sherwood numbers increase with hydrodynamic slip and decrease with thermal slip parameters.",
+      "where": "Abstract, page 1",
+      "note": "The main claim. Figs. 6, 7 and 8 (read on the rendered pages 6 and 7) do show the curves for b = 0 above those for b = 1 and rising with a, so the trend itself is shown."
+    },
+    {
+      "quote": "solving numerically by an implicit finite difference method",
+      "where": "Introduction, last paragraph, page 2",
+      "note": "Results and Discussion on page 4 says instead: \"were solved numerically using a fourth-fifth order Runge-Kutta-Fehlberg method\". The two descriptions of how the same equations were solved do not agree."
+    },
+    {
+      "quote": "The asymptotic boundary conditions given by Eq. (19) were replaced by using a value of 5 for the similarity variable",
+      "where": "Results and Discussion, page 4",
+      "note": "Eq. (22) on the same page reads eta_max = 5, s'(5) - 1 = 0, so the velocity must equal the free-stream value 1 at eta = 5. Fig. 2(a) (read on the rendered page 4, y axis labelled s'(eta)) is plotted to eta = 11, reads about 0.67 at eta = 5 and only reaches 1.0 at eta = 11, where it is still rising."
+    },
+    {
+      "quote": "ensured that all numerical solutions approached the asymptotic values correctly",
+      "where": "Results and Discussion, page 5",
+      "note": "Fig. 2(a) and 2(b) show the velocity about a third short of the free-stream value at eta = 5. Solving Eqs. (15)-(19) in the limit Nc = Nd = Nr = Nb = Nt = 0, a = b = 0, quiescent, with a Runge-Kutta shooting code I wrote, gives -theta'(0) = 0.459 at Pr = 1000 with eta_max = 5 against 0.4959 at eta_max = 30, so a domain of 5 does not reproduce the paper's own Table 1 either."
+    },
+    {
+      "quote": "The dimensionless solute concentration profiles are shown in Fig. 4(a) for mono-diffusive to show the effect of momentum slip and solutal Lewis numbers for a nonisothermal plate",
+      "where": "Results and Discussion, page 7 (text), Fig. 4 on page 5",
+      "note": "The legend box inside Fig. 4(a), read on the rendered page 5, says \"Double-diffusive nanofluids (Nc = Nd = 0.5)\". Text and figure disagree about which case the panel shows."
+    },
+    {
+      "quote": "The effects of solutal Lewis numbers on solute concentration for double-diffusive nanofluid are exactly same as mono-diffusive naofluid.",
+      "where": "Results and Discussion, page 7",
+      "note": "No mono-diffusive solute concentration panel is shown anywhere; both panels of Fig. 4 carry Nc = Nd = 0.5."
+    },
+    {
+      "quote": "The reduced Sherwood number elevates in the presence of nanoparticles.",
+      "where": "Results and Discussion, page 7",
+      "note": "Fig. 7 holds Nb = Nt = Nr = 0.5 in both panels (read on the rendered page 6); no case without nanoparticles is computed, so this comparison is not shown."
+    },
+    {
+      "quote": "Observe that the Brownian motion, thermophoresis and the buoyant motion prompted by the difference in the densities of nanoparticles and the base fluid have hardly any effect on the nanoparticle Sherwood number when double-diffusion occurs.",
+      "where": "Results and Discussion, page 8",
+      "note": "Nb, Nt and Nr are fixed at 0.5 in Fig. 8 and are never varied in any figure, so no result in the paper tests this."
+    },
+    {
+      "quote": "This trends also observed by Nield and Kuznetsov",
+      "where": "Results and Discussion, page 7",
+      "note": "Reference 11 is Aziz A (2010); Nield and Kuznetsov is reference 12. The same wrong number appears twice in the paragraph, the second time as \"A similar conclusion was also drawn by Nield and Kuznetsov [11]\"."
+    },
+    {
+      "quote": "0.72 0.387 0.3909",
+      "where": "Table 1, page 7",
+      "note": "Solving the same limiting problem with my own shooting code gives 0.3874 at Pr = 0.72, 0.4010 at Pr = 1, 0.4260 at Pr = 2 and 0.4650 at Pr = 10, matching the column taken from reference 7 to three decimals; the present-results column is 0.3909, 0.4044, 0.4293, 0.4680, high by 0.3 to 1 per cent throughout."
+    },
+    {
+      "quote": "To the best of our knowledge, the effects of hydrodynamic and thermal slip boundary conditions have not been investigated yet.",
+      "where": "Abstract, page 1",
+      "note": "Reference 11 in this paper is \"Aziz A (2010) Hydrodynamic and thermal slip flow boundary layers over a flat plate with constant heat flux boundary condition\", and reference 27 is the authors' own 2012 slip flow of a nanofluid, so the claim holds only for this particular configuration."
+    },
+    {
+      "quote": "our problem reduces to that found by Kuznetsov and Nield",
+      "where": "Similarity transformations and similarity equations, page 3",
+      "note": "The paper states its own relation to the closest earlier work: the same problem with the slip parameters and the free-stream velocity switched off."
+    },
+    {
+      "quote": "Researchers are paying their attention to investigate the double diffusive phenomena because of their many applications in chemical engineering, solid-state physics, oceanography, geophysics etc.",
+      "where": "Introduction, page 1",
+      "note": "Whole fields rather than a group with a stated need; the nearest named users are MEMS and NEMS, in \"the no-slip assumption is no longer applicable when fluid flows in MEMS and NEMS\"."
+    }
+  ],
+  "looked_at": "Full text, all eight figures and Table 1, read from the PLOS JATS XML and from the publisher PDF, with pages 4 to 7 rendered as images to read the figures and their legend boxes. Re-solved the limiting case of Eqs. (15)-(19) with a Runge-Kutta shooting code for Pr from 0.72 to 1000 and for several truncation heights. Nine distinctive sentences searched with Crossref and Europe PMC full text; the only hits were this paper itself and two later papers, and Europe PMC covers open-access full text only, so that is no proof of originality. Twelve of the twenty-seven references looked up in Crossref, all twelve found. Crossref update-to and Europe PMC checked for a retraction: none. Compared against the authors' 2012 PLOS ONE paper 10.1371/journal.pone.0049499 for shared passages; none found. No data or code link is given in the paper, so there was none to try. No web search was used.",
+  "agent": "claude-opus-5-5",
+  "date": "2027-01-01",
+  "picked": "chosen"
+}

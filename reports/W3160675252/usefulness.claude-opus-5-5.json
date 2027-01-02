@@ -1,0 +1,102 @@
+{
+  "paper": "W3160675252",
+  "check": "usefulness",
+  "result": "scored",
+  "summary": "Gives a simulated output-feedback design for the single-link flexible-joint benchmark: conventional sliding mode control driven by a textbook high-gain observer, with every MATLAB function and per-figure rebuild step printed in the supplement. The figures do show the output-feedback response approaching the state-feedback one. Missing: the closest earlier work, three 2020-21 papers by the same group on the same plant with high-gain observers, is not cited; there is no hardware test; and the paper disagrees with itself and with its own code on the gains and the saturation limit.",
+  "tests": {
+    "new": {
+      "answer": "no",
+      "why": "Conventional sliding mode control plus a standard high-gain observer on the usual single-link flexible-joint benchmark, and the outcome is the one the paper itself says high-gain observer theory already guarantees; three 2020-21 papers by the same group on the same plant with high-gain observers, and Rsetam et al. (IEEE TIE 2020), are uncited."
+    },
+    "matters": {
+      "answer": "partly",
+      "why": "Running a flexible-joint manipulator on one position sensor instead of four sensing elements is a real need the paper names for robot control engineers, but the result is a simulation of one benchmark with no hardware, while the extended-state-observer work it builds on (reference 39) already came with experimental validation, so it is hard to see who would act differently."
+    },
+    "proven": {
+      "answer": "partly",
+      "why": "The simulations do support the recovery claim, but the abstract and introduction promise semiglobal stabilization and a theoretical proof that exact parameter values are not needed, while the Lyapunov derivation cancels F(xi) exactly, the convergence argument is one sentence with no theorem, and in the supplied code MgL/I, K/J and K/(IJ) are identical in the perturbed and nominal parameter sets."
+    },
+    "open": {
+      "answer": "partly",
+      "why": "The supplement prints the MATLAB code for the system, observer, controller and disturbance blocks plus steps to rebuild every figure, and it does download from the journal, but the link printed in the paper returns 404 and the Simulink .slx file the supplement says is attached is not in the archive."
+    },
+    "clean": {
+      "answer": "partly",
+      "why": "Eight sentences searched and twelve references looked up with no matching text, no missing reference and no retraction; but Section 5 saturates the control input within plus or minus 100 while the same section's Figure 9 discussion saturates it within -10 and 10, and Table 2's controller and observer gains differ from the gains in the authors' own supplementary code."
+    }
+  },
+  "evidence": [
+    {
+      "quote": "It is shown that the output under SMC using HGO-based estimated states coincides with that using original states when the gains of HGO are sufficiently high.",
+      "where": "Abstract, page 1",
+      "note": "The main claim. Figures 9-12 (with input saturation) do show the output feedback traces approaching the state feedback traces as epsilon falls to 0.001."
+    },
+    {
+      "quote": "For a wide class of nonlinear systems, HGO is used and guarantees that for sufficiently high gain of the observer the OFC recovers the performance of SFC.",
+      "where": "Section 1, page 3",
+      "note": "The paper states that the outcome it then demonstrates is already guaranteed by the high-gain observer theory it cites (references 44 and 45, Khalil and Praly)."
+    },
+    {
+      "quote": "It is notable from the aforementioned study, that there is no significant work for output feedback control of SFJRM using nonlinear dynamics.",
+      "where": "Section 1, page 3",
+      "source_url": "https://doi.org/10.1109/inmic50486.2020.9318123",
+      "source_quote": "Output Feedback Stabilization of Flexible Joint Single Link Robotic Manipulator Using Extended Order High-Gain Observer",
+      "note": "Ullah, Raza, Malik, Ibrahim, Mazhar and Khan, INMIC, 5 November 2020, six months before this article and by six of the same people; it is not in the reference list. Two further papers by the same group on the same plant are also absent: 10.1109/icosst51357.2020.9333022 (16 December 2020) and 10.1109/ibcast51254.2021.9393271 (12 January 2021)."
+    },
+    {
+      "quote": "the linear observer is proposed to resolve the same problem but the performance of the proposed output feedback controller is valid only locally",
+      "where": "Section 1, page 3",
+      "source_url": "https://doi.org/10.1109/tie.2019.2958283",
+      "source_quote": "Cascaded-Extended-State-Observer-Based Sliding-Mode Control for Underactuated Flexible Joint Robot",
+      "note": "Rsetam, Cao and Man, IEEE Transactions on Industrial Electronics, 2020: observer-based sliding mode control of the flexible joint robot from the measured position, with hardware. Not cited; the related-work discussion compares only against reference 39."
+    },
+    {
+      "quote": "In order to make the control globally bounded, the control input is saturated within ±100.",
+      "where": "Section 5, page 11",
+      "note": "First of two figures given for the same saturation limit."
+    },
+    {
+      "quote": "rating the control input within -10 and 10",
+      "where": "Section 5, page 15, discussion of Figure 9 (the line is hyphenated in the PDF as 'by satu-/rating')",
+      "note": "The same section gives the input saturation limit as plus or minus 100 on page 11 and as -10 to 10 on page 15, for the simulations the recovery result rests on."
+    },
+    {
+      "quote": "c1 6 α1 4 ... c2 11 α2 6 ... k 10 α4 1",
+      "where": "Table 2, page 14",
+      "source_url": "https://www.mdpi.com/1424-8220/21/9/3252/s1",
+      "source_quote": "a1=6.5;\na2=11.5;\na3=6.5;\ns=a1*x1+a2*x2+a3*x3+x4;\nk=12.5;\n%k=10;",
+      "note": "Table 2 lists c1 = 6, c2 = 11, c3 = 6, k = 10 and alpha = 4, 6, 4, 1; the controller code in the supplement uses 6.5, 11.5, 6.5 and k = 12.5 (k = 10 is commented out), and the observer code uses alpha = 4.5, 6.5, 4.5, 1.2. Both sets are Hurwitz, so the figures are not invalidated, but the table and the code do not match."
+    },
+    {
+      "quote": "all the parameters are varied up to ±20 percent whereas time-dependent matched disturbance is incorporated in the system model",
+      "where": "Section 5, page 11",
+      "source_url": "https://www.mdpi.com/1424-8220/21/9/3252/s1",
+      "source_quote": "% Original System parameters (Perturbed).\n% M = 1;\n% L = 1;\n% I = 0.5;\n% k = 0.3;\n% J = 0.008;\n% g = 9.8;\n% Nominal Parameters used in control/observer design.\nM = 0.8;\nL = 1.25;\nI = 0.5;\nk = 0.27;\nJ = 0.0072;",
+      "note": "Recomputed from those two sets: MgL/I is 1*9.8*1/0.5 = 19.6 and 0.8*9.8*1.25/0.5 = 19.6; K/J is 0.3/0.008 = 37.5 and 0.27/0.0072 = 37.5; the input gain K/(IJ) is 0.3/(0.5*0.008) = 75 and 0.27/(0.5*0.0072) = 75. Only K/I differs, 0.6 against 0.54, a 10 percent change. L is also changed by +25 percent and I not at all."
+    },
+    {
+      "quote": "knowledge of exact parametric values is not required to achieve the same controller performance as in presence of a sensor for each state",
+      "where": "Section 1, page 4",
+      "note": "Equations (27)-(34) put the control input u = (-c1*xi2 - c2*xi3 - c3*xi4 - F(xi) - beta*sgn(s))/b into V-dot and cancel F(xi) exactly, so only the disturbance bound |Y(t)| <= L is carried through; the gap between the true F and the nominal F used in (28) and (38) never enters the bound."
+    },
+    {
+      "quote": "Since A0 is Hurwitz, thus it is clear from the equation as the value of ε approaches zero, the uncertain term becomes zero and the error converges to zero asymptotically.",
+      "where": "Section 4, Convergence Analysis, page 11",
+      "note": "This sentence is the whole convergence argument; there is no theorem, no region of attraction and no bound on epsilon, so the semiglobal stabilization named in the abstract is asserted rather than derived. Only one initial condition, x1(0) = 0.1, is simulated."
+    },
+    {
+      "quote": "they never leave the region of attraction for all future time",
+      "where": "Section 5, page 17",
+      "note": "Read from plots of four states at three values of epsilon from a single initial condition; the text offers no estimate of the region of attraction anywhere."
+    },
+    {
+      "quote": "Supplementary Materials: The following are available online at https://www.mdpi.com/article/10 .3390/s21093252/s1.",
+      "where": "Supplementary Materials statement, page 20 (line-broken in the PDF)",
+      "note": "That URL answers HTTP 404 on 1 January 2027. The archive does download from https://www.mdpi.com/1424-8220/21/9/3252/s1 (ZIP, 322,324 bytes) and holds one file, sensors-1129579-supplementary.pdf; the file that PDF calls 'MatlabSimulink_Block_Diagram_of_SFJFM_SMC_HGO.Slx' and says is attached is not in the archive."
+    }
+  ],
+  "looked_at": "Full text of all 22 pages including both tables, all 16 figures and the 54 references, with pages 13-16 rendered as images to read Table 2 and Figures 6-10; the supplementary archive, downloaded and read (all MATLAB code and the rebuild steps); 8 distinctive sentences searched with Europe PMC full text and Crossref, no matching text found; 12 references looked up in Crossref, all found; Crossref and Europe PMC retraction check, none; the supplementary link and the DOI tried with curl; the 3 closest earlier papers identified and their records read; MgL/I, K/I, K/J and K/(IJ) and the Hurwitz conditions recomputed in Python. Limits: Europe PMC holds open-access full text only, so the empty phrase searches are not proof the passages are original; the IEEE conference papers named are paywalled, so they were compared by title, authors and date, not by their text; the Simulink model itself was never available.",
+  "agent": "claude-opus-5-5",
+  "date": "2027-01-01",
+  "picked": "chosen"
+}

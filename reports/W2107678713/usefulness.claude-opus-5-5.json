@@ -1,0 +1,118 @@
+{
+  "paper": "W2107678713",
+  "check": "usefulness",
+  "result": "scored",
+  "summary": "Gives the first PedsQL 4.0 and PedsQL 3.0 Cancer Module figures for Pakistani paediatric cancer patients (26 patients, 30 healthy children) plus an Urdu translation. The translation is neither validated nor supplied, there is no data or additional file, and main-table numbers do not hold: an SD of 21.32 is impossible for a mean of 95.66 on a 0-100 scale, the cancer group's psychosocial summary sits below both of its own components, and Table 1's percentages imply bases of 84 and 45 for a sample of 56.",
+  "tests": {
+    "new": {
+      "answer": "no",
+      "why": "The same design had already been run: Varni 2002, cited here as reference 17, compared paediatric cancer patients with healthy children on these two instruments with self and proxy reports, and Ji 2011 in this same journal (10.1186/1477-7525-9-103, not cited) did it in another non-Western setting and added reliability and validity; only country and language are swapped."
+    },
+    "matters": {
+      "answer": "partly",
+      "why": "Pakistani paediatric oncology staff and health psychologists are named as the users and the gap they face is argued, but with 26 patients, no psychometrics for the Urdu version and a result that only confirms the expected direction, nothing here changes what they would do."
+    },
+    "proven": {
+      "answer": "partly",
+      "why": "The headline claim that patients score lower than healthy children is tested and the difference is large, but the groups differ in age and recruitment route, and the conclusion's claim that the parental means are significantly low rests on no reported test at all: from the paper's own Table 3 and Table 4 figures the paired t is 1.84 on 25 df, short of 2.06."
+    },
+    "open": {
+      "answer": "no",
+      "why": "There is no data availability statement, no additional file and no code; the Urdu translation, the one new material the study produced, is not provided, and the only links in the paper are to the instrument distributor and to a third-party definition PDF that now returns 403."
+    },
+    "clean": {
+      "answer": "no",
+      "why": "A main-table SD cannot be right (21.32 for a mean of 95.66 on a 0-100 scale), the cancer group's psychosocial summary contradicts its own subscale and total scores, two of five reported t values do not follow from the printed means and SDs, and Table 1's percentages use bases of 84 and 45 while the caption says n = 56."
+    }
+  },
+  "evidence": [
+    {
+      "quote": "overall HRQOL of cancer patients was lower than healthy children but it is quite similar to their parents' perception",
+      "where": "Abstract, Conclusion",
+      "note": "The main claim. It is tested for the patient-versus-healthy part in Table 2."
+    },
+    {
+      "quote": "Social functioning ... 95.66 ... 21.32",
+      "where": "Table 2, healthy children row",
+      "note": "PedsQL scale scores are bounded 0-100, so for any sample with mean m the sum of squared deviations is at most n*m*(100-m). For m = 95.66 and n = 30 that caps the sample SD at sqrt(30/29*95.66*4.34) = 20.72. The reported 21.32 is above that ceiling and cannot be right."
+    },
+    {
+      "quote": "Social functioning ... Cancer patient ... 54.42 ... 8.68 ... -9.71",
+      "where": "Table 2, social functioning rows",
+      "note": "Recomputing the independent-samples t from the printed figures with n = 26 and n = 30 and a pooled SD: 54.42 vs 95.66 with SDs 8.68 and 21.32 gives t = -9.21, not -9.71. The psychosocial row likewise gives -15.7, not the printed -15.4. The total (-10.99), physical (-11.10) and emotional (-6.85) rows do reproduce."
+    },
+    {
+      "quote": "Psychosocial health summary score ... Cancer patient ... 32.91",
+      "where": "Table 2, psychosocial rows",
+      "note": "The psychosocial summary is the mean of the emotional, social and school items. For the cancer group those are 42.02 and 54.42 with school not computed, so the summary must fall between them (48.22 over ten items); 32.91 is below both. The same group's total, 46.1154, matches (42.66*8 + 42.02*5 + 54.42*5)/18 = 45.75, which excludes school, so the two numbers use different rules and cannot both be right. The healthy group is internally consistent: (84.16*8 + 82.21*15)/23 = 82.89 against a reported 83.10."
+    },
+    {
+      "quote": "Demographic variables for cancer patients and healthy children (n = 56)",
+      "where": "Table 1, caption",
+      "note": "Read with the rows below it: the percentages are not shares of 56."
+    },
+    {
+      "quote": "Cancer patients ... 26 ... 31.0 ... Healthy children ... 30 ... 35.7",
+      "where": "Table 1, Groups rows",
+      "note": "26/56 = 46.4% and 30/56 = 53.6%. The printed 31.0 and 35.7 imply a base of 83.9 and 84.0, and they sum to 66.7% rather than 100%. The Age block is worse: 10, 16 and 26 print as 22.2, 35.6 and 57.8 and 11, 19 and 30 print as 24.4, 42.2 and 66.7, every one of them that count divided by 45, so the two group totals add to 124.5%. Gender, diagnosis and duration percentages do use 26 and 30 correctly, except Radiation 4 printed as 15.9% where 4/26 = 15.4%."
+    },
+    {
+      "quote": "The school functioning scale is not included it was not completed by the patient population and thus cannot be compared with the healthy children's score",
+      "where": "Table 2, footnote",
+      "note": "Read against the Discussion, which says instead that more than 50% of the patients did not complete it. A whole domain is missing from the patient side of the main comparison."
+    },
+    {
+      "quote": "Pearson product moment correlations were computed to assess the agreement on PedsQL Generic core scale scores between child self-report and parent proxy report",
+      "where": "Method, Statistical analysis",
+      "note": "The Discussion reports the same correlations twice as Spearman's coefficient: \"Spearman's correlation coefficient between the child self reports and parent-proxy reports\". The two sections name different statistics for the same result."
+    },
+    {
+      "quote": "Whereas, the parental mean on PedsQL and PedsQL 3.0 Cancer Module are significantly low",
+      "where": "Abstract, Conclusion",
+      "note": "No test of the self-versus-proxy difference is reported anywhere; Tables 3 to 6 give means, SDs and correlations only. Using the paper's own figures (46.11 and 42.07, SDs 13.15 and 13.17, n = 26, r = .64) the paired t is 1.845 on 25 df, against a two-tailed .05 critical value of 2.060. No generic core proxy mean is printed at all, so the claim about both instruments has nothing behind it."
+    },
+    {
+      "quote": "there is no such study, reportedly, conducted in the country which is addressing the issue through any dimension",
+      "where": "Background, final section",
+      "note": "The closest earlier paper ran the same design a year earlier in this same journal and is not cited."
+    },
+    {
+      "quote": "The study as it was first of its nature in the Pakistani health setup and with paediatric patient population",
+      "where": "Discussion",
+      "source_url": "https://doi.org/10.1186/1477-7525-9-103",
+      "source_quote": "statistically significant difference was found between healthy children and children with cancer",
+      "note": "The closest earlier work, Ji et al. 2011 in Health and Quality of Life Outcomes 9:103, ran the same two instruments with the same cancer-versus-healthy comparison and the same self and proxy agreement analysis a year earlier, and also reported reliability and validity, which this paper does not. It is not in the reference list."
+    },
+    {
+      "quote": "It is revealed through the study, as done in the other studies that PedsQL Generic Core scales clearly differentiate between patient and healthy population",
+      "where": "Discussion",
+      "note": "The paper states that the direction of its main finding was already established by the work it cites."
+    },
+    {
+      "quote": "The validity and reliability of PedsQL Generic Core scale and the PedsQL Cancer needs to be established in Urdu language in the Pakistani culture",
+      "where": "Discussion, limitations",
+      "note": "The Urdu version's measurement properties are not reported here, and the translated forms are not attached."
+    },
+    {
+      "quote": "were taken from the Mapi Reseach Institute, France",
+      "where": "Discussion",
+      "note": "The only links in the article are www.mapi-institute.com (reference 19), which loads but is the instrument distributor rather than study material, and the Bandolier definition PDF in reference 1, which returns HTTP 403. The article carries no data availability statement and no additional files."
+    },
+    {
+      "quote": "Measurement Properties of the Brazilian Version ... doi: 10.1186/1477-7525-6-1",
+      "where": "Reference 15",
+      "source_url": "https://doi.org/10.1186/1477-7525-6-1",
+      "source_quote": "The burden of multiple sclerosis: A community health survey",
+      "note": "That DOI is a different article. The Scarpelli paper exists at 10.1186/1477-7525-6-7. References 9 and 18 are two different Varni 2007 papers but both carry doi 10.1186/1477-7525-5-1, which belongs to a third one; the real ones are 5-43 and 5-2. Reference 25 carries 10.1186/1477-7525-3-1 where the paper cited is 3-34. All twelve references checked do exist."
+    },
+    {
+      "quote": "Childhood cancer is accounting for a little part of the world wide cancer encumber. However it becomes more troublesome for source constricted countries like Pakistan, where 60% children die with cancer.",
+      "where": "Background, opening",
+      "note": "The opening statistic carries no citation."
+    }
+  ],
+  "looked_at": "Full publisher text (PMC3511241 JATS XML), all six tables and all 25 references. Recalculated in Python: all five t values in Table 2 from the printed means, SDs and group sizes; every Table 1 percentage; the bound on a sample SD for a mean on a 0-100 scale; the summary-score arithmetic for both groups; a paired t for the self-versus-proxy difference; and the significance marks in Table 6 against n = 26 (those all check out). Eight distinctive sentences searched in Europe PMC open-access full text and Crossref (seven returned only this paper, the eighth is the standard PedsQL scoring sentence with 180 hits). Twelve references looked up, all found; four carry DOIs belonging to other articles. Crossref update-to and Europe PMC checked for a retraction: none. Both links in the paper tried with curl. Limits: no PDF could be fetched (the publisher link answers with a challenge page), so tables were read from the publisher's own XML rather than a rendered page; Europe PMC indexes open-access full text only, so an empty phrase result is not proof a passage is original; no WebSearch calls were used.",
+  "agent": "claude-opus-5-5",
+  "date": "2027-01-01",
+  "picked": "chosen"
+}

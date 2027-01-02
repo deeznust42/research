@@ -1,0 +1,94 @@
+{
+  "paper": "W4399333382",
+  "check": "usefulness",
+  "result": "scored",
+  "summary": "Gives a full nine-run dataset and a Taguchi-grey plus response-surface workflow for dry turning Titanium Grade 3, an alloy this pipeline had not been applied to; every grey relational coefficient, grade and regression prediction reproduces exactly from the printed tables. The headline gains do not: the 9% cut in specific cutting energy and 12% rise in roughness are 7.5% and 10.7% in Table 8, and three p-values in Table 6 cannot follow from the F-values beside them. Data are offered only on request.",
+  "tests": {
+    "new": {
+      "answer": "partly",
+      "why": "The same Taguchi L9 plus equal-weight GRA plus RSM pipeline the group already published for Ti-6Al-4V (10.1007/s00170-019-04913-6; 10.1007/s00170-019-04299-5), run on an alloy whose plain Taguchi machinability they had already reported (10.1007/s00170-023-11580-1); the non-monotonic minimum of specific cutting energy at 0.2 mm/rev is the one result the earlier papers did not predict."
+    },
+    "matters": {
+      "answer": "partly",
+      "why": "Machinists turning commercially pure titanium pipe are named as the users and do get a usable window (lowest feed, highest speed, 1-1.25 mm depth of cut), but the need is asserted rather than documented, the gain is a few percent, and it is tied to one machine, one uncoated insert and dry cutting only."
+    },
+    "proven": {
+      "answer": "partly",
+      "why": "The grey relational optimum does follow from the measurements, which I recomputed to the last digit, but Table 7 checks the regression model against the same nine points it was fitted to rather than held-out runs, and the abstract reports larger gains than Table 8 shows while leaving out the 22% fall in material removal rate at the optimised setting."
+    },
+    "open": {
+      "answer": "partly",
+      "why": "The analysed dataset is printed in full in Table 3 and the method is specified well enough that I rebuilt every grey relational coefficient, the grades, the contribution ratios and the regression predictions from the paper alone, but the data statement is availability on request and there is no code, no raw power log and no wear image."
+    },
+    "clean": {
+      "answer": "no",
+      "why": "The abstract, Section 4.6 and the conclusions state a 9% reduction in specific cutting energy and a 12% rise in surface roughness, while Table 8, the only evidence given, yields 7.5% and 10.7%; separately, three p-values in Table 6 cannot follow from the F-value and degrees of freedom printed in the same row."
+    }
+  },
+  "evidence": [
+    {
+      "quote": "enhanced by 9% reduction in specific cutting energy and 7% improvement in tool wear",
+      "where": "Abstract, page 1",
+      "note": "Main claim of the optimisation step."
+    },
+    {
+      "quote": "Experiment# 9              0.16                     125                    1.60             1.0406...Optimized Run              0.16                     125                    1.25             0.9624",
+      "where": "Table 8, page 8",
+      "note": "(1.0406 - 0.9624) / 1.0406 = 0.0751, i.e. 7.5%, not 9%. Against any other run as baseline the sentence's own wording does not hold: it names experiment #9."
+    },
+    {
+      "quote": "SCE re...duces by 9%, and tool wear rate improves by 7% at the expense of...surface roughness which increases by 12% and MRR that decreases by",
+      "where": "Section 4.6, page 9",
+      "note": "Table 8 Ra goes 1.69 to 1.87 um: (1.87 - 1.69) / 1.69 = 0.1065, i.e. 10.7%, not 12%. The same sentence's 22% MRR fall (0.5333 to 0.4175 = 21.7%) and 7% wear figure (10^-2.7964 / 10^-2.7640 = 0.928) do check out, so the baseline is experiment #9."
+    },
+    {
+      "quote": "f              1       0.028619        70.17%            2.55           0.033",
+      "where": "Table 6, page 7",
+      "note": "F = 2.55 on 1 and 2 degrees of freedom gives p = 0.251. p = 0.033 is unreachable for F = 2.55 at any denominator degrees of freedom (the limit as df2 grows is 0.110)."
+    },
+    {
+      "quote": "Regression     6       0.037324        91.52%            3.60           0.005",
+      "where": "Table 6, page 7",
+      "note": "F = 3.60 on 6 and 2 degrees of freedom gives p = 0.233, not 0.005. The F itself is right: (0.037324/6) / (0.003459/2) = 3.597."
+    },
+    {
+      "quote": "vc 2           1       0.003587        8.80%             2.07           0.028",
+      "where": "Table 6, page 7",
+      "note": "F = 2.07 on 1 and 2 df gives p = 0.287. The other four rows do match their F exactly (1.81 to 0.311, 0.36 to 0.609, 0.89 to 0.445, 0.34 to 0.619), so the three odd values are not a different convention."
+    },
+    {
+      "quote": "9               0.16                   125                  1.6              0.4308               0.4865          0.8975       0.7674             0.6455            1",
+      "where": "Table 5, page 6",
+      "note": "Recomputed from Table 3: normalising, GRC with xi = 0.5 and averaging the four coefficients reproduces all nine grades, e.g. (0.4308+0.4865+0.8975+0.7674)/4 = 0.64555. MRR = vc x f x ap checks for all nine runs, and the contribution ratios in the text (73.95, 15.87, 1.70%) are the linear plus quadratic sums from Table 6."
+    },
+    {
+      "quote": "Data will be made available on request.",
+      "where": "Data availability, page 9",
+      "note": "No repository, code or supplementary file; the article itself is open access under CC BY-NC."
+    },
+    {
+      "quote": "Mono-objective optimization identified cutting speed as the most...influential input for energy consumption and tool wear responses",
+      "where": "Conclusions, page 9",
+      "note": "No analysis of variance for the individual responses appears anywhere; Table 4 lists only best and worst levels, and Section 4.2 instead says depth of cut has relatively insignificant impact on R."
+    },
+    {
+      "quote": "Multi-objective optimization for sustainable turning Ti6Al4V",
+      "where": "References [30] and [39], page 10",
+      "note": "The same Younas et al. 2019 paper, DOI 10.1007/s00170-019-04299-5, is listed twice under two numbers. All 17 references I looked up resolved in Crossref."
+    },
+    {
+      "quote": "Specific Cutting Energy (J/...cm3)",
+      "where": "List of abbreviations and symbols, page 1",
+      "note": "Tables 3 and 8 use J/mm3, which is the unit consistent with Pcut/MRR at the reported power levels; the abbreviation list gives J/cm3."
+    },
+    {
+      "quote": "Experiment # 9 consumed 2% less energy, gave 60% better",
+      "where": "Section 4.4, page 8",
+      "note": "The 2% wear figure is 2% of R, which is defined in equation (4) as a base-10 logarithm; in wear itself the difference between runs 9 and 3 is about 11%."
+    }
+  ],
+  "looked_at": "Full text, all eight tables, the figures and the reference list, with Tables 6 and 8 re-read on rendered page images. Recomputed in Python: MRR for all nine runs from vc x f x ap, all 36 grey relational coefficients and nine grades from Table 3, the eight contribution ratios in Table 6, all nine regression predictions and deviations in Table 7 from equation (12), the response-surface optimum depth of cut from dGRG/dap = 0, every percentage in Section 4.6 and 4.4, and all seven F and p pairs in Table 6 via the incomplete beta function. Eight distinctive sentences searched with Crossref and Europe PMC full text: no matches, but Europe PMC indexes open-access full text only, so that is not proof of originality. Seventeen references looked up by DOI in Crossref, all found. Crossref update-to checked: no retraction. Tried the DOI link (resolves, open access) and the data statement (request only; no repository to test). Two web searches for the group's earlier Titanium Grade 3 paper did not return its parameter levels, so I could not tell whether Table 3 repeats data from that study.",
+  "agent": "claude-opus-5-5",
+  "date": "2027-01-01",
+  "picked": "chosen"
+}

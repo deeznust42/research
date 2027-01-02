@@ -1,0 +1,100 @@
+{
+  "paper": "W2492517144",
+  "check": "usefulness",
+  "result": "scored",
+  "summary": "Gives an extreme bounds analysis of IPO underpricing on the Karachi Stock Exchange: 80 IPOs, 2000-2013, listing day to three months, and six determinants said to survive thousands of regressions. The method is off the shelf and the closest robustness paper on IPO underpricing is not cited. Section 6.2 reports no underpricing at 2 and 3 months while Table 1 reports it as significant on the same sample, and Tables 4 and 5 both average to 18.11% at three months where Table 1 gives 17.40%. No data, code or list of the sample IPOs is shared.",
+  "tests": {
+    "new": { "answer": "partly", "why": "Extreme bounds analysis had not been applied to Pakistani IPOs before, but the robust list largely repeats Sohail and Nasr (2007), the EBA answer turns out to match the AIC, SBIC, HQIC and general-to-specific results, and Butler, O'Connor Keefe and Kieschnick (2014), who screened IPO underpricing determinants for robustness two years earlier, is not cited." },
+    "matters": { "answer": "partly", "why": "Karachi Stock Exchange IPO investors and underwriters are a plausible audience and are given a concrete rule, sell in the first few days, but the need is asserted only in the opening sentence, every subgroup comparison in Tables 4 and 5 is reported as insignificant, and the paper contradicts itself on whether 2- and 3-month abnormal returns exist at all." },
+    "proven": { "answer": "partly", "why": "First-day underpricing and the six EBA determinants are tested properly, but the abstract and conclusion claim the underwriters' prestige hypothesis is supported when Table 5 reports every high-versus-low difference as statistically insignificant, and the abstract counts oversubscription among six robust determinants while Table 10 marks it fragile over three months." },
+    "open": { "answer": "no", "why": "No data, code or list of the 80 IPOs is provided and there is no availability statement; two of the fifteen variables, underwriter prestige and the hot-period dummy, are left with no construction rule, so an outsider cannot rebuild the study as specified." },
+    "clean": { "answer": "no", "why": "Section 6.2 reports no underpricing at 2 and 3 months while Table 1 reports 15.86% and 17.40% as significant at 5% on the same 80-IPO sample, and Tables 4 and 5 each average to 18.11% at three months against Table 1's 17.40%; thirteen references were looked up, eleven found, and the paper is not retracted." }
+  },
+  "evidence": [
+    {
+      "quote": "This study finds that on average IPOs are underpriced by 22.08% on the first trading day. At the end of 3-month, underpricing deteriorates to 17.40%.",
+      "where": "Section 1, page 72",
+      "note": "The main claim of the paper."
+    },
+    {
+      "quote": "Two extreme values have been excluded from the sample as outliers (final sample = 80 IPOs)",
+      "where": "Section 6.1, page 78",
+      "note": "The 80-IPO sample reported everywhere in the paper already has the outliers removed."
+    },
+    {
+      "quote": "If the outliers from the sample were removed, the average underpricing on listing day was 16.08% which reduces to 8.87% at the end of first-month. However, no evidence of underpricing is found on the 2- and 3-month trading periods, which illustrates that longer-term investment in IPOs is not beneficial to investors.",
+      "where": "Section 6.2, page 80",
+      "note": "Table 1 gives 15.86 and 17.40 for the 2- and 3-month windows on the already outlier-excluded sample of 80, both marked significant at 5%. No second sample, table or number is given anywhere for the 16.08% and 8.87% figures, so the paper states both that there is and that there is not underpricing at 2 and 3 months."
+    },
+    {
+      "quote": "3-month              17.40**          2.30          -0.69+           5.44          1.171",
+      "where": "Table 1, page 78",
+      "note": "** is defined in the table note as 5%, while Section 1 says the abnormal returns are highly significant at 1% level over the 3-month period."
+    },
+    {
+      "quote": "Small                         40               15.28           11.08           7.08          12.16 ... Large                         40               28.88           25.70          24.62          24.05",
+      "where": "Table 4, page 83",
+      "note": "The two halves are a partition of the same 80 IPOs, so their mean is the sample mean: 3-month (12.16 + 24.05) / 2 = 18.105, and 1-month (11.08 + 25.70) / 2 = 18.39. Table 1 gives 17.40 and 18.54. The 1-day and 2-month columns reproduce Table 1 to 0.01, so rounding does not explain the gap."
+    },
+    {
+      "quote": "High                           46          19.26           20.22           13.01            11.38 ... Low                            34          25.91           15.92           19.70            27.21",
+      "where": "Table 5, page 83",
+      "note": "A second partition of the same 80 IPOs: 3-month (46 x 11.38 + 34 x 27.21) / 80 = 18.11 and 1-month (46 x 20.22 + 34 x 15.92) / 80 = 18.39, again against Table 1's 17.40 and 18.54, while 1-day gives 22.09 and 2-month 15.85, which do match."
+    },
+    {
+      "quote": "The results of the Wilcoxon test posit that underpricing between high and low prestige underwriters is statistically insignificant in all the event windows.",
+      "where": "Section 6.6, page 82",
+      "note": "Table 8 likewise gives the underwriter dummy t-values of -0.48, 0.94 and -0.04, with the sign changing between regressions."
+    },
+    {
+      "quote": "The analyses support the investors’ sentiment and underwriters’ prestige hypothesis but not ex-ante uncertainty.",
+      "where": "Abstract, page 71",
+      "note": "The support claimed for the underwriters' prestige hypothesis rests on differences the paper itself reports as insignificant in every window."
+    },
+    {
+      "quote": "Oversubscription                                  +        Robust         Robust          Fragile",
+      "where": "Table 10, page 92",
+      "note": "The abstract lists the oversubscription ratio among six robust determinants; Table 10 marks it fragile over the three-month period."
+    },
+    {
+      "quote": "Constant                         0.4502                  0.6527                  -0.5623 ... (2.83)***                (2.64)**                (-0.67)**",
+      "where": "Table 7, page 85",
+      "note": "A t-value of -0.67 cannot be significant at 5%; the same specification under AIC, HQIC and GTS in Table 9 shows -0.5377 (-0.65) with no stars. Read on the rendered PDF page as well as the extracted text."
+    },
+    {
+      "quote": "The data for the study on IPOs was obtained from the prospectus for issuance of new shares from the SECP and both opening and closing prices of shares as well as KSE-100 Index was gathered from the KSE database.",
+      "where": "Section 5, page 77",
+      "note": "No data or code link appears anywhere in the paper and no sample list is given; the only URL in the whole text is a reference to an SSRN working paper."
+    },
+    {
+      "quote": "UW is a dummy variable where the high prestige underwriter is treated as 1 and 0 otherwise ... Hot is a dummy variable if IPOs issued in hot period it is 1 otherwise 0",
+      "where": "Section 5, page 77-78",
+      "note": "Neither the prestige ranking nor the hot-period window is defined, so these two of the fifteen variables cannot be reconstructed."
+    },
+    {
+      "quote": "Hurrich, C. M. & Tsai, C. L. (1989). “Regression and time series model selection in small samples”, Biometrika, Vol. 57; 297-307",
+      "where": "References, page 93",
+      "source_url": "https://doi.org/10.1093/biomet/76.2.297",
+      "source_quote": "Regression and time series model selection in small samples",
+      "note": "The Crossref record gives Biometrika volume 76, pages 297-307, authors Hurvich and Tsai. The volume and the spelling of the first name differ."
+    },
+    {
+      "quote": "Hannan, E. J. & Quinn, B. G. (1979). “The determination of the order of an autoregression”, Journal of the Royal Statistical Association, B Series, Vol. 41; 713-723",
+      "where": "References, page 93",
+      "source_url": "https://doi.org/10.1111/j.2517-6161.1979.tb01072.x",
+      "source_quote": "The Determination of the Order of an Autoregression",
+      "note": "The Crossref record gives Journal of the Royal Statistical Society Series B, volume 41, pages 190-195, not 713-723."
+    },
+    {
+      "quote": "The EBA technique has been used in empirical studies to identify the determinants of: (a) democracy (Vreeland et. al., 2012) (b) R&D investment (Wang, 2010), (c) foreign direct investment (Moosa, 2009)",
+      "where": "Section 2, page 74",
+      "source_url": "https://doi.org/10.1016/j.jcorpfin.2014.06.002",
+      "source_quote": "Robust determinants of IPO underpricing and their implications for IPO research",
+      "note": "The closest earlier work on robustness screening of IPO underpricing determinants, Butler, O'Connor Keefe and Kieschnick, Journal of Corporate Finance 27 (2014) 367-383, is neither in this list nor in the reference list."
+    }
+  ],
+  "looked_at": "Full text, all ten tables and every equation, with Tables 4, 5 and 7 and Section 6.2 re-read on the rendered PDF pages to rule out extraction errors. Recalculated in Python the sample-weighted means of Tables 2 (both panels), 3, 4, 5 and 6 against Table 1, the 51/80 = 63.75% underpriced share, the sub-period and industry counts (all sum to 80), and the regression counts (C(12,3) = 220, 13 x 220 = 2,860, x 3 windows = 8,580; 195 x 12 = 2,340). Nine distinctive sentences searched in Europe PMC full text and Crossref titles and abstracts, with no match; Europe PMC carries open-access full text only and barely covers finance journals, so this is not proof that the passages are original, and no subscription full-text index was available. Thirteen references looked up in Crossref: eleven found, Levine and Renelt (1992, American Economic Review) and Hassan and Quayes (2008, Applied Financial Economics Letters) were not returned by the search, and both are real, well-known works, so nothing is counted as missing. Retraction checked through Crossref update-to: none. Closest earlier work searched through Crossref, Europe PMC and arXiv, plus one web search to confirm Butler et al. (2014). There is no data or code link to try: the article PDF at SciELO returns HTTP 200 and the single SSRN reference URL returns 403 to an automated request.",
+  "agent": "claude-opus-5-5",
+  "date": "2027-01-01",
+  "picked": "chosen"
+}

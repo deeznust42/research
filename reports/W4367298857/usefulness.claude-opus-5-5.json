@@ -1,0 +1,103 @@
+{
+  "paper": "W4367298857",
+  "check": "usefulness",
+  "result": "scored",
+  "summary": "Gives a small MLP trained with momentum on six years of demand at one aviation spare depot, plus a lumpiness factor for sorting parts. The depot data, the code and even the momentum value are not shared. The superiority claim rests on scores copied from other studies' datasets, while the paper's own reported test is four quarters of one part. Table 5 gives the proposed model MAE 0.11, but the only forecast-against-actual figures printed give 1.12, and the introduction says the MAE results are comparable to other approaches.",
+  "tests": {
+    "new": {
+      "answer": "no",
+      "why": "The closest earlier papers, all cited here, already forecast lumpy spare-part demand with neural networks built on demand sizes and inter-demand intervals: Gutierrez et al. 2008, Amin-Naseri and Rostami-Tabar 2008, and Kourentzes 2013. What is added is a momentum term in a 3-4-1 multilayer perceptron, and the outcome was predictable."
+    },
+    "matters": {
+      "answer": "partly",
+      "why": "Aviation spare-part inventory planners are a real named audience and reference [1] documents their need, but nothing here is usable by them: the lumpiness thresholds, the momentum coefficient and the data are all absent, and the demonstration is four quarters of one part."
+    },
+    "proven": {
+      "answer": "no",
+      "why": "The title and conclusion claim an effect on aviation safety that is never measured, and the superiority claim rests on Tables 5 and 6, where the other methods' scores are taken from other studies on other datasets while the paper's own reported test is four quarters of a single spare part."
+    },
+    "open": {
+      "answer": "no",
+      "why": "The Data Availability Statement is 'Not applicable', there is no code, no link and no shared dataset, and the momentum coefficient the paper presents as its contribution is never reported."
+    },
+    "clean": {
+      "answer": "no",
+      "why": "Table 5 gives the proposed model MAE 0.11 while the only actual-against-forecast figures printed give 1.12; the introduction calls the MAE results comparable to other approaches where Section 4.1 calls them better; Tables 1 and 6 attach the same three MASE values to different methods. Fifteen references looked up, thirteen found, no retraction."
+    }
+  },
+  "evidence": [
+    {
+      "quote": "The proposed approach is found to provide superior results due to its ... of-the-art models from the literature using related benchmark performance criteria.",
+      "where": "Abstract, page 1",
+      "note": "The main claim. The comparison numbers for every other method are taken from other publications on other datasets."
+    },
+    {
+      "quote": "the proposed approach based on gradient descent with momentum term outperforms the other methods in the case of lumpy data",
+      "where": "Section 4.1, page 15",
+      "source_url": "https://eprints.lancs.ac.uk/id/eprint/61613/1/Kourentzes_Intermittent_NN.pdf",
+      "source_quote": "Both are bivariate models that allow interactions between the demand and the inter-demand intervals of intermittent items, an extension to conventional intermittent demand modelling.",
+      "note": "Reference [35], Kourentzes 2013, already built neural networks on demand sizes and inter-demand intervals, which is also how this paper describes its own model in Section 1; the change here is the momentum term in the training algorithm."
+    },
+    {
+      "quote": "This will increase the operational availability of aircraft and improve safety by reducing the number of flights with inoperative components.",
+      "where": "Section 5, page 16",
+      "note": "The title is about an impact on aviation safety. No safety, availability, downtime or cost outcome is measured anywhere in the paper."
+    },
+    {
+      "quote": "Class C data are lumpy, and their characteristics are very comparable to those of the data we use in our work. Therefore, we will compare the results of our predictions with the forecasting results obtained from data C using various models.",
+      "where": "Section 4.1, page 15",
+      "note": "The competing methods in Table 6 are scored on another study's dataset while the proposed model is scored on the depot data, so the comparison is not like for like."
+    },
+    {
+      "quote": "MAE           0.6         0.4             0.7          0.9      0.36                      0.52       0.43      0.11",
+      "where": "Table 5, page 15",
+      "note": "The only actual-against-forecast values in the paper are Table 3 (3, 2, 1, 3) and Table 4 (1.790411283, 2.93538932, 1.790411283, 1.473686419). Those give MAE = (1.209588717 + 0.93538932 + 0.790411283 + 1.526313581) / 4 = 1.115, ten times the 0.11 reported here; on the normalized scale of Table 3 it is 0.38. The paper does not say what data the 0.11 was computed on."
+    },
+    {
+      "quote": "The performance evaluation based on the MAE metric is comparable to other approaches.",
+      "where": "Section 1, page 3",
+      "note": "Table 5 on page 15 instead gives the proposed method MAE 0.11 against 0.36 for the best other method, and Section 4.1 says it outperforms the other methods. The same sentence also claims superior inventory performance, which is never measured."
+    },
+    {
+      "quote": "ANN                                              0.821",
+      "where": "Table 6, row 9, page 16",
+      "note": "Table 1 on page 6, lumpy block, same reference [39], gives these three values to different methods: SVM 0.821, ANN 1.042, RNN 1.069, while Table 6 lists ANN 0.821, SVM 1.042 and Adaptive univariate SVM 1.069."
+    },
+    {
+      "quote": "The scaling of the inputs and target values was performed according to the equation",
+      "where": "Section 3.9.4, Equation (12), page 12",
+      "note": "Equation (12) as printed, T = (x - xmin)/(xmax - xmin) + 0.1, returns 1.1 for the largest value, while Table 3 normalizes the largest value to 0.9. Recomputing in Python, the paper's own normalized figures (0.9, 0.569565217, 0.1 and so on) come out only with a 0.8 factor, which is what the inverse Equation (13) implies. Read on the rendered page 12."
+    },
+    {
+      "quote": "1.404591553                   Erratic",
+      "where": "Table 2, page 12",
+      "note": "The next row but one, AK50T-1 air compressor, has lumpiness factor 1.404358296 and is marked Lumpy. Section 3.1 presents the lumpiness classification as a contribution but never states the thresholds, so neither label can be checked."
+    },
+    {
+      "quote": "Data Availability Statement: Not applicable.",
+      "where": "Back matter, page 17",
+      "note": "No data, no code and no link. Section 3.9.4 gives the activation functions, learning rate 0.05 and 500 epochs, but not the momentum coefficient."
+    },
+    {
+      "quote": "tabulated data are of Tail Rotor Blade",
+      "where": "Section 4, page 14",
+      "note": "The reported test is four quarters of one spare part, although Section 3.9.4 says the sample is around 23,600 observations including 3770 lumpy ones."
+    },
+    {
+      "quote": "2.8464           1             0.333333",
+      "where": "Table 3, quarters 1 and 3, page 14",
+      "note": "Quarters 1 and 3 have identical inputs but actual outputs of 3 and 1, so the model necessarily returns the same value for both, 1.790411283 in Table 4, and it matches neither."
+    },
+    {
+      "quote": "The LSTM neural network, which was proposed in",
+      "where": "Section 3.7, page 9",
+      "source_url": "https://api.crossref.org/works/10.1002/itl2.209",
+      "source_quote": "Prediction of Landsliding using Univariate Forecasting Models",
+      "note": "Reference [32] is Aggarwal et al. on landslide prediction. Section 3.6 likewise says the recurrent neural network was developed by [31], which is Babai et al. 2019 on inventory obsolescence, and Section 2 credits Croston to [21], which is Gutierrez et al. 2008. All the references exist."
+    }
+  ],
+  "looked_at": "Full text, all six tables, every equation and Figures 6 and 7, with pages 12, 14, 15 and 16 rendered and read as images. Recalculated in Python: the Table 2 total (323), the Table 3 and 4 scaling and descaling, the descaled sum (7.9899) and MAE and MASE from the reported forecasts. Eight distinctive sentences searched in Crossref and Europe PMC full text with no matches, but Europe PMC holds open-access full text only and the closest earlier papers are not open access, so that check is limited and is not evidence either way. Fifteen references looked up in Crossref: thirteen found; [2], a WASET proceedings, and [16], in Logistics and Transport, are not indexed there and were not confirmed. No retraction notice (Crossref update-to). Read the author preprint of reference [35] in full for the novelty comparison. Could not open reference [67] (HICSS 2021, blocked), so the MASE values copied from it into Table 6 were not checked against their source. One web search used. There are no data or code links to try.",
+  "agent": "claude-opus-5-5",
+  "date": "2027-01-01",
+  "picked": "chosen"
+}

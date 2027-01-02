@@ -1,0 +1,101 @@
+{
+  "paper": "W1987120651",
+  "check": "usefulness",
+  "result": "scored",
+  "summary": "Gives a three-term OHAM solution for flow and heat transfer in an axisymmetric channel with a porous wall, a problem already solved by HAM and a shooting method in its reference [9]. The tabulated values hold up: an independent shooting solution reproduces the NM columns to about 1e-8 and the OHAM columns to 4e-6. Missing: the second-order terms and the convergence parameters for the tabulated case, so those columns cannot be rebuilt; and several slips, including a decimal-place error in Table 1 and a conclusion that reverses the temperature trend given in the Results.",
+  "tests": {
+    "new": {
+      "answer": "no",
+      "why": "The same equations at the same parameters were already solved by HAM and a shooting method in Esmaeilpour et al. 2010 (ref [9], doi 10.1016/j.cnsns.2009.10.004) and set up by Kurtcebe and Erim 2002 (ref [8]), and OHAM was already applied to a semi-porous channel flow (ref [31]); only the method is swapped, and a small accuracy gain over HAM was the predictable outcome."
+    },
+    "matters": {
+      "answer": "partly",
+      "why": "The plausible users are researchers applying semi-analytical methods to nonlinear heat-transfer ODEs; the named application areas come from the cited introduction, and a closer match to a shooting solution that I reproduced in seconds would not change what anyone does."
+    },
+    "proven": {
+      "answer": "partly",
+      "why": "The main result holds: my own shooting solution of Eqs. (12) and (13) reproduces the NM columns to about 1e-8 and confirms the OHAM column is within 4e-6 of the true solution and closer to it than the HAM column at every tabulated point, but the abstract's claim of being better than the other methods is not shown against the numerical method, which is the reference the errors are measured from."
+    },
+    "open": {
+      "answer": "partly",
+      "why": "The article is open access and the method is spelled out, but there is no data or code, the second-order terms are left as and so on, and the convergence parameters are given only for Re=1.5, Pr=6, K1=0.1, n=2 rather than for the tabulated case, so the OHAM columns cannot be rebuilt as printed; the governing ODEs can be resolved independently with effort."
+    },
+    "clean": {
+      "answer": "partly",
+      "why": "Ten references were looked up and all exist, no retraction, and eight sentences searched brought back no matching text; the slips are typographic or in wording: the Table 1 row at 0.1 is off by a decimal place, two error cells do not match the values they come from, the K1 sign in Eq. (25) is contradicted by Eq. (27), and the first conclusion states the opposite of the Results text and Fig. 3(b)."
+    }
+  },
+  "evidence": [
+    {
+      "quote": "We also compared our solution with those obtained by other methods and it is found that OHAM solution is better than the other methods considered.",
+      "where": "Abstract, page 1",
+      "note": "The main claim. The two methods compared are HAM and a numerical shooting method, both taken from reference [9]."
+    },
+    {
+      "quote": "The approximate analytical solution for dimensionless velocity and temperature using OHAM are compared with those obtained by HAM [9] and numerical shooting method [9] shown in Tables 1 and 2.",
+      "where": "Results and Discussion, page 6",
+      "note": "The closest earlier work, Esmaeilpour et al. 2010, solved the same equations at the same parameters; this paper swaps the method. Crossref confirms that paper exists.",
+      "source_url": "https://api.crossref.org/works/10.1016/j.cnsns.2009.10.004",
+      "source_quote": "Homotopy Analysis Method for the heat transfer of a non-Newtonian fluid flow in an axisymmetric channel with a porous wall"
+    },
+    {
+      "quote": "The above system of Eqs. (8) - (9) with boundary conditions Eqs. (10) - (11) were studied by Kurtcebe and Erim [8] for K2 = 0.",
+      "where": "Problem Formulation, page 3",
+      "note": "Eq. (12), the equation actually solved, also sets K2 = 0, so the model is the same one as in the earlier work rather than an extension of it."
+    },
+    {
+      "quote": "0.3021760",
+      "where": "Table 1, row 0.1, OHAM column, page 2",
+      "note": "A misplaced decimal: f rises from 0 to 1 and the next row is 0.11348615, so 0.3021760 at 0.1 cannot be right. My own shooting solution of Eq. (12) at Re=1, K1=0.1 gives f(0.1)=0.03021793 and matches every other row of the NM column to 1e-8. The HAM cell in the same row reads 0.03021752, ten times smaller than the NM cell beside it."
+    },
+    {
+      "quote": "0.00203772",
+      "where": "Table 1, row 0.6, % error HAM column, page 2",
+      "note": "Recomputing from the same row: |0.68891470 - 0.68889398| / 0.68889398 x 100 = 0.00300772, not 0.00203772."
+    },
+    {
+      "quote": "0.00004292",
+      "where": "Table 1, row 0.9, % error OHAM column, page 2",
+      "note": "This repeats the % error HAM cell of the same row. |0.97845326 - 0.97845350| / 0.97845350 x 100 = 0.00002453."
+    },
+    {
+      "quote": "The dimensionless temperature directly proportional to Reynolds number",
+      "where": "Conclusion, page 7",
+      "note": "The Results section on the same page says the opposite, Fig. 3(b) draws the curves falling as Re goes 1, 1.5, 2, and my solution gives theta(0.5) = 0.3798, 0.2905, 0.2218, 0.1675 for Re = 0.5, 1, 1.5, 2 at Pr=1, n=2."
+    },
+    {
+      "quote": "whereas the dimensionless temperature decreases with an increase in the Reynolds number",
+      "where": "Results and Discussion, page 7",
+      "note": "This is the statement that matches the figure and the equations; the conclusion bullet reverses it."
+    },
+    {
+      "quote": "Figure 4. Variation of skin friction coefficient with Reynolds number and different value of K1 .",
+      "where": "Figure 4 caption, page 4",
+      "note": "The plotted axis is labelled -f''(0) and runs from 6 at Re=0 to about 7.5 at Re=2, which are the values of +f''(0): I get 6.0000, 6.7300 and 7.5082 at Re = 0, 1, 2 for K1=0.01. Under the paper's own definition, the friction factor carries a factor 2/sqrt(Re) and so falls with Re (10.62 at Re=2 against 13.46 at Re=1), while the text and the conclusion say it increases. Axis label read on the rendered page."
+    },
+    {
+      "quote": "represents the friction factor",
+      "where": "Quantities of physical interest, page 4",
+      "note": "The definition Cfr = (2/sqrt(Re)) f''(0) is the one used above; the equation itself is garbled by text extraction and was read on the rendered page."
+    },
+    {
+      "quote": "The method of least squares is used to obtain the convergence-control parameters",
+      "where": "Solution of the problem via OHAM, page 6",
+      "note": "The resulting values are given only for Re=1.5, Pr=6, K1=0.1, n=2, while Tables 1 and 2 are at Re=1, K1=0.1, Pr=1, n=2, and f2 and theta2 are left as 'and so on ...', so the tabulated OHAM columns cannot be reproduced from the text."
+    },
+    {
+      "quote": "Figure 7. Residual Error of dimensionless velocity and temperature profiles at",
+      "where": "Figure 7 caption, page 6",
+      "note": "The caption's case (K1=0.01, Pr=2, n=1) is not the case whose convergence parameters are printed beside it (K1=0.1, Pr=6, n=2)."
+    },
+    {
+      "quote": "This shows that OHAM is reliable for use to solve strongly nonlinear problems in heat transfer phenomena.",
+      "where": "Abstract, page 1",
+      "note": "One of eight distinctive sentences searched as an exact phrase in Europe PMC open-access full text and in Crossref; the only hit returned was this article itself, and the same held for the other seven."
+    }
+  ],
+  "looked_at": "Full text, both tables, all seven figures and the reference list, with pages 2, 4, 5 and 6 rendered as images to read the equations and figure axes that text extraction garbles. I re-solved Eqs. (12) and (13) myself with a fourth-order Runge-Kutta shooting method in numpy: it reproduces the NM columns of Tables 1 and 2 to about 1e-8, reproduces Fig. 4 to three digits, and settles the temperature-versus-Reynolds trend. I recomputed every percentage in both error columns, checked Eq. (27) against Eq. (25) and the boundary conditions by exact integration, and checked Eqs. (8), (9), (12), (13) against each other. Eight distinctive sentences were searched with Europe PMC full text and Crossref, which covers open-access full text only, so no hit there is not proof a passage is original. Ten references were looked up in Crossref and all were found; the Crossref retraction check found nothing. The closest earlier work (Esmaeilpour 2010, Kurtcebe and Erim 2002) is behind a paywall, so I judged its content from this paper's own account of it and from Crossref metadata. No web search was used.",
+  "agent": "claude-opus-5-5",
+  "date": "2027-01-01",
+  "picked": "chosen"
+}

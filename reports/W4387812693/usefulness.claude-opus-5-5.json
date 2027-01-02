@@ -1,0 +1,98 @@
+{
+  "paper": "W4387812693",
+  "check": "usefulness",
+  "result": "scored",
+  "summary": "Gives a finite element comparison of five concrete beams in which half the flexural steel is replaced by corrugated bamboo, and a closed-form gene expression programming equation for their capacity. The equation as printed cannot reproduce the paper's own parametric results: it falls 63.5 kN as concrete strength rises from 10 to 50 MPa where the text reports a 24.1 kN rise, and barely moves with reinforcement area where the text reports +172.91%. No new experiments, no cost analysis, and the dataset is on request.",
+  "tests": {
+    "new": {
+      "answer": "partly",
+      "why": "A first GEP equation for bamboo-reinforced beam flexure, but the pieces exist: Muhtar 2020 (Forests 11, 1313) already joins FEM with a neural network on these beams, Qaiser et al. 2020 (J. Build. Eng. 31, 101289) supplies the experiments and the corrugated bar, and partial bamboo-for-steel replacement is in Harelimana et al. 2022 (10.1002/tal.1921) and Parasuram et al. 2020, neither cited."
+    },
+    "matters": {
+      "answer": "partly",
+      "why": "Low-steel concrete has a real audience, but the paper names only engineers and designers in the building and construction industry, and the deliverable a designer would use cannot be used: no units are stated for L, Ar or Ac, and the equation moves the wrong way with concrete strength."
+    },
+    "proven": {
+      "answer": "partly",
+      "why": "The five-beam comparison does support the 7% capacity and 13% energy loss for the hybrid beam inside the model's own assumptions, and the model is checked against two tested beams. But the abstract's cost claim is never analysed, and the 97% accuracy claimed for the published equation is not carried by an equation that contradicts the dataset it was fitted to."
+    },
+    "open": {
+      "answer": "partly",
+      "why": "The 127-model dataset is on request only, and no code or files are posted. The final equation, the CDP parameters, the material properties, the mesh study and the boundary conditions are all printed, so the five beam models could be rebuilt with effort."
+    },
+    "clean": {
+      "answer": "no",
+      "why": "The published equation and the paper's own parametric results disagree on two of the five inputs. Over f'c 10 to 50 MPa Eqs (4)-(7) give -63.5 kN where Section 3.1 reports +24.1 kN; over Ar 2% to 8% they give +0.1 kN where Section 3.1 reports +100.39 kN. R2 of 0.98 and 0.97 is reported on that same dataset."
+    }
+  },
+  "evidence": [
+    {
+      "quote": "The results of this study support the conclusion that the replacement of a portion of flexural steel with bamboo in reinforced concrete beams does not have a detrimental impact on the overall load-bearing capacity and energy absorption of the structure.",
+      "where": "Abstract, page 1",
+      "note": "The main claim. It rests on finite element models only; the authors ran no test of their own."
+    },
+    {
+      "quote": "a beam with the concrete compressive strength of 10 MPa exhibited the flexural capacity of 93.06 kN, whereas a beam having the concrete compressive strength of 50 MPa demonstrated the higher flexural capacity of 117.16 kN, marking the notable 25.9% increment",
+      "where": "Section 3.1, page 14",
+      "note": "Recomputed Eqs (4)-(7) in Python holding L, Ar, Ac, D fixed: 191.47 kN at 10 MPa and 128.02 kN at 50 MPa, a fall of 63.5 kN against the reported rise of 24.10 kN. The only f'c term of any size is -1.63f'c in G1; G2's 184.14f'c/(DL-4Ac) would need DL-4Ac = 113 to offset it, which no unit choice in Table 5 gives."
+    },
+    {
+      "quote": "Specifically, when considering a beam featuring 2% reinforcements, its flexural capacity was 58.06 kN. In contrast, a beam incorporating a more substantial 8% reinforcements showed the considerably higher flexural capacity of 158.45 kN, reflecting the impressive 172.91% enhancement.",
+      "where": "Section 3.1, page 15",
+      "note": "158.45/58.06 = 2.7293, so 172.91% is the right sum. The same sweep through Eqs (4)-(7) moves the prediction by 0.10 kN, from 157.64 to 157.74 kN: Ar enters only as 1.34Ar/(DL-4Ac) and +37.8Ar/(f'c-Ar+671.9), both under 0.1 kN over 2% to 8%."
+    },
+    {
+      "quote": "An examination of R2 provided a value of 0.98 for the training dataset and 0.97 for the validation dataset.",
+      "where": "Section 3.3, page 17",
+      "note": "Section 3.1 says the 127 ABAQUS models are the dataset and Table 5 lists the same five parameters, so this fit is reported against the same points whose f'c and Ar trends the equation reverses or flattens."
+    },
+    {
+      "quote": "where L and D designate the length and depth of the beam, respectively, f'c represents the concrete compressive strength, and Ar and Ac denote the areas of reinforcements and cross-section, respectively.",
+      "where": "Section 3.2, page 15, under Equations (4)-(7)",
+      "note": "No units are given for L, Ar or Ac, so a reader cannot apply the equation. I read the expression trees on the rendered page 16: sub-ET 1 is (2276 + 59.1f'c + L)/(-35.25), which matches the printed G1 = -(1.63f'c + 0.03L + 61.13) and confirms the negative f'c coefficient is not garbled PDF text."
+    },
+    {
+      "quote": "Furthermore, it may offer a cost-effective and feasible alternative.",
+      "where": "Abstract, page 1",
+      "note": "No price, cost figure or carbon number appears anywhere in the 24 pages; the word cost occurs only inside claims like this one and in the conclusions."
+    },
+    {
+      "quote": "Data Availability Statement: The data are made available on request.",
+      "where": "Back matter, page 22",
+      "note": "The basis for open. No repository, supplement or code link is given; the MDPI article page and PDF both load (HTTP 200)."
+    },
+    {
+      "quote": "the experimental failure load had a 2.85% higher value than the FEM results",
+      "where": "Section 2.5, page 11",
+      "note": "Table 4 gives Experiment/FEM = 1.023 for the BRC beam, and 35/34.22 = 1.0228, that is 2.28%, not 2.85%. A secondary number."
+    },
+    {
+      "quote": "the failure load achieved through FEM was approximately 4% higher at the deflection of 12 mm, whereas the experimental failure load was roughly 6.5% higher at the deflection of 15 mm",
+      "where": "Section 2.5, page 10",
+      "note": "For the same SRC beam, one sentence has FEM 4% above experiment and experiment 6.5% above FEM, while Table 4 gives a single ratio of 1.028."
+    },
+    {
+      "quote": "demonstrated considerable strength enhancements of approximately 40%, 39%, and 42% when compared with B2-4BB, B3-4BB-BS, and B4-4BB-SS",
+      "where": "Section 4, page 18",
+      "note": "These are differences in percentage points from the control (47-7, 46-7, 49-7). Taken against B2, B3 and B4 themselves the increases are 0.93/0.53 = 76%, 0.93/0.54 = 72% and 0.93/0.51 = 82%."
+    },
+    {
+      "quote": "the host element (concrete) and the slave element (bamboo/steel) were seamlessly connected",
+      "where": "Section 2.3, page 8",
+      "source_url": "https://europepmc.org/article/MED/36837040",
+      "source_quote": "With this technique, the host element (concrete) and the slave element are perfectly joined (steel rebar).",
+      "note": "Materials 2023, 16, 1409, published 8 February 2023, shares this paper's first author and sets out the embedded region method in the same order. The longest identical run is about ten words, well under 40, and it is a standard description of an Abaqus feature, so this is not counted against clean. That paper is not in the reference list."
+    },
+    {
+      "quote": "Shafique, T.; Tariq, Z.; Ahmad, S.; Khan, A.P.; Waqas, H.A. Comparative analysis of flexural capacity of bamboo reinforced and conventional steel reinforced concrete beams through numerical evaluation. Sustain. Struct. Mater. 2023, 6, 101-105.",
+      "where": "Reference [55], page 24, cited as the source of Table 1",
+      "source_url": "https://api.crossref.org/works?query.bibliographic=Comparative+analysis+of+flexural+capacity+of+bamboo+reinforced+and+conventional+steel+reinforced+concrete+beams+through+numerical+evaluation",
+      "source_quote": "No match found",
+      "note": "Not in Crossref and not found in one web search; the journal site did not resolve from this machine. One reference of twelve looked up, so this alone is a small slip, not the basis for the clean answer."
+    }
+  ],
+  "looked_at": "Full text, all six tables, all fourteen figures and the reference list of the 24-page PDF, plus page 16 rendered as an image to read the three gene expression trees against Equations (4) to (7). Equations (4)-(7) and every percentage in Sections 2.5, 3.1 and 4 recomputed in Python. Eight distinctive sentences searched in Europe PMC full text and Crossref: one returned an earlier paper by the same first author. Twelve references looked up in Crossref: nine found, reference [55] not found there or in one web search, references [21] and [22] are in journals that are not in Crossref and whose sites did not resolve from this machine, so those two are unchecked rather than missing. Retraction checked in Crossref (no update-to) and Europe PMC. Three closest earlier papers checked, two of them read. Both links in the record tried with curl (HTTP 200 and 206). Limits: Europe PMC holds open-access full text only, so no hit there is not proof a passage is original, and no experiment of the authors' own exists to check the finite element results against beyond the two beams taken from reference [23].",
+  "agent": "claude-opus-5-5",
+  "date": "2027-01-01",
+  "picked": "chosen"
+}

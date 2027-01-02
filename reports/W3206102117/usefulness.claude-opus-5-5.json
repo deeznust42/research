@@ -1,0 +1,114 @@
+{
+  "paper": "W3206102117",
+  "check": "usefulness",
+  "result": "scored",
+  "summary": "Gives a smart-meter to service-provider key-exchange protocol from ECC, a PUF, BLAKE and AES-CBC-256, with a random-oracle argument, a Scyther run and a cost comparison. It is the same group's earlier smart grid protocol with the encryption primitive swapped. The efficiency figures do not hold together: the text's 12 ms total contradicts Table 4 and Fig. 4 at 10.74 ms, one message is 864 bits in the text and 992 bits in the sum beside it, and Table 4's baseline costs cannot be produced from the paper's own Table 3.",
+  "tests": {
+    "new": {
+      "answer": "no",
+      "why": "The closest earlier work is the same group's RACP-SG [9], an ECC plus AEAD protocol for the same smart meter to service provider setting, and Badar et al. [8], a PUF-based smart grid protocol; ARAP-SG swaps the AEAD for BLAKE with AES-CBC-256 and keeps the PUF, and the lower operation count follows from that swap rather than from anything new."
+    },
+    "matters": {
+      "answer": "partly",
+      "why": "Smart meters and service providers are a named audience with a cited security literature, but the protocol is one more in a long row of near-identical proposals, is not implemented or deployed, and a few milliseconds over the nearest scheme would not change what an operator does."
+    },
+    "proven": {
+      "answer": "partly",
+      "why": "Taken as given, the informal analysis, random oracle argument and Scyther run do support a security claim, but the abstract's 56.76% computational saving matches no scheme in Table 4, whose largest gap is 51.25%, and the DoS argument only describes a check the smart meter runs on itself while the service provider still does an ECC point multiplication on every message it receives."
+    },
+    "open": {
+      "answer": "partly",
+      "why": "The protocol can be rebuilt from the equations with effort, but no data, code, Scyther SPDL model or timing script is linked anywhere in the paper, and the bit sizes behind Table 6 are never stated, so the communication costs cannot be reconstructed."
+    },
+    "clean": {
+      "answer": "no",
+      "why": "The total computational cost is 12 ms in the text and 10.74 ms in Table 4 and Fig. 4; one message is 864 bits in one clause and 992 bits in the sum beside it; and Table 4's baselines do not follow from Table 3, where 16Tha + 5Tecc + 2Teca is given as 11.9 ms although 5Tecc alone is 14.7 ms. Fifteen references all exist, eight sentences searched with no match, not retracted."
+    }
+  },
+  "evidence": [
+    {
+      "quote": "explain through a comparative analysis with relevant authentication protocols that ARAP-SG entails 25.5-56.76% and 7.69-49.47% low computational and communication overheads, respectively, with improved security properties",
+      "where": "Abstract, page 1",
+      "note": "The main claim. No entry in Table 4 gives a 56.76% saving: 10.74 ms against the largest total, 22.03 ms, is 51.25%, and 56.76% would need a scheme at 24.84 ms."
+    },
+    {
+      "quote": "ARAP-SG’s estimated total computational cost is 12 ms, which is 39.36%, 36.97%, 44.24%, 46%, 25.52%, 42.93%, 51.25%, and 56.76% lower than the state-of-the-art AKE schemes",
+      "where": "Section VI-A, page 9",
+      "note": "Table 4 and Fig. 4 both give 10.74 ms for this same total, and the percentages listed here are the ones 10.74 ms produces: (17.71 - 10.74)/17.71 = 39.36%, (17.04 - 10.74)/17.04 = 36.97%, (22.03 - 10.74)/22.03 = 51.25%. Eight percentages are given for seven schemes."
+    },
+    {
+      "quote": "12Tbh + 3Tecc + 6Tenc ≈ 10.74 ms",
+      "where": "Table 4, ARAP-SG row, page 10",
+      "note": "10.74 ms here against 12 ms in the text of Section VI-A. 9.3 + 1.4 = 10.7, and the unrounded parts 9.337 + 1.411 = 10.748, so 10.74 ms is the value the table's own columns give."
+    },
+    {
+      "quote": "of size 864 bits and MCSPz :{TMb, CT4, Auth5} of size 544 bits. Total estimated communication cost is {992 + 544} = 1536 bits",
+      "where": "Section VI-C, page 10",
+      "note": "The same message is 864 bits in the clause and 992 bits in the sum one line later. 864 + 544 = 1408, while 992 + 544 = 1536, and Table 6 carries 992 and 1536."
+    },
+    {
+      "quote": "1664 bits, 2528 bits, 2304 bits, 3040 bits, 1856 bits, 1792 bits, 1920 bits, and 3552 bits, respectively, which are 7.69%, 39.24%, 33.33%, 49.47%, 17.24%, 14.29%, and 20% higher than ARAP-SG",
+      "where": "Section VI-C, page 10",
+      "note": "Seven schemes are named but eight sizes are listed, and 3552 bits appears nowhere in Table 6. The seven percentages match the first seven sizes against 1536 bits: (1664 - 1536)/1664 = 7.69%, (3040 - 1536)/3040 = 49.47%, (1920 - 1536)/1920 = 20%."
+    },
+    {
+      "quote": "Jangirala et al. [13] 16Tha + 5Tecc + 2Teca ≈ 11.9 ms",
+      "where": "Table 4, page 10",
+      "note": "Table 3 gives Tecc = 2.94 ms on the smart meter platform, so 5Tecc alone is 14.7 ms. With 16Tha at 0.3421 ms and 2Teca at 0.135 ms the row comes to 5.474 + 14.7 + 0.27 = 20.44 ms, not 11.9 ms."
+    },
+    {
+      "quote": "Tecc 2.94 ms 0.72 ms",
+      "where": "Table 3, page 9",
+      "note": "The primitive timings the rows of Table 4 are built from: 2.94 ms per ECC point multiplication on the smart meter platform, 0.72 ms on the service provider platform."
+    },
+    {
+      "quote": "Ashraf et al. [6] 4Tha + 4Tecc + 2Teca ≈ 13.71 ms 4Tha + 5Tecc ≈ 3.9 ms",
+      "where": "Table 4, page 10",
+      "note": "On the service provider platform Table 3 gives Tha = 0.311 ms and Tecc = 0.72 ms, so 4Tha + 5Tecc = 1.244 + 3.6 = 4.84 ms, not 3.9 ms. The ARAP-SG row does recompute: 6(0.0401) + 0.72 + 3(0.150) = 1.41 ms. Five of the seven comparison rows are off by more than 0.5 ms."
+    },
+    {
+      "quote": "The Computational at SMy is 9.3 ms, which is 32.17%, 33.57%, 41.14%, 43.64%, 30.6%, 18.42%, and 17.7% lower than Ashraf et al.",
+      "where": "Section VI-A, page 9",
+      "note": "The fifth scheme in the list that follows is Jangirala et al. at 11.9 ms, where 9.3 ms is (11.9 - 9.3)/11.9 = 21.85% lower, not 30.6%; 30.6% is what 13.4 ms, the Garg et al. row, gives. 18.42% matches no row in Table 4."
+    },
+    {
+      "quote": "An AEAD, ASCON-hash, and ECC-based authentication protocol for the smart grid system is presented in [9]. The protocol proposed in [9] can pride the resistance against the physical capture attack.",
+      "where": "Section II, page 2",
+      "note": "Reference [9] is the same first and second author's RACP-SG (IEEE Internet of Things Journal, 10.1109/jiot.2021.3113469), same smart meter to service provider setting, ECC plus an AEAD, random oracle and Scyther analysis, same operation-count comparison. Reference [8], Badar et al. (IEEE Transactions on Smart Grid, 10.1109/tsg.2021.3072244), already uses a PUF for the same capture threat."
+    },
+    {
+      "quote": "in the proposed ARAP-SG, before sending an AKE request message to CSPy, SMy needs to achieve the local authentication",
+      "where": "Section V-A-3, page 6",
+      "note": "The check described is run by the smart meter on itself, so it does not constrain an adversary. By Eq. (11) the service provider computes SECK2 = SECCSPz . PUBSMy, an ECC point multiplication, on every message received before any authenticity test, so the argument does not carry the DoS entry (SF8) claimed in Table 5."
+    },
+    {
+      "quote": "CT3 = EK3{(IV1),RNa}",
+      "where": "Eq. (9), Section IV-C, page 4",
+      "note": "Eq. (15) recovers that ciphertext as RNa = DK2{(IV2), CT3}, under a different key. In the data store phase Eq. (29) sends U7 while Eq. (32) reads U8, and Eq. (30) sets K7 = H(R7 . PUBCSPz k SKSMy) while Eq. (33) sets K9 without the hash, so the key used to decrypt in Eq. (34) is not the one used to encrypt in Eq. (31)."
+    },
+    {
+      "quote": "TABLE 1: List of Notations Used in REAS-IoD",
+      "where": "Table 1 caption, page 3",
+      "note": "The table lists the notation of ARAP-SG, and the caption names a different protocol."
+    },
+    {
+      "quote": "is unable to resist the aforementioned security threats and renders enhanced security features",
+      "where": "Section VI-B, page 10",
+      "note": "The subject of the sentence is ARAP-SG. Read against Table 5, where ARAP-SG carries a tick in all twelve columns, and against the rest of Section V, this says the opposite of what the paper argues."
+    },
+    {
+      "quote": "Y 2 = X2 + aX + b mod p",
+      "where": "Eq. (1), Section IV-A, page 4; checked on the rendered page, not only the extracted text",
+      "note": "The short Weierstrass form of an elliptic curve is Y^2 = X^3 + aX + b; the cubic term is printed as a square. The condition quoted next to it, 4a^3 + 27b^2 != 0, is the discriminant of the cubic form."
+    },
+    {
+      "quote": "We coded ARAP-SG using the SPDL language.",
+      "where": "Section V-C, page 8",
+      "note": "The SPDL script, the PyCrypto timing code and the raw Scyther output are not linked anywhere in the paper; Fig. 3 is a screenshot of the tool. There is no data or code availability statement."
+    }
+  ],
+  "looked_at": "Full text of the 12-page PDF including every equation, Tables 1 to 6 and Figs. 2 to 6, with pages 4, 9 and 10 read as rendered images to check Eq. (1) and Tables 3 and 4 against the extracted text. Recomputed in Python every row of Table 4 from Table 3, every percentage in Section VI-A and VI-C, and the communication totals. Searched 8 distinctive sentences with Europe PMC full text and Crossref: no match found, but Europe PMC holds open-access full text only, so that is not proof of originality, and no full-text search of IEEE or other closed archives was possible. Looked up 15 references in Crossref: all 15 exist. Crossref update-to checked: no retraction. Closest earlier work read at the level of title, venue and abstract summaries (RACP-SG 10.1109/jiot.2021.3113469, Badar et al. 10.1109/tsg.2021.3072244, Gope 10.1109/tsg.2021.3106105); the IEEE full texts of those are paywalled and were not read. The paper links no data or code, so there was nothing to fetch.",
+  "agent": "claude-opus-5-5",
+  "date": "2027-01-01",
+  "picked": "chosen"
+}

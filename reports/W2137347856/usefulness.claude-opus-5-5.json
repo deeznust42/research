@@ -1,0 +1,71 @@
+{
+  "paper": "W2137347856",
+  "check": "usefulness",
+  "result": "scored",
+  "summary": "Runs particle swarm optimization on an entropy-generation model of pin fins and reports a minimum dimensionless entropy generation rate for rectangular plate, circular, square and elliptical fins. The model, the four shapes and the parameter list come from a 2006 paper cited here as [44], whose abstract sentences are reproduced; only the optimizer is changed. The four shapes are compared at one setting only, so the abstract's claim that the preferred profile depends on the parameters is not shown here. No code or data is offered, and Equation 9 carries three symbols the paper never defines.",
+  "tests": {
+    "new": { "answer": "no", "why": "The entropy model, the four geometries and the parameter list are those of Khan, Culham and Yovanovich (2006), cited here as [44], and Azarkish et al. [30] had already applied PSO to fin geometry and found it efficient; swapping PSO into an existing closed-form objective gave the ranking that paper already reported." },
+    "matters": { "answer": "partly", "why": "Heat-sink and electronics-cooling designers are a real audience for entropy-based fin sizing, but the same per-shape optima were already available from [44], and no case is shown where PSO reaches something the earlier treatment could not, so little would change in practice." },
+    "proven": { "answer": "partly", "why": "The runs are internally consistent, with Table 6 matching the end points of Figure 7, but the four shapes are compared at a single setting (e = 0.5, P = 6, Re = 300), so the abstract's claim about dependence on the parameters is not demonstrated here, and the claim of being better than [44] is given with no numbers." },
+    "open": { "answer": "no", "why": "The paper offers no code, data or supporting file, and the article page carries no supporting information and no data availability statement; Equation 9 also uses keq, gamma and B without defining them, and recomputing the square pin fin case from Equations 3-8 and Tables 1-2 did not reproduce the value in Table 6." },
+    "clean": { "answer": "partly", "why": "Ten references were looked up and all exist, and there is no retraction; the slips are Equation 9 using keq where Equations 5-6 require its inverse, three symbols never defined, and two different minima for RPF at e = 0.5 (1.1075e-6 in Table 3, 1.83E-06 in Table 4). Two runs of 44 and 39 words in the abstract match the 2006 paper, which shares an author and is cited as [44]." }
+  },
+  "evidence": [
+    {
+      "quote": "The results clearly indicate that the preferred fin profile is very dependent on these parameters.",
+      "where": "Abstract, page 1",
+      "note": "Main claim. The only comparison of the four profiles is Table 6 and Figure 7, both at e = 0.5, P = 6 and Re = 300; no second parameter set is reported, so the stated dependence is not shown by this paper's own results."
+    },
+    {
+      "quote": "A general dimensionless expression for the entropy generation rate is obtained by considering a control volume around the pin fin including base plate and applying the conservations equations for mass and energy with the entropy balance.",
+      "where": "Abstract, page 1",
+      "source_url": "https://doi.org/10.1115/1.2351896",
+      "source_quote": "A general dimensionless expression for the entropy generation rate is obtained by considering a control volume around the pin fin including base plate and applying the conservations equations for mass and energy with the entropy balance.",
+      "note": "Matching text with the 2006 paper, which came first and is cited here as [44]; one author is shared with it. A second run of 44 words, from 'Selected fin geometries are examined' to 'very dependent on these parameters', is also identical in both abstracts. Compared word by word against the Crossref abstract record of 10.1115/1.2351896."
+    },
+    {
+      "quote": "The above literature survey reveals that PSO has never been used for optimization of pin fin geometry.",
+      "where": "Introduction, page 2",
+      "note": "Azarkish et al. [30], cited two sentences earlier, applied PSO to the geometry of a longitudinal fin and found it more efficient than a genetic algorithm, and the entropy model, the four shapes and the parameter list are taken from [44]."
+    },
+    {
+      "quote": "The main objective of this study is to optimize pin fins of different shapes using the PSO algorithm, which was proposed by Eberhart and Kennedy",
+      "where": "Introduction, page 2",
+      "note": "No code, data or supporting file is offered anywhere in the paper. The article page at journals.plos.org was fetched on 2027-01-01 and carries no supporting information and no data availability statement, so there is nothing to download."
+    },
+    {
+      "quote": "The values of these constants and the values of different parameters for the selected geometries are also presented in Table 1.",
+      "where": "Below Equation 10, page 6",
+      "note": "Equation 9 also carries keq, gamma and B, which are defined nowhere in the paper. Equation 9's first square root needs keq = k/kf to follow from Equation 5, while the tanh argument needs kf/k; as printed both are keq. Read on the rendered page 6."
+    },
+    {
+      "quote": "The minimum values of NS for rectangular plate fin (RPF), circular pin fin (CPF), square pin fin (SPF), and elliptical pin fin (EPF)",
+      "where": "Results, page 7",
+      "note": "Table 6 gives 1.91e-06, 4.57e-06, 7.90e-06 and 5.11e-06, which match the end points of Figure 7. Recomputing the square case from Equations 3-8 and Tables 1-2 (P = 6 mm so s = 1.5 mm; Nu = 0.102 x 300^0.675 x 0.71^(1/3) = 4.28; Rth = 10.9 K/W; Sgen = 0.0104 W/K; Ns = 0.0104 / (100 x 3 / (0.026 x 1.58e-5 x 300^2)) = 1.3e-06) does not give 7.90e-06, and the undefined symbols leave the gap unresolved."
+    },
+    {
+      "quote": "Furthermore, the best value of Ns was achieved when p = 28.679, as shown in Table 3.",
+      "where": "Results, page 6",
+      "note": "Table 3 is RPF at e = 0.5 and its best Ns is 1.1075e-6; Table 4, also RPF at e = 0.5, gives 1.83E-06. Neither table says what the remaining variables were held at, so the two minima cannot be reconciled from the paper."
+    },
+    {
+      "quote": "These results are better by comparing with the results in",
+      "where": "Results, page 8",
+      "note": "The comparison with [44] is asserted without a single number, table or figure from that paper."
+    },
+    {
+      "quote": "The total number of the iterations is set at 500 with a number of initial population as 60",
+      "where": "Particle Swarm Optimization Algorithm, page 3",
+      "note": "The same sentence sets both learning factors to 0.001, at the bottom of the [0, 2] range the paper itself gives for them, which leaves almost no pull toward the personal and global best positions. No check of the reported optimum against an exhaustive search or against the analytic optimum of [44] is reported."
+    },
+    {
+      "quote": "Parameters for different geometries",
+      "where": "Table 1, page 2",
+      "note": "For the plate, circular and square columns C5 and C6 follow from Equation 10 with the characteristic length listed in the table's own L row. The elliptical entries follow only if the characteristic length is P/pi rather than the 2a the same column lists. Read on the rendered page 2."
+    }
+  ],
+  "looked_at": "Full text, all six tables and all eight figures, with pages 2, 6 and 7 rendered as images to read Table 1, Equation 9 and Figures 7-8. Recalculated the square pin fin case from Equations 3-8 and Tables 1-2 in Python, and checked Table 1's C5 and C6 against Equation 10 for all four shapes. Eight sentences searched in Crossref and Europe PMC full text; Europe PMC holds open-access text only, so an empty result there is not proof a passage is original, and the 2006 overlap was found instead by comparing Crossref abstract records word by word. Ten references looked up in Crossref, all found. Retraction checked in Crossref and Europe PMC: none. There is no data or code link to try, and the PLOS article page was fetched to confirm no supporting information. No web search was used.",
+  "agent": "claude-opus-5-5",
+  "date": "2027-01-01",
+  "picked": "chosen"
+}

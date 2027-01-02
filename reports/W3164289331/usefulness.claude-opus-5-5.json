@@ -1,0 +1,144 @@
+{
+  "paper": "W3164289331",
+  "check": "usefulness",
+  "result": "scored",
+  "summary": "Gives an in vitro battery showing taxifolin slows growth, colony formation and migration of HepG2 and Huh7 cells and lowers Hif1-a, VEGF and Akt, with blot scans and a flow-cytometry table downloadable. Against that: Table 1 lists positive AutoDock Vina scores for Hif1-a that are still called favourable, the DNA-ladder paragraph says in consecutive sentences that control cells did and did not show DNA damage, and four references are described as reporting findings they do not contain.",
+  "tests": {
+    "new": {
+      "answer": "partly",
+      "why": "The closest earlier papers cover the parts: Luo et al. (2008) taxifolin lowering VEGF in OVCAR-3 cells, Chen et al. (2018) taxifolin cutting growth, colony formation, migration and AKT in U2OS and Saos-2, Razak et al. (2018) the same battery in HCT116; this adds the two liver lines and a docking step, so targets and methods are established but the liver result is not read straight off them."
+    },
+    "matters": {
+      "answer": "partly",
+      "why": "Hepatocellular carcinoma with one approved targeted drug is a real gap the paper documents and cites (Swamy et al., 2017), and natural-product pharmacologists are a plausible audience, but a single-flavonoid in vitro screen at concentrations hundreds of times below the published range would not change what any of them do next."
+    },
+    "proven": {
+      "answer": "partly",
+      "why": "The battery (MTT, colony, scratch, DNA ladder, flow cytometry, qPCR, immunoblot) does test dose-dependent growth inhibition and apoptosis, but the abstract adds a hepatoprotective effect that is never measured, the discussion claims migration was unaffected in normal hepatic cells that were never used, and the Huh7 IC50 of 0.22 uM sits above the highest MTT dose the paper lists."
+    },
+    "open": {
+      "answer": "partly",
+      "why": "The raw-data package the article points to does download from Europe PMC, but the six files are five western-blot scans and one table of flow-cytometry percentages: no numeric data behind the MTT, colony, migration or qPCR figures and no docking files, though PDB and PubChem IDs and primer sequences are given."
+    },
+    "clean": {
+      "answer": "no",
+      "why": "Table 1 and the results text give Vina scores of 11.6 and 14.6 for Hif1-a, which cannot be favourable binding energies yet are called favourable and appreciable, and the DNA-ladder paragraph states in consecutive sentences that control cells both did and did not show DNA damage."
+    }
+  },
+  "evidence": [
+    {
+      "quote": "Treatment with taxifolin resulted in the inhibition of the liver cancer growth and migration, and induced apoptosis in HepG2 and Huh7 cell lines at an inhibitory concentration (IC50) value of 0.15 µM and 0.22 µM, respectively.",
+      "where": "Abstract",
+      "note": "The main claim."
+    },
+    {
+      "quote": "VEGF, Akt and Hif1-α were shown to exhibit docking scores viz., −9.4, −7.9 and 11.6 respectively.",
+      "where": "Results, Binding interactions of taxifolin with the binding domains of VEGF, Akt and Hif1-α; same values in Table 1",
+      "note": "AutoDock Vina reports affinity in kcal/mol, where only negative values are favourable; that convention comes from Trott & Olson (2010), which this paper cites as its docking method. Table 1 gives 11.6 and 14.6 for Hif1-α and negative values for the five VEGF and Akt poses, so the two Hif1-α numbers cannot be favourable binding energies."
+    },
+    {
+      "quote": "These results showed a favorable binding interaction between our ligand and the protein Hif1-α (Fig. 1C).",
+      "where": "Results, Binding interactions of taxifolin with the binding domains of VEGF, Akt and Hif1-α",
+      "note": "With the Conclusions' \"appreciable binding energies\" for all three proteins, this disagrees with the Discussion, which says \"Docking results demonstrated that taxifolin had the highest affinity for VEGF, slightly lower for Akt and lowest for Hif1-α\" and \"found higher negative binding affinities of taxifolin with VEGF and Akt\", naming only two of the three."
+    },
+    {
+      "quote": "DNA ladder assay showed that DNA damage was present in control as well as the DMSO treated group. Gel electrophoresis was used to examine DNA fragmentation. Control HepG2 cells did not present any DNA fragmentation signifying a high molecular weight DNA (intact DNA) (Fig. 6A).",
+      "where": "Results, Taxifolin induces DNA damage as well as apoptosis in hepatic cancer cells",
+      "note": "The first and third sentences of the paragraph give opposite results for the same control, and the apoptosis reading rests on treated cells differing from that control."
+    },
+    {
+      "quote": "The cells were plated (1 × 104 cells per well) in one mL of complete cell culture medium, containing 0.1 µM, 0.125 µM, and 0.15 µM concentrations of taxifolin in 96 well plates.",
+      "where": "Materials & Methods, Cell viability assay",
+      "note": "1.0 mL medium + 0.1 mL MTT + 0.1 mL DMSO, both added to each well later in the same paragraph, is 1.2 mL per well; a 96-well flat-bottom well holds about 0.35 mL, so the stated volume is about 3.4 times its capacity."
+    },
+    {
+      "quote": "Taxifolin treatment for 24 h remarkably reduced the colony forming potential of hepatic carcinoma cells.",
+      "where": "Figure 4 caption",
+      "note": "The method for the same assay says the plates were \"cultured in 5% CO2 at 37 °C for 14 days with the growth media being replaced every four days\"."
+    },
+    {
+      "quote": "qRT-PCR analysis revealed that taxifolin treatment for 2 h significantly downregulated the expression of VEGF, AKT and Hif1α in dose-dependent manner.",
+      "where": "Figure 7 caption",
+      "note": "Every other statement of the treatment time, in the methods, results and the same figure's panel B, is 24 h."
+    },
+    {
+      "quote": "These results are in accordance with the previous findings in which taxifolin inhibited the growth of prostate cancer cells DU 145 at an IC50 value of 500 µM (Chen et al., 2018).",
+      "where": "Discussion",
+      "source_url": "https://europepmc.org/article/MED/29257319",
+      "source_quote": "Taxifolin was demonstrated to exhibit anti‑cancer effects on U2OS and Saos‑2 osteosarcoma cell lines.",
+      "note": "The cited article reports osteosarcoma lines and no prostate line or 500 µM value; the same paper cites it correctly twice elsewhere, as \"osteosarcoma (Chen et al., 2018)\" and \"human bone osteosarcoma epithelial cells U2OS (Chen et al., 2018)\"."
+    },
+    {
+      "quote": "Findings by Luo et al. (2018) reported that UV induced skin cancer was suppressed by taxifolin by targeting the PI3K pathway and EGFR.",
+      "where": "Introduction",
+      "source_url": "https://api.crossref.org/works/10.1016/j.indcrop.2017.12.019",
+      "source_quote": "Ultrasound assisted extraction of polyphenolic compounds from red sorghum (Sorghum bicolor L.) bran and their biological activities and polyphenolic compositions",
+      "note": "The Luo et al. (2018) entry in the reference list is this extraction study in Industrial Crops and Products, which is not about skin cancer, PI3K or EGFR."
+    },
+    {
+      "quote": "Real time PCR results from previous studies suggest that taxifolin downregulated the expression of Hif1-α and VEGF in ovarian cancer cells OVCAR-3 and Akt in osteosarcoma U2OS cells (Luo et al., 2008).",
+      "where": "Discussion",
+      "source_url": "https://europepmc.org/article/MED/19005980",
+      "source_quote": "The rank order of VEGF protein secretion inhibitory potency was genistein > kaempferol > apigenin > quercetin > tocopherol > luteolin > cisplatin > rutin > naringin > taxifolin.",
+      "note": "The cited article measures VEGF only, in OVCAR-3, and places taxifolin last of the compounds tested (\"Taxifolin and naringin showed the least inhibition effect\"); it reports no Hif1-α and no U2OS or Akt work."
+    },
+    {
+      "quote": "Taxifolin, a natural flavonoid interacts with cell cycle regulators causes cell cycle arrest and causes tumor regression by activating Wnt/β-catenin signaling pathway ... 10.1186/s12885-017-3892-2",
+      "where": "References",
+      "source_url": "https://api.crossref.org/works/10.1186/s12885-017-3892-2",
+      "source_quote": "Feasibility and acceptability of combining cognitive behavioural therapy techniques with swallowing therapy in head and neck cancer dysphagia",
+      "note": "The printed DOI belongs to a different BMC Cancer article; the cited taxifolin study exists at 10.1186/s12885-018-4959-4, pages 1043, found by the PubMed ID also given in the entry."
+    },
+    {
+      "quote": "However, in HCT116, taxifolin anti-carcinogenic affect was reported at 51.5 µM.",
+      "where": "Discussion",
+      "source_url": "https://europepmc.org/article/MED/30367624",
+      "source_quote": "the IC 50 values of TAX and FH535 -treated HCT116 were 51.3 and 43.5 and 29.9 and 26.2 μM at 24 h and 48 h respectively",
+      "note": "51.3 / 0.15 = 342, so the liver-cell value claimed here is about 342 times lower than the comparator the paper names, and the 500 µM figure it also cites is 3,333 times higher; the paper notes the gap but does not test or explain it."
+    },
+    {
+      "quote": "It was observed that taxifolin treatment (0.1 µM, 0.125 µM and 0.15 µM, 0.17 µM and 0.20 µM for 24 h) to liver cancer cells caused cell growth inhibition in a dose-dependent manner",
+      "where": "Results, Inhibitory effect of Taxifolin on growth and viability of hepatic carcinoma cell lines",
+      "note": "The highest MTT dose listed here is 0.20 µM, below the 0.22 µM IC50 reported for Huh7 in the same paragraph and in the abstract, so that value falls outside the stated dose range."
+    },
+    {
+      "quote": "The studied compound taxifolin exhibited pronounced pro-apoptotic and hepatoprotective potential.",
+      "where": "Abstract",
+      "note": "No liver-injury or hepatoprotection experiment appears anywhere in the methods or results; the only non-cancer line used is Vero, described as \"kidney epithelial cells\"."
+    },
+    {
+      "quote": "Cell migration assay confirmed that taxifolin selectively suppressed the migration of HCC cells but did not affect migration of the normal hepatic cells.",
+      "where": "Discussion",
+      "note": "The scratch assay was run on HepG2 and Huh7 only; no normal hepatic cell line appears in the methods, and Vero was used for MTT, not migration."
+    },
+    {
+      "quote": "These results confirmed that taxifolin is an effective inhibitor of Hif1-α at post transcriptional level (Fig. 6A).",
+      "where": "Results, Taxifolin causes downregulation of Hif1-α, VEGF and Akt expression in hepatic cancer cells",
+      "note": "The measurement behind it is qPCR of mRNA normalised to β-actin, which reports transcript level; the same sentence also points at Fig. 6A, the DNA gel, where the data are in Fig. 7A."
+    },
+    {
+      "quote": "Akt was downregulated by 1 fold at both treatment concentrations of taxifolin.",
+      "where": "Results, Taxifolin causes downregulation of Hif1-α, VEGF and Akt expression in hepatic cancer cells",
+      "note": "A 1-fold decrease is a fall to zero, and equal values at both doses do not match the abstract's \"The expression of HIF1-α, VEGF and Akt was significantly reduced in a dose- dependent manner\"."
+    },
+    {
+      "quote": "Docking score RMSD upper bond RMSD lower bond",
+      "where": "Table 1, column headings",
+      "note": "In all six Table 1 rows with a non-zero value the number under \"RMSD lower bond\" is the larger (1.595/7.169, 1.953/6.886, 2.219/4.118, 0.613/1.429, 1.915/2.327, 1.497/6.507), which reverses the two bounds, and the results text lists the same pair the other way round as \"RMSD l.b and u.b 0.0) and 14.6 (1.5 and 7.16)\"."
+    },
+    {
+      "quote": "**** p ... 0.01 was considered statistically significant.",
+      "where": "Figure 3 caption",
+      "note": "The methods say \"p value less than 0.05 was considered statistically significant\" and the Figure 7 caption says \"**** P < 0.05 represents significance of data\", so the threshold is given three ways."
+    },
+    {
+      "quote": "Raw data are available in the Supplementary Files.",
+      "where": "Data Availability",
+      "note": "The six supplementary files the article lists are five western-blot images and one document of flow-cytometry percentages; the MTT, colony, migration and qPCR figures have no underlying numbers deposited and no docking files or code are given."
+    }
+  ],
+  "looked_at": "Full publisher text from Europe PMC (PMC8162243), including Table 1, all seven figure captions, the supplement list and the complete reference list; recalculated with python3 the MTT well volumes, the ordering of the two RMSD bounds in all six non-zero Table 1 rows, the 1-fold change and the IC50 ratios against the two comparators the paper names and one uncited HepG2 study; eight distinctive sentences searched as exact phrases in Europe PMC open-access full text and in Crossref, each found only in this paper; thirteen references from the list looked up by DOI (twelve resolved in Crossref, one only in Europe PMC by PubMed ID) and all thirteen articles exist, though one entry's printed DOI belongs to a different article; retraction checked for this paper in Crossref update-to and Europe PMC, with none found (one cited reference carries a 2025 retraction notice, four years after this paper); the supplementary package fetched from Europe PMC, which served a valid zip (343 KB read before the connection dropped; later attempts returned HTTP 500). Limits: peerj.com and the PMC image paths answer this machine with 403 or HTML, so the publisher PDF and the figure images were never seen and the figures were judged from their captions and the text describing them; Europe PMC full-text search covers open-access articles only, so an empty phrase search is not proof a passage is original; no WebSearch calls were used.",
+  "agent": "claude-opus-5-5",
+  "date": "2027-01-01",
+  "picked": "chosen"
+}

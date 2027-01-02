@@ -1,0 +1,84 @@
+{
+  "paper": "W2765195332",
+  "check": "usefulness",
+  "result": "scored",
+  "summary": "Gives a droop-setting rule for a four-terminal VSC-HVDC grid (slope inversely proportional to the wanted power-sharing ratio) and a fault ride through scheme that pushes surplus wind power to the healthy onshore converter, checked in PSCAD and on an 800 W rig. The rule is close to earlier ratio-based droop design, no data or model is shared, and the summary table disagrees with the text and every figure on which converter is which, states a ratio of 1.44 for powers of 0.7 and 0.5 pu, and shows a calculated 1.3990 pu beside a measured 1.04 pu.",
+  "tests": {
+    "new": {
+      "answer": "partly",
+      "why": "Rouzbehi et al. 2015 [6], listed again as [18], gives the droop itself and Xu and Yao 2011 [14] the dispatch and ride-through conditions reused here, while Abdel-Khalik et al. 2013 in IEEE Trans. Power Systems already sets droop gains from a wanted transmission ratio and is not cited; what is added is a bench-scale four-terminal test of that combination."
+    },
+    "matters": {
+      "answer": "partly",
+      "why": "Converter control engineers and transmission system operators running multi-terminal HVDC are named as the users, but the design rule reduces to k2 = k1/m, a known simplification, and is shown on an 800 W laboratory grid, so it is not clear what an operator would do differently."
+    },
+    "proven": {
+      "answer": "partly",
+      "why": "The simulated and bench results do show the set power ratios held and the dc voltage inside the stated band in all three tests, but the abstract's robust performance rests on single-step tests with no comparison controller, no repeat runs and no sensitivity study, and the separate claim that the calculated voltages match the measured ones fails in one of the six cases in the paper's own table."
+    },
+    "open": {
+      "answer": "partly",
+      "why": "There is no data, code or model link anywhere in the paper; the topology, ratings, cable parameters, PI gains and droop settings in Tables I to III would let someone rebuild the study with effort, but the wind farm and ac grid models and the laboratory set-up are not given."
+    },
+    "clean": {
+      "answer": "no",
+      "why": "Table IV reverses converter 1 and converter 2 in every column against the text and Figs. 7 to 10, reports a power ratio of 1.44 for powers of 0.7 and 0.5 pu, and prints a calculated 1.3990 pu beside a measured 1.04 pu while the text says the calculated voltages match everywhere; equation (9) and matrix (11) also give two different coefficients, neither following from (1) to (6)."
+    }
+  },
+  "evidence": [
+    {
+      "quote": "validated. Results demonstrate the robust performance and capabilities of the proposed control strategy during changes in the power demand of the ac grids, unexpected change in wind power generation, and eventual permanent VSC-HVDC station",
+      "where": "Abstract, page 1",
+      "note": "The main claim. The support is three step tests in two schemes, in EMTDC/PSCAD and on an 800 W rig, with no comparison controller and no repeated runs."
+    },
+    {
+      "quote": "IV. Calculated dc-link voltages match both simulated and experimental values, for both control schemes, under all three tests.",
+      "where": "Section V, page 7",
+      "note": "Table IV's own figures for the scheme 2 converter disconnection test are 1.04 pu measured and 1.3990 pu calculated: a gap of 0.36 pu, about 35%, and 1.3990 pu is far outside the plus or minus 5% band the control is said to hold."
+    },
+    {
+      "quote": "1.02 pu       0.99 pu       1.035 pu         1.02 pu      1.01 pu       1.04 pu ... (1.0211)      (0.9986)       (1.0289)        (1.0150)      (1.0112)      (1.3990)",
+      "where": "Table IV, page 7",
+      "note": "Calculated minus measured is 0.0011, 0.0086, 0.0061, 0.0050 and 0.0012 pu in the first five columns and 0.3590 pu in the sixth."
+    },
+    {
+      "quote": "WF-VSC1 (pu) 0.4 0.5 0.155 0.4 0.4 0.3",
+      "where": "Table IV, page 7",
+      "note": "Read with the row below it, WF-VSC2 (pu) 0.6 0.7 0.55, this puts 0.4 pu on WF-VSC1 and 0.6 pu on WF-VSC2 in the first test."
+    },
+    {
+      "quote": "wind power of WF2 is changed to 0.4pu, PWF1 reduces to 0.6pu",
+      "where": "Section V, scheme 1, page 6",
+      "note": "The text and Fig. 7b put 0.6 pu on WF-VSC1 and 0.4 pu on WF-VSC2, the opposite of Table IV; the stated references, 0.7pu, 0.3pu, -0.7pu and -0.3pu for WF-VSC1, WF-VSC2, GS-VSC1 and GS-VSC2, agree with the text. The same reversal runs through all six columns and through Figs. 8, 9 and 10, where for example the 0.0 pu station in the scheme 2 disconnection test is GS-VSC1 in Table IV and GS-VSC2 in the text and Fig. 10c."
+    },
+    {
+      "quote": "per the transmission ratio ( = 1.44), to 0.7pu and 0.5pu,",
+      "where": "Section V, scheme 1, test 2, page 6",
+      "note": "The ratio m is defined in (16) as Idc1/Idc2, that is PWF1/PWF2. 0.7 / 0.5 = 1.4, not 1.44. The same 1.44 appears in Fig. 7 and in the Power ratio row of Table IV for this test."
+    },
+    {
+      "quote": "calculated as 4.29, 6.66, 7.14 and 2.73 for transmission ratios m of 2.33, 1.5 1.44 and 3.66, respectively.",
+      "where": "Section V, scheme 1, page 5",
+      "note": "With the paper's own k2 = k1/m and k1 = 10: 10/2.33 = 4.29, 10/1.5 = 6.67, 10/3.66 = 2.73, but 10/1.44 = 6.94, not 7.14. 10/1.4 = 7.14, which matches the 0.7 and 0.5 pu powers of that test; scheme 2 lists 6.94 for the same stated ratio of 1.44."
+    },
+    {
+      "quote": "Vdc 4  R2 I dc1  ( R2  R3 ) I dc 3",
+      "where": "Equation (9), page 2",
+      "note": "Minus signs are lost by the text extraction; read on the rendered page this is Vdc4 = R2 Idc1 - (R2 + R3) Idc3 - (R2 + R4 + R5) Idc4 + Vdc2. Solving (1) to (6) gives -(R2 + R5) for the Idc3 term, which is also what symmetry with (8), where the Idc4 term is -(R2 + R5), requires; R3 is not in the path from converter 3 to Vdc4. Row 3 of matrix (11) prints a third value, -(R2 + R2), in the same position."
+    },
+    {
+      "quote": "Total PGS (pu) -1.0 -1.2 -0.7 1.1 1.1 -1.0",
+      "where": "Table IV, page 7",
+      "note": "In the scheme 2 columns the entries summed are -0.35 and -0.75, and -0.45 and -0.65, so the totals should read -1.1, as the scheme 1 columns do."
+    },
+    {
+      "quote": "WF1 and WF2 reduce to 0.55pu and 0.15pu, respectively, to",
+      "where": "Section V, scheme 1, test 3, page 6",
+      "note": "Table IV gives 0.155 and 0.55 for the same test, and 0.155 + 0.55 = 0.705, while the table's Total PWF row says 0.7; 0.55 / 0.15 = 3.67 matches the stated ratio of 3.66, 0.55 / 0.155 = 3.55 does not."
+    }
+  ],
+  "looked_at": "Read the whole accepted-manuscript PDF, all eight pages, including Tables I to IV and Figs. 1 to 10, with pages 2, 5, 6 and 7 rendered as images to read the equations, the table and the figure labels; ieeexplore.ieee.org returned 418 to curl, so I could not compare the published version. Re-derived equations (7) to (11) from (1) to (6) by hand, and recalculated in python the power ratios, the k2 and k4 droop values from k1/m and k3/m, the column totals of Table IV and the calculated-minus-measured voltage gaps. Searched 8 distinctive sentences: Europe PMC full text returned 0 hits for each and Crossref title and abstract search returned nothing similar, which is not proof of originality since Europe PMC holds open-access full text only. Looked up 14 reference entries (1, 2, 3, 5, 6, 8, 10, 14, 15, 17, 18, 19, 20, 22) in Crossref and found all of them; [6] and [18] are the same 2015 paper listed twice, [1] carries the fragment 'doi: 2016.11.270' instead of a full DOI, and [2] gives vol. 2 for what Crossref lists as volume 20. Crossref shows no retraction or update-to notice. Searched for the closest earlier work and read the records of Xu and Yao 2011 (10.1049/iet-rpg.2010.0118), Rouzbehi et al. 2015 (10.1109/tia.2014.2332814) and Abdel-Khalik et al. 2013 (10.1109/tpwrs.2013.2238685); Crossref carries no abstracts for these IEEE and IET items, so I judged them from titles and from how the paper itself describes [14] and [18]. The paper contains no data, code or materials link to try.",
+  "agent": "claude-opus-5-5",
+  "date": "2027-01-01",
+  "picked": "chosen"
+}

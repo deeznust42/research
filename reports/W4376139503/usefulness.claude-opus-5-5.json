@@ -1,0 +1,101 @@
+{
+  "paper": "W4376139503",
+  "check": "usefulness",
+  "result": "scored",
+  "summary": "Gives an ECG biometric pipeline that concatenates Coiflet-5 wavelet coefficients with 1D-CRNN features and a random forest, measured on three public PhysioNet sets and on a pooled 156-subject set, plus an ablation on how many QRS complexes to use. Headline accuracies are internally consistent, but the gain over the closest wavelet-plus-deep-feature work is small, the ECG-ID result is below what the paper's own comparison table reports for earlier methods, no code or split is shared, and several summary averages and a parameter total disagree with the tables.",
+  "tests": {
+    "new": {
+      "answer": "partly",
+      "why": "Wavelet-domain input with deep features (Zhang HeartID 2017, 10.1109/access.2017.2707460; Wang 2019, 10.3390/electronics8060667) and merged LSTM+1D-CNN features (Prakash BAED 2022, 10.1016/j.bbe.2022.08.004) already exist, so the fusion is a new combination with a predictable direction; the pooled 156-subject protocol and the consecutive-QRS ablation do add something."
+    },
+    "matters": {
+      "answer": "partly",
+      "why": "The audience is ECG biometric researchers and the paper points at arrhythmic populations, but no practitioner group is named with a shown need, and at 80.64% on ECG-ID the result is too weak to change anyone's practice."
+    },
+    "proven": {
+      "answer": "partly",
+      "why": "Tables 9 and 10 do support the within-paper comparison (fusion beats DWT alone, 1D-CRNN alone and three transfer-learning models on all four sets), but the abstract frames the work as answering low recognition on large populations while its ECG-ID accuracy is the lowest figure in the paper's own Table 14, and the split is random over segments rather than across sessions, with no repeated run."
+    },
+    "open": {
+      "answer": "partly",
+      "why": "The three databases are public on PhysioNet and all three links load today, but the paper gives no link, no code and no segment lists, and its data availability statement is 'Not applicable', so a rebuild needs real effort."
+    },
+    "clean": {
+      "answer": "partly",
+      "why": "The headline accuracies, sample splits and layer parameter table all check out, 14 references looked up all exist and no matching text was found, but one parameter total, three summary averages, the segmentation equation and a comparison-table entry disagree with other parts of the paper."
+    }
+  },
+  "evidence": [
+    {
+      "quote": "accuracies of 80.64%, 98.81% and 99.62% for the ECG-ID, MIT-BIH and NSR-DB datasets, respectively. ... At the same time, 98.24% is achieved when combining all of these datasets.",
+      "where": "Abstract, page 1",
+      "note": "Main claim. These match Table 10 and its sample counts: 80.64% of 620 test samples = 499.97, 99.62% of 3204 = 3191.8, 98.24% of 12,368 = 12,150.3, and 2480+34,464+12,924 = 49,868 train, 620+8544+3204 = 12,368 test, 90+48+18 = 156 classes."
+    },
+    {
+      "quote": "The total parameters for ECG-ID, MIT-BIH, NSRDB and the combined dataset were 587,650, 573,232, 569,362 and 587,164, respectively.",
+      "where": "Section 4.3.5, page 20",
+      "note": "Table 12 gives 578,650 for ECG-ID at 1 QRS. Summing Table 2 (66,560+49,408+6176+10,304+16,416+385,280+32,896 = 567,040) plus the 90-class output layer (129x90 = 11,610) gives 578,650, and the same sum reproduces 573,232, 569,362 and 587,164 exactly for 48, 18 and 156 classes."
+    },
+    {
+      "quote": "The mean values of specificity, recall, precision and F1-score on models VGG-19, ResNet-152 and Inception version 3 using ECG-ID are 99.67%, 68.82%, 72.21% and 68.24%, for MIT-BIH, are 99.86%, 93.90%, 93.40% and 93.90%",
+      "where": "Section 4.3.4, page 20",
+      "note": "Sections 4.3.1-4.3.3 all report 69.82% recall on ECG-ID, so the mean is 69.82%, not 68.82%. For MIT-BIH the three precisions are 95.14%, 93.40% and 93.71%, whose mean is 94.08%, not 93.40%; the other three MIT-BIH means (99.8667, 93.9033, 93.9033) do match."
+    },
+    {
+      "quote": "The average score of specificity, recall, precision and f1-score on the ECG-ID, MIT-BIH and NSR-DB database using a hybrid features-based model are 99.89%, 90.38%, 91.33% and 90.19%, respectively.",
+      "where": "Section 4.3.5, page 23",
+      "note": "From the per-database values given on page 21 (ECG-ID 99.78/79.70/79.50/78.12, MIT-BIH 99.97/98.81/98.83/98.82, NSR-DB 99.97/99.62/99.62/99.62) the means are 99.91, 92.71, 92.65 and 92.19."
+    },
+    {
+      "quote": "A dropout layer of 0.5 followed by convolutional layers discards 20% of random features to avoid overfitting.",
+      "where": "Section 3.5, page 11",
+      "note": "0.5 and 20% are two different rates in one sentence; Figure 5 labels the two dropout blocks 'Dropout 0.2'."
+    },
+    {
+      "quote": "followed by a low-pass filter with a cutoff frequency of 1.5 Hz for physiological noises and by baseline drift removal",
+      "where": "Abstract, page 1",
+      "note": "Section 3.3.3 calls the same stage a high-pass filter 'with a frequency cutoff value of 1.5 Hz', then states three times in the same paragraph that the cut-off frequency is 0.5 Hz."
+    },
+    {
+      "quote": "where Sr saves the segmentation results from 49 samples after the peak and 45 samples before the R-peak",
+      "where": "Section 3.4, page 9",
+      "note": "Equation (6) above this sentence prints both limits as S(Rp - 45) : S(Rp - 49), read on the rendered page 9 of the PDF, so as written it spans no samples; the prose and the 94-sample window are clear, and the next line also points to 'Equation (4)' instead of (6)."
+    },
+    {
+      "quote": "98.87% on raw electrocardiogram (ECG) data from ECG-ID (two-recording) [4], 92.30%",
+      "where": "Section 2, page 3",
+      "note": "Table 14 on page 24 lists the same study, Wang et al. [55], as 95.1% on ECG-ID (two recordings), while Section 2 and the source itself say 98.87%.",
+      "source_url": "https://api.crossref.org/works/10.3390/electronics8060667",
+      "source_quote": "our method can achieve high multiple-heartbeat identification accuracies of 98.87%, 92.3%, and 96.82% on raw ECG signals which are from the ECG-ID (Two-recording), ECG-ID (All-recording), and MIT-BIH-AHA database, respectively"
+    },
+    {
+      "quote": "The main challenge is the low recognition performance with datasets of large populations, including healthy and heart-disease patients, with a short interval of an ECG signal.",
+      "where": "Abstract, page 1",
+      "note": "Table 14 lists earlier ECG-ID results of 100%, 98.60%, 95.1% and 94.4% against the proposed 80.64%, so the stated challenge is not met on that database; the subject counts behind those earlier figures differ, so the comparison is not like for like either way."
+    },
+    {
+      "quote": "all the samples of the mentioned datasets are randomly split into 20% testing data and 80% training data",
+      "where": "Section 4.3, page 16",
+      "note": "Table 10's counts are the same 80/20 split of all segments, and MIT-BIH and NSRDB hold one recording per subject, so segments from one recording fall on both sides of the split; no across-session test is reported."
+    },
+    {
+      "quote": "Data Availability Statement: Not applicable",
+      "where": "Back matter, page 25",
+      "note": "No code, trained model, segment list or dataset link is given, although the three databases are named and downloadable: https://physionet.org/content/ecgiddb/1.0.0/, /mitdb/1.0.0/ and /nsrdb/1.0.0/ all answered 200 today."
+    },
+    {
+      "quote": "The approach has never been employed in previous research studies, to the best of our knowledge.",
+      "where": "Section 1, page 3",
+      "note": "Novelty claim for the DWT plus 1D-CRNN feature-level fusion; the nearest earlier work combines wavelet-domain input with deep features or merges LSTM and 1D-CNN features."
+    },
+    {
+      "quote": "increasing the number of QRS complexes further reduces the emotion recognition performance",
+      "where": "Section 4.4, page 23",
+      "note": "The study is biometric recognition, not emotion recognition; Table 11 does show ECG-ID falling from 80.64% at 1 QRS to 63.59% at 4 QRS."
+    }
+  ],
+  "looked_at": "Read all 28 pages of the PDF text, every table (1-14) and every figure caption, and re-read pages 9 and 20 as rendered images to confirm Equation (6), the 587,650 figure and the 68.82% mean are in the PDF and not extraction damage. Recalculated in python: every layer parameter count in Table 2, the four model totals against Table 12, the train/test splits and class counts in Table 10, the accuracy-times-sample-count consistency of all four headline accuracies, and every average reported in Sections 4.3.4 and 4.3.5. Searched 8 distinctive sentences in Europe PMC open-access full text and Crossref: each returned this paper only, which is not proof of originality because Europe PMC indexes open-access full text only. Looked up 14 references in Crossref (1, 9, 10, 17, 19, 25, 29, 33, 34, 40, 42, 43, 54, 55) and all exist; checked the DOI for a retraction notice (none). Pulled the abstracts of two cited works to check reported comparison numbers. Tried the three PhysioNet dataset pages and the MDPI full text with curl, all 200. Ran three related-work searches for the closest earlier papers. WebSearch was not used.",
+  "agent": "claude-opus-5-5",
+  "date": "2027-01-01",
+  "picked": "chosen"
+}

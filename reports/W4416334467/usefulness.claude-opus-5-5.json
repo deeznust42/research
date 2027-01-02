@@ -1,0 +1,84 @@
+{
+  "paper": "W4416334467",
+  "check": "usefulness",
+  "result": "scored",
+  "summary": "Gives a full 64-mix factorial of GGBS, eggshell powder and waste glass powder in concrete with 28-day compressive and split tensile strengths, plus a comparison of nine standard regressors; the mix table, error tables and cross-validation means all recalculate correctly. The machine-learning optimization of the title is not demonstrated: every mix was cast and the best one read off the measurements. The text and the paper's own figures disagree on the direction of the eggshell effect, and the data are offered only on request.",
+  "tests": {
+    "new": {
+      "answer": "partly",
+      "why": "The closest earlier work covers the pieces: Yuan et al. 2023 (ref. 11) tested waste glass powder with eggshell particles, Handel et al. 2025 (ref. 23) combined slag, ceramic and glass waste with machine learning, and Chen et al. 2023 (ref. 30) modelled eggshell and glass cement composites; the 64-mix factorial is data they lack, but the pipeline is stock and the outcome expected."
+    },
+    "matters": {
+      "answer": "partly",
+      "why": "It points at producers who could use local slag, landfill glass and kitchen eggshell waste and at the 20.7 MPa structural threshold, but the best mix reaches only 24.7 MPa at 28 days with no durability, alkali-silica or life-cycle testing, so a mix designer would have little to act on yet."
+    },
+    "proven": {
+      "answer": "partly",
+      "why": "The measured finding, that M39 with 20% GGBS, 4% ESP and 10% WGP was the strongest of the 64 mixes, is carried by the testing, but the headline claim of machine-learning-driven mix design is not: all 64 mixes were cast and the optimum read straight off the measurements, and no mix proposed by a model was ever made or tested."
+    },
+    "open": {
+      "answer": "no",
+      "why": "The only statement is that data are available from the corresponding author upon reasonable request; the article page carries no supplementary file and no code for the nine models, so the 64 measured strengths cannot be obtained, although Table 9 does list every mix proportion."
+    },
+    "clean": {
+      "answer": "no",
+      "why": "The error tables, the cement column of all 64 mixes and both cross-validation means recalculate correctly, but the text reports ESP correlating +0.42 with compressive strength where Fig. 11 of the same dataset shows -0.72, and calls ESP the primary enhancer of strength while Figs. 12, 17 and 18 show high ESP values pushing predictions down."
+    }
+  },
+  "evidence": [
+    {
+      "quote": "The novelty lies in integrating non-traditional waste materials with ML-driven mix design to simultaneously improve compressive and tensile strength while promoting sustainability.",
+      "where": "Abstract, page 1",
+      "note": "This is the main claim. The 64 mixes in Table 9 were all cast and tested, and the optimum M39 is identified from the measured strengths; the models are fitted to those same measurements afterwards, and no model-proposed mix is made or tested."
+    },
+    {
+      "quote": "Pearson correlations indicate a weak negative relationship for GGBS (r = − 0.15), negligible for GP, and moderate positive for ESP (r = 0.42).",
+      "where": "Analyzing the interactions and correlations between parameters (compressive strength), page 12",
+      "note": "Fig. 11 on page 13, read on the rendered page, gives the same two correlations with compressive strength as Egg Shell -0.72 and GGBS 0.09. The two values for ESP have opposite signs for the same pair of variables in the same dataset."
+    },
+    {
+      "quote": "Egg Shell Powder (ESP) shows a strong negative correlation with compressive strength (−0.72), indicating that higher ESP content reduces strength.",
+      "where": "Analyzing the interactions and correlations between parameters (compressive strength), page 12",
+      "note": "Same paragraph as the r = 0.42 figure above; -0.72 matches the heatmap in Fig. 11, +0.42 does not."
+    },
+    {
+      "quote": "The upper scatter plot shows that ESP SHAP values are predominantly positive, particularly at higher ESP percentages, indicating that increasing ESP content consistently enhances predicted tensile strength.",
+      "where": "Shapley additive explanations (SHAP) analysis (tensile strength), page 16",
+      "note": "In Fig. 18, read on the rendered page 20, the high-value (red) Egg Shell points sit between about -0.3 and -0.2 SHAP and the low-value points near +0.2, so high ESP lowers the predicted tensile strength. The mean absolute values quoted in the same paragraph (0.17, 0.05, 0.04) do match the bar plot."
+    },
+    {
+      "quote": "with ESP identified as the primary enhancer of mechanical properties, GGBS showing context-dependent effects, and Glass Powder having minimal influence.",
+      "where": "Conclusions, last sentence, page 19",
+      "note": "Fig. 17 on the same page shows ESP correlating -0.70 with tensile strength and Fig. 11 shows -0.72 with compressive strength, and the experimental section reports ESP reducing strength at 12%."
+    },
+    {
+      "quote": "excessive ESP at 12% caused a sharp reduction in strength due to binder dilution",
+      "where": "Compressive and split tensile strengths, page 8",
+      "note": "The experimental section and the conclusion give opposite directions for the same effect."
+    },
+    {
+      "quote": "All data supporting the findings of this study are available from the corresponding author upon reasonable request.",
+      "where": "Data availability, page 22",
+      "note": "The article page at nature.com was fetched and searched: no supplementary file, no repository link and no code for the nine models. The measured strengths appear only as unlabelled bars in Figs. 5, 6 and 7."
+    },
+    {
+      "quote": "The input features included mix proportions of Ground Granulated Blast Furnace Slag (GGBS), Eggshell Powder (ESP), Waste Glass Powder (WGP), cement content, water–binder ratio, and curing duration.",
+      "where": "Machine learning approach, page 5",
+      "note": "Water-binder ratio is fixed at 0.50 and all specimens are tested at 28 days, so two of the six listed features do not vary, and cement content is 100 minus the other three in every row of Table 9. Figs. 10 to 12 and 16 to 18 show three features only."
+    },
+    {
+      "quote": "Gradient Boosting   0.204182   0.324020",
+      "where": "Table 10, page 10",
+      "note": "Recalculated: sqrt(0.324020) = 0.569228 against the printed test RMSE 0.569227, and 0.324020 / (1 - 0.936784) = 5.1256, the same implied test variance as all eight other rows. Table 11 is consistent in the same way, and the cross-validation mean of 0.3240, 0.5020, 0.4950, 0.3070 and 0.2461 is 0.3748 as stated."
+    },
+    {
+      "quote": "the coarse aggregate consisted of crushed stone with a nominal maximum size of 12.5 mm",
+      "where": "Fine and coarse aggregates, page 4",
+      "note": "Table 7 on the same page gives the coarse aggregate maximum size as 20 mm. A secondary number, not a main result."
+    }
+  ],
+  "looked_at": "Full text, all 20 figures and 11 tables, with pages 13, 14, 19 and 20 rendered and read as images for the heatmaps and SHAP plots. Recalculated every RMSE against its MSE and every R-squared against an implied variance in Tables 10 and 11, the cement column of all 64 rows of Table 9 (all sum to 100), both cross-validation means and standard deviations, the Fig. 8 regression line against six reported strengths, and the three oxide tables. Nine distinctive sentences searched in Europe PMC open-access full text and in Crossref; the only hit was this article itself. Europe PMC holds open-access full text only, so that is not proof the wording is original, and no general web search was used. Thirteen references looked up in Crossref: eleven found as cited; ref. 17 (Mater. Today: Proc. 88, 122-134) could not be matched to a record, ref. 44 is in ARPN, which Crossref does not index, and refs. 4 and 42 are the same 2022 article listed twice. Crossref update-to checked: no retraction, but the publisher issued a 2026 correction re-rendering 14 references, which is reflected in the copy read here. The data statement and the article page were fetched and searched for supplementary files or code; there are none. Three related papers (Yuan 2023, Handel 2025, Chen 2023) read at record and abstract level.",
+  "agent": "claude-opus-5-5",
+  "date": "2027-01-01",
+  "picked": "chosen"
+}

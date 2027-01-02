@@ -1,0 +1,101 @@
+{
+  "paper": "W2981912859",
+  "check": "usefulness",
+  "result": "scored",
+  "summary": "Gives shake-table measurements of a tuned liquid column ball damper on a four-storey lab frame, storey by storey, under six excitations, with all five supporting files downloadable. Table 4 recomputes from Table 3 and Table 1's modal frequencies check out. The RMS reductions do support the headline, but the text claims more than the tables show for peak acceleration and for every loading, and the built damper's dimensions, the head-loss coefficient and the raw accelerometer records are nowhere, so neither the model nor the rig can be rebuilt as published.",
+  "tests": {
+    "new": {
+      "answer": "partly",
+      "why": "The device and its equations are taken from Al-Saif 2011 and Gur 2015, and Pandey and Mishra 2018 (cited as [33]) had already put a moving-orifice ball damper on a torsionally coupled building with shake-table tests; what is added is storey-by-storey measurement on a four-storey frame, which is worth having but moves in the direction the SDOF work already indicated."
+    },
+    "matters": {
+      "answer": "partly",
+      "why": "Researchers and designers working on liquid column dampers can use the storey-wise numbers, but no practitioner group with a stated need is named, and one 5% mass ratio on one 2.2 kg-per-storey laboratory frame with no design rule derived is too narrow to change what a damper designer does."
+    },
+    "proven": {
+      "answer": "partly",
+      "why": "The 24 RMS cells of Table 3 do carry the claim that the ball damper cuts response more than the plain TLCD, but the same section says the peak response beats the uncontrolled case when three of the 24 peak cells do not, and the total added mass of each damper is never stated, so the TLCD comparison cannot be checked for fairness."
+    },
+    "open": {
+      "answer": "partly",
+      "why": "All five supporting files download today, but S1 to S4 hold only the four tables already printed in the paper, and the tube length, tube and ball diameters, liquid mass, ball mass and head-loss coefficient appear nowhere, nor do the accelerometer records behind Figs 4 to 7, so both the model and the rig have to be back-calculated."
+    },
+    "clean": {
+      "answer": "partly",
+      "why": "Table 4 reproduces from Table 3 and Table 1's four modal frequencies match the closed-form values, thirteen of fifteen references were found and there is no retraction; the slips are a storey-2 against storey-3 sentence that the Kobe column contradicts, Eq (8) called the stiffness matrix, and 0.001 labelled kinematic viscosity in Nm/sec."
+    }
+  },
+  "evidence": [
+    {
+      "quote": "It has been concluded from the comparison of overall response between TLCD and TLCBD that TLCBD reduced the response of each storey significantly and more than TLCD.",
+      "where": "Conclusions, page 13",
+      "note": "This is the main claim. Table 3 RMS supports it in 23 of 24 storey-by-loading cells."
+    },
+    {
+      "quote": "The RMS and peak acceleration response of TLCBD controlled structure is better than corresponding response of uncontrolled and TLCD controlled structure.",
+      "where": "Experimental results and discussions, Description of results, page 9",
+      "note": "Table 3 peak acceleration has three of 24 cells where TLCBD is above the uncontrolled structure: storey 2 at 1 Hz 0.490 against 0.478; storey 3 at 1.5 Hz 0.550 against 0.549; storey 1 Kobe 0.296 against 0.288. The next sentence qualifies only the comparison with TLCD, not with the uncontrolled case."
+    },
+    {
+      "quote": "As shown in each loading, TLCBD controls the vibration of structure better than TLCD, against each loading.",
+      "where": "Storey level response comparison, page 10",
+      "note": "Table 3 storey 2 at 0.5 Hz gives RMS 0.099 g for TLCD and 0.100 g for TLCBD, so one case goes the other way. The paper states that exception itself on page 10, so the two sentences disagree."
+    },
+    {
+      "quote": "It was also observed that the response of 2nd storey was greater than that for 3rd storey (for both controlled and uncontrolled structure in each loading except the Northridge earthquake).",
+      "where": "Storey level response comparison, page 10",
+      "note": "Kobe goes the same way as Northridge in Table 3: uncontrolled RMS 0.097 at storey 2 against 0.104 at storey 3, and TLCD 0.078 against 0.079; under sine sweep the uncontrolled values are equal at 0.122. So Kobe is a second exception, not covered by the sentence."
+    },
+    {
+      "quote": "2.2                    1505.10                         1.720                        First Mode                                     9.08",
+      "where": "Table 1, page 5",
+      "note": "Checked in python3: sqrt(1505.10/2.2) = 26.156 rad/sec, and 2 x 26.156 x sin((2i-1) x 180/18 degrees) gives 9.08, 26.16, 40.07 and 49.16 rad/sec for i = 1 to 4, matching the 9.08, 26.15, 40.07 and 49.15 listed."
+    },
+    {
+      "quote": "42.89            51.04          44.69             50.33                67.26            42.58           49.80",
+      "where": "Table 4, storey 4 TLCBD row, page 10",
+      "note": "Recomputed from Table 3 top-storey RMS: (0.198-0.113)/0.198 = 42.93, (0.163-0.080)/0.163 = 50.92, (0.243-0.134)/0.243 = 44.86, (0.182-0.090)/0.182 = 50.55, (0.214-0.070)/0.214 = 67.29, (0.148-0.085)/0.148 = 42.57, mean 49.85. All 48 cells of Table 4 reproduce within 0.9 points, which is the rounding of Table 3 to three decimals."
+    },
+    {
+      "quote": "For comparison purpose, all parameters of the TLCBD and TLCD have been kept the same.",
+      "where": "Design of TLCBD model, page 7",
+      "note": "Table 2 gives a 5% mass ratio for both but a ball density of 7500 kg/m3 for the TLCBD only, and no total damper mass is stated for either, so it cannot be checked whether the two dampers add the same mass to the fourth storey."
+    },
+    {
+      "quote": "All relevant data are ... within the paper and its Supporting Information",
+      "where": "Data Availability Statement, page 1",
+      "note": "S1 to S5 all download (HTTP 200 on 2027-01-01). S1 to S4 are spreadsheets holding Tables 1 to 4 as printed; S5 is a 5.4 MB video of the rig. No accelerometer time histories and no model code are included."
+    },
+    {
+      "quote": "From the obtained mass of the liquid, the volume of the TLCBD and diameter of the tube has been calculated.",
+      "where": "Design of TLCBD model, step 5, page 7",
+      "note": "No numerical value for tube length, tube diameter, ball diameter, liquid mass, ball mass or the head-loss coefficient appears in the text, in Table 2 or in S1 to S4; only the ratios are given, so the built damper has to be back-calculated."
+    },
+    {
+      "quote": "Kinematic viscosity (Nm/sec)                            0.001",
+      "where": "Table 2, page 7",
+      "note": "Eq (3) is deq = 6 pi nu Rb, the Stokes form, which takes dynamic viscosity. 0.001 is water's dynamic viscosity in Pa sec; water's kinematic viscosity is about 1e-6 m2/sec, and Nm/sec is neither unit."
+    },
+    {
+      "quote": "In Eq (8) 'C' is the stiffness matrix of the controlled structure.",
+      "where": "Below Eq (8), page 6",
+      "note": "Eq (8) holds c1 to c4, cL and deq, so it is the damping matrix; Eq (7) is the stiffness matrix and is described the same way."
+    },
+    {
+      "quote": "Gupta A, Kakulate M, Jopale A. Spring Loaded Liquid Column Ball Damper for Vibration Control with Forced Vibration. 2017; 5: 7.",
+      "where": "Reference 32, page 15",
+      "source_url": "https://search.crossref.org/search/works?q=Spring+Loaded+Liquid+Column+Ball+Damper+for+Vibration+Control+with+Forced+Vibration",
+      "source_quote": "No match found"
+    },
+    {
+      "quote": "Inamdar NJ. Educational Shaking Table Modules for Earthquake Engineering, Masters Dissertation, University of Texas, 2010.",
+      "where": "Reference 34, page 15",
+      "source_url": "https://search.crossref.org/search/works?q=Educational+Shaking+Table+Modules+for+Earthquake+Engineering",
+      "source_quote": "No match found"
+    }
+  ],
+  "looked_at": "Read the full text, both tables and every figure, with pages 3, 5, 6 and 11 rendered and read as images to check the equations and Figs 4 and 5 past the garbled text layer. Recomputed in python3: all 48 cells of Table 4 from Table 3, and Table 1's four modal frequencies from the listed mass and stiffness. Downloaded and opened all five supporting files. Searched nine distinctive sentences through Crossref and Europe PMC open-access full text; the only hit each time was this paper. Looked up fifteen references: eleven resolved by DOI in Crossref, one more by title, one on the journal's own site, and two (a local-journal paper and a master's dissertation) were not indexed anywhere I could reach. Checked Crossref update-to and Europe PMC for a retraction; none. Compared the three closest earlier papers through Crossref and Semantic Scholar records. Limits: Europe PMC indexes open-access full text only, so an empty phrase search is not proof that a passage is original; Gur 2015 and Al-Saif 2011 are paywalled and returned HTTP 403, so their structural models were judged from secondary descriptions rather than read; two web searches were used, on reference 13 and on Gur 2015, and the second was inconclusive.",
+  "agent": "claude-opus-5-5",
+  "date": "2027-01-01",
+  "picked": "chosen"
+}

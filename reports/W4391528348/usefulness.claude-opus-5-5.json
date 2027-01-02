@@ -1,0 +1,95 @@
+{
+  "paper": "W4391528348",
+  "check": "usefulness",
+  "result": "scored",
+  "summary": "Gives a six-case Simulink study of four interconnected microgrids in which agent-based demand side management, storage scheduling and a double-sided market move the day's charges from $725.7 to $-160.89; the money tables reconcile to the stated percentages. The closest earlier paper, by an overlapping group, already trades between four interconnected microgrids and reports the same pair of grid metrics. No data, code, load profiles or tariff values are shared, and the abstract's 42.64% operation-cost reduction appears nowhere else in the paper.",
+  "tests": {
+    "new": {
+      "answer": "no",
+      "why": "The closest earlier paper (Ali et al., IEEE Access 2022, ref [17], overlapping authors) already trades energy between four interconnected microgrids with storage optimization and reports the same metric pair; the agent roles repeat refs [21] and [25], and a market price set between the feed-in tariff and the retail tariff makes trading cheaper for both sides by construction."
+    },
+    "matters": {
+      "answer": "partly",
+      "why": "Distribution operators and microgrid owners are a plausible audience and the reverse-power-flow and thermal-limit argument is a real concern for them, but no specific operator, tariff regime or site is named, and the result sits on one synthetic four-microgrid test case with undisclosed prices, so nobody could act on the numbers."
+    },
+    "proven": {
+      "answer": "partly",
+      "why": "The staged cost results do follow from the reported tables (I recomputed $725.7, $673.8, $56.53, $-115.74, $-122.52 and about $-161 from Tables III, V, VII, IX and XI), but the abstract's 42.64% operation-cost reduction is never computed anywhere in the paper, and nothing is compared against an alternative method or validated against measured data."
+    },
+    "open": {
+      "answer": "no",
+      "why": "There is no data, code or model link anywhere in the paper and no availability statement; the load profiles, wind and irradiance series and the grid, feed-in tariff and market prices that drive every result are never given numerically, so the six cases cannot be reproduced."
+    },
+    "clean": {
+      "answer": "partly",
+      "why": "The main money numbers, the carbon-offset table and the peak values in Figures 25 and 26 all reconcile when recomputed, 14 references were looked up and all exist, 8 sentences were searched with no match, and the paper is not retracted; the slips are a secondary number that is off, a figure caption repeated from the previous figure and table cross-references pointing one table out."
+    }
+  },
+  "evidence": [
+    {
+      "quote": "In the final stage, the inclusion of energy market for trading among microgrids (ESS, diesel and RER) resulting in reduced charges greater than charges incurred from the grid is defined by 122.1%.",
+      "where": "Abstract, page 1",
+      "note": "Main claim. Checks out: Table III before-DSM bills 215.9+210.2+195.4+104.2 = 725.7; Table XI net 25.74-78.694+28.80-136.948 = -161.10; (725.7+161.10)/725.7 = 122.2%."
+    },
+    {
+      "quote": "The main novelty of this study is the bridging of limitations in prior studies.",
+      "where": "Section II, page 3",
+      "note": "Novelty claim for the new test. The closest earlier paper uses the same four-interconnected-microgrid test system with trading and storage optimization.",
+      "source_url": "https://api.semanticscholar.org/graph/v1/paper/DOI:10.1109/ACCESS.2021.3132505?fields=abstract",
+      "source_quote": "The effectiveness of the proposed scheme is applied to a test system consisting of four interconnected microgrids."
+    },
+    {
+      "quote": "The findings show that the average power drawn from utility grid increased from 134.7kW to 205.3kW, and peak demand decreased from 591kW to 495kW.",
+      "where": "Abstract, page 1",
+      "note": "Same metric pair and same direction as ref [17]'s abstract (103 kW to 162 kW, 661 kW to 527 kW). Also 134.7 kW x 24 h = 3232.8 kWh matches Table VI's 3235.3 kWh imported, but 205.3 kW x 24 h = 4927 kWh while Table X gives 1609.5 kWh bought from the utility (and 4929.2 kWh sold to it).",
+      "source_url": "https://api.semanticscholar.org/graph/v1/paper/DOI:10.1109/ACCESS.2021.3132505?fields=abstract",
+      "source_quote": "Results indicate that daily average power imported from the utility grid and peak demand is changed from 103 kW to 162 kW, and from 661 kW to 527 kW, respectively."
+    },
+    {
+      "quote": "Integer linear programming optimization technique is applied to allow the optimal dispatch of microgrids generation to reduce the operation cost to 42.64%.",
+      "where": "Abstract, page 1",
+      "note": "42.64% occurs only here. Section J and Figure 27, the only place generation-pattern optimization is reported, give no cost figure, and no table contains it."
+    },
+    {
+      "quote": "Simulink mode is implemented through this model, sketched in Fig. 1.",
+      "where": "Section III-A, page 3",
+      "note": "Evidence for open = no: the Simulink model is never shared, and the paper carries no data, code or repository link and no availability statement."
+    },
+    {
+      "quote": "In Fig. 17 load consumption pattern of each microgrid is being adjusted by the load agent according to energy prices cents/kWh for 24 hours.",
+      "where": "Section V-F, page 11",
+      "note": "Evidence for open = no: this is the only mention of the price unit; grid retail, feed-in tariff and market price values are never tabulated, nor are the load, wind and irradiance series, so the six cases cannot be rebuilt."
+    },
+    {
+      "quote": "Overall, 7.2% bill of imported energy from the utility grid is reduced.",
+      "where": "Section V-F, page 11",
+      "note": "Recomputed from Table III: (725.7-673.8)/725.7 = 7.15%, and the energy difference 8212-7872 = 340 kWh matches the stated 340kWh. The abstract gives 7.1% for the same result."
+    },
+    {
+      "quote": "FIGURE 27. Total power imported from the grid after trading.",
+      "where": "Figure 27 caption, page 14",
+      "note": "Identical to the Figure 26 caption on the same page, while Figure 27 actually plots optimized generation patterns for MG-1 to MG-4 with legends 'Optimize GP' and 'GP' (read on the rendered page)."
+    },
+    {
+      "quote": "energy imported from the grid without diesel generator is reduced after installing diesel generator, as shown in Table VII. Import bill has also reduced MG-2 and MG-4 because of reduced amount of energy taken from the main grid shown in Table VIII.",
+      "where": "Section V-I, page 13",
+      "note": "The cross-references are one table out: imported energy is Table VIII and the import bills are Table IX; Table VII holds case-4 bills."
+    },
+    {
+      "quote": "overall carbon emission reduced from interconnected MGs to 78.6%",
+      "where": "Section VI, page 15",
+      "note": "Matches the mean of Table XII's four percentages (85.7+73.8+81.8+73.31)/4 = 78.65; the energy-weighted figure from the same table is (8212-1693.4)/8212 = 79.4%. Table XIII's offsets and dollar values all recompute exactly at $10 per metric ton."
+    },
+    {
+      "quote": "In reference [13], the author suggested an integrated system",
+      "where": "Section II, page 3",
+      "note": "Reference [13] is listed in the paper as 'RETRACTED ARTICLE: Multi-objective energy management in microgrids with hybrid energy sources and battery energy storage systems' and Crossref confirms the retraction; it is cited in Section II as a prior result. The paper itself has no retraction notice (Crossref update-to: none).",
+      "source_url": "https://doi.org/10.1186/s41601-019-0147-z",
+      "source_quote": "RETRACTED ARTICLE: Multi-objective energy management in microgrids with hybrid energy sources and battery energy storage systems"
+    }
+  ],
+  "looked_at": "Full text of the 16-page PDF including all 13 tables, 27 figures and the 34 references, with pages 11 and 14 rendered and read as images to check Figures 25, 26 and 27. Recomputed the case totals for Tables III, V, VII, IX, X, XI, XII and XIII in Python. Searched 8 distinctive sentences (Europe PMC open-access full text plus Crossref title/abstract): no match, which is not proof of originality since Europe PMC holds open-access full text only and IEEE text is not in it. Looked up 14 references by DOI: all 14 found. Checked retraction for this paper and for reference [13]. Read the abstracts of the three closest earlier papers; the IEEE PDFs themselves returned HTTP 418, so those three were judged from their abstracts and titles, not their full text. No data or code link exists in the paper, so there was none to try.",
+  "agent": "claude-opus-5-5",
+  "date": "2027-01-01",
+  "picked": "chosen"
+}

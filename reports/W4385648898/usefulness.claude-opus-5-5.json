@@ -1,0 +1,83 @@
+{
+  "paper": "W4385648898",
+  "check": "usefulness",
+  "result": "scored",
+  "summary": "Gives a fully written-out model and a validated numerical solution for a Casson blood-CNT nanofluid on a curved stretching sheet: governing ODEs, a thermophysical table, and skin-friction and Nusselt values that match three earlier studies at zero volume fraction. Missing: the setup is the curved-sheet CNT study it borrows its equations from with a Casson parameter added, every trend is reported as expected, the Prandtl number is listed as studied but never shown, the curvature value behind Table 2 and the figures is never stated, and no data or code is shared.",
+  "tests": {
+    "new": {
+      "answer": "no",
+      "why": "Saba et al. 2018 (Appl. Sci. 8, 395) had already solved CNT nanofluid flow on a curved stretching sheet with internal heat generation and radiation, and this paper states that it takes its equations from it; Casson flow on a curved sheet is in ref 44 and in Amjad et al. 2020. What is swapped in is the Casson parameter and blood for water, and every trend is reported as expected."
+    },
+    "matters": {
+      "answer": "partly",
+      "why": "Tables 2 to 4 give benchmark values that other modellers of curved-sheet nanofluid flow can check a solver against, and this line of work is built on. But the only audience named is healthcare and engineering industry in general, nothing physiological is computed from the blood base fluid beyond fixing the Prandtl number, and the paper does not show anyone who would act differently."
+    },
+    "proven": {
+      "answer": "partly",
+      "why": "The trend claims rest on a solution checked against three earlier studies, and I reproduced Table 4 within 0.6% and Table 2's skin friction at a curvature near 4 by re-solving Eq. (19), so the evidence carries them. But Section 3 lists the Prandtl number among the parameters investigated and nothing reports it, and no figure states the values used."
+    },
+    "open": {
+      "answer": "partly",
+      "why": "No data or code is offered, only a statement that data will be made available on request, and the paper contains no link to try. The governing ODEs, boundary conditions, thermophysical properties and validation values are all printed, so the work can be rebuilt with effort, but the dimensionless radius of curvature used for Table 2 and the figures is never given and had to be fitted."
+    },
+    "clean": {
+      "answer": "partly",
+      "why": "Table 3's relative errors all recompute exactly and my own solution of Eq. (19) agrees with Table 4 within 0.6%, but the reason given for the SWCNT and MWCNT velocity ordering contradicts Table 1's densities, the Prandtl number is announced as studied and never reported, and three in-text citations name a study other than the one listed. Eleven references looked up, ten found; no retraction."
+    }
+  },
+  "evidence": [
+    {
+      "quote": "According to the exploration of literature in depth, a combination of such effects never explored earlier.",
+      "where": "Section 1, Introduction, last paragraph",
+      "note": "This is the whole case made for novelty. The closest earlier paper, cited here as ref 34, already has the curved stretching sheet, SWCNTs and MWCNTs, internal heat generation and thermal radiation; the additions are the Casson parameter and blood in place of water.",
+      "source_url": "https://doi.org/10.3390/app8030395",
+      "source_quote": "We have investigated a two-dimensional radiative flow of a boundary layer nature. The fluid under consideration is carbon nanotube (CNT)-based nanofluid and it flows over a curved surface. The heat transfer through the flow is analyzed under the influence of internal heat generation. Water (base fluid) along with single or multi-walled carbon nanotubes is taken to compose the nanofluid."
+    },
+    {
+      "quote": "Under boundary layer approximation, the equations governing the flow [34], [40] are stated as:",
+      "where": "Section 2, Mathematical analysis",
+      "note": "The model is credited to refs 34 and 40. Eq. (19) is the curved-sheet momentum equation of that line of work with the Casson factor (1+1/betac) on the viscous terms; I re-derived Eq. (16) from Eqs. (4), (9), (10) and (13) and it comes out as printed."
+    },
+    {
+      "quote": "Moreover it has been recorded that SWCNTs have slightly less velocity as compared to MWCNTs due to greater density values of MWCNTs. These larger density values enhanced resistance within fluid. Therefore, the velocity for SWCNTs is lower as compared to MWCNTs.",
+      "where": "Section 3, discussion of Fig. 3, page 5",
+      "note": "Table 1 gives 2600 kg m-3 for SWCNTs and 1600 for MWCNTs, so the MWCNTs are the lighter ones, and the sentence also gives the heavier particle the higher velocity. The numbers themselves fit the table: with rho_f = 1053 these densities give Delta1 = 0.9 + 0.1*2600/1053 = 1.1469 for SWCNTs and 1.0520 for MWCNTs, and re-solving Eq. (19) at phi = 0.1, betac = 1, curvature 4 gives Re^0.5 Cf = -2.338 for SWCNTs against -2.279 for MWCNTs, the same ordering as Table 2. The study this passage follows states it the other way round.",
+      "source_url": "https://doi.org/10.3390/app8030395",
+      "source_quote": "Besides, it has been observed that the SWCNTs have a slightly lower velocity than MWCNTs, which is due to the higher density values for SWCNTs with which the resistance within the fluid increases and consequently the dimensionless horizontal velocity component, i.e., f ′ ( ζ ) , for SWCNTs decreases."
+    },
+    {
+      "quote": "SWCNTs 2600 425 6600 MWCNTs 1600 796 3300",
+      "where": "Table 1, densities in kg m-3",
+      "note": "Read from Table 1 in the PMC XML. These are the values that the Fig. 3 passage above contradicts. They are self-consistent elsewhere: from Table 1 the base-fluid thermal diffusivity is 0.492/(1053*3594) = 1.300e-7 m2/s, so the stated Prandtl number of 21 implies a blood viscosity of 1053*21*1.300e-7 = 2.9e-3 kg/ms, which is the usual value."
+    },
+    {
+      "quote": "this portion is compiled to investigate the actions of numerous effectual parameters including dimensionless radius of curvature (κ), Casson parameter ... and Prandtl number",
+      "where": "Section 3, first paragraph",
+      "note": "No figure or table reports the Prandtl number. Figs. 2 to 11 cover curvature, volume fraction, Casson parameter, heat generation and radiation, and Table 2 varies volume fraction, Casson parameter, heat generation and radiation only; the Prandtl number is fixed at 21 in the text. The Casson parameter is also never shown acting on temperature."
+    },
+    {
+      "quote": "1.15764 1.15763 1.15763 0.000864%",
+      "where": "Table 3, first row, comparison with Nagaraja et al. [44]",
+      "note": "All four error entries recompute exactly: |1.15764-1.15763|/1.15764 = 8.64e-6 = 0.000864%, 0% at 1.07349, |1.02352-1.02353|/1.02352 = 9.77e-6 = 0.000977%, |1.01407-1.01405|/1.01407 = 1.972e-5 = 0.001972%. Solving Eq. (19) myself at phi = 0 (Runge-Kutta 4 with two-parameter shooting, far field at 20) gives -Re^0.5 Cf = 1.1514, 1.0715 and 1.0137 for curvature 5, 10 and 50 against the 1.15763, 1.07349 and 1.01405 of Table 4, a difference of at most 0.6% that tracks how far out the far-field conditions are imposed."
+    },
+    {
+      "quote": "A formal study on carbon nanotubes together with electricity and magnetism effects was conducted by Maxwell [14].",
+      "where": "Section 1, Introduction, second paragraph",
+      "note": "Reference 14 is Maxwell, A Treatise on Electricity and Magnetism, 3rd ed., 1904, a book that predates carbon nanotubes; it is the source of the effective-property model, not a study of nanotubes. Two more in-text names do not match the list: Samad et al. [9] is listed as Arulmozhi et al., and Samad et al. [29] as Dharmaiah et al., though in both cases the described content matches the listed paper."
+    },
+    {
+      "quote": "Data will be made available on request.",
+      "where": "Data availability statement",
+      "note": "The paper carries no data, code or supplementary link to try; the only addresses in it are the DOI and the licence. The PMC copy of the full text opens, the publisher PDF link did not."
+    },
+    {
+      "quote": "Numerous parameters appearing in governing equations, exert influence on focused physical quantities. Graphs have been engaged to capture these variations for both SWCNTs and MWCNTs. Likewise, numeric charts have been displayed to investigate impressions on skin friction coefficient and Nusselt number for distinct parameters.",
+      "where": "Abstract",
+      "note": "This is the size of the claim, and it is matched by what is delivered: the abstract promises graphs and tables of trends and makes no claim about blood or biomedical use that the calculation does not cover."
+    }
+  ],
+  "looked_at": "Full text from the PMC JATS copy (the publisher PDF link was blocked), all four tables, all eleven figure captions and all 44 references. Eight distinctive sentences searched in Europe PMC open-access full text and Crossref: the only hits were this paper. Eleven references looked up in Crossref, ten found, one (Int. J. Ind. Math. 2015) not indexed there. Retraction check on the DOI: none. The closest earlier paper, Saba et al. 2018, read in full at MDPI, and Nadeem et al. 2018 and Amjad et al. 2020 checked as well. Eq. (16) re-derived by hand, and Eq. (19) re-solved in Python with Runge-Kutta 4 and two-parameter shooting to test Tables 2, 3 and 4. No data or code link exists to try. Not checked: the figure images, which neither PMC nor Europe PMC would serve, so figure trends were compared only against the captions and the text; WebSearch was not used at all.",
+  "agent": "claude-opus-5-5",
+  "date": "2027-01-01",
+  "picked": "chosen"
+}
