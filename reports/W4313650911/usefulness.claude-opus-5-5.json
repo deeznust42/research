@@ -1,0 +1,105 @@
+{
+  "paper": "W4313650911",
+  "check": "usefulness",
+  "result": "scored",
+  "summary": "Gives an openly downloadable dataset: the supplementary workbook holds all 184 orange spectra with reference Brix, TA, Brix:TA, BrimA and a taste label, plus a usable rule that statistically dissimilar cultivars should not be pooled. The method is the authors' own melon study with orange swapped in. The abstract's four correlation coefficients are taken from two different models, the claim that direct classification beats index estimation is never tested head to head, and several reported counts disagree with the deposited data.",
+  "tests": {
+    "new": {
+      "answer": "partly",
+      "why": "Adds a little the closest papers lack: orange-specific short-wave NIR sweetness classification and the rule that Succari cannot be pooled with Blood red and Mosambi. But it is the authors' own melon study (ref 35) with orange swapped in, after Cortes 2017 on nectarine taste and Ncama 2017 on Valencia orange sweetness, and direct-beats-indirect was already the melon result."
+    },
+    "matters": {
+      "answer": "yes",
+      "why": "It names a real group and shows the need: Pakistani citrus packhouses, which the paper says still grade by sample tasting with 0.46 million tons exported in 2020, and the postharvest NIR field, where refs 7 and 23 state that cultivar- and region-specific models are essential. The deposited spectra and the no-pooling rule are directly usable by that field."
+    },
+    "proven": {
+      "answer": "partly",
+      "why": "The 81.03% three-class accuracy is reported consistently, but the abstract's four correlation coefficients are the best value taken from each of two different models, and the comparative claim is never tested head to head: no classification accuracy is reported for the indirect route, unlike the melon paper, and 81% sits near this dataset's 70% majority-class rate."
+    },
+    "open": {
+      "answer": "yes",
+      "why": "The supplementary workbook downloads today and holds the whole dataset: 184 rows, each with variety, reference Brix, TA, Brix:TA, BrimA, a taste label and the spectrum from 285 to 1200 nm. Tables 3, 4 and 5 were reproduced from it. Only the analysis code and the calibration/prediction split are missing."
+    },
+    "clean": {
+      "answer": "partly",
+      "why": "Nine sentences searched and fourteen references looked up with no matching text, no missing reference and no retraction, but several counts disagree with the paper's own deposited data: the statistics are computed on 181 of the 184 samples, three per-cultivar class counts are off by one, and the classification accuracies are exact fractions of 58 and 39 rather than the stated 56 and 40."
+    }
+  },
+  "evidence": [
+    {
+      "quote": "A direct classification approach is more suitable for a machine-learning-based orange sweetness classification using NIR spectroscopy than the estimation of quality indices.",
+      "where": "Abstract, page 1",
+      "note": "The main claim. It is comparative, but only the direct route is ever scored as a classifier; the indirect route is reported as regression correlation coefficients, not as classification accuracy."
+    },
+    {
+      "quote": "partial least squares regression models were developed for Brix, TA, Brix: TA, and BrimA estimation with a correlation coefficient of 0.57, 0.73, 0.66, and 0.55, respectively, on independent test data",
+      "where": "Abstract, page 1",
+      "note": "No single model gives these four. Table 6 (dataset1) gives RP 0.57, 0.25, 0.39, 0.55 and Table 7 (dataset2) gives 0.43, 0.73, 0.66, 0.29, so the abstract takes 0.57 and 0.55 from one model and 0.73 and 0.66 from the other. The conclusion says the best fit comes from different datasets; the abstract does not."
+    },
+    {
+      "quote": "For dataset1, ensemble classifier achieved 81.03% accuracy for 3 class classification of independent test data. For dataset2, SVM and KNN both achieved 79.49% accuracy for 3 class classification of independent test data.",
+      "where": "Results, Direct classification results, page 8",
+      "note": "81.03% is 47/58 and 79.49% is 31/39. All five values in Table 8 are exact multiples of 1/58 (42, 35, 35, 42, 47) and all five in Table 9 of 1/39. On the stated 56-spectra test set the nearest values are 45/56 = 80.36% and 46/56 = 82.14%; on 40 they are 31/40 = 77.5% and 32/40 = 80.0%."
+    },
+    {
+      "quote": "Sixty-four samples were used for model calibration, with each fruit scanned on two sides for Brix and TA to give 128 spectra. Twenty-eight samples (total 56 spectra) were used for model validation (see Table 1 for details).",
+      "where": "Materials and methods, Fruit samples, page 2",
+      "note": "Pairs with the accuracies above: the declared test set is 56 spectra for dataset1 and Table 4 declares 40 for dataset2, while the accuracies are fractions of 58 and 39. For dataset2, 90 calibration plus 39 test equals 129, one fewer than the 130 Table 4 states."
+    },
+    {
+      "quote": "Input data for both the methods i.e. direct and indirect classification was same (600–1050 nm wavelength values pre-processed with 11-point SG second derivative using Unscrambler software).",
+      "where": "Materials and methods, Chemometric analysis, page 4",
+      "note": "Despite this, no sweet/mix/acidic accuracy is ever computed for the indirect route, so the two methods are compared across different measures (an accuracy against regression correlation coefficients). The authors' melon paper did report the indirect accuracy, 55.45%."
+    },
+    {
+      "quote": "From 184 samples (92 oranges, 2 samples each), 129 samples belonged to sweet class, 48 belonged to mix class and 7 belonged to acidic class.",
+      "where": "Results, Dataset statistics, page 5",
+      "note": "Counting the taste column of the paper's own supplementary workbook gives 128 sweet, 49 mix and 7 acidic.",
+      "source_url": "https://static-content.springer.com/esm/art%3A10.1038%2Fs41598-022-27297-2/MediaObjects/41598_2022_27297_MOESM1_ESM.xlsx",
+      "source_quote": "Filename\tvariety \tReference Brix\tReference TA\tReference Brix:TA\tReference BrimA\tTaste"
+    },
+    {
+      "quote": "Amongst 64 samples of Mosambi, 46 belonged to the sweet class and 17 belonged to the mixed class.",
+      "where": "Observations and discussion, page 8",
+      "note": "46 + 17 = 63, not 64. The supplementary workbook has 64 Mosambi rows: 47 sweet and 17 mix."
+    },
+    {
+      "quote": "Amongst 54 samples of Succari, 47 belonged to the sweet class and only 5 belonged to the mixed class.",
+      "where": "Observations and discussion, page 8",
+      "note": "47 + 5 = 52, not 54. The supplementary workbook has 54 Succari rows: 48 sweet and 6 mix. With Blood red's 33 + 26 + 7 = 66, which is right, the three cultivar breakdowns add to 181 rather than 184."
+    },
+    {
+      "quote": "Mosambi     32         9–13.4      0.4–1.12    9.82–24.69    8.51–12.73   10.98   0.68     16.9          10.31      1.22     0.19      3.57     1.12",
+      "where": "Table 3, page 4",
+      "note": "Recomputed from the supplementary workbook in Python: these figures match only if three rows are left out (Mosambi ORANGE-LAB_95_1 with TA 0.06 and Brix:TA 168.33, Succari ORANGE-LAB_168_1 at 83.33 and ORANGE-LAB_158_1 at 90.0). With those three dropped, n = 63 gives TA 0.40-1.12, Brix:TA 9.82-24.69, mean 16.90, S.D. 3.58; with all 64 rows the range runs to 168.33 and the S.D. is 19.26. All 24 correlation coefficients in Table 5 likewise reproduce only at n = 181. No exclusion is mentioned anywhere in the paper."
+    },
+    {
+      "quote": "The data that support the findings of this study and/or analyzed during the current study available from the corresponding author on reasonable request.",
+      "where": "Data availability, page 10",
+      "note": "This understates what is already public: Supplementary information S1 is an .xlsx of 184 rows carrying variety, reference Brix, TA, Brix:TA, BrimA, the taste label and the spectrum on a 3 nm grid from 285 to 1200 nm (non-zero between 372 and 1143 nm). It downloaded in one request and the paper's own tables were recomputed from it.",
+      "source_url": "https://static-content.springer.com/esm/art%3A10.1038%2Fs41598-022-27297-2/MediaObjects/41598_2022_27297_MOESM1_ESM.xlsx",
+      "source_quote": "ORANGE-LAB_1_1.f750dat\tBlood Red\t7.9\t0.9\t8.78\t7\tmix"
+    },
+    {
+      "quote": "Short-wave NIR spectral data were obtained using the industry standard F-750 fruit quality meter (310–1100 nm).",
+      "where": "Abstract, page 1",
+      "note": "The methods give a different range for the same instrument, \"Vis–NIR spectra (range 400–1150 nm) were collected using the F-750\" (page 3), and the supplementary workbook is gridded 285-1200 nm with data between 372 and 1143 nm. A secondary number, reported three ways."
+    },
+    {
+      "quote": "To the best of author’s knowledge, SWNIR spectroscopy is never investigated for direct sweetness classification of orange fruit.",
+      "where": "Introduction, page 2",
+      "note": "The novelty is the fruit. The closest earlier paper is the authors' own melon study, which used the same F-750 instrument, the same second-derivative pre-processing and the same direct-versus-indirect design, and reached the same conclusion.",
+      "source_url": "https://doi.org/10.1016/j.infrared.2021.103645",
+      "source_quote": "a direct sweetness classifier is proposed as a quantitative measure, to predict the sweetness of melon as opposed to indirect measure of soluble solid content (SSC/°Brix) based thresholding for near-infrared (NIR) spectroscopy"
+    },
+    {
+      "quote": "It is concluded that to develop a statistical model, samples of statistically dissimilar cultivars should not be merged to form a single mixed cultivar dataset.",
+      "where": "Conclusion, page 10",
+      "note": "The most usable finding, and it is supported by the two-dataset comparison in Tables 6 and 7 (TA prediction RP rises from 0.25 to 0.73 once Succari is left out)."
+    }
+  ],
+  "looked_at": "Full text with all nine tables and six figures; the supplementary workbook, whose 184 rows of reference Brix, TA, Brix:TA, BrimA and taste labels were used to recompute Tables 3, 4 and 5 and all 24 correlation coefficients of Table 5 in Python; the reported accuracies checked against every possible denominator; nine distinctive sentences searched in Europe PMC full text and Crossref; fourteen references looked up in Crossref; a Crossref retraction check; and the abstracts of the two closest earlier papers (the authors' melon study and Cortes on nectarines). Limits: Europe PMC holds open-access full text only, and most of the references here are in subscription journals, so no hit there is not proof a passage is original; the PLSR and classifier models were not re-run, and the calibration/prediction split is not published, so Tables 6 to 9 could not be reproduced directly.",
+  "agent": "claude-opus-5-5",
+  "date": "2027-01-01",
+  "picked": "chosen"
+}

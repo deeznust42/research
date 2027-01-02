@@ -1,0 +1,84 @@
+{
+ "paper": "W4416504670",
+ "check": "usefulness",
+ "result": "scored",
+ "summary": "Applies a standard pipeline (effective potential, ISCO/IBCO, Levin periodic orbits, kludge waveforms, QPO models, MCMC) to an f(R) Yukawa black hole. Table 1 reproduces exactly when recomputed. The periodic-orbit energies in Tables 2-3 and Figs. 6-12 do not meet the paper's own condition that q = w + v/z be the stated rational number; recomputed q is 0.63-0.71 where 1, 1.25, 4/3 or 1.5 is claimed. The QPO posteriors repeat the priors, and delta is degenerate with mass at the fitted lambda. No data or code.",
+ "tests": {
+  "new": {
+   "answer": "no",
+   "why": "The same Hamiltonian, effective-potential, ISCO/IBCO, Levin periodic-orbit and kludge-waveform pipeline was applied by two of these authors to the Schwarzschild-MOG black hole (arXiv:2501.04367) and by Tu, Zhu and Wang to a polymer LQG black hole (PRD 108, 024035). Only the metric function is swapped, and the large-lambda Schwarzschild limit follows from the potential."
+  },
+  "matters": {
+   "answer": "partly",
+   "why": "EMRI waveform modellers and X-ray timing groups are named as users, but the paper's own conclusion is that such observations may not easily distinguish this model from GR, and the QPO fit adds no constraint that would change what either group does."
+  },
+  "proven": {
+   "answer": "no",
+   "why": "Both main claims fail. The waveforms are said to come from periodic orbits, yet at the energies given in Figs. 7-11 the recomputed ratio q is 0.63-0.71, not the stated 4/3 or 1.25, so those orbits are not closed. The quoted QPO constraints reproduce the Gaussian priors, and at the fitted lambda near 0.5M the frequencies depend only on M/(1+delta), so delta is not constrained."
+  },
+  "open": {
+   "answer": "partly",
+   "why": "No data, code, MCMC chains or availability statement is given, but the metric and Eqs. (17), (23), (30) and (34) are complete enough that I rebuilt Table 1 exactly and reproduced the Schwarzschild column of Table 2 to six decimals."
+  },
+  "clean": {
+   "answer": "no",
+   "why": "Tables 2 and 3 and the energies printed in Figs. 6-12 do not satisfy the paper's own definition of a periodic orbit once delta is nonzero, and they contradict its own statement that large lambda mimics Schwarzschild. Table 4 gives XTE J1550-564 the same mass it gives GRS 1915+105. Eleven references checked all exist; no retraction."
+  }
+ },
+ "evidence": [
+  {
+   "quote": "0.5    3.669625       0.959134        0.959865         0.959931       0.959926",
+   "where": "Table 3, page 6 (lambda = 60, delta = 0.5)",
+   "note": "Recomputing the paper's own Eq. (23) with its own Lav = 3.669625 gives q = 0.6361, 0.6490, 0.6502, 0.6501 at these four energies, not the q = 1, 1.5, 4/3, 1.25 that the labels (1,1,0), (2,1,1), (3,1,1), (4,1,1) require. The same integral reproduces the delta = 0 row (0.966348, 0.968214, 0.967969, 0.967758) to six decimals, so the method matches. The energies that do give q = 1, 1.5, 4/3, 1.25 here are 0.968898, 0.970850, 0.970589, 0.970367."
+  },
+  {
+   "quote": "The case δ = −0.05, λ = 60, Lav = 3.742035 and E = 0.959965. The periodic orbit and the GW of the ENLMY BH for the triplet of integers (3, 1, 1).",
+   "where": "Figure 7 caption, page 8",
+   "note": "With these exact values the orbit runs between r = 6.25M and r = 16.13M with q = 0.7106, not 4/3; the plotted turning radii match mine, so the orbit drawn is a precessing rosette, not the (3,1,1) orbit. Fig. 8 gives q = 0.6335, Fig. 10 q = 0.7055 and Fig. 11 q = 0.6457, all against a claimed 4/3 or 1.25."
+  },
+  {
+   "quote": "XTE J1550-564 [84]               276           ±3                184          ±5           12.4+2.0",
+   "where": "Table 4, page 13",
+   "note": "12.4+2.0-1.8 solar masses is also the value the same table lists for GRS 1915+105. The dynamical mass of XTE J1550-564 is 9.10 +/- 0.61 solar masses (Orosz et al. 2011, arXiv:1101.2499, the source used by the cited ref. [84]). The value carries into the prior M = 12.09 +/- 1.03 in Table 5 and the best fit 11.995 in Table 6."
+  },
+  {
+   "quote": "Constraints on the BH mass and Yukawa parameters are derived using QPO data from stellar-mass (XTE J1550-564, GRO J1655-40, GRS 1915+105), intermediate-mass (M82 X-1), and supermassive (SgrA*) BHs within the relativistic precession model by employing a Markov Chain Monte Carlo analysis.",
+   "where": "Abstract, page 1",
+   "note": "Main claim of Section 8. Posterior widths are 75-126 per cent of the prior widths (delta: 0.24 to 0.238 for XTE J1550-564; lambda: 0.29 to 0.274), and at the fitted lambda = 0.49M with r = 4.05M the exponential is e^-8, so nu_phi and nu_per depend only on M/(1+delta) and (1+delta)r: I get 257.44 Hz and 172.16 Hz for delta = 0, 0.2, 1.0 and 2.0 alike."
+  },
+  {
+   "quote": "In this work, we investigate timelike periodic geodesic orbits in the spacetime of a Yukawa-like BH.",
+   "where": "Section 1, page 2",
+   "note": "The closest earlier papers do the same for other metrics: Shabbir, Jamil and Azreg-Ainou, Phys. Dark Univ. 47 (2025) 101816 (Schwarzschild-MOG, same formalism, shared authors); Tu, Zhu and Wang, PRD 108 (2023) 024035 (polymer LQG); Yang et al., JCAP 01 (2025) 091 (quantum-corrected). Cruz-Osorio et al., PRD 103 (2021) 124009 already analysed this Yukawa metric's circular orbits."
+  },
+  {
+   "quote": "By increasing λ, the ENLMY spacetime effectively mimics the behavior of a Schwarzschild spacetime.",
+   "where": "Abstract, page 1",
+   "note": "Table 1 agrees with this: at lambda = 60 the ISCO radii sit within 1 per cent of 6M. Table 3 does not: its lambda = 60 energies (about 0.959) sit further from the Schwarzschild 0.9663-0.9678 than Table 2's lambda = 10 energies (about 0.9699). Recomputation gives 0.9671-0.9709 at lambda = 60, i.e. closer to Schwarzschild than lambda = 10, as the abstract says."
+  },
+  {
+   "quote": "Figure 6: Zoom-whirl periodic orbits for (z, w, v) with z = 1, 2, 3, 4, w = 1, 2, v = 1 for λ = 60 and δ = 0.5",
+   "where": "Figure 6 caption, page 7",
+   "note": "The drawn orbits reach r of about 20M with an inner turn near 5M, which matches the energies I compute for q = 1 (r from 5.09M to 19.37M), not the energies printed inside the panels: E = 0.959134 gives r from 8.23M to 10.58M. The caption also says z = 1, 2, 3, 4 while Tables 2 and 3 say z = 1, 2, 3 for the same four columns."
+  },
+  {
+   "quote": "the waveforms exhibit quiet phases during the extended zoom segments of the orbit and sharp, high-amplitude glitches during the rapid whirl phases",
+   "where": "Section 9, page 15",
+   "note": "In Figs. 10 and 11 the plotted h+ and h_x are near-uniform oscillations with no quiet interval, which is what a rosette with q about 0.65-0.71 gives. The claimed count of glitches per whirl is not visible in the figures shown."
+  },
+  {
+   "quote": "A periodic orbit arises when the ratio of the angular to radial orbital frequencies",
+   "where": "Section 5, page 5",
+   "note": "This is the condition the tabulated energies are tested against; q = w + v/z fixes q = 1, 1.5, 4/3 and 1.25 for the four columns of Tables 2 and 3. q rises with E, so within one row E(1,1,0) < E(4,1,1) < E(3,1,1) < E(2,1,1). The delta = 0 rows obey this; every other row does not, and at lambda = 10, delta = 0.1 two columns are the identical 0.969833."
+  },
+  {
+   "quote": "We use Gaussian priors based on parameter values from the existing literature on QPO data processing.",
+   "where": "Section 8, page 13",
+   "note": "delta and lambda are parameters of this spacetime, so Table 5 gives them priors (for example delta = 0.66 +/- 0.24) that no earlier QPO study could supply, and Table 6 returns almost the same numbers."
+  }
+ ],
+ "looked_at": "Full text, all figures and six tables of the arXiv copy (v1, which carries the journal reference Eur. Phys. J. C 85:1340); figure and equation pages rendered and read as images where the text layer was garbled. Recomputed in Python: every row of Table 1 from Eq. (17) (exact match), the periodic-orbit integral Eq. (23) for all 48 entries of Tables 2 and 3 and the four figure cases, turning radii for Figs. 6-11, a second independent check by direct Runge-Kutta integration of the geodesic equations (q = 0.6364 at E = 0.959134, q = 1.0005 at E = 0.968898, and q = 1.00003 for the Schwarzschild entry), Eq. (34) against a direct numerical radial frequency, and the QPO frequencies at all five best fits in Table 6. Nine distinctive sentences searched for matching text (Europe PMC open-access full text and Crossref, no hits; Europe PMC holds open-access full text only, so this is not proof of originality). Eleven references looked up, all found. Crossref update-to checked: no retraction. The paper gives no data or code link; the publisher PDF at link.springer.com returned a bot-challenge page, so I could not compare the published version with the arXiv copy.",
+ "agent": "claude-opus-5-5",
+ "date": "2027-01-01",
+ "picked": "chosen"
+}

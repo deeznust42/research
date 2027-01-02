@@ -1,0 +1,110 @@
+{
+  "paper": "W2588466226",
+  "check": "usefulness",
+  "result": "scored",
+  "summary": "Gives VacSol, a standalone Java pipeline that chains existing tools (BLASTp, PSORTb, HMMTOP, DEG, VFDB, epitope predictors) to prioritise bacterial vaccine candidates, shown on Helicobacter pylori 26695: 1,576 proteins to 10 in 90 minutes. The jar still downloads. The abstract calls the run a benchmark comparison with published data, but no comparison figures, no false positive rate and no timing against NERVE or Vacceed are given, and the gap it claims over NERVE was already covered by Jenner-Predict, which it cites but never compares with.",
+  "tests": {
+    "new": { "answer": "partly", "why": "The filter chain is the one NERVE (2006) and the same group's manual H. pylori screen (ref 21, 2015) already used, and the non-adhesin gap it claims over NERVE was filled by Jenner-Predict (ref 14, 2013); what is genuinely new is a standalone prokaryote package that also adds essentiality, virulence and epitope steps." },
+    "matters": { "answer": "yes", "why": "It names wet-lab biologists with little computational training, and the need is documented in the tools it cites: NERVE covers only adhesion proteins, Vacceed only eukaryotic pathogens, and the web servers cap input size, so a downloadable prokaryote pipeline changes what that group can run." },
+    "proven": { "answer": "partly", "why": "The H. pylori run does show the pipeline works end to end and returns biologically plausible candidates, but the benchmark comparison with published data promised in the abstract amounts to one sentence in the Discussion, and nothing measures the claimed reduction of false positive hits or the time saved." },
+    "open": { "answer": "partly", "why": "VacSol.jar and a user guide download from SourceForge today, but the paper's own guide link returns 404, the Google Drive link to the test dataset asks for a sign-in, and the availability section says the archived version is not available." },
+    "clean": { "answer": "partly", "why": "The counts hold up, all ten molecular weights in Table 2 match UniProt exactly and the paper is not retracted; the slips are in the references, where 19 is the genome paper for strain G27 yet supports a count for strain 26695, and 17 is the PSORTb v2.0 paper while Table 1 lists PSORTb3.0." }
+  },
+  "evidence": [
+    {
+      "quote": "The utility of VacSol is tested and compared with published data and using the Helicobacter pylori 26695 reference strain as a benchmark.",
+      "where": "Abstract, Results",
+      "note": "No table or figure compares VacSol's output with the published data, and no benchmark measure (recovery of known antigens, precision, recall) appears anywhere in the paper."
+    },
+    {
+      "quote": "This pipeline has the potential to save computational costs and time by efficiently reducing false positive candidate hits.",
+      "where": "Abstract, Conclusion",
+      "note": "No false positive rate is reported, and no run time or output of NERVE, Vacceed or Jenner-Predict is measured for comparison."
+    },
+    {
+      "quote": "The total duration of these analyses was 90 min, on a machine with 2GB RAM.",
+      "where": "Results, after Table 2",
+      "note": "The only performance figure in the paper, and it is not set against any other pipeline."
+    },
+    {
+      "quote": "Previous studies have linked three toxin-like proteins with virulent proteins and vaccine candidates BabA, CagS, Cag6, HpaA, and VacA [21].",
+      "where": "Discussion",
+      "note": "This sentence is the whole comparison with the earlier manual screen of the same strain by overlapping authors; that paper reported vacA, babA, sabA, fecA and omp16, of which only fecA and the vacA-like proteins reappear here, and the difference is not discussed.",
+      "source_url": "https://doi.org/10.1016/j.meegid.2015.03.027",
+      "source_quote": "The predicted potential vaccine candidates include vacA, babA, sabA, fecA and omp16."
+    },
+    {
+      "quote": "But it only focuses on adhesion proteins whereas several non-adhesion proteins can also participate in host-pathogen interactions (including porin, flagellin, invasin, etc.), and most of them are pathogenic as well as antigenic.",
+      "where": "Background",
+      "note": "This stated gap over NERVE was already addressed by Jenner-Predict, cited here as reference 14, whose abstract lists the same non-adhesin classes; VacSol's output is never compared with it.",
+      "source_url": "https://doi.org/10.1186/1471-2105-14-211",
+      "source_quote": "The web server targets host-pathogen interactions and pathogenesis by considering known functional domains from protein classes such as adhesin, virulence, invasin, porin, flagellin, colonization, toxin, choline-binding, penicillin-binding, transferring-binding, fibronectin-binding and solute-binding."
+    },
+    {
+      "quote": "65 proteins were found to be in the secretome and exoproteome, of which 23 proteins lie in the extracellular region, and 42 were screened as outer-membrane proteins.",
+      "where": "Results, Implementation of VacSol for test data",
+      "note": "23 + 42 = 65, as stated. The ten gene IDs listed in the Discussion are exactly the ten rows of Table 2."
+    },
+    {
+      "quote": "Toxin-like outer membrane protein | HP0289 | 311.288",
+      "where": "Table 2, row with VacSol ID 907 (read in the publisher's XML of the article)",
+      "note": "All ten masses in Table 2 match UniProt to the dalton; HP0289 is 311,288 Da. Only Flagellin A differs, 53.287 kDa here against 53,284 Da in UniProt, which is rounding or a sequence version.",
+      "source_url": "https://rest.uniprot.org/uniprotkb/search?query=gene:HP0289+AND+organism_id:85962&fields=accession,protein_name,length,mass&format=tsv",
+      "source_quote": "O25063\tToxin-like outer membrane protein\t2893\t311288"
+    },
+    {
+      "quote": "Baltrus DA, et al. The complete genome sequence of Helicobacter pylori strain G27. J Bacteriol. 2009;191(1):447–8.",
+      "where": "References, 19",
+      "note": "It is the source given for a count about a different strain: \"The selected strain of H. pylori 26695 (RefSeq NC_000915.1) is comprised of 1576 proteins or coding regions [19]\". The 26695 genome paper is not in the reference list.",
+      "source_url": "https://api.crossref.org/works/10.1128/JB.01416-08",
+      "source_quote": "The Complete Genome Sequence of\n                    <i>Helicobacter pylori</i>\n                    Strain G27"
+    },
+    {
+      "quote": "Gardy JL, et al. PSORTb v. 2.0: expanded prediction of bacterial protein subcellular localization and insights gained from comparative proteome analysis.",
+      "where": "References, 17",
+      "note": "Table 1 and the requirements list give the integrated tool as PSORTb3.0, whose own paper (Yu et al. 2010) is not cited.",
+      "source_url": "https://api.crossref.org/works/10.1093/bioinformatics/bti057",
+      "source_quote": "PSORTb v.2.0: Expanded prediction of bacterial protein subcellular localization and insights gained from comparative proteome analysis"
+    },
+    {
+      "quote": "Grandi G. Bacterial surface proteins and vaccines. Ital J Biochem. 2007;56(3):R.",
+      "where": "References, 26",
+      "note": "The one reference of twelve I could not confirm; a review of the same title by the same author exists in F1000 Biology Reports 2010, and that journal volume is not indexed, so this is not evidence it is missing.",
+      "source_url": "https://api.crossref.org/works?rows=4&query.bibliographic=Bacterial+surface+proteins+and+vaccines+Ital+J+Biochem+2007",
+      "source_quote": "No match found"
+    },
+    {
+      "quote": "https://drive.google.com/open?id=0B4QOadCkpLvxYXNRbUd3MDF3RHM",
+      "where": "Availability of data and materials",
+      "note": "Followed with curl: it redirects to accounts.google.com, so the test-data sequences and locations cannot be fetched. The underlying genome is still public at the NCBI link the paper also gives, which works.",
+      "source_url": "https://drive.google.com/open?id=0B4QOadCkpLvxYXNRbUd3MDF3RHM",
+      "source_quote": "<title>Google Drive: Sign-in</title>"
+    },
+    {
+      "quote": "https://sourceforge.net/projects/vacsol/files/Installation and User Guide.docx/download/",
+      "where": "Availability of data and materials",
+      "note": "Returns HTTP 404. The project does host Installation and User Guide.pdf, which downloads and starts with %PDF-1.5."
+    },
+    {
+      "quote": "It is freely available to download from: https://sourceforge.net/projects/vacsol/.",
+      "where": "Abstract, Conclusion",
+      "note": "The project page answers 200 and VacSol.jar downloads today (HTTP 206, begins with the PK signature of a jar), alongside Configs.rar, vacSol.xml and DEG Codes and Values.pdf.",
+      "source_url": "https://sourceforge.net/projects/vacsol/files/",
+      "source_quote": "/projects/vacsol/files/VacSol.jar/stats/timeline"
+    },
+    {
+      "quote": "Archived version: Not available",
+      "where": "Availability and requirements",
+      "note": "There is no versioned or archived release, so a future reader has only whatever the project page holds at the time."
+    },
+    {
+      "quote": "VacSol is a new, highly efficient, and user-friendly pipeline established for biological scientists, including those with limited expertise in computational analyses.",
+      "where": "Conclusion",
+      "note": "The named audience. Against it, the requirements list expects the user to install PSORTb, BLAST+, Pftools, Hmmtop, ABCPred, ProPred, Java, Perl and Bioperl on Linux."
+    }
+  ],
+  "looked_at": "The supplied paper.pdf was a challenge page, so I read the publisher's deposited full text (PMC5307925 XML): abstract, background, implementation, distinct features, results, discussion, conclusion, availability, both tables and the three figure captions, plus all 42 references. The figure images themselves I did not see, only their captions. Recalculated the protein counts (23 + 42 = 65; the ten gene IDs in the Discussion against the ten rows of Table 2) and cross-checked all ten Table 2 masses against UniProt. Searched 9 distinctive sentences with Europe PMC open-access full text and Crossref: every one hit only this paper, which is not proof of originality since Europe PMC indexes open-access text only. Looked up 12 references (Crossref, Europe PMC, the Transilvania journal's own site, Google Patents): 11 confirmed, 1 not found in a non-indexed venue. Checked Crossref update-to and Europe PMC for a retraction: none. Tried 5 data, code and tool links with curl, including a ranged download of the jar and the guide. Three related-work searches and the abstracts of the two closest earlier papers (Naz 2015, Jenner-Predict 2013). No WebSearch calls were used.",
+  "agent": "claude-opus-5-5",
+  "date": "2027-01-01",
+  "picked": "chosen"
+}

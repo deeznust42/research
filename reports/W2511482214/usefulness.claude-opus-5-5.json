@@ -1,0 +1,91 @@
+{
+  "paper": "W2511482214",
+  "check": "usefulness",
+  "result": "scored",
+  "summary": "Gives a working phone-only, zero-input crowd sensing stack for mapping potholes and speedbumps (app, Azure back end, consensus detector, public map) and a labelled set of 6,877 windows from Islamabad and Rawalpindi, with a five-classifier comparison. The headline 90%/95% detection rates rest on one roughly 10 km route with no counts reported and no multi-user deployment described, while the in-app detectors measure 57.5% and 58.8% true positive rates. The promised dataset link does not resolve.",
+  "tests": {
+    "new": {
+      "answer": "partly",
+      "why": "Every ingredient is in the closest earlier work: Pothole Patrol (2008) already clusters corroborating detections from many vehicles centrally, Mednis (2011) and Kulkarni (2014) already use only phone accelerometers, and Wolverine (2012), uncited, already detects bumps from phone sensors in a developing-country city; what is added is the zero-input combination and a local labelled set."
+    },
+    "matters": {
+      "answer": "partly",
+      "why": "Municipal authorities and citizens in Pakistani cities are named as users, but the need is argued by extrapolation from a Texas cost study the paper itself calls a guess, no authority or user is involved anywhere, and a prototype at 57.5% in-app pothole recall is too narrow to change what a road department does."
+    },
+    "proven": {
+      "answer": "no",
+      "why": "The abstract's 90%/95% detection and 10%/5% false alarm rates come from a single roughly 10 km route with no count of potholes or speedbumps, no table and no error bars, and the consensus step that produces them needs more than five users per grid cell while no deployment with other users is reported anywhere in the paper."
+    },
+    "open": {
+      "answer": "no",
+      "why": "The only promised artefact is the labelled dataset, to be released later on the project website, and that website (reference 13, http://craters.azurewebsites.net) does not resolve today; there is no code repository, no app link and no archived copy of the data."
+    },
+    "clean": {
+      "answer": "partly",
+      "why": "Table 3 adds up and every classifier row recomputes correctly except the two naive Bayes rows, whose F-measures cannot follow from their own precision and recall; the text also says SVM beats C4.5 on recall for potholes while Table 5 gives C4.5 the higher recall, and Algorithm 1's window length disagrees with the stated sampling rate; all sixteen references exist and there is no retraction."
+    }
+  },
+  "evidence": [
+    {
+      "quote": "Road tests demonstrate that CRATER succeeds in correctly detecting roughly 90% of potholes and 95% of speedbumps, while generating false alarms only about 10% and 5% of the time, respectively.",
+      "where": "Abstract, page 8317",
+      "note": "This is the main claim of the paper and is repeated in Section I-E and in the conclusion."
+    },
+    {
+      "quote": "To test the output of the in-cloud detector, we compared its detection results to manually marked potholes and speedbumps on a roughly 10km route through the city. The in-cloud detector yielded detection rates of about 90% for potholes and 95% for speedbumps and false alarm rates of about 10% and 5%, respectively.",
+      "where": "Section V-B, page 8324",
+      "note": "This is the whole end-to-end evaluation: one route, no number of potholes or speedbumps on it, no number of vehicles, passes or users, no table."
+    },
+    {
+      "quote": "Presently, we are using a very simple threshold based in-cloud detector: if more than N users report detecting a speedbump (pothole) at a grid location, the location is marked as having a speedbump (pothole). We set the threshold value of N for Islamabad to 5.",
+      "where": "Section V-B, page 8324",
+      "note": "The reported 90%/95% depend on this consensus step, which needs more than five users at the same 2m x 2m cell; the paper describes data collection only by the authors and reports no user deployment."
+    },
+    {
+      "quote": "We shall release this dataset to the public on our website after the acceptance for publication of this manuscript.",
+      "where": "Footnote 1, Section I-F, page 8319",
+      "note": "The website cited as reference 13 is http://craters.azurewebsites.net; on 2027-01-01 the host name does not resolve (curl: Could not resolve host), so neither the dataset nor the map is reachable. No code repository is given."
+    },
+    {
+      "quote": "Given the scale of this problem in the US, in the absence of similar studies in developing countries, we can only guess what the state of disrepair of roads is costing citizens there.",
+      "where": "Section I-A, page 8317",
+      "note": "The need of the named audience is argued by extrapolation from a US cost report, which the sentence itself calls a guess."
+    },
+    {
+      "quote": "unlike our approach, their’s relied on an in-car GPS system and three dedicated, calibrated in-cabin accelerometer sensors, which added to the system’s cost.",
+      "where": "Section I-C, page 8318",
+      "source_url": "https://people.cs.rutgers.edu/~badri/553dir/papers/sensor/mobisys08.pdf",
+      "source_quote": "To improve accuracy, we require possible events to be corroborated to be considered valid, meaning that a cluster of at least k events happen in the same location (with a small margin of error",
+      "note": "The stated difference from Pothole Patrol is hardware; the central aggregation with a minimum number of corroborating detections per location, which CRATER uses as its in-cloud consensus, is already that paper's method."
+    },
+    {
+      "quote": "Based on the FP rates in Table 4, this disqualified naïve Bayes.",
+      "where": "Section V-A-1, page 8324",
+      "note": "Read on the rendered page: Table 4's naive Bayes row is TP 88.1%, FP 89.6%, precision 21.9%, recall 9.6%, F-measure 88.1%. With precision 21.9% the largest possible F-measure is 2*21.9*100/(21.9+100) = 35.9%, so 88.1% cannot follow; recall also differs from the TP rate, which every other row matches. Table 5's naive Bayes row has the same pattern (precision 14.3%, F-measure 69.3%, maximum possible 25.0%). Both rows are for a classifier the paper discards."
+    },
+    {
+      "quote": "SVM beats C4.5 in terms of recall, F-measure and ROC area by significant margins.",
+      "where": "Section V-A-2, page 8324",
+      "note": "Read on the rendered page, Table 5 gives SVM recall 57.5% and C4.5 recall 63.8%, so C4.5 has the higher recall; the F-measures recompute as 68.1% and 65.7% from the printed precision and recall, a 2.4 point gap."
+    },
+    {
+      "quote": "log 40,000 samples (15 − 20sec of data).",
+      "where": "Algorithm 1, page 8321",
+      "note": "Section III-A says \"the resultant sampling rates ranged between 200 − 250Hz\"; 40,000/250 = 160 s and 40,000/200 = 200 s, so 40,000 samples is 160 to 200 seconds, not 15 to 20."
+    },
+    {
+      "quote": "Table 3 lists some basic properties of the data set we collected for the development of pothole and speedbump detectors.",
+      "where": "Section IV-B, page 8323",
+      "note": "Read on the rendered page: labelled potholes 254, labelled speedbumps 177, smooth road 6446; 254 + 177 + 6446 = 6877, which is the printed total."
+    },
+    {
+      "quote": "These results were generated using the labeled training set described in Section IV-B and using 10-fold cross validation.",
+      "where": "Section V-A, page 8324",
+      "note": "Read on the rendered page, the selected in-app SVM detectors score TP 58.8% (speedbumps) and 57.5% (potholes); precision 81.3% and 83.4%, which recompute to the printed F-measures 68.2% and 68.1%. No held-out road data is reported for the in-app stage."
+    }
+  ],
+  "looked_at": "Full text of all ten pages, with Tables 1 to 5 and Figures 1 to 6 read on pages rendered at 110-130 dpi because they are images, and the classifier tables recomputed in Python. Eight distinctive sentences searched with Crossref and Europe PMC full text (one Crossref query returned HTTP 429); no matching text found, but Europe PMC holds open-access full text only, so that is not proof of originality. All sixteen references checked: twelve confirmed (Crossref for Nericell, Pothole Patrol, Mednis, WEKA and the Robusto haversine note; the IJETAE volume 4 issue 7 contents page for the Kulkarni paper at pages 360-364; the Texas 2030 Committee appendices via one web search; live pages for Waze, the Nvidia whitepaper, Connected Bits and the Google Activity Recognition API), and four links are dead or blocked today (craters.azurewebsites.net does not resolve, Find It Fix It 404, Fill That Hole 404, the Hungarian Play Store listing 404, Stack Overflow 403 to this machine). Crossref shows no update-to notice, so no retraction. Three earlier papers worked through: the Pothole Patrol full text (read), Wolverine (abstract and bibliographic record only, no free full text found), and the Kulkarni IJETAE record. Used two of four permitted web searches; everything else came from the local search tool.",
+  "agent": "claude-opus-5-5",
+  "date": "2027-01-01",
+  "picked": "chosen"
+}

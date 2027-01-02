@@ -1,0 +1,115 @@
+{
+  "paper": "W3110360561",
+  "check": "usefulness",
+  "result": "scored",
+  "summary": "Gives individual-level survey data on violence and self-rated happiness for 389 married women in Pakistan during the 2020 lockdown, with the raw data and questionnaire published, and fits a zero-inflated negative binomial model to the violence counts. No pre-lockdown baseline is measured, so the rise in violence the paper frames itself around is not tested here, the snowball online sample is called nationally representative, and the text, tables and conclusion disagree on several numbers.",
+  "tests": {
+    "new": {
+      "answer": "partly",
+      "why": "The closest earlier work has no individual survey data from Pakistan: Ravindran & Shah (2020, NBER w27562) use Indian complaint records, Pfitzner, Fitz-Gibbon & True (2020) survey Australian practitioners, Safdar & Yasmin Alvi (2020) is conceptual. The sample adds something, but the design and the model are standard, and a close online lockdown survey in Nigeria (Fawole et al., 2020) is uncited."
+    },
+    "matters": {
+      "answer": "partly",
+      "why": "The paper cites the World Bank's call to study lockdown effects on women's empowerment, happiness and violence as the need, and the published raw data is reusable by violence researchers. But the users named for action are only policy-making institutions and the Government, and a 389-person sample that is 84% urban and 85% full-time working is too narrow to change what they do."
+    },
+    "proven": {
+      "answer": "partly",
+      "why": "The associations between the violence count and family setting, relationship with husband, age and employment do follow from Table 3, whose odds all equal exp(estimate) and whose fit statistics reproduce. But no pre-lockdown measure is reported, so the rise in violence during lockdown is asserted rather than tested, and the snowball sample is called nationally representative."
+    },
+    "open": {
+      "answer": "yes",
+      "why": "The raw data (CSV) and the questionnaire (PDF) are published as supplemental files with their own DOIs under CC BY, and both DOIs resolve to live publisher pages. My scripted requests to peerj.com, its CDN and PMC were refused with HTTP 403 by bot protection rather than being dead, and Europe PMC's file endpoint returned 500, so I confirmed the files are posted but could not open them."
+    },
+    "clean": {
+      "answer": "no",
+      "why": "Four disagreements, each checked by hand: the text gives husbands 15 years of schooling where Table 1 reports 9.33; the conclusion says more children raises the odds of violence where the results section and Table 3 say it does not; 65% is given as N = 257 of 389, which is 66.1%, while Table 1 reports 252; and a 3% margin of error is claimed for n = 389, which gives 5.0%."
+    }
+  },
+  "evidence": [
+    {
+      "quote": "our findings ascertained that family settings, type of relationship with a spouse, and age significantly affects the positive count of violence during the lockdown",
+      "where": "Abstract, Methods paragraph",
+      "note": "The main claim. Table 3 supports it as an association: multiple family -0.93 and nuclear family -0.78 against extended family, very good relationship -1.16, age 0.03, all starred in the count model."
+    },
+    {
+      "quote": "women have 14 years of schooling and their husbands have 15 years of schooling",
+      "where": "Results, first paragraph",
+      "note": "Table 1 reports the husband's mean as 9.33, not 15. Text and table disagree by 5.67 years on a variable used in both regressions."
+    },
+    {
+      "quote": "Husband’s years of schooling | 0–20 | 9.33 | 5.129",
+      "where": "Table 1, Descriptive statistics",
+      "note": "The table value behind the previous item. Women's own mean, 14.21, does match the text's 14 years."
+    },
+    {
+      "quote": "They have higher odds of facing violence if they are locked down in an extended family setting, having higher number of children and having bad relationship with husband.",
+      "where": "Discussion and conclusion, first paragraph",
+      "note": "Table 3 gives number of children an estimate of -0.14, odds 0.87, z = -1.85 and no significance star in the count model, so the sign is the opposite of the sentence and the coefficient is not significant."
+    },
+    {
+      "quote": "Living urban/rural regions, education of woman/husband, number of children, and adequacy of household income during this lockdown does not affect the count of women’s violence.",
+      "where": "Results, end of the violence section",
+      "note": "The paper's own results section states the opposite of the conclusion quoted above, on a determinant of violence. Two places in the paper disagree."
+    },
+    {
+      "quote": "65% of women (N = 257) have reported that they have not faced any violence during this lockdown, but the rest of the 35% (N = 132) revealed to suffer from some form of violence",
+      "where": "Results, Violence on women during covid-19 related lockdown",
+      "note": "257 + 132 = 389, but 257/389 = 66.07% and 132/389 = 33.93%, not 65% and 35%. The counts that give 65% and 35% of 389 are 252 and 137, which are the two numbers Table 1 reports in its Violence row."
+    },
+    {
+      "quote": "Violence |  |  |  | Yes (252)No (137)",
+      "where": "Table 1, Descriptive statistics",
+      "note": "252 and 137 are the counts matching the text's 65% and 35%, while the text states N = 257 and N = 132 for the same split."
+    },
+    {
+      "quote": "with a 3% margin of error and a 95% confidence level, our data is a national representative",
+      "where": "Materials and Methods, Data collection",
+      "note": "At n = 389 and p = 0.5 the 95% margin of error is 1.96*sqrt(0.25/389) = 4.97%, about 5%. A 3% margin would need n = 1.96^2*0.25/0.03^2 = 1,067 responses."
+    },
+    {
+      "quote": "Around 42% of women reported taking care of children alone, and 55% of women perform household chores on their own.",
+      "where": "Results, Violence on women during covid-19 related lockdown",
+      "note": "Table 1's childcare row gives Husband alone 10, Woman herself 63, Others 44, Together 72, which sums to 189, not the 389 observations. 63 is 33.3% of 189 and 16.2% of 389, neither of which is 42%."
+    },
+    {
+      "quote": "we found that the number of violence is best fitted using the ZINB distribution as it showed minimum values of log-likelihood, AIC and BIC as compared to other models",
+      "where": "Results, Violence on women during covid-19 related lockdown",
+      "note": "In Table 2 the ZINB log-likelihood, -707.08, is the largest of the four, not the smallest; Poisson's -2,872.50 is the smallest. The AIC and BIC claim is right: I reproduced all eight values from the log-likelihoods and parameter counts, to within 0.01."
+    },
+    {
+      "quote": "Husband’s year of education | −0.01 | 0.02 | −0.43 | 0.99 | 0.00 | 0.07 | −1.83 | 1.00",
+      "where": "Table 3, zero model columns",
+      "note": "An estimate of 0.00 with standard error 0.07 gives z = 0.00, not -1.83, which is the z printed in the row above. The same check on all 80 cells of Table 3 found one other slip: income adequacy Agree, -0.29/0.52 = -0.56, printed as 0.58. Neither is significant either way."
+    },
+    {
+      "quote": "The raw measurements are available in the Supplemental Files.",
+      "where": "Additional Information and Declarations, Data Availability",
+      "note": "Supplemental Information 1 is the raw data (peerj-08-10472-s001.csv, DOI 10.7717/peerj.10472/supp-1) and 2 is the questionnaire PDF. Both DOIs resolve to live pages; automated download was blocked with HTTP 403.",
+      "source_url": "https://doi.org/10.7717/peerj.10472/supp-1",
+      "source_quote": "403 from https://peerj.com/articles/10472/supp-1 (bot protection), link not dead"
+    },
+    {
+      "quote": "Our calculations ascertained that slightly over half of the women in our sample (around 53%) rated themselves as happy.",
+      "where": "Discussion and conclusion",
+      "note": "Table 1's happiness row sums to 389 exactly. Slightly happy 91 + happy 69 + very happy 52 = 212, which is 54.5%, and the remainder is 177 or 45.5%, of which 57 are neutral rather than unhappy."
+    },
+    {
+      "quote": "the chances of the vulnerability of the negotiated identity and social space of middle-class educated Muslim women in urban Pakistan get heightened in situations like COVID-19",
+      "where": "Introduction",
+      "note": "One of eight distinctive sentences searched. This one is a direct quotation and the paper gives it in quotation marks with the source named in the sentence, so it is credited. The other seven returned this paper only.",
+      "source_url": "https://www.ebi.ac.uk/europepmc/webservices/rest/search?query=%22middle-class%20educated%20Muslim%20women%20in%20urban%20Pakistan%22",
+      "source_quote": "Europe PMC full text: 1 hit, 10.7717/peerj.10472 itself"
+    },
+    {
+      "quote": "Bland & Altman (1997)",
+      "where": "References",
+      "note": "Ten references looked up in Crossref and Europe PMC; all ten exist. Two carry a wrong DOI: this one gives 10.1136/bmj.314.7080.570, which resolves to a different item, where the Cronbach's alpha note is .572; Vazquez, Panadero & Rivas gives 10.1080/19371918.2014.938455, where Crossref has .938389. Both papers themselves exist.",
+      "source_url": "https://api.crossref.org/works/10.1136/bmj.314.7080.570",
+      "source_quote": "An economic evaluation of thrombolysis in a remote rural community: Table 1"
+    }
+  ],
+  "looked_at": "Full text, both tables of estimates and all declarations, read from the publisher's JATS XML at PMC after the supplied PDF turned out to be a bot-check page. Recalculated in Python: the 95% margin of error for n = 389; every percentage in the results against Table 1's frequencies; all eight AIC and BIC values in Table 2 from the log-likelihoods; all 80 estimate/standard-error/z/odds cells in Table 3; and every significance star against its z. Eight distinctive sentences searched in Crossref and Europe PMC open-access full text, which found only this paper; Europe PMC indexes open-access full text only, so that is not proof of originality, and the WHO report and the Peterman et al. working paper it paraphrases are not in that index. Ten references looked up by DOI or title, all found. Retraction checked in Crossref update-to and Europe PMC: none. Both supplemental-file DOIs and the PeerJ CDN tried with curl: HTTP 403 from bot protection, and Europe PMC's supplementary-file endpoint returned 500, so the raw CSV was never opened. Closest earlier work found with Crossref, Europe PMC and arXiv searches; no WebSearch calls were used.",
+  "agent": "claude-opus-5-5",
+  "date": "2027-01-01",
+  "picked": "chosen"
+}

@@ -1,0 +1,110 @@
+{
+  "paper": "W3115981709",
+  "check": "usefulness",
+  "result": "scored",
+  "summary": "Gives the first field carbon inventory of the Ziarat juniper forest: 21 plots, three allometric equations, 8.34/7.79/8.40 ton/ha above ground and 24.35 ton/ha in soil, with Landsat maps showing forest falling from 71,005 ha in 1988 to 50,311 ha in 2018, and a downloadable data file. What is missing: the carbon decline is not measured but derived by multiplying one 2018 per-hectare value by past areas, classification accuracy is scored on the training points, and three body numbers disagree with the tables.",
+  "tests": {
+    "new": {
+      "answer": "partly",
+      "why": "No carbon figures existed for this forest before, and soil holding about three times the above-ground carbon is a real finding, but the design is taken whole from Mannan et al. 2019 and the equations from Jenkins et al. 2003, Ali 2015 and Chave et al. 2005, while the forest loss itself was already reported by Akram et al. 2012 (53,092 ha in 2010) and Achakzai et al. 2013."
+    },
+    "matters": {
+      "answer": "yes",
+      "why": "The Balochistan forest department is named as the user and asked to build a Juniperus excelsa allometric equation, and the paper supplies the carbon baseline a UNESCO-listed biosphere reserve had none of; Ismail et al. 2018 frames exactly this gap for Pakistan's national forest inventory."
+    },
+    "proven": {
+      "answer": "partly",
+      "why": "The plot carbon figures and the 1988-2018 area loss are measured and reproduce from the tables, but the abstract's carbon decline is only Equation 6, one February 2018 per-hectare value times past forest areas, so it restates the area trend instead of corroborating it, and classification accuracy is scored on the same 140 training points."
+    },
+    "open": {
+      "answer": "yes",
+      "why": "The supplementary zip downloads today and holds the yearly areas with live forecast formulas, every plot result is in the open-access Tables 4 to 7, and the Landsat scenes are named by sensor, path/row and date, so I recomputed all the headline numbers; soil bulk density and SOC inputs are not deposited."
+    },
+    "clean": {
+      "answer": "partly",
+      "why": "Headline numbers reproduce (8.34/7.79/8.40, 24.35, 1.52, the Table 5 sums and the 0.59 to 0.42 million ton series), Crossref shows no retraction, and 14 of 16 references were confirmed; but the body gives shrub carbon as 4.66 against 0.05 in Table 7 and the abstract, Ali total biomass as 24,812.12 against 34,812.12, and 585 trees against 590 in Table 4."
+    }
+  },
+  "evidence": [
+    {
+      "quote": "Based on our results, soil carbon stock in the Juniper forest of Ziarat came out to be higher than the living biomass.",
+      "where": "Abstract, page 1",
+      "note": "Main claim. It rests on six soil samples averaging 24.35 ton/ha against 8.34 ton/ha above ground."
+    },
+    {
+      "quote": "This was supported by the fact that estimated carbon stock also showed a decreasing pattern between the evaluation periods of 1988 to 2018.",
+      "where": "Abstract, page 1",
+      "note": "Carbon per hectare was measured once, in February 2018. The earlier totals come from Equation 6, so the carbon trend is the area trend multiplied by a constant and cannot support it."
+    },
+    {
+      "quote": "Total forest Above Ground Carbon (million tons) = C in ton/ha × Area of forest in ha for each year",
+      "where": "Section 2.3, Equation (6), page 5",
+      "note": "Checked: 8.34 x 71,005 ha = 592,182 t = 0.59 million tons, and 8.34 x 50,311 = 419,594 t = 0.42 million tons, matching Figure 6 exactly. Only the area changes between years."
+    },
+    {
+      "quote": "Accuracy assessment was performed in Arc Map using the confusion matrix, where 140 training points were selected for each temporal map.",
+      "where": "Section 3.1, page 6",
+      "note": "The points that trained the classifier are also used to score it, and Table 3 reports user's accuracy of 100% for three of four classes in all four years."
+    },
+    {
+      "quote": "The overall carbon stored in shrubs and litter is 4.66 and 1.52 ton/ha, respectively.",
+      "where": "Section 3.2, page 10",
+      "note": "Table 7 and the abstract both give 0.05 ton/ha for shrubs. The 14 shrub values in Table 7 sum to 0.652 and 0.652 / 14 = 0.0466, so 4.66 is the mean with the decimal point moved. Litter checks out: the 9 values sum to 13.69 and 13.69 / 9 = 1.521."
+    },
+    {
+      "quote": "Total biomass calculated from all three equations were 37,281.51 kg, 24,812.12 kg and 37,518.67 kg respectively.",
+      "where": "Section 3.2, page 8",
+      "note": "Table 5 gives the Ali (2015) total as 34,812.12, and its 21 values sum to 34,812.11. The other two sums reproduce: 37,281.51 and 37,518.68."
+    },
+    {
+      "quote": "The data were collected from 21 plots having 585 trees.",
+      "where": "Section 4, page 12",
+      "note": "The Number of Trees column in Table 4 sums to 590 over the 21 plots."
+    },
+    {
+      "quote": "The forest area has decreased from 10,025 hectares in 1960 to 53,092 hectares in 2010",
+      "where": "Section 4, page 12",
+      "note": "Section 1 gives the 1960 working-plan area as 247,166 acres (100,025 ha); as written, 10,025 to 53,092 would be an increase."
+    },
+    {
+      "quote": "The overall average living biomass of the forest of all plots using the three equations is 8.34, 7.79 and 8.4 ton/ha, respectively.",
+      "where": "Section 3.2, page 9",
+      "note": "Recomputed from the 21 values in Table 6: 8.345, 7.791 and 8.398. These agree, and they match the abstract."
+    },
+    {
+      "quote": "A total of Six soil samples were collected, one from each cluster.",
+      "where": "Section 2.5, page 6",
+      "note": "The 24.35 ton/ha average is the mean of the six soil values in Table 7 (28.06, 27.22, 27.54, 17.76, 22.53, 22.99): 146.10 / 6 = 24.35. The largest carbon pool rests on these six samples."
+    },
+    {
+      "quote": "The following are available online at https://www.mdpi.com/1999-4907/12/1/51/s1, Table S1: Linear forecast model.",
+      "where": "Supplementary Materials, page 13",
+      "source_url": "https://www.mdpi.com/1999-4907/12/1/51/s1",
+      "source_quote": "forests-12-00051-s001.zip",
+      "note": "The link serves the zip today. It holds forests-960353-supplementary.xlsx with the yearly areas (forest 71,005 / 60,878 / 56,800 / 50,311 ha) and live FORECAST formulas that give the 29,976.5 ha figure quoted in Section 3.1."
+    },
+    {
+      "quote": "Not many studies on carbon stock assessment have been carried out in Juniperus forests across the globe and none have been conducted previously in the juniper forest of Ziarat.",
+      "where": "Section 1, page 2",
+      "note": "Held up against the closest earlier work I read: Huang et al. 2009 on pinyon-juniper, Ismail et al. 2018 on Juniperus communis in Gilgit-Baltistan, Charro et al. 2017 on Juniperus thurifera soil, and Akram et al. 2012, which measured the Ziarat area but no carbon."
+    },
+    {
+      "quote": "Khan, W.R.; Khokhar, M.F.; Sana, M.; Naila, Y.; Qurban, A.P.; Muhammad, N.R. Assessing the context of REDD+ in Murree hills forest of Pakistan. Adv. Environ. Biol. 2015, 9, 15-20.",
+      "where": "Reference 2, page 13",
+      "source_url": "https://api.crossref.org/works?query.bibliographic=Assessing+the+context+of+REDD+in+Murree+hills+forest+of+Pakistan",
+      "source_quote": "No match found",
+      "note": "Advances in Environmental Biology is not indexed in Crossref, so this is unconfirmed rather than absent."
+    },
+    {
+      "quote": "Gul, S.; Khan, M.A.; Khair, S.M. Population Increase: A Major Cause of Deforestation in District Ziarat. J. Appl. Emerg. Sci. 2016, 5, 124-132.",
+      "where": "Reference 40, page 15",
+      "source_url": "https://api.crossref.org/works?query.bibliographic=Population+Increase+A+Major+Cause+of+Deforestation+in+District+Ziarat",
+      "source_quote": "No match found",
+      "note": "The journal's own site could not be reached (expired certificate), so this is unconfirmed rather than absent."
+    }
+  ],
+  "looked_at": "Full text, all seven tables and six figures, with Tables 3 to 7 reread on the rendered PDF pages. Recalculated in Python: Table 4 tree counts, heights, diameters and basal areas, the height-diameter R2 (0.898 against the stated 0.89), all three Table 5 biomass and volume totals, the Table 6 averages, the Table 7 soil, shrub and litter means, the carbon-per-hectare to biomass ratio, and the Figure 6 million-ton series from Equation 6. Downloaded and opened the supplementary workbook and read its FORECAST formulas. Tried all nine links printed in the paper with curl: eight work, one FAO page returns 404. Searched 11 distinctive sentences against Europe PMC full text and Crossref with no matches, but Europe PMC covers open-access full text only, so that is not proof the passages are original and I could not check a closed-access corpus. Looked up 16 references: 14 confirmed (13 in Crossref, reference 38 as a PDF on the journal's own site), 2 not confirmed because their journals are not indexed in Crossref. Crossref shows no retraction notice. Read the closest earlier work: Mannan et al. 2019, Ismail et al. 2018, Huang et al. 2009 and Akram et al. 2012.",
+  "agent": "claude-opus-5-5",
+  "date": "2027-01-01",
+  "picked": "chosen"
+}
