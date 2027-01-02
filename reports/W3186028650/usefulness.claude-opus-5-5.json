@@ -1,0 +1,78 @@
+{
+  "paper": "W3186028650",
+  "check": "usefulness",
+  "result": "scored",
+  "summary": "Gives a two-fluid CFD comparison of three air distributor plates (perforated, 90 degree slotted, 45 degree swirling slotted) in a bubbling fluidized bed, with bed pressure drop checked against published experiments and contours showing where solids stagnate. What is missing: the headline 7% pressure drop reduction is larger than the paper's own Figure 8 shows, the claim of agreement within 10% does not hold below minimum fluidization, the better-mixing claim rests on contours with no mixing index, and no case files, mesh or data are shared.",
+  "tests": {
+    "new": {
+      "answer": "partly",
+      "why": "The closest earlier work is Yudin et al. (2016), the same rig and same three plates measured experimentally, and Yudin et al. (2020), CFD plus experiment on the same distributor family without bed solids; Al-Akaishi et al. (2017) did gasifier CFD with perforated plates. The two-fluid run on that existing geometry does show where solids stagnate, but the ranking was known from the experiments."
+    },
+    "matters": {
+      "answer": "partly",
+      "why": "It names bubbling fluidized bed gasifier designers and says the results feed the design of a hot model, and the distributor-design literature it cites supports that need, but the guidance (90 degree plate for lower pressure drop, 45 degree swirl for mixing) repeats what the experimental study it copies the geometry from had already shown, so it is unlikely to change a design decision on its own."
+    },
+    "proven": {
+      "answer": "partly",
+      "why": "The pressure drop ranking and the comparison with published experiments are carried by Figures 5-8, but the abstract states a larger reduction than the figure shows, and the advantage claimed for the 45 degree plate, better mixing and no dead zones, rests on colour contours and the height over which solids spread, with no mixing index and no check against the measured mixing."
+    },
+    "open": {
+      "answer": "partly",
+      "why": "There is no data or code to download: the availability statement points to the corresponding author and the article page carries no supplementary file, so mesh, case setup and plotted values cannot be obtained; geometry, properties, solver, models, schemes, time step and boundary conditions are in Tables 1-3 and the text, so the case could be rebuilt with effort."
+    },
+    "clean": {
+      "answer": "partly",
+      "why": "The solids-spread percentages check out against Figure 12 (0.035/0.26 = 13.46%, 0.045/0.26 = 17.3%), 9 of 10 references were confirmed and there is no retraction; but the abstract's 7% is larger than any reading of Figure 8 (at most 5.2%, about 4.5% typical), the agreement within 10% fails below minimum fluidization, and the particle diameter is 0.76 mm in Table 1 and 0.75 mm in the text."
+    }
+  },
+  "evidence": [
+    {
+      "quote": "the pressure drop in the case of 90° slotted plate is found to be 7% and 4% lesser than perforated and 45° slotted plate respectively due to a smaller velocity head developed through the wider open area of the straight slotted plates",
+      "where": "Abstract, page 1 (repeated in the Conclusion, page 13, as \"an average of 7-4%\")",
+      "note": "Figure 8 was rendered and digitised against its 20 Pa gridlines. Perforated vs 90 degree: 168.0 vs 159.5 Pa at 3.5 m/s (5.1%), 171.0 vs 162.7 at 4.5 m/s (4.9%), 172.5 vs 164.7 at 5 m/s (4.5%); the largest gap anywhere in the plateau is 5.2%. Taking the experimental curves of Figures 5 and 6 instead (plateau averages about 181 and 170 Pa) gives 5.8%. The 4% against the 45 degree plate does match (165.7 vs 159.5 Pa at 3.5 m/s, 3.7%)."
+    },
+    {
+      "quote": "The pressure drop using different distributor plates was in close agreement (within 10% error) of published experimental results.",
+      "where": "Conclusion, page 13",
+      "note": "Digitised from the rendered Figures 5 and 6 (CFD vs experiment): perforated plate 17.3 vs 20.9 Pa at 0.5 m/s (17%), 48.5 vs 55.4 at 1.0 m/s (12.5%), 69.4 vs 78.6 at 1.5 m/s (11.7%); 90 degree plate 113.8 vs 130.2 Pa at 2.0 m/s (12.6%). The 10% statement holds above minimum fluidization but not below it."
+    },
+    {
+      "quote": "The particle size for the simulation was taken as 0.75 mm for all the distributor runs.",
+      "where": "Results and Discussion, Bed Pressure Drop, page 6",
+      "note": "Table 1, page 4, lists \"Sand particle average diameter (mm) 0.76\" as the simulation parameter taken from Yudin et al. (2016), so the two places give different particle sizes for the same runs."
+    },
+    {
+      "quote": "Finally, the 45° distributor plate reveals the highest range of volume fraction through the riser height (17.3% of column height), indicating the better mixing characteristics of the ﬂuidized zone.",
+      "where": "Abstract, page 1, and Results, page 11",
+      "note": "These percentages do check out against Figure 12 and the 260 mm column: 0.020/0.26 = 7.7%, 0.035/0.26 = 13.46%, 0.045/0.26 = 17.3%. The step from that spread to \"better mixing\" is not measured: no mixing index, segregation index or residence-time result is reported, and the mixing result is not compared with the experimental mixing study the geometry comes from."
+    },
+    {
+      "quote": "The original contributions presented in the study are included in the article/Supplementary Material; further inquiries can be directed to the corresponding author.",
+      "where": "Data Availability Statement, page 13",
+      "note": "The article page at frontiersin.org was fetched with curl (HTTP 200) and lists no supplementary file; the publisher PDF link in the record also resolves. So nothing beyond the article itself can be downloaded: no mesh, case file or plotted values."
+    },
+    {
+      "quote": "Afrooz, I., Sinnathambi, C., Karuppanan, S., and Ching, D. (2006). CFD Simulation of Bubbling Fluidized Bed: Effect of Distributor Plate Oriﬁce Pattern Conﬁguration on Hydrodynamics of Gas-Solid Mixing. ARPN J. Eng. Appl. Sci. 11 (2006), 11954–11959",
+      "where": "References, page 14 (cited in the text on pages 8 and 11)",
+      "source_url": "https://api.crossref.org/works?query.bibliographic=Afrooz+distributor+plate+orifice+pattern+configuration+hydrodynamics+gas-solid+mixing",
+      "source_quote": "No match found",
+      "note": "One of the 10 references looked up that Crossref does not index; that journal is often not indexed, and volume 11 of it corresponds to 2016 rather than the 2006 printed here, so the year and volume in the reference do not sit together. The other 9 were confirmed by DOI or title."
+    },
+    {
+      "quote": "The 3D modeling of comparative geometric parametric study delineating the cold model ﬂuidization phenomena of BFBG qualitatively and quantitatively is yet to be elucidated.",
+      "where": "Introduction, page 3",
+      "source_url": "https://api.crossref.org/works/10.15282/ijame.17.2.2020.22.0603",
+      "source_quote": "A 3-dimensional Computational Fluid Dynamics (CFD) model is developed and compared with the experimental results.",
+      "note": "Yudin et al. (2020), cited here, already reported 3D CFD with experiment for perforated, 45 degree and 90 degree slotted distributors, though for the distributor pressure drop without bed material; what this paper adds is the gas-solid bed."
+    },
+    {
+      "quote": "Medium and ﬁne mesh results were in close agreement with the experimental results, as shown in Table 3.",
+      "where": "Mesh Independence Study, page 6",
+      "note": "Table 3, page 7, carries an experimental value only in the coarse row (150 Pa CFD vs 180 Pa experiment, 16.7% apart); the medium (169 Pa) and fine (172 Pa) rows have that column blank, checked on the rendered page. The same page says \"Geometric details of all three types of distributors are explained in Table 3\", where those details are in Table 2."
+    }
+  ],
+  "looked_at": "Full text, 13 figures and 3 tables, read in paper.txt and on pages rendered at 110-300 dpi; Figures 5, 6, 7, 8 and 12 digitised pixel by pixel against their own gridlines with Python to recalculate the percentage differences and the CFD-to-experiment errors; open area ratios recomputed from Table 2; 8 distinctive sentences searched in Crossref and Europe PMC full text with no match, which is not proof of originality because Europe PMC holds open-access full text only; 10 references looked up, 9 confirmed by DOI or title and 1 (ARPN) not indexed in Crossref; retraction checked on the DOI (none); the publisher article page and PDF link fetched with curl; the three closest earlier papers (Yudin 2016, Yudin 2020, Al-Akaishi 2017) identified with the local search tool and read through their Crossref records and abstracts, their full texts being paywalled, so the novelty comparison rests on those abstracts. No web search was used.",
+  "agent": "claude-opus-5-5",
+  "date": "2027-01-01",
+  "picked": "chosen"
+}

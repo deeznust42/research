@@ -1,0 +1,85 @@
+{
+  "paper": "W4281485466",
+  "check": "usefulness",
+  "result": "scored",
+  "summary": "Gives a closed-form gene expression programming equation for the shear strength of steel fibre reinforced concrete beams without stirrups, with fibre tensile strength as an input, and publishes the full 488-test database and the equations, so the model can be re-run. The 488 tests are the database of the cited Lantsoght 2019 paper rather than a new compilation, the claim that fibre tensile strength is what improves the model is never tested against a model without it, and the reported accuracy is better than the published equation delivers on the published data.",
+  "tests": {
+    "new": {
+      "answer": "partly",
+      "why": "The recipe is the GEP of Sabetifar and Nematzadeh 2021, which the paper says it extends, and of Kara 2012 (Neural Comput. Appl., not cited), applied to the public 488-test database of the cited Lantsoght 2019; the added input, fibre tensile strength, was already examined there. The fitted equation and the sensitivity ranking are still something the earlier papers do not give."
+    },
+    "matters": {
+      "answer": "partly",
+      "why": "Designers of SFRC beams without stirrups are a real audience and the paper shows the need by citing ACI 318-19 allowing steel fibre in place of minimum stirrups, but this is a sixteenth mean-fit equation for the same quantity, given with no characteristic or design-level form, so little would change in what a designer does."
+    },
+    "proven": {
+      "answer": "partly",
+      "why": "The model does fit the 488 tests more closely than the fifteen equations it is compared with, but it is scored on the database it was fitted to while they were not, and the abstract's second claim, that this substantiates the role of fibre tensile strength, is never tested: no model without that input is fitted, and the sensitivity plot is read off the model itself."
+    },
+    "open": {
+      "answer": "yes",
+      "why": "Supplementary Tables S1 and S2 downloaded today from the MDPI link in the paper and hold all 488 tests; with Equations (2) to (5) printed in the text that was enough to re-implement the model and score it."
+    },
+    "clean": {
+      "answer": "partly",
+      "why": "Re-running the paper's own equations on its own data gives poorer statistics than it reports (R2 0.82 by its Equation (9), 0.91 on forces, against 0.97; PF 1.07 against 1.00; AAE 17.9% against 16%), while a control model from the same table reproduced to 0.01; the Conclusions say fourteen compared models where the Introduction and Table 3 say fifteen. All fifteen references exist; not retracted."
+    }
+  },
+  "evidence": [
+    {
+      "quote": "This comparison indicates that the proposed model shows significant improvement in predicting the shear strength of steel fiber reinforced concrete beams, thus substantiating the important role of fiber tensile strength.",
+      "where": "Abstract, page 1",
+      "note": "The main claim. The first half is supported by Table 3; the second half is not tested anywhere: no model is fitted without the fibre tensile strength, so the improvement cannot be attributed to it rather than to the larger database or the different functional form."
+    },
+    {
+      "quote": "Proposed Model 1.00 16.00 0.97",
+      "where": "Table 3, page 16",
+      "note": "Re-implemented Equations (2)-(5) in Python and scored them on the paper's own Supplementary Tables S1 and S2, keeping only the 472 of 488 rows where the two tables line up and Vu*1000/(bw*d) reproduces the listed vu. Result: PF 1.07, AAE 17.9%, and R2 0.82 under the paper's Equation (9) (0.91 as a trendline r-squared on shear forces). Same pipeline on Sharma's equation from the same table gives PF 1.26, AAE 28%, trendline r-squared 0.82, against the reported 1.25, 27.00 and 0.81."
+    },
+    {
+      "quote": "the coefficient of determination for the steel fiber reinforced (SFRC) concrete shear strength model is 0.97 for training, 0.98 for validation data, and 0.97 for overall data",
+      "where": "Section 8, page 12",
+      "note": "Figure 5 plots shear stress in MPa (axes 0-15). On stress the recomputed coefficient of determination is 0.82 by Equation (9) and 0.85 as a squared correlation; 0.97 is not reached on any of the 472 checked rows, and stays at 0.85 even after dropping the 25 worst-fitting tests."
+    },
+    {
+      "quote": "The proposed genetic model is benchmarked against 14 previous empirical or semi-analytical models.",
+      "where": "Section 10, page 17",
+      "note": "Table 3 lists fifteen existing models and Figure 7 labels them (a) to (o), with (p) the proposed model. The Conclusions also say 'A comparison is made with fourteen different models'."
+    },
+    {
+      "quote": "This conclusion is drawn from a comprehensive statistical comparison between the current model and fifteen existing models.",
+      "where": "Section 1, page 3",
+      "note": "Fifteen here, fourteen twice in the Conclusions, fifteen rows in Table 3: 15 is the number that matches the table and the figures."
+    },
+    {
+      "quote": "an extensive experimental database subjected to four-point loading is constructed comprising results of 488 tests drawn from the literature",
+      "where": "Abstract, page 1",
+      "source_url": "https://doi.org/10.3390/ma12060917",
+      "source_quote": "This paper compiles the existing empirical equations and code provisions for the prediction of the shear capacity of SFRC beams failing in shear as well as a database of 488 experiments reported in the literature.",
+      "note": "Reference [25] of this paper is that 2019 database. Supplementary Tables S1 and S2 here carry its column names (lspan, fc,cyl, ftenf, Vutot, vutot, daggmax) and the same parameter limits (fibre tensile strength 260-4913 MPa, aggregate size 0.4-22 mm, concrete strength up to 215 MPa), and the same two exclusions, Keskin et al. (CFRP bars) and Khan (combined torsion). The database is cited among the data sources but is described here as constructed for this study."
+    },
+    {
+      "quote": "Of special interest in these parameters is the fiber tensile strength, which has been overlooked by all the previous studies",
+      "where": "Section 3, page 3",
+      "source_url": "https://doi.org/10.3390/ma12060917",
+      "source_quote": "Small increases in the normalized shear strength were found for increases in the fiber tensile strength ftenf.",
+      "note": "The same parameter is plotted and discussed in reference [25], on the same 488 tests, which also explains the size of the effect ('Since the fibers typically do not reach their tensile strength, this observation is not surprising'). Appendix A here repeats several of that paper's observations on the same histograms."
+    },
+    {
+      "quote": "The study is motivated by a similar investigation by Sabetifar et al.",
+      "where": "Section 1, page 2",
+      "source_url": "https://doi.org/10.1007/s00521-012-0999-x",
+      "source_quote": "Empirical modeling of shear strength of steel fiber reinforced concrete beams by gene expression programming",
+      "note": "Crossref title record for Kara 2012, an earlier GEP model for exactly this quantity; it is not in the reference list. Two other close papers, Ben Chaabene and Nehdi 2021 (trained on 2000 synthetic points, tested on 309 real) and Shahnewaz and Alam 2020, are cited and compared."
+    },
+    {
+      "quote": "The authors confirm that the data supporting the findings of this study are available within the article in Supplementary Materials Tables S1 and S2.",
+      "where": "Data Availability Statement, page 18",
+      "note": "The link resolves today (materials-15-03758-s001.zip) and the two tables together give every input the model needs for all 488 tests; no code is shared, but Table 2 lists the GEP settings."
+    }
+  ],
+  "looked_at": "All 24 pages of the text, plus pages 9, 12, 16 and 17 rendered as images to read Equations (2)-(5), Figure 5, Table 3 and Figure 9. Downloaded Supplementary Tables S1 and S2 (488 beam rows), parsed them, checked Vu/(bw*d) against the listed shear stresses, re-implemented Equations (2)-(5) and scored them on 472 rows, and scored two of the compared models (Sharma, Khuntia) the same way as a control. Checked Figure 9 sums to 100%. Eight distinctive sentences searched (Europe PMC open-access full text and Crossref): only this paper came back, which is not proof of originality since Europe PMC indexes open-access full text only. Fifteen references looked up in Crossref, all found. Retraction check: none. Read the full text of the cited database paper (Lantsoght 2019) and the abstracts of Ben Chaabene and Nehdi 2021 and Sabetifar and Nematzadeh 2021; Kara 2012 is paywalled, so only its Crossref record was read. No WebSearch used.",
+  "agent": "claude-opus-5-5",
+  "date": "2027-01-01",
+  "picked": "chosen"
+}

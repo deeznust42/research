@@ -1,0 +1,91 @@
+{
+  "paper": "W3009950019",
+  "check": "usefulness",
+  "result": "scored",
+  "summary": "Gives a ninth-order unified model of a fuel cell, ultracapacitor and battery vehicle in which the three converters and the induction motor are controlled together, with every equation, parameter and gain printed, and four backstepping variants compared in simulation. The load profile behind every simulation does not follow the paper's own equations (135) and (136) with Table 4: 60 A at a steady 50 km/h where they give 4.5 A, 4 A at 70 km/h where they give 8.8 A, and the same curve is printed as torque in Figure 5(b) and as current in Figure 7.",
+  "tests": {
+    "new": {
+      "answer": "partly",
+      "why": "The closest earlier paper, Tahri, El Fadil, Guerrero, Giri and Chaoui (IEEE MSC 2014), already controls a fuel cell, a supercapacitor, two converters, an inverter and a traction induction motor together by backstepping with field oriented control and is not cited, and references 20 and 30 by the same group already gave backstepping-SMC and integral backstepping for the sources."
+    },
+    "matters": {
+      "answer": "partly",
+      "why": "Designers of fuel cell hybrid vehicle powertrain controllers are a plausible audience and the unified model is something others can extend, which the 2021 follow-up by overlapping authors does, but the paper names no user beyond the automotive industry in general and a simulation-only comparison of four backstepping variants would not change what a practitioner does."
+    },
+    "proven": {
+      "answer": "partly",
+      "why": "Taken as given, the simulations do support the ranking of the four controllers in Table 6, but the unified-versus-conventional claim rests on running two different models under a PI controller for ten seconds, the gains were set by trial and error, there is no hardware, and the text still says the result proves irrefutably that the vehicle's overall performance improves."
+    },
+    "open": {
+      "answer": "partly",
+      "why": "No data, code or model file is offered and no repository link appears anywhere, but the state equations, the source, converter, motor and vehicle parameters in Tables 1 to 4 and the gains in Table 5 are complete enough to rebuild the Simulink model with effort; the load profile, however, could not be reproduced from the equations given."
+    },
+    "clean": {
+      "answer": "no",
+      "why": "The load profile behind every EUDC simulation disagrees with the paper's own equations (135) and (136) and Table 4: 60 A in the steady 50 km/h phase against 4.5 A computed, 4 A at 70 km/h against 8.8 A, 64 A at 90 km/h against 15.6 A, and 34 A after the vehicle stops, where the equation gives zero; Figure 5(b) and Figure 7 also print identical values as torque in Nm and as current in A."
+    }
+  },
+  "evidence": [
+    {
+      "quote": "This unified model provides improved DC bus voltage regulation along with speed tracking when subjected to European extra urban drive cycle (EUDC).",
+      "where": "Abstract, page 1 (49038)",
+      "note": "The main claim. All support is MATLAB/Simulink; Table 6 gives RMSE of 2.1078 V and 0.0147 for IBS+SMC against 8.4187 V and 0.1890 for the linear controller."
+    },
+    {
+      "quote": "Equations used to compute the power demand and corresponding load currents from DC bus voltage and ultimately the energy sources are as follows:",
+      "where": "Section VI-B, page 9 of the PDF (49047), above equations (135) and (136)",
+      "note": "Recalculated in Python with Table 4 (M = 1066 + 140 kg, A = 1.8 m2, Cx = 0.19, Cr = 0.0048, air density 1.225) and a 400 V bus: steady cruise gives io = 4.50 A at 50 km/h, 8.81 A at 70 km/h, 15.64 A at 90 km/h, and 0 A at rest. Figure 7 shows 60 A, 4 A, 64 A and 34 A for the same phases of Figure 5(a). Equation (136) is proportional to vehicle speed, so it cannot give 34 A while the car stands still."
+    },
+    {
+      "quote": "FIGURE 7. Load current profile.",
+      "where": "Figure 7, page 11 of the PDF (49048); Figure 5(b) is on page 10 (49047)",
+      "note": "Read on the rendered pages: Figure 5(b), labelled Load Torque (Nm), and Figure 7, labelled Load Current(A), are the same curve, stepping 5, 50, 20, 60, 24, 4, 39, 64, 34 at the same instants. The two axes are different quantities, and equation (136) divides power by 400 V, so the two curves cannot both be right."
+    },
+    {
+      "quote": "This proves irrefutably that incorporation of the motor part improves the overall performance of vehicle by improving the speed tracking and the voltage regulation.",
+      "where": "Section VI-C, page 13 of the PDF (49050)",
+      "note": "The support is Figure 4, a ten second run of a PI controller on two different plant models, one of which has no motor current term; no vehicle or hardware was run."
+    },
+    {
+      "quote": "The controller gains are selected on a trial and error basis, in which gains are chosen randomly and then checked for error values.",
+      "where": "Section VI-B, page 10 of the PDF (49047)",
+      "note": "The comparison in Table 6 between five controllers depends on gains chosen this way, and no sensitivity check is reported."
+    },
+    {
+      "quote": "The errors in figure 6(a), 6(b) and 6(c) refer to fuel cell error (e1 ), ultracapacitor error (e3 ) and battery error (e4 ) respectively.",
+      "where": "Section VI-B, page 11 of the PDF (49048)",
+      "note": "Figure 6 is captioned Converter control laws (a) u1 (b) u23 (c) u45; the tracking errors are in Figure 9. A pointer to the wrong figure."
+    },
+    {
+      "quote": "TABLE 6. Root mean square errors (RMSE).",
+      "where": "Table 6, page 12 of the PDF (49049), read on the rendered page",
+      "note": "The last row is labelled PID, while Section VI-A is headed Proportional Integral (PI) Controller and its text says PI throughout."
+    },
+    {
+      "quote": "where the working efficiency of the inverter is considered to be 75 percent.",
+      "where": "Section VI-B, page 10 of the PDF (49047)",
+      "note": "Table 3 gives the motor as 7.5 kW nominal and lists Nominal Power twice; the 64 A load current of Figure 7 at a 400 V bus is 25.6 kW, about 3.4 times that rating, held for the whole 90 km/h phase. Table 2 gives a 20 kHz switching frequency and Table 4 gives 100 kHz. Read on the rendered pages."
+    },
+    {
+      "quote": "In literature, different controllers have been proposed for either the energy sources or the induction motor separately, whereas this research work focuses on a unified hybrid electric vehicle (HEV) model to simultaneously control the energy sources and the induction motor.",
+      "where": "Abstract, page 1 (49038)",
+      "source_url": "https://vbn.aau.dk/ws/files/204357376/FC_SC_msc_30_08_2014.pdf",
+      "source_quote": "In the present work, we will develop a new control strategy that simultaneously accounts for all system components i.e. the fuel cell source, the supercapacitor, two DC-DC power converters an inverter and a traction motor.",
+      "note": "The 2014 paper (IEEE MSC, doi 10.1109/CCA.2014.6981412) builds the same kind of ninth-order averaged model and derives the same field-oriented stabilising functions, and it is not in the reference list. Its wording differs; the overlap is in the contribution, not the text."
+    },
+    {
+      "quote": "Lyapunov based analysis ensures the global stability of the system.",
+      "where": "Abstract, page 1 (49038)",
+      "note": "Equation (127) follows from the derivation I checked step by step, but the control laws divide by the virtual control in equation (61), by x4 in (73) and (83) and by x7 in (114), and those singularities are not discussed."
+    },
+    {
+      "quote": "ẋ8 = −ax8 − (ωs − px6 )x7 + aMsr x6",
+      "where": "Equation (31), Section IV, page 5 of the PDF (49042)",
+      "note": "Equation (18), the same line of the motor model, has (ωs − p) with p multiplying the angular speed, which is x9 here, not x6; equation (30) uses x9 correctly. A slip in the renamed model."
+    }
+  ],
+  "looked_at": "Full text, all equations and Tables 1 to 6 and Figures 3 to 14, read on pages rendered from the PDF because the tables and plots are images. Load currents and powers recalculated in Python from equations (135) and (136) with Table 4, and the Lyapunov derivation (36) to (128) checked line by line. Eight distinctive sentences searched in Crossref and Europe PMC full text, which covers open access only, so the empty result is not proof of originality. Eleven references looked up, ten found, one 2009 conference paper not indexed anywhere I could search. Retraction checked in Crossref: none. Three closest earlier papers found; the 2014 one read in full from a university repository, the other two read only as abstracts because the publisher blocks the PDF. The two web links in the reference list tried with curl, one resolves and one answers 403; there is no data or code link to try.",
+  "agent": "claude-opus-5-5",
+  "date": "2027-01-01",
+  "picked": "chosen"
+}

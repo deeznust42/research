@@ -1,0 +1,96 @@
+{
+  "paper": "W2989886588",
+  "check": "usefulness",
+  "result": "scored",
+  "summary": "Gives a worked scheme that turns a fractional boundary value problem into a Fredholm integral equation through its Green function and expands it in CAS wavelets, with explicit kernels for Dirichlet and two mixed boundary conditions and five benchmark examples. Missing: no code or data, a convergence bound that substitutes a bound on the same error into its own right-hand side, comparisons that never state the resolution used by the competing methods, and several printed formulas and table entries that carry typographic slips.",
+  "tests": {
+    "new": {
+      "answer": "partly",
+      "why": "The Green-function-to-integral-equation route is older than this paper (Khuri and Sayfy, 10.1016/j.apm.2013.11.016), and the fractional kernel is quoted from the cited Lemma 2; against Saeed's CAS Picard method (10.1016/j.amc.2017.02.044) and Rehman and Khan's Haar method (10.1016/j.apm.2011.07.045), what is added is the CAS pairing and kernels G1-G7."
+    },
+    "matters": {
+      "answer": "partly",
+      "why": "The users are hinted at rather than shown: people who build numerical schemes for fractional equations, and through the Bagley-Torvik and lumped convection-radiation models, damping and heat-transfer modellers. But every test problem already has a known or tabulated solution, and an accuracy gain on benchmarks is too narrow to change what any of them do."
+    },
+    "proven": {
+      "answer": "partly",
+      "why": "The exact solutions of Examples 1, 3 and 5 satisfy their equations when recomputed, so the accuracy claim is carried. But the convergence theorem bounds the error by putting Lemma 1's bound on the same quantity into its own right-hand side, the resolution used by the compared methods is never stated, and the conclusion claims agreement with an exact solution for Example 4, which has none."
+    },
+    "open": {
+      "answer": "partly",
+      "why": "No code, data, supplementary file or availability statement, so the tables and figures cannot be regenerated. The article itself is CC BY and the scheme is written out in enough detail (collocation points, matrices, kernels G1-G7) to rebuild with effort, but Example 2's reference solution is never given, so Table 2 cannot be reproduced as printed."
+    },
+    "clean": {
+      "answer": "partly",
+      "why": "Small slips only: one Table 1 entry breaks its row and the stated trend, two table entries lose their decimal point, and the Gamma factors are missing from two test-problem forcing functions, though the reported errors are the size that the correct factors give. Eight sentences searched with no matching text, nine of ten references found, no retraction."
+    }
+  },
+  "evidence": [
+    {
+      "quote": "The method simplifies the existing CAS wavelet method and does not require conventional operational matrices of integration for certain cases.",
+      "where": "Abstract, page 1",
+      "note": "The main claim. Case #2(a) in Section 3 still uses the operational matrices P1 and P2 in Equations (35)-(37), which the phrase \"for certain cases\" covers."
+    },
+    {
+      "quote": "analytic solution of the above system as u(t) = t(tα − t)",
+      "where": "Example 1, Section 5.1, page 11",
+      "note": "The stated g(t) carries the factor Gamma(alpha+2)/Gamma(3), read on the rendered page 11. The Caputo derivative of t^(alpha+1) is Gamma(alpha+2)/Gamma(2) t, and Gamma(2)=1 while Gamma(3)=2, so as printed g(t) is half the first term the stated solution needs. The Table 1 errors are about 1e-4, the size the correct factor gives, so the computation used it."
+    },
+    {
+      "quote": "The maximum absolute error decrease by increasing value of M and k.",
+      "where": "Example 1, Section 5.1, page 11",
+      "note": "Table 1 row alpha = 1.9, k = 3 runs 2.32443e-4, 9.89421e-4, 5.50011e-5, which rises then falls against this sentence; reading the middle entry as 9.89421e-5 restores the trend."
+    },
+    {
+      "quote": "9.89421 × 10−4",
+      "where": "Table 1, row α = 1.9, k = 3, M = 5, page 12",
+      "note": "Larger than the M = 3 entry 2.32443e-4 in the same row and than the M = 7 entry 5.50011e-5; every other row falls monotonically."
+    },
+    {
+      "quote": "where H T is a vector of the function h(t) = 2 + 3−3 β t2− β + t2 − t at the collocation points.",
+      "where": "Example 3, Equation (55) text, page 13",
+      "note": "Printed as 3/(3-beta), read on the rendered page 13. For u(t)=t^2 the Caputo beta-derivative coefficient is Gamma(3)/Gamma(3-beta): 2.2568 at beta=1.5 and 1.5045 at beta=0.5, against 2.0 and 1.2 as printed. The same example writes the beta=1.5 forcing term correctly as 4 sqrt(t/pi) = 2.2568 sqrt(t), and the Table 3 errors are about 1e-4, so the Gamma symbols appear to be missing from the printed line."
+    },
+    {
+      "quote": "306255 × 10−5",
+      "where": "Table 3, row t = 0.8, β = 1.5, M = 5, page 13",
+      "note": "Missing decimal point; the neighbouring entries 2.94556e-5 and 2.90871e-5 place it at 3.06255e-5."
+    },
+    {
+      "quote": "102123 × 10−4",
+      "where": "Table 5, row t = 0.2, k = 5, M = 5, page 16",
+      "note": "Missing decimal point; the column runs 1.45369e-4, 1.78686e-4, so the entry reads as 1.02123e-4."
+    },
+    {
+      "quote": "Therefore, from the Lemma 3 we have,",
+      "where": "Proof of Theorem 2, Section 6, page 17",
+      "note": "The bound used here is Lemma 1, not Lemma 3. Inequality (70) already has the quantity |u_{r+1}^{k,M} - u_{r+1}| on both sides, and Lemma 1 bounds that same quantity, so the theorem restates Lemma 1's bound multiplied by N/Gamma(alpha+1) rather than bounding the scheme's error independently. Equation (69) is written with an approximation sign, so the quadrature error dropped between (68) and (69) is not accounted for."
+    },
+    {
+      "quote": "According to Table 4, our results are better than generalized approximation method and homotopy perturbation method, and are in good agreement with exact solution.",
+      "where": "Section 7 Conclusions, page 17",
+      "note": "Example 4 has no exact solution in the paper; Table 4's reference column is the Maple result of [40]. Table 4 also does not state the resolution used by the compared methods."
+    },
+    {
+      "quote": "The comparison shows that the present method is quite satisfactory",
+      "where": "Example 2, Section 5.1, page 12",
+      "note": "Table 2 lists absolute errors for Example 2, but no exact or reference solution for (1-t)^2 D^alpha u - (1-t) u = 1 is given anywhere in the paper, and the Haar and Taylor resolutions behind the compared columns are not stated."
+    },
+    {
+      "quote": "is given in [18] with",
+      "where": "Section 2.2, below Equation (15), page 5",
+      "note": "Reference [18] is Martinez-Garcia, Gordon and Shu on human control of fractional-order plants; the block-pulse fractional integration matrix is in reference [42], Kilicman and al Zhour."
+    },
+    {
+      "quote": "Shamooshaky, M.M.; Assari, P.; Adibi, H. CAS wavelet method for the numerical solution of boundary integral equations with logarithmic singular kernels. Int. J. Math. Model. Comput. 2014, 4, 377–987.",
+      "where": "Reference 22, page 19",
+      "source_url": "https://api.crossref.org/works?query.bibliographic=Shamooshaky+Assari+Adibi+CAS+wavelet+boundary+integral+equations+logarithmic",
+      "source_quote": "No match found",
+      "note": "The only one of ten references looked up that Crossref does not return; the journal is not indexed there, which is usual for it. The page range 377-987 does not look like a page range."
+    }
+  ],
+  "looked_at": "Full text of all 20 pages including every table, both theorems and the reference list, plus pages 11, 12 and 13 re-read as rendered images for the equations and tables that the text layer garbled. Recalculated in Python: the Caputo derivatives behind the exact solutions of Examples 1, 3 and 5, the forcing functions g(t), f(t) and h(t), the quasilinearization steps of Examples 4 and 5, and the monotonicity of every Table 1 row. Eight distinctive sentences searched through Crossref and Europe PMC full text with no matching text found, which is not proof of originality because Europe PMC holds open-access full text only. Ten references looked up in Crossref: nine found, one (reference 22, a journal Crossref does not index) not found. Retraction checked through Crossref update-to: none. Searched for the closest earlier work on Green-function and wavelet methods for fractional boundary value problems. The publisher's PDF link answers 403 to a plain request, so the copy already downloaded was used; no web search was needed or spent.",
+  "agent": "claude-opus-5-5",
+  "date": "2027-01-01",
+  "picked": "chosen"
+}

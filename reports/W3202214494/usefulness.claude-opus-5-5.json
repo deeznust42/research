@@ -1,0 +1,103 @@
+{
+  "paper": "W3202214494",
+  "check": "usefulness",
+  "result": "scored",
+  "summary": "Gives a three-layer WBAN design for remote COVID-19 monitoring and a very light cipher: letters to 8-bit binary, XOR with an 8-bit key, bits then drawn as red and green. MATLAB timings show it faster than AES, ECC and Diffie-Hellman. Nothing in it detects COVID-19: the Monte Carlo step picks positive, negative or allergic at random, no patient data is used and no accuracy is measured, so the title's detection claim and the abstract's 90% are untested. No code, data or link. All 20 references looked up exist.",
+  "tests": {
+    "new": {
+      "answer": "no",
+      "why": "Lightweight WBAN encryption is already the subject of the first author's own IEEE Access 2020 paper (10.1109/ACCESS.2020.3028686), of Hussain et al. 2020 (10.1007/s11277-020-07702-7) and of Alshamsi 2016, and cognitive-radio WBAN routing of Bhatia et al.; here a key step becomes a random draw, and one XOR with an 8-bit key predictably beats AES, ECC and Diffie-Hellman on time."
+    },
+    "matters": {
+      "answer": "partly",
+      "why": "Physicians and hospitals monitoring COVID-19 patients at a distance are named as the users and the 2021 need was real, but with no measured detection accuracy and a cipher keyed by one 8-bit value, nothing here would change what such a team does."
+    },
+    "proven": {
+      "answer": "no",
+      "why": "The title and abstract claim COVID-19 detection with 90% better results, but the only experiment is MATLAB encryption and decryption timing: no patients, no dataset, no accuracy, and no result anywhere reports 90%; the six attack-resistance claims are asserted, not tested."
+    },
+    "open": {
+      "answer": "partly",
+      "why": "The cipher can be rebuilt from Tab. 3 and Eqs. (1) to (7), but there is no code, no data and no link of any kind in the paper, and the timing figures cannot be reproduced: Fig. 9 gives no input size, neither of its axes carries a unit, and two of its four baselines are never defined."
+    },
+    "clean": {
+      "answer": "partly",
+      "why": "All 20 references looked up exist, Crossref shows no retraction, and eight sentences matched nothing, but the text gives a healthy temperature of 36.5 to 37.2 C while Tab. 1 on the same page says up to 36.5 to 37 C, the introduction says 218 countries and Section 2 says 210, and reference [3] is dated 2019 with PMID as the journal when it is The Lancet, 2003."
+    }
+  },
+  "evidence": [
+    {
+      "quote": "Monte Carlo based covid-19 detection technique gives 90% better results in terms of time complexity, performance, and efficiency",
+      "where": "Abstract, page 1 (2365)",
+      "note": "The main claim, repeated in Section 1 and the Conclusion. No result in the paper reports 90%: the only measurements are the timing bars of Figs. 5 to 9. From Fig. 9 read on the rendered page, AES 400 to the proposed 50 on the left axis is (400-50)/400 = 87.5%, and from Fig. 8 about 900 to about 50 is 94.4%; neither is 90% and neither is stated."
+    },
+    {
+      "quote": "Therefore, the proposed scheme randomly selects anyone's real-time health status and process encryption algorithm procedure to avoid network issues.",
+      "where": "Section 4, Encryption and Decryption Procedure, page 6 (2370)",
+      "note": "Fig. 2 on the same page shows the same step, Select Status Randomly, fed from positive, negative and allergic. A status drawn at random is not a detection, and no rule linking the sensed temperature and breathing rate to a status is given anywhere."
+    },
+    {
+      "quote": "Based on these variables, COVID-19 positive, negative, or simple allergic problem can be predicted with reasonable accuracy",
+      "where": "Section 4, page 5 (2369)",
+      "note": "No accuracy, sensitivity or specificity appears anywhere in the paper, and no patient data, simulated or real, is described."
+    },
+    {
+      "quote": "Experimental results are calculated over the MATLAB based on the encryption and decryption time consumption.",
+      "where": "Section 5, page 9 (2373)",
+      "note": "Timing is the only thing measured. The whole detection half of the title is left without an experiment."
+    },
+    {
+      "quote": "A random selection algorithm is used to exactly identify the real time health status at any time",
+      "where": "Section 1, contributions, page 2 (2366)",
+      "note": "A random draw among three labels cannot identify a status exactly; this contribution and the method in Section 4 do not agree."
+    },
+    {
+      "quote": "Now convert these numeric values into 8-bits binary and perform XOR logical operation with the key generated 8-bit binaries.",
+      "where": "Section 4, page 6 (2370)",
+      "note": "With Tab. 2, whose S-Box maps 0 to 7 onto 7 to 0, that is a bit reversal of one chosen integer, so the key is a single 8-bit value: 2**8 = 256 possibilities. A single XOR beating AES, ECC and Diffie-Hellman on time is the expected outcome, not a finding."
+    },
+    {
+      "quote": "The proposed technique avoids this common attack by providing encryption and decryption process with the key generation scheme.",
+      "where": "Section 6.1 Plaintext Attack, page 12 (2376)",
+      "note": "Asserted without a test. For the scheme as written, one known plaintext-ciphertext pair returns the key: with P = 15 and key 181, C = 186, and P XOR C = 181 recovers it, checked in Python."
+    },
+    {
+      "quote": "temperature of COVID patient is 38 to 40",
+      "where": "Section 4, page 5 (2369)",
+      "note": "The sentence continues: while in comparison the healthy patients have 36.5 to 37.2 C. Tab. 1 on the same page gives the normal range as Up to 36.5 to 37 C, so text and table disagree on the upper bound."
+    },
+    {
+      "quote": "Up to 36.5 to 37",
+      "where": "Tab. 1, page 5 (2369)",
+      "note": "The table value, 37 C, against 37.2 C in the text just above it. A secondary number, not a main result."
+    },
+    {
+      "quote": "The COVID-19 has affected around 218 countries and territories worldwide",
+      "where": "Section 1, page 2 (2366)",
+      "note": "Section 2 on page 3 says in 210 different countries and territories around the world. The two counts differ, and neither carries a date."
+    },
+    {
+      "quote": "Encryption and decryption computational time complexity is clearly lesser than in compared algorithms ECC [20] and AES [21].",
+      "where": "Section 5.6, page 11 (2375)",
+      "note": "Fig. 9, read on the page rendered at 300 dpi, compares five bars: AES, ECC, CRLNC, Algorithm4 and Monte Carlo based Algorithm. CRLNC and Algorithm4 appear nowhere in the text or the references, neither axis carries a unit, and no input size is given, so the comparison cannot be checked."
+    },
+    {
+      "quote": "A. R. Falsey and E. E. Walsh, \"Novel coronavirus and severe acute respiratory syndrome,\" PMID, vol. 361, pp. 1312-1313, 2019.",
+      "where": "Reference [3], page 15 (2379)",
+      "source_url": "https://doi.org/10.1016/S0140-6736(03)13084-X",
+      "source_quote": "Novel coronavirus and severe acute respiratory syndrome",
+      "note": "The work exists, in The Lancet, volume 361, pages 1312-1313, but in 2003, not 2019, and PMID is not the journal name."
+    },
+    {
+      "quote": "M. Barstugan, U. Ozkaya and S. Ozturk, \"Coronavirus (COVID-19) classification using CT images by machine learning methods,\" ACM, vol. 542, no. 7639, pp. 10, 2020.",
+      "where": "Reference [8], page 15 (2379)",
+      "source_url": "https://arxiv.org/abs/2003.09424",
+      "source_quote": "Coronavirus (COVID-19) Classification using CT Images by Machine Learning Methods",
+      "note": "The work exists as an arXiv preprint of 20 March 2020; the venue, volume and issue given do not belong to it."
+    }
+  ],
+  "looked_at": "Full text of all 16 pages, both tables, the reference list and Eqs. (1) to (7); Figs. 2, 5, 6, 7, 8 and 9 read on pages rendered at 110 to 300 dpi, since the PDF text holds no figure values. Recalculated in Python: the Fig. 9 gap (400 to 50 is 87.5%), the Fig. 8 gap (about 900 to about 50 is 94.4%), the 256-value key space implied by Tab. 2, and known-plaintext key recovery for the described XOR. Eight distinctive sentences searched in Europe PMC open-access full text and in Crossref: no match, but Europe PMC holds open-access full text only, so that is not proof the text is original. One web search on the cognitive radio definition sentence in Section 5.7 returned only patent background text with similar wording and no verbatim source; that phrasing is a standard textbook definition and is not counted against the paper. Twenty references looked up in Crossref and arXiv and all twenty were found, two with wrong venue or year. Crossref shows no retraction and no update-to. The paper contains no data, code or materials link, so there was nothing to try with curl; the publisher copy was fetched and matches the file read here byte for byte.",
+  "agent": "claude-opus-5-5",
+  "date": "2027-01-01",
+  "picked": "chosen"
+}

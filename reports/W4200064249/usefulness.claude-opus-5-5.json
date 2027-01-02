@@ -1,0 +1,127 @@
+{
+  "paper": "W4200064249",
+  "check": "usefulness",
+  "result": "scored",
+  "summary": "Pools 438 published FRC, ECC and HPFRCC mixes into one dataset and adds a strain-hardening/softening classifier to the usual compressive strength, tensile strength and strain predictions, comparing five models. Nothing is shared: no data file, no code, no settings for the GAN or for the winning XGBoost. The models are trained on GAN samples built from the whole original set and then tested on that same set, so the accuracies are not evidence about new mixes. The CART confusion matrix totals 449 samples, more than the 438 collected.",
+  "tests": {
+    "new": {
+      "answer": "partly",
+      "why": "Guo et al. 2021 (Materials 14, 3143) already predicted compressive strength, tensile strength and ductility of HPFRCC with ANN, SVR, CART and XGBoost, and Marani et al. 2020 (Materials 13, 4757) already used a tabular GAN on concrete mix data; the real addition is the strain-hardening/softening classifier, for which I found no earlier work, on a pooled FRC, ECC and HPFRCC dataset."
+    },
+    "matters": {
+      "answer": "yes",
+      "why": "Mix designers of strain-hardening FRC are a named group with a documented need: this paper and Guo et al. 2021 both record that such mixes are reached by extensive trials and that no design guidelines exist, so a screen that says in advance whether a mix should strain-harden would change which mixes get cast."
+    },
+    "proven": {
+      "answer": "no",
+      "why": "Training used 1,000 GAN samples generated from the whole original dataset and testing used that same original dataset, so the reported test R2 of 0.95 and 98.4% classification accuracy are not a measure of performance on mixes the models had not seen, and the only check on outside data is eight mixes in Figure 5 whose source is not cited."
+    },
+    "open": {
+      "answer": "no",
+      "why": "There is no data file, no code and no supplementary material on the publisher's record; the availability statement points to the article, which carries only ranges, means and standard deviations in Table 1; and the GAN is described without architecture or parameters while the winning XGBoost is said to run on the defaults of an unnamed library."
+    },
+    "clean": {
+      "answer": "no",
+      "why": "The CART confusion matrix in Table 5 totals 449 samples, more than the 438 collected and the 424 left after 14 were removed, and puts 205 in true class 0 where the SVM panel on the same page puts 194; that panel's AUC of 0.99 matches neither the 0.98 nor the 0.96 given for SVM in Table 6. Eight sentences searched found no matching text, 10 of 12 references were found, and there is no retraction."
+    }
+  },
+  "evidence": [
+    {
+      "quote": "As a result, it predicts, for the first time, the post-peak fracture behavior of fiber-reinforced concrete matrices.",
+      "where": "Abstract, page 1",
+      "note": "The main claim: a model that tells strain hardening from strain softening out of the mix design, alongside three regression outputs."
+    },
+    {
+      "quote": "A virtual dataset of 1000 samples is successfully extracted by this model and is used for training while the original set is used for testing.",
+      "where": "Section 1, page 2",
+      "note": "Figure 2 on page 4 shows the chain Original Data Set, Data Cleaning, Data Normalization, GAN, Virtual Data, and Figure 4 on page 11 repeats it as training by the virtual dataset, so the GAN was fitted to the whole original set. The set called testing therefore shaped the training data, and no split or cross-validation is described anywhere in the paper."
+    },
+    {
+      "quote": "The predictive models are accurate enough to replace the extensive experimentation trails required for optimizing FRC according to desired needs.",
+      "where": "Section 5, page 12",
+      "note": "The size of this claim is far above the evidence: every reported score comes from the original dataset that generated the training data."
+    },
+    {
+      "quote": "The model was practiced for validation by published experiments' data. Samples with one varying parameter were checked.",
+      "where": "Section 4.2, page 11",
+      "note": "The only data outside both sets. Figure 5 shows eight mixes, four varying fly ash and four varying fiber content, with no citation of where they came from and no numbers given."
+    },
+    {
+      "quote": "Results reveal that XGBoost is accurate in predicted values, and classification made by the model about post cracking behavior is also 100% true.",
+      "where": "Section 4.2, page 11",
+      "note": "100% on eight samples read off a bar chart, with the source of the samples not named."
+    },
+    {
+      "quote": "There are 438 data samples are cumulatively used to develop the comprehensive model for FRC containing 194 samples [17–35], 231 ECC, and 13 HPFRC [36–98] extracted from published literature.",
+      "where": "Section 1, page 2",
+      "note": "194 + 231 + 13 = 438, so this sum is right. It also fixes the class sizes for the strain-hardening test: 194 FRC in class 0 and 231 + 13 = 244 in class 1."
+    },
+    {
+      "quote": "Fourteen such samples were removed, e.g., mix with 10% fibers, as it was an outlier, so it was removed.",
+      "where": "Section 3.1, page 6",
+      "note": "438 - 14 = 424, so no evaluation on original data can hold more than 424 samples."
+    },
+    {
+      "quote": "179 ... 26 ... 1 ... 243",
+      "where": "Table 5, CART confusion matrix, page 9, read on the rendered page because the table is an image in the PDF",
+      "note": "179 + 26 + 1 + 243 = 449, which is 11 more than the 438 samples collected, 25 more than the 424 left after removal, and not the 1,000 virtual samples either; so no set described in the paper has 449 members. Its accuracy, (179 + 243) / 449 = 93.99%, matches neither the 94.67% training nor the 93% testing accuracy given for CART in Table 6. Its true class 0 row holds 179 + 26 = 205 samples against the 194 FRC samples stated in Section 1."
+    },
+    {
+      "quote": "185 ... 9 ... 2 ... 242",
+      "where": "Table 5, SVM confusion matrix, page 9, read on the rendered page because the table is an image in the PDF",
+      "note": "185 + 9 + 2 + 242 = 438, and true class 0 holds 194 and class 1 holds 244, matching the dataset as collected but not the 424 left after 14 were removed. Its accuracy, (185 + 242) / 438 = 97.49%, matches the 97.5% given as SVM training accuracy in Table 6, although training is stated to use the 1,000 virtual samples. The AUC printed on the panel beside it is 0.99, while Table 6 gives SVM 0.98 for training and 0.96 for testing."
+    },
+    {
+      "quote": "Data Availability Statement: Data is contained within the article.",
+      "where": "Back matter, page 12",
+      "note": "The 438 mixes, the 1,000 virtual samples and the trained models are not in the article; Table 1 gives only the range, mean and standard deviation of each input. The publisher's record for the article lists no supplementary files."
+    },
+    {
+      "quote": "XGBoost showed good results using the default hyperparameters without any tuning.",
+      "where": "Section 3.2, page 6",
+      "note": "Table 2 lists tuned hyperparameters for ANN, SVM, CART and GPR only, and no software or version is named, so the settings of the model the paper recommends are not recorded. Section 2.2 describes the GAN in three sentences with no architecture, loss or training parameters."
+    },
+    {
+      "quote": "These methods have already been applied to predict compressive strength, tensile strength, and strain capacity of high-performance fiber-reinforced cementitious composites (HPFRCC) [12] using 387 samples.",
+      "where": "Section 1, page 2",
+      "note": "The closest earlier paper, cited as [12], covers the same three regression targets with four of the same five methods, 14 of the 15 input types and its own data augmentation step.",
+      "source_url": "https://doi.org/10.3390/ma14123143",
+      "source_quote": "This study considers a total of 14 different mix design variables and predicts the ductility of HPFRCC for the first time, in addition to the compressive and tensile strengths."
+    },
+    {
+      "quote": "which was more accurate compared to the previous models [12] in which RMSE for a training set of compressive strength, tensile strength, and ductility as 2.5, 0.36, and 0.25, respectively, while for the testing set RMSE is 6.75, 0.774, and 0.785, respectively.",
+      "where": "Section 4.1, page 9",
+      "note": "These numbers check out as conversions: reference [12] reports MSE of 6.268, 0.130 and 0.063 for training and 45.57, 0.602 and 0.617 for testing, whose square roots are 2.50, 0.36, 0.25 and 6.75, 0.776, 0.786. The comparison is still not like for like, because those figures come from a held-out split with K-fold cross-validation while these come from a set the GAN was fitted to.",
+      "source_url": "https://doi.org/10.3390/ma14123143",
+      "source_quote": "For the prediction of the compressive strength, the XGBoost model exhibits the highest accuracy: R 2 = 0.921, R = 0.966, and MSE = 45.57."
+    },
+    {
+      "quote": "Cement-to-cement ratio 1 1 1 0",
+      "where": "Table 1, row 1, page 4",
+      "note": "One of the 15 input parameters has range 1, mean 1 and standard deviation 0, so it is the same for every sample and carries no information."
+    },
+    {
+      "quote": "There are no defined guidelines for preparing a mixed design of strain hardening FRC.",
+      "where": "Section 1, page 2",
+      "note": "The stated need, which the closest earlier paper also records."
+    },
+    {
+      "quote": "Hajj, E.Y.; Sanders, D.H.; Weitzel, N.D. Development of Specifications for Engineered Cementitious Composites for Use in Bridge Deck Overlays. Cem. Concr. Res. 2016, 14, 456.",
+      "where": "Reference 36, page 14",
+      "note": "One of two references out of 12 looked up that Crossref does not hold; it reads as a state transport department report rather than a Cement and Concrete Research article. The other was reference 101, a SAS Global Forum paper. Two grey-literature items out of 12 is normal.",
+      "source_url": "https://api.crossref.org/works?query.bibliographic=Development+of+Specifications+for+Engineered+Cementitious+Composites+for+Use+in+Bridge+Deck+Overlays",
+      "source_quote": "No match found"
+    },
+    {
+      "quote": "Bins, S.R.; Kumar, C.S.; Togi, S.; George, M. A Study of Engineered Cementitious Composites by Investigating its Compressive and Flexural Strength. Cem. Concr. Res. 2014, 11, 531950.",
+      "where": "Reference 50, page 14",
+      "note": "The work exists but the details are wrong: it is a 2021 preprint, and 531950 is part of its preprint number, not a page in Cement and Concrete Research. Several other entries carry the wrong venue or year, and references 38 and 61, 56 and 60 and 66, and 63 and 70 repeat the same works. These are slips in the list, not missing references.",
+      "source_url": "https://doi.org/10.21203/rs.3.rs-531950/v1",
+      "source_quote": "A Study of Engineered Cementitious Composites by Investigating its Compressive and Flexural Strength"
+    }
+  ],
+  "looked_at": "Full text, all six tables and five figures, with pages 4 and 6 to 11 rendered as images to read Tables 1, 3, 5 and 6 and Figures 2, 4 and 5, which are pictures in the PDF. Recalculated both confusion matrix totals and accuracies, the 194 + 231 + 13 dataset sum, R against R2 across Table 6, and the RMSE figures quoted for reference 12 against the MSE values in its own full text. Eight distinctive sentences searched in Crossref and Europe PMC full text, which holds open-access text only, so finding nothing there is not proof that a passage is original. Twelve references looked up in Crossref: 10 found, 2 grey-literature items not indexed. Retraction checked in Crossref and Europe PMC: none. Searched for the closest earlier work on machine learning for ECC and FRC properties, GAN augmentation of concrete data, and strain-hardening classification, and read Guo et al. 2021 in full. The paper offers no data or code link to try, and the publisher's record lists no supplementary files. No web search calls were used.",
+  "agent": "claude-opus-5-5",
+  "date": "2027-01-01",
+  "picked": "chosen"
+}

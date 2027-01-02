@@ -1,0 +1,86 @@
+{
+  "paper": "W3048995168",
+  "check": "usefulness",
+  "result": "scored",
+  "summary": "Gives a named list of six FDA-approved drugs, five of them sulfonamides, that dock into the LasR ligand-binding domain of P. aeruginosa, plus one 50 ns simulation of the best of them, sulfamerazine. Nothing is tested in the lab, no poses, data or code are shared, and every hit's MM-GBSA energy is 22 to 36 kcal/mol weaker than every reference inhibitor although the abstract calls them close. The lead compound's four reported hydrogen bonds are listed at 4.67-5.71 A, and 48 words in a row of the introduction appear in a 2006 paper that is not cited.",
+  "tests": {
+    "new": {
+      "answer": "partly",
+      "why": "Nain et al. 2019 already ran e-pharmacophore screening, Glide docking, MM-GBSA and MD against the same LasR site on ZINC, and Kalia et al. 2017 and Yang et al. 2009 screened structures and approved drugs against the same system; this swaps in the DrugBank FDA set and a pharmacophore built from 31 known inhibitors, which names new candidates but adds no new method."
+    },
+    "matters": {
+      "answer": "partly",
+      "why": "Medicinal chemists working on anti-virulence agents could pick up the six named drugs, and the paper says they can be tested in vitro, but no group is named as needing this, nothing was tested, and the hits are sulfonamide antibacterials, which sits awkwardly with the paper's own argument for acting without inhibiting bacterial growth."
+    },
+    "proven": {
+      "answer": "partly",
+      "why": "The docking, MM-GBSA and the single 50 ns run do support the ranking as computed, but the abstract calls the hits' affinities close to known inhibitors when every hit is 22 to 36 kcal/mol weaker on MM-GBSA, says simulations of top hit compounds when only the sulfamerazine complex was simulated, and the title's antibiofilm potential is never measured."
+    },
+    "open": {
+      "answer": "partly",
+      "why": "There is no data availability statement, no supplementary file, and no poses, trajectories or hit list are deposited; the inputs (PDB 6D6A, the DrugBank FDA subset) are public and the grid centre, box size, force fields and MD settings are given, so a rebuild is possible for someone with a Schrodinger licence."
+    },
+    "clean": {
+      "answer": "no",
+      "why": "Forty-eight words in a row of the introduction appear in the full text of a 2006 paper that is not in the reference list, and the lead compound's four reported hydrogen bonds are listed at 4.67-5.71 A where every other compound in the same two tables is 1.70-2.79 A. Ten references were looked up and all exist, and there is no retraction."
+    }
+  },
+  "evidence": [
+    {
+      "quote": "This study, thus concluded that sulfamerazine showed the highest binding affinity for the LasR-LBD binding pocket exhibiting strong inhibitory binding interactions during molecular dynamics (MD) simulation.",
+      "where": "Abstract, page 1",
+      "note": "The main claim. It rests on docking scores, MM-GBSA and one 50 ns simulation; no binding, inhibition or biofilm measurement is reported anywhere."
+    },
+    {
+      "quote": "LasI and LasR are members of conserved families of synthases and receptors that have been found in dozens of different species of Proteobacteria. Acyl-homoserine lactone (acyl-HSL) signals produced by homologs of LasI differ in their acyl side chains, and the receptors have differing specificities for the various acyl-HSLs",
+      "where": "Section 1, page 2",
+      "note": "48 words in a row. Europe PMC full-text search returns this exact phrase for Muh et al. 2006 (PMID 16966394) as well as for this 2020 paper; a deliberately altered version of the phrase returns nothing, so the index is matching the words in order. Three further sentences of the same paragraph return the same 2006 record. That paper is not in the reference list, and the citations at the end of the paragraph are to four other works.",
+      "source_url": "https://europepmc.org/article/MED/16966394",
+      "source_quote": "LasI and LasR are members of conserved families of synthases and receptors that have been found in dozens of different species of Proteobacteria. Acyl-homoserine lactone (acyl-HSL) signals produced by homologs of LasI differ in their acyl side chains, and the receptors have differing specificities for the various acyl-HSLs"
+    },
+    {
+      "quote": "Sulfamerazine 4 Lig(NH) . . ASP 73 4.67 TYR 56 . . Lig(O) 5.68",
+      "where": "Table 6, page 10",
+      "note": "The four contacts listed as sulfamerazine's hydrogen bonds are 4.67, 5.68, 5.71 and 5.18 A. The other eleven compounds in Tables 5 and 6 are 1.70-2.79 A, and a hydrogen bond is not formed at 4.7-5.7 A. Checked on the rendered page 10 of the PDF, so it is not a text-extraction slip."
+    },
+    {
+      "quote": "Evidently, sulfamerazine formed four H-bond interactions while articaine formed five.",
+      "where": "Section 2.5, page 9",
+      "note": "The text calls those four contacts hydrogen bonds, and Figure 9d draws hydrogen bonds to Tyr56, Asp73 and Leu110, so the interactions and the distances reported for them do not agree."
+    },
+    {
+      "quote": "Six inhibitors out of 2373 compounds were found to have binding affinities close to that of known LasR inhibitors.",
+      "where": "Abstract, page 1",
+      "note": "Table 4: the six hits score -7.86 to -9.68 kcal/mol on Glide and -44.23 to -52.74 on MM-GBSA; the seven reference inhibitors score -9.28 to -10.24 and -74.45 to -80.50. 74.45 - 52.74 = 21.71 and 80.50 - 44.23 = 36.27, so every hit is 22 to 36 kcal/mol weaker on MM-GBSA, and only sulfamerazine beats the weakest reference on Glide."
+    },
+    {
+      "quote": "Then, 50 ns simulations of top hit compounds were performed to elucidate the stability of their binding conformations with the LasR-LBD.",
+      "where": "Abstract, page 1",
+      "note": "Section 2.7 and Section 4.8 describe one 50 ns simulation, of the sulfamerazine complex, alongside the apo protein. No other hit was simulated."
+    },
+    {
+      "quote": "Ligand interaction diagram of screened hits to the active site of ALK",
+      "where": "Figure 9 caption, page 11",
+      "note": "The protein studied throughout is LasR-LBD of P. aeruginosa; ALK is an unrelated human kinase. Confirmed on the rendered page 11."
+    },
+    {
+      "quote": "From the 135,460 molecules examined, top ten compounds were prepared for the docking to analyze their binding ability.",
+      "where": "Section 2.3, page 6",
+      "note": "Figure 5 on the same page shows nine screened hits, (a) to (i), not ten. 2760 records x 49.08 conformers = 135,460.8, which matches the 135,460 conformations, but those are conformations, not molecules."
+    },
+    {
+      "quote": "Our docking and simulation results showed that these compounds can further be tested in vitro.",
+      "where": "Section 3, page 14",
+      "note": "The nearest the paper comes to naming who would use the result; no in vitro work is reported and no user group is named."
+    },
+    {
+      "quote": "The core objective of this study was to find out potential LasR-LBD inhibitors from already approved drugs through pharmacophore-based virtual screening.",
+      "where": "Section 3, page 14",
+      "note": "The same pipeline (pharmacophore, Glide XP, MM-GBSA, Desmond MD) against the same PDB entry as Nain et al. 2019, with the library swapped from ZINC to the DrugBank FDA set."
+    }
+  ],
+  "looked_at": "Full text, all six tables and all twelve figures, with pages 6, 10 and 11 re-rendered as images to read Tables 5 and 6 and the Figure 5 and 9 captions from the PDF itself; a raw re-extraction to check garbled rows. Recalculated in Python: 2760 x 49.08 conformers, 6 + 11 + 14 = 31 training inhibitors, the nine active and five inactive IC50 lists, and the Glide and MM-GBSA ranges and gaps in Table 4. Eleven distinctive sentences searched as exact phrases in Europe PMC full text, with an altered control phrase to confirm the search matches words in order; one of them also searched on the web. Ten references looked up in Crossref, all found. Retraction check through Crossref update-to: none. PDB 6D6A checked against the RCSB API (1.9 A, LasR LBD with the TP-1 homolog, ligand name matches the redocked compound), and the MDPI, DrugBank 5.1.4 and RCSB download links tried with curl, all reachable. Read the abstracts of the three closest earlier papers (Nain 2019, Kalia 2017, the 2019 PqsR drug-repurposing study) and checked a 2019 conference abstract on the same idea. Limits: Europe PMC indexes open-access full text plus some subscription text, so an empty phrase result is not proof of originality, and the 2006 article that matches the introduction is paywalled, so the two passages could not be read side by side; the match rests on the phrase index and its control. No detector was run and no figure data could be re-plotted.",
+  "agent": "claude-opus-5-5",
+  "date": "2027-01-01",
+  "picked": "chosen"
+}

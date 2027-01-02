@@ -1,0 +1,94 @@
+{
+  "paper": "W4323896552",
+  "check": "usefulness",
+  "result": "scored",
+  "summary": "Gives a full optimization framework for a STAR-RIS mmWave downlink that serves two-user NOMA clusters in separate time slots (hybrid NOMA), with closed-form joint power and time-slot allocation that recomputes correctly, and simulations showing it beats STAR-RIS OMA and NOMA and needs far fewer elements than a reflect-only RIS. Missing: the pairing scheme is called optimal without a proof, a key inequality in Lemma 1 is assumed rather than enforced, and two figures do not match the text beside them, one of them repeating an earlier figure.",
+  "tests": {
+    "new": {
+      "answer": "partly",
+      "why": "Most of the recipe is in the closest earlier work: Zuo et al. maximize the sum-rate of a multi-cluster STAR-RIS NOMA system by alternating optimization of decoding order, power and beamforming (10.1109/globecom46510.2021.9685891), and hybrid NOMA comes from Zeng et al. (10.1109/jiot.2019.2896946); added here are their combination at mmWave and new closed-form two-user time and power allocation."
+    },
+    "matters": {
+      "answer": "partly",
+      "why": "STAR-RIS system designers are a plausible audience and the element-count and cluster-count numbers would guide dimensioning, but no industry, operator or deployment need is shown, the group named is the research literature itself, and the guidance is confined to two-user clusters in one simulated 28 GHz setting."
+    },
+    "proven": {
+      "answer": "partly",
+      "why": "The headline comparison with OMA-STAR and NOMA-STAR rests on Monte Carlo runs over 10,000 realizations and the derivations recompute correctly, but the pairing scheme is called optimal with no proof (it maximizes a channel-correlation sum, not the sum-rate objective), Lemma 1 assumes its key inequality, and the per-parameter contribution numbers point at a figure that does not plot them."
+    },
+    "open": {
+      "answer": "partly",
+      "why": "No data or code link appears anywhere, but Table I, Algorithms 1 and 2 and the closed forms (41) to (43), which recompute correctly, let someone rebuild the simulation with real effort; the resolution bits B1 and B2 are never given a value, so the discrete mapping in (34) cannot be reproduced as specified."
+    },
+    "clean": {
+      "answer": "partly",
+      "why": "Derivations check out under recomputation, 12 references were looked up and all exist, there is no retraction and 8 distinctive sentences matched nothing; the slips are a figure matching neither its caption nor the text, a convergence figure whose legend contradicts the text, swapped constraint labels, two references printed twice, and a path loss given in dBm."
+    }
+  },
+  "evidence": [
+    {
+      "quote": "Simulation results show that: 1) the proposed framework leveraging H-NOMA outperforms conventional OMA and NOMA to maximize the achievable sum-rate",
+      "where": "Abstract, page 1",
+      "note": "This is the main claim. Fig. 4 on page 11 compares the five schemes over 10,000 realizations and supports it."
+    },
+    {
+      "quote": "The contribution of wc, uχ c tc ,pk,c to the sum-rat improvement with varying M, when Pmax = 25 dBm ... H-NOMA-STAR OMA-STAR NOMA-STAR H-NOMA-RIS Rand-STAR ... STAR-RIS transmissive gain",
+      "where": "Figure 7 caption and legend, page 12",
+      "note": "Read on the rendered page 12: the plot under this caption carries the same five scheme curves, axes and plotted values as Fig. 4 on page 11, not curves for wc, uc, tc and pk,c. The text discussing it says Pmax = 30 dBm while the caption says 25 dBm."
+    },
+    {
+      "quote": "as by only optimizing wc and uc, approximately 80% of the total achievable sum-rate (through a fully optimized system), on average, is obtainable",
+      "where": "Section IV, page 13",
+      "note": "This number, and the nearby 30% and 5-10% figures, are attributed to Fig. 7, which as printed has no curve for a partly optimized system; its curves are H-NOMA-STAR through Rand-STAR. At M = 144 the printed curves read about 14.3, 13.0, 11.9, 9.2 and 3.0 bps/Hz, which give 91%, 83%, 64% and 21% of the top curve, and none is the quoted 80% for optimizing wc and uc alone."
+    },
+    {
+      "quote": "i.e., M ∈ {16, 36} and Pmax ∈ {20, 30} dBm ... =25 dBm, M=100",
+      "where": "Section IV and Figure 3 legend, page 10",
+      "note": "Read on the rendered page 10: the legend of Fig. 3 lists Pmax = 20 dBm and 25 dBm with M = 16 and M = 100, and the curves are annotated M=16 and M=100. The M = 36 and Pmax = 30 dBm named in the text appear in neither."
+    },
+    {
+      "quote": "we present a low-complexity user pairing algorithm with even K and |Kc| = 2 that presents a near optimal ... The proposed algorithm provides the optimal solution for the sum-rate maximization objective function for the considered case.",
+      "where": "Section III-A-1, pages 5 and 6",
+      "note": "The two sentences are a page apart. The assignment problem (17a) that Algorithm 1 solves maximizes the channel-correlation sum over pairings, not the sum-rate objective (16a), and no step connects the two."
+    },
+    {
+      "quote": "In addition, the active beamformer wc in accordance with the given decoding order has been obtained such that the following inequality always holds true.",
+      "where": "Proof of Lemma 1, page 9",
+      "note": "The inequality is |hj wc|2 >= |hi wc|2, equation (47). Problem (26), which produces wc, carries no constraint enforcing it, and Algorithm 1 orders users by the raw channel norm ||hk||, which the paper itself says need not order the effective gains |hk wc|2 in a MU-MISO system."
+    },
+    {
+      "quote": "then the following NOMA-SIC constraint is guaranteed ... Thus, without significant loss of generality, (14c) can be satisfied.",
+      "where": "Lemma 1, page 9",
+      "note": "The guaranteed relation Rj->i >= Ri->i is constraint (14d). (14c) is the minimum-rate QoS constraint, which is what Proposition 1 proves, and Proposition 1 in turn closes with (14d). The two labels are swapped."
+    },
+    {
+      "quote": "The equation in (40) is feasibly solved for 0 ≤ pj,c ≤ 1 to obtain the optimal power allocation coefficients",
+      "where": "Section III-A-4, page 8",
+      "note": "Recomputed in Python for five random draws of (|hi wc|2, |hj wc|2, sigma2): the closed form (41) satisfies (40), p^2 AB + p s (A+B) - s A = 0, to within 2e-15, reproduces the rate equality A(1-p)/(pA+s) = Bp/s, and (42) equals Rmin / log2(1 + B p*/s) exactly. The p_i derivation and (43) also check out, since 1 - 2^(-R/t) equals g/(1+g) for g = 2^(R/t) - 1."
+    },
+    {
+      "quote": "to the best of our knowledge, optimal multiple access scheme and a detailed performance analysis for STAR-RIS systems with a design perspective showing the effect of active, passive beamforming vectors and resource allocation scheme for sum-rate maximization has not been presented yet",
+      "where": "Section I-B, page 2",
+      "note": "Zuo et al. (10.1109/globecom46510.2021.9685891, cited here as [30]) already maximize the sum-rate of a multi-cluster STAR-RIS NOMA system with alternating optimization of decoding order, power allocation and active and passive beamforming; their journal extension (10.1109/twc.2022.3197079, on arXiv since June 2021) is not cited. What is added is serving clusters in separate time slots and the closed forms (41) to (43)."
+    },
+    {
+      "quote": "where B1 and B2 are finite available resolution bits for tuning phase shifts and amplitude coefficients of the RIS elements",
+      "where": "Section II, page 3",
+      "note": "B1 and B2 are never given a value, in Table I or anywhere else, so the discrete phase and amplitude mapping in (34) cannot be reproduced as specified. The paper carries no data or code link, no repository and no availability statement."
+    },
+    {
+      "quote": "[5] Q. Wu, S. Zhang, B. Zheng, C. You, and R. Zhang, “Intelligent reflecting surface-aided wireless communications: A tutorial,” IEEE Trans. Commun., vol. 69, pp. 3313–3351, 2021.",
+      "where": "References, page 14",
+      "note": "The same paper is printed again as [37], with the issue number and month added, and [6] and [15] are likewise the same Huang et al. 2019 entry printed twice. All 12 references looked up in Crossref exist, and the paper's own DOI carries no retraction or update-to notice."
+    },
+    {
+      "quote": "a rectangular metallic sheet adds an average path loss of around 20 dBm at mmWave (e.g., 28 GHz)",
+      "where": "Section IV, page 11",
+      "note": "A path loss is a ratio and is given in dB; dBm is an absolute power level."
+    }
+  ],
+  "looked_at": "Full 14-page arXiv text (the open copy named in the record), tables, all nine figures and the appendix-free proofs, with pages 3, 6, 9, 10, 11, 12 and 13 rendered and read as images where the extracted text was garbled; equations (40) to (43) recomputed in Python; Fig. 4 and Fig. 7 compared curve by curve; 8 distinctive sentences searched in Europe PMC full text and Crossref with no match; 12 references looked up in Crossref, all found; retraction checked on the DOI. Limits: Europe PMC indexes open-access full text only, so the empty phrase searches are not proof that the wording is original, and I could read only the May 2022 preprint, not the 2023 journal version, so the figure and label slips reported here may have been corrected before publication. No data or code link existed to try. WebSearch was not used.",
+  "agent": "claude-opus-5-5",
+  "date": "2027-01-01",
+  "picked": "chosen"
+}

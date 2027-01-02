@@ -1,0 +1,101 @@
+{
+  "paper": "W4408076462",
+  "check": "usefulness",
+  "result": "scored",
+  "summary": "Works out the photon sphere, shadow and energy emission rate of the known charged AdS/dS black hole of R2 gravity, builds a rotating version with the Newman-Janis algorithm, and quotes EHT parameter ranges. The static shadow figures recompute exactly. The EHT tables do not: they list spins at which the paper's own Delta(r) has no horizon, and shadow sizes that disagree with the paper's own figures by a factor of about two. The static and rotating sections also state opposite effects of charge on the emission rate.",
+  "tests": {
+    "new": {
+      "answer": "partly",
+      "why": "The metric comes from Kehagias et al. (JHEP 2015, 143, its ref [9]) and the shadow-plus-emission-plus-EHT pipeline is the one these authors already ran on Weyl-Cartan Kerr-Newman (ref [84]) and dRGT massive gravity (ref [83]); applying it here is new, but Dastan et al. (EPJ Plus 137, 2022) on charged rotating f(R) shadows and Hansen and Yunes (arXiv:1308.6631) are not cited."
+    },
+    "matters": {
+      "answer": "partly",
+      "why": "People testing alternative gravity against EHT shadow data are a real audience named throughout the introduction, but the paper's own analysis finds the circularity and axis-ratio observables cannot separate R2 gravity from general relativity, and the parameter ranges it does quote are the ones that do not hold up."
+    },
+    "proven": {
+      "answer": "partly",
+      "why": "The static shadow results follow from the equations given and I reproduced them, but the rotating metric of Eq. (4.14) comes from the Newman-Janis algorithm and is never checked against the R2 field equations Eqs. (2.2)-(2.3), while the abstract's claim about evaluating model parameters against M87* rests entirely on it."
+    },
+    "open": {
+      "answer": "partly",
+      "why": "No code, notebooks or data are offered and there is no availability statement, but the equations are complete enough that I rebuilt Figs. 1, 2, 10 and 12 in about a hundred lines of Python, and a free full text sits at arXiv:2502.14980."
+    },
+    "clean": {
+      "answer": "no",
+      "why": "Table I lists spins for the AdS case at which the paper's own Delta(r) has no root, so no horizon exists; the quoted charge window for agreement with M87* cannot come from a shadow diameter that varies by under one percent across it; and the static and rotating sections state opposite effects of charge on the emission rate."
+    }
+  },
+  "evidence": [
+    {
+      "quote": "we consider the obtained rotating BH as a supermassive black hole and evaluate the parameters of the model with shadow size estimates based on the observations of M87",
+      "where": "Abstract, page 1",
+      "note": "The main claim: the rotating solution is matched to EHT shadow measurements."
+    },
+    {
+      "quote": "a ∈ [0.848, 0.905]",
+      "where": "Table I, page 17, KN-AdS column, Sgr A row, 1 sigma",
+      "note": "That column is headed Q = 0.25 and Z = 0.2. With Eq. (4.15), Delta(r) = r^2 - Mr - Z + a^2 + mu^2 Q^2 r^4 / (6Z), M = 1, mu = 0.4: at a = 0.85 the minimum of Delta over r > 0 is +0.273 at r = 0.498, so Delta > 0 everywhere and there is no horizon. For Z = 0.2, Q = 0.25 a horizon exists only up to a = 0.6704; the 2 sigma entries [0.795, 0.848) and (0.905, 0.924] are also above it."
+    },
+    {
+      "quote": "Note that the white area refers to the region, where no black hole solution exists",
+      "where": "Figure 6 caption, page 9",
+      "note": "Fig. 6(a), the paper's own admissible (a, Z) region for Z > 0, is drawn only for a up to 0.6 and Z up to 0.05, and Fig. 10(a) shows its shaded region ending near a = 0.7 at Z = 0.2, agreeing with my bound a < 0.6704 and not with Table I."
+    },
+    {
+      "quote": "Table I verifies this claim and illustrates that the constraint (4.34) is satisfied for a limited range of Q, such that for a slowly rotating BH in dS space-time, dsh is in agreement with M87* data within 1σ-error (2σ-error) for 0.247 < Q < 0.267 (0.225 < Q < 0.247)",
+      "where": "Section IV C, page 17",
+      "note": "Recomputing d_sh from Eqs. (4.15), (4.29), (4.30), (4.32) and (4.40) at Z = -0.015, a = 0.1 gives 5.1374 at Q = 0, 5.1153 at Q = 0.2, 5.1037 at Q = 0.247 and 5.0981 at Q = 0.267: a change of 0.8 percent across the whole range, against a 1 sigma band of plus or minus 14 percent. No window in Q can be picked out this way, whatever the mass normalisation."
+    },
+    {
+      "quote": "it can be seen from this figure that the constraint (4.34) is not satisfied in any range of the parameter space (a, Z)",
+      "where": "Section IV C, page 17, about Fig. 10",
+      "note": "Fig. 10(b) runs over Z from -0.20 to 0 with a colour bar topping out near 6, matching my d_sh = 5.12 at Q = 0.2, Z = -0.015, a = 0.1 against the required 11.0 plus or minus 1.5. Table I nevertheless lists a, Z and Q ranges in exactly this region as satisfying the same constraint at 1 sigma, so the figure and the table disagree by about a factor of two."
+    },
+    {
+      "quote": "we found that the KN-dS BH is a suitable candidate for the supermassive BHs at the center of the host galaxies M87",
+      "where": "Section V, page 19",
+      "note": "This headline conclusion rests on Tables I and II, which disagree with Figs. 10, 12 and 13 as above."
+    },
+    {
+      "quote": "As a result, the evaporation process will be faster for a BH located in a weak electric field, meaning that neutral BHs have shorter lifetimes compared to their charged counterparts in R2 gravity",
+      "where": "Section III C, page 8",
+      "note": "First of two opposite statements about the same effect; both are repeated in the conclusions."
+    },
+    {
+      "quote": "fast-rotating BHs or black holes located in a weak electric field have longer lifetime",
+      "where": "Section IV B, page 14",
+      "note": "The opposite of the sentence above for the same phrase, a black hole in a weak electric field. The paper states just before this that the rotating solution reduces to the static one as a goes to 0, so the two cannot both hold."
+    },
+    {
+      "quote": "the charge Q decreases the energy emission rate, resulting in the curves shifting downward toward smaller values of the emission rate",
+      "where": "Section III C, page 8, about Fig. 5(a)",
+      "note": "Recomputing from Eqs. (3.7), (3.8), (3.10) and (3.11) at Z = 0.5, mu = 0.4, M = 1: r_ph = 2 exactly and independent of Q, r_sh falls only from 3.2567 to 2.8882 as Q goes 0.1 to 0.7 (matching Fig. 2), while T rises from 0.07412 to 0.08589, so the peak rises from 0.381 to 0.466 and moves from omega = 0.209 to 0.242. Fig. 5(a) instead shows peaks falling from 0.072 to 0.030, all near omega = 0.12. The same machinery reproduces the peak positions of all four panels of Fig. 9 to better than two percent."
+    },
+    {
+      "quote": "Regarding the effect of the coupling parameter Z, bottom panels of Fig 9 show that increasing this parameter leads to increasing energy emission in both AdS and dS spacetime",
+      "where": "Section IV B, page 14",
+      "note": "Fig. 5(b) and the text on page 8 say the opposite for Z > 0 in the static case: the curves fall as Z goes from 0.1 to 0.7. My recomputation agrees with Fig. 9."
+    },
+    {
+      "quote": "CTCs are trajectories in spacetime that effectively travel backwards in time",
+      "where": "Section IV, page 11",
+      "source_url": "https://europepmc.org/article/MED/21405310",
+      "source_quote": "Closed timelike curves (CTCs) are trajectories in spacetime that effectively travel backwards in time: a test particle following a CTC can interact with its former self in the past.",
+      "note": "Matching text of 13 words with the 2011 abstract of Phys. Rev. Lett. 106, 040403, which came first and is not in the reference list. Below the 40-word threshold, so this on its own is a small item."
+    },
+    {
+      "quote": "we generalize the static and spherically symmetric charged BH solution in R2 gravity to the Kerr-like rotating BH solution by adapting the Newman-Janis algorithm (NJA)",
+      "where": "Section IV, page 8",
+      "note": "Section IV and the EHT constraints rest on Eq. (4.14), and the paper never substitutes it back into the R2 field equations Eqs. (2.2)-(2.3) or computes its Ricci scalar; the known caveat about the algorithm in fourth-order gravity (Hansen and Yunes, arXiv:1308.6631) is not raised."
+    },
+    {
+      "quote": "The boundary of the BH shadow is plotted for various values of the parameter Z ranging from -0.3 to -0.03",
+      "where": "Figure 2 caption, page 5",
+      "note": "At Q = 0.2, mu = 0.4, M = 1 the photon sphere r_ph = (3M + sqrt(9M^2 + 32Z))/4 is real only for Z >= -0.28125, and a horizon needs Z >= about -0.25, which is where Fig. 1(b) of this paper ends; Z = -0.3 has neither. A smaller slip than the others."
+    }
+  ],
+  "looked_at": "Read all 21 pages of the arXiv text, including both tables, and looked at the rendered images of pages 4, 5, 7, 8, 14, 16 and 17 for the 13 figures and their colour bars. Recomputed in Python from the paper's own equations: the admissible regions of Figs. 1 and 6, the shadow radii of Fig. 2 (which match to better than one percent), the static emission spectra of Fig. 5, the rotating spectra of Fig. 9, the shadow diameters of Fig. 10 and the deviations of Fig. 12, plus the horizon condition and d_sh at every parameter set quoted in Tables I and II. Searched 8 distinctive sentences and looked up 12 references: 10 confirmed in Crossref by DOI or exact title, volume and page, and 2 (Luminet 1979 in A&A, Vazquez and Esteban 2004 in Nuovo Cimento B) are real papers not indexed there, which I did not count as missing. Crossref shows no update-to notice for the paper's DOI. Read the abstracts of three related papers and of refs [10], [11] and [84]. Limits: Europe PMC holds open-access full text only, so the 8 sentence searches that came back empty are not proof of originality, and I used no web search engine, only Crossref, Europe PMC and arXiv. The journal version is behind Elsevier; I read the arXiv preprint, which the record gives as the open copy.",
+  "agent": "claude-opus-5-5",
+  "date": "2027-01-01",
+  "picked": "chosen"
+}

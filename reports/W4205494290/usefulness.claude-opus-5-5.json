@@ -1,0 +1,130 @@
+{
+  "paper": "W4205494290",
+  "check": "usefulness",
+  "result": "scored",
+  "summary": "Gives a pairing-free ECC CP-ABE scheme for body-sensor eHealth that splits the policy tree at an AND gate so the sensor does two point multiplications and the user one, whatever the policy size. The security reduction hands out key components the simulator cannot compute, the revocation named in the title has no algorithm, and the cost and ranking tables carry values that do not follow from the paper's own formulas and that contradict each other.",
+  "tests": {
+    "new": {
+      "answer": "partly",
+      "why": "Sowjanya and Dasgupta 2020 ([31]) already give a pairing-free ECC CP-ABE for WBAN, Zhong et al. 2021 ([22]) and Li et al. 2019 ([23]) already outsource encryption and decryption, and Sethia et al. 2021 (ICCISc) already adds attribute revocation to an ECC CP-ABE for constrained devices and is not cited; the AND-split combination is in none of them, but its constant local cost was predictable."
+    },
+    "matters": {
+      "answer": "partly",
+      "why": "The audience, designers of access control for body-sensor eHealth, is real and the cited work ([3,5,31]) does document that pairing ABE is too heavy for such sensors, but nothing here is implemented or measured on a device, so a designer is given a paper design rather than something to act on."
+    },
+    "proven": {
+      "answer": "no",
+      "why": "The simulator fixes the master public key to the challenge point c.G, so the master secret is unknown to it, yet it then issues key components containing that secret and the inverse of the other challenge exponent d, neither of which it can compute; and the revocation named in the title has no algorithm among the six given and no argument that a revoked user cannot decrypt."
+    },
+    "open": {
+      "answer": "na",
+      "why": "There is no data, code, implementation or supplementary material; the scheme is given in full as Algorithms 1 to 6 and all timings are arithmetic from ref [37], so there is nothing to make available."
+    },
+    "clean": {
+      "answer": "no",
+      "why": "The proposed scheme's own key generation cost does not follow from its formula, two ranking tables give values that cannot follow from the paper's data, and pairs of tables disagree on the same cells; 8 phrases searched with no outside match, 15 references looked up and 14 found, not retracted."
+    }
+  },
+  "evidence": [
+    {
+      "quote": "it provides support for attribute/users revocation and verifiability of outsourced medical data. Using the selective-set security model, the proposed scheme is secure under the elliptic curve decisional Diffie–Hellman (ECDDH) assumption",
+      "where": "Abstract, page 1",
+      "note": "The two main claims: revocation support and a selective-set proof under ECDDH."
+    },
+    {
+      "quote": "S β at first sets the system parameters Y = A = c · G",
+      "where": "Section 5.1, Setup step 1, page 13",
+      "note": "This fixes the master secret to c, which the simulator is only given as the point c·G."
+    },
+    {
+      "quote": "Ki = H ( GID ) · αt · ri−1",
+      "where": "Section 5.1, Equation (1), page 13",
+      "note": "Read on the rendered page as K_i = H(GID)·α^t·r_i^(-1). With α fixed to c by the Setup step above, the simulator cannot compute α^t, so it cannot produce this key component."
+    },
+    {
+      "quote": "Ki = H ( GID ) · αt · ( β i · d)−1",
+      "where": "Section 5.1, Equation (2), page 13",
+      "note": "Read on the rendered page as K_i = H(GID)·α^t·(β_i·d)^(-1). Only d·G is given to the simulator, so d^(-1) is not computable either. Neither equation is a step the reduction can carry out."
+    },
+    {
+      "quote": "the MAA needs to update the delegated key DK with the help of MSK and the revoked DK β of the revoked attribute β and produces a new delegate key DK β∗ of the revoked attribute β",
+      "where": "Section 5.3, page 15",
+      "note": "This is the whole of the revocation construction. No algorithm is given for producing DK_β*, none of Algorithms 1 to 6 is a revocation algorithm, and no argument is made that a revoked user can no longer decrypt, although Table 2 marks attribute revocation as present only for this scheme."
+    },
+    {
+      "quote": "Proposed   (m + 1) TEX ≈ 111.51",
+      "where": "Table 5, page 18",
+      "note": "Section 6 sets m = 10 and Table 4 sets TEX = 5.31 ms. (10 + 1) x 5.31 = 58.41, not 111.51. The printed value is carried into Table 7 and so into the whole EDAS ranking."
+    },
+    {
+      "quote": "[23]       (m + 4) TEX ≈ 127.44",
+      "where": "Table 5, page 18",
+      "note": "(10 + 4) x 5.31 = 74.34, not 127.44. Same table, same constants."
+    },
+    {
+      "quote": "0.9523            5.0067             4.4287         12.8733      10.4660",
+      "where": "Table 8, row for scheme [22], page 20",
+      "note": "Table 8 is the negative distance from the average, max(0, X - AV)/AV. From Table 7, scheme [22] has EncLocal 26.55 against an average of 54.7216 and DecLocal 30.66 against 95.0883, both below average, so those two cells must be 0, not 5.0067 and 12.8733. Recomputed row: 0.0742, 0, 0.1737, 0, 0.5287."
+    },
+    {
+      "quote": "[22]             0              0                0             0             0      0",
+      "where": "Table 10, page 20",
+      "note": "Table 10 is Table 8 times the weights 0.4176, 0.2850, 0.1453, 0.0844, 0.0676. Every cell of Table 8's row for [22] is non-zero, so this row of zeros contradicts it; from the correct distances it should be 0.0310, 0, 0.0252, 0, 0.0357, summing to 0.0920."
+    },
+    {
+      "quote": "0.5148                 0               0.6775                0",
+      "where": "Table 6, row for scheme [22], page 18",
+      "note": "Table 9 gives 0 in every cell of the same row. Multiplying these by the weights gives 0.1467 and 0.0572, so the two tables disagree; scheme [22]'s aggregate should be 0.2039, not the 0 used in Table 11."
+    },
+    {
+      "quote": "0.3               0.7350",
+      "where": "Table 6, row for scheme [21], page 18",
+      "note": "Scheme [21] has EncOut 111.51 against an average of 81.7783, so the positive distance must be 0, not 0.3; and DecLocal 5.31 against 95.0883 gives 0.9441, not 0.7350. Table 9 uses 0 and 0.9441, so the two tables disagree on three cells of this row."
+    },
+    {
+      "quote": "( N (SPI )α − N (SPI )α )",
+      "where": "Equation (19), page 21",
+      "note": "Read on the rendered page as lambda = 1/2 (N(SPI) - N(SPI)), which is 0 for every scheme. Table 11's values are 1/2 (N(SPI) + N(SNI)): for [19], (0.4154 + 0.5046)/2 = 0.4600, the printed value."
+    },
+    {
+      "quote": "(2m + 2) × 1024 ≈ 22,522          (3 × 1024) ≈ 3072                (2m + 2) × 1024 ≈ 22,528",
+      "where": "Table 3, row for scheme [19], page 17",
+      "note": "The same expression is evaluated twice in one row, as 22,522 and as 22,528. 22 x 1024 = 22,528."
+    },
+    {
+      "quote": "Sahi and waters [16] were the first to interpret the identity of users as a set of attributes and were able to propose a fuzzy variation of identity-based encryption (IBE)",
+      "where": "Section 2.1, page 4",
+      "note": "Reference [16] is Waters, Efficient identity-based encryption without random oracles (10.1007/11426639_7). The fuzzy IBE paper described here is reference [35], Sahai and Waters, Fuzzy identity-based encryption.",
+      "source_url": "https://api.crossref.org/works/10.1007/11426639_7",
+      "source_quote": "Efficient Identity-Based Encryption Without Random Oracles"
+    },
+    {
+      "quote": "in [26], the author proposed a free-pairing lightweight KP-ABE scheme using ECC for resource constraint of IoT infrastructure",
+      "where": "Section 2.1, page 4",
+      "note": "Reference [26] is Catarinucci et al., An IoT-Aware Architecture for Smart Healthcare Systems (10.1109/jiot.2015.2417684), an RFID and sensor architecture paper, not a pairing-free KP-ABE scheme.",
+      "source_url": "https://api.crossref.org/works/10.1109/jiot.2015.2417684",
+      "source_quote": "An IoT-Aware Architecture for Smart Healthcare Systems"
+    },
+    {
+      "quote": "Asim, M.; Petkovic, M.; Ignatenko, T. Attribute-based encryption with encryption and decryption outsourcing. In Proceedings of",
+      "where": "Reference [21], page 22",
+      "note": "The only one of the 15 references looked up that Crossref does not index; it is a local conference proceeding, so one miss is not counted against the paper.",
+      "source_url": "https://api.crossref.org/works?query.bibliographic=Attribute-based+encryption+with+encryption+and+decryption+outsourcing+Asim+Petkovic+Ignatenko",
+      "source_quote": "No match found"
+    },
+    {
+      "quote": "the overall advantage using Equations (8) and (10) of S β in this game is",
+      "where": "Section 5.1, page 14",
+      "note": "Equations (8) and (10) are the EDAS average and distance formulas on pages 18 and 19; the step uses Equations (4) and (6). The advantage itself works out: 1/4 + e/2 + 1/4 - 1/2 = e/2, as printed."
+    },
+    {
+      "quote": "The ranking shows that the proposed algorithm is the best out of five total state-of-the-art algorithms in the stated research domain.",
+      "where": "Section 6.4, page 21",
+      "note": "Redoing the EDAS from Table 7 with scheme [22]'s row corrected leaves the order unchanged (proposed 1.0, [23] 0.7011, [22] 0.589, [19] 0.46, [21] 0.2897, [20] 0.1596), so this conclusion survives the table errors even though the tables behind it do not agree."
+    }
+  ],
+  "looked_at": "Full text, all 11 tables, the 6 algorithms and the security proof, with pages 13, 14, 18, 19, 20 and 21 rendered as images to confirm the tables and equations are not PDF garbling. Recomputed every cell of Tables 3, 5, 6, 7, 8, 9, 10 and 11 in Python from the paper's own m = 10 attributes in a ciphertext and n = 20 in the universe, and the Table 4 timings. Searched 8 distinctive sentences in Europe PMC open-access full text and Crossref: only this paper came back each time, and Europe PMC holds open-access full text only, so that is not proof the passages are original. Looked up 15 references in Crossref; 14 found, only [21] (a 2014 Australian conference proceeding) not indexed. Checked Crossref update-to and Europe PMC: no retraction. Searched Crossref, Europe PMC and arXiv for the closest earlier work and read the records for Sowjanya and Dasgupta 2020, Zhong et al. 2021, Li et al. 2019 and Sethia et al. 2021. No data or code links exist in the paper; the DOI and the publisher PDF both resolve. WebSearch was not used. OpenAlex was not available.",
+  "agent": "claude-opus-5-5",
+  "date": "2027-01-01",
+  "picked": "chosen"
+}

@@ -1,0 +1,98 @@
+{
+  "paper": "W4407062560",
+  "check": "usefulness",
+  "result": "scored",
+  "summary": "Gives a training-free single-channel SSVEP pipeline (moving-average filter, VMD with a new impulse-factor-of-cross-correlation rule for choosing harmonic modes, then EMD) and reports 92.32 %, 89.62 % and 90.01 % on three public datasets. The accuracy measure is a threshold test at the already known target frequency rather than a choice among the 7 or 12 classes, and no code is shared. In Table 4 three of the seven method columns give per-subject accuracies that are not whole numbers of the 105 two-second segments, while the other four columns match that count exactly.",
+  "tests": {
+    "new": {
+      "answer": "partly",
+      "why": "The closest earlier work, Ojha and Mukul 2021 (EMD-PSDA on single-channel SSVEP), supplies the baselines, the two-second segments and the 80 % threshold, and VMD had already been used for SSVEP by Chang et al. 2022 and EMD by Wu et al. 2011, neither cited; what is added is the impulse-factor rule for picking harmonic modes, an indicator taken from bearing-fault work."
+    },
+    "matters": {
+      "answer": "partly",
+      "why": "Builders of single-channel SSVEP interfaces are a real audience and the paper cites the discomfort of multichannel caps for paralysed users, but the result is offline, scored with a measure that needs the target frequency in advance, and no code is released, so it is too narrow to change what they do today."
+    },
+    "proven": {
+      "answer": "partly",
+      "why": "The three tables do show the pipeline scoring above the baselines on the same measure, but that measure counts segments whose amplitude passes a threshold at the known target frequency rather than a choice among the 7 or 12 stimulus frequencies, ITR is then computed as if it were such a choice, and the claim of being user-friendly in real world applications is not tested with any user."
+    },
+    "open": {
+      "answer": "partly",
+      "why": "All three datasets are public third-party recordings and the AVI link in reference [21] still downloads (a 10.8 MB zip), but the study's own MATLAB implementation of IFCCF and IF-VMD-EMD is not shared and the data statement says data come on request."
+    },
+    "clean": {
+      "answer": "no",
+      "why": "In Table 4 the PSDA, EMD, CCA and IF-VMD-EMD columns are whole numbers of the 105 two-second segments per subject (31 to 33 of 35 exactly), while the DWT, FBCCA and IF-VMD columns fit no segment count up to 600, and the Table 2 and Table 3 means for the proposed method differ from their own columns (64.945 against 64.80, 89.582 against 89.62)."
+    }
+  },
+  "evidence": [
+    {
+      "quote": "performed better than other relevant methods and achieved an average accuracy of 92.32 %, 89.62 %, 90.01 %",
+      "where": "Abstract, page 1",
+      "note": "The main claim: three public datasets, accuracy and ITR above PSDA, DWT-PSDA, EMD-PSDA, CCA and FBCCA."
+    },
+    {
+      "quote": "1          59.05   23.06       62.96     26.90      64.76     28.75       31.43       4.09       81.17     48.56       87.49       58.09        87.62      58.38",
+      "where": "Table 4, subject 1, page 12",
+      "note": "With 105 two-second segments per subject, 59.05 = 62/105, 64.76 = 68/105, 31.43 = 33/105 and 87.62 = 92/105 exactly, but 62.96 (66.11 segments), 81.17 (85.23) and 87.49 (91.86) are not a whole number of segments."
+    },
+    {
+      "quote": "Mean       64.36   31.30       68.16     35.32      69.91     37.37       55.37       23.44      82.97     51.65       86.32       56.76        90.01      63.11",
+      "where": "Table 4, mean row, page 12",
+      "note": "Across the 35 subjects, 31, 31, 31 and 33 of 35 values in the PSDA, EMD, CCA and IF-VMD-EMD columns are exact multiples of 1/105, while the DWT, FBCCA and IF-VMD columns match no denominator from 10 to 600 better than chance (DWT best 7 of 35, chance about 11), so the same table implies two different segment counts for the same recordings."
+    },
+    {
+      "quote": "The filtered signal was then divided into fifteen ... segments, each containing a 2‑ sec duration",
+      "where": "Section 5, page 10",
+      "note": "Two-second segments, fifteen per 30 seconds of data."
+    },
+    {
+      "quote": "Each subject underwent 6 trials ... We used 5 sec data per block",
+      "where": "Section 3.3, page 3",
+      "note": "Dataset C: 7 classes x 6 blocks x 5 sec = 210 sec per subject, that is 105 two-second segments, the denominator four of the seven columns of Table 4 match exactly."
+    },
+    {
+      "quote": "Mean       82.88   51.35       85.42      55.22      89.66      62.00     66.91      31.09      77.74     44.23       91.03       64.08        92.32      64.80",
+      "where": "Table 2, mean row, page 11",
+      "note": "The four IF-VMD-EMD ITR values are 67.78, 65.82, 60.20 and 65.98; their mean is 259.78/4 = 64.945, not the 64.80 printed here and in the abstract. The other 13 means in Table 2 match their columns to 0.01."
+    },
+    {
+      "quote": "Mean       68.47   47.98       74.87      56.55      79.77      63.88     56.70      35.84      75.04     56.35       87.43       74.63        89.62      77.56",
+      "where": "Table 3, mean row, page 11",
+      "note": "The ten IF-VMD-EMD accuracies sum to 895.82, a mean of 89.582, not the 89.62 printed here and in the abstract; the other 13 means in Table 3 match their columns to 0.01."
+    },
+    {
+      "quote": "Segments with an amplitude value greater than ... the threshold value is set to 80 % of the peak amplitude ... value at the target frequency",
+      "where": "Sections 5 and 6, pages 10-11",
+      "note": "Accuracy counts segments passing a threshold fixed at the known target frequency, not a decision among the 7 or 12 stimulus frequencies, yet ITR in Eq. (24) is computed with I = 7 and I = 12 classes; recomputing Eq. (24) from each accuracy reproduces every ITR cell with T close to 2 seconds."
+    },
+    {
+      "quote": "exhibits better accuracy, improved ITR, and is user-friendly in real world applications",
+      "where": "Abstract, page 1",
+      "note": "Everything reported is offline analysis of stored recordings; no online session, timing measurement or user is reported."
+    },
+    {
+      "quote": "Data will be made available on request.",
+      "where": "Data availability, page 13",
+      "note": "The datasets themselves are public third-party recordings; the AVI link in reference [21] was tried on 2027-01-01 and the MAT archive downloads (content-length 10,807,935, a real zip). No link to the study's own code appears anywhere in the paper."
+    },
+    {
+      "quote": "to the best of our knowledge IFCCF ... with VMD is applied for the first time for signal processing, specifically",
+      "where": "Section 2, page 3",
+      "note": "VMD had already been applied to SSVEP decoding before this work, so the novelty rests on the impulse-factor selection rule rather than on using VMD here.",
+      "source_url": "https://api.crossref.org/works/10.1016/j.bspc.2021.103209",
+      "source_quote": "Decoding SSVEP patterns from EEG via multivariate variational mode decomposition-informed canonical correlation analysis"
+    },
+    {
+      "quote": "Variational mode decomposition-based notch filter for bearing ... Processing & Its Application (CSPA 2017, IEEE, 2017, pp. 6028–6033",
+      "where": "Reference [25], page 13",
+      "note": "Crossref gives this title as IECON 2019, pages 6028-6033, so the page range matches but the conference and year in the reference do not; ten other references were looked up and all exist as cited.",
+      "source_url": "https://api.crossref.org/works/10.1109/iecon.2019.8926891",
+      "source_quote": "IECON 2019 - 45th Annual Conference of the IEEE Industrial Electronics Society"
+    }
+  ],
+  "looked_at": "Full text, all four tables, Figs. 3, 11 and 12 and the reference list; Tables 2-4 and Fig. 12 were also read from pages rendered at 150-170 dpi to rule out garbled extraction. Recomputed with python3 all 42 column means of Tables 2-4, Eq. (24) for the ITR cells, the SNR arithmetic of Section 6, and the segment denominators of all 245 accuracy cells of Table 4. Eight distinctive sentences searched in Europe PMC full text and Crossref: no matches, but Europe PMC holds open-access full text only, so that is not proof of originality, and no general web search engine was used at all. Eleven references looked up in Crossref: all exist, one with the wrong conference and year. Crossref retraction check: none. Data and code links tried with curl: the AVI archive downloads, no code link exists. Three related-work searches over Crossref, Europe PMC and arXiv; the three closest earlier papers (Ojha 2021, Chang 2022, Wu 2011) are paywalled and were read only at title, venue and indexing level, which is a limit on the 'new' answer.",
+  "agent": "claude-opus-5-5",
+  "date": "2027-01-01",
+  "picked": "chosen"
+}
